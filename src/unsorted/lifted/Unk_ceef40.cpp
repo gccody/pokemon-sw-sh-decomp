@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <string.h>
 #include <types.h>
 #include <new>
-#include <string.h>
 
 struct Unk_239a418;
 struct Unk_23c1b18;
@@ -14,8 +14,10 @@ struct Unk_cf43a0_arg1;
 struct Unk_cf43b0;
 struct Unk_cf43b0_arg1;
 struct Unk_cfa610_Model;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_59bee0_Tag;
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_59bee0_Tag;
 struct Unk_cf3990_Data_48 {
     virtual void vf0();
     virtual void vf1();
@@ -174,7 +176,8 @@ struct Unk_cfe5d0_Local40_18 {
 PKMN_OFFSET_ASSERT(Unk_cfe5d0_Local40_18, field_48, 0x48);
 Unk_cf3990_Data* Unk_98eec0(void*, void*, void*);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-template <class T0> T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
+template <class T0>
+T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 void Unk_cf3990(void*, void*) __attribute__((visibility("hidden")));
 void Unk_cf41f0_update() __attribute__((visibility("hidden")));
 void Unk_cf43b0_set(const Unk_cf43b0*, Unk_cf43b0_arg1*) __attribute__((visibility("hidden")));
@@ -193,7 +196,8 @@ u64 Unk_ceef40(void* a0, void* a1, void* a2) {
         reinterpret_cast<Unk_cf3990_Data_48*>(&r0->field_48)->vf2();
     }
     l0.field_0 = r0;
-    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l0));
+    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self),
+               *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l0));
     Unk_cf3990_Data* p0 = l0.field_0;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_cf3990_Data_48*>(&p0->field_48)->vf3();
@@ -207,7 +211,8 @@ u64 Unk_ceef40(void* a0, void* a1, void* a2) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_cf3990_Data_48*>(&p1->field_48)->vf3();
     }
-    Unk_23982a8* r1 = Unk_59bee0<Unk_23982a8>(reinterpret_cast<Unk_27771c8*>(self), *reinterpret_cast<Unk_59bee0_Tag<Unk_23982a8>*>(&l0));
+    Unk_23982a8* r1 = Unk_59bee0<Unk_23982a8>(reinterpret_cast<Unk_27771c8*>(self),
+                                              *reinterpret_cast<Unk_59bee0_Tag<Unk_23982a8>*>(&l0));
     if (r1 == nullptr) {
         return 0;
     }
@@ -261,7 +266,9 @@ u64 Unk_cfe5d0(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     void* p1 = self->field_60;
-    if (p1 == nullptr || static_cast<s32>(Unk_612ef0(static_cast<const Unk_cfa610_Model*>(p1), *reinterpret_cast<Unk_5cfaf0_Name*>(&l1))) >= 0) {
+    if (p1 == nullptr ||
+        static_cast<s32>(Unk_612ef0(static_cast<const Unk_cfa610_Model*>(p1),
+                                    *reinterpret_cast<Unk_5cfaf0_Name*>(&l1))) >= 0) {
         u64 v0 = l1.field_0;
         u32 v1 = self->field_94;
         u32* p2;
@@ -294,7 +301,9 @@ u64 Unk_cfe5d0(void* a0, void* a1) {
                                         if (p3 == nullptr) {
                                             return 0;
                                         }
-                                        u64 r0 = reinterpret_cast<Unk_cfe5d0_Local40_18_48*>(&p3->field_48)->vf3();
+                                        u64 r0 = reinterpret_cast<Unk_cfe5d0_Local40_18_48*>(
+                                                     &p3->field_48)
+                                                     ->vf3();
                                         l1.field_18 = nullptr;
                                         return r0;
                                     }

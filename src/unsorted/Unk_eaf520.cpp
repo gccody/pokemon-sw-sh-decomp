@@ -1,8 +1,12 @@
 // Scope: common
 #include <types.h>
-namespace nn { namespace os { struct Tick {
+namespace nn {
+namespace os {
+struct Tick {
     s64 tick;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_eaf520_Self {
     u32 _0[0x15];
     u8 field_54;
@@ -17,8 +21,16 @@ PKMN_OFFSET_ASSERT(Unk_eaf520_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_eaf520_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_eaf520_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_eaf520_Self, field_70, 0x70);
-namespace nn { namespace os { u64 GetSystemTick(); }}
-namespace nn { namespace os { u64 ConvertToTimeSpan(nn::os::Tick); }}
+namespace nn {
+namespace os {
+u64 GetSystemTick();
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+u64 ConvertToTimeSpan(nn::os::Tick);
+}
+}  // namespace nn
 void Unk_136f4f0(void*, u32);
 
 // The high 64 bits of a product, and a time span's seconds from them.

@@ -52,7 +52,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -77,7 +78,8 @@ inline void Unk_Assign(T*& slot, Unk_239a418_Ref<U>&& value) {
     slot = reinterpret_cast<T*>(value.Release());
 }
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_1104d80_Self_278_60;
 struct Unk_242f498 {
@@ -131,10 +133,24 @@ void Unk_1104d80(u64 a0) {
     if (r0 == reinterpret_cast<Unk_1104d80_Self*>(a0)->field_280) {
         return;
     }
-    Unk_Assign(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278, Unk_239a418_Ref<Unk_242f498>(Unk_New().Create<Unk_242f498>(static_cast<Unk_239a418_Allocator*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_8))));
-    Unk_1307de0(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278, Unk_AddressOf((&Unk_24187d0)->Unk_5cfad0()), r0, false);
-    Unk_67d450(reinterpret_cast<Unk_239a418*>(Unk_239a418_Ref<Unk_1104d80_Self_278_60>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278->field_60).m_ptr), reinterpret_cast<u64*>(&Unk_24187e8), static_cast<Unk_239a418*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_288), reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298, reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290);
-    Unk_130ad50_call(Unk_685270(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_258, const_cast<char*>("T_save_00")), static_cast<const Unk_67bdb0*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298), r0, 0);
+    Unk_Assign(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278,
+               Unk_239a418_Ref<Unk_242f498>(
+                   Unk_New().Create<Unk_242f498>(static_cast<Unk_239a418_Allocator*>(
+                       reinterpret_cast<Unk_1104d80_Self*>(a0)->field_8))));
+    Unk_1307de0(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278,
+                Unk_AddressOf((&Unk_24187d0)->Unk_5cfad0()), r0, false);
+    Unk_67d450(reinterpret_cast<Unk_239a418*>(
+                   Unk_239a418_Ref<Unk_1104d80_Self_278_60>(
+                       reinterpret_cast<Unk_1104d80_Self*>(a0)->field_278->field_60)
+                       .m_ptr),
+               reinterpret_cast<u64*>(&Unk_24187e8),
+               static_cast<Unk_239a418*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290));
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_288),
+                     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298,
+                     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290);
+    Unk_130ad50_call(
+        Unk_685270(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_258,
+                   const_cast<char*>("T_save_00")),
+        static_cast<const Unk_67bdb0*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298), r0, 0);
     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_280 = r0;
 }

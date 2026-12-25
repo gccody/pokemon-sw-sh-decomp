@@ -108,7 +108,8 @@ extern Unk_24ba4f0_Data_0* Unk_24ba4f0;
 template <class T0, class T1, class T2>
 inline void Unk_13af380_Part(T0& v1, T1& l0, T2& l2) {
     if (v1 != 0) {
-        Unk_13af380_Local18 l3 = Unk_5cff50(static_cast<Unk_236d838*>(Unk_24ba100), reinterpret_cast<const char*>(&l0));
+        Unk_13af380_Local18 l3 =
+            Unk_5cff50(static_cast<Unk_236d838*>(Unk_24ba100), reinterpret_cast<const char*>(&l0));
         l2.field_0 = l3.field_0;
     } else {
         l2.field_0 = Unk_Counted(Unk_5e6770());

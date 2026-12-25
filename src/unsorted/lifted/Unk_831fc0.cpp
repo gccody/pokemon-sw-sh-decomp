@@ -101,19 +101,24 @@ void Unk_831fc0(void* a0, void* a1, void* a2) {
     do {
         if (!Unk_7ef2b0_call(p0)) {
             void* p1 = p2_->field_0;
-            u32 r1 = Unk_832ee0(static_cast<const Unk_832eb0_Table*>(p1), Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p0)));
+            u32 r1 = Unk_832ee0(static_cast<const Unk_832eb0_Table*>(p1),
+                                Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p0)));
             Unk_831fc0_Local70* p2 = p2_->field_8;
             void* p3 = p2_->field_10;
             bool r2 = Unk_7f2e70_check(static_cast<const Unk_7f2e70*>(p0));
             bool v1;
-            if (!(!r2 || Unk_804db0(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0)), p3, p0, *reinterpret_cast<u32*>(p2)))) {
+            if (!(!r2 || Unk_804db0(Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0)), p3,
+                                    p0, *reinterpret_cast<u32*>(p2)))) {
                 v1 = true;
             } else {
                 v1 = false;
             }
-            Unk_812de0_set(reinterpret_cast<Unk_812de0*>(Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
-            Unk_812eb0_set(reinterpret_cast<Unk_812eb0*>(Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
-            u16 r3 = Unk_832190(a0, p2_->field_10, p0, p2_->field_8, p2_->field_18, p2_->field_20, r1, v1);
+            Unk_812de0_set(reinterpret_cast<Unk_812de0*>(
+                Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
+            Unk_812eb0_set(reinterpret_cast<Unk_812eb0*>(
+                Unk_82aa30_call(static_cast<const Unk_82aa30*>(a0))->field_10));
+            u16 r3 = Unk_832190(a0, p2_->field_10, p0, p2_->field_8, p2_->field_18, p2_->field_20,
+                                r1, v1);
             Unk_831fc0_Local70* p4 = p2_->field_8;
             Unk_831fc0_Local70 l1;
             Unk_831fc0_S0 l2;
@@ -125,7 +130,11 @@ void Unk_831fc0(void* a0, void* a1, void* a2) {
             l0.field_18 = r1;
             l0.field_21 = v1;
             l0.field_20 = false;
-            Unk_832870(static_cast<Unk_23ad158*>(Unk_829170_getField1b40(static_cast<const Unk_829170*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))), *reinterpret_cast<Unk_23acc98_Result*>(&l1), *reinterpret_cast<Unk_832870_Arg*>(&l0));
+            Unk_832870(
+                static_cast<Unk_23ad158*>(Unk_829170_getField1b40(static_cast<const Unk_829170*>(
+                    Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+                *reinterpret_cast<Unk_23acc98_Result*>(&l1),
+                *reinterpret_cast<Unk_832870_Arg*>(&l0));
             Unk_831fc0_Local70* p5 = p2_->field_8;
             void* p6 = p2_->field_10;
             u32 v2 = p5->field_4;
@@ -134,7 +143,9 @@ void Unk_831fc0(void* a0, void* a1, void* a2) {
             l0.field_8 = 1 != 0;
             l0.field_10 = &l1;
             l1.field_8 = v2;
-            Unk_8294b0(Unk_828600_getField3e0(static_cast<const Unk_828600*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l2, &l0);
+            Unk_8294b0(Unk_828600_getField3e0(static_cast<const Unk_828600*>(
+                           Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                       &l2, &l0);
             if (Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(p0))) {
                 Unk_831fc0_Local70* p7 = p2_->field_8;
                 void* p8 = p2_->field_10;
@@ -143,7 +154,9 @@ void Unk_831fc0(void* a0, void* a1, void* a2) {
                 l0.field_10 = p7;
                 l1.field_0 = 0;
                 *reinterpret_cast<void**>(reinterpret_cast<u8*>(&l0) + 0x8) = p9;
-                Unk_832a70(Unk_828f00_getField1660(static_cast<const Unk_828f00*>(Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))), &l1, &l0);
+                Unk_832a70(Unk_828f00_getField1660(static_cast<const Unk_828f00*>(
+                               Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
+                           &l1, &l0);
                 *p1_ = l1.field_0;
             }
         }

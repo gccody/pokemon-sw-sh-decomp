@@ -1,15 +1,20 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <memory>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -168,7 +173,11 @@ struct Unk_f68be0_Self_60_0_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_f68be0_Self_60_0_0, field_48, 0x48);
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -192,8 +201,11 @@ inline void Unk_f68be0_Freer::operator()(Unk_f68be0_Self_60* ptr) const {
             Unk_f68be0_Self_60_0* p4 = p3;
             Unk_f68be0_Self_60_0* p5 = p3;
             do {
-                Unk_f68be0_Self_60_0_0* p6 = reinterpret_cast<Unk_f68be0_Self_60_0*>(reinterpret_cast<u8*>(p5) - 0x8)->field_0;
-                Unk_f68be0_Self_60_0* p7 = reinterpret_cast<Unk_f68be0_Self_60_0*>(reinterpret_cast<u8*>(p5) - 0x8);
+                Unk_f68be0_Self_60_0_0* p6 =
+                    reinterpret_cast<Unk_f68be0_Self_60_0*>(reinterpret_cast<u8*>(p5) - 0x8)
+                        ->field_0;
+                Unk_f68be0_Self_60_0* p7 =
+                    reinterpret_cast<Unk_f68be0_Self_60_0*>(reinterpret_cast<u8*>(p5) - 0x8);
                 if (p6 != nullptr) {
                     reinterpret_cast<Unk_f68be0_Self_60_0_0_48*>(&p6->field_48)->vf3();
                     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p4) - 0x8) = 0;
@@ -234,5 +246,6 @@ Unk_23ff690::Unk_23ff690() : Unk_239a418() {
         r0->field_20 = 0;
         r0->field_28 = 0;
     }
-    field_60 = std::unique_ptr<Unk_f68be0_Self_60, Unk_f68be0_Freer>(r0, Unk_f68be0_Freer{p0, 0x30, 8});
+    field_60 =
+        std::unique_ptr<Unk_f68be0_Self_60, Unk_f68be0_Freer>(r0, Unk_f68be0_Freer{p0, 0x30, 8});
 }

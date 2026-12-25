@@ -1,12 +1,11 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_17e9010_Result;
 struct Unk_5edec0;
@@ -14,10 +13,15 @@ struct Unk_63e300;
 struct Unk_63e300_arg1;
 struct Unk_63e310;
 struct Unk_63e310_arg1;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -92,7 +96,12 @@ struct Unk_Holds<A, B, C> {
     C c;
 };
 template <class... T>
-inline void Unk_Hold(Unk_Callable* self, void* call, void* dispose, void* copy, void* move, T... held) {
+inline void Unk_Hold(Unk_Callable* self,
+                     void* call,
+                     void* dispose,
+                     void* copy,
+                     void* move,
+                     T... held) {
     self->~Unk_Callable();
     new (self->field_20) Unk_Holds<T...>{held...};
     self->field_0 = reinterpret_cast<u64>(call);
@@ -204,7 +213,11 @@ void Unk_63e190(void*) __attribute__((visibility("hidden")));
 void Unk_63e2f0_update() __attribute__((visibility("hidden")));
 void Unk_63e300_set(const Unk_63e300*, Unk_63e300_arg1*) __attribute__((visibility("hidden")));
 void Unk_63e310_set(const Unk_63e310*, Unk_63e310_arg1*) __attribute__((visibility("hidden")));
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 extern Unk_24ba728_Data_0* Unk_24ba728;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -252,6 +265,8 @@ Unk_239e3c0::Unk_239e3c0(void* a0) : Unk_239e3c0_Base() {
     }
     field_b8 = Unk_Deleter<Unk_639f90_Arg1*>{p1_, 0x8b0, 0x10};
     field_b0->field_8 = this;
-    Unk_Hold(&field_f0, reinterpret_cast<void*>(&Unk_63e190), reinterpret_cast<void*>(&Unk_63e2f0_update), reinterpret_cast<void*>(&Unk_63e300_set), reinterpret_cast<void*>(&Unk_63e310_set), this);
+    Unk_Hold(&field_f0, reinterpret_cast<void*>(&Unk_63e190),
+             reinterpret_cast<void*>(&Unk_63e2f0_update), reinterpret_cast<void*>(&Unk_63e300_set),
+             reinterpret_cast<void*>(&Unk_63e310_set), this);
     Unk_24ba728->field_85b0->Unk_239aab0::vf6(static_cast<Unk_5edec0*>(p0));
 }

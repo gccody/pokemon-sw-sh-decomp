@@ -1,11 +1,11 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <nn/util.h>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_24ba5a8_Data_0_60_48 {
     virtual void vf0();

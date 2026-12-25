@@ -42,7 +42,9 @@ void Unk_884120(void* a0, u8 a1) {
     }
     u64 v1 = 0;
     for (;;) {
-        if (Unk_884240(a0, r2, Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<u8*>(&l0)[v1]))) {
+        if (Unk_884240(a0, r2,
+                       Unk_8196d0(static_cast<const Unk_819600_Self*>(a0),
+                                  reinterpret_cast<u8*>(&l0)[v1]))) {
             break;
         }
         if (v1 + 1 >= static_cast<u8>(static_cast<u64>(r1))) {

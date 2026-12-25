@@ -27,7 +27,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -127,9 +128,9 @@ struct Unk_23f5318 {
 };
 struct Unk_23f41d0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_1436c40_Self_68;
 struct Unk_1436c40_Self_78;
@@ -222,7 +223,8 @@ Unk_1435c00_Return Unk_1435c00(void* a0) {
     l0.field_8 = "common/btl_team.dat";
     l0.field_10 = 0x13;
     l0.field_18 = nullptr;
-    new (&l1) Unk_1435c00_Local28(Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p4), *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa));
+    new (&l1) Unk_1435c00_Local28(Unk_e7ea90(static_cast<Unk_e7ea90_Self*>(p4),
+                                             *reinterpret_cast<Unk_5cfaf0_Name*>(&l0), 0xa));
     Unk_1435c00_Return_0* p5 = l1.field_0->field_60;
     result.field_0 = p5;
     if (p5 != nullptr) {
@@ -265,7 +267,8 @@ u8 Unk_1436c40(void* a0) {
                 p1 = self->field_68;
                 if (p1 != nullptr) {
                     p2 = p1->field_60;
-                    if (p2 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p2->vf0()), Unk_243ab18::Unk_GetType())) {
+                    if (p2 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p2->vf0()),
+                                                     Unk_243ab18::Unk_GetType())) {
                         p3 = nullptr;
                     } else {
                         p3 = reinterpret_cast<Unk_1436c40_S0*>(reinterpret_cast<u64>(p2) - 0x50);
@@ -278,7 +281,8 @@ u8 Unk_1436c40(void* a0) {
                 if (!p3->field_60->vf10()) {
                     if (r0 != nullptr) {
                         p4 = r0->field_18;
-                        if (p4 != nullptr && Unk_7847d0_getField88(static_cast<const Unk_7847d0*>(p4)) != 0) {
+                        if (p4 != nullptr &&
+                            Unk_7847d0_getField88(static_cast<const Unk_7847d0*>(p4)) != 0) {
                             goto label0;
                         }
                     }
@@ -287,7 +291,7 @@ u8 Unk_1436c40(void* a0) {
                     Unk_1502120(p5->Unk_5cfad0());
                     return self->field_90;
                 }
-                label0:;
+            label0:;
                 v2 = l0;
                 self->field_94 = 2;
                 self->field_98 = v2;

@@ -8,7 +8,8 @@ struct Unk_23ec308;
 struct Unk_c9be80;
 struct Unk_c9be80_arg1;
 struct Unk_d5e430;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -93,12 +94,13 @@ struct Unk_27effc0 {
 };
 struct Unk_23e0920 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27effc0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27effc0::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_cf01b0(void*, void*);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 void Unk_d5d3c0(void*, void*);
 void Unk_c9be80_set(Unk_c9be80*, const Unk_c9be80_arg1*);
 u64 Unk_d5e430_get(const Unk_d5e430*);
@@ -119,7 +121,8 @@ u64 Unk_d59790(void* a0, void* a1) {
     if (p0 != p1) {
         void* p3 = p2->field_a0;
         for (Unk_d59790_Self_208_0** p4 = p0; p4 != p1; ++p4) {
-            Unk_d59790_Self_208_0_50* p6 = reinterpret_cast<Unk_d59790_Self_208_0_50*>(&(*p4)->field_50);
+            Unk_d59790_Self_208_0_50* p6 =
+                reinterpret_cast<Unk_d59790_Self_208_0_50*>(&(*p4)->field_50);
             if (Unk_61a530<Unk_23ec308>(reinterpret_cast<Unk_239a498*>(p6))) {
                 Unk_d5d3c0(reinterpret_cast<void*>(reinterpret_cast<u64>(p6) - 0x50), p3);
                 v0 = true;
@@ -137,10 +140,12 @@ u64 Unk_d59790(void* a0, void* a1) {
     Unk_d59790_Self_208_0** p9 = self->field_210;
     Unk_d59790_Self_208_0** p10 = p8;
     while (p10 != p9) {
-        Unk_d59790_Self_208_0_50* p11 = reinterpret_cast<Unk_d59790_Self_208_0_50*>(&(*p10)->field_50);
+        Unk_d59790_Self_208_0_50* p11 =
+            reinterpret_cast<Unk_d59790_Self_208_0_50*>(&(*p10)->field_50);
         void* r0 = p11->vf0();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23e0920::Unk_GetType())) {
-            Unk_c9be80_set(reinterpret_cast<Unk_c9be80*>(reinterpret_cast<u64>(p11) - 0x50), reinterpret_cast<const Unk_c9be80_arg1*>(p2->field_c0));
+            Unk_c9be80_set(reinterpret_cast<Unk_c9be80*>(reinterpret_cast<u64>(p11) - 0x50),
+                           reinterpret_cast<const Unk_c9be80_arg1*>(p2->field_c0));
             break;
         }
         p10 = p10 + 1;

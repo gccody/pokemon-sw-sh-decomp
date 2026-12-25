@@ -6,11 +6,14 @@
 struct Unk_239a418;
 struct Unk_23c1b18;
 struct Unk_68da40;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -144,14 +147,16 @@ Unk_e4d320_Result* Unk_e4d320(void*);
 // 0x7100e48a40
 void Unk_e48a40(void* a0, u32 a1) {
     Unk_e48a40_Self* self = static_cast<Unk_e48a40_Self*>(a0);
-    Unk_e48a40_S0* p0 = &reinterpret_cast<Unk_ItemsAt<Unk_e48a40_S0, 0x2170>*>(self)->Unk_At(static_cast<s32>(a1));
+    Unk_e48a40_S0* p0 =
+        &reinterpret_cast<Unk_ItemsAt<Unk_e48a40_S0, 0x2170>*>(self)->Unk_At(static_cast<s32>(a1));
     Unk_e48a40_S1* p1 = p0->field_8;
     if (p1 != nullptr) {
         if (p1->field_170 != 0) {
             s64 v0 = static_cast<s64>(static_cast<s32>(a1));
             u32* p2 = &reinterpret_cast<Unk_ItemsAt<u32, 0x25b0>*>(self)->Unk_At(v0);
             if (*p2 == 3) {
-                Unk_e48a40_S2** p3 = &reinterpret_cast<Unk_ItemsAt<Unk_e48a40_S2*, 0x25c0>*>(self)->Unk_At(v0);
+                Unk_e48a40_S2** p3 =
+                    &reinterpret_cast<Unk_ItemsAt<Unk_e48a40_S2*, 0x25c0>*>(self)->Unk_At(v0);
                 Unk_e48a40_S2* p4 = *p3;
                 void* p5 = p0;
                 Unk_e48a40_Local48_0* p7;
@@ -164,7 +169,8 @@ void Unk_e48a40(void* a0, u32 a1) {
                             reinterpret_cast<Unk_e48a40_Local48_0_48*>(&r0->field_48)->vf2();
                         }
                         l0 = r0;
-                        Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p4), *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l0));
+                        Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p4),
+                                   *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l0));
                         Unk_e48a40_Local48_0* p6 = l0;
                         if (p6 != nullptr) {
                             reinterpret_cast<Unk_e48a40_Local48_0_48*>(&p6->field_48)->vf3();
@@ -182,7 +188,8 @@ void Unk_e48a40(void* a0, u32 a1) {
                         reinterpret_cast<Unk_e48a40_Local48_0_48*>(&r1->field_48)->vf2();
                     }
                     l1 = r1;
-                    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p4), *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l1));
+                    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p4),
+                               *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l1));
                     Unk_e48a40_Local48_0* p8 = l1;
                     if (p8 != nullptr) {
                         reinterpret_cast<Unk_e48a40_Local48_0_48*>(&p8->field_48)->vf3();
@@ -200,7 +207,8 @@ void Unk_e48a40(void* a0, u32 a1) {
                         reinterpret_cast<Unk_e48a40_Local48_0_48*>(&r2->field_48)->vf2();
                     }
                     l1 = r2;
-                    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p9), *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l1));
+                    Unk_5d99d0(reinterpret_cast<Unk_239a418*>(p9),
+                               *reinterpret_cast<Unk_239a418_Ref<Unk_23c1b18>*>(&l1));
                     Unk_e48a40_Local48_0* p10 = l1;
                     if (p10 != nullptr) {
                         reinterpret_cast<Unk_e48a40_Local48_0_48*>(&p10->field_48)->vf3();
@@ -286,7 +294,7 @@ bool Unk_e50770(void*, void* a1) {
                 } else {
                     p4 = p6;
                     p5 = p11;
-                    label0:;
+                label0:;
                     p13 = p5;
                     p14 = p5;
                     do {
@@ -382,7 +390,7 @@ bool Unk_e508b0(u64, void* a1) {
                 } else {
                     p4 = p6;
                     p5 = p11;
-                    label0:;
+                label0:;
                     p13 = p5;
                     p14 = p5;
                     do {

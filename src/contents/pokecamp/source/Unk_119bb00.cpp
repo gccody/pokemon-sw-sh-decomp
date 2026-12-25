@@ -56,7 +56,8 @@ void Unk_119c610_set(const Unk_119c610* self, Unk_119c610* value);
 // functions that call it, dispose of it and copy it (made as
 // Unk_11631c0_Bind's, src/unsorted/Unk_11631c0.h).
 inline Unk_23d4470_Callable Unk_241e028_Bind(
-    Unk_241e028* object, Unk_1f2da68_Value (Unk_241e028::*function)(const Unk_23c1b18_Context& context)) {
+    Unk_241e028* object,
+    Unk_1f2da68_Value (Unk_241e028::*function)(const Unk_23c1b18_Context& context)) {
     Unk_23d4470_Callable callable;
     ::new (callable.field_20) Unk_241e028_Bound{object, function};
     callable.field_0 = reinterpret_cast<u64>(&Unk_119c5c0);

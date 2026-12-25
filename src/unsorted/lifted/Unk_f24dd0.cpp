@@ -1,10 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
-#include <new>
 #include <string.h>
+#include <types.h>
+#include <new>
 
 struct Unk_f26880;
 struct Unk_f26880_arg1;
@@ -35,7 +35,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -56,7 +57,10 @@ struct Unk_23d4470_Callable {
     u64 field_18;
     alignas(16) u8 storage[0x60];
 };
-template <u32 N> struct alignas(16) Unk_Block16 { u64 words[N / 8]; };
+template <u32 N>
+struct alignas(16) Unk_Block16 {
+    u64 words[N / 8];
+};
 template <typename... T>
 struct Unk_Captures {};
 template <typename A>
@@ -81,7 +85,9 @@ struct Unk_Captures<A, B, C, D> {
     C c;
     D d;
 };
-struct Unk_Vector { float32x4_t value; };
+struct Unk_Vector {
+    float32x4_t value;
+};
 struct Unk_f24dd0_Self;
 struct alignas(16) Unk_f24dd0_Local130 {
     float32x4_t field_0;
@@ -110,7 +116,8 @@ struct Unk_f24dd0_Self {
     Unk_f24dd0_Self_618* field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f24dd0_Self, field_618, 0x618);
-void Unk_f26880_set(const Unk_f26880*, const Unk_f26880_arg1*) __attribute__((visibility("hidden")));
+void Unk_f26880_set(const Unk_f26880*, const Unk_f26880_arg1*)
+    __attribute__((visibility("hidden")));
 void Unk_f26890_update() __attribute__((visibility("hidden")));
 void Unk_f268a0_set(const Unk_f268a0*, Unk_f268a0_arg1*) __attribute__((visibility("hidden")));
 void Unk_f268b0_set(const Unk_f268b0*, Unk_f268b0_arg1*) __attribute__((visibility("hidden")));
@@ -119,13 +126,15 @@ void Unk_f268b0_set(const Unk_f268b0*, Unk_f268b0_arg1*) __attribute__((visibili
 void Unk_f24dd0(void* a0, bool a1) {
     Unk_f24dd0_Self* self = static_cast<Unk_f24dd0_Self*>(a0);
     Unk_f24dd0_Self_618* p0 = self->field_618;
-    Unk_23d4470_Callable l0(&Unk_f26880_set, &Unk_f26890_update, &Unk_f268a0_set, &Unk_f268b0_set, Unk_Captures<Unk_f24dd0_Self*>{self});
+    Unk_23d4470_Callable l0(&Unk_f26880_set, &Unk_f26890_update, &Unk_f268a0_set, &Unk_f268b0_set,
+                            Unk_Captures<Unk_f24dd0_Self*>{self});
     Unk_f24dd0_Local130 l1;
     memset(&l1, 0, 0x20);
     if (a1) {
         void* p1 = &l1.field_20;
         l1.field_20 = self;
-        reinterpret_cast<Unk_Vector&>(*reinterpret_cast<float32x4_t*>(reinterpret_cast<u8*>(&l1) + 0x10)) = reinterpret_cast<Unk_Vector&>(l0.field_10);
+        reinterpret_cast<Unk_Vector&>(*reinterpret_cast<float32x4_t*>(
+            reinterpret_cast<u8*>(&l1) + 0x10)) = reinterpret_cast<Unk_Vector&>(l0.field_10);
         reinterpret_cast<Unk_Vector&>(l1.field_0) = reinterpret_cast<Unk_Vector&>(l0.field_0);
         u64 v0 = p0->field_b8;
         if (v0 != 0) {
@@ -136,7 +145,8 @@ void Unk_f24dd0(void* a0, bool a1) {
         u64 v1 = l1.field_10;
         if (v1 != 0) {
             reinterpret_cast<void (*)(void*, void*)>(v1)(p1, p0->field_d0);
-            *reinterpret_cast<Unk_Block16<0x20>*>(p0->field_b0) = *reinterpret_cast<Unk_Block16<0x20>*>(&l1);
+            *reinterpret_cast<Unk_Block16<0x20>*>(p0->field_b0) =
+                *reinterpret_cast<Unk_Block16<0x20>*>(&l1);
         }
         u64 v2 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l1) + 0x8);
         if (v2 != 0) {

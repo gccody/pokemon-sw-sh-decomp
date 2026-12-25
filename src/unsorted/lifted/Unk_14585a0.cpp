@@ -3,7 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -82,50 +83,52 @@ void Unk_14585a0(void* a0, u32 a1) {
     Unk_eb75e0(reinterpret_cast<u64>(self->field_18));
     u64 v0;
     switch (a1) {
-    case 1:
-    case 6:
-        Unk_1458730(self);
-        return;
-    case 5:
-    case 8:
-        Unk_1458fb0(self);
-        return;
-    case 7:
-    case 0xc:
-        Unk_14590c0(self);
-        return;
-    case 0xa:
-    case 0xd: {
-        v0 = 0x9ef0fcdde3c8ba31;
-        Unk_14585a0_Local40 l0;
-        l0.field_0 = v0;
-        l0.field_8 = 1;
-        Unk_67d450(static_cast<Unk_239a418*>(self->field_20), reinterpret_cast<u64*>(&l0), self->field_38);
-        self->field_18->Unk_eb7570(0, l0.field_8, Unk_239a418_Ref<Unk_239a418>(self->field_38));
-        break;
-    }
-    case 2:
-        Unk_14588a0(self);
-        return;
-    case 3:
-        Unk_1458ab0(self);
-        return;
-    case 4:
-        Unk_1458c50(self);
-        return;
-    case 9: {
-        v0 = 0x9ef0f7dde3c8b1b2;
-        Unk_14585a0_Local40 l0;
-        l0.field_0 = v0;
-        l0.field_8 = 1;
-        Unk_67d450(static_cast<Unk_239a418*>(self->field_20), reinterpret_cast<u64*>(&l0), self->field_38);
-        self->field_18->Unk_eb7570(0, l0.field_8, Unk_239a418_Ref<Unk_239a418>(self->field_38));
-        break;
-    }
-    default:
-        return;
-    case 0xb:
-        Unk_1459230(self);
-        return;
+        case 1:
+        case 6:
+            Unk_1458730(self);
+            return;
+        case 5:
+        case 8:
+            Unk_1458fb0(self);
+            return;
+        case 7:
+        case 0xc:
+            Unk_14590c0(self);
+            return;
+        case 0xa:
+        case 0xd: {
+            v0 = 0x9ef0fcdde3c8ba31;
+            Unk_14585a0_Local40 l0;
+            l0.field_0 = v0;
+            l0.field_8 = 1;
+            Unk_67d450(static_cast<Unk_239a418*>(self->field_20), reinterpret_cast<u64*>(&l0),
+                       self->field_38);
+            self->field_18->Unk_eb7570(0, l0.field_8, Unk_239a418_Ref<Unk_239a418>(self->field_38));
+            break;
+        }
+        case 2:
+            Unk_14588a0(self);
+            return;
+        case 3:
+            Unk_1458ab0(self);
+            return;
+        case 4:
+            Unk_1458c50(self);
+            return;
+        case 9: {
+            v0 = 0x9ef0f7dde3c8b1b2;
+            Unk_14585a0_Local40 l0;
+            l0.field_0 = v0;
+            l0.field_8 = 1;
+            Unk_67d450(static_cast<Unk_239a418*>(self->field_20), reinterpret_cast<u64*>(&l0),
+                       self->field_38);
+            self->field_18->Unk_eb7570(0, l0.field_8, Unk_239a418_Ref<Unk_239a418>(self->field_38));
+            break;
+        }
+        default:
+            return;
+        case 0xb:
+            Unk_1459230(self);
+            return;
     }
 }

@@ -37,7 +37,8 @@ struct Unk_23d4470_Callable {
             field_0 = 0;
             destroy(storage);
         }
-        if (void (*copy)(const void*, void*) = reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
+        if (void (*copy)(const void*, void*) =
+                reinterpret_cast<void (*)(const void*, void*)>(other.field_10)) {
             copy(other.storage, storage);
             *reinterpret_cast<Functions*>(this) = *reinterpret_cast<const Functions*>(&other);
         }
@@ -132,7 +133,10 @@ bool Unk_1516860(void* a0) {
     void* p3;
     if (v0 != 3) {
         if (v0 == 0) {
-            Unk_ff7520(self->field_88, Unk_Temporary(Unk_23d4470_Callable(&Unk_1516eb0, &Unk_1516ee0_update, &Unk_1516ef0_set, &Unk_1516f00_set, Unk_Captures<Unk_1516860_Self*>{self})));
+            Unk_ff7520(self->field_88,
+                       Unk_Temporary(Unk_23d4470_Callable(&Unk_1516eb0, &Unk_1516ee0_update,
+                                                          &Unk_1516ef0_set, &Unk_1516f00_set,
+                                                          Unk_Captures<Unk_1516860_Self*>{self})));
             self->field_90 = 1;
             return false;
         }
@@ -143,7 +147,8 @@ bool Unk_1516860(void* a0) {
         void* p2;
         if (p0 != nullptr) {
             Unk_1516860_Self_68_60* p1 = p0->field_60;
-            if (p1 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()), Unk_24471b8::Unk_GetType())) {
+            if (p1 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p1->vf0()),
+                                             Unk_24471b8::Unk_GetType())) {
                 p2 = nullptr;
             } else {
                 p2 = reinterpret_cast<void*>(reinterpret_cast<u64>(p1) - 0x50);
@@ -160,7 +165,8 @@ bool Unk_1516860(void* a0) {
         void* p6;
         if (p4 != nullptr) {
             Unk_1516860_Self_68_60* p5 = p4->field_60;
-            if (p5 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p5->vf0()), Unk_24471b8::Unk_GetType())) {
+            if (p5 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p5->vf0()),
+                                             Unk_24471b8::Unk_GetType())) {
                 p6 = nullptr;
             } else {
                 p6 = reinterpret_cast<void*>(reinterpret_cast<u64>(p5) - 0x50);

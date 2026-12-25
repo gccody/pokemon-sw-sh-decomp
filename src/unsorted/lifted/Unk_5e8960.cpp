@@ -3,8 +3,16 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-namespace nn { namespace fs { struct FileHandle; } }
-namespace nn { namespace fs { struct WriteOption; } }
+namespace nn {
+namespace fs {
+struct FileHandle;
+}
+}  // namespace nn
+namespace nn {
+namespace fs {
+struct WriteOption;
+}
+}  // namespace nn
 struct Unk_5e8960_Self_8;
 struct Unk_5e8960_Self {
     u64 _0[0x1];
@@ -36,7 +44,11 @@ struct nn::fs::FileHandle {
 };
 PKMN_OFFSET_ASSERT(nn::fs::FileHandle, field_0, 0x0);
 extern "C" void* memset(void*, int, unsigned long);
-namespace nn { namespace fs { u32 WriteFile(nn::fs::FileHandle, s64, const void*, u64, const nn::fs::WriteOption&); }}
+namespace nn {
+namespace fs {
+u32 WriteFile(nn::fs::FileHandle, s64, const void*, u64, const nn::fs::WriteOption&);
+}
+}  // namespace nn
 
 // 0x71005e8960
 void Unk_5e8960(void* a0, u64 a1, u32 a2) {
@@ -45,28 +57,28 @@ void Unk_5e8960(void* a0, u64 a1, u32 a2) {
     s64 v1;
     s64 v2;
     switch (a2) {
-    case 0: {
-        v1 = a1;
-        self->field_a0 = v1;
-        v2 = v1;
-        break;
-    }
-    case 1: {
-        v1 = v0 + a1;
-        self->field_a0 = v1;
-        v2 = v1;
-        break;
-    }
-    case 2: {
-        v1 = self->field_98 + a1;
-        self->field_a0 = v1;
-        v2 = v1;
-        break;
-    }
-    default: {
-        v2 = v0;
-        break;
-    }
+        case 0: {
+            v1 = a1;
+            self->field_a0 = v1;
+            v2 = v1;
+            break;
+        }
+        case 1: {
+            v1 = v0 + a1;
+            self->field_a0 = v1;
+            v2 = v1;
+            break;
+        }
+        case 2: {
+            v1 = self->field_98 + a1;
+            self->field_a0 = v1;
+            v2 = v1;
+            break;
+        }
+        default: {
+            v2 = v0;
+            break;
+        }
     }
     u8 v3 = self->field_a8;
     s64 v4 = self->field_98;
@@ -80,7 +92,8 @@ void Unk_5e8960(void* a0, u64 a1, u32 a2) {
         self->field_a0 = v0;
         Unk_5e8960_Local38 l0;
         l0.field_0 = 0;
-        if (nn::fs::WriteFile(nn::fs::FileHandle{self->field_90}, v0, static_cast<const void*>(r0), v2 - v4, *reinterpret_cast<nn::fs::WriteOption*>(&l0)) == 0) {
+        if (nn::fs::WriteFile(nn::fs::FileHandle{self->field_90}, v0, static_cast<const void*>(r0),
+                              v2 - v4, *reinterpret_cast<nn::fs::WriteOption*>(&l0)) == 0) {
             s64 v5 = self->field_a0 + (v2 - v4);
             if (self->field_a8 != 0) {
                 self->field_a0 = v5;

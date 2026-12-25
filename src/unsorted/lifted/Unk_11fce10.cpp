@@ -1,8 +1,8 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 
 struct Unk_241b710_Self;
 struct Unk_239a418_Type {
@@ -107,7 +107,7 @@ void Unk_11fce10(void* a0) {
         p1 = p0->field_60;
         if (p1 == nullptr) {
             v0 = false;
-            label0:;
+        label0:;
             if (!v0) {
                 p2 = nullptr;
             } else {
@@ -133,7 +133,7 @@ void Unk_11fce10(void* a0) {
             } else {
                 memcpy(&l0, static_cast<const void*>(Unk_ed32d0(nullptr)), 0x2c0);
                 if (self->field_110 != 0) {
-                    label1:;
+                label1:;
                     l0.field_94 = 1;
                     l0.field_98 = 0x41380000;
                     l0.field_9c = vgetq_lane_f32(v7, 0) + 0.0f;

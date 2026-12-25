@@ -1,16 +1,26 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -48,9 +58,13 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_abe1e0_Self_18;
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_length_error() const;
     void* field_0;
     void* field_8;
@@ -99,7 +113,11 @@ PKMN_OFFSET_ASSERT(Unk_abe1e0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_abe1e0_Arg1, field_8, 0x8);
 extern u32 Unk_2771620;
 extern "C" void* memcpy(void*, const void*, unsigned long);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -141,7 +159,8 @@ void Unk_abe1e0(void* a0, void* a1, void* a2) {
     }
     static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0 = r0;
     static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = r0;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_10 = static_cast<Unk_Stride<0x850>*>(r0) + v1;
+    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_10 =
+        static_cast<Unk_Stride<0x850>*>(r0) + v1;
     void* p3 = p1_->field_0;
     void* p4 = p1_->field_8;
     if (p3 == p4) {
@@ -156,7 +175,8 @@ void Unk_abe1e0(void* a0, void* a1, void* a2) {
         }
         void* p7 = static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8;
         void* p8 = static_cast<u8*>(p6) + 0x850;
-        static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = static_cast<u8*>(p7) + 0x850;
+        static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 =
+            static_cast<u8*>(p7) + 0x850;
         p5 = static_cast<u8*>(p7) + 0x850;
         p6 = p8;
     } while (p4 != p6);

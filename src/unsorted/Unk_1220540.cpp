@@ -73,8 +73,9 @@ void Unk_12206b0(const Unk_1220540_Bound* bound, Unk_1220540_Ref<Unk_239a418>** 
     **out = bound->ref;
 }
 
-// The callable: four functions, then the storage they work on. Its functions are cleared as one value: with
-// Unk_23d4470_Callable's four stores the storage's address is computed again for the manager's call.
+// The callable: four functions, then the storage they work on. Its functions are cleared as one
+// value: with Unk_23d4470_Callable's four stores the storage's address is computed again for the
+// manager's call.
 class Unk_1220540_Callable {
 public:
     struct Unk_Functions {

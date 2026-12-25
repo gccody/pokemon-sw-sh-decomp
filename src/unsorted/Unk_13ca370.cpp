@@ -47,14 +47,16 @@ f32 Unk_b974f0(void*, void*, u32);
 f32 Unk_13ca370(void* a0, void* a1) {
     void** self = static_cast<void**>(a0);
     void** p1_ = static_cast<void**>(a1);
-    u32 count = Unk_b97320(Unk_ByValue(Unk_239a418_Ref<void>(*self)), Unk_ByValue(Unk_239a418_Ref<void>(*p1_)));
+    u32 count = Unk_b97320(Unk_ByValue(Unk_239a418_Ref<void>(*self)),
+                           Unk_ByValue(Unk_239a418_Ref<void>(*p1_)));
     f32 best = 0.0f;
     for (u32 i = 0; i < count; ++i) {
-        f32 value = Unk_b974f0(Unk_ByValue(Unk_239a418_Ref<void>(*self)), Unk_ByValue(Unk_239a418_Ref<void>(*p1_)), i);
+        f32 value = Unk_b974f0(Unk_ByValue(Unk_239a418_Ref<void>(*self)),
+                               Unk_ByValue(Unk_239a418_Ref<void>(*p1_)), i);
         if (i == 0)
- best = value;
- else if (value < best)
- best = value;
+            best = value;
+        else if (value < best)
+            best = value;
     }
     return best;
 }

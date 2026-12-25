@@ -77,7 +77,8 @@ void Unk_86f8e0(void* a0, u8 a1) {
                 l2.field_4 = r2;
                 l2.field_26 = 1;
                 l2.field_8 = a1;
-                Unk_819c80(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const void*>(&l2));
+                Unk_819c80(static_cast<const Unk_819600_Self*>(a0),
+                           reinterpret_cast<const void*>(&l2));
             }
             Unk_819640_call(static_cast<const Unk_819640*>(a0), 0x59, 0);
             Unk_819640_call(static_cast<const Unk_819640*>(a0), 0x78, 1);
@@ -104,32 +105,32 @@ void Unk_878ca0(void* a0, u8 a1) {
     u8 v4;
     u8 r2 = Unk_8197a0_call(static_cast<const Unk_8197a0*>(a0), static_cast<u8>(r1));
     switch (Unk_8196a0_call(static_cast<const Unk_8196a0*>(a0), 1)) {
-    case 1: {
-        v0 = 0xb;
-        v1 = r0;
-        v2 = 0x10;
-        v3 = 0xb9;
-        v4 = a1;
-        break;
-    }
-    case 2: {
-        v0 = 0xc;
-        v1 = r2;
-        v2 = 0x11;
-        v3 = 0xbd;
-        v4 = r1;
-        break;
-    }
-    case 3: {
-        v0 = 0xd;
-        v1 = r2;
-        v2 = 0x12;
-        v3 = 0xc1;
-        v4 = r1;
-        break;
-    }
-    default:
-        return;
+        case 1: {
+            v0 = 0xb;
+            v1 = r0;
+            v2 = 0x10;
+            v3 = 0xb9;
+            v4 = a1;
+            break;
+        }
+        case 2: {
+            v0 = 0xc;
+            v1 = r2;
+            v2 = 0x11;
+            v3 = 0xbd;
+            v4 = r1;
+            break;
+        }
+        case 3: {
+            v0 = 0xd;
+            v1 = r2;
+            v2 = 0x12;
+            v3 = 0xc1;
+            v4 = r1;
+            break;
+        }
+        default:
+            return;
     }
     {
         Unk_82fa10_Arg l0;

@@ -5,7 +5,8 @@
 
 struct Unk_23f4660;
 struct Unk_23f4760;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -78,11 +79,17 @@ void Unk_1272a50(void* a0) {
         Unk_e836a0(p0, *(p1 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p1->field_60)));
     }
     {
-        Unk_239a418_Ref<Unk_1272a50_Local28_0> l1 = Unk_12729d0(&Unk_2428c78, self->field_5d0 != 0x4f0 ? static_cast<void*>(&Unk_2428de0) : static_cast<void*>(&Unk_2428dc8));
+        Unk_239a418_Ref<Unk_1272a50_Local28_0> l1 =
+            Unk_12729d0(&Unk_2428c78, self->field_5d0 != 0x4f0 ? static_cast<void*>(&Unk_2428de0)
+                                                               : static_cast<void*>(&Unk_2428dc8));
         Unk_1272a50_Local28_0* p2 = l1.m_ptr;
         Unk_e836a0(p0, *(p2 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p2->field_60)));
     }
-    Unk_239a418_Ref<Unk_1272a50_Local28_0> l2 = Unk_12729d0(&Unk_2428c78, self->field_5d0 != 0x4f0 ? static_cast<void*>(&Unk_2428e10) : static_cast<void*>(&Unk_2428df8));
+    Unk_239a418_Ref<Unk_1272a50_Local28_0> l2 =
+        Unk_12729d0(&Unk_2428c78, self->field_5d0 != 0x4f0 ? static_cast<void*>(&Unk_2428e10)
+                                                           : static_cast<void*>(&Unk_2428df8));
     Unk_1272a50_Local28_0* p3 = l2.m_ptr;
-    Unk_e837c0(static_cast<Unk_23f4760*>(p0), static_cast<const char*>(*(p3 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p3->field_60))));
+    Unk_e837c0(static_cast<Unk_23f4760*>(p0),
+               static_cast<const char*>(
+                   *(p3 == nullptr ? &Unk_236d888 : reinterpret_cast<void**>(p3->field_60))));
 }

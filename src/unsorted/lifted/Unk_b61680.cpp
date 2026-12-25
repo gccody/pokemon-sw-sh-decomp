@@ -181,7 +181,7 @@ bool Unk_b67c30(void*, void* a1) {
         } else {
             v0 = true;
         }
-        label0:;
+    label0:;
         if (v0) {
             p4 = (*p1_)->field_60;
             r3 = p4->vf0();
@@ -199,7 +199,8 @@ bool Unk_b67c30(void*, void* a1) {
                 reinterpret_cast<Unk_b67c30_Local40_0_48*>(&p7->field_48)->vf2();
                 if (__atomic_load_n(&p7->field_54, __ATOMIC_ACQUIRE) != 0) {
                     l1 = p7;
-                    r5 = Unk_b659b0(reinterpret_cast<Unk_b67c30_Local40_0_48*>(&p7->field_48)->vf2(), &l1);
+                    r5 = Unk_b659b0(
+                        reinterpret_cast<Unk_b67c30_Local40_0_48*>(&p7->field_48)->vf2(), &l1);
                     reinterpret_cast<Unk_b67c30_Local40_0_48*>(&p7->field_48)->vf3();
                     l1 = nullptr;
                     v1 = r5;

@@ -9,15 +9,20 @@ struct Unk_9747e0_Arg1;
 struct Unk_9747e0_Arg2_0;
 struct Unk_9747e0_Self;
 struct Unk_cfa610_Model;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
     for (; *name != '\0'; ++name)
         hash = (hash ^ static_cast<u8>(*name)) * 0x100000001b3;
     return hash;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_974da0_Arg2_0;
-template <> struct Unk_239a418_Ref<Unk_23c4ef0_Poke> {
+template <>
+struct Unk_239a418_Ref<Unk_23c4ef0_Poke> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     ~Unk_239a418_Ref();
@@ -94,14 +99,35 @@ struct Unk_974da0_Local90_0_350 {
     void* field_1b8;
 };
 PKMN_OFFSET_ASSERT(Unk_974da0_Local90_0_350, field_1b8, 0x1b8);
-void Unk_9747e0(Unk_9747e0_Self*, Unk_9747e0_Arg1*, Unk_9747e0_Arg2_0**, bool, bool, bool, f32, f32);
+void Unk_9747e0(Unk_9747e0_Self*,
+                Unk_9747e0_Arg1*,
+                Unk_9747e0_Arg2_0**,
+                bool,
+                bool,
+                bool,
+                f32,
+                f32);
 extern "C" unsigned long strlen(const char*);
 Unk_974da0_Local90 Unk_97cd20(void*);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 s32 Unk_612ef0(const Unk_cfa610_Model*, const Unk_5cfaf0_Name&);
 
 // 0x7100974da0
-void Unk_974da0(Unk_23c4ef0_Poke* a0, void* a1, Unk_239a418_Ref<Unk_23c4ef0_Poke> a2, const char* a3, bool a4, bool a5, bool a6, f32 a7, f32 a8) {
+void Unk_974da0(Unk_23c4ef0_Poke* a0,
+                void* a1,
+                Unk_239a418_Ref<Unk_23c4ef0_Poke> a2,
+                const char* a3,
+                bool a4,
+                bool a5,
+                bool a6,
+                f32 a7,
+                f32 a8) {
     Unk_974da0_Self* self = reinterpret_cast<Unk_974da0_Self*>(a0);
     Unk_974da0_Arg2_0* p0 = a2.m_ptr;
     Unk_974da0_Arg2_0* l0;
@@ -109,7 +135,8 @@ void Unk_974da0(Unk_23c4ef0_Poke* a0, void* a1, Unk_239a418_Ref<Unk_23c4ef0_Poke
     if (p0 != nullptr) {
         reinterpret_cast<Unk_974da0_Arg2_0_48*>(&p0->field_48)->vf2();
     }
-    Unk_9747e0(reinterpret_cast<Unk_9747e0_Self*>(self), static_cast<Unk_9747e0_Arg1*>(a1), reinterpret_cast<Unk_9747e0_Arg2_0**>(&l0), a4, a5, a6, a7, a8);
+    Unk_9747e0(reinterpret_cast<Unk_9747e0_Self*>(self), static_cast<Unk_9747e0_Arg1*>(a1),
+               reinterpret_cast<Unk_9747e0_Arg2_0**>(&l0), a4, a5, a6, a7, a8);
     if (p0 != nullptr) {
         reinterpret_cast<Unk_974da0_Arg2_0_48*>(&p0->field_48)->vf3();
         l0 = nullptr;
@@ -131,7 +158,8 @@ void Unk_974da0(Unk_23c4ef0_Poke* a0, void* a1, Unk_239a418_Ref<Unk_23c4ef0_Poke
     if (p2 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    s32 r1 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(p2), *reinterpret_cast<Unk_5cfaf0_Name*>(&l1));
+    s32 r1 = Unk_612ef0(reinterpret_cast<const Unk_cfa610_Model*>(p2),
+                        *reinterpret_cast<Unk_5cfaf0_Name*>(&l1));
     void* p3;
     if (r1 >= 0) {
         p3 = static_cast<Unk_Stride<0x130>*>(p2->field_1b8) + r1;

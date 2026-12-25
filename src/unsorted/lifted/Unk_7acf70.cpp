@@ -101,81 +101,81 @@ void Unk_7acf70(void* a0, bool a1) {
     Unk_7acf70_Local38_0* p8;
     Unk_7acf70_Local38_0* p9;
     Unk_7acf70_Local38_0* p10;
-    label0:;
+label0:;
     p0 = self->field_68->field_60;
     r0 = p0->vf0();
     r1 = Unk_23a8358::Unk_GetType();
     p1 = r0;
     for (;;) {
-        label1:;
+    label1:;
         if (p1 == r1) {
             break;
         }
-        label2:;
+    label2:;
         p2 = p1->field_0;
         p1 = p2;
     }
-    label3:;
+label3:;
     p3 = p0->field_48;
     v0 = reinterpret_cast<u64>(p0) - 0x50;
     r2 = Unk_762930_call(static_cast<const Unk_762930*>(p3->field_10->vf10(p3->field_1c)));
     self->field_9c = r2;
     switch (r2) {
-    case 0x320: {
+        case 0x320: {
         label4:;
-        {
-            Unk_7acf70_Local38 l0 = Unk_7a79d0(v0, 2);
-            p4 = l0.field_0;
-        }
-        v1 = 3;
-        p5 = p4;
+            {
+                Unk_7acf70_Local38 l0 = Unk_7a79d0(v0, 2);
+                p4 = l0.field_0;
+            }
+            v1 = 3;
+            p5 = p4;
         label5:;
-        {
-            Unk_7acf70_Local38 l1 = Unk_7a79d0(v0, v1);
-            p6 = l1.field_0;
+            {
+                Unk_7acf70_Local38 l1 = Unk_7a79d0(v0, v1);
+                p6 = l1.field_0;
+            }
+            p7 = p5;
+            p8 = p6;
+            break;
         }
-        p7 = p5;
-        p8 = p6;
-        break;
-    }
-    case 0x286: {
+        case 0x286: {
         label6:;
-        {
-            Unk_7acf70_Local38 l2 = Unk_7a79d0(v0, 0);
-            p9 = l2.field_0;
+            {
+                Unk_7acf70_Local38 l2 = Unk_7a79d0(v0, 0);
+                p9 = l2.field_0;
+            }
+            v1 = 1;
+            p5 = p9;
+            Unk_7acf70_Local38 l3 = Unk_7a79d0(v0, v1);
+            p10 = l3.field_0;
+            p7 = p5;
+            p8 = p10;
+            break;
         }
-        v1 = 1;
-        p5 = p9;
-        Unk_7acf70_Local38 l3 = Unk_7a79d0(v0, v1);
-        p10 = l3.field_0;
-        p7 = p5;
-        p8 = p10;
-        break;
-    }
-    default: {
+        default: {
         label7:;
-        p7 = nullptr;
-        p8 = nullptr;
-        break;
+            p7 = nullptr;
+            p8 = nullptr;
+            break;
+        }
     }
-    }
-    label8:;
+label8:;
     Unk_14d56d0(p7, Unk_7a2ac0(self->field_88, static_cast<u8>(p3->field_1c)));
     if (a1) {
-        label9:;
+    label9:;
         Unk_14d56d0(p8, Unk_7a2ac0(self->field_88, static_cast<u8>(p3->field_20)));
     }
-    label10:;
+label10:;
     if (p8 != nullptr) {
-        label11:;
+    label11:;
         reinterpret_cast<Unk_7acf70_Local38_0_48*>(&p8->field_48)->vf3();
     }
-    label12:;
+label12:;
     if (p7 != nullptr) {
-        label13:;
+    label13:;
         reinterpret_cast<Unk_7acf70_Local38_0_48*>(&p7->field_48)->vf3();
-        label14:;
+    label14:;
         return;
     }
-    label15:;
+label15:;
 }

@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -160,7 +161,13 @@ PKMN_OFFSET_ASSERT(Unk_f3eb60_Self_760_b0, field_48, 0x48);
 struct Unk_23fd658 {
     static Unk_239a418_Type* Unk_GetType();
 };
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 u32 Unk_fe5e20(void*);
 void Unk_fe55a0(void*, u32);
 void Unk_fe3e70(void*);
@@ -216,7 +223,9 @@ bool Unk_f3eb60(void* a0) {
     }
     if (self->field_2c0 != 0) {
         self->field_760->field_20 = 6;
-        Unk_239a418_Ref<Unk_f3eb60_Self_760_b0> p5(reinterpret_cast<const Unk_239a418_Ref<Unk_f3eb60_Self_760_b0>&>(self->field_760->field_b0));
+        Unk_239a418_Ref<Unk_f3eb60_Self_760_b0> p5(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_f3eb60_Self_760_b0>&>(
+                self->field_760->field_b0));
         if (p5.m_ptr != nullptr) {
             u32 r1 = Unk_fe5e20(p5.m_ptr);
             if (r1 != 7 && r1 != 8) {

@@ -1,11 +1,10 @@
 // Scope: common
-#include <types.h>
-#include "gflib3/Unk_790260.h"
-#include "gflib3/Unk_New.h"
 #include <nn/os.h>
 #include <string.h>
 #include <types.h>
 #include <utility>
+#include "gflib3/Unk_790260.h"
+#include "gflib3/Unk_New.h"
 class alignas(16) Unk_242cae8 : public Unk_23f4660 {
 public:
     template <typename... Args>
@@ -37,10 +36,12 @@ inline Unk_239a418_Ref<T> Unk_790260_Make(Unk_239a418_Allocator* allocator, Args
 
 // 0x71012baf50
 template <>
-Unk_239a418_Ref<Unk_242cae8> Unk_790260_Owner::Create<Unk_242cae8>(Unk_Ref parent, const char* name) {
+Unk_239a418_Ref<Unk_242cae8> Unk_790260_Owner::Create<Unk_242cae8>(Unk_Ref parent,
+                                                                   const char* name) {
     if (!parent.m_ptr)
         nn::diag::detail::AbortImpl("", "", "", 0);
-    Unk_239a418_Ref<Unk_242cae8> result = Unk_790260_Make<Unk_242cae8>(field_8, this, name, u64(field_a8));
+    Unk_239a418_Ref<Unk_242cae8> result =
+        Unk_790260_Make<Unk_242cae8>(field_8, this, name, u64(field_a8));
     result.m_ptr->Unk_e7fe20(parent);
     field_78.push_back(Unk_239a418_Ref2<Unk_790490>(
         static_cast<Unk_790490*>(static_cast<Unk_239a418*>(result.m_ptr))));

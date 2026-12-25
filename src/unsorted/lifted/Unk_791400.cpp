@@ -22,7 +22,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -73,59 +74,66 @@ bool Unk_791400(void* a0) {
     bool v3;
     bool r1;
     bool v4;
-    label0:;
+label0:;
     p0 = static_cast<Unk_d0c0_String*>(a0)->field_0;
     if (p0 != nullptr && *p0->field_60 != 0) {
-        label1:;
+    label1:;
         v0 = static_cast<Unk_d0c0_String*>(a0)->field_8;
         if (v0 >= 2) {
-            label2:;
+        label2:;
             static_cast<Unk_d0c0_String*>(a0)->field_8 = v0 - 1;
             v1 = true;
         } else {
-            label3:;
+        label3:;
             if (v0 == 1) {
-                label4:;
+            label4:;
                 if (static_cast<Unk_d0c0_String*>(a0)->field_c != 0) {
-                    label5:;
+                label5:;
                     static_cast<Unk_d0c0_String*>(a0)->field_e = true;
-                    r0 = Unk_793630_call(static_cast<const Unk_793630*>(Unk_27ce848), Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), true, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_791550_set)), reinterpret_cast<u64>(a0));
+                    r0 = Unk_793630_call(
+                        static_cast<const Unk_793630*>(Unk_27ce848),
+                        Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), true,
+                        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_791550_set)),
+                        reinterpret_cast<u64>(a0));
                     v2 = true;
                     v3 = r0;
                 } else {
-                    label6:;
-                    r1 = Unk_793630_call(static_cast<const Unk_793630*>(Unk_27ce848), Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), false, 0, 0);
+                label6:;
+                    r1 = Unk_793630_call(
+                        static_cast<const Unk_793630*>(Unk_27ce848),
+                        Unk_AddressOf(static_cast<Unk_d0c0_String*>(a0)->Unk_5cfaf0()), false, 0,
+                        0);
                     v2 = r1;
                     v3 = true;
                 }
-                label7:;
+            label7:;
                 if (v2) {
-                    label8:;
+                label8:;
                     v4 = v3;
                 } else {
-                    label9:;
+                label9:;
                     v4 = false;
                 }
-                label10:;
+            label10:;
                 if (!v4) {
-                    label11:;
+                label11:;
                     static_cast<Unk_d0c0_String*>(a0)->field_e = false;
                     v1 = false;
                 } else {
-                    label12:;
+                label12:;
                     static_cast<Unk_d0c0_String*>(a0)->field_8 = 0;
                     static_cast<Unk_d0c0_String*>(a0)->field_10 = 0x384;
                     v1 = true;
                 }
             } else {
-                label13:;
+            label13:;
                 v1 = false;
             }
         }
     } else {
-        label14:;
+    label14:;
         v1 = false;
     }
-    label15:;
+label15:;
     return v1;
 }

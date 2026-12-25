@@ -9,8 +9,14 @@ struct Unk_1131790;
 struct Unk_1160ce0;
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -193,20 +199,24 @@ PKMN_OFFSET_ASSERT(Unk_2419ad0, field_128, 0x128);
 PKMN_OFFSET_ASSERT(Unk_2419ad0, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_2419ad0, field_138, 0x138);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23a1be8 {
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_23a1be8, field_48, 0x48);
-template <> struct std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>> {
+template <>
+struct std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>> {
     void reserve(u64);
 };
-template <> struct std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>> {
+template <>
+struct std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>> {
     void reserve(u64);
 };
-template <> struct std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>> {
+template <>
+struct std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>> {
     void reserve(u64);
 };
 struct Unk_1135fd0_Local60 {
@@ -259,9 +269,9 @@ struct Unk_241b640 {
 };
 struct Unk_27ea138 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_241b640::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_241b640::Unk_GetType());
+        return &type;
+    }
 };
 void* Unk_1160ce0_getField80Ptr(Unk_1160ce0*);
 Unk_1160d50_Return Unk_1160d50(Unk_239a418*);
@@ -278,8 +288,12 @@ inline Unk_2419ad0_Base::Unk_2419ad0_Base() : Unk_2399bf0(5) {
 // 0x7101131370
 Unk_2419ad0::Unk_2419ad0() : Unk_2419ad0_Base() {
     field_a0 = nullptr;
-    std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>* p0 = reinterpret_cast<std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>*>(&field_110);
-    std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>>* p1 = reinterpret_cast<std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>>*>(&field_a8);
+    std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>* p0 =
+        reinterpret_cast<std::__1::vector<Unk_1131790, Unk_2771620_Allocator<Unk_1131790>>*>(
+            &field_110);
+    std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>>* p1 =
+        reinterpret_cast<std::__1::vector<Unk_11315f0, Unk_2771620_Allocator<Unk_11315f0>>*>(
+            &field_a8);
     void* p2 = field_8;
     field_a8 = 0;
     field_b0 = 0;
@@ -288,7 +302,9 @@ Unk_2419ad0::Unk_2419ad0() : Unk_2419ad0_Base() {
     field_d0 = 0;
     field_d8 = 0;
     field_c8 = 0;
-    std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>>* p3 = reinterpret_cast<std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>>*>(&field_d8);
+    std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>>* p3 =
+        reinterpret_cast<std::__1::vector<Unk_1131490, Unk_2771620_Allocator<Unk_1131490>>*>(
+            &field_d8);
     field_e0 = 0;
     field_e8 = 0;
     field_f0 = p2;
@@ -301,7 +317,8 @@ Unk_2419ad0::Unk_2419ad0() : Unk_2419ad0_Base() {
     field_128 = p2;
     field_130 = 0;
     field_138 = 0;
-    Unk_Assign(field_a0, Unk_239a418_Ref<Unk_23a1be8>(Unk_New().Create<Unk_23a1be8>(static_cast<Unk_239a418_Allocator*>(p2))));
+    Unk_Assign(field_a0, Unk_239a418_Ref<Unk_23a1be8>(Unk_New().Create<Unk_23a1be8>(
+                             static_cast<Unk_239a418_Allocator*>(p2))));
     p3->reserve(0x40);
     p1->reserve(0x40);
     p0->reserve(0x80);
@@ -317,14 +334,16 @@ void Unk_1135fd0(void* a0) {
             void* r0 = Unk_1160ce0_getField80Ptr(reinterpret_cast<Unk_1160ce0*>(self));
             u64 v1 = 0;
             do {
-                void* p1 = reinterpret_cast<void*>(*reinterpret_cast<u64*>(static_cast<u8*>(r0) + v1));
+                void* p1 =
+                    reinterpret_cast<void*>(*reinterpret_cast<u64*>(static_cast<u8*>(r0) + v1));
                 if (p1 != nullptr) {
                     Unk_1160d50_Return r1 = Unk_1160d50(reinterpret_cast<Unk_239a418*>(self));
                     Unk_1135fd0_Local60 l0;
                     l0.field_0 = r1.field_0;
                     l0.field_8 = r1.field_8;
                     if (Unk_1162d40(p1, &l0)) {
-                        Unk_1135fd0_S0* p2 = reinterpret_cast<Unk_1135fd0_S0*>(*reinterpret_cast<u64*>(static_cast<u8*>(r0) + v1));
+                        Unk_1135fd0_S0* p2 = reinterpret_cast<Unk_1135fd0_S0*>(
+                            *reinterpret_cast<u64*>(static_cast<u8*>(r0) + v1));
                         Unk_1135fd0_S1* p3 = reinterpret_cast<Unk_1135fd0_S1*>(&p2->field_50);
                         void* r2 = p3->vf0();
                         Unk_239a418_Type* p4 = Unk_27ea138::Unk_GetType();
@@ -332,9 +351,11 @@ void Unk_1135fd0(void* a0) {
                             break;
                         }
                         void* p5 = p0->field_8;
-                        Unk_1135fd0_S2* p6 = *reinterpret_cast<Unk_1135fd0_S2**>(reinterpret_cast<u64>(p3) - 0x50);
+                        Unk_1135fd0_S2* p6 =
+                            *reinterpret_cast<Unk_1135fd0_S2**>(reinterpret_cast<u64>(p3) - 0x50);
                         u64 v2 = p6->field_68;
-                        reinterpret_cast<void (*)(u64, void*)>(v2)(reinterpret_cast<u64>(p3) - 0x50, p5);
+                        reinterpret_cast<void (*)(u64, void*)>(v2)(reinterpret_cast<u64>(p3) - 0x50,
+                                                                   p5);
                         break;
                     }
                 }

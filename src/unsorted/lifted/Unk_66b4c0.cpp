@@ -39,7 +39,13 @@ struct Unk_66b4c0_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_66b4c0_Arg1, field_18, 0x18);
 void Unk_66c130(void*);
 extern "C" void* memset(void*, int, unsigned long);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_66b9b0(void*, void*);
 void Unk_6707d0(void*);
@@ -76,7 +82,8 @@ void Unk_239fd60::vf7(const void* a0, u64 a1, const char*) {
     Unk_6707d0(p0);
     Unk_670340(p0);
     Unk_66f690(static_cast<Unk_66efd0*>(p0));
-    Unk_66c2b0(static_cast<Unk_66efd0*>(p0), reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_239fe28), -1);
+    Unk_66c2b0(static_cast<Unk_66efd0*>(p0),
+               reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_239fe28), -1);
     field_258 = p1_;
     field_260 = a1;
     *reinterpret_cast<Unk_239fd60**>(reinterpret_cast<u8*>(this) + 0xe4) = this;

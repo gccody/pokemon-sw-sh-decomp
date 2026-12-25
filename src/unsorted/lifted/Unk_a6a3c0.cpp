@@ -1,15 +1,20 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
-template <typename> struct Unk_239a418_Ref;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -87,10 +92,28 @@ PKMN_OFFSET_ASSERT(Unk_23c37e8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_23c37e8, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23c37e8, field_20, 0x20);
 struct Unk_New {
-    Unk_23c37e8* Unk_a6a3c0(void*, void*, void*, void*, void*, void*, void*, u64, u64, u64, u64, u64, u64, u64, u64);
+    Unk_23c37e8* Unk_a6a3c0(void*,
+                            void*,
+                            void*,
+                            void*,
+                            void*,
+                            void*,
+                            void*,
+                            u64,
+                            u64,
+                            u64,
+                            u64,
+                            u64,
+                            u64,
+                            u64,
+                            u64);
 };
 extern u32 Unk_2771620;
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -108,7 +131,21 @@ struct Unk_2771620_Scope {
 };
 
 // 0x7100a6a3c0
-Unk_23c37e8* Unk_New::Unk_a6a3c0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, u64 a7, u64 a8, u64 a9, u64 a10, u64 a11, u64 a12, u64 a13, u64 a14) {
+Unk_23c37e8* Unk_New::Unk_a6a3c0(void* a0,
+                                 void* a1,
+                                 void* a2,
+                                 void* a3,
+                                 void* a4,
+                                 void* a5,
+                                 void* a6,
+                                 u64 a7,
+                                 u64 a8,
+                                 u64 a9,
+                                 u64 a10,
+                                 u64 a11,
+                                 u64 a12,
+                                 u64 a13,
+                                 u64 a14) {
     Unk_a6a3c0_Arg1* p1_ = static_cast<Unk_a6a3c0_Arg1*>(a0);
     void** p2_ = static_cast<void**>(a1);
     f32* p3_ = static_cast<f32*>(a2);
@@ -137,7 +174,8 @@ Unk_23c37e8* Unk_New::Unk_a6a3c0(void* a0, void* a1, void* a2, void* a3, void* a
             f32 v8 = *reinterpret_cast<f32*>(a10);
             f32 v9 = *reinterpret_cast<f32*>(a11);
             f32 v10 = *reinterpret_cast<f32*>(a12);
-            new (r0) Unk_23c37e8(&l0, v0, v1, v2, v3, v5, v4, *reinterpret_cast<u32*>(a13), *reinterpret_cast<u32*>(a14), v6, v7, v8, v9, v10);
+            new (r0) Unk_23c37e8(&l0, v0, v1, v2, v3, v5, v4, *reinterpret_cast<u32*>(a13),
+                                 *reinterpret_cast<u32*>(a14), v6, v7, v8, v9, v10);
         }
         r0->field_8 = p1_;
         r0->field_10 = r0;

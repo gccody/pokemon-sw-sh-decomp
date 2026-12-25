@@ -1,20 +1,32 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <stdlib.h>
+#include <types.h>
 
 struct Unk_17e9010_Result;
 struct Unk_236d838;
 struct Unk_239a418_Allocator;
 struct Unk_e81410;
-template <typename> struct Unk_239a418_Ref2;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref2;
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -64,7 +76,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -90,7 +103,9 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -114,7 +129,8 @@ struct Unk_e7e890_S0 {
 PKMN_OFFSET_ASSERT(Unk_e7e890_S0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e7e890_S0, field_18, 0x18);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_242f498 {
     u64 _0[0x9];
@@ -168,8 +184,11 @@ struct Unk_e809d0_Arg1 {
     Unk_e809d0_Arg1_5a0* field_5a0;
 };
 PKMN_OFFSET_ASSERT(Unk_e809d0_Arg1, field_5a0, 0x5a0);
-template <> struct std::__1::vector<Unk_239a418_Ref2<Unk_e81410>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e81410>>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_239a418_Ref2<Unk_e81410>,
+                        Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e81410>>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_e809d0_Self_8;
 struct Unk_e809d0_Self {
@@ -225,7 +244,13 @@ struct Unk_e809d0_Local38_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e809d0_Local38_0, field_48, 0x48);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 Unk_e7e890_Local60 Unk_5cff50(Unk_236d838*, const char*);
 Unk_e7e890_Local60_0* Unk_5e6770();
 void Unk_1307de0(void*, void*, u32, bool);
@@ -233,7 +258,11 @@ extern void* Unk_24ba100;
 extern u32 Unk_2771620;
 void Unk_e80d20(void*);
 void* Unk_e81640();
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -262,7 +291,12 @@ inline void Unk_e809d0_Part(T0& l0, T1& self) {
         }
         ++self->field_20;
     } else {
-        reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_e81410>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e81410>>>*>(self->field_18)->__push_back_slow_path<Unk_239a418_Ref2<Unk_e81410>>(static_cast<Unk_239a418_Ref2<Unk_e81410>&&>(*reinterpret_cast<Unk_239a418_Ref2<Unk_e81410>*>(&l1)));
+        reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_e81410>,
+                                          Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_e81410>>>*>(
+            self->field_18)
+            ->__push_back_slow_path<Unk_239a418_Ref2<Unk_e81410>>(
+                static_cast<Unk_239a418_Ref2<Unk_e81410>&&>(
+                    *reinterpret_cast<Unk_239a418_Ref2<Unk_e81410>*>(&l1)));
     }
 }
 
@@ -274,13 +308,15 @@ bool Unk_e7e890(void* a0, void* a1, u32 a2) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     u32 v0 = self->field_190;
-    Unk_e7e890_S0* p0 = reinterpret_cast<Unk_e7e890_S0*>(reinterpret_cast<u8*>(self) + static_cast<u64>(v0) * 0x18);
+    Unk_e7e890_S0* p0 =
+        reinterpret_cast<Unk_e7e890_S0*>(reinterpret_cast<u8*>(self) + static_cast<u64>(v0) * 0x18);
     if (v0 <= 0xf && p0->field_18 == 0) {
         u8* p1 = p1_->field_8;
         Unk_d0c0_String* p2 = reinterpret_cast<Unk_d0c0_String*>(reinterpret_cast<u8*>(p0) + 0x10);
         Unk_e7e890_Local60_0* p4;
         if (*p1 != 0) {
-            Unk_e7e890_Local60 l0 = Unk_5cff50(static_cast<Unk_236d838*>(Unk_24ba100), reinterpret_cast<const char*>(p1));
+            Unk_e7e890_Local60 l0 = Unk_5cff50(static_cast<Unk_236d838*>(Unk_24ba100),
+                                               reinterpret_cast<const char*>(p1));
             Unk_e7e890_Local60_0* p3 = l0.field_0;
             p4 = p3;
         } else {
@@ -298,7 +334,8 @@ bool Unk_e7e890(void* a0, void* a1, u32 a2) {
             p0->field_10 = nullptr;
         }
         p0->field_10 = p4;
-        Unk_242f498* r1 = Unk_New().Create<Unk_242f498>(static_cast<Unk_239a418_Allocator*>(self->field_8));
+        Unk_242f498* r1 =
+            Unk_New().Create<Unk_242f498>(static_cast<Unk_239a418_Allocator*>(self->field_8));
         if (r1 != nullptr) {
             reinterpret_cast<Unk_c4ac70_Result_48*>(&r1->field_48)->vf2();
         }
@@ -332,11 +369,15 @@ void Unk_e809d0(void* a0, void* a1) {
         Unk_e809d0_Part(l0, self);
     }
     Unk_e809d0_Arg1_5a0* p2 = p1_->field_5a0;
-    Unk_239a418_Ref<Unk_e809d0_Self_8> p3(reinterpret_cast<const Unk_239a418_Ref<Unk_e809d0_Self_8>&>(self->field_8));
+    Unk_239a418_Ref<Unk_e809d0_Self_8> p3(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_e809d0_Self_8>&>(self->field_8));
     if (p3.m_ptr != nullptr) {
         Unk_e809d0_Self_8_60* p4 = p3.m_ptr->field_60;
-        if (p4 != nullptr && Unk_IsKind(static_cast<Unk_239a418_Type*>(p4->vf0()), static_cast<Unk_239a418_Type*>(Unk_e81640()))) {
-            Unk_e809d0_Local38 l2 = reinterpret_cast<Unk_e809d0_Local38 (*)(u64)>((*reinterpret_cast<Unk_e809d0_Self_8_60_m50**>(reinterpret_cast<u8*>(p4) - 0x50))->field_10)(reinterpret_cast<u64>(p4) - 0x50);
+        if (p4 != nullptr && Unk_IsKind(static_cast<Unk_239a418_Type*>(p4->vf0()),
+                                        static_cast<Unk_239a418_Type*>(Unk_e81640()))) {
+            Unk_e809d0_Local38 l2 = reinterpret_cast<Unk_e809d0_Local38 (*)(u64)>(
+                (*reinterpret_cast<Unk_e809d0_Self_8_60_m50**>(reinterpret_cast<u8*>(p4) - 0x50))
+                    ->field_10)(reinterpret_cast<u64>(p4) - 0x50);
             Unk_e809d0_Local38_0* p5 = p2->field_10;
             if (p5 != nullptr) {
                 reinterpret_cast<Unk_e809d0_Local38_0_48*>(&p5->field_48)->vf3();

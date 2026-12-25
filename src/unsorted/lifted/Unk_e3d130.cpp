@@ -4,9 +4,11 @@
 #include <types.h>
 
 struct Unk_239a418_Allocator;
-namespace nn { struct TimeSpan {
+namespace nn {
+struct TimeSpan {
     s64 nanoseconds;
-}; }
+};
+}  // namespace nn
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -53,7 +55,8 @@ struct Unk_5cfad0_Literal {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfad0_Literal(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1) {}
+    constexpr Unk_5cfad0_Literal(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1) {}
     Unk_5cfaf0_Name Unk_5cfad0() const;
     u64 field_0;
     const char* field_8;
@@ -67,7 +70,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -117,7 +121,8 @@ struct Unk_e3d130_Self_90_48 {
     virtual void vf3();
 };
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_242f498 {
     u64 _0[0x9];
@@ -154,7 +159,11 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_60, 0x60);
 void Unk_14dfa90(void*, void*);
 void Unk_1307dd0_call(void*, void*, bool);
 bool Unk_1308340(void*);
-namespace nn { namespace os { void SleepThread(nn::TimeSpan); }}
+namespace nn {
+namespace os {
+void SleepThread(nn::TimeSpan);
+}
+}  // namespace nn
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100e3d130
@@ -170,16 +179,23 @@ void Unk_e3d130(void* a0) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_e3d130_Self_90_48*>(&p1->field_48)->vf3();
     }
-    void* p3 = Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90)).m_ptr->field_60->field_630;
+    void* p3 =
+        Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90))
+            .m_ptr->field_60->field_630;
     if (p3 != nullptr) {
         Unk_14dfa90(p3, reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x68));
     }
-    Unk_Assign(self->field_90, Unk_239a418_Ref<Unk_242f498>(Unk_New().Create<Unk_242f498>(static_cast<Unk_239a418_Allocator*>(self->field_8))));
-    Unk_1307dd0_call(self->field_90, Unk_AddressOf(Unk_5cfad0_Literal("script/common_scr.dat").Unk_5cfad0()), true);
+    Unk_Assign(self->field_90, Unk_239a418_Ref<Unk_242f498>(Unk_New().Create<Unk_242f498>(
+                                   static_cast<Unk_239a418_Allocator*>(self->field_8))));
+    Unk_1307dd0_call(self->field_90,
+                     Unk_AddressOf(Unk_5cfad0_Literal("script/common_scr.dat").Unk_5cfad0()), true);
     if (!Unk_1308340(self->field_90)) {
         do {
             nn::os::SleepThread(nn::TimeSpan{0xf42400});
         } while (!Unk_1308340(self->field_90));
     }
-    Unk_Assign(self->field_68, Unk_239a418_Ref<Unk_e3d130_Self_68>(reinterpret_cast<const Unk_239a418_Ref<Unk_e3d130_Self_68>&>(self->field_90->field_60)));
+    Unk_Assign(self->field_68, Unk_239a418_Ref<Unk_e3d130_Self_68>(
+                                   reinterpret_cast<const Unk_239a418_Ref<Unk_e3d130_Self_68>&>(
+                                       self->field_90->field_60)));
 }
