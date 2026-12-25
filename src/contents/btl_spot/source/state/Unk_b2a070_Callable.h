@@ -37,6 +37,7 @@ public:
     Unk_239a418_Ref<Unk_239a418> Unk_afb760() const;
     void Unk_afb780(const char* name);
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb840();
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb880();
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_afb8c0();
 };
 
