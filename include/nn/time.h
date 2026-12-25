@@ -53,7 +53,8 @@ PosixTime ToPosixTimeFromUtc(const CalendarTime& calendarTime) noexcept;
 struct CalendarAdditionalInfo {
     uint8_t field_0[0x8];
     char field_8[0x8];  // the time zone's name
-    uint8_t field_10[0x8];
+    uint8_t field_10[0x4];
+    int32_t field_14;  // what 0x7100b1c030 keeps in the battle spot's saved block
 };
 static_assert(sizeof(CalendarAdditionalInfo) == 0x18, "CalendarAdditionalInfo");
 

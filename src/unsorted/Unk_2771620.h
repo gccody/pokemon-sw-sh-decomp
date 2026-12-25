@@ -85,6 +85,7 @@ template <class T>
 class Unk_2771620_Allocator {
 public:
     using value_type = T;
+    using propagate_on_container_move_assignment = std::true_type;
 
     Unk_2771620_Allocator() : field_0(Unk_2771620_Current()), field_8(0), field_10(0) {}
     explicit Unk_2771620_Allocator(Unk_239a418_Allocator* allocator)
@@ -92,6 +93,13 @@ public:
     template <class U>
     Unk_2771620_Allocator(const Unk_2771620_Allocator<U>& other)
         : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10) {}
+
+    // Assigning takes the other's allocator only (0x7100b191f0 empties a vector with one).
+    Unk_2771620_Allocator(const Unk_2771620_Allocator& other) = default;
+    Unk_2771620_Allocator& operator=(const Unk_2771620_Allocator& other) {
+        field_0 = other.field_0;
+        return *this;
+    }
 
     // A copied container has the other's allocator, and its last two members new.
     Unk_2771620_Allocator select_on_container_copy_construction() const {
