@@ -2,7 +2,7 @@
 #include <types.h>
 #include <nn/nex/ByteStream.h>
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 
 // An allocation of `size` bytes, from malloc if the buffer's own allocator has none left.
 static inline u8* Unk_Allocate(nn::nex::Buffer* self, size_t size) {
@@ -21,7 +21,7 @@ static inline void Unk_Reallocate(nn::nex::Buffer* self, size_t size) {
         } else {
             memcpy(data, self->m_data, size);
         }
-        Unk_15b9390(reinterpret_cast<u64>(self->m_data));
+        Unk_15b9390(self->m_data);
         self->m_capacity = size;
         self->m_data = data;
     }

@@ -461,7 +461,7 @@ struct nn::pia::transport::StationLocation {
 };
 void Unk_17163e0(void*);
 void Unk_1716390(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 u32 Unk_172be20(void*);
 void Unk_16f0450(void*);
 extern void* Unk_27fc0a8;
@@ -546,7 +546,7 @@ Unk_245d908::~Unk_245d908() {
             while (p14 != p9) {
                 Unk_16d9860_Self_88* p15 = p14->field_8;
                 reinterpret_cast<Unk_16d9860_Self_88_10*>(&p14->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p14));
+                Unk_15b9390(p14);
                 p14 = p15;
             }
         }
@@ -567,7 +567,7 @@ Unk_245d908::~Unk_245d908() {
             while (p21 != p16) {
                 Unk_16d9860_Self_98* p22 = p21->field_8;
                 reinterpret_cast<Unk_16d9860_Self_98_10*>(&p21->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p21));
+                Unk_15b9390(p21);
                 p21 = p22;
             }
         }
@@ -588,7 +588,7 @@ Unk_245d908::~Unk_245d908() {
             while (p28 != p23) {
                 Unk_16d9860_Self_90* p29 = p28->field_8;
                 reinterpret_cast<Unk_16d9860_Self_90_10*>(&p28->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p28));
+                Unk_15b9390(p28);
                 p28 = p29;
             }
         }
@@ -609,7 +609,7 @@ Unk_245d908::~Unk_245d908() {
             while (p35 != p30) {
                 Unk_16d9860_Self_118* p36 = p35->field_8;
                 reinterpret_cast<Unk_16d9860_Self_118_10*>(&p35->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p35));
+                Unk_15b9390(p35);
                 p35 = p36;
             }
         }
@@ -672,7 +672,7 @@ Unk_245d908::~Unk_245d908() {
             while (p49 != p44) {
                 Unk_16d9860_Self_e0* p50 = p49->field_8;
                 reinterpret_cast<Unk_16d9860_Self_e0_10*>(&p49->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p49));
+                Unk_15b9390(p49);
                 p49 = p50;
             }
         }
@@ -693,7 +693,7 @@ Unk_245d908::~Unk_245d908() {
             Unk_16d9860_Self_f0* p56 = p53;
             while (p56 != p51) {
                 Unk_16d9860_Self_f0* p57 = p56->field_8;
-                Unk_15b9390(reinterpret_cast<u64>(p56));
+                Unk_15b9390(p56);
                 p56 = p57;
             }
         }
@@ -738,7 +738,7 @@ Unk_245d908::~Unk_245d908() {
             Unk_16d9860_Self_128* p67 = p64;
             while (p67 != p62) {
                 Unk_16d9860_Self_128* p68 = p67->field_8;
-                Unk_15b9390(reinterpret_cast<u64>(p67));
+                Unk_15b9390(p67);
                 p67 = p68;
             }
         }
@@ -765,7 +765,7 @@ Unk_245d908::~Unk_245d908() {
             while (p75 != p70) {
                 Unk_16d9860_Self_100* p76 = p75->field_8;
                 reinterpret_cast<Unk_16d9860_Self_100_10*>(&p75->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p75));
+                Unk_15b9390(p75);
                 p75 = p76;
             }
         }

@@ -10,7 +10,7 @@ namespace nex {
 // 0x71015cf3c0 (D2), 0x71015cf410 (D0)
 qBuffer::~qBuffer() {
     if (m_data != nullptr) {
-        Unk_15b9390(reinterpret_cast<u64>(m_data));
+        Unk_15b9390(m_data);
     }
 }
 

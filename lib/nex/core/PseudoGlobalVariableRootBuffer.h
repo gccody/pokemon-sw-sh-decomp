@@ -6,7 +6,7 @@
 #include <nn/nex/RefCountedObject.h>
 
 void* Unk_15b9340(size_t size);
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 
 struct qBufferFields {
     static int Distance(const u8* from, const u8* to) {

@@ -81,7 +81,7 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x7101646560
 Unk_24558a8::~Unk_24558a8() {
@@ -90,7 +90,7 @@ Unk_24558a8::~Unk_24558a8() {
     u64 v0 = field_188;
     if (v0 != 0) {
         field_190 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::HttpClient*>(field_178)->~HttpClient();
     reinterpret_cast<Unk_244f928*>(field_e8)->~Unk_244f928();

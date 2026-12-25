@@ -18,7 +18,7 @@ struct Unk_23a2920 {
     virtual void vf1();
     Unk_23a2920() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 
 // 0x71006a9030
@@ -37,7 +37,7 @@ void Unk_6a9030(void* a0) {
             } while (p0 != p2);
         }
         self->field_18 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_10));
+        Unk_15b9390(self->field_10);
     }
     Unk_15b6e10(self);
 }

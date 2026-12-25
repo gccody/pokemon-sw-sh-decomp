@@ -37,7 +37,7 @@ void Unk_1611d00(void* tree, Unk_1611d00_Node* node) {
     if (node != nullptr) {
         Unk_1611d00(tree, node->m_left);
         Unk_1611d00(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 
@@ -51,6 +51,6 @@ void Unk_1611d40(void* tree, Unk_1611d40_Node* node) {
     if (node != nullptr) {
         Unk_1611d40(tree, node->m_left);
         Unk_1611d40(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }

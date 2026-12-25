@@ -43,7 +43,7 @@ struct Unk_23a2bc0 {
 };
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_15b0760(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b0a30(void*, void*);
 void Unk_15af0c0_read(nn::nex::ByteStream*, Unk_15af0c0&);
 
@@ -75,7 +75,7 @@ void Unk_15af730(void* a0, void* a1) {
                 } while (p0 != p2);
             }
             l0.field_8 = p0;
-            Unk_15b9390(reinterpret_cast<u64>(l0.field_0));
+            Unk_15b9390(l0.field_0);
         }
         if (v0 != 0) {
             return;
@@ -95,7 +95,7 @@ void Unk_15af730(void* a0, void* a1) {
         return;
     }
     l0.field_8 = p4;
-    Unk_15b9390(reinterpret_cast<u64>(p4));
+    Unk_15b9390(p4);
 }
 
 // 0x71015af8c0

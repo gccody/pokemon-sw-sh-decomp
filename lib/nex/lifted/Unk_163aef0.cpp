@@ -270,7 +270,7 @@ struct Unk_24562a8 {
     virtual void vf1();
     Unk_24562a8() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_164bcd0(u64, void*);
 void Unk_15bb6c0(nn::nex::String*, const char*);
 void Unk_15cd920();
@@ -291,7 +291,7 @@ void Unk_163c3d0(void* a0) {
     new (a0) Unk_2455570;
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_168;
     if (v0 != 0) {
-        Unk_15b9390(v0 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v0 - 4));
     }
     new (static_cast<u8*>(a0) + 0x2e8) Unk_24551c8;
     new (static_cast<u8*>(a0) + 0x3d8) Unk_23a2630;

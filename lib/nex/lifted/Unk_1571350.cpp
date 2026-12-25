@@ -436,7 +436,7 @@ void Unk_1574e80(void*, void*);
 void Unk_1575430(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c300&, void*, void*);
 void Unk_1575780(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c660&, void*);
 bool Unk_157a800(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const u64&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_158ed50_read(nn::nex::ByteStream*, Unk_158ed50&);
 Unk_15b6dc0_Result* Unk_15b6dc0(u64);
@@ -736,12 +736,12 @@ void Unk_157d5d0(void* a0) {
     u64 v0 = self->field_80;
     if (v0 != 0) {
         self->field_88 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = self->field_68;
     if (v1 != 0) {
         self->field_70 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     Unk_15b6e10(self);
 }
@@ -765,7 +765,7 @@ void Unk_15830a0(void* a0) {
     }
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_348;
     if (v0 != 0) {
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqPostInfoV1*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_2c8)->~_DDL_DataStoreReqPostInfoV1();
     reinterpret_cast<nn::nex::_DDL_DataStorePreparePostParamV1*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8)->~_DDL_DataStorePreparePostParamV1();
@@ -829,7 +829,7 @@ void Unk_1592f90(void* a0) {
             } while (p0 != p2);
         }
         self->field_30 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_28));
+        Unk_15b9390(self->field_28);
     }
     Unk_15b6e10(self);
 }

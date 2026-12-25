@@ -4,7 +4,7 @@
 #include <nn/nex/RootObject.h>
 
 void* Unk_15b9340(size_t size);
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 
 namespace nn {
 namespace nex {
@@ -85,7 +85,7 @@ public:
             for (u32 i = 0; i < Unk_244fbf0; i++) {
                 m_instances[i].~T();
             }
-            Unk_15b9390(reinterpret_cast<u64>(m_instances));
+            Unk_15b9390(m_instances);
             m_instances = nullptr;
         }
     }

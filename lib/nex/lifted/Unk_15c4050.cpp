@@ -75,7 +75,7 @@ PKMN_OFFSET_ASSERT(Unk_244fa78, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_244fa78, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_244fa78, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_244fa78, field_88, 0x88);
-u64 Unk_15b9390(u64);
+u64 Unk_15b9390(void*);
 
 // 0x71015c4050
 Unk_244f720::~Unk_244f720() {
@@ -84,7 +84,7 @@ Unk_244f720::~Unk_244f720() {
     u64 v1;
     if (v0 != 0) {
         field_30 = v0;
-        u64 r0 = Unk_15b9390(v0);
+        u64 r0 = Unk_15b9390(reinterpret_cast<void*>(v0));
         v1 = r0;
     } else {
         v1 = v0;

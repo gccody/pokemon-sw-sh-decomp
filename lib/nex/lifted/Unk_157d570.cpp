@@ -26,7 +26,7 @@ struct Unk_244b718 {
     virtual void vf5();
     Unk_244b718() {}
 };
-u64 Unk_15b9390(u64);
+u64 Unk_15b9390(void*);
 
 // 0x710157d570
 u64 Unk_157d570(void* a0) {
@@ -35,12 +35,12 @@ u64 Unk_157d570(void* a0) {
     u64 v0 = self->field_80;
     if (v0 != 0) {
         self->field_88 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = self->field_68;
     if (v1 != 0) {
         self->field_70 = v1;
-        return Unk_15b9390(v1);
+        return Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     return v1;
 }

@@ -102,7 +102,7 @@ struct Unk_23a27d0 {
     virtual void vf1();
     Unk_23a27d0() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_6a8500(void*, void*);
 void Unk_15b6e10(void*);
 
@@ -147,9 +147,9 @@ void Unk_6a6bb0(void* a0) {
                 } while (p6 != p8);
             }
             p5->field_8 = p6;
-            Unk_15b9390(reinterpret_cast<u64>(p5->field_0));
+            Unk_15b9390(p5->field_0);
         }
-        Unk_15b9390(reinterpret_cast<u64>(p5));
+        Unk_15b9390(p5);
         self->field_80 = nullptr;
     }
     Unk_6a6bb0_Self_58* p9 = self->field_58;
@@ -159,9 +159,9 @@ void Unk_6a6bb0(void* a0) {
         u64 v0 = p10->field_0;
         if (v0 != 0) {
             p10->field_8 = v0;
-            Unk_15b9390(v0);
+            Unk_15b9390(reinterpret_cast<void*>(v0));
         }
-        Unk_15b9390(reinterpret_cast<u64>(p10));
+        Unk_15b9390(p10);
         self->field_58 = nullptr;
     }
     Unk_6a6bb0_Self_60* p11 = self->field_60;
@@ -191,9 +191,9 @@ void Unk_6a6bb0(void* a0) {
                 } while (p16 != p18);
             }
             p15->field_8 = p16;
-            Unk_15b9390(reinterpret_cast<u64>(p15->field_0));
+            Unk_15b9390(p15->field_0);
         }
-        Unk_15b9390(reinterpret_cast<u64>(p15));
+        Unk_15b9390(p15);
         self->field_60 = nullptr;
     }
     Unk_6a6bb0_Self_68* p19 = self->field_68;
@@ -223,21 +223,21 @@ void Unk_6a6bb0(void* a0) {
                 } while (p24 != p26);
             }
             p23->field_8 = p24;
-            Unk_15b9390(reinterpret_cast<u64>(p23->field_0));
+            Unk_15b9390(p23->field_0);
         }
-        Unk_15b9390(reinterpret_cast<u64>(p23));
+        Unk_15b9390(p23);
         self->field_68 = nullptr;
     }
     Unk_6a6bb0_Self_78* p27 = self->field_78;
     if (p27 != nullptr) {
         p27->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p27));
+        Unk_15b9390(p27);
         self->field_78 = nullptr;
     }
     Unk_6a6bb0_Self_48* p28 = self->field_48;
     if (p28 != nullptr) {
         p28->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p28));
+        Unk_15b9390(p28);
         self->field_48 = nullptr;
     }
     Unk_6a6bb0_Self_18* p29 = self->field_18;
@@ -245,7 +245,7 @@ void Unk_6a6bb0(void* a0) {
         return;
     }
     p29->vf0();
-    Unk_15b9390(reinterpret_cast<u64>(p29));
+    Unk_15b9390(p29);
     self->field_18 = nullptr;
 }
 
@@ -265,7 +265,7 @@ void Unk_6a8250(void* a0) {
             } while (p0 != p2);
         }
         self->field_18 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_10));
+        Unk_15b9390(self->field_10);
     }
     Unk_15b6e10(self);
 }

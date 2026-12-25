@@ -113,7 +113,7 @@ PKMN_OFFSET_ASSERT(Unk_15b5ff0_Self_10, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_15b5ff0_Self_10, field_28, 0x28);
 void Unk_15b6860(void*, void*);
 void Unk_162d5a0_read(nn::nex::ByteStream*, Unk_162d5a0&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15c8ce0_read(nn::nex::ByteStream*, bool&);
 
 // 0x71015b5f00
@@ -150,7 +150,7 @@ void Unk_15b5f00(void* a0, void* a1, void* a2) {
     do {
         Unk_15b5f00_Local48* p5 = p4->field_8;
         reinterpret_cast<Unk_15b5f00_Local48_10*>(&p4->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p4));
+        Unk_15b9390(p4);
         p4 = p5;
     } while (p4 != &l0);
 }

@@ -58,7 +58,7 @@ struct Unk_244f8e8 {
 void Unk_15c3ee0(u64, void*, u64, u64);
 extern "C" unsigned long strlen(const char*);
 bool Unk_15c4ff0(void*, u64, void*, u32, void*, u32, u64, u32);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u64 Unk_244f8e0 __attribute__((visibility("hidden")));
 
 // 0x71015c5520
@@ -103,9 +103,9 @@ bool Unk_15c5520(void* a0, nn::nex::ChecksumAlgorithm* a1, void* a2, u32 a3, u64
     bool r0 = Unk_15c4ff0(a0, reinterpret_cast<u64>(a1), &l0, a3, &l1, a5, reinterpret_cast<u64>(a6), a7);
     new (&l1) Unk_244f8e8;
     u64 v2 = l1.field_10;
-    Unk_15b9390(v2);
+    Unk_15b9390(reinterpret_cast<void*>(v2));
     u64 v3 = l0.field_10;
     new (&l0) Unk_244f8e8;
-    Unk_15b9390(v3);
+    Unk_15b9390(reinterpret_cast<void*>(v3));
     return r0;
 }

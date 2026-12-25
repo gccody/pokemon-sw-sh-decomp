@@ -154,7 +154,7 @@ void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_16360e0(void*);
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
@@ -235,7 +235,7 @@ bool Unk_1640be0(void* a0, u16 a1) {
             }
             --self->field_98;
             std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p4), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p6));
-            Unk_15b9390(reinterpret_cast<u64>(p6));
+            Unk_15b9390(p6);
         }
     }
     (&p3->field_78)->vf4();

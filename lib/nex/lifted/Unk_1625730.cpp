@@ -115,7 +115,7 @@ void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
 extern "C" void curl_easy_cleanup(void*);
 extern "C" void curl_slist_free_all(curl_slist*);
 void Unk_15bd910(Unk_15bd910_Self*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 void Unk_15ba780(char*);
 
@@ -161,7 +161,7 @@ void Unk_1625730(void* a0) {
         u64 v1 = p4->field_8;
         if (v1 != 0) {
             p4->field_10 = v1;
-            Unk_15b9390(v1);
+            Unk_15b9390(reinterpret_cast<void*>(v1));
         }
         Unk_15b6e10(p4);
         self->field_218 = nullptr;
@@ -174,25 +174,25 @@ void Unk_1625730(void* a0) {
     u64 v2 = self->field_2a8;
     if (v2 != 0) {
         self->field_2b0 = v2;
-        Unk_15b9390(v2);
+        Unk_15b9390(reinterpret_cast<void*>(v2));
     }
     new (reinterpret_cast<u8*>(self) + 0x258) Unk_2453ee8;
     u64 v3 = self->field_268;
     if (v3 != 0) {
         self->field_270 = v3;
-        Unk_15b9390(v3);
+        Unk_15b9390(reinterpret_cast<void*>(v3));
     }
     u64* p6 = self->field_238;
     u64* p7 = p6;
     while (p7 != self->field_240) {
         u64* p8 = p7 + 1;
-        Unk_15b9390(*p7);
+        Unk_15b9390(reinterpret_cast<void*>(*p7));
         p7 = p8;
     }
     u64* p9 = self->field_238;
     if (p9 != nullptr) {
         self->field_240 = p9;
-        Unk_15b9390(reinterpret_cast<u64>(p9));
+        Unk_15b9390(p9);
     }
     reinterpret_cast<nn::nex::CriticalSection*>(&self->field_1b8)->~CriticalSection();
     reinterpret_cast<nn::nex::StringStream*>(self->field_50)->~StringStream();

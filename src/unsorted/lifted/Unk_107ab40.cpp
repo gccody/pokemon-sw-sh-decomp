@@ -83,7 +83,7 @@ struct Unk_107bc30_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_107bc30_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_107bc30_Self, field_20, 0x20);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x710107ab40
 void Unk_107ab40(void* a0) {
@@ -101,7 +101,7 @@ void Unk_107ab40(void* a0) {
             } while (p0 != p2);
         }
         self->field_120 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_118));
+        Unk_15b9390(self->field_118);
     }
     Unk_107ab40_Self_f0* p3 = self->field_f0;
     if (p3 != nullptr) {
@@ -115,7 +115,7 @@ void Unk_107ab40(void* a0) {
             } while (p3 != p5);
         }
         self->field_f8 = p3;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_f0));
+        Unk_15b9390(self->field_f0);
     }
     Unk_107ab40_Self_d8* p6 = self->field_d8;
     if (p6 != nullptr) {
@@ -129,19 +129,19 @@ void Unk_107ab40(void* a0) {
             } while (p6 != p8);
         }
         self->field_e0 = p6;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_d8));
+        Unk_15b9390(self->field_d8);
     }
     new (reinterpret_cast<u8*>(self) + 0xa0) Unk_240d1b8;
     u64 v0 = self->field_b0;
     if (v0 != 0) {
         self->field_b8 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = self->field_88;
     new (reinterpret_cast<u8*>(self) + 0x78) Unk_240d1b8;
     if (v1 != 0) {
         self->field_90 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     reinterpret_cast<nn::nex::qBuffer*>(self->field_40)->~qBuffer();
     new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;

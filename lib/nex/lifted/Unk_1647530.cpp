@@ -15,7 +15,7 @@ PKMN_OFFSET_ASSERT(Unk_164bd10_Arg1, field_8, 0x8);
 void Unk_16473f0(void*);
 void Unk_15b6e10(void*);
 void Unk_164bd10(Unk_2455fb8_Tree*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x7101647530
 void Unk_1647530(void* a0) {
@@ -31,5 +31,5 @@ void Unk_164bd10(Unk_2455fb8_Tree* a0, void* a1) {
     }
     Unk_164bd10(a0, p1_->field_0);
     Unk_164bd10(a0, p1_->field_8);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }

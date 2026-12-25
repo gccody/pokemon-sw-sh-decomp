@@ -275,7 +275,7 @@ extern u8 Unk_27f3828;
 void Unk_15bbef0_signal(Unk_15bbdb0*);
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
 void Unk_15ee6e0(void*, u16);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_16124b0(u64, void*);
 void Unk_1611ec0(u64, void*);
 void Unk_1611e60(u64, void*);
@@ -384,12 +384,12 @@ Unk_2451268::~Unk_2451268() {
     v0 = field_200;
     if (v0 != 0) {
         field_208 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     p8 = field_1e8;
     if (p8 != nullptr) {
         field_1f0 = p8;
-        Unk_15b9390(reinterpret_cast<u64>(p8));
+        Unk_15b9390(p8);
     }
     p9 = field_100;
     p10 = p9;
@@ -403,12 +403,12 @@ Unk_2451268::~Unk_2451268() {
     v1 = field_118;
     if (v1 != 0) {
         field_120 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     p12 = field_100;
     if (p12 != nullptr) {
         field_108 = p12;
-        Unk_15b9390(reinterpret_cast<u64>(p12));
+        Unk_15b9390(p12);
     }
     p13 = field_18;
     p14 = p13;
@@ -422,12 +422,12 @@ Unk_2451268::~Unk_2451268() {
     v2 = field_30;
     if (v2 != 0) {
         field_38 = v2;
-        Unk_15b9390(v2);
+        Unk_15b9390(reinterpret_cast<void*>(v2));
     }
     p16 = field_18;
     if (p16 != nullptr) {
         field_20 = p16;
-        Unk_15b9390(reinterpret_cast<u64>(p16));
+        Unk_15b9390(p16);
         return;
     }
 }

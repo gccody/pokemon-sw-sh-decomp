@@ -30,7 +30,7 @@ struct Unk_23a2a70 {
 };
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_15a2930(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015a4d00
 void Unk_15a4d00(void* a0, void* a1) {
@@ -52,5 +52,5 @@ void Unk_15a4d00(void* a0, void* a1) {
         return;
     }
     l0.field_18 = v0;
-    Unk_15b9390(v0);
+    Unk_15b9390(reinterpret_cast<void*>(v0));
 }

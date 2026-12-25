@@ -41,7 +41,7 @@ struct Unk_244f8e8 {
 void Unk_15c3ee0(u64, void*, u64, u64);
 extern "C" unsigned long strlen(const char*);
 void Unk_15c61e0(void*, u64, void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u64 Unk_244f8e0 __attribute__((visibility("hidden")));
 
 // 0x71015c6100
@@ -62,5 +62,5 @@ void Unk_15c6100(Unk_27f9810_t* a0, u64 a1, const char* a2, const nn::nex::Key& 
     Unk_15c61e0(a0, a1, &l0, const_cast<nn::nex::Key*>(&a3));
     u64 v1 = l0.field_10;
     new (&l0) Unk_244f8e8;
-    Unk_15b9390(v1);
+    Unk_15b9390(reinterpret_cast<void*>(v1));
 }

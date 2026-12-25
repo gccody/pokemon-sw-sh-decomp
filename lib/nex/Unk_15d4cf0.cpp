@@ -41,7 +41,7 @@ void Unk_15d4d20(void* tree, Unk_15d4d20_Node* node) {
     if (node != nullptr) {
         Unk_15d4d20(tree, node->m_left);
         Unk_15d4d20(tree, node->m_right);
-        Unk_15b9390(reinterpret_cast<u64>(node));
+        Unk_15b9390(node);
     }
 }
 

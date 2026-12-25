@@ -385,7 +385,7 @@ bool Unk_159fbc0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const 
 bool Unk_15a12c0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const u32&, const u32&, void*);
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_15aa5a0(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15aaa50(void*, void*);
 u64 Unk_15bca70(const nn::nex::String*);
 u64 Unk_15bc520(void*);
@@ -597,7 +597,7 @@ void Unk_15a3b80(void* a0, void* a1) {
     do {
         Unk_15a3b80_Local48* p5 = p4->field_8;
         reinterpret_cast<Unk_15a3b80_Local48_10*>(&p4->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p4));
+        Unk_15b9390(p4);
         p4 = p5;
     } while (p4 != &l0);
 }
@@ -631,7 +631,7 @@ void Unk_15a4330(void* a0, void* a1) {
     do {
         Unk_15a4330_Local48* p5 = p4->field_8;
         reinterpret_cast<Unk_15a4330_Local48_10*>(&p4->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p4));
+        Unk_15b9390(p4);
         p4 = p5;
     } while (p4 != &l0);
 }
@@ -747,12 +747,12 @@ void Unk_15a8fe0(void* a0) {
     u64 v0 = static_cast<Unk_244e308*>(a0)->field_a8;
     if (v0 != 0) {
         static_cast<Unk_244e308*>(a0)->field_b0 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = static_cast<Unk_244e308*>(a0)->field_90;
     if (v1 != 0) {
         static_cast<Unk_244e308*>(a0)->field_98 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     new (static_cast<u8*>(a0) + 0x68) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(static_cast<Unk_244e308*>(a0)->field_68)->Unk_15bc310();
@@ -806,12 +806,12 @@ void Unk_15a9560(void* a0) {
     u64 v0 = static_cast<Unk_244e308*>(a0)->field_a8;
     if (v0 != 0) {
         static_cast<Unk_244e308*>(a0)->field_b0 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = static_cast<Unk_244e308*>(a0)->field_90;
     if (v1 != 0) {
         static_cast<Unk_244e308*>(a0)->field_98 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     new (static_cast<u8*>(a0) + 0x68) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(static_cast<Unk_244e308*>(a0)->field_68)->Unk_15bc310();

@@ -98,7 +98,7 @@ struct Unk_2450668 {
     virtual void vf1();
     Unk_2450668() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 Unk_15d2490_Result* Unk_15d2490(void*);
 Unk_15d2490_Result* Unk_15b9340(u64);
@@ -112,15 +112,15 @@ void Unk_15c58e0(void* a0) {
         p0->vf1();
     }
     new (reinterpret_cast<u8*>(self) + 0xf8) Unk_244f8e8;
-    Unk_15b9390(self->field_108);
+    Unk_15b9390(reinterpret_cast<void*>(self->field_108));
     new (reinterpret_cast<u8*>(self) + 0xf8) Unk_244dc08;
     u64 v0 = self->field_b8;
     new (reinterpret_cast<u8*>(self) + 0xa8) Unk_244f8e8;
-    Unk_15b9390(v0);
+    Unk_15b9390(reinterpret_cast<void*>(v0));
     u64 v1 = self->field_80;
     new (reinterpret_cast<u8*>(self) + 0xa8) Unk_244dc08;
     new (reinterpret_cast<u8*>(self) + 0x70) Unk_244f8e8;
-    Unk_15b9390(v1);
+    Unk_15b9390(reinterpret_cast<void*>(v1));
     new (reinterpret_cast<u8*>(self) + 0x70) Unk_244dc08;
     new (self) Unk_244dc08;
 }
@@ -134,15 +134,15 @@ void Unk_15c5980(void* a0) {
         p0->vf1();
     }
     new (reinterpret_cast<u8*>(self) + 0xf8) Unk_244f8e8;
-    Unk_15b9390(self->field_108);
+    Unk_15b9390(reinterpret_cast<void*>(self->field_108));
     new (reinterpret_cast<u8*>(self) + 0xf8) Unk_244dc08;
     u64 v0 = self->field_b8;
     new (reinterpret_cast<u8*>(self) + 0xa8) Unk_244f8e8;
-    Unk_15b9390(v0);
+    Unk_15b9390(reinterpret_cast<void*>(v0));
     u64 v1 = self->field_80;
     new (reinterpret_cast<u8*>(self) + 0xa8) Unk_244dc08;
     new (reinterpret_cast<u8*>(self) + 0x70) Unk_244f8e8;
-    Unk_15b9390(v1);
+    Unk_15b9390(reinterpret_cast<void*>(v1));
     new (reinterpret_cast<u8*>(self) + 0x70) Unk_244dc08;
     new (self) Unk_244dc08;
     Unk_15b6e10(self);

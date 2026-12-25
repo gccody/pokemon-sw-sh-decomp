@@ -3,7 +3,7 @@
 #include <nn/nex/ByteStream.h>
 #include <string.h>
 
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 bool Unk_15c3ee0(u64 self, void* data, u64 size, u64 pos);
 
 // Moves the bytes to an allocation of `size` bytes.
@@ -18,7 +18,7 @@ inline void Unk_Reallocate(nn::nex::Buffer* self, size_t size) {
     } else {
         memcpy(data, self->m_data, size);
     }
-    Unk_15b9390(reinterpret_cast<u64>(self->m_data));
+    Unk_15b9390(self->m_data);
     self->m_capacity = size;
     self->m_data = data;
 }

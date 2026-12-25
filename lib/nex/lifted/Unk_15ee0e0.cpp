@@ -57,7 +57,7 @@ void Unk_15bbdb0_wait(Unk_15bbdb0*, Unk_15bbda0*, u32);
 bool Unk_16180c0_get();
 void Unk_15f15e0(void*);
 void Unk_16124b0(u64, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015ee0e0
 void Unk_15ee0e0(void* a0) {
@@ -100,5 +100,5 @@ void Unk_16124b0(u64 a0, void* a1) {
     nn::nex::InetAddress* p1 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20);
     p0->~InetAddress();
     p1->~InetAddress();
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }

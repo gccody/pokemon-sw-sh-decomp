@@ -116,7 +116,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_15c3ee0(u64, void*, u64, u64);
 extern "C" unsigned long strlen(const char*);
 bool Unk_15c5fd0(void*, u64, void*, u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u64 Unk_244f8e0 __attribute__((visibility("hidden")));
 void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);
 bool Unk_15ca6e0(bool, u32, bool, u64, u64, void*);
@@ -224,7 +224,7 @@ bool Unk_15c5f00(Unk_27f9810_t* a0, u64 a1, const char* a2, nn::nex::Key* a3) {
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&l0) + 0x31) = 0;
     Unk_15c3ee0(reinterpret_cast<u64>(&l0), const_cast<char*>(a2), strlen(a2), static_cast<u64>(-1));
     bool r0 = Unk_15c5fd0(a0, a1, &l0, reinterpret_cast<u64>(a3));
-    Unk_15b9390(l0.field_10);
+    Unk_15b9390(reinterpret_cast<void*>(l0.field_10));
     return r0;
 }
 
@@ -249,7 +249,7 @@ u32 Unk_15c6c50(void* a0, void* a1) {
     }
     u64 v1 = l0.field_10;
     new (&l0) Unk_244f8e8;
-    Unk_15b9390(v1);
+    Unk_15b9390(reinterpret_cast<void*>(v1));
     return r0;
 }
 

@@ -53,7 +53,7 @@ struct Unk_244f8e8 {
 };
 u8* Unk_15c4a10(void*, u64);
 void Unk_15c3ee0(u64, void*, u64, u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015c4620
 bool nn::nex::HMACChecksum::Unk_15c4620(nn::nex::Buffer* a0) {
@@ -104,6 +104,6 @@ bool nn::nex::HMACChecksum::Unk_15c4620(nn::nex::Buffer* a0) {
     Unk_15c3ee0(reinterpret_cast<u64>(a0), static_cast<u8*>(reinterpret_cast<void*>(l0.field_10)) + l0.field_28, v8, static_cast<u64>(-1));
     u64 v10 = l0.field_10;
     new (&l0) Unk_244f8e8;
-    Unk_15b9390(v10);
+    Unk_15b9390(reinterpret_cast<void*>(v10));
     return true;
 }

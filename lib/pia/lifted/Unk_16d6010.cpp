@@ -418,7 +418,7 @@ void Unk_16a1380(void*);
 extern void* Unk_27fb2d8;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_16d9160(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern "C" void* memset(void*, int, unsigned long);
 extern Unk_27fc0a8_Data_0* Unk_27fc0a8;
 void Unk_16c8380_set(Unk_16c8380*, bool);
@@ -691,7 +691,7 @@ void Unk_16dba70(void* a0) {
     do {
         Unk_16dba70_Self_88* p6 = p5->field_8;
         reinterpret_cast<Unk_16dba70_Self_88_10*>(&p5->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p5));
+        Unk_15b9390(p5);
         p5 = p6;
     } while (p5 != p0);
 }

@@ -214,7 +214,7 @@ void Unk_16336e0(void*, void*);
 void Unk_16337a0_read(nn::nex::ByteStream*, Unk_16337a0&);
 void Unk_15c8ce0_read(nn::nex::ByteStream*, bool&);
 void Unk_16388b0(void*, void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern u8 Unk_24549b8;
 bool Unk_1636380(void*, u32, u32, u32);
 void Unk_1636150(void*);
@@ -317,7 +317,7 @@ void Unk_1634950(void* a0, void* a1) {
     do {
         Unk_1634950_Local48* p7 = p6->field_8;
         reinterpret_cast<Unk_1634950_Local48_10*>(&p6->field_10)->vf0();
-        Unk_15b9390(reinterpret_cast<u64>(p6));
+        Unk_15b9390(p6);
         p6 = p7;
     } while (p6 != &l0);
 }
@@ -407,7 +407,7 @@ void Unk_1638820(u64 a0, void* a1) {
     }
     Unk_1638820(a0, p1_->field_0);
     Unk_1638820(a0, p1_->field_8);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101638870
@@ -418,7 +418,7 @@ void Unk_1638870(u64 a0, void* a1) {
     }
     Unk_1638870(a0, p1_->field_0);
     Unk_1638870(a0, p1_->field_8);
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }
 
 // 0x7101638d00

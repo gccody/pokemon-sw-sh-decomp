@@ -209,7 +209,7 @@ struct Unk_164a700_Self_48 {
 PKMN_OFFSET_ASSERT(Unk_164a700_Self_48, field_10, 0x10);
 Unk_1643830_Local68* Unk_15b9340(u64);
 bool Unk_15d7320(void*, void*, u64, u64, void*, u64, u32, u32, u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 bool Unk_1636c90(void*);
 void Unk_15ce0f0(u64, u32);
 void Unk_1642bc0(void*, void*);
@@ -258,7 +258,7 @@ bool Unk_1643830(void* a0, void* a1, void* a2, u64 a3, u32 a4, u64 a5) {
             do {
                 Unk_1643830_Local68* p6 = p5->field_8;
                 reinterpret_cast<nn::nex::StationURL*>(&p5->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p5));
+                Unk_15b9390(p5);
                 p5 = p6;
             } while (p5 != &l0);
             return r1;

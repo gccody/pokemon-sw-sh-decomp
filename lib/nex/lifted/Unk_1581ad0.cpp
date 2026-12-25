@@ -143,7 +143,7 @@ extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 f64 Unk_1595840(void*, void*);
-f64 Unk_15b9390(u64);
+f64 Unk_15b9390(void*);
 f64 Unk_15b0a30(void*, void*);
 
 // 0x7101581ad0
@@ -219,7 +219,7 @@ f64 Unk_158e700(void* a0, void* a1) {
                 } while (p0 != p2);
             }
             l0.field_8 = p0;
-            f64 r3 = Unk_15b9390(reinterpret_cast<u64>(l0.field_0));
+            f64 r3 = Unk_15b9390(l0.field_0);
             v1 = r3;
         } else {
             v1 = r2;
@@ -239,7 +239,7 @@ f64 Unk_158e700(void* a0, void* a1) {
     Unk_158e700_Local58_0* p4 = l0.field_0;
     if (p4 != nullptr) {
         l0.field_8 = p4;
-        return Unk_15b9390(reinterpret_cast<u64>(p4));
+        return Unk_15b9390(p4);
     }
     return r5;
 }

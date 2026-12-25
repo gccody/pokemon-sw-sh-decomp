@@ -27,5 +27,5 @@ void Unk_15cf490(qBuffer* self, size_t size, const void* prefix, size_t prefixSi
         Unk_15cf570(self, prefix, prefixSize);
     }
     Unk_15cf570(self, old, used);
-    Unk_15b9390(reinterpret_cast<u64>(old));
+    Unk_15b9390(old);
 }

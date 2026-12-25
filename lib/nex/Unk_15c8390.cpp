@@ -15,7 +15,7 @@ PKMN_OFFSET_ASSERT(nn::nex::Buffer, field_20, 0x20);
 PKMN_OFFSET_ASSERT(nn::nex::Buffer, field_28, 0x28);
 u64 Unk_15c8200(u64, u64);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x71015c8390
 bool Unk_15c8390(void* a0, u64 a1) {
@@ -29,7 +29,7 @@ bool Unk_15c8390(void* a0, u64 a1) {
         return false;
     }
     memcpy(r1, static_cast<const void*>(static_cast<nn::nex::Buffer*>(a0)->field_10), static_cast<nn::nex::Buffer*>(a0)->field_20);
-    Unk_15b9390(reinterpret_cast<u64>(static_cast<nn::nex::Buffer*>(a0)->field_10));
+    Unk_15b9390(static_cast<nn::nex::Buffer*>(a0)->field_10);
     static_cast<nn::nex::Buffer*>(a0)->field_20 = r0;
     static_cast<nn::nex::Buffer*>(a0)->field_10 = r1;
     return true;

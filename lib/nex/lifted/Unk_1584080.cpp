@@ -59,7 +59,7 @@ struct Unk_244bae8 {
     virtual void vf13();
     Unk_244bae8() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_107ab40(void*);
 
 // 0x7101584080
@@ -75,7 +75,7 @@ void Unk_1584080(void* a0) {
     }
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_378;
     if (v0 != 0) {
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqPostInfo*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_2f0)->~_DDL_DataStoreReqPostInfo();
     Unk_107ab40(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8);

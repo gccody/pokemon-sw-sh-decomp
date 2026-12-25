@@ -160,7 +160,7 @@ struct Unk_24539e8 {
     Unk_24539e8() {}
 };
 void Unk_16216d0(void*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_1623070(u64, void*);
 void Unk_16230c0(u64, void*);
 void Unk_1623230(u64, void*);
@@ -254,7 +254,7 @@ void Unk_1622c30(void* a0) {
         while (p8 != p3) {
             Unk_1622c30_Self_70* p9 = p8->field_8;
             Unk_16216d0(p8->field_10);
-            Unk_15b9390(reinterpret_cast<u64>(p8));
+            Unk_15b9390(p8);
             p8 = p9;
         }
     }
@@ -270,7 +270,7 @@ void Unk_1622c30(void* a0) {
             } while (p10 != p12);
         }
         self->field_58 = p10;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_50));
+        Unk_15b9390(self->field_50);
     }
     Unk_1623070(reinterpret_cast<u64>(self->field_38), self->field_40);
     Unk_16230c0(reinterpret_cast<u64>(self->field_20), self->field_28);

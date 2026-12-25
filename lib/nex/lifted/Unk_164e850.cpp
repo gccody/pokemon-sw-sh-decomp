@@ -45,7 +45,7 @@ struct Unk_164eae0_Local38_0 {
 };
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
 void Unk_164ed80_read(nn::nex::ByteStream*, nn::nex::qVector<Unk_164da60>&);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_164f8d0(void*, void*);
 
 // 0x710164e850
@@ -74,7 +74,7 @@ void Unk_164e850(nn::nex::ByteStream* a0, nn::nex::ProtocolCallContext* a1) {
         } while (p0 != p2);
     }
     l0.field_8 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(l0.field_0));
+    Unk_15b9390(l0.field_0);
 }
 
 // 0x710164e990
@@ -103,7 +103,7 @@ void Unk_164e990(nn::nex::ByteStream* a0, nn::nex::ProtocolCallContext* a1) {
         } while (p0 != p2);
     }
     l0.field_8 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(l0.field_0));
+    Unk_15b9390(l0.field_0);
 }
 
 // 0x710164eae0
@@ -132,5 +132,5 @@ void Unk_164eae0(nn::nex::ByteStream* a0, nn::nex::ProtocolCallContext* a1) {
         } while (p0 != p2);
     }
     l0.field_8 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(l0.field_0));
+    Unk_15b9390(l0.field_0);
 }

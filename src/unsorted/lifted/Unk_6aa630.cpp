@@ -38,7 +38,7 @@ struct Unk_23a2a30 {
     virtual ~Unk_23a2a30();
     Unk_23a2a30() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 
 // 0x71006aa630
@@ -57,7 +57,7 @@ void Unk_6aa630(void* a0) {
             } while (p0 != p2);
         }
         self->field_18 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_10));
+        Unk_15b9390(self->field_10);
     }
     Unk_15b6e10(self);
 }
@@ -76,14 +76,14 @@ void Unk_6aa730(void* a0) {
                 u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x18);
                 if (v0 != 0) {
                     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2) - 0x10) = v0;
-                    Unk_15b9390(v0);
+                    Unk_15b9390(reinterpret_cast<void*>(v0));
                 }
                 p2 = reinterpret_cast<Unk_6aa730_Self_28*>(reinterpret_cast<u8*>(p3) - 0x18);
                 p3 = reinterpret_cast<Unk_6aa730_Self_28*>(reinterpret_cast<u8*>(p3) - 0x18);
             } while (p0 != p3);
         }
         self->field_30 = p0;
-        Unk_15b9390(reinterpret_cast<u64>(self->field_28));
+        Unk_15b9390(self->field_28);
     }
     Unk_6aa730_Self_10* p4 = self->field_10;
     if (p4 == nullptr) {
@@ -97,12 +97,12 @@ void Unk_6aa730(void* a0) {
             u64 v1 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p7) - 0x18);
             if (v1 != 0) {
                 *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p6) - 0x10) = v1;
-                Unk_15b9390(v1);
+                Unk_15b9390(reinterpret_cast<void*>(v1));
             }
             p6 = reinterpret_cast<Unk_6aa730_Self_10*>(reinterpret_cast<u8*>(p7) - 0x18);
             p7 = reinterpret_cast<Unk_6aa730_Self_10*>(reinterpret_cast<u8*>(p7) - 0x18);
         } while (p4 != p7);
     }
     self->field_18 = p4;
-    Unk_15b9390(reinterpret_cast<u64>(self->field_10));
+    Unk_15b9390(self->field_10);
 }

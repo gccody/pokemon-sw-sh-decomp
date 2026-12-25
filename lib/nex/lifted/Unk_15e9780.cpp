@@ -47,7 +47,7 @@ struct Unk_15b9340_Result {
 PKMN_OFFSET_ASSERT(Unk_15b9340_Result, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_15b9340_Result, field_4, 0x4);
 nn::nex::InetAddress* Unk_15b6dc0(u64);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern "C" unsigned long strlen(const char*);
 Unk_15b9340_Result* Unk_15b9340(u64);
 extern "C" char* strncpy(char*, const char*, unsigned long);
@@ -73,7 +73,7 @@ Unk_24510b0::Unk_24510b0(void* a0) {
     void* p0 = field_60;
     field_8 = r0;
     if (p0 != nullptr) {
-        Unk_15b9390(reinterpret_cast<u64>(static_cast<u8*>(p0) - 0x4));
+        Unk_15b9390(static_cast<u8*>(p0) - 0x4);
         field_60 = nullptr;
         *reinterpret_cast<bool*>(reinterpret_cast<u8*>(this) + 0x69) = false;
     }

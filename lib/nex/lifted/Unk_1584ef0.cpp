@@ -112,7 +112,7 @@ struct Unk_1586f00_Self_4c8 {
 };
 struct Unk_1586f00_Self_1c0 {
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x7101584ef0
 Unk_244bb68::~Unk_244bb68() {
@@ -131,12 +131,12 @@ Unk_244bb68::~Unk_244bb68() {
             } while (p1 != p3);
         }
         field_4d0 = p1;
-        Unk_15b9390(reinterpret_cast<u64>(field_4c8));
+        Unk_15b9390(field_4c8);
     }
     u64 v0 = field_498;
     if (v0 != 0) {
         field_4a0 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_1584ef0_Self_1c0* p4 = field_1c0;
     if (p4 != nullptr) {
@@ -149,7 +149,7 @@ Unk_244bb68::~Unk_244bb68() {
             } while (p4 != p6);
         }
         field_1c8 = p4;
-        Unk_15b9390(reinterpret_cast<u64>(field_1c0));
+        Unk_15b9390(field_1c0);
     }
     new (reinterpret_cast<u8*>(this) + 0x188) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(field_188)->Unk_15bc310();
@@ -173,12 +173,12 @@ Unk_244bbf0::~Unk_244bbf0() {
             } while (p1 != p3);
         }
         field_4d0 = p1;
-        Unk_15b9390(reinterpret_cast<u64>(field_4c8));
+        Unk_15b9390(field_4c8);
     }
     u64 v0 = field_498;
     if (v0 != 0) {
         field_4a0 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     Unk_1586f00_Self_1c0* p4 = field_1c0;
     if (p4 != nullptr) {
@@ -191,7 +191,7 @@ Unk_244bbf0::~Unk_244bbf0() {
             } while (p4 != p6);
         }
         field_1c8 = p4;
-        Unk_15b9390(reinterpret_cast<u64>(field_1c0));
+        Unk_15b9390(field_1c0);
     }
     new (reinterpret_cast<u8*>(this) + 0x188) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(field_188)->Unk_15bc310();

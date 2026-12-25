@@ -9,7 +9,7 @@
 // its end).
 bool Unk_15c3ee0(u64 buffer, void* data, u64 size, u64 pos);
 // 0x71015b9390: frees a block of NEX's allocator.
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);
 // 0x71015bca80: makes room for `size` characters in the string.
 void Unk_15bca80(nn::nex::String* self, size_t size);
 // 0x71015bd5f0: writes `size` bytes as hexadecimal digits to `out`, and
@@ -40,7 +40,7 @@ void Buffer::Unk_15c7dd0(size_t capacity, u8 flags) {
 
 // 0x71015c8140
 Buffer::~Buffer() {
-    Unk_15b9390(reinterpret_cast<u64>(m_data));
+    Unk_15b9390(m_data);
 }
 
 // The checksum of `size` bytes: the sum of the bytes of the sum of the 32-bit

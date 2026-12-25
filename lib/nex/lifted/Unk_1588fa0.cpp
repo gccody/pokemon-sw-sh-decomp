@@ -73,7 +73,7 @@ struct Unk_244ca18 {
     virtual void vf1();
     Unk_244ca18() {}
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x7101588fa0
 Unk_244bc78::~Unk_244bc78() {
@@ -87,7 +87,7 @@ Unk_244bc78::~Unk_244bc78() {
     }
     u64 v0 = field_278;
     if (v0 != 0) {
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqUpdateInfo*>(field_1f8)->~_DDL_DataStoreReqUpdateInfo();
     Unk_1588fa0_Self_1e0* p2 = field_1e0;
@@ -102,7 +102,7 @@ Unk_244bc78::~Unk_244bc78() {
             } while (p2 != p4);
         }
         field_1e8 = p2;
-        Unk_15b9390(reinterpret_cast<u64>(field_1e0));
+        Unk_15b9390(field_1e0);
     }
     reinterpret_cast<nn::nex::ProtocolCallContext*>(field_f8)->~ProtocolCallContext();
 }

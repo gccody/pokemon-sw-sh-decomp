@@ -799,7 +799,7 @@ struct Unk_164b7b0_Arg1_30 {
 };
 PKMN_OFFSET_ASSERT(Unk_164b7b0_Arg1_30, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_164b7b0_Arg1_30, field_c, 0xc);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -924,7 +924,7 @@ bool Unk_1641d10(void* a0, u64 a1) {
             }
             --self->field_e0;
             std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p4), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p6));
-            Unk_15b9390(reinterpret_cast<u64>(p6));
+            Unk_15b9390(p6);
             v1 = true;
         }
     } else {
@@ -948,7 +948,7 @@ Unk_2455740::~Unk_2455740() {
     }
     u64 v1 = field_d0;
     if (v1 != 0) {
-        Unk_15b9390(v1 - 4);
+        Unk_15b9390(reinterpret_cast<void*>(v1 - 4));
     }
     Unk_15d8b20(field_4c8);
     new (reinterpret_cast<u8*>(this) + 0x4b8) Unk_2456418;
@@ -977,7 +977,7 @@ Unk_2455740::~Unk_2455740() {
         Unk_1642780_Self_3f0* p7 = p3;
         while (p7 != p2) {
             Unk_1642780_Self_3f0* p8 = p7->field_8;
-            Unk_15b9390(reinterpret_cast<u64>(p7));
+            Unk_15b9390(p7);
             p7 = p8;
         }
     }
@@ -1259,7 +1259,7 @@ Unk_2455ae0::~Unk_2455ae0() {
         while (p12 != p7) {
             Unk_1648830_Self_2b8* p13 = p12->field_8;
             (&p12->field_10)->vf0();
-            Unk_15b9390(reinterpret_cast<u64>(p12));
+            Unk_15b9390(p12);
             p12 = p13;
         }
     }
@@ -1345,5 +1345,5 @@ void Unk_164b7b0(u64 a0, void* a1) {
             }
         }
     }
-    Unk_15b9390(reinterpret_cast<u64>(p1_));
+    Unk_15b9390(p1_);
 }

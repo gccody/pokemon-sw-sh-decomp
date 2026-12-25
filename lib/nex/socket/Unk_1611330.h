@@ -28,4 +28,4 @@ PKMN_SIZE_ASSERT(InetAddress, 0x90);
 }  // namespace nn
 
 // 0x71015b9390: frees a block of NEX's container allocator.
-void Unk_15b9390(u64 p);
+void Unk_15b9390(void* p);

@@ -125,7 +125,7 @@ struct Unk_244d958 {
     Unk_244d958() {}
 };
 extern Unk_27f9af8_Data Unk_27f9af8;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x710159b4f0
 void Unk_159b4f0(void* a0) {
@@ -166,12 +166,12 @@ void Unk_15a94f0(void* a0) {
     u64 v0 = static_cast<Unk_244e308*>(a0)->field_a8;
     if (v0 != 0) {
         static_cast<Unk_244e308*>(a0)->field_b0 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     u64 v1 = static_cast<Unk_244e308*>(a0)->field_90;
     if (v1 != 0) {
         static_cast<Unk_244e308*>(a0)->field_98 = v1;
-        Unk_15b9390(v1);
+        Unk_15b9390(reinterpret_cast<void*>(v1));
     }
     new (static_cast<u8*>(a0) + 0x68) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(static_cast<Unk_244e308*>(a0)->field_68)->Unk_15bc310();

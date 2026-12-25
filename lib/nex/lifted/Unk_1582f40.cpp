@@ -108,7 +108,7 @@ PKMN_OFFSET_ASSERT(Unk_244ca18, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_244ca18, field_30, 0x30);
 struct Unk_1589150_Self_28 {
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 
 // 0x7101582f40
 void Unk_1582f40(void* a0) {
@@ -123,7 +123,7 @@ void Unk_1582f40(void* a0) {
     }
     u64 v0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_348;
     if (v0 != 0) {
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     reinterpret_cast<nn::nex::_DDL_DataStoreReqPostInfoV1*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_2c8)->~_DDL_DataStoreReqPostInfoV1();
     reinterpret_cast<nn::nex::_DDL_DataStorePreparePostParamV1*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_1b8)->~_DDL_DataStorePreparePostParamV1();
@@ -146,5 +146,5 @@ Unk_244ca18::~Unk_244ca18() {
         } while (p0 != p2);
     }
     field_30 = p0;
-    Unk_15b9390(reinterpret_cast<u64>(field_28));
+    Unk_15b9390(field_28);
 }

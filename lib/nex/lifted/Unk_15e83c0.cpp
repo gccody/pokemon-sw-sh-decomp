@@ -60,7 +60,7 @@ PKMN_OFFSET_ASSERT(Unk_15b9340_Result, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_15b9340_Result, field_4, 0x4);
 void* Unk_15c42a0_get(const Unk_15c42a0*);
 u64 Unk_15c42b0_get(const Unk_15c42b0*);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 extern "C" unsigned long strlen(const char*);
 Unk_15b9340_Result* Unk_15b9340(u64);
 extern "C" char* strncpy(char*, const char*, unsigned long);
@@ -93,7 +93,7 @@ void Unk_15e96f0(void* a0, void* a1) {
     Unk_15e96f0_Self* self = static_cast<Unk_15e96f0_Self*>(a0);
     void* p0 = self->field_60;
     if (p0 != nullptr) {
-        Unk_15b9390(reinterpret_cast<u64>(static_cast<u8*>(p0) - 0x4));
+        Unk_15b9390(static_cast<u8*>(p0) - 0x4);
         self->field_60 = nullptr;
         *reinterpret_cast<bool*>(reinterpret_cast<u8*>(self) + 0x69) = false;
     }

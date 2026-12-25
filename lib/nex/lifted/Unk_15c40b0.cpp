@@ -335,7 +335,7 @@ struct Unk_15d4ee0_Self;
 struct nn::nex::ObjectThreadRoot {
     ~ObjectThreadRoot();
 };
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 void Unk_15d0500(u64, void*, u32);
 extern u8 Unk_244fa11;
@@ -361,7 +361,7 @@ nn::nex::HMACChecksum::~HMACChecksum() {
     u64 v0 = field_28;
     if (v0 != 0) {
         field_30 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (reinterpret_cast<u8*>(this) + 0x18) Unk_244dc08;
 }
@@ -374,7 +374,7 @@ void Unk_15c4110(void* a0) {
     u64 v0 = self->field_28;
     if (v0 != 0) {
         self->field_30 = v0;
-        Unk_15b9390(v0);
+        Unk_15b9390(reinterpret_cast<void*>(v0));
     }
     new (reinterpret_cast<u8*>(self) + 0x18) Unk_244dc08;
     Unk_15b6e10(self);

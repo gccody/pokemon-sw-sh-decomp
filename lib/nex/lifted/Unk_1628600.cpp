@@ -22,7 +22,7 @@ struct Unk_162d630_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_162d630_Arg1, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_162d630_Arg1, field_20, 0x20);
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 u8* Unk_15b9340(u64);
 extern "C" void* memmove(void*, const void*, unsigned long);
 void Unk_15c8ad0(void*, u64, u64);
@@ -38,7 +38,7 @@ void Unk_1628600(void* a0, void* a1, void* a2) {
         u64 v2;
         if (p0 != nullptr) {
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = p0;
-            Unk_15b9390(reinterpret_cast<u64>(p0));
+            Unk_15b9390(p0);
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0 = nullptr;
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_10 = 0;
             static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = nullptr;

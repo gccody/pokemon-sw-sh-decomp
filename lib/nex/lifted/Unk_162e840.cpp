@@ -558,7 +558,7 @@ Unk_27f9a38_Data_8* Unk_15b6dc0(u64);
 extern Unk_27f9a38_Data Unk_27f9a38 __attribute__((visibility("hidden")));
 extern u64 Unk_27f9750;
 extern u8 Unk_27f9748;
-void Unk_15b9390(u64);
+void Unk_15b9390(void*);
 void Unk_15b6e10(void*);
 extern Unk_27f9a40_Data_0* Unk_27f9a40 __attribute__((visibility("hidden")));
 extern Unk_27f9a58_Data Unk_27f9a58 __attribute__((visibility("hidden")));
@@ -660,7 +660,7 @@ void Unk_162e8c0() {
                 Unk_27f9a40_Data_0* p5 = p2;
                 while (p5 != p0) {
                     Unk_27f9a40_Data_0* p6 = p5->field_8;
-                    Unk_15b9390(reinterpret_cast<u64>(p5));
+                    Unk_15b9390(p5);
                     p5 = p6;
                 }
             }
@@ -744,7 +744,7 @@ void Unk_1632c50(void* a0) {
             do {
                 Unk_1632c50_Self_b0* p6 = p5->field_8;
                 reinterpret_cast<Unk_1632c50_Self_b0_10*>(&p5->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p5));
+                Unk_15b9390(p5);
                 p5 = p6;
             } while (p5 != p0);
             void* p7 = self->field_90;
@@ -782,7 +782,7 @@ void Unk_1632d20(void* a0) {
             do {
                 Unk_1632d20_Self_b0* p6 = p5->field_8;
                 reinterpret_cast<Unk_1632d20_Self_b0_10*>(&p5->field_10)->vf0();
-                Unk_15b9390(reinterpret_cast<u64>(p5));
+                Unk_15b9390(p5);
                 p5 = p6;
             } while (p5 != p0);
             void* p7 = self->field_90;
@@ -837,7 +837,7 @@ bool Unk_1633120(void* a0, u64 a1) {
             }
             --self->field_98;
             std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p4), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p6));
-            Unk_15b9390(reinterpret_cast<u64>(p6));
+            Unk_15b9390(p6);
             v1 = true;
         }
     } else {
