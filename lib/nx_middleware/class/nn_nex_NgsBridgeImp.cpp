@@ -22,7 +22,7 @@ struct Unk_159b400 {
 };
 PKMN_OFFSET_ASSERT(Unk_159b400, field_8, 0x8);
 
-void Unk_163ece0(u64, u64);
+bool Unk_163ece0(u64, u64);
 
 struct Unk_159b410 {
     u8 _0[0x8];
@@ -30,7 +30,7 @@ struct Unk_159b410 {
 };
 PKMN_OFFSET_ASSERT(Unk_159b410, field_8, 0x8);
 
-void Unk_163ecf0(u64, u64);
+bool Unk_163ecf0(u64, u64);
 
 namespace nn {
 namespace nex {

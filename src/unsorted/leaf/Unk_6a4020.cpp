@@ -97,12 +97,12 @@ struct Unk_6a4cc0 {
 };
 PKMN_OFFSET_ASSERT(Unk_6a4cc0, field_b0, 0xb0);
 
-void Unk_163ece0(u64, u64);
+bool Unk_163ece0(u64, u64);
 
 // 0x71006a4cc0
-void Unk_6a4cc0_call(const Unk_6a4cc0* self, u64 value) {
+void Unk_6a4cc0_call(const Unk_6a4cc0* self, u64 id) {
     if (self->field_b0 != 0) {
-        Unk_163ece0(self->field_b0, value);
+        Unk_163ece0(self->field_b0, id);
     }
 }
 
