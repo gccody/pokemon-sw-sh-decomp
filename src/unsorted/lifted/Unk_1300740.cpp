@@ -515,31 +515,6 @@ u64 Unk_1307060(void* a0, u32 a1, u32 a2) {
            static_cast<u64>(v5);
 }
 
-// 0x7101307950
-bool Unk_1307950(void*, void* a1) {
-    u16* p1_ = static_cast<u16*>(a1);
-    u16 v0 = *p1_;
-    if (static_cast<u32>(v0 - 0x430) < 0x20) {
-        *p1_ = v0 - 0x20;
-        return true;
-    }
-    switch (v0) {
-        case 0xe3:
-        case 0xe5:
-        case 0xec:
-        case 0xf0:
-        case 0xf2:
-        case 0xf8:
-        case 0xf9:
-        case 0xfd:
-        case 0xfe:
-            *p1_ = v0 - 0x20;
-            return true;
-        default:
-            return false;
-    }
-}
-
 // 0x7101309ba0
 bool Unk_1309ba0(void* a0, void* a1) {
     Unk_1309ba0_Self* self = static_cast<Unk_1309ba0_Self*>(a0);

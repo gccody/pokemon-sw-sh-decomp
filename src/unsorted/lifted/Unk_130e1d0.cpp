@@ -181,7 +181,7 @@ struct Unk_131fd70_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_131fd70_Self, field_e0, 0xe0);
 extern const u32 Unk_1b160c0[] __attribute__((visibility("hidden")));
-bool Unk_130e260(void*, void*, void*, u64, u32, u32, u32);
+bool Unk_130e260(void*, const u16*, void*, u64, u32, u32, u32);
 void Unk_130e5d0(void*, void*);
 void* Unk_1780850_call(const Unk_1780850*, u32);
 void* Unk_1310850_get(const Unk_1310850*);
@@ -210,7 +210,7 @@ u32 Unk_130e1d0(u32 a0) {
 
 // 0x710130e200
 void Unk_130e200(void* a0, void* a1, void* a2, u64 a3, u32 a4, u32 a5, u64 a6) {
-    if (!Unk_130e260(a0, a1, a2, a3, a4, a5, a6)) {
+    if (!Unk_130e260(a0, static_cast<const u16*>(a1), a2, a3, a4, a5, a6)) {
         return;
     }
     Unk_130e200_Local40 l0;
