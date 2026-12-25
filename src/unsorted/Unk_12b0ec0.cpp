@@ -19,6 +19,8 @@ void Unk_e83430_call(const Unk_e83430* self, void* key);
 void Unk_e83850_call(const Unk_e83850* self, void* key);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 void Unk_14ab040(u64 self, const u64& pane, bool visible);
+void Unk_12aff60(void* self);
+void Unk_14bbf30(void* self, void* pokemon, u32 arg2, u32 arg3, void* done);
 void Unk_14bccd0(void* self, void* name, u32 arg2, void* done);
 
 namespace {
@@ -27,6 +29,18 @@ namespace {
 struct Unk_Icon {
     u8 _0[0x3d0];
 };
+
+// One of the Pokemon a page shows (the class of Unk_14bbf30).
+struct Unk_PokeIcon {
+    u8 _0[0x3e0];
+};
+
+// The derived class whose page shows Pokemon.
+struct Unk_PokeView {
+    u8 _0[0x4c8];
+    Unk_PokeIcon* field_4c8;
+};
+PKMN_OFFSET_ASSERT(Unk_PokeView, field_4c8, 0x4c8);
 
 // What these functions read of the derived classes.
 struct Unk_View : public Unk_242be70 {
@@ -88,7 +102,36 @@ inline void Unk_PlayState(Unk_23f4760* player,
     }
 }
 
+inline void Unk_SetPokemon(Unk_PokeIcon* icon, void* pokemon, Unk_c6e010_Callable done) {
+    Unk_14bbf30(icon, pokemon, 0, 0, Unk_ByValue(done));
+}
+
 }  // namespace
+
+// 0x71012b07a0
+void Unk_12b07a0(void* a0, const Unk_239a418_Ref<Unk_239a418>* a1, s32 a2) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    Unk_12aff60(self);
+    Unk_23d3240_Parts parts{};
+    for (s32 i = 0; i < 30; ++i) {
+        Unk_23d3240_Parts icon =
+            Unk_23d3240_Sub(Unk_23d3240_Sub(parts, Unk_23d3240_Numbered("L_icon_%02d", i)),
+                            Unk_23d3240_Literal("L_pokeicon_00"));
+        if (i >= a2) {
+            Unk_14ab040(reinterpret_cast<u64>(self->Unk_Parts().Get()), icon.Pane(), false);
+        } else {
+            Unk_239a418_Ref<Unk_239a418> pokemon = a1[i];
+            Unk_14ab040(reinterpret_cast<u64>(self->Unk_Parts().Get()), icon.Pane(), true);
+            Unk_SetPokemon(reinterpret_cast<Unk_PokeView*>(self)->field_4c8 + i, pokemon.m_ptr,
+                           Unk_c6e010_Callable{});
+        }
+    }
+    if (a2 > 1) {
+        self->Unk_SetText(Unk_23d3240_Parts{}.Pane("T_title_00"), 0x633acbd76464d365, 0);
+    } else {
+        self->Unk_SetText(Unk_23d3240_Parts{}.Pane("T_title_00"), 0xc140e7cb6966b763, 0);
+    }
+}
 
 // 0x71012b0ec0
 void Unk_12b0ec0(u64 a0, u32 a1) {

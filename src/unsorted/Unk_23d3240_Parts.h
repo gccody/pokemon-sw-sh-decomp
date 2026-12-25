@@ -77,6 +77,14 @@ public:
         return Unk_23d3240_Hash(str);
     }
 
+    // The part itself, by its prefix.
+    u64 Pane() const {
+        char str[100] = {};
+        if (field_0.field_0[0] != '\0')
+            snprintf(str, sizeof(str), "pane_%s", field_0.field_0);
+        return Unk_23d3240_Hash(str);
+    }
+
     Unk_23d3240_Name field_0;
 };
 
@@ -87,10 +95,18 @@ inline Unk_23d3240_Name Unk_23d3240_Numbered(const char* format, u32 number) {
     return name;
 }
 
+// A name written in the source.
+inline Unk_23d3240_Name Unk_23d3240_Literal(const char* format) {
+    Unk_23d3240_Name name{};
+    snprintf(name.field_0, sizeof(name.field_0), format);
+    return name;
+}
+
 // The parts of a part: its prefix is "<prefix>_<name>", or the one there is
 // (none at all without either).
 inline Unk_23d3240_Parts Unk_23d3240_Sub(const Unk_23d3240_Parts& parent,
                                          const Unk_23d3240_Name& name) {
+    Unk_23d3240_Parts parts;
     char str[100] = {};
     if (parent.field_0.field_0[0] != '\0') {
         if (name.field_0[0] != '\0')
@@ -98,11 +114,12 @@ inline Unk_23d3240_Parts Unk_23d3240_Sub(const Unk_23d3240_Parts& parent,
         else
             snprintf(str, sizeof(str), "%s", parent.field_0.field_0);
     } else {
-        if (name.field_0[0] == '\0')
-            return Unk_23d3240_Parts{};
+        if (name.field_0[0] == '\0') {
+            parts = Unk_23d3240_Parts{};
+            return parts;
+        }
         snprintf(str, sizeof(str), "%s", name.field_0);
     }
-    Unk_23d3240_Parts parts;
     parts.field_0 = str;
     return parts;
 }
