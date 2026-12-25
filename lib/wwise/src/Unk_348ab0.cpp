@@ -3,6 +3,7 @@
 // its bank is loaded. Placeholder names.
 #include <nn/os.h>
 #include <string.h>
+#include "Unk_348ab0.h"
 #include "Unk_3dd7b0.h"
 #include "containers.h"
 
@@ -10,23 +11,6 @@ extern nn::os::MutexType Unk_24bbc90;
 extern u32 Unk_2382e78;
 Unk_3dd7b0_T* Unk_3dd7e0(u32 a0, u32 a1, Unk_3dd7b0_Ctx* a2);
 u32 Unk_3ddce0(Unk_3dd7b0_T* self, const void* data, u32 size);
-
-// The format chunk of a RIFF file.
-struct Unk_348ab0_Format {
-    u16 field_0;  // the kind of samples
-    u16 field_2;  // channels
-    u32 field_4;
-    u32 field_8;
-    u16 field_c;  // bytes of a sample of all channels
-    u16 field_e;  // bits of a sample
-};
-PKMN_SIZE_ASSERT(Unk_348ab0_Format, 0x10);
-
-// How a chunk of a RIFF file starts.
-struct Unk_348ab0_Chunk {
-    u32 field_0;  // its ID
-    u32 field_4;  // its size
-};
 
 static inline f32 Unk_ToS16Range(f32 value) {
     f32 result = 32767.0f;

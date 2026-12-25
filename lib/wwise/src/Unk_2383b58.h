@@ -103,8 +103,8 @@ typedef Unk_HashListBareEx<Unk_34aa50_Key, Unk_34aa50_Item, Unk_34aa50_Policy> U
 // What a bank says of one of its media.
 struct Unk_237f4b0_Media {
     u32 field_0;  // its ID, 0 for none
-    u32 field_4;
-    u32 field_8;
+    u32 field_4;  // where it is in the data
+    u32 field_8;  // its size
 };
 
 // A loaded bank.
@@ -128,7 +128,8 @@ struct Unk_237f4b0 {
     u8 _3c[4];
     s32 field_40;  // the pool of field_28
     bool field_44;  // that is only for it
-    u32 field_48;  // number of field_30
+    u32 field_48;  // number of field_30 that are loaded
+    u32 field_4c;  // and of all
     u64 field_50;
     u64 field_58;
     Unk_Array<Unk_342590_Obj*> field_60;
