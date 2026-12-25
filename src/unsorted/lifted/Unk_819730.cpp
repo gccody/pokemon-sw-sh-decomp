@@ -16,10 +16,10 @@ PKMN_OFFSET_ASSERT(Unk_819730_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_819730_Self, field_40, 0x40);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0*);
 u32 Unk_802470_getField1c(const Unk_802470*);
-void* Unk_7fe210_call(const Unk_7fe210*, u32, u32);
+void* Unk_7fe210_call(const Unk_7fe210*, u8, u32);
 
 // 0x7100819730
-u8 Unk_819730(void* a0, u32 a1) {
+u8 Unk_819730(void* a0, u8 a1) {
     Unk_819730_Self* self = static_cast<Unk_819730_Self*>(a0);
     void* p0 = self->field_40;
     u16 r0 = Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(p0));

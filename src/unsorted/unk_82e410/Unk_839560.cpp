@@ -2,6 +2,7 @@
 // Unk_23ad4b8's function: takes the effects of a set off the objects it
 // names.
 #include "unsorted/unk_82e410/Handler.h"
+#include "unsorted/unk_82e410/Kinds.h"
 
 struct Unk_7cb360;
 struct Unk_80e920_Self;
@@ -15,22 +16,6 @@ void Unk_810a70_update(const Unk_810a70* self, u8 arg1);
 void Unk_810ae0_update(const Unk_810ae0* self, u8 arg1);
 void Unk_812890(const Unk_811d90_Self* self, u32 pokeId, u32 kind);
 bool Unk_8393f0(void* flags);
-
-// A set of kinds: its size in bytes, then its bits
-struct Unk_839560_Kinds {
-    u8 field_0[4];
-
-    bool Unk_Test(u32 kind) const {
-        const u8 index = (kind >> 3) + 1;
-        return index < field_0[0] && (1 << (kind & 7) & field_0[index]) != 0;
-    }
-};
-struct Unk_839560_Arg {
-    u8 field_0;
-    u8 field_1;
-    Unk_839560_Kinds field_2;
-    bool field_6;
-};
 
 // NON_MATCHING: the original keeps the result in a register and works out
 // the flags' address in the loop; here it's hoisted and the result is spilled.

@@ -9,34 +9,6 @@
 bool Unk_786d90(u16 id);
 bool Unk_780ec0(u32 move);
 
-// What 0x710088b770 gives Unk_819fb0 (field_0 the Pokemon).
-struct Unk_862a90_Arg {
-    u8 field_0;
-    u8 _1;
-    u16 field_2_0 : 5;
-    u16 field_2_5 : 5;
-    u16 field_2_a : 6;
-    u32 field_4;
-    u16 field_8;
-    u8 field_a;
-    u8 _b;
-    Unk_23acc98_Message field_c;
-
-    Unk_862a90_Arg()
-        : field_0(0x1f),
-          field_2_0(0),
-          field_2_5(0),
-          field_2_a(0),
-          field_4(0),
-          field_8(0),
-          field_a(0) {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_862a90_Arg, field_c, 0xc);
-PKMN_SIZE_ASSERT(Unk_862a90_Arg, 0x30);
 bool Unk_819fb0(const Unk_819600_Self* self, const Unk_862a90_Arg& arg);
 
 // 0x710088b640

@@ -88,7 +88,7 @@ bool Unk_81be40(const Unk_819600_Self* self);
 u8 Unk_81bf40(const Unk_819600_Self* self, u8 pokeId);
 u8 Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* out);
 void Unk_81c300(const Unk_819600_Self* self, u8 pokeId, u32 value);
-u8 Unk_819c80(const Unk_819600_Self* self, const void* arg);
+bool Unk_819c80(const Unk_819600_Self* self, const void* arg);
 bool Unk_819b00(const Unk_819600_Self* self, const Unk_82ec20_Arg& arg);
 
 // --- The parameter blocks, by receiver.
