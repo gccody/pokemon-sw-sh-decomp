@@ -779,3 +779,85 @@ void Unk_15a75f0(void* a0, void* a1) {
     EndStructure(s, start, length);
 }
 
+struct Unk_158aff0;
+struct Unk_158bd80;
+void Unk_158bd80_read(nn::nex::ByteStream* s, Unk_158bd80& v);
+void Unk_15a7030(void*, void*);
+void Unk_158b530(void*, void*);
+struct Unk_158aff0_F {
+    u8 _0[0x8];
+    u8 m_version;
+    u8 _9[0x7];
+    u64 field_10;
+    u64 field_18;
+    u32 field_20;
+    u8 _24[0x4];
+    nn::nex::String field_28;
+    u16 field_50;
+    u8 _52[0x6];
+    u8 field_58[0x38];
+    u8 field_90[0x28];
+    u8 field_b8[0x28];
+    Unk_DateTimeValue field_e0;
+    Unk_DateTimeValue field_e8;
+    u16 field_f0;
+    u8 field_f2;
+    u32 field_f4;
+    u32 field_f8;
+    u32 field_fc;
+    Unk_DateTimeValue field_100;
+    Unk_DateTimeValue field_108;
+    u8 field_110[0x18];
+    u8 field_128[0x18];
+};
+PKMN_OFFSET_ASSERT(Unk_158aff0_F, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_158aff0_F, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_158aff0_F, field_f4, 0xf4);
+PKMN_OFFSET_ASSERT(Unk_158aff0_F, field_128, 0x128);
+
+// 0x710158aff0: N2nn3nex17DataStoreMetaInfoE
+void Unk_158aff0_read(nn::nex::ByteStream* s, Unk_158aff0& structure) {
+    Unk_158aff0_F& v = reinterpret_cast<Unk_158aff0_F&>(structure);
+    v.m_version = 0;
+    bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        ReadField(s, v.m_version);
+        if (s->m_error) return;
+        if (!ReadLength(s, length)) return;
+    }
+    size_t start = s->m_pos;
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_10)) return;
+    if (!ReadField(s, v.field_18)) return;
+    if (!ReadField(s, v.field_20)) return;
+    Unk_162d000_read(s, v.field_28);
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_50)) return;
+    Unk_162d6a0_read(s, reinterpret_cast<Unk_162d6a0&>(v.field_58));
+    if (s->m_error) return;
+    Unk_158bd80_read(s, reinterpret_cast<Unk_158bd80&>(v.field_90));
+    if (s->m_error) return;
+    Unk_158bd80_read(s, reinterpret_cast<Unk_158bd80&>(v.field_b8));
+    if (s->m_error) return;
+    Unk_ReadDate(s, v.field_e0);
+    if (s->m_error) return;
+    Unk_ReadDate(s, v.field_e8);
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_f0)) return;
+    ReadField(s, v.field_f2);
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_f4)) return;
+    if (!ReadField(s, v.field_f8)) return;
+    if (!ReadField(s, v.field_fc)) return;
+    Unk_ReadDate(s, v.field_100);
+    if (s->m_error) return;
+    Unk_ReadDate(s, v.field_108);
+    if (s->m_error) return;
+    Unk_15a7030(s, v.field_110);
+    if (s->m_error) return;
+    Unk_158b530(s, v.field_128);
+    if (s->m_error) return;
+    if (noHeader) return;
+    EndStructure(s, start, length);
+}

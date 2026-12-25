@@ -36,7 +36,7 @@ void Unk_158cf90_update();
 void Unk_158cfa0_update();
 void Unk_158cfb0(void*, void*);
 void Unk_158d020_update();
-void Unk_158d0a0();
+void Unk_158d0a0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_158d1f0(void*, void*);
 void Unk_158d300(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_158d3b0_update();

@@ -11,6 +11,10 @@
 // where it is defined.
 struct Unk_Buffer {
     Unk_Buffer() { Unk_15cf190(reinterpret_cast<nn::nex::qBuffer*>(this), 0, 0); }
+    Unk_Buffer(const Unk_Buffer& other) {
+        Unk_15cf230(reinterpret_cast<nn::nex::qBuffer*>(this),
+                    reinterpret_cast<const nn::nex::qBuffer&>(other));
+    }
     Unk_Buffer& operator=(const Unk_Buffer& other) {
         Unk_15cf360(reinterpret_cast<nn::nex::qBuffer*>(this),
                     reinterpret_cast<const nn::nex::qBuffer&>(other));
@@ -23,6 +27,7 @@ struct Unk_Buffer {
 class Unk_240d1b8 : public nn::nex::RootObject {
 public:
     Unk_240d1b8() : field_8(0), field_9(3) {}
+    Unk_240d1b8(const Unk_240d1b8& other) : field_8(other.field_8), field_9(other.field_9), field_10(other.field_10) {}
     ~Unk_240d1b8() override {}
     Unk_240d1b8& operator=(const Unk_240d1b8& other) {
         field_8 = other.field_8;
@@ -40,6 +45,8 @@ PKMN_SIZE_ASSERT(Unk_240d1b8, 0x28);
 class Unk_240d198 : public Unk_240d1b8 {
 public:
     Unk_240d198() { field_10 = nn::nex::qVector<u64>(); }
+    Unk_240d198(const Unk_240d198& other) : Unk_240d1b8(other) {}
+    Unk_240d198& operator=(const Unk_240d198& other) = default;
     ~Unk_240d198() override {}
 };
 

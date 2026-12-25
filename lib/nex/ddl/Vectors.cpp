@@ -71,23 +71,29 @@ public:
 // 0x7101598a20
 template void std::vector<Unk_158a2d0, nn::nex::MemAllocator<Unk_158a2d0>>::__push_back_slow_path(const Unk_158a2d0&);
 
-class Unk_244cbd8 {
+namespace nn {
+namespace nex {
+
+class _DDL_DataStoreMetaInfo {
 public:
-    Unk_244cbd8(const Unk_244cbd8& other);
-    virtual ~Unk_244cbd8();
+    _DDL_DataStoreMetaInfo(const _DDL_DataStoreMetaInfo& other);
+    virtual ~_DDL_DataStoreMetaInfo();
 
     u8 field_8[0x138];
 };
-PKMN_SIZE_ASSERT(Unk_244cbd8, 0x140);
+PKMN_SIZE_ASSERT(_DDL_DataStoreMetaInfo, 0x140);
 
-class Unk_244cb78 : public Unk_244cbd8 {
+class DataStoreMetaInfo : public _DDL_DataStoreMetaInfo {
 public:
-    Unk_244cb78(const Unk_244cb78& other) : Unk_244cbd8(other) {}
-    virtual ~Unk_244cb78();
+    DataStoreMetaInfo(const DataStoreMetaInfo& other) : _DDL_DataStoreMetaInfo(other) {}
+    virtual ~DataStoreMetaInfo();
 };
 
+}  // namespace nex
+}  // namespace nn
+
 // 0x7101598350
-template void std::vector<Unk_244cb78, nn::nex::MemAllocator<Unk_244cb78>>::__push_back_slow_path(const Unk_244cb78&);
+template void std::vector<nn::nex::DataStoreMetaInfo, nn::nex::MemAllocator<nn::nex::DataStoreMetaInfo>>::__push_back_slow_path(const nn::nex::DataStoreMetaInfo&);
 
 class Unk_23a2990 {
 public:
