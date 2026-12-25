@@ -63,12 +63,14 @@ inline u64 Unk_Date(u64 seconds, s32 epoch) {
 }
 
 // The date of a number of seconds since 1970.
+// NON_MATCHING: the same operations, scheduled in another order.
 // 0x71015b7b30
 void Unk_15b7b30(void* date, void* seconds) {
     static_cast<Unk_15b7b20*>(date)->m_value = Unk_Date(*static_cast<const u64*>(seconds), 2440588);
 }
 
 // The date of a number of seconds since 2000.
+// NON_MATCHING: the same operations, scheduled in another order.
 // 0x71015b85e0
 Unk_15b7b20 Unk_15b85e0(u64 seconds) {
     return Unk_15b7b20(Unk_Date(seconds, 2451545));
