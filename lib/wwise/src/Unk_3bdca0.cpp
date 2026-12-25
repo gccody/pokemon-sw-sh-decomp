@@ -71,7 +71,47 @@ struct Unk_3bdca0 {
     Unk_3bdca0_List field_10;
 };
 
-bool Unk_3bd7c0(Unk_3bd6b0* self, u32 time);  // true when it has ended
+// Decibels from a level, without the small number Unk_ToDecibels adds.
+static inline f32 Unk_3bd7c0_ToDecibels(f32 level) {
+    u32 bits = Unk_FloatToBits(level);
+    f32 fraction = Unk_BitsToFloat((bits & 0x7fffff) | 0x3f800000);
+    f32 exponent = static_cast<f32>((bits >> 23) & 0xff) - 127.0f;
+    f32 y = (fraction - 1.0f) / (fraction + 1.0f);
+    f32 y2 = y * y;
+    f32 series = 2.0f * y * (y2 * 0.33333334f + 1.0f);
+    f32 log = series + exponent * 0.6931472f;
+    return log * 0.4342945f * 20.0f;
+}
+
+f32 Unk_32e950(f32 at, f32 from, f32 to, u32 curve);
+
+// 0x71003bd7c0: the value at a time, for its users: true when it has ended
+bool Unk_3bd7c0(Unk_3bd6b0* self, u32 time) {
+    bool done;
+    f32 value;
+    if (time >= self->field_18 + self->field_1c) {
+        value = self->field_14;
+        done = true;
+    } else {
+        if (self->field_40_1 && self->field_44 != 0.0f) {
+            value = self->field_14 + self->field_44 * (self->field_10 - self->field_14);
+        } else {
+            self->field_20 = time > self->field_18 ? static_cast<f32>(time - self->field_18) /
+                                                         static_cast<f32>(self->field_1c)
+                                                   : 0.0f;
+            value = Unk_32e950(self->field_20, self->field_8, self->field_c, self->field_38);
+        }
+        if (self->field_40_0)
+            value = Unk_3bd7c0_ToDecibels(value);
+        done = false;
+    }
+    self->field_10 = value;
+    for (Unk_Array<Unk_3bdca0_User*, Unk_PoolDefault, 4>::Iterator user = self->field_28.Begin();
+         user != self->field_28.End(); ++user)
+        (*user)->vf0(self->field_0, value, done);
+    return done;
+}
+
 u32 Unk_3bd940(Unk_3bd6b0* self, Unk_3bdd90_Params* params, u32 time);
 void Unk_3bdcd0(Unk_3bdca0* self, Unk_3bdca0_List* list);
 void Unk_3be5a0(Unk_3bdca0* self, u32 time, Unk_3bdca0_List* list);
