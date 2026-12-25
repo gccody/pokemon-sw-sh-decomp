@@ -42,6 +42,43 @@ public:
         to[length] = Unk_1f44105;
     }
 
+    // The terminator past the end.
+    const char& operator[](s32 index) const {
+        if (index < 0 || index >= m_size) {
+            return Unk_1f44105;
+        }
+        return m_string[index];
+    }
+
+    // Writes `count` characters of `other` over those from `at` on.
+    s32 copyAt(s32 at, const SafeStringBase<char>& other, s32 count) {
+        char* to = buffer();
+        s32 length = calcLength();
+        if (count >= m_size - at) {
+            count = m_size - at - 1;
+        }
+        if (count <= 0) {
+            return 0;
+        }
+        memcpy(&to[at], other.cstr(), count);
+        if (at + count > length) {
+            to[at + count] = Unk_1f44105;
+        }
+        return count;
+    }
+
+    // Leaves `length` characters.
+    s32 trim(s32 length) {
+        if (length >= m_size) {
+            return calcLength();
+        }
+        if (length < 0) {
+            length = 0;
+        }
+        buffer()[length] = Unk_1f44105;
+        return length;
+    }
+
     void append(char c) {
         s32 length = calcLength();
         if (length < m_size - 1) {

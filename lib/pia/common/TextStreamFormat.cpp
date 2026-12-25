@@ -55,6 +55,7 @@ public:
     void vf19(Unk_171f4b0_stream* stream, int, s64 value);
     void vf20(Unk_171f4b0_stream* stream, int, f32 value);
     void vf21(Unk_171f4b0_stream* stream, const void* from, u32 bits);
+    void vf22(Unk_171f4b0_stream* stream, const SafeStringBase<char>& text, u32 size);
     void vf23(Unk_171f4b0_stream* stream, const void* from, u32 size);
     void vf24(Unk_171f4b0_stream* stream, const SafeStringBase<char>& text);
 
@@ -88,6 +89,13 @@ T Unk_1720690_size(T size) {
     return groups * 4;
 }
 
+// (What's in front of it is read, that shows by the call of vf3, but nothing depends on it.)
+bool Unk_17203b0_isQuote(const SafeStringBase<char>& text, u32 index) {
+    const char last = index != 0 ? text.at(index - 1) : '\0';
+    static_cast<void>(last);
+    return text.at(index) == '"';
+}
+
 }  // namespace
 
 // 0x710171e2c0
@@ -119,6 +127,33 @@ void TextStreamFormat::vf10(Unk_171f4b0_stream* stream, BufferedSafeStringBase<c
     Lock lock(&s_Mutex);
     Unk_171e480(this, stream);
     to->copy(s_Buffer);
+}
+
+// 0x710171f0a0: a number in binary, the first digit as the lowest byte's highest bit.
+void TextStreamFormat::vf9(Unk_171f4b0_stream* stream, void* to, u32 bits) {
+    Lock lock(&s_Mutex);
+    Unk_171e480(this, stream);
+    SafeStringBase<char> text(s_Buffer);
+    if (text.compare("0b", 2) == 0) {
+        text.vf2(text.part(2));
+    }
+    u8* bytes = static_cast<u8*>(to);
+    u32 value = 0;
+    u32 count = 0;
+    auto end = text.end();
+    for (auto it = text.begin(); count < bits && it != end; ++it) {
+        value = value << 1 | (*it == '1' ? 1 : 0);
+        ++count;
+        if (count % 8 == 0) {
+            bytes[count / 8 - 1] = value;
+            value = 0;
+        }
+    }
+    if (count % 8 != 0) {
+        u32 mask = 0xff << count % 8;
+        bytes[count / 8] &= mask;
+        bytes[count / 8] |= value;
+    }
 }
 
 // 0x710171f3a0
@@ -194,6 +229,22 @@ void TextStreamFormat::vf21(Unk_171f4b0_stream* stream, const void* from, u32 bi
     }
     stream->vf1(s_Buffer.cstr(), bits + 2);
     stream->vf1(m_Delimiter.cstr(), 1);
+}
+
+// 0x71017203b0: in quotes, with a backslash before the ones that are in it.
+void TextStreamFormat::vf22(Unk_171f4b0_stream* stream, const SafeStringBase<char>& text, u32 size) {
+    u32 length = text.calcLength();
+    length = length < size ? length : size;
+    const char quote = '"';
+    const char escape = '\\';
+    stream->vf1(&quote, 1);
+    for (u32 i = 0; i < length; ++i) {
+        if (text.at(i) == '"' || Unk_17203b0_isQuote(text, i)) {
+            stream->vf1(&escape, 1);
+        }
+        stream->vf1(text.cstr() + i, 1);
+    }
+    stream->vf1(&quote, 1);
 }
 
 // 0x7101720690

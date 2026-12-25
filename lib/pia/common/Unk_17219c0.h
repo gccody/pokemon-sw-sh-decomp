@@ -1,6 +1,9 @@
 #pragma once
 // pead::Thread (RTTI N4pead6ThreadE, derived from pead::IDisposer and pead::INamable), and the
 // thread that runs already when the manager is made (N4pead10MainThreadE).
+#include "pia/common/SafeStringBase.h"
+#include "pia/common/Unk_17166a0.h"
+#include "pia/common/Unk_171aeb0.h"
 #include "pia/common/Unk_17214f0.h"
 
 namespace nn {
@@ -15,19 +18,6 @@ void GetCurrentStackInfo(uintptr_t* stack, size_t* size);
 
 void* operator new(size_t size, pead::Heap* heap, int alignment) noexcept;
 
-// pead's intrusive list links (no RTTI): 0x71017166a0 unlinks a node,
-// 0x7101716680 links one in after a list's head.
-struct Unk_17166a0_arg0 {
-    Unk_17166a0_arg0() : field_0(nullptr), field_8(nullptr) {}
-
-    Unk_17166a0_arg0* field_0;
-    Unk_17166a0_arg0* field_8;
-};
-PKMN_SIZE_ASSERT(Unk_17166a0_arg0, 0x10);
-
-void Unk_17166a0(Unk_17166a0_arg0* node);
-void Unk_1716680(Unk_17166a0_arg0* head, Unk_17166a0_arg0* node);
-
 struct Unk_171aea0;
 // Its constructor, out of line (lib/nx_middleware/leaf/Unk_1716870.cpp).
 void Unk_171aea0_set(Unk_171aea0* self);
@@ -35,7 +25,18 @@ void Unk_171aea0_set(Unk_171aea0* self);
 struct Unk_171aea0 {
     Unk_171aea0() { Unk_171aea0_set(this); }
 
-    u64 field_0;
+    // False if it's `heap` that's kept and it's in use.
+    bool Unk_forget(u64 heap) {
+        u64 current;
+        if (field_0.Unk_exchange(heap, 0, &current)) {
+            return true;
+        }
+        return (current & ~1u) != heap;
+    }
+    // The heap that's kept if `memory` is in it.
+    pead::Heap* Unk_find(const void* memory);
+
+    Unk_171aeb0_Atomic<u64> field_0;  // the heap that a thread found last; bit 0: it's in use
 };
 
 // The nn::os::ThreadType a pead::Thread allocates and zero-fills: 0x1c0
@@ -45,36 +46,6 @@ struct Unk_17219c0_thread {
 };
 
 namespace pead {
-
-template <class T>
-class SafeStringBase;
-
-// RTTI N4pead14SafeStringBaseIcEE (lib/nx_middleware/class/pead_SafeStringBase_char.cpp).
-template <>
-class SafeStringBase<char> {
-public:
-    SafeStringBase(const char* string) : m_string(string) {}
-    virtual ~SafeStringBase() {}
-    virtual void vf2(const SafeStringBase& other);
-    virtual void vf3() const;
-
-    const char* Unk_cstr() const {
-        vf3();
-        return m_string;
-    }
-
-    const char* m_string;
-};
-PKMN_SIZE_ASSERT(SafeStringBase<char>, 0x10);
-
-// RTTI N4pead8INamableE: Thread's second base, at 0x20 (no vtable of its own).
-class INamable {
-public:
-    explicit INamable(const SafeStringBase<char>& name) : m_name(name) {}
-
-    SafeStringBase<char> m_name;
-};
-PKMN_SIZE_ASSERT(INamable, 0x10);
 
 class Thread;
 struct Unk_1721c60_list;
@@ -103,6 +74,23 @@ struct Unk_1721c60_list {
             m_count--;
         }
     }
+
+    class iterator {
+    public:
+        explicit iterator(Unk_17166a0_arg0* node) : m_node(static_cast<Unk_1721c60_node*>(node)) {}
+        bool operator==(const iterator& other) const { return m_node == other.m_node; }
+        bool operator!=(const iterator& other) const { return !(*this == other); }
+        iterator& operator++() {
+            m_node = static_cast<Unk_1721c60_node*>(m_node->field_8);
+            return *this;
+        }
+        Unk_1721c60_node* operator->() const { return m_node; }
+
+    private:
+        Unk_1721c60_node* m_node;
+    };
+    iterator begin() { return iterator(m_head.field_8); }
+    iterator end() { return iterator(&m_head); }
 
     Unk_17166a0_arg0 m_head;
     int m_count;
@@ -192,3 +180,22 @@ PKMN_OFFSET_ASSERT(DelegateThread, m_delegate, 0xf0);
 PKMN_SIZE_ASSERT(DelegateThread, 0xf8);
 
 }  // namespace pead
+
+// What Unk_27fc098 points to: the threads' list, its lock, the main thread
+// and the TLS slot that holds each thread's pead::Thread.
+struct Unk_27fc098_obj {
+    u8 _0[0x28];
+    pead::Unk_1721c60_list m_threads;
+    pead::CriticalSection m_lock;
+    // The thread that runs.
+    pead::Thread* Unk_thread() { return reinterpret_cast<pead::Thread*>(nn::os::GetTlsValue(m_tlsSlot)); }
+
+    pead::Thread* m_mainThread;
+    nn::os::TlsSlot m_tlsSlot;
+};
+PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_threads, 0x28);
+PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_lock, 0x40);
+PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_mainThread, 0x80);
+PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_tlsSlot, 0x88);
+
+extern Unk_27fc098_obj* Unk_27fc098;

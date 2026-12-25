@@ -3,21 +3,13 @@
 // N4pead4HeapE) and its lists of blocks. Member names are placeholders
 // (vf<slot>, Unk_<addr>; lib/pia/README.md).
 #include "pia/common/SafeStringBase.h"
+#include "pia/common/Unk_17166a0.h"
 #include "pia/common/Unk_17214f0.h"
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept {
     return place;
 }
 
-// pead's intrusive list (lib/pia/common/Unk_1716660.cpp).
-struct Unk_17166a0_arg0 {
-    Unk_17166a0_arg0* field_0;
-    Unk_17166a0_arg0* field_8;
-};
-PKMN_SIZE_ASSERT(Unk_17166a0_arg0, 0x10);
-void Unk_17166a0(Unk_17166a0_arg0* node);
-void Unk_1716660(Unk_17166a0_arg0* self, Unk_17166a0_arg0* node);
-void Unk_1716680(Unk_17166a0_arg0* self, Unk_17166a0_arg0* node);
 struct Unk_17166d0_arg0;
 void Unk_1716700(Unk_17166d0_arg0* self, int offset, int (*compare)(const void*, const void*));
 int Unk_1718780(const void* a, const void* b);
@@ -68,6 +60,11 @@ PKMN_SIZE_ASSERT(Unk_1716c20_block, 0x20);
 
 // A list of blocks, by their node at `m_offset`.
 struct Unk_1716c20_list {
+    Unk_1716c20_list() : m_count(0), m_offset(-1) {
+        m_head.field_0 = &m_head;
+        m_head.field_8 = &m_head;
+    }
+
     class iterator {
     public:
         iterator(Unk_1716c20_block* block, int offset) : m_block(block), m_offset(offset) {}
@@ -134,8 +131,53 @@ struct Unk_1716c20_list {
 };
 PKMN_SIZE_ASSERT(Unk_1716c20_list, 0x18);
 
-class Heap : public IDisposer {
+inline void* Unk_addOffset(void* pointer, int offset) {
+    return reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(pointer) + offset);
+}
+
+// A list of any other object, by its node at `m_offset`.
+template <class T>
+struct Unk_1719410_list {
+    class iterator {
+    public:
+        iterator(T* object, int offset) : m_object(object), m_offset(offset) {}
+        bool operator==(const iterator& other) const { return m_object == other.m_object; }
+        bool operator!=(const iterator& other) const { return !(*this == other); }
+        iterator& operator++() {
+            Unk_17166a0_arg0* node =
+                static_cast<Unk_17166a0_arg0*>(Unk_addOffset(m_object, m_offset));
+            m_object = static_cast<T*>(Unk_addOffset(node->field_8, -m_offset));
+            return *this;
+        }
+        T& operator*() const { return *m_object; }
+        T* operator->() const { return m_object; }
+
+    private:
+        T* m_object;
+        int m_offset;
+    };
+
+    Unk_1719410_list() : m_count(0), m_offset(-1) {
+        m_head.field_0 = &m_head;
+        m_head.field_8 = &m_head;
+    }
+    iterator begin() {
+        return iterator(static_cast<T*>(Unk_addOffset(m_head.field_8, -m_offset)), m_offset);
+    }
+    iterator end() {
+        return iterator(static_cast<T*>(Unk_addOffset(&m_head, -m_offset)), m_offset);
+    }
+
+    Unk_17166a0_arg0 m_head;
+    int m_count;
+    int m_offset;
+};
+
+class Heap : public IDisposer, public INamable {
 public:
+    // 0x7101719410
+    Heap(const SafeStringBase<char>& name, Heap* parent, void* start, size_t size, int direction,
+         bool isLocked);
     ~Heap() override;
     virtual void vf2();
     virtual void vf3();
@@ -175,15 +217,14 @@ public:
         }
     }
 
-    const SafeStringBase<char>& Unk_name() const {
-        return *reinterpret_cast<const SafeStringBase<char>*>(_20);
-    }
+    const size_t& Unk_size() const { return m_size; }
 
-    alignas(8) u8 _20[0x10];  // its name, a SafeStringBase<char>
     u8* m_start;
     size_t m_size;
     Heap* m_parent;
-    u8 _48[0x40];
+    Unk_1719410_list<Heap> m_children;
+    Unk_17166a0_arg0 m_node;  // in the parent's children
+    Unk_1719410_list<IDisposer> m_disposers;
     int m_direction;  // 1: from the start
     CriticalSection m_lock;
     u16 m_flags;  // bit 0: locked with m_lock; bit 1: blocks aren't freed
@@ -192,6 +233,9 @@ public:
 PKMN_OFFSET_ASSERT(Heap, m_start, 0x30);
 PKMN_OFFSET_ASSERT(Heap, m_size, 0x38);
 PKMN_OFFSET_ASSERT(Heap, m_parent, 0x40);
+PKMN_OFFSET_ASSERT(Heap, m_children, 0x48);
+PKMN_OFFSET_ASSERT(Heap, m_node, 0x60);
+PKMN_OFFSET_ASSERT(Heap, m_disposers, 0x70);
 PKMN_OFFSET_ASSERT(Heap, m_direction, 0x88);
 PKMN_OFFSET_ASSERT(Heap, m_lock, 0x90);
 PKMN_OFFSET_ASSERT(Heap, m_flags, 0xd0);
@@ -219,9 +263,34 @@ private:
     CriticalSection* m_lock;
 };
 
+// The same, whatever is asked for.
+class Unk_LockGuard {
+public:
+    explicit Unk_LockGuard(CriticalSection* lock) : m_lock(lock) { lock->Unk_17215f0(); }
+    ~Unk_LockGuard() { m_lock->Unk_1721600(); }
+
+private:
+    CriticalSection* m_lock;
+};
+
 class ExpHeap : public Heap {
 public:
+    ExpHeap(const SafeStringBase<char>& name, Heap* parent, void* start, size_t size, int direction,
+            bool isLocked)
+        : Heap(name, parent, start, size, direction, isLocked), field_d4(0) {
+        Unk_Lock lock(this);
+        m_freeList.m_offset = 0;
+        m_usedList.m_offset = 0;
+    }
     ~ExpHeap() override;
+
+    // 0x7101716880: a heap of `size` bytes (all that's free, for 0) of its parent's memory, at the end of it or at the
+    // start (`direction`: 1).
+    static ExpHeap* Unk_1716880(size_t size, const SafeStringBase<char>& name, Heap* parent, int direction,
+                                bool isLocked);
+    // 0x7101716af0: a heap without a parent, at `memory`.
+    static ExpHeap* Unk_1716af0(void* memory, size_t size, const SafeStringBase<char>& name, bool isLocked);
+
     void vf4() override;
     size_t vf5() override;
     void* vf6(size_t size, int alignment) override;
@@ -266,6 +335,15 @@ public:
         } else {
             m_usedList.Unk_pushFront(block);
         }
+    }
+
+    // All of the heap's memory as one free block. (The name isn't the executable's.)
+    void Unk_makeFreeBlock() {
+        Unk_Lock lock(this);
+        void* place = m_direction == 1 ? static_cast<void*>(this + 1) : m_start;
+        Unk_1716c20_block* block = new (place) Unk_1716c20_block(0);
+        block->m_size = Unk_size() - sizeof(ExpHeap) - sizeof(Unk_1716c20_block);
+        Unk_1716c20(block);
     }
 
     u32 field_d4;  // how a free block is picked: 0 the first, 1 the smallest, 2 the largest
