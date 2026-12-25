@@ -149,11 +149,6 @@ struct Unk_1078410_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_1078410_Result, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1078410_Result, field_10, 0x10);
-struct Unk_b35720_Arg1_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_b35720_Arg1_0, field_54, 0x54);
 struct Unk_27d8528 {
     static Unk_239a418_Type* Unk_GetType();
 };
@@ -193,21 +188,6 @@ struct Unk_23cf760_Object_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_b35890_Arg1_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_b35890_Arg1_0, field_54, 0x54);
-struct Unk_b35a00_Arg1_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_b35a00_Arg1_0, field_54, 0x54);
-struct Unk_b35e10_Arg1_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_b35e10_Arg1_0, field_54, 0x54);
 struct Unk_23cf990 {
     static Unk_239a418_Type* Unk_GetType();
     u64 _0[0x9];
@@ -1275,148 +1255,6 @@ void Unk_b32860() {
         return;
     }
     l1.field_0 = 0;
-}
-
-// 0x7100b35720
-bool Unk_b35720(void*, void* a1) {
-    Unk_b35720_Arg1_0** p1_ = static_cast<Unk_b35720_Arg1_0**>(a1);
-    Unk_b35720_Arg1_0* p0 = *p1_;
-    bool v0;
-    if (p0 != nullptr) {
-        if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_b35720_Arg1_0* p1 = *p1_;
-            Unk_23cf760* p2;
-            if (p1 != nullptr) {
-                Unk_23cf760* r0 = Unk_LockAs<Unk_23cf760>(p1).Release();
-                p2 = r0;
-            } else {
-                p2 = nullptr;
-            }
-            Unk_23cf760* p3;
-            if (p2 == nullptr) {
-                p3 = nullptr;
-            } else {
-                p3 = p2;
-            }
-            bool r1 = p3->vf10();
-            if (p3 != nullptr) {
-                reinterpret_cast<Unk_23cf760_Object_48*>(&p3->field_48)->vf3();
-                v0 = r1;
-            } else {
-                v0 = r1;
-            }
-        } else {
-            v0 = false;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
-}
-
-// 0x7100b35890
-bool Unk_b35890(void*, void* a1) {
-    Unk_b35890_Arg1_0** p1_ = static_cast<Unk_b35890_Arg1_0**>(a1);
-    Unk_b35890_Arg1_0* p0 = *p1_;
-    bool v0;
-    if (p0 != nullptr) {
-        if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_b35890_Arg1_0* p1 = *p1_;
-            Unk_23cf760* p2;
-            if (p1 != nullptr) {
-                Unk_23cf760* r0 = Unk_LockAs<Unk_23cf760>(p1).Release();
-                p2 = r0;
-            } else {
-                p2 = nullptr;
-            }
-            Unk_23cf760* p3;
-            if (p2 == nullptr) {
-                p3 = nullptr;
-            } else {
-                p3 = p2;
-            }
-            bool r1 = p3->vf11();
-            if (p3 != nullptr) {
-                reinterpret_cast<Unk_23cf760_Object_48*>(&p3->field_48)->vf3();
-                v0 = r1;
-            } else {
-                v0 = r1;
-            }
-        } else {
-            v0 = false;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
-}
-
-// 0x7100b35a00
-void Unk_b35a00(void* a0, void* a1) {
-    Unk_b35a00_Arg1_0** p1_ = static_cast<Unk_b35a00_Arg1_0**>(a1);
-    Unk_b35a00_Arg1_0* p0 = *p1_;
-    if (p0 == nullptr) {
-        return;
-    }
-    if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) == 0) {
-        return;
-    }
-    Unk_b35a00_Arg1_0* p1 = *p1_;
-    Unk_23cf760* p2;
-    if (p1 != nullptr) {
-        Unk_23cf760* r0 = Unk_LockAs<Unk_23cf760>(p1).Release();
-        p2 = r0;
-    } else {
-        p2 = nullptr;
-    }
-    Unk_23cf760* p3;
-    if (p2 == nullptr) {
-        p3 = nullptr;
-    } else {
-        p3 = p2;
-    }
-    p3->vf12();
-    if (p3 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_23cf760_Object_48*>(&p3->field_48)->vf3();
-}
-
-// 0x7100b35e10
-bool Unk_b35e10(void*, void* a1, u64 a2) {
-    Unk_b35e10_Arg1_0** p1_ = static_cast<Unk_b35e10_Arg1_0**>(a1);
-    Unk_b35e10_Arg1_0* p0 = *p1_;
-    bool v0;
-    if (p0 != nullptr) {
-        if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_b35e10_Arg1_0* p1 = *p1_;
-            Unk_23cf760* p2;
-            if (p1 != nullptr) {
-                Unk_23cf760* r0 = Unk_LockAs<Unk_23cf760>(p1).Release();
-                p2 = r0;
-            } else {
-                p2 = nullptr;
-            }
-            Unk_23cf760* p3;
-            if (p2 == nullptr) {
-                p3 = nullptr;
-            } else {
-                p3 = p2;
-            }
-            bool r1 = p3->vf16(a2);
-            if (p3 != nullptr) {
-                reinterpret_cast<Unk_23cf760_Object_48*>(&p3->field_48)->vf3();
-                v0 = r1;
-            } else {
-                v0 = r1;
-            }
-        } else {
-            v0 = false;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
 }
 
 // 0x7100b36ea0
