@@ -3,7 +3,8 @@
 // errors of its threads, lets the packet reader, the protocols and the packet
 // writer work, and prints the table of the connections' quality when it's time.
 // Then the nearest and the farthest station by round trip time, put into what
-// the monitoring sends, and a station's index by its id.
+// the monitoring sends, and a station's index by its id and the
+// other way round.
 #include "pia/common/Unk_165e060.h"
 
 using nn::pia::Unk_165e060;
@@ -263,7 +264,7 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual Unk_165e060 vf17(u64* station, u8 index);
     virtual Unk_165e060 vf18(u8* index, u64 station);
 };
 struct Unk_174de70_Self {
@@ -292,4 +293,32 @@ Unk_165e060 Unk_174de70(void* a0, void* a1, u64 a2) {
     if (self->field_90 == nullptr)
         return Unk_165e060Value<0x10c08>();
     return self->field_90->vf18(index, a2);
+}
+
+// 0x710174e000
+Unk_165e060 Unk_174e000(void* a0, void* a1, u8 a2) {
+    auto* self = static_cast<Unk_174de70_Self*>(a0);
+    auto* station = static_cast<u64*>(a1);
+    if (station == nullptr)
+        return Unk_165e060Value<0x10c07>();
+    Unk_165e060 state = self->field_d4;
+    if (state == Unk_165e060Value<0x10c08>())
+        return Unk_165e060Value<0x10c08>();
+    if (state == Unk_165e060Value<0x4c11>())
+        return Unk_165e060Value<0x4c11>();
+    if (a2 == 0xfd) {
+        *station = 0;
+        return Unk_165e060Value<0>();
+    }
+    if (a2 == 0xfe) {
+        *station = 0;
+        return Unk_165e060Value<0>();
+    }
+    if (a2 == 0xff) {
+        *station = 0;
+        return Unk_165e060Value<0>();
+    }
+    if (self->field_90 == nullptr)
+        return Unk_165e060Value<0x10c08>();
+    return self->field_90->vf17(station, a2);
 }
