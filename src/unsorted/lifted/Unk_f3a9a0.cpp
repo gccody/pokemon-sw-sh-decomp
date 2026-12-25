@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+class Unk_239a418;
 struct Unk_17919c0;
 struct Unk_23f4760;
 struct Unk_239a418_Type {
@@ -119,7 +120,7 @@ void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_17919c0_set(Unk_17919c0*);
 void* Unk_8efdd0(void*, void*);
 void Unk_14e1a00(void*, bool);
-void Unk_f39100(void*, void*);
+void Unk_f39100(void*, Unk_239a418&);
 
 // 0x7100f3a9a0
 void Unk_f3a9a0(void* a0) {
@@ -167,7 +168,7 @@ void Unk_f3a9a0(void* a0) {
         l1 = 0xaa9746b0d29093b6;
         Unk_17919c0_set(static_cast<Unk_17919c0*>(Unk_8efdd0(p7->field_2b0, &l1)));
         Unk_14e1a00(p7->field_5f8, p7->field_618);
-        Unk_f39100(self->field_90, p3);
+        Unk_f39100(self->field_90, *reinterpret_cast<Unk_239a418*>(p3));
     }
     self->field_7c = 3;
     if (p3 == nullptr) {
