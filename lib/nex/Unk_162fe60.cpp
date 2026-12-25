@@ -39,9 +39,6 @@ PKMN_OFFSET_ASSERT(Unk_16305b0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_16305b0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_16305b0, field_18, 0x18);
 
-// 0x710162fbd0: whether a scrambled 32-bit ID's checksum is the name's.
-bool Unk_162fbd0(const Unk_162fef0* self, const nn::nex::String& name, u64 value);
-
 
 // 0x71015bc1e0: assigns `length` characters of `str` (all of it for -1).
 void Unk_15bc1e0(nn::nex::String* self, const char* str, size_t length);
@@ -133,6 +130,21 @@ u64 Unk_162fcf0(const Unk_162fef0* self, const nn::nex::String& code) {
         value = value * 28 + (digit - Unk_1f3e014);
     }
     return value;
+}
+
+// 0x710162fbd0: whether a scrambled 32-bit ID's checksum is the name's.
+bool Unk_162fbd0(const Unk_162fef0* self, const nn::nex::String& name, u64 value) {
+    u64 x = value ^ self->field_8;
+    u32 v = static_cast<u32>(((x >> 8) & 0xff000000) | (x & 0xffffff));
+    v *= 0x66cddf03;
+    v = ((v << 1) & 0xaaaaaaaa) | ((v >> 1) & 0x55555555);
+    v = ((v << 2) & 0xcccccccc) | ((v >> 2) & 0x33333333);
+    v = ((v << 4) & 0xf0f0f0f0) | ((v >> 4) & 0x0f0f0f0f);
+    v = ((v << 8) & 0xff00ff00) | ((v >> 8) & 0x00ff00ff);
+    v = (v >> 16) | (v << 16);
+    v *= 0x7ff503ab;
+    u8 checksum = NameHash(name) ^ (v ^ (v >> 8) ^ (v >> 16) ^ (v >> 24));
+    return checksum == static_cast<u8>(x >> 24);
 }
 
 // 0x710162fe60: sets the ID from a code, if it is valid for the name.

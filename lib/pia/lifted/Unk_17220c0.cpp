@@ -230,11 +230,15 @@ struct nn::pia::transport::PacketHandler {
     PacketHandler();
     u8 _8[0x28];
 };
+struct Unk_173e970_Self {
+    Unk_173e970_Self();
+    u64 field_0[0x1f5];
+};
 struct Unk_2460698 : nn::pia::transport::PacketHandler {
     ~Unk_2460698();
     Unk_2460698();
     u64 field_30;
-    u8 field_38[0xfa8];
+    Unk_173e970_Self field_38;
     u64 field_fe0;
     u32 field_fe8;
     u8 field_fec[0xc];
@@ -957,7 +961,7 @@ extern "C" unsigned long strlen(const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 extern u32 Unk_1f452f4;
 void Unk_1739ef0(void*);
-void Unk_173e970(void*);
+
 void Unk_1739a90_set(Unk_1739a90*);
 u8 Unk_174fd20(const Unk_174fd20_arg0*);
 bool Unk_1740fe0(void*, void*);
@@ -1088,9 +1092,7 @@ u64 Unk_173bb40(Unk_173bd40* a0, u32 a1) {
 }
 
 // 0x710173bd50
-Unk_2460698::Unk_2460698() : nn::pia::transport::PacketHandler() {
-    field_30 = 0;
-    Unk_173e970(field_38);
+Unk_2460698::Unk_2460698() : nn::pia::transport::PacketHandler(), field_30(0) {
     void* p0 = field_fec;
     field_fe0 = 0;
     field_fe8 = 0;
