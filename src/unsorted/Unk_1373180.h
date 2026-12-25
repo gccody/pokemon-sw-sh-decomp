@@ -58,9 +58,9 @@ struct Unk_1373460_R {
 };
 PKMN_SIZE_ASSERT(Unk_1373460_R, 0x50c20);
 
-// The third block. What's in it isn't known yet.
+// The third block: a seed for each list or job.
 struct Unk_13735a0_R {
-    u8 _0[0x538];
+    u64 field_0[167];
 };
 PKMN_SIZE_ASSERT(Unk_13735a0_R, 0x538);
 
@@ -92,7 +92,8 @@ public:
     void Unk_1373f90(s32 count);
     u32 Unk_1373fb0();
     void Unk_1373fc0(s32 job, bool value);
-    u32 Unk_1373fe0(u32 max);  // a number from 0 to max, from the next seed
+    u32 Unk_1373fe0(u32 max);            // a number from 0 to max, from the next seed
+    u32 Unk_1374180(s32 list, u32 max);  // the same, with a list's own seed
 
     Unk_1373320_R field_60;
     Unk_1373460_R field_1fb0;
