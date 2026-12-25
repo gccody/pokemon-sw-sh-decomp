@@ -120,7 +120,7 @@ public:
     virtual void vf28();
     virtual void vf29();
     virtual void vf30();
-    virtual void vf31();
+    virtual bool vf31();
     virtual void vf32();
     virtual u32 vf33() { return 0; }
     virtual Unk_239a418_Ref<Unk_23dc940_State> vf34(Unk_239a418_Allocator* allocator);
