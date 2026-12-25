@@ -174,12 +174,13 @@ public:
     u8 field_4fc;
     u8 _4fd[0x510 - 0x4fd];
     Unk_1106320_Node field_510;
-    u8 _520[0x530 - 0x520];
+    Unk_1106320_Node field_520;  // when its motions hit
     Unk_1106320_Node field_530;  // its motions
     u8 _540[0x5c0 - 0x540];
     Unk_239a418_Ref<Unk_239a418> field_5c0;
 };
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_510, 0x510);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_520, 0x520);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_530, 0x530);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_5c0, 0x5c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3c0, 0x3c0);
