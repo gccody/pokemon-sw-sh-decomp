@@ -186,7 +186,7 @@ struct Unk_17e8920_Arg1 {
     virtual void vf2();
     virtual void vf3(void*);
 };
-void Unk_17d42c0(void*, void*, u64);
+bool Unk_17d42c0(void*, void*, u64);
 void Unk_17dee90(void*, void*, u32, f32);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void* Unk_17e83a0(void*, void*, u64);

@@ -49,7 +49,7 @@ u32 Unk_7facf0(u32 a0, u32 a1) {
 }
 
 // 0x71007fb3c0
-u32 Unk_7fb3c0(u32 a0, u32 a1, u32 a2) {
+u32 Unk_7fb3c0(u32 a0, u8 a1, u32 a2) {
     u32 r0 = Unk_7f9ac0(a0, a1, 0);
     bool v0;
     if (r0 != 0 && Unk_7f9ac0(a0, a1, 1) != 0 && Unk_7f9ac0(a0, a1, 2) != 0 &&

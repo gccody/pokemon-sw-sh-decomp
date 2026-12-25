@@ -7,6 +7,7 @@
 // the class's other members in lib/nx_middleware/class/nn_vfx_Primitive.cpp.
 #include <string.h>
 #include <types.h>
+#include "nx_middleware/gfx/Unk_17d49e0_Dic.h"
 #include "nx_middleware/gfx/gfx.h"
 
 void Unk_1788170(Unk_1787d90_CommandBuffer* self, int topology, int indexFormat,
@@ -30,82 +31,6 @@ struct Unk_17d49e0_Entry {
 PKMN_OFFSET_ASSERT(Unk_17d49e0_Entry, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_17d49e0_Entry, field_10, 0x10);
 
-// A string and its length.
-struct Unk_17d49e0_StringView {
-    const char* field_0;
-    size_t field_8;
-
-    Unk_17d49e0_StringView(const char* data, size_t length) : field_0(data), field_8(length) {}
-    explicit Unk_17d49e0_StringView(const char* string) : field_0(string), field_8(strlen(string)) {}
-
-    int Compare(const Unk_17d49e0_StringView& other) const {
-        size_t n = other.field_8 < field_8 ? other.field_8 : field_8;
-        int result = n != 0 ? memcmp(field_0, other.field_0, n) : 0;
-        if (result != 0) {
-            return result;
-        }
-        if (field_8 > other.field_8) {
-            return 1;
-        }
-        if (field_8 < other.field_8) {
-            return -1;
-        }
-        return 0;
-    }
-};
-
-// A string of a binary resource: its length, then its characters.
-struct Unk_17d49e0_String {
-    u16 field_0;
-    char field_2[1];
-
-    Unk_17d49e0_StringView Get() const { return Unk_17d49e0_StringView(field_2, field_0); }
-};
-PKMN_OFFSET_ASSERT(Unk_17d49e0_String, field_2, 0x2);
-
-// A dictionary of a binary resource, a Patricia tree: node 0 is the root, the
-// others are the entries, each with the bit it tests, its two children and its
-// key.
-struct Unk_17d49e0_DicNode {
-    s32 field_0;
-    u16 field_4[2];
-    const Unk_17d49e0_String* field_8;
-};
-PKMN_SIZE_ASSERT(Unk_17d49e0_DicNode, 0x10);
-
-struct Unk_17d49e0_Dic {
-    u32 field_0;
-    s32 field_4;
-    Unk_17d49e0_DicNode field_8[1];
-
-    static size_t GetBit(const Unk_17d49e0_StringView& key, int bit) {
-        int index = bit >> 3;
-        if (static_cast<size_t>(index) < key.field_8) {
-            return (key.field_0[key.field_8 - index - 1] >> (bit & 7)) & 1;
-        }
-        return 0;
-    }
-
-    const Unk_17d49e0_DicNode* Find(const Unk_17d49e0_StringView& key) const {
-        const Unk_17d49e0_DicNode* parent = &field_8[0];
-        const Unk_17d49e0_DicNode* child = &field_8[parent->field_4[0]];
-        while (parent->field_0 < child->field_0) {
-            parent = child;
-            child = &field_8[child->field_4[GetBit(key, child->field_0)]];
-        }
-        return child;
-    }
-
-    int FindIndex(const Unk_17d49e0_StringView& key) const {
-        const Unk_17d49e0_DicNode* node = Find(key);
-        if (node->field_8->Get().Compare(key) != 0) {
-            return -1;
-        }
-        return static_cast<int>(node - &field_8[1]);
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_17d49e0_Dic, field_8, 0x8);
-
 struct Unk_17d49e0_Res {
     u8 _0[0x28];
     void** field_28;
@@ -114,6 +39,13 @@ struct Unk_17d49e0_Res {
 };
 PKMN_OFFSET_ASSERT(Unk_17d49e0_Res, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_17d49e0_Res, field_38, 0x38);
+
+// What field_28 points at, a texture: its descriptor slot.
+struct Unk_17d42c0_Texture {
+    u8 _0[0x90];
+    u64 field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_17d42c0_Texture, field_90, 0x90);
 
 struct Unk_17d49e0_Element {
     u8 _0[0x90];
@@ -160,10 +92,42 @@ struct Unk_17d4b90_List {
 PKMN_OFFSET_ASSERT(Unk_17d4b90_List, field_4c, 0x4c);
 PKMN_OFFSET_ASSERT(Unk_17d4b90_List, field_58, 0x58);
 
+// 0x71017cceb0: logs a message.
+void Unk_17cceb0(const char* format, ...);
+
+// 0x71017d42c0: the descriptor slot of the texture with this id, here or in
+// the resident resource.
+bool Unk_17d42c0(void* self, void* slot, u64 id) {
+    if (id == static_cast<u64>(-1)) {
+        return false;
+    }
+    const Unk_17d49e0_Owner* owner = static_cast<const Unk_17d49e0_Owner*>(self);
+    const char* name = nullptr;
+    if (owner->field_a8 != nullptr) {
+        name = owner->FindName(id);
+        if (name != nullptr) {
+            int index = owner->field_a8->field_38->FindIndex(Unk_17d49e0_StringView(name));
+            if (index != -1) {
+                *static_cast<u64*>(slot) =
+                    static_cast<const Unk_17d42c0_Texture*>(owner->field_a8->field_28[index])->field_90;
+                return true;
+            }
+        }
+    }
+    if (owner->field_4a8 == nullptr) {
+        return false;
+    }
+    if (Unk_17d42c0(owner->field_4a8, slot, id)) {
+        return true;
+    }
+    Unk_17cceb0("Appointed Texture is not found from Resident Resource.\n");
+    if (name != nullptr) {
+        Unk_17cceb0("The Texture which was not found is %s.\n", name);
+    }
+    return false;
+}
+
 // 0x71017d49e0
-// NON_MATCHING: the dictionary search matches, but the string comparison's result and the
-// index's -1 check are merged into one test after the index is computed; the original tests
-// the comparison first and branches straight to the null return (block layout differs too).
 void* Unk_17d49e0(Unk_17d49e0_Owner* self, u64 id) {
     if (id == static_cast<u64>(-1)) {
         return nullptr;

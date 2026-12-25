@@ -114,7 +114,10 @@ struct Unk_2494418 {
 Unk_17d3b30_Self_98* Unk_1785b50(u64);
 void Unk_1785c30(void*, void*, void*, u64, u64);
 void Unk_1785b90(void*, void*);
-void Unk_17d5410(void*, void*, void*);
+struct Unk_17d5410_Self;
+struct Unk_17d5410_Shape;
+struct Unk_17d5410_Info;
+bool Unk_17d5410(Unk_17d5410_Self*, const Unk_17d5410_Shape*, const Unk_17d5410_Info*);
 
 // 0x71017d3b30
 void Unk_17d3b30(void* a0, void* a1) {
@@ -158,7 +161,7 @@ void Unk_17d3b30(void* a0, void* a1) {
                     return;
                 }
                 Unk_17d3b30_Self_b8* p4 = self->field_b8;
-                Unk_17d5410(r1, p2->field_28, p4);
+                Unk_17d5410(reinterpret_cast<Unk_17d5410_Self*>(r1), static_cast<const Unk_17d5410_Shape*>(p2->field_28), reinterpret_cast<const Unk_17d5410_Info*>(p4));
                 if (self->field_80 < 2) {
                     return;
                 }
@@ -167,7 +170,7 @@ void Unk_17d3b30(void* a0, void* a1) {
                 u32 v10 = v8;
                 for (s64 v9 = 1; v9 < self->field_80; ++v9) {
                     Unk_17d3b30_S0* p6 = v10 == 0 ? nullptr : p5;
-                    Unk_17d5410(self->field_90 + v9, static_cast<Unk_Stride<0x78>*>(p2->field_28) + v9, p6);
+                    Unk_17d5410(reinterpret_cast<Unk_17d5410_Self*>(self->field_90 + v9), reinterpret_cast<const Unk_17d5410_Shape*>(static_cast<Unk_Stride<0x78>*>(p2->field_28) + v9), reinterpret_cast<const Unk_17d5410_Info*>(p6));
                     u32 v11 = p6->field_8;
                     p5 = reinterpret_cast<Unk_17d3b30_S0*>(reinterpret_cast<u8*>(p6) + static_cast<u64>(v11));
                     v10 = v11;

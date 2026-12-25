@@ -208,7 +208,9 @@ void Unk_1794af0(void*, void*, void*);
 u64 Unk_17ac790(Unk_14b2b20_Part*, const char*);
 Unk_17b8800_Result* Unk_17b8800(Unk_179cc10_List*, const char*);
 Unk_17b8800_Result* Unk_17b8310(Unk_179cc10_List*, const char*);
-Unk_1798bc0_Result* Unk_1798bc0(void*, void*);
+struct Unk_1798bc0_Self;
+struct Unk_1797c70_Archive;
+Unk_1797c70_Archive* Unk_1798bc0(Unk_1798bc0_Self*, const char*);
 extern "C" void* memset(void*, int, unsigned long);
 extern u64 Unk_27fd798;
 extern u64 Unk_27fd788;
@@ -326,7 +328,7 @@ Unk_17b8800_Result* Unk_1798ae0(Unk_1798ae0_Self* a0, u64 a1, void* a2) {
         Unk_1798ae0_Self_10* p2 = p1;
         for (;;) {
             if (&a0->field_8 == &p2->field_0) {
-                Unk_17b8800_Result* r1 = Unk_17b8310(reinterpret_cast<Unk_179cc10_List*>(Unk_1798bc0(a0, a2)->field_90), static_cast<const char*>(a2));
+                Unk_17b8800_Result* r1 = Unk_17b8310(reinterpret_cast<Unk_179cc10_List*>(reinterpret_cast<Unk_1798bc0_Result*>(Unk_1798bc0(reinterpret_cast<Unk_1798bc0_Self*>(a0), static_cast<const char*>(a2)))->field_90), static_cast<const char*>(a2));
                 if (r1 != nullptr) {
                     a0->vf19(r1, a1, a2);
                     r1->vf6();
