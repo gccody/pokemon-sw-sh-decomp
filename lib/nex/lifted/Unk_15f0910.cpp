@@ -239,36 +239,6 @@ void Unk_1622060(void* a0, void* a1) {
     *reinterpret_cast<nn::nex::String*>(self->field_10) = *static_cast<nn::nex::String*>(a1);
 }
 
-// 0x71016224d0
-void Unk_16224d0() {
-
-}
-
-// 0x71016224e0
-void Unk_16224e0() {
-    __builtin_trap();
-}
-
-// 0x7101622ba0
-void Unk_1622ba0() {
-
-}
-
-// 0x7101622bb0
-void Unk_1622bb0(void* a0) {
-    Unk_15b6e10(a0);
-}
-
-// 0x7101622bd0
-void Unk_1622bd0() {
-
-}
-
-// 0x7101622be0
-void Unk_1622be0(void* a0) {
-    Unk_15b6e10(a0);
-}
-
 // 0x7101624b10
 void Unk_1624b10() {
 

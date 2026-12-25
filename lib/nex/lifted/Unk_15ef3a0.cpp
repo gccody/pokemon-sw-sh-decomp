@@ -290,9 +290,6 @@ struct Unk_1618a30_Self {
     u64 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_1618a30_Self, field_8, 0x8);
-struct Unk_24533a8 {
-    ~Unk_24533a8();
-};
 struct Unk_1621ff0_Self {
     u64 _0[0x2];
     u8 field_10[0x8];
@@ -318,25 +315,6 @@ struct Unk_24534e8 {
     virtual void vf16();
     Unk_24534e8() {}
 };
-struct Unk_1623070_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0xa0];
-    u8 field_b0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1623070_Arg1, field_b0, 0xb0);
-void Unk_1623280(void*);
-struct Unk_1623230_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x10];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1623230_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1623230_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1623230_Arg1, field_20, 0x20);
 struct Unk_1624b30_Self_10_8;
 struct Unk_1624b30_Self_10 {
     u64 _0[0x1];
@@ -399,9 +377,6 @@ namespace nn { namespace socket { u32 InetHtonl(u32); }}
 namespace nn { namespace socket { u16 InetHtons(u16); }}
 void Unk_1618640(void*, void*);
 void Unk_15bbf60(void*);
-void Unk_1623070(u64, void*);
-void Unk_161ec10(void*);
-void Unk_1623230(u64, void*);
 
 // 0x71015ef3a0
 void Unk_15ef3a0(void* a0) {
@@ -617,12 +592,6 @@ u64 Unk_1618a30(void* a0, u32 a1) {
     return self->field_8 + static_cast<u64>(a1) * 0x38;
 }
 
-// 0x71016199b0
-void Unk_16199b0(void* a0) {
-    static_cast<Unk_24533a8*>(a0)->~Unk_24533a8();
-    Unk_15b6e10(a0);
-}
-
 // 0x7101621ff0
 void Unk_1621ff0(void* a0) {
     Unk_1621ff0_Self* self = static_cast<Unk_1621ff0_Self*>(a0);
@@ -630,30 +599,6 @@ void Unk_1621ff0(void* a0) {
     new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(self->field_10)->Unk_15bc310();
     Unk_15b6e10(self);
-}
-
-// 0x7101623070
-void Unk_1623070(u64 a0, void* a1) {
-    Unk_1623070_Arg1* p1_ = static_cast<Unk_1623070_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_1623070(a0, p1_->field_0);
-    Unk_1623070(a0, p1_->field_8);
-    Unk_161ec10(p1_->field_b0);
-    Unk_15b9390(p1_);
-}
-
-// 0x7101623230
-void Unk_1623230(u64 a0, void* a1) {
-    Unk_1623230_Arg1* p1_ = static_cast<Unk_1623230_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_1623230(a0, p1_->field_0);
-    Unk_1623230(a0, p1_->field_8);
-    Unk_1623280(p1_->field_20);
-    Unk_15b9390(p1_);
 }
 
 // 0x7101624b30

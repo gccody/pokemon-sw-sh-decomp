@@ -435,21 +435,7 @@ PKMN_OFFSET_ASSERT(Unk_1612020_Self_10, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1612020_Self_10, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1612020_Self_10, field_18, 0x18);
 struct Unk_1624330_Self_0;
-struct Unk_1624330_Self {
-    Unk_1624330_Self_0* field_0;
-    Unk_1624330_Self_0* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1624330_Self, field_10, 0x10);
-void Unk_1623280(void*);
 struct Unk_1624330_Arg1_8;
-struct Unk_1624330_Arg1 {
-    u64 _0[0x1];
-    Unk_1624330_Arg1_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1624330_Arg1, field_8, 0x8);
 struct Unk_1624330_Self_0_28;
 struct Unk_1624330_Self_0 {
     Unk_1624330_Self_0* field_0;
@@ -801,78 +787,4 @@ Unk_2452a28::~Unk_2452a28() {
         u64 v3 = field_18;
         v1 = v3;
     } while (v1 != 0);
-}
-
-// 0x7101624330
-u64 Unk_1624330(void* a0, void* a1) {
-    Unk_1624330_Self* self = static_cast<Unk_1624330_Self*>(a0);
-    Unk_1624330_Arg1* p1_ = static_cast<Unk_1624330_Arg1*>(a1);
-    Unk_1624330_Self_0* p0 = reinterpret_cast<Unk_1624330_Self_0*>(&self->field_8);
-    Unk_1624330_Self_0* p1 = self->field_8;
-    if (p1 == nullptr) {
-        return 0;
-    }
-    Unk_1624330_Arg1_8* p2 = p1_->field_8;
-    Unk_1624330_Self_0* p8;
-    if (p2 != nullptr) {
-        u64 v0 = p2->field_10;
-        Unk_1624330_Self_0* p3 = p1;
-        Unk_1624330_Self_0* p4 = p0;
-        do {
-            Unk_1624330_Self_0_28* p5 = p3->field_28;
-            u64 v2;
-            if (p5 != nullptr) {
-                u64 v1 = p5->field_10;
-                v2 = v1;
-            } else {
-                v2 = 0;
-            }
-            Unk_1624330_Self_0* p6 = v2 < v0 ? p4 : p3;
-            Unk_1624330_Self_0* p7 = reinterpret_cast<Unk_1624330_Self_0*>(reinterpret_cast<u64*>(p3)[v2 < v0]);
-            p3 = p7;
-            p4 = p6;
-        } while (p3 != nullptr);
-        p8 = p4;
-    } else {
-        Unk_1624330_Self_0* p9 = p1;
-        for (;;) {
-            Unk_1624330_Self_0* p10 = p9->field_0;
-            if (p10 == nullptr) {
-                break;
-            }
-            p9 = p10;
-        }
-        p8 = p9;
-    }
-    if (p8 == p0) {
-        return 0;
-    }
-    u64 v4;
-    if (p2 != nullptr) {
-        u64 v3 = p2->field_10;
-        v4 = v3;
-    } else {
-        v4 = 0;
-    }
-    Unk_1624330_Self_0_28* p11 = p8->field_28;
-    u64 v6;
-    if (p11 != nullptr) {
-        u64 v5 = p11->field_10;
-        v6 = v5;
-    } else {
-        v6 = 0;
-    }
-    if (v4 < v6) {
-        return 0;
-    }
-    Unk_1624330_Self_0* p12 = reinterpret_cast<Unk_1624330_Self_0*>(std::__1::__tree_next_iter<std::__1::__tree_end_node<std::__1::__tree_node_base<void*>*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p8)));
-    Unk_1624330_Self_0* p13 = p12;
-    if (self->field_0 == p8) {
-        self->field_0 = p13;
-    }
-    --self->field_10;
-    std::__1::__tree_remove<std::__1::__tree_node_base<void*>*>(reinterpret_cast<std::__1::__tree_node_base<void*>*>(p1), reinterpret_cast<std::__1::__tree_node_base<void*>*>(p8));
-    Unk_1623280(p8->field_20);
-    Unk_15b9390(p8);
-    return 1;
 }

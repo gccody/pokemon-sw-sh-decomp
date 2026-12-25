@@ -53,16 +53,9 @@ PKMN_OFFSET_ASSERT(Unk_2453368, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2453368, field_9, 0x9);
 PKMN_OFFSET_ASSERT(Unk_2453368, field_a, 0xa);
 PKMN_OFFSET_ASSERT(Unk_2453368, field_88, 0x88);
-struct Unk_1622bf0_Self {
-    u8 _0[0x10];
-    void* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_1622bf0_Self, field_10, 0x10);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_16182b0(void*, void*);
 namespace nn { namespace socket { u16 InetHtons(u16); }}
-void Unk_1622c30(void*);
-void Unk_15b6e10(void*);
 
 // 0x7101601b10
 Unk_15bbc10 Unk_1601b10() {
@@ -90,15 +83,4 @@ Unk_2453368::Unk_2453368(void* a0, u32 a1) {
     field_9 = 2;
     Unk_16182b0(this, a0);
     field_a = nn::socket::InetHtons(static_cast<u16>(a1));
-}
-
-// 0x7101622bf0
-void Unk_1622bf0(void* a0) {
-    Unk_1622bf0_Self* self = static_cast<Unk_1622bf0_Self*>(a0);
-    void* p0 = self->field_10;
-    if (p0 == nullptr) {
-        return;
-    }
-    Unk_1622c30(p0);
-    Unk_15b6e10(p0);
 }
