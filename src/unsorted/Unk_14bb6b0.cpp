@@ -11,6 +11,7 @@
 #include "unsorted/Unk_12adc20.h"
 #include "unsorted/Unk_14bb6b0.h"
 #include "unsorted/Unk_5dd790.h"
+#include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_d0c0.h"
 
 Unk_14bb6b0_Path Unk_f1db30(const char* path);
@@ -78,45 +79,6 @@ inline void Unk_Load(Unk_14ba9a0_Slot* self, void* path, u64 heap) {
     }
 }
 
-// 0x71014ba9a0: loads the file at the path into the slot.
-void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
-    Unk_14ba9a0_Slot* self = static_cast<Unk_14ba9a0_Slot*>(a0);
-    Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
-    if (self->field_150 != -1) {
-        self->field_150 = -1;
-        void* data = self->field_128;
-        self->field_128 = nullptr;
-        if (data != nullptr) {
-            Unk_682dd0(data);
-            self->field_130->vf3(data, self->field_138, self->field_140);
-        }
-    }
-    if (self->field_18.m_ptr) {
-        Unk_5e2bc0(self->field_18.m_ptr, &self->field_10);
-        Unk_239a418* old = self->field_18.m_ptr;
-        self->field_18.m_ptr = nullptr;
-        if (old)
-            static_cast<Unk_239a458*>(old)->vf5();
-        self->field_8 = 0;
-    }
-    Unk_Load(self, path, reinterpret_cast<u64>(self->field_0));
-    self->field_8 = path->Unk_Key();
-    self->field_120 = frame;
-    Unk_14bb280(self);
-}
-
-// 0x71014bb6b0: an item's picture.
-void Unk_14bb6b0(void* path, void* frame, u16 item) {
-    s32 number = Unk_786050(Unk_27cecf0, item);
-    char name[0x104] = {};
-    if (number >= 0)
-        snprintf(name, sizeof(name), "bin/appli/icon_item/item_%04d.bntx", number);
-    else
-        strcpy(name, "bin/appli/icon_item/item_dummy.bntx");
-    *static_cast<Unk_14bb6b0_Path*>(path) = Unk_f1db30(name);
-    *static_cast<u32*>(frame) = 0;
-}
-
 // What of a pane an icon writes: where it is and its size.
 struct Unk_14ba820_Vec2 {
     f32 field_0;
@@ -147,6 +109,18 @@ struct Unk_14ba820_Pane {
     u8 field_58_4 : 1;
 };
 struct Unk_14ba820_Icon {
+    bool Unk_Shows(const Unk_14bb6b0_Path& path, u32 frame) const {
+        if (field_8 == 2)
+            return false;
+        const Unk_14ba9a0_Slot& slot = field_30[field_2f0];
+        return path.Unk_Key() == slot.field_8 && slot.field_120 == frame;
+    }
+    bool Unk_Take() {
+        if (!field_3c0)
+            return false;
+        field_3c0 = false;
+        return true;
+    }
     u8 _0[0x8];
     u32 field_8;
     u8 _c[0xc];
@@ -161,7 +135,7 @@ struct Unk_14ba820_Icon {
     u32 field_328;
     void* field_330;
     u32 field_338;
-    alignas(16) Unk_242be70_Callable field_340;
+    Unk_add740_Callable field_340;
     bool field_3c0;
     u32 field_3c4;
     bool field_3c8;
@@ -173,6 +147,115 @@ struct Unk_14ba820_Icon {
 PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_14ba820_Icon, field_3c0, 0x3c0);
 PKMN_SIZE_ASSERT(Unk_14ba820_Icon, 0x3e0);
+
+// A picture the icon's pane shows.
+struct Unk_14ba820_Picture {
+    u64 field_0;
+    void* field_8;
+};
+struct Unk_17ac6a0_Result {
+    template <class T>
+    void Unk_Set(s32 index, T* picture) {
+        field_18[index].field_8 = picture;
+    }
+
+    u8 _0[0x18];
+    Unk_14ba820_Picture* field_18;
+};
+PKMN_OFFSET_ASSERT(Unk_17ac6a0_Result, field_18, 0x18);
+Unk_17ac6a0_Result* Unk_17ac6a0(void* pane);
+void* Unk_5e5560(void* path, void* other);
+
+void Unk_14ba9a0(void* a0, void* a1, u32 frame);
+
+// 0x71014ba820: shows the picture at the path. It's loaded, or with `keep` only noted (and with
+// `kind` 0 the pane is hidden, with 1 it shows a picture of the icon's own). `callback` hears of
+// it.
+void Unk_14ba820(void* a0, void* a1, u32 frame, u32 keep, u32 kind, void* a5) {
+    Unk_14ba820_Icon* self = static_cast<Unk_14ba820_Icon*>(a0);
+    Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
+    const Unk_add740_Callable* callback = static_cast<const Unk_add740_Callable*>(a5);
+    const bool loaded = self->field_3c0;
+    if (loaded || self->Unk_Shows(*path, frame)) {
+        if (loaded)
+            self->field_3c0 = false;
+        self->field_8 = 1;
+    } else {
+        if (keep) {
+            Unk_5e5560(&self->field_2f8, path);
+            self->field_328 = frame;
+            self->field_338 = kind;
+            switch (kind) {
+                case 0:
+                    self->field_18->field_58_0 = false;
+                    break;
+                case 1:
+                    if (self->field_330)
+                        Unk_17ac6a0(self->field_18)->Unk_Set(self->field_20, self->field_330);
+                    break;
+            }
+        } else {
+            Unk_14ba9a0(&self->field_30[self->field_2f1], path, frame);
+            self->field_8 = 1;
+            self->field_338 = 2;
+        }
+        self->field_2f0 = self->field_2f1;
+    }
+    self->field_340.Assign(self->field_340.field_0.field_8, *callback);
+}
+
+// 0x71014ba9a0: loads the file at the path into the slot.
+void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
+    Unk_14ba9a0_Slot* self = static_cast<Unk_14ba9a0_Slot*>(a0);
+    Unk_14bb6b0_Path* path = static_cast<Unk_14bb6b0_Path*>(a1);
+    if (self->field_150 != -1) {
+        self->field_150 = -1;
+        void* data = self->field_128;
+        self->field_128 = nullptr;
+        if (data != nullptr) {
+            Unk_682dd0(data);
+            self->field_130->vf3(data, self->field_138, self->field_140);
+        }
+    }
+    if (self->field_18.m_ptr) {
+        Unk_5e2bc0(self->field_18.m_ptr, &self->field_10);
+        Unk_239a418* old = self->field_18.m_ptr;
+        self->field_18.m_ptr = nullptr;
+        if (old)
+            static_cast<Unk_239a458*>(old)->vf5();
+        self->field_8 = 0;
+    }
+    Unk_Load(self, path, reinterpret_cast<u64>(self->field_0));
+    self->field_8 = path->Unk_Key();
+    self->field_120 = frame;
+    Unk_14bb280(self);
+}
+
+void Unk_14bb6b0(void* path, void* frame, u16 item);
+
+inline void Unk_Show(void* icon, void* path, u32 frame, const Unk_add740_Callable& callback) {
+    Unk_14ba820(icon, path, frame, 0, 0, const_cast<Unk_add740_Callable*>(&callback));
+}
+
+// 0x71014bb4c0: shows an item's picture.
+void Unk_14bb4c0(void* a0, u32 item) {
+    Unk_14bb6b0_Path path;
+    u32 frame = 0;
+    Unk_14bb6b0(&path, &frame, item);
+    Unk_Show(a0, &path, frame, Unk_add740_Callable());
+}
+
+// 0x71014bb6b0: an item's picture.
+void Unk_14bb6b0(void* path, void* frame, u16 item) {
+    s32 number = Unk_786050(Unk_27cecf0, item);
+    char name[0x104] = {};
+    if (number >= 0)
+        snprintf(name, sizeof(name), "bin/appli/icon_item/item_%04d.bntx", number);
+    else
+        strcpy(name, "bin/appli/icon_item/item_dummy.bntx");
+    *static_cast<Unk_14bb6b0_Path*>(path) = Unk_f1db30(name);
+    *static_cast<u32*>(frame) = 0;
+}
 
 struct Unk_14bc1d0_List {
     u64 Unk_Count() const { return field_180 / sizeof(Unk_14bc490_Key); }
@@ -277,6 +360,19 @@ Unk_GetKey(void* self, u32 kind, u32 sex, u32 form, u32 species, bool egg, Unk_1
         *key = {0, 1};
     else
         Unk_14bc1d0(self, species, form, sex, kind, key);
+}
+
+// 0x71014bbd10: shows a Pokemon's picture.
+void Unk_14bbd10(void* a0, void* a1) {
+    Unk_14ba820_Icon* self = static_cast<Unk_14ba820_Icon*>(a0);
+    const Unk_12f9ef0_Info* pokemon = static_cast<const Unk_12f9ef0_Info*>(a1);
+    Unk_14bc490_Key key;
+    Unk_14bb6b0_Path path;
+    Unk_GetKey(self, pokemon->field_14, pokemon->field_8, pokemon->field_4, pokemon->field_0,
+               pokemon->field_d, &key);
+    Unk_14bc490(&key, &path);
+    self->field_3c4 = pokemon->field_14;
+    Unk_Show(self, &path, 0, Unk_add740_Callable());
 }
 
 // 0x71014bc060: loads a Pokemon's picture.
