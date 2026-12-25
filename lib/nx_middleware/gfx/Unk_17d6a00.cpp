@@ -4,6 +4,8 @@
 #include <arm_neon.h>
 #include <types.h>
 
+#include "Unk_17cd230.h"
+
 struct Unk_17d6a00_Place {
     float32x4_t field_0[2];
     u8 _20[0x48];
@@ -21,15 +23,6 @@ struct Unk_17d6a00_Place {
 PKMN_OFFSET_ASSERT(Unk_17d6a00_Place, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_Place, field_74, 0x74);
 
-struct Unk_17d6a00_Settings {
-    u8 _0[0x360];
-    f32 field_360;  // scale
-};
-PKMN_OFFSET_ASSERT(Unk_17d6a00_Settings, field_360, 0x360);
-struct Unk_17d6a00_View {
-    u8 _0[0x18];
-    Unk_17d6a00_Settings* field_18;
-};
 struct Unk_17d6a00_State {
     u8 _0[0x752];
     u8 field_752;  // nothing is drawn
@@ -75,8 +68,6 @@ struct Unk_17d6a00_Self {
 PKMN_OFFSET_ASSERT(Unk_17d6a00_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_Self, field_20, 0x20);
 
-void Unk_17cf7b0(u64 a0, float32x4_t* row, Unk_17d6a00_View* view, const float32x4_t* shape, f32 a4, f32 a5);
-void Unk_17cffe0(u64 a0, float32x4_t* row, Unk_17d6a00_View* view, const float32x4_t* shape, f32 a4, f32 a5);
 
 // 0x71017d6a00
 bool Unk_17d6a00(void* a0) {
@@ -90,7 +81,7 @@ bool Unk_17d6a00(void* a0) {
                     self->field_18);
         Unk_17cffe0(self->field_10->field_98, &place->field_0[1], self->field_10->field_238, &shape, self->field_1c,
                     self->field_18);
-        place->Unk_Scale(self->field_10->field_238->field_18->field_360);
+        place->Unk_Scale(self->field_10->field_238->constants->field_360);
         Unk_17d6a00_List* list = self->field_10->field_418;
         Unk_17d6a00_Place* last = list->Unk_Last();
         if (last != nullptr) {
@@ -115,7 +106,7 @@ bool Unk_17d9cf0(void* a0) {
                     self->field_18);
         Unk_17cffe0(self->field_10->field_98, &place->field_0[1], self->field_10->field_238, &shape, self->field_1c,
                     self->field_18);
-        place->Unk_Scale(self->field_10->field_238->field_18->field_360);
+        place->Unk_Scale(self->field_10->field_238->constants->field_360);
         Unk_17d6a00_List* list = self->field_10->field_418;
         Unk_17d6a00_Place* last = list->Unk_Last();
         if (last != nullptr) {

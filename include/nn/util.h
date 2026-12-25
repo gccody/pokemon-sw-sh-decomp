@@ -27,6 +27,9 @@ namespace detail {
 extern const float FloatPi;
 extern const float FloatDegree180;
 extern const float Float1Divided2Pi;
+extern const float Float2Pi;
+extern const float FloatPiDivided2;
+extern const float CosCoefficients[];
 extern const float FloatQuaternionEpsilon;
 extern const float FloatUlp;
 extern const uint32_t AngleIndexHalfRound;
