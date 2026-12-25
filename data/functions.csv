@@ -46269,7 +46269,7 @@ Sword,SwordSize,Shield,ShieldSize,Scope,Status,Name
 0x0000007100bbd0d0,12,0x0000007100bbd0d0,12,common,O,_Z14Unk_bbd0d0_setPK10Unk_bbd0d0P15Unk_bbd0d0_arg1
 0x0000007100bbd0e0,12,0x0000007100bbd0e0,12,common,O,_Z14Unk_bbd0e0_setPK10Unk_bbd0e0P15Unk_bbd0e0_arg1
 0x0000007100bbd0f0,332,0x0000007100bbd0f0,332,common,O,_ZN16Unk_a7bb80_Views10Unk_a7bb80I11Unk_23d3368EEPT_RK15Unk_5cfaf0_Name
-0x0000007100bbd240,312,0x0000007100bbd240,312,common,U,_Z10Unk_bbd240PvS_S_S_S_j
+0x0000007100bbd240,312,0x0000007100bbd240,312,common,m,_Z10Unk_bbd240PvS_S_S_S_j
 0x0000007100bbd380,64,0x0000007100bbd380,64,common,O,_Z10Unk_bbd380PvS_
 0x0000007100bbd3c0,4,0x0000007100bbd3c0,4,common,O,_Z17Unk_bbd3c0_updatev
 0x0000007100bbd3d0,12,0x0000007100bbd3d0,12,common,O,_Z14Unk_bbd3d0_setPK10Unk_bbd3d0P15Unk_bbd3d0_arg1
@@ -46321,7 +46321,7 @@ Sword,SwordSize,Shield,ShieldSize,Scope,Status,Name
 0x0000007100bbfa90,4,0x0000007100bbfa90,4,common,O,_Z17Unk_bbfa90_updatev
 0x0000007100bbfaa0,12,0x0000007100bbfaa0,12,common,O,_Z14Unk_bbfaa0_setPK10Unk_bbfaa0P15Unk_bbfaa0_arg1
 0x0000007100bbfab0,12,0x0000007100bbfab0,12,common,O,_Z14Unk_bbfab0_setPK10Unk_bbfab0P15Unk_bbfab0_arg1
-0x0000007100bbfac0,348,0x0000007100bbfac0,348,common,U,_Z10Unk_bbfac0PvS_S_S_S_j
+0x0000007100bbfac0,348,0x0000007100bbfac0,348,common,m,_Z10Unk_bbfac0PvS_S_S_S_j
 0x0000007100bbfc20,220,0x0000007100bbfc20,220,common,O,_Z10Unk_bbfc20PvS_
 0x0000007100bbfd00,4,0x0000007100bbfd00,4,common,O,_Z17Unk_bbfd00_updatev
 0x0000007100bbfd10,12,0x0000007100bbfd10,12,common,O,_Z14Unk_bbfd10_setPK10Unk_bbfd10P15Unk_bbfd10_arg1
