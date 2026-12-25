@@ -23,58 +23,9 @@ private:
     T m_value;
 };
 
-struct Unk_15cc0b0_Context {
-    u64 _0[0x3];
-    u32 field_18;
-    u8 _1c[0xa4];
-};
-PKMN_OFFSET_ASSERT(Unk_15cc0b0_Context, field_18, 0x18);
-struct Unk_15bbc10 {
-    Unk_15bbc10(const u32&);
-    Unk_15bbc10() {}
-    u64 _0[0x3];
-};
-struct Unk_157e1a0_Local78 {
-    u64 _0[0x1];
-    bool field_8;
-    u8 _9[0x7];
-    Unk_Shared<u8> field_10[0x8];
-    bool field_18;
-    u8 _19[0xf];
-    void* field_28;
-    u64 field_30;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Local78, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Local78, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Local78, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Local78, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Local78, field_30, 0x30);
 struct nn::nex::String {
     void operator=(const nn::nex::String&);
     void Unk_15bc310();
-};
-struct Unk_157e1a0_Self_b0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual bool vf20(void*, void*, void*);
 };
 struct Unk_15b6dc0_Result {
     u64 _0[0x1];
@@ -85,62 +36,6 @@ struct Unk_15b6dc0_Result {
 PKMN_OFFSET_ASSERT(Unk_15b6dc0_Result, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_15b6dc0_Result, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_15b6dc0_Result, field_18, 0x18);
-struct Unk_157e1a0_S0 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_S0, field_18, 0x18);
-struct Unk_157e1a0_Self {
-    u64 _0[0x15];
-    u32 field_a8;
-    u8 _ac[0x4];
-    Unk_157e1a0_Self_b0* field_b0;
-    u8 _b8[0x10];
-    u8 field_c8[0x30];
-    Unk_15cc0b0_Context field_f8;
-    u8 _1b8[0x28];
-    u8 field_1e0[0xbc];
-    u8 field_29c;
-    u8 _29d[0x3];
-    u8* field_2a0;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_f8, 0xf8);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_1e0, 0x1e0);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_29c, 0x29c);
-PKMN_OFFSET_ASSERT(Unk_157e1a0_Self, field_2a0, 0x2a0);
-struct Unk_157e1a0_S2 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_S2, field_18, 0x18);
-struct Unk_157e1a0_S1 {
-    u64 _0[0x2];
-    Unk_157e1a0_S0* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_S1, field_10, 0x10);
-struct Unk_157e1a0_S3 {
-    u64 _0[0x2];
-    Unk_157e1a0_S2* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_157e1a0_S3, field_10, 0x10);
-struct Unk_23a2630 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_23a2630() {}
-};
-struct Unk_244c278 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244c278() {}
-};
-struct Unk_244c2d8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244c2d8() {}
-};
 struct Unk_244dbc8 {
     virtual void vf0();
     virtual void vf1();
@@ -240,12 +135,6 @@ struct nn::nex::StepSequenceJob {
     };
 };
 u64 Unk_15c5e40(void*, u32);
-void Unk_15c9c60(void*);
-void Unk_15cbf00(void*, u32, u32);
-void Unk_15ce0f0(u64, u32);
-void Unk_157e780(void*);
-void Unk_15cc0b0(void*, void*, u64);
-void Unk_157e5f0(void*, void*);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -275,44 +164,6 @@ inline T* Unk_GetInstance() {
 }
 inline Unk_244dbc8::Unk_244dbc8() {
 
-}
-
-// 0x710157e1a0
-void Unk_157e1a0(void* a0) {
-    Unk_157e1a0_Self* self = static_cast<Unk_157e1a0_Self*>(a0);
-    if (Unk_15c5e40(Unk_GetInstance<Unk_157e1a0_S1, 0x28>()->field_10->field_18, self->field_a8) != 0) {
-        Unk_15c9c60(&self->field_f8);
-        Unk_157e1a0_Local78 l0;
-        {
-            l0.field_8 = false;
-            new (reinterpret_cast<u8*>(&l0) + 0x10) Unk_23a2630;
-            l0.field_18 = false;
-            l0.field_28 = &l0.field_18;
-            l0.field_30 = 0x10;
-            new (&l0) Unk_244c278;
-            if (self->field_29c == 0) {
-                void* p0 = self->field_c8;
-                *reinterpret_cast<nn::nex::String*>(l0.field_10) = *static_cast<nn::nex::String*>(p0);
-            }
-            if (self->field_b0->vf20(&self->field_f8, &l0, self->field_1e0)) {
-                Unk_15cbf00(Unk_GetInstance<Unk_157e1a0_S3, 0x28>()->field_10->field_18, self->field_a8, self->field_f8.field_18);
-                Unk_15ce0f0(reinterpret_cast<u64>(self), 2);
-                Unk_15cc0b0(self, &self->field_f8, reinterpret_cast<u64>(new nn::nex::StepSequenceJob::Step(&Unk_157e780, "")));
-            } else {
-                *self->field_2a0 = 1;
-                Unk_15bbc10 l1(0x8001000d);
-                Unk_157e5f0(self, &l1);
-            }
-            new (&l0) Unk_244c2d8;
-            new (reinterpret_cast<u8*>(&l0) + 0x10) Unk_23a2630;
-            reinterpret_cast<nn::nex::String*>(l0.field_10)->Unk_15bc310();
-        }
-        return;
-    }
-    u32 l2;
-    l2 = 0x80010004;
-    Unk_15bbc10 l3(l2);
-    Unk_157e5f0(self, &l3);
 }
 
 // 0x7101581c40

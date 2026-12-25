@@ -20,10 +20,6 @@ struct Unk_1572400_Self {
     u8 field_28[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_1572400_Self, field_28, 0x28);
-struct Unk_15730d0_Return {
-    Unk_15730d0_Return() {}
-    Unk_15730d0_Return(const Unk_15730d0_Return&);
-};
 struct Unk_1579230_Self {
     u64 _0[0x1];
     u8 field_8[0x8];
@@ -50,8 +46,8 @@ struct Unk_157d320_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_157d320_Self, field_28, 0x28);
 void Unk_1576200(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_240d0d8&, void*);
-void Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, bool, void*);
-Unk_15730d0_Return Unk_15730e0(void*, void*, u64, u64, u64);
+struct Unk_15724c0_Item;
+bool Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<Unk_15724c0_Item>&, bool, void*);
 void Unk_1574230(void*, void*, u64, u64, u64);
 void Unk_15744e0(void*, void*, u64, u64, u64);
 void Unk_1579030(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158aa70&, void*, void*);
@@ -80,12 +76,7 @@ void Unk_1572410(u64 a0, void* a1, void* a2, void* a3) {
 
 // 0x71015724b0
 void Unk_15724b0(void* a0, void* a1, void* a2, bool a3, void* a4) {
-    Unk_15724c0(a0, static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<u64>*>(a2), (a3 & 1) != 0, a4);
-}
-
-// 0x71015730d0
-Unk_15730d0_Return Unk_15730d0(void* a0, void* a1, u64 a2, u64 a3, u64 a4) {
-    return Unk_15730e0(a0, a1, a2, a3, a4);
+    Unk_15724c0(a0, static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<Unk_15724c0_Item>*>(a2), (a3 & 1) != 0, a4);
 }
 
 // 0x7101574220

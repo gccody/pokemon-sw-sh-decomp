@@ -165,10 +165,16 @@ public:
 class _DDL_DataStorePrepareGetParamV1 : public RootObject {
 public:
     ~_DDL_DataStorePrepareGetParamV1() override {}
+    _DDL_DataStorePrepareGetParamV1& operator=(const _DDL_DataStorePrepareGetParamV1& other) {
+        field_8 = other.field_8;
+        field_c = other.field_c;
+        field_10 = other.field_10;
+        return *this;
+    }
 
     u8 field_8;
     u32 field_c;  // the data ID (the listener gets it)
-    u16 field_10;
+    u32 field_10;
 };
 PKMN_OFFSET_ASSERT(_DDL_DataStorePrepareGetParamV1, field_c, 0xc);
 PKMN_SIZE_ASSERT(_DDL_DataStorePrepareGetParamV1, 0x18);
@@ -389,7 +395,7 @@ public:
     virtual void vf14(void* arg);
     virtual u64 vf3(u32 arg1, u32 arg2, u32 arg3, bool* done);
     // the response's headers
-    virtual void vf15(Unk_1580450_arg1* response) = 0;
+    virtual void vf15(Unk_1580450_arg1* response, u32 status) = 0;
     // a part of the response's data (false: stop)
     virtual bool vf16(const void* data, size_t size) = 0;
 };
@@ -413,7 +419,7 @@ namespace nex {
 
 enum DATASTORE_API_VERSION {};
 
-template <DATASTORE_API_VERSION V>
+template <DATASTORE_API_VERSION>
 struct DataStoreApiVersionTraits;
 
 template <>
@@ -446,7 +452,7 @@ public:
                              Unk_15805c0_Listener* listener, u64 arg12, u8* buffer,
                              size_t bufferSize, bool arg15, u64 arg16, const ReqGetInfo* info);
     void vf14(void* arg) override;
-    void vf15(Unk_1580450_arg1* response) override;
+    void vf15(Unk_1580450_arg1* response, u32 status) override;
     bool vf16(const void* data, size_t size) override;
 
     // the steps (version 1's: 0x7101580d10 with the info, 0x7101580fe0 without)

@@ -13,10 +13,6 @@ struct Unk_1590e30;
 struct Unk_15b7a70;
 namespace nn { namespace nex { struct ByteStream; } }
 namespace nn { namespace nex { struct ProtocolCallContext; } }
-struct Unk_244b758 {
-    void vf14(void*);
-    void vf16(void*, u64);
-};
 struct Unk_244b830 {
     void vf14(void*);
 };
@@ -319,16 +315,6 @@ void Unk_1595440(void*, void*);
 void Unk_1595840(void*, void*);
 void Unk_1595c40(void*, void*);
 void Unk_1596390(void*, void*);
-
-// 0x710157f0a0
-void Unk_157f0a0(u64 a0, void* a1) {
-    reinterpret_cast<Unk_244b758*>(a0 - 0xa0)->Unk_244b758::vf14(a1);
-}
-
-// 0x710157f200
-void Unk_157f200(u64 a0, void* a1, u64 a2) {
-    reinterpret_cast<Unk_244b758*>(a0 - 0xa0)->Unk_244b758::vf16(a1, a2);
-}
 
 // 0x7101580440
 void Unk_1580440(u64 a0, void* a1) {

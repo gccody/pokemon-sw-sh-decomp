@@ -427,7 +427,8 @@ void Unk_15719b0(void*, void*, u64, u64, u64, u64, bool, u64);
 void Unk_1571db0(void*, void*, u64, u64, u64, u64, bool);
 void Unk_1572050(void*, void*, u64, u64, u64, u64, bool);
 bool Unk_1576400(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const u64&, const Unk_240d0d8&);
-void Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, bool, void*);
+struct Unk_15724c0_Item;
+bool Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<Unk_15724c0_Item>&, bool, void*);
 void Unk_1572920(void*, void*, u64, u64, u64, bool);
 bool Unk_157a2c0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, void*, const u64&);
 bool Unk_157a520(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, void*, void*, const u64&);
@@ -588,7 +589,7 @@ bool Unk_1572480(u64 a0, void* a1, u64 a2, void* a3) {
 
 // 0x7101572780
 void Unk_1572780(u64 a0, void* a1, void* a2, u32 a3, u64 a4) {
-    Unk_15724c0(reinterpret_cast<void*>(a0 - 0xb8), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<u64>*>(a2), (a3 & 1) != 0, reinterpret_cast<void*>(a4));
+    Unk_15724c0(reinterpret_cast<void*>(a0 - 0xb8), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<Unk_15724c0_Item>*>(a2), (a3 & 1) != 0, reinterpret_cast<void*>(a4));
 }
 
 // 0x7101572910

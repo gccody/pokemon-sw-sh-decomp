@@ -25,8 +25,8 @@ Unk_15bbc10 JobDataStoreGetObject<Traits>::vf13(u32 callId, void* arg2, const Pa
     m_listener = listener;
     m_param = param;
     field_c0 = arg5;
-    field_c8 = arg6;
     field_d0 = arg7;
+    field_c8 = arg6;
     field_d8 = arg8;
     field_e0 = arg4;
     field_e4 = arg9;
@@ -49,6 +49,12 @@ Unk_15bbc10 JobDataStoreGetObject<Traits>::vf13(u32 callId, void* arg2, const Pa
     return result;
 }
 
+// 0x710157f390
+template Unk_15bbc10 JobDataStoreGetObject<Unk_DataStoreApiV0>::vf13(
+    u32 callId, void* arg2, const Param& param, u32 arg4, bool arg5, u64 arg6, u64 arg7, u64 arg8,
+    u32 arg9, u32 arg10, Unk_15805c0_Listener* listener, u64 arg12, u8* buffer, size_t bufferSize,
+    bool arg15, u64 arg16, const ReqGetInfo* info);
+// 0x71015809d0
 template Unk_15bbc10 JobDataStoreGetObject<Unk_DataStoreApiV1>::vf13(
     u32 callId, void* arg2, const Param& param, u32 arg4, bool arg5, u64 arg6, u64 arg7, u64 arg8,
     u32 arg9, u32 arg10, Unk_15805c0_Listener* listener, u64 arg12, u8* buffer, size_t bufferSize,

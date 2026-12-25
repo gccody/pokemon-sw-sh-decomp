@@ -13,7 +13,7 @@ namespace nex {
 // 0x7101580450 (version 0's slot 15), 0x71015805b0 (from the receiver base):
 // the job is cancelled when Content-Length isn't the info's size.
 template <class Traits>
-void JobDataStoreGetObject<Traits>::vf15(Unk_1580450_arg1* response) {
+void JobDataStoreGetObject<Traits>::vf15(Unk_1580450_arg1* response, u32 /*status*/) {
     if (Unk_Context() == nullptr) {
         return;
     }
@@ -73,7 +73,7 @@ bool JobDataStoreGetObject<Traits>::vf16(const void* data, size_t size) {
     return false;
 }
 
-template void JobDataStoreGetObject<Unk_DataStoreApiV0>::vf15(Unk_1580450_arg1* response);
+template void JobDataStoreGetObject<Unk_DataStoreApiV0>::vf15(Unk_1580450_arg1* response, u32 status);
 template bool JobDataStoreGetObject<Unk_DataStoreApiV0>::vf16(const void* data, size_t size);
 
 }  // namespace nex

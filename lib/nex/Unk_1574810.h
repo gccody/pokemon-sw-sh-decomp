@@ -3,6 +3,7 @@
 // lib/nex/Unk_1575780.cpp has slots of): what lib/nex/Unk_1574810.cpp and
 // lib/nex/Unk_1574820.cpp use of it.
 #include <nn/nex/Call.h>
+#include <nn/nex/String.h>
 #include <nn/nex/Unk_15bbc10.h>
 #include <nn/nex/qVector.h>
 
@@ -101,8 +102,13 @@ public:
     virtual void vf83();
     virtual void vf84();
     virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
+    // (lib/nex/Unk_1572cf0.cpp)
+    virtual bool vf86(nn::nex::ProtocolCallContext* context, const nn::nex::String& url,
+                      nn::nex::String* urlOut, u64 a4, u64* a5, u32 version, u32* versionOut,
+                      u64 a8, bool* a9, bool a10);
+    // (lib/nex/Unk_15735d0.cpp)
+    virtual Unk_15bbc10 vf87(nn::nex::ProtocolCallContext* context, const Unk_1585020_Cache* cache,
+                             Unk_1585020_Listener* listener, bool* a4);
     // an object's data with what was cached of it (lib/nex/Unk_15735d0.cpp)
     virtual Unk_15bbc10 vf88(nn::nex::ProtocolCallContext* context, const Unk_1585020_Cache* cache,
                              nn::nex::qVector<Unk_1592d10_T> items, Unk_1585020_Listener* listener,

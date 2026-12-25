@@ -22,6 +22,44 @@ struct Unk_ContextObject : nn::nex::RefCountedObject {
     u64 field_10;
 };
 
+// 0x71015730e0: the same without a list of what to get.
+Unk_15bbc10 Unk_15730e0(Unk_244ade8* self, nn::nex::ProtocolCallContext* context,
+                        const Unk_1585020_Cache* cache, Unk_1585020_Listener* listener, bool* a4) {
+    if (!Unk_15c5370(context)) {
+        return Unk_15bbc10(0x8001000d);
+    }
+    if (!self->vf9(context)) {
+        Unk_15c9360(context, Unk_15bbc10(0x80010004));
+        return Unk_MakeResult(true);
+    }
+    u64 value = self->vf71();
+    if (context->field_b8 != nullptr) {
+        value = static_cast<Unk_ContextObject*>(context->field_b8)->field_10;
+    }
+    Unk_1585020<1>* job = new Unk_1585020<1>;
+    Unk_15bbc10 result = job->Unk_15855a0(
+        context->m_callId, reinterpret_cast<Unk_1585020_Client*>(self->field_b8), self->field_c0,
+        value, cache, listener, a4);
+    if (!Unk_IsSuccess(result)) {
+        Unk_SetResult(context, 3, result);
+        job->Release();
+        return result;
+    }
+    Unk_Instance* instance = GetInstance();
+    Unk_Core* core = nullptr;
+    if (instance != nullptr && instance->m_holder != nullptr) {
+        core = instance->m_holder->m_core;
+    }
+    Unk_15c5460(core, job, false);
+    return Unk_15bbc10(0x10001);
+}
+
+// 0x71015730d0
+Unk_15bbc10 Unk_244ade8::vf87(nn::nex::ProtocolCallContext* context, const Unk_1585020_Cache* cache,
+                              Unk_1585020_Listener* listener, bool* a4) {
+    return Unk_15730e0(this, context, cache, listener, a4);
+}
+
 // 0x71015735d0 (version 1), 0x7101573bd0: an object's data with what was cached of it.
 template <int Version>
 Unk_15bbc10 Unk_15735d0(Unk_244ade8* self, nn::nex::ProtocolCallContext* context,

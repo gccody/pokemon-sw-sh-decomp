@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "../net_request/Unk_15b9340.h"
+
 struct Unk_6a6bb0_Self_18;
 struct Unk_6a6bb0_Self_48;
 struct Unk_6a6bb0_Self_58;
@@ -102,8 +104,19 @@ struct Unk_23a27d0 {
     virtual void vf1();
     Unk_23a27d0() {}
 };
-void Unk_15b9390(void*);
-void Unk_6a8500(void*, void*);
+
+// The value of the maps in field_68: a rating (lib/nex/Unk_1581fc0.cpp).
+class Unk_23a27f0 {
+public:
+    virtual ~Unk_23a27f0() {}
+
+    u8 field_8;
+    u64 field_10;
+    u32 field_18;
+    u64 field_20;
+};
+typedef Unk_NexVector<Unk_NexMap<s8, Unk_23a27f0>> Unk_RatingsList;
+
 void Unk_15b6e10(void*);
 
 // 0x71006a6bb0
@@ -198,33 +211,9 @@ void Unk_6a6bb0(void* a0) {
     }
     Unk_6a6bb0_Self_68* p19 = self->field_68;
     if (p19 != nullptr) {
-        Unk_6a6bb0_Self_68_0* p20 = p19->field_0;
-        Unk_6a6bb0_Self_68_0* p21 = p19->field_8;
-        if (p21 != p20) {
-            Unk_6a6bb0_Self_68_0* p22 = p21;
-            do {
-                Unk_6a8500(reinterpret_cast<u8*>(p22) - 0x18,
-                           *reinterpret_cast<void**>(reinterpret_cast<u8*>(p22) - 0x10));
-                p22 = reinterpret_cast<Unk_6a6bb0_Self_68_0*>(reinterpret_cast<u8*>(p22) - 0x18);
-            } while (p20 != p22);
-        }
-        p19->field_8 = p20;
+        reinterpret_cast<Unk_RatingsList*>(p19)->clear();
         Unk_6a6bb0_Self_68* p23 = self->field_68;
-        Unk_6a6bb0_Self_68_0* p24 = p23->field_0;
-        if (p24 != nullptr) {
-            Unk_6a6bb0_Self_68_0* p25 = p23->field_8;
-            if (p25 != p24) {
-                Unk_6a6bb0_Self_68_0* p26 = p25;
-                do {
-                    Unk_6a8500(reinterpret_cast<u8*>(p26) - 0x18,
-                               *reinterpret_cast<void**>(reinterpret_cast<u8*>(p26) - 0x10));
-                    p26 =
-                        reinterpret_cast<Unk_6a6bb0_Self_68_0*>(reinterpret_cast<u8*>(p26) - 0x18);
-                } while (p24 != p26);
-            }
-            p23->field_8 = p24;
-            Unk_15b9390(p23->field_0);
-        }
+        reinterpret_cast<Unk_RatingsList*>(p23)->~Unk_RatingsList();
         Unk_15b9390(p23);
         self->field_68 = nullptr;
     }
