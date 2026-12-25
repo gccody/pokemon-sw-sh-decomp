@@ -42,8 +42,11 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_c641e0_Local38_0;
-struct Unk_New {
-    Unk_c641e0_Local38_0* Unk_c658c0(void*);
+class Unk_239a418_Allocator;
+class Unk_New {
+public:
+    template <typename T, typename... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
 };
 struct Unk_c641e0_Self;
 struct Unk_c641e0_Local38_0 {
@@ -105,7 +108,8 @@ void Unk_c641e0(Unk_c641e0_Self* self) {
     if (p4 == nullptr) {
         return;
     }
-    auto* r0 = Unk_New().Unk_c658c0(p4);
+    auto* r0 = reinterpret_cast<Unk_c641e0_Local38_0*>(
+        Unk_New().Create<Unk_23dcb30>(static_cast<Unk_239a418_Allocator*>(p4)));
     if (r0 != nullptr)
         Unk_CountOf(r0)->vf2();
     r0->field_70 = self;

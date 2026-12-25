@@ -82,6 +82,11 @@ extern const u32 Unk_1f24ffc;
 // The type between Unk_27effd0's and Unk_23ea798's.
 class Unk_27da210 : public Unk_27effd0 {
 public:
+    Unk_27da210() {
+        field_6a = false;
+        field_70 = nullptr;
+    }
+
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
         return &type;
@@ -112,9 +117,6 @@ PKMN_OFFSET_ASSERT(Unk_23ea798, field_7c, 0x7c);
 PKMN_OFFSET_ASSERT(Unk_23ea798, field_7d, 0x7d);
 
 // 0x7100d4db40
-// NON_MATCHING: store order, as Unk_23ea698's (src/unsorted/Unk_d4d590.cpp):
-// the original stores +0x60 (8 bytes), +0x68 (2), +0x6a (1), then +0x70; here
-// the base's zeroing is one memset placed after the +0x70 store.
 Unk_23ea798::Unk_23ea798() : field_78(0), field_7c(false), field_7d(false) {
     field_60 = 0;
 }

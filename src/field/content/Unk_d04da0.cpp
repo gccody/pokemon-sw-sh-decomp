@@ -15,6 +15,7 @@
 #include "contents/common/cast.h"
 #include "field/content/Unk_13f1360.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_23dc940.h"
 #include "unsorted/Unk_Table.h"
 #include "unsorted/Unk_d0c0.h"
@@ -225,19 +226,20 @@ void Unk_d04da0_Object::vf19() {
     field_c0 = 1;
 }
 
-// NON_MATCHING: block layout: the original sets x8 before the null return and
-// duplicates the loop's tail branch; this one shares it (188 vs 184 bytes).
+inline Unk_13f1360_Object* Unk_FindField(u64 key) {
+    for (Unk_13f1360_Object*& object : Unk_27d6158->field_b0) {
+        Unk_13f67a0_Object* found = object->Unk_Cast<Unk_13f67a0_Object>();
+        if (found != nullptr && found->field_390 == key && !object->vf17())
+            return found;
+    }
+    return nullptr;
+}
+
 // 0x7100d05060: what Unk_d5fbb0 gives for the first field object of the
 // manager's that is an Unk_13f67a0_Object with this object's field_1f0 and
 // isn't gone (for null when there is none).
 Unk_239a418_Ref<Unk_239a418> Unk_d04da0_Object::Unk_d05060() {
-    u64 key = field_1f0;
-    for (Unk_13f1360_Object*& object : Unk_27d6158->field_b0) {
-        Unk_13f67a0_Object* found = object->Unk_Cast<Unk_13f67a0_Object>();
-        if (found != nullptr && found->field_390 == key && !object->vf17())
-            return Unk_d5fbb0(found);
-    }
-    return Unk_d5fbb0(nullptr);
+    return Unk_d5fbb0(Unk_FindField(field_1f0));
 }
 
 // 0x7100d05120: whether the second singleton's object has field_448 (when it
