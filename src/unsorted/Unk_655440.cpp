@@ -2,16 +2,7 @@
 #include <types.h>
 #include <vector>
 #include "unsorted/Unk_2771620.h"
-void Unk_655850(u64, void*);
-struct alignas(0x10) Unk_655440_E0 {
-    u8 _0[0x1c0];
-};
-struct Unk_655440_E0_Allocator : Unk_2771620_Allocator<Unk_655440_E0> {
-    template <class U>
-    void destroy(U* p) {
-        Unk_655850(reinterpret_cast<u64>(this), p);
-    }
-};
+#include "unsorted/Unk_653f50.h"
 struct Unk_239a360_0 {
     virtual ~Unk_239a360_0() {}
     virtual void vf2();
@@ -117,7 +108,7 @@ struct alignas(16) Unk_655440_Self_1d0 {
     u64 _0[0x3];
     Unk_655440_Ref field_18;
     u8 _20[0x20];
-    std::vector<Unk_655440_E0, Unk_655440_E0_Allocator> field_40;
+    std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item>> field_40;
 };
 struct Unk_655440_Self_1d0_58 {
     virtual void vf0();
@@ -148,7 +139,6 @@ struct Unk_655440_Self_220 {
 };
 PKMN_OFFSET_ASSERT(Unk_655440_Self_220, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_655440_Self_1d0_18, field_48, 0x48);
-void Unk_655850(u64, void*);
 inline Unk_2399fa8::~Unk_2399fa8() {
     u64 v0 = static_cast<Unk_239f338*>(this)->field_190;
     static_cast<Unk_239f338*>(this)->field_190 = 0;

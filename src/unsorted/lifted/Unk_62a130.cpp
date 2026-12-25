@@ -229,9 +229,14 @@ struct Unk_6574b0_Self_1c8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_6574b0_Self_1c8, field_48, 0x48);
-void Unk_62a4d0(void*);
+struct Unk_62cb80_Item {
+    ~Unk_62cb80_Item();
+};
 void Unk_62a3a0(void*);
-void Unk_657800(void*);
+struct Unk_657950_Item {
+    ~Unk_657950_Item();
+    u8 _0[0x240];
+};
 struct alignas(0x10) Unk_62a130_E0 {
     ~Unk_62a130_E0() {
         Unk_62a130_Self_50* p17 = reinterpret_cast<Unk_62a130_Self_50*>(this + 1);
@@ -264,7 +269,7 @@ struct alignas(0x10) Unk_62a130_E1 {
 struct alignas(0x10) Unk_62a130_E2 {
     ~Unk_62a130_E2() {
         void* p7 = reinterpret_cast<void*>(this + 1);
-        Unk_62a4d0(static_cast<u8*>(p7) - 0x4c0);
+        reinterpret_cast<Unk_62cb80_Item*>(static_cast<u8*>(p7) - 0x4c0)->~Unk_62cb80_Item();
     }
     u8 _0[0x4c0];
 };
@@ -282,10 +287,7 @@ struct alignas(8) Unk_62a130_E3 {
     u8 _0[0x38];
 };
 struct alignas(0x10) Unk_6574b0_E0 {
-    ~Unk_6574b0_E0() {
-        void* p2 = reinterpret_cast<void*>(this + 1);
-        Unk_657800(static_cast<u8*>(p2) - 0x240);
-    }
+    ~Unk_6574b0_E0() { reinterpret_cast<Unk_657950_Item*>(this)->~Unk_657950_Item(); }
     u8 _0[0x240];
 };
 inline Unk_2399fa8::~Unk_2399fa8() {

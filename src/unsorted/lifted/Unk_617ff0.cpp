@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+#include <vector>
 
 struct Unk_17e9010_Result;
 template <typename>
@@ -57,6 +58,14 @@ struct Unk_617ff0_Arg2 {
     virtual bool vf3();
 };
 struct Unk_617ff0_Self_368;
+struct Unk_619f00_Item;
+template <typename>
+struct Unk_2771620_Allocator;
+template <>
+struct std::__1::vector<Unk_619f00_Item, Unk_2771620_Allocator<Unk_619f00_Item>> {
+    template <typename... Args>
+    void __emplace_back_slow_path(Args&&...);
+};
 struct Unk_617ff0_Self {
     u64 _0[0x1];
     void* field_8;
@@ -92,7 +101,6 @@ PKMN_OFFSET_ASSERT(Unk_617ff0_Self_368_0_0, field_1d8, 0x1d8);
 PKMN_OFFSET_ASSERT(Unk_617ff0_Self_368_0_0, field_1dc, 0x1dc);
 extern u32 Unk_2771620;
 void Unk_61b200(void*, void*, void*, void*);
-void Unk_619f00(void*, void*, void*, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -118,7 +126,7 @@ struct Unk_2771620_Scope {
 void Unk_617ff0(void* a0, void* a1, void* a2) {
     Unk_617ff0_Self* self = static_cast<Unk_617ff0_Self*>(a0);
     Unk_617ff0_Arg2* p2_ = static_cast<Unk_617ff0_Arg2*>(a2);
-    Unk_617ff0_Arg2* l0;
+    void* l0;
     void* l1;
     Unk_617ff0_Self_368* p0;
     Unk_617ff0_Self_368* p1;
@@ -143,7 +151,9 @@ void Unk_617ff0(void* a0, void* a1, void* a2) {
         }
         ++self->field_370;
     } else {
-        Unk_619f00(reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x368), &l1, a1, &l0);
+        reinterpret_cast<std::vector<Unk_619f00_Item, Unk_2771620_Allocator<Unk_619f00_Item>>*>(
+            reinterpret_cast<u64>(self) + 0x368)
+            ->__emplace_back_slow_path(l1, *static_cast<u64*>(a1), l0);
     }
     p1 = self->field_368;
     if (p1 == self->field_370) {

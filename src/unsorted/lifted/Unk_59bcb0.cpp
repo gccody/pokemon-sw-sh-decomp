@@ -11,13 +11,6 @@ struct Unk_5a0610_Object;
 struct Unk_5a07a0;
 struct Unk_5a08f0;
 struct Unk_5ac520;
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 struct Unk_59bcb0_Self_240_48 {
     virtual void vf0();
     virtual void vf1();
@@ -212,48 +205,6 @@ struct Unk_5bc980_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_5bc980_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_5bc980_Self, field_68, 0x68);
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_5bdf00_Arg1 {
-    void* field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Arg1, field_18, 0x18);
-struct Unk_5bdf00_Self_68 {
-    void* field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    f32 field_20;
-    u8 _24[0x4];
-};
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self_68, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self_68, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self_68, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self_68, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self_68, field_20, 0x20);
-struct Unk_5bdf00_Self {
-    u64 _0[0xc];
-    u8 field_60[0x8];
-    Unk_5bdf00_Self_68* field_68;
-    Unk_5bdf00_Self_68* field_70;
-    u64 field_78;
-    u8 _80[0x10];
-    void* field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_5bdf00_Self, field_90, 0x90);
 struct Unk_5be050_Self_60;
 struct Unk_5be050_Self {
     u64 _0[0xc];
@@ -370,14 +321,6 @@ void* Unk_59f220_getField130Ptr(Unk_59f220*);
 void* Unk_5a0830(void*, f32);
 u32 Unk_5a08e0(void*);
 void Unk_59f0d0(void*, f32);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-void Unk_5be420(void*, void*, void*);
-void Unk_5ac310(Unk_5ac520*, Unk_5ac520*);
-extern u32 Unk_2771620;
 void Unk_5be0c0(void*);
 void* Unk_5ac270(u64);
 f32 Unk_5a0890(const void*);
@@ -562,51 +505,6 @@ void Unk_5bc980(void* a0, f32 a1) {
         Unk_59f0d0(*p2, a1);
         p2 = p3;
     } while (p1 != p2);
-}
-
-// 0x71005bdf00
-void Unk_5bdf00(void* a0, void* a1, f32 a2) {
-    Unk_5bdf00_Self* self = static_cast<Unk_5bdf00_Self*>(a0);
-    Unk_5bdf00_Arg1* p1_ = static_cast<Unk_5bdf00_Arg1*>(a1);
-    f32 l0;
-    l0 = a2;
-    Unk_5bdf00_Self_68* p0 = self->field_68;
-    Unk_5bdf00_Self_68* p1 = self->field_70;
-    void* p2 = p1_->field_0;
-    if (p0 < p1) {
-        u64 v0 = self->field_78;
-        u32 v1 = Unk_2771620;
-        Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{v1});
-        u64 v2 = r0->field_80;
-        if (v2 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r0)[v2] = v0;
-        u64 v3 = r0->field_80;
-        r0->field_80 = v3 + 1;
-        void* p3 = p1_->field_0;
-        u64 v4 = p1_->field_8;
-        p1_->field_0 = nullptr;
-        u64 v5 = p1_->field_10;
-        u64 v6 = p1_->field_18;
-        p0->field_20 = a2;
-        p0->field_0 = p3;
-        p0->field_8 = v4;
-        p0->field_10 = v5;
-        p0->field_18 = v6;
-        u64 v7 = r0->field_80;
-        r0->field_80 = v7 - 1;
-        Unk_5bdf00_Self_68* p4 = self->field_68;
-        self->field_68 = p4 + 1;
-    } else {
-        Unk_5be420(self->field_60, p1_, &l0);
-    }
-    Unk_5ac310(reinterpret_cast<Unk_5ac520*>(self), static_cast<Unk_5ac520*>(p2));
-    void* p5 = self->field_90;
-    if (p5 != nullptr) {
-        return;
-    }
-    self->field_90 = p2;
 }
 
 // 0x71005be050

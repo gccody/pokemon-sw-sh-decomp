@@ -270,55 +270,8 @@ struct Unk_5cae40_Arg1_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5cae40_Arg1_0, field_48, 0x48);
-struct Unk_5cdae0_Self_248_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_5cdae0_Self_248_18;
-struct Unk_5cdae0_Self_248 {
-    u64 _0[0x3];
-    Unk_5cdae0_Self_248_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_Self_248, field_18, 0x18);
-struct Unk_5cdae0_Self {
-    u64 _0[0x48];
-    void* field_240;
-    Unk_5cdae0_Self_248* field_248;
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_Self, field_240, 0x240);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_Self, field_248, 0x248);
 struct Unk_5cdae0_S3;
-struct Unk_5cdae0_S2 {
-    u64 field_0;
-    void* field_8;
-    u64 field_10;
-    Unk_5cdae0_S3* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S2, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S2, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S2, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S2, field_18, 0x18);
-struct Unk_5cdae0_S4 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_5cdae0_Arg1 {
-    u32 field_0;
-    u8 field_4[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_Arg1, field_4, 0x4);
-struct Unk_5cdae0_S0 {
-    u16 field_0;
-    u8 _2[0x2];
-    u16 field_4;
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S0, field_4, 0x4);
 struct Unk_5cdae0_Self_248_18 {
     u64 _0[0x9];
     u64 field_48;
@@ -329,11 +282,6 @@ struct Unk_5cdae0_S3 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5cdae0_S3, field_48, 0x48);
-struct Unk_5cdae0_S1 {
-    u32 _0[0x1];
-    u8 field_4[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_5cdae0_S1, field_4, 0x4);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -345,7 +293,6 @@ void Unk_5c56b0(void*, void*, f32);
 void Unk_5c5800(void*, void*, f32);
 void Unk_5c5a10(void*, void*, f32);
 u64 Unk_5c8c30(void*, void*, void*, u32, void*, u64, void*, u64, u64, u64, bool);
-void Unk_5cf0f0(void*, u64);
 extern "C" unsigned long strlen(const char*);
 inline Unk_2398ca8::Unk_2398ca8() {
     field_20 = 0;
@@ -664,69 +611,4 @@ void Unk_5cae40(void* a0, void* a1, u64 a2, void* a3, u64 a4, void* a5) {
     self->field_40 = p1_;
     self->field_48 = static_cast<s64>(reinterpret_cast<u64>(p21) - reinterpret_cast<u64>(p1_)) >> 3;
     self->field_50 = a2;
-}
-
-// 0x71005cdae0
-void Unk_5cdae0(void* a0, void* a1) {
-    Unk_5cdae0_Self* self = static_cast<Unk_5cdae0_Self*>(a0);
-    Unk_5cdae0_Arg1* p1_ = static_cast<Unk_5cdae0_Arg1*>(a1);
-    Unk_5cdae0_Self_248* p0 = self->field_248;
-    u32 v0 = p1_->field_0;
-    void* p1 = self->field_240;
-    s64 v1 = static_cast<s64>(reinterpret_cast<u64>(p0) - reinterpret_cast<u64>(p1)) >> 5;
-    if (static_cast<u64>(v1) < static_cast<u64>(v0)) {
-        Unk_5cf0f0(&self->field_240, static_cast<u64>(v0) - v1);
-    } else {
-        if (static_cast<u64>(v1) > static_cast<u64>(v0)) {
-            Unk_5cdae0_Self_248* p2 = &static_cast<Unk_5cdae0_Self_248*>(p1)[v0];
-            Unk_5cdae0_Self_248* p3 = p0;
-            while (p2 != p3) {
-                Unk_5cdae0_Self_248* p4 = p3 - 1;
-                Unk_5cdae0_Self_248_18* p5 = p4->field_18;
-                if (p5 != nullptr) {
-                    reinterpret_cast<Unk_5cdae0_Self_248_18_48*>(&p5->field_48)->vf3();
-                    p4->field_18 = nullptr;
-                }
-                p3 = p4;
-            }
-            self->field_248 = p2;
-        }
-    }
-    if (p1_->field_0 == 0) {
-        return;
-    }
-    u64 v2 = 0;
-    do {
-        u32* p6 = &reinterpret_cast<u32*>(p1_->field_4)[v2];
-        s32* p7 = reinterpret_cast<s32*>(reinterpret_cast<u8*>(p6) + static_cast<u64>(*p6));
-        Unk_5cdae0_S0* p8 = reinterpret_cast<Unk_5cdae0_S0*>(reinterpret_cast<u64>(p7) - *p7);
-        u16 v3 = p8->field_0;
-        void* p9 = *&self->field_240;
-        Unk_5cdae0_S1* p10;
-        if (v3 < 5) {
-            p10 = nullptr;
-        } else {
-            u16 v4 = p8->field_4;
-            if (static_cast<u64>(v4) != 0) {
-                u32* p11 = reinterpret_cast<u32*>(reinterpret_cast<u8*>(p7) + static_cast<u64>(v4));
-                p10 = reinterpret_cast<Unk_5cdae0_S1*>(reinterpret_cast<u8*>(p11) +
-                                                       static_cast<u64>(*p11));
-            } else {
-                p10 = nullptr;
-            }
-        }
-        u64 r0 = strlen(reinterpret_cast<const char*>(p10->field_4));
-        u64 v5 = Unk_Hash(reinterpret_cast<const char*>(p10->field_4));
-        Unk_5cdae0_S2* p12 = &static_cast<Unk_5cdae0_S2*>(p9)[v2];
-        p12->field_0 = v5;
-        p12->field_8 = p10->field_4;
-        p12->field_10 = r0;
-        Unk_5cdae0_S3* p13 = p12->field_18;
-        if (p13 != nullptr) {
-            reinterpret_cast<Unk_5cdae0_S4*>(&p13->field_48)->vf3();
-            p12->field_18 = nullptr;
-        }
-        p12->field_18 = nullptr;
-        v2 = v2 + 1;
-    } while (v2 < static_cast<u64>(p1_->field_0));
 }

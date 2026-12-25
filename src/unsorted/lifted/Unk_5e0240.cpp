@@ -97,20 +97,6 @@ struct Unk_239a158 {
 struct Unk_New {
     Unk_239a158* Unk_5e0240(void*);
 };
-struct Unk_5e1470_Self_148 {
-    u64 _0[0x27];
-    u32 field_138;
-};
-PKMN_OFFSET_ASSERT(Unk_5e1470_Self_148, field_138, 0x138);
-struct Unk_5e1470_Self {
-    u64 _0[0x29];
-    Unk_5e1470_Self_148* field_148;
-    void* field_150;
-    u32 field_158;
-};
-PKMN_OFFSET_ASSERT(Unk_5e1470_Self, field_148, 0x148);
-PKMN_OFFSET_ASSERT(Unk_5e1470_Self, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_5e1470_Self, field_158, 0x158);
 struct Unk_5e3980_Self_0 {
     u64 _0[0x2];
     u32 field_10;
@@ -182,13 +168,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 extern "C" void* memset(void*, int, unsigned long);
 extern u32 Unk_2771620;
-u32 Unk_5f8bc0(void*);
-u32 Unk_5f8c40(void*);
-void Unk_5f7320(u64, u64);
-void* Unk_5f7110_call(void*);
-void Unk_5f7120_call(u64);
-extern s32 Unk_2777120;
-extern u64 Unk_24ba120;
 extern Unk_5e3eb0_Self_8* Unk_27736e8 __attribute__((visibility("hidden")));
 
 // 0x71005e0240
@@ -210,33 +189,6 @@ Unk_239a158* Unk_New::Unk_5e0240(void* a0) {
     Unk_Record(r1, p1_, 0x1f0, 0x10);
     --r0->field_80;
     return r1;
-}
-
-// 0x71005e1470
-f32 Unk_5e1470(void* a0, u32 a1, u32 a2, u32 a3) {
-    Unk_5e1470_Self* self = static_cast<Unk_5e1470_Self*>(a0);
-    u32 v0 = a1 + Unk_5f8bc0(self->field_150) * a2;
-    u32 v1 = Unk_5f8bc0(self->field_150) * a3;
-    u32 v2 = v0 + v1 * Unk_5f8c40(self->field_150);
-    Unk_5e1470_Self_148* p0 = self->field_148;
-    s32 v3 = Unk_2777120;
-    p0->field_138 = v3;
-    Unk_5f7320(Unk_24ba120, reinterpret_cast<u64>(p0));
-    void* r0 =
-        Unk_5f7110_call(reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x70>*>(p0) + v3) + 0x58);
-    u32 v4 = self->field_158;
-    u32 v5 = static_cast<u32*>(r0)[static_cast<s32>(v2)];
-    u32 v6;
-    if (v4 == 0x1307) {
-        v6 = Unk_Bits(static_cast<f32>(v5 >> 8) / 16777215.0f);
-    } else {
-        v6 = v5;
-    }
-    f32 v7 = Unk_FromBits(v6);
-    f32 v8 = v7 + v7 + -1.0f;
-    Unk_5f7120_call(reinterpret_cast<u64>(
-        reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x70>*>(p0) + v3) + 0x58));
-    return v8;
 }
 
 // 0x71005e3980

@@ -76,8 +76,9 @@ inline Unk_239a418_Allocator* Unk_2771620_Current() {
 
 // A container allocator, 0x18 bytes: allocates through slot 2 of its
 // allocator (slot 23 when that fails), frees through slot 3 and constructs
-// with the allocator current. Made without one, it takes the current one
-// (the demo commands' maps, src/demo/Unk_bc27d0.cpp).
+// with the allocator current. It has a destroy of its own: 0x7100655850, one
+// that isn't inlined, takes the allocator and the element. Made without one, it takes the current
+// one (the demo commands' maps, src/demo/Unk_bc27d0.cpp).
 template <class T>
 class Unk_2771620_Allocator {
 public:
@@ -108,6 +109,10 @@ public:
     void construct(U* p, Args&&... args) {
         Unk_2771620_Scope scope(field_0);
         ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
+    }
+    template <class U>
+    void destroy(U* p) {
+        p->~U();
     }
 
     Unk_239a418_Allocator* field_0;
