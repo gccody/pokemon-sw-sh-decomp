@@ -75,6 +75,7 @@ public:
     bool field_11c;
     bool field_11d;
     bool field_11e;
+    u8 field_11f;  // how often it tried
     nn::pia::Unk_165e060 field_120;
     u64 field_130;
     u64 field_138;

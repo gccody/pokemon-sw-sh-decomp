@@ -476,7 +476,8 @@ extern Unk_27f3770_Data Unk_27f3770;
 void Unk_1641d10(void*, u64);
 void Unk_164bcd0(u64, void*);
 void Unk_163fdc0(void*, void*, void*, void*);
-void* Unk_16405b0(void*, u16, u32);
+struct Unk_16405b0_Self;
+u64 Unk_16405b0(Unk_16405b0_Self*, u16, u32);
 void Unk_162f420(void*, void*, void*);
 void Unk_15bb6c0(nn::nex::String*, const char*);
 void Unk_1642bc0(void*, void*);
@@ -638,7 +639,7 @@ void Unk_16404d0(void*, u32 a1, void* a2, void* a3) {
     } else {
         p3 = reinterpret_cast<Unk_27f3770_Data_70_0**>(Unk_27f3770.field_70);
     }
-    void* r0 = Unk_16405b0((*p3)->field_10->field_10, static_cast<u16>(a1), 0);
+    void* r0 = reinterpret_cast<void*>(Unk_16405b0(reinterpret_cast<Unk_16405b0_Self*>((*p3)->field_10->field_10), static_cast<u16>(a1), 0));
     if (r0 == nullptr) {
         return;
     }

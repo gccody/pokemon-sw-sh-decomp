@@ -1,5 +1,5 @@
 #pragma once
-#include <nn/nex/RootObject.h>
+#include "RootObject.h"
 
 namespace nn {
 namespace nex {
