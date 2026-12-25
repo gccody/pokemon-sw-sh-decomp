@@ -73,10 +73,10 @@ struct Unk_Time {
 };
 // 0x71015bead0: when a wait of `timeout` ms from now ends.
 Unk_Time Unk_15bead0(u32 timeout);
-// 0x71015b9f90: the text, then the string (untyped in its other callers).
-nn::nex::String Unk_15b9f90(void* text, void* string);
+// 0x71015b9f90: the text, then the string.
+nn::nex::String Unk_15b9f90(const char* text, const nn::nex::String& string);
 inline nn::nex::String operator+(const char* text, const nn::nex::String& string) {
-    return Unk_15b9f90(const_cast<char*>(text), const_cast<nn::nex::String*>(&string));
+    return Unk_15b9f90(text, string);
 }
 // 0x71015bce60: compares the string with the text, for the text's length.
 u32 Unk_15bce60(void* string, void* text);

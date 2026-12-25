@@ -3,9 +3,7 @@
 #include <nn/nex/String.h>
 
 // 0x71015b9f90
-nn::nex::String Unk_15b9f90(void* a, void* b0) {
-    const char* text = static_cast<const char*>(a);
-    const nn::nex::String& b = *static_cast<nn::nex::String*>(b0);
+nn::nex::String Unk_15b9f90(const char* text, const nn::nex::String& b) {
     if (text == nullptr || *text == '\0') {
         return nn::nex::String(b);
     }
