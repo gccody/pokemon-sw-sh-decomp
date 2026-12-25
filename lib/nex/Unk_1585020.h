@@ -9,6 +9,7 @@
 #include <nn/nex/Unk_15bbc10.h>
 
 #include "Unk_1580450.h"
+#include "ddl/Unk_15913f0.h"
 
 namespace nn {
 namespace nex {
@@ -138,7 +139,8 @@ class Unk_1585020_Listener {
 public:
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    // an object's description, before its data
+    virtual void vf2(u64 id, u32 a2, u64 a3, u16 a4, u32 a5, u64 a6);
     virtual void vf3(Unk_1585020_Cache* cache, void* a2, u64 a3);
 };
 
@@ -280,6 +282,45 @@ struct Unk_1585020_Client2 {
                       const nn::nex::DataStoreGetSpecificMetaParamV1& param, void* infos);
 };
 
+// The parameter of the call that prepares a download, in version 0 (its vtable:
+// 0x710244c2f8); version 1's is Unk_23a2810.
+class Unk_244c2f8_Base : public nn::nex::RootObject {
+public:
+    bool field_8 = false;
+    u32 field_c = 0;
+    u16 field_10;
+};
+class Unk_244c2f8 : public Unk_244c2f8_Base {};
+
+// What takes an object's data: the call's receiver (vtables 0x710244cf78 and
+// 0x710244d008).
+class Unk_244cf78 : public nn::nex::RootObject {
+public:
+    Unk_244cf78(Unk_1592a80_T item, nn::nex::ProtocolCallContext* context, const Unk_244c878& info) : m_item(item), m_context(context), m_info(info) {}
+    ~Unk_244cf78() override;
+    Unk_1592a80_T m_item;
+    nn::nex::ProtocolCallContext* m_context;
+    Unk_244c878 m_info;
+};
+PKMN_SIZE_ASSERT(Unk_244cf78, 0x38);
+class Unk_244d008 : public nn::nex::RootObject {
+public:
+    Unk_244d008(Unk_1592d10_T item, nn::nex::ProtocolCallContext* context, const Unk_244c958& info) : m_item(item), m_context(context), m_info(info) {}
+    ~Unk_244d008() override;
+    Unk_1592d10_T m_item;
+    nn::nex::ProtocolCallContext* m_context;
+    Unk_244c958 m_info;
+};
+PKMN_SIZE_ASSERT(Unk_244d008, 0x48);
+
+// The client's functions that prepare a download.
+extern bool (Unk_1585020_Client::*const Unk_244adc8)(nn::nex::ProtocolCallContext* context,
+                                                    const Unk_244c2f8& param,
+                                                    Unk_244cf78* receiver);
+extern bool (Unk_1585020_Client::*const Unk_244add8)(nn::nex::ProtocolCallContext* context,
+                                                    const Unk_23a2810& param,
+                                                    Unk_244d008* receiver);
+
 // What differs between the API's versions.
 template <int Version>
 struct Unk_1585020_Traits;
@@ -288,6 +329,17 @@ struct Unk_1585020_Traits<0> {
     typedef Unk_1592a80_T Item;
     typedef Unk_1585020_Object<u32> Object;
     typedef nn::nex::DataStoreGetSpecificMetaParamV1 MetaParam;
+    typedef Unk_244c878 Info;
+    typedef Unk_244cf78 Receiver;
+    typedef Unk_244c2f8 GetParam;
+
+    static u32 GetId(const Info& info) { return info.field_c; }
+    static void SetId(GetParam& param, u32 id) { param.field_c = id; }
+    static bool (Unk_1585020_Client::*GetFunction())(nn::nex::ProtocolCallContext* context,
+        const GetParam& param, Receiver* receiver) { return Unk_244adc8; }
+    static void Tell(Unk_1585020_Listener* listener, const Info& info, u64 a6) {
+        listener->vf2(info.field_c, info.field_18, info.field_10, info.field_1c, info.field_1e, a6);
+    }
 
     static bool GetObjects(Unk_1585020_Client2* client, nn::nex::ProtocolCallContext* context,
                            const Unk_244c798& param, nn::nex::qVector<Object>* objects, bool* a5) {
@@ -303,6 +355,17 @@ struct Unk_1585020_Traits<1> {
     typedef Unk_1592d10_T Item;
     typedef Unk_1585020_Object<u64> Object;
     typedef nn::nex::DataStoreGetSpecificMetaParam MetaParam;
+    typedef Unk_244c958 Info;
+    typedef Unk_244d008 Receiver;
+    typedef Unk_23a2810 GetParam;
+
+    static u64 GetId(const Info& info) { return info.field_10; }
+    static void SetId(GetParam& param, u64 id) { param.field_10 = id; }
+    static bool (Unk_1585020_Client::*GetFunction())(nn::nex::ProtocolCallContext* context,
+        const GetParam& param, Receiver* receiver) { return Unk_244add8; }
+    static void Tell(Unk_1585020_Listener* listener, const Info& info, u64 a6) {
+        listener->vf2(info.field_10, info.field_20, info.field_18, info.field_24, info.field_28, a6);
+    }
 
     static bool GetObjects(Unk_1585020_Client2* client, nn::nex::ProtocolCallContext* context,
                            const Unk_244c798& param, nn::nex::qVector<Object>* objects, bool* a5) {
@@ -339,6 +402,7 @@ public:
     void Unk_1586270();
     void Unk_1586680();
     void Unk_1586b50();
+    void Unk_1586cb0();
 
     nn::nex::ProtocolCallContext* Unk_Context() {
         return Unk_15c5e40(Unk_CallContexts(), m_callId);
@@ -360,11 +424,12 @@ public:
     Unk_1585020_Cache m_cache;
     nn::nex::qVector<Item> field_498;
     Unk_1585020_Listener* m_listener;
-    u64 field_4b8;
+    u32 field_4b8;  // the next of field_498
+    u32 field_4bc;  // the next of m_objects
     bool* field_4c0;
-    u8 _4c8[0x18];
+    nn::nex::qVector<typename Traits::Info> m_infos;
     bool field_4e0;
-    u64 field_4e8;
+    typename Traits::Receiver* m_receiver;
     bool field_4f0;
     bool* field_4f8;
     bool field_500;
