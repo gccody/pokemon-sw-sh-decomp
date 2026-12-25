@@ -545,7 +545,8 @@ def adrp_pairs(relocs: dict[int, Reloc], o_img: bytes, addr: int) -> dict[int, i
 
     The original's linear decode (nx.refs.decode) loses a page when an
     instruction in between has that number as its destination field, a SIMD
-    write to v9 for x9's page for example. The code here is compared
+    write to v9 for x9's page for example, and takes the last page in address
+    order where a jump skips the block that set it. The code here is compared
     instruction by instruction anyway, so the compiled pairing holds for the
     original wherever the instructions agree."""
     def word(off: int) -> int:
@@ -614,8 +615,9 @@ def compare(cf: CompiledFunc, fn: Function, orig: Original, syms, verbose_name,
     o_img = orig.img
     o_targets = {off: t for off, _, _, t in decode(o_img, addr, n - n % 4)} if n >= 4 else {}
     for off, t in adrp_pairs({o: r for o, r in cf.relocs.items() if o < n - n % 4}, o_img, addr).items():
-        if o_targets.get(off) is None:
-            o_targets[off] = t
+        # also where the linear decode has a page: it may be one that a block jumped
+        # over set (a jump past `adrp x9, B` to `ldr q0, [x9, ...]` of page A)
+        o_targets[off] = t
 
     def expected_addr(r: Reloc) -> tuple[int | None, str]:
         """Absolute expected target for a reloc's symbol (None = unknown) + description."""

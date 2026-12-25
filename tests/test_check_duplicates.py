@@ -377,6 +377,18 @@ def test_adrp_pairs_survive_a_simd_write_to_the_same_number():
     assert check.adrp_pairs(relocs, img2, 0x1000) == {}
 
 
+def test_adrp_pairs_of_a_block_reached_by_a_jump():
+    # adrp x9, page 0x5000; b.eq +0xc; adrp x9, page 0x6000; ret; ldr x0, [x9, #0x18]
+    # The linear decode takes the page of the block that the jump skips.
+    words = (0x90000029, 0x54000060, 0xB0000029, 0xD65F03C0, 0xF9400D20)
+    img = b"\0" * 0x1000 + struct.pack("<5I", *words)
+    a = check.Reloc(check.ADR_PREL_PG_HI21, "first", "STT_OBJECT", 5, 0, 0)
+    b = replace(a, sym="second", sym_value=8)
+    relocs = {0: a, 8: b, 16: replace(a, type=min(check.LDST_LO12))}
+    assert dict((o, t) for o, _, _, t in check.decode(img, 0x1000, 20))[16] == 0x6018
+    assert check.adrp_pairs(relocs, img, 0x1000)[16] == 0x5018
+
+
 # --- demangling in one llvm-cxxfilt ---
 
 def test_demangler_primes_a_batch_with_one_process(monkeypatch):

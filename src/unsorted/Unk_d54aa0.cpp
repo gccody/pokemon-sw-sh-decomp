@@ -27,7 +27,7 @@ Unk_2399140 Unk_c62830(const Unk_c62830_Self* self, const float32x4_t& position,
 bool Unk_5c6930_getField8(const Unk_5c6930* self);
 
 struct Unk_d55730_Tag {};
-bool Unk_e38770(const u64& name);
+bool Unk_e38770(const u64& name, const float32x4_t& position);
 bool Unk_d55730(Unk_d55730_Tag, u32 kind, const u64& ground);
 bool Unk_d29860(void* self, void* position);
 
@@ -44,7 +44,7 @@ PKMN_OFFSET_ASSERT(Unk_d54aa0_Self, field_2a8, 0x2a8);
 // 0x7100d54aa0
 bool Unk_d54aa0(void* a0, const float32x4_t& position, u32 kind, u64* out) {
     Unk_d54aa0_Self* self = static_cast<Unk_d54aa0_Self*>(a0);
-    if (!Unk_e38770(0xcbf29ce484222645)) {
+    if (!Unk_e38770(0xcbf29ce484222645, position)) {
         return false;
     }
     {
