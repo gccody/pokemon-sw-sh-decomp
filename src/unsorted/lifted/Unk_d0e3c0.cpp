@@ -94,7 +94,7 @@ void Unk_d0e3c0(void* a0) {
 }
 
 // 0x7100d0e770
-void Unk_d0e770(void* a0, u32 a1, u32 a2, f32 a3) {
+void Unk_d0e770(void* a0, u32 a1, f32 a2, u32 a3) {
     Unk_d0e770_Self* self = static_cast<Unk_d0e770_Self*>(a0);
     if (a1 == 0) {
         return;
@@ -107,6 +107,6 @@ void Unk_d0e770(void* a0, u32 a1, u32 a2, f32 a3) {
     self->field_4e4 = 0;
     self->field_4e8 = 1.0f / static_cast<f32>(a1);
     self->field_4ec = v0;
-    self->field_4f0 = a3;
-    self->field_4f4 = a2;
+    self->field_4f0 = a2;
+    self->field_4f4 = a3;
 }

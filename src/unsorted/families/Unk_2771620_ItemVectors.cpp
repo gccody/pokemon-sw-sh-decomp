@@ -77,14 +77,3 @@ struct Unk_13d0200 : Unk_5cf0f0_Name {};
 // 0x71013d0200
 template void Unk_2771620_ItemVector<Unk_13d0200>::__push_back_slow_path<const Unk_13d0200&>(
     const Unk_13d0200&);
-
-struct Unk_13d4010 {
-    Unk_239a418_Ref2<Unk_239a418> field_0;
-    alignas(16) Unk_5cf0f0_Hash field_10;
-    u64 field_18[4];
-};
-PKMN_SIZE_ASSERT(Unk_13d4010, 0x40);
-
-// 0x71013d4010
-template void Unk_2771620_ItemVector<Unk_13d4010>::__push_back_slow_path<const Unk_13d4010&>(
-    const Unk_13d4010&);
