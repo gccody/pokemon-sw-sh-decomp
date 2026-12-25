@@ -348,14 +348,16 @@ public:
     ~Unk_23a2810() override {}
 };
 
-// What the job tells while it downloads (+0xf0).
+// What the job tells while it downloads (+0xf0): version 0's data IDs have 32
+// bits, version 1's 64.
+template <class DataId>
 class Unk_15805c0_Listener {
 public:
     virtual ~Unk_15805c0_Listener();
     // the object's additional meta, before its data
-    virtual void vf2(u32 dataId, u32 size, u64 arg3, u16 arg4, u16 arg5, bool arg6);
+    virtual void vf2(DataId dataId, size_t size, u64 arg3, u16 arg4, u16 arg5, bool arg6);
     // the object's size, before its data
-    virtual void vf3(u32 dataId, u32 size);
+    virtual void vf3(DataId dataId, size_t size);
     // a part of the data (false: stop)
     virtual bool vf4(const void* data, size_t size);
 };
@@ -426,12 +428,14 @@ template <>
 struct DataStoreApiVersionTraits<static_cast<DATASTORE_API_VERSION>(0)> {
     typedef DataStorePrepareGetParamV1 Unk_Param;
     typedef DataStoreReqGetInfoV1 Unk_ReqGetInfo;
+    typedef Unk_15805c0_Listener<u32> Unk_Listener;
 };
 
 template <>
 struct DataStoreApiVersionTraits<static_cast<DATASTORE_API_VERSION>(1)> {
     typedef Unk_23a2810 Unk_Param;
     typedef DataStoreReqGetInfo Unk_ReqGetInfo;
+    typedef Unk_15805c0_Listener<u64> Unk_Listener;
 };
 
 typedef DataStoreApiVersionTraits<static_cast<DATASTORE_API_VERSION>(0)> Unk_DataStoreApiV0;
@@ -442,6 +446,7 @@ class JobDataStoreGetObject : public StepSequenceJob, public Unk_1591c20 {
 public:
     typedef typename Traits::Unk_Param Param;
     typedef typename Traits::Unk_ReqGetInfo ReqGetInfo;
+    typedef typename Traits::Unk_Listener Listener;
 
     // version 1's: inlined into 0x7101574820 (lib/nex/Unk_1574820.cpp)
     JobDataStoreGetObject();
@@ -449,7 +454,7 @@ public:
     // the call's arguments (version 1: 0x71015809d0)
     virtual Unk_15bbc10 vf13(u32 callId, void* arg2, const Param& param, u32 arg4, bool arg5,
                              u64 arg6, u64 arg7, u64 arg8, u32 arg9, u32 arg10,
-                             Unk_15805c0_Listener* listener, u64 arg12, u8* buffer,
+                             Listener* listener, u64 arg12, u8* buffer,
                              size_t bufferSize, bool arg15, u64 arg16, const ReqGetInfo* info);
     void vf14(void* arg) override;
     void vf15(Unk_1580450_arg1* response, u32 status) override;
@@ -477,7 +482,7 @@ public:
     u32 field_e0;
     u32 field_e4;
     u32 field_e8;
-    Unk_15805c0_Listener* m_listener;
+    Listener* m_listener;
     u64 field_f8;
     ProtocolCallContext m_context;
     Param m_param;

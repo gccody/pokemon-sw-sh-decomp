@@ -48,7 +48,7 @@ bool Unk_1574820(Unk_244ade8* self, nn::nex::ProtocolCallContext* ctx, void* arg
         return true;
     }
     const nn::nex::DataStoreReqGetInfo* info = static_cast<const nn::nex::DataStoreReqGetInfo*>(arg2);
-    Unk_15805c0_Listener* listener = static_cast<Unk_15805c0_Listener*>(arg3);
+    Unk_15805c0_Listener<u64>* listener = static_cast<Unk_15805c0_Listener<u64>*>(arg3);
     u8* buffer = static_cast<u8*>(arg4);
     size_t bufferSize = reinterpret_cast<size_t>(arg5);
     u64 arg16 = reinterpret_cast<u64>(arg6);

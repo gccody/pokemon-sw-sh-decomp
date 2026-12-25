@@ -485,4 +485,4 @@ template void Unk_1583130<2>::Unk_15833e0();
 template void Unk_1583130<2>::Unk_1583700();
 
 // 0x7101593120
-template void std::vector<Unk_240d158, nn::nex::MemAllocator<Unk_240d158>>::assign<Unk_240d158*>(Unk_240d158*, Unk_240d158*);
+template void std::vector<Unk_240d118, nn::nex::MemAllocator<Unk_240d118>>::assign<Unk_240d118*>(Unk_240d118*, Unk_240d118*);
