@@ -38,11 +38,25 @@ struct Unk_List2Keep {
     struct IteratorEx {
         Item* item;
         Item* prev;
+
+        IteratorEx& operator++() {
+            prev = item;
+            item = item->next;
+            return *this;
+        }
+        bool operator!=(const IteratorEx& other) const { return item != other.item; }
     };
 
     IteratorEx BeginEx() const {
         IteratorEx it;
         it.item = field_0;
+        it.prev = nullptr;
+        return it;
+    }
+
+    IteratorEx End() const {
+        IteratorEx it;
+        it.item = nullptr;
         it.prev = nullptr;
         return it;
     }

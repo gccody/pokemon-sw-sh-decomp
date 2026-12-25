@@ -66,7 +66,10 @@ struct Unk_3358b0_Obj {
     virtual void vf10();
     virtual void vf11(Unk_3358b0_Params* params);
 
-    u8 _8[0x2c];
+    u8 _8[0x8];
+    u32 field_10;
+    u8 _14[0x1c];
+    u32 field_30;
     u16 field_34;  // type
 };
 PKMN_OFFSET_ASSERT(Unk_3358b0_Obj, field_34, 0x34);
@@ -77,13 +80,21 @@ struct Unk_3358b0_Action {
     virtual void vf1();  // destructor
 
     Unk_3358b0_Obj* field_8;
-    u8 _10[0x20];
+    u32 field_10;  // when it is due
+    u8 _14[0x4];
+    u32 field_18;  // when it was paused
+    u8 _1c[0x14];
     u32 field_30;
+    u32 field_34;  // how many more times it is paused
+    u8 _38[0x8];
+    u64 field_40;
 };
 PKMN_OFFSET_ASSERT(Unk_3358b0_Action, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_3358b0_Action, field_40, 0x40);
 
+// The lists are sorted by the time.
 struct Unk_3358b0_Pending {
-    u64 field_0;
+    u32 field_0;
     Unk_3358b0_Action* field_8;
 };
 
@@ -133,6 +144,7 @@ void Unk_335c40(Unk_3358b0_T* self);
 void Unk_335df0(Unk_3358b0_T* self);
 void Unk_335f00(Unk_3358b0_T* self);
 u32 Unk_336010(Unk_3358b0_T* self, bool a1);
-void Unk_336100(Unk_3358b0_T* self, u32 a1, u32 a2);
+// A new message of `a2` bytes; whoever filled it in takes 1 from field_94.
+void* Unk_336100(Unk_3358b0_T* self, u32 a1, u32 a2);
 struct Unk_336510_T;
 void Unk_336510(Unk_336510_T* self);
