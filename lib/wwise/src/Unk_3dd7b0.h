@@ -39,7 +39,9 @@ struct Unk_3dd7b0_Ctx {
     u32 field_20c;
     u16 field_210_0 : 6;
     u16 field_210_6 : 10;  // bytes of a sample of all channels
-    u8 _212[0x52];
+    u8 _212[2];
+    f32 field_214;  // samples played for a sample of the source
+    u8 _218[0x4c];
     u32 field_264;  // where to go to
     u16 field_268;
     u8 _26a;
@@ -58,7 +60,9 @@ struct Unk_3dd7b0_Ctx {
         u64 field_26b_33 : 7;
     };
     f32 field_270;
-    u8 _274[0x1c];
+    u8 _274[0x14];
+    s32 field_288;  // samples to wait before it plays
+    u8 _28c[4];
     u8* field_290;  // the data of the sound
     u32 field_298;  // and how much of it there is
     u32 field_29c;
@@ -75,7 +79,9 @@ struct Unk_3dd7b0_Ctx {
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1d8, 0x1d8);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_208, 0x208);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_214, 0x214);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_268, 0x268);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_288, 0x288);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_29c, 0x29c);
 
 // Samples and what was done to get them: 0x38 bytes.
