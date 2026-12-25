@@ -196,7 +196,7 @@ void Unk_1734ed0::Unk_1735840() {
         count++;
     }
     for (u16 i = 0; i < count; i++) {
-        Unk_172abd0(owner, ids[i], 0xfd, nullptr, false);
+        Unk_172abd0(owner, ids[i], 0xfd, nullptr, 0);
     }
 }
 
