@@ -90,6 +90,27 @@ public:
         }
         return field_5d4;
     }
+    // The next species of the list that's registered, `step` at a time: the
+    // one shown when there's no list.
+    u32 Unk_NextOrSame(s32 step) const {
+        const u32* list = field_5d8;
+        u32 species = field_5d4;
+        if (list == nullptr || species == 0)
+            return species;
+        for (s32 i = 0; i < 400; ++i) {
+            if (list[i] != species)
+                continue;
+            s32 at = i;
+            for (u32 j = 0; j < 400; ++j) {
+                at += step;
+                at = at > 399 ? 0 : at < 0 ? 399 : at;
+                if (Unk_IsRegistered(at))
+                    return field_5d8[at];
+            }
+            break;
+        }
+        return field_5d4;
+    }
     bool Unk_IsRegistered(s32 index) const;
 
     u8 _5cb[0x5d4 - 0x5cb];
@@ -103,12 +124,15 @@ public:
     // The languages it's registered in (-1 after the last).
     u32 field_9e4[9];
     u32 field_a08;
+    u8 _a0c[0xa24 - 0xa0c];
+    bool field_a24;
 };
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5d4, 0x5d4);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_9e2, 0x9e2);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_9e4, 0x9e4);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_a08, 0xa08);
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_a24, 0xa24);
 
 // The list's background view (vtable 0x7102448020: "ViewBg").
 class Unk_2448020 : public Unk_23f4660 {
@@ -180,4 +204,25 @@ public:
 
 inline Unk_2447af8* Unk_DexApp(Unk_23f43c8* state) {
     return Unk_DynamicCast<Unk_2447af8>(Unk_HandleObject(state->field_68));
+}
+
+// The Pokedex app's fields.
+struct Unk_151c310;
+struct Unk_151c340;
+struct Unk_151c2f0;
+struct Unk_151d5a0;
+struct Unk_151d5b0;
+u32 Unk_151c310_getField7c(const Unk_151c310* self);
+void Unk_151c340_setField78(Unk_151c340* self, u32 value);
+void Unk_151c2f0_setField6c(Unk_151c2f0* self, u32 value);
+void Unk_151d5a0_set(Unk_151d5a0* self, bool value);
+bool Unk_151d5b0_getFielda5c(const Unk_151d5b0* self);
+inline u32 Unk_GetField7c(const Unk_2447af8* app) {
+    return Unk_151c310_getField7c(reinterpret_cast<const Unk_151c310*>(app));
+}
+inline void Unk_SetField78(Unk_2447af8* app, u32 value) {
+    Unk_151c340_setField78(reinterpret_cast<Unk_151c340*>(app), value);
+}
+inline void Unk_SetField6c(Unk_2447af8* app, u32 state) {
+    Unk_151c2f0_setField6c(reinterpret_cast<Unk_151c2f0*>(app), state);
 }

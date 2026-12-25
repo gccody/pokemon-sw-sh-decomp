@@ -37,18 +37,20 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
+// A place, and its value.
+struct Unk_151d320_Self_748 {
+    u64 field_0;
+    u32 field_8;
+    u8 _c[0x4];
+};
+PKMN_OFFSET_ASSERT(Unk_151d320_Self_748, field_8, 0x8);
 struct Unk_151d320_Self {
     u64 _0[0xe9];
-    u8 field_748[0x310];
+    Unk_151d320_Self_748 field_748[49];
     u32 field_a58;
 };
 PKMN_OFFSET_ASSERT(Unk_151d320_Self, field_748, 0x748);
 PKMN_OFFSET_ASSERT(Unk_151d320_Self, field_a58, 0xa58);
-struct Unk_151d320_Self_748 {
-    u64 field_0;
-    u8 _8[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_151d320_Self_748, field_0, 0x0);
 struct Unk_24ba5a8_Data_0_90;
 struct Unk_24ba5a8_Data_0 {
     u64 _0[0x12];
@@ -65,7 +67,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 inline s32 Unk_151d320_Find(Unk_151d320_Self* self, u64 key) {
     for (u64 i = 0; i < self->field_a58; ++i) {
-        if (reinterpret_cast<Unk_151d320_Self_748*>(self->field_748)[i].field_0 == key) {
+        if (self->field_748[i].field_0 == key) {
             return i;
         }
     }
@@ -85,4 +87,24 @@ bool Unk_151d320(void* a0, u64 a1) {
         return true;
     }
     return false;
+}
+
+// 0x710151d430: the value of a place, or of the one it's stored as; 0 when
+// it's neither.
+u32 Unk_151d430(void* a0, u64 a1) {
+    Unk_151d320_Self* self = static_cast<Unk_151d320_Self*>(a0);
+    s32 at = Unk_151d320_Find(self, a1);
+    if (at != -1) {
+        return self->field_748[at].field_8;
+    }
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> store(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    u64 key = Unk_e90870(store.m_ptr, &a1);
+    if (key != 0xcbf29ce484222645) {
+        at = Unk_151d320_Find(self, key);
+        if (at != -1) {
+            return self->field_748[at].field_8;
+        }
+    }
+    return 0;
 }

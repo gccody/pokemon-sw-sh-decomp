@@ -119,7 +119,7 @@ public:
 
     bool Unk_1379df0(u32 species, u32 value);
     u32 Unk_1379eb0();
-    u8 Unk_1379ef0();
+    u32 Unk_1379ef0();
     void Unk_1379f00(u8 value);
     void Unk_1379f10(u8 value);
     u32 Unk_1379f20();

@@ -12,10 +12,12 @@ struct Unk_153c320;
 struct Unk_153bdb0_Result {
     u8 _0[0x8];
     void* field_8;
-    u32 field_10;
+    bool field_10;
+    bool field_11;
     // The party's slot (6: the Pokemon itself).
     u32 field_14;
     bool field_18;
+    bool field_19;
     u32 field_1c;
 };
 PKMN_OFFSET_ASSERT(Unk_153bdb0_Result, field_14, 0x14);

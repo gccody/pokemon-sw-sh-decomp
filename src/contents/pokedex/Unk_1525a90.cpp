@@ -238,6 +238,70 @@ void Unk_1527130(void* a0, u32 form, bool all) {
 inline bool Unk_2447cf0::Unk_IsRegistered(s32 index) const {
     return field_5d8[index] != 0 && Unk_Dex()->Unk_1379b90(field_5d8[index]);
 }
+
+void Unk_1379150(Unk_2432ae0* dex, u16 species);
+void Unk_1524940(void* view);
+void Unk_1524fd0(void* view);
+
+// 0x7101524420: shows the next species.
+void Unk_1524420(void* a0, u32 step) {
+    Unk_2447cf0* self = static_cast<Unk_2447cf0*>(a0);
+    Unk_2432ae0* dex = Unk_Dex();
+    self->field_5d4 = self->Unk_NextOrSame(step);
+    Unk_1379150(dex, self->field_5d4);
+    Unk_1524940(self);
+    Unk_1524fd0(self);
+    Unk_23f4760* anime = &self->field_100;
+    if (step == 1) {
+        Unk_Stop(anime, 0x83907095cc3061ca);
+        Unk_Play(anime, 0x961cc3cb726e75ab);
+    } else if (step == static_cast<u32>(-1)) {
+        Unk_Stop(anime, 0x961cc3cb726e75ab);
+        Unk_Play(anime, 0x83907095cc3061ca);
+    }
+}
+
+bool Unk_13794f0(Unk_2432ae0* dex, u32 species, u32* sex, u8* arg3, u16* form, u32* arg5, u8* arg6);
+void Unk_1525340(void* view);
+void Unk_1526270(void* view);
+void Unk_1526a80(void* view);
+void Unk_1526ba0(void* view);
+void Unk_1527620(void* view);
+
+// 0x7101524fd0: shows the species: its language, and the parts of its page.
+void Unk_1524fd0(void* a0) {
+    Unk_2447cf0* self = static_cast<Unk_2447cf0*>(a0);
+    Unk_2432ae0* dex = Unk_Dex();
+    u32 sex = 0;
+    u8 value18 = 0;
+    u16 form = 0;
+    u32 value10 = 0;
+    u8 valuec = 0;
+    Unk_1527620(self);
+    if (!Unk_13794f0(dex, self->field_5d4, &sex, &value18, &form, &value10, &valuec))
+        return;
+    Unk_1526010(self);
+    u32 language = dex->Unk_1379f20();
+    if (!self->field_a24) {
+        language = Unk_7c2280();
+    } else if (!dex->Unk_1379df0(self->field_5d4, language)) {
+        language = self->field_9e4[0];
+        if (language == static_cast<u32>(-1))
+            language = Unk_7c2280();
+    }
+    dex->Unk_1379f10(language);
+    Unk_1526270(self);
+    Unk_23f4760* anime = &self->field_100;
+    if (Unk_1379a10(reinterpret_cast<u64>(dex), self->field_5d4))
+        Unk_e83930(anime, 0xad2c35f5bc8b67cb, 2.0f);
+    else
+        Unk_e83930(anime, 0xad2c35f5bc8b67cb, 1.0f);
+    Unk_1525340(self);
+    Unk_1526a80(self);
+    Unk_1526ba0(self);
+    Unk_1525bb0(self);
+}
+
 // 0x7101527620: the arrows between the species, when another is registered.
 void Unk_1527620(void* a0) {
     Unk_2447cf0* self = static_cast<Unk_2447cf0*>(a0);

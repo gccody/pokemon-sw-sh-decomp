@@ -153,6 +153,31 @@ inline Unk_2432ae0* Unk_Dex() {
 
 }  // namespace
 
+void Unk_152d070(void* a0, u32 a1, u64 a2, u32 a3);
+void Unk_152d550(void* a0, u32 a1, u64 a2, u32 a3);
+void Unk_152da40(void* a0, u32 a1, u64 a2, u32 a3);
+
+// 0x710152cec0: an entry of the list, in the order it's sorted by.
+void Unk_152cec0(void* a0, u32 a1, u64 a2, u32 a3) {
+    switch (Unk_239a418_Ref2<Unk_2432ae0>(Unk_24ba4e0->field_1f8).m_ptr->Unk_1379ef0()) {
+        case 0:
+        case 1:
+            Unk_152d070(a0, a1, a2, a3);
+            break;
+        case 2:
+        case 3:
+            Unk_152d550(a0, a1, a2, a3);
+            break;
+        case 4:
+        case 5:
+            Unk_152da40(a0, a1, a2, a3);
+            break;
+        default:
+            Unk_152d070(a0, a1, a2, a3);
+            break;
+    }
+}
+
 // 0x710152d070
 // NON_MATCHING: the original stores the flag (strb [x19, #0x142]) before it
 // reloads the parts' pointer from the stack; here the reload comes first,
