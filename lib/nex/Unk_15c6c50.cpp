@@ -3,6 +3,8 @@
 // its RC4 implementation (N2nn3nex13RC4EncryptionE).
 #include "Unk_15c64b0.h"
 
+inline nn::nex::Key::~Key() {}
+
 namespace nn {
 namespace nex {
 

@@ -4,6 +4,8 @@
 // EncryptionAlgorithm's destructor and key (N2nn3nex19EncryptionAlgorithmE).
 #include "Unk_15c64b0.h"
 
+inline nn::nex::Key::~Key() {}
+
 namespace nn {
 namespace nex {
 

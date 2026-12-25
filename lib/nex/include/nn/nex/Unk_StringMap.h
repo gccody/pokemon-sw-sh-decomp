@@ -23,7 +23,8 @@ struct Unk_15beca0;
 struct Unk_15becb0;
 void Unk_15beca0_set(Unk_15beca0* self);
 void Unk_15becb0_call(Unk_15becb0* self, void* value);
-void Unk_15becc0(void* self, void* value);
+struct Unk_15becc0_Value;
+Unk_15becc0_Value& Unk_15becc0(Unk_15becc0_Value& self, const Unk_15becc0_Value& other);
 void Unk_15bee80(void* self);
 struct Unk_15beeb0;
 struct Unk_15beec0;
@@ -67,7 +68,8 @@ public:
                          const_cast<Unk_15beca0_Value*>(&other));
     }
     Unk_15beca0_Value& operator=(const Unk_15beca0_Value& other) {
-        Unk_15becc0(this, const_cast<Unk_15beca0_Value*>(&other));
+        Unk_15becc0(reinterpret_cast<Unk_15becc0_Value&>(*this),
+                    reinterpret_cast<const Unk_15becc0_Value&>(other));
         return *this;
     }
     ~Unk_15beca0_Value() { Unk_15bee80(this); }

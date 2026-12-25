@@ -16,6 +16,8 @@
 
 #include "../Unk_15c64b0.h"
 
+inline nn::nex::Key::~Key() {}
+
 // 0x71006a5230: the calling thread's instance index, in a thread-local table.
 u32* Unk_6a5230(void* key);
 extern bool Unk_27f3838;   // more than one instance
