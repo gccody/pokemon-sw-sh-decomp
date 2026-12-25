@@ -42,7 +42,8 @@ PKMN_OFFSET_ASSERT(Unk_15a7f10_Arg1, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_15a7f10_Arg1, field_70, 0x70);
 void Unk_15a7a80_read(nn::nex::ByteStream*, Unk_15a7a80&);
 void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
-void Unk_15a25f0(void*, void*);
+struct Unk_15a25f0_Map;
+void Unk_15a25f0(nn::nex::ByteStream*, Unk_15a25f0_Map*);
 void Unk_162d6a0_read(nn::nex::ByteStream*, Unk_162d6a0&);
 
 // 0x71015a7d60
@@ -139,7 +140,7 @@ void Unk_15a7f10_read(nn::nex::ByteStream* a0, Unk_15a7f10& a1) {
     if (stream->m_error != 0) {
         return;
     }
-    Unk_15a25f0(stream, reinterpret_cast<Unk_15a7f10_Arg1*>(&a1)->field_20);
+    Unk_15a25f0(stream, reinterpret_cast<Unk_15a25f0_Map*>(reinterpret_cast<Unk_15a7f10_Arg1*>(&a1)->field_20));
     if (stream->m_error != 0) {
         return;
     }
