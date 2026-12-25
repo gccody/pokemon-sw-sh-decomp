@@ -26,6 +26,13 @@ public:
         u64 field_0[4];
     };
 
+    // An object, and a pointer to a member function of it.
+    struct Bound {
+        void* field_0;
+        u64 field_8;
+        u64 field_10;
+    };
+
     Unk_add740_Callable() = default;
     // Holds a callable that captures one pointer. The functions are stored as plain words: their
     // stores are no pointers' to the compiler (0x7100add740 loads another callable's field_8 before
@@ -63,6 +70,28 @@ public:
     template <class T, class A, class B, class C, class D>
     void Unk_Hold(void* storage, T* captured, A invoke, B dispose, C copy, D move) {
         ::new (storage) T*(captured);
+        u64* words = reinterpret_cast<Words*>(this)->field_0;
+        words[0] = reinterpret_cast<u64>(invoke);
+        words[1] = reinterpret_cast<u64>(dispose);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+    }
+
+    // The same with a member function to call on an object.
+    template <class T, class F, class A, class B, class C, class D>
+    void Unk_Hold(void* storage, T* object, F function, A invoke, B dispose, C copy, D move) {
+        ::new (storage) Bound{object, reinterpret_cast<u64>(function), 0};
+        u64* words = reinterpret_cast<Words*>(this)->field_0;
+        words[0] = reinterpret_cast<u64>(invoke);
+        words[1] = reinterpret_cast<u64>(dispose);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+    }
+
+    // The same with captures that are copied whole.
+    template <class T, class A, class B, class C, class D>
+    void Unk_HoldAll(void* storage, const T& captures, A invoke, B dispose, C copy, D move) {
+        ::new (storage) T(captures);
         u64* words = reinterpret_cast<Words*>(this)->field_0;
         words[0] = reinterpret_cast<u64>(invoke);
         words[1] = reinterpret_cast<u64>(dispose);
