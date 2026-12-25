@@ -35,7 +35,8 @@ void Unk_831040_call(Unk_831040* self, u64 queue);
 struct Unk_831020_Data {
     Unk_831020_Data() { Unk_831020_set(reinterpret_cast<Unk_831020*>(this)); }
 
-    u32 field_0;
+    u16 field_0;
+    u16 field_2;
 };
 
 // --- Unk_23ad978 (Unk_7e0080::field_1ca0), 0x710083ed00
@@ -94,12 +95,18 @@ PKMN_SIZE_ASSERT(Unk_831690_Arg, 0x30);
 void Unk_831690(Unk_23ad0b8* self, Unk_23acc98_Result& result, const Unk_831690_Arg& arg);
 inline void Unk_CallUnk_831690(Unk_23acc98* self,
                                void* object,
+                               const Unk_806e40_Arg* arg2,
                                const u32* move,
-                               const Unk_806e40_Arg* arg3,
                                Unk_832cb0_Data* hits,
                                void* info,
                                bool arg6) {
-    Unk_831690_Arg arg = {object, move, arg3, hits, info, arg6};
+    Unk_831690_Arg arg;
+    arg.field_0 = object;
+    arg.field_8 = move;
+    arg.field_10 = arg2;
+    arg.field_18 = hits;
+    arg.field_28 = arg6;
+    arg.field_20 = info;
     Unk_23acc98_Result out;
     Unk_831690(Unk_7e0080_Get8c0(Unk_23acc98_Holder(self)), out, arg);
 }

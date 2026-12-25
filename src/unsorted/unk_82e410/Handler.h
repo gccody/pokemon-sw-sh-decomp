@@ -292,11 +292,12 @@ PKMN_SIZE_ASSERT(Unk_842150_Arg, 0x20);
 void Unk_842150(Unk_23adbf8* self, Unk_23acc98_Result& result, const Unk_842150_Arg& arg);
 
 // --- Unk_23ad018 (Unk_7e0080::field_1b60), 0x71008308b0
+struct Unk_813270;
 struct Unk_8308b0_Arg {
     void* field_0;
     Unk_8306f0_Block* field_8;
     Unk_830590_Value* field_10;
-    Unk_830590_Info* field_18;
+    const Unk_813270* field_18;
 };
 PKMN_SIZE_ASSERT(Unk_8308b0_Arg, 0x20);
 void Unk_8308b0(Unk_23ad018* self, Unk_23acc98_Result& result, const Unk_8308b0_Arg& arg);
