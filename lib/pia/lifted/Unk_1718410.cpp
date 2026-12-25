@@ -33,36 +33,6 @@ struct Unk_171a950_Self {
     void* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_171a950_Self, field_8, 0x8);
-struct Unk_27fb998_Data {
-    u64 _0[0x1];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_27fb998_Data, field_8, 0x8);
-struct Unk_171a9d0_Local30 {
-    u64 _0[0x1];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_171a9d0_Local30, field_8, 0x8);
-struct Unk_27fb9c8_Data {
-    s32 field_0;
-    s32 field_4;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_27fb9c8_Data, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_27fb9c8_Data, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_27fb9c8_Data, field_8, 0x8);
-struct Unk_171a9d0_Self {
-    void* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_171a9d0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_171a9d0_Self, field_8, 0x8);
-struct Unk_2456b78 {
-    virtual ~Unk_2456b78();
-    virtual void vf2();
-    virtual void vf3();
-    Unk_2456b78() {}
-};
 struct Unk_17e9010_Result {
     u64 _0[0x15];
     u64 field_a8;
@@ -74,11 +44,6 @@ struct Unk_27fc098_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27fc098_Data_0, field_88, 0x88);
 void Unk_17198d0(void*, u64);
-u64 Unk_1716af0(void*, u64, void*, bool);
-extern Unk_171a9d0_Self* Unk_27fb9b0;
-extern Unk_27fb998_Data Unk_27fb998;
-extern Unk_27fb9c8_Data Unk_27fb9c8;
-extern Unk_27fb998_Data* Unk_27fb9a8;
 namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
 extern Unk_27fc098_Data_0* Unk_27fc098;
 
@@ -122,25 +87,6 @@ void Unk_171a950(void* a0) {
     }
     self->field_8 = reinterpret_cast<void*>(0x1);
     operator delete(self);
-}
-
-// 0x710171a9d0
-void Unk_171a9d0(void* a0) {
-    Unk_171a9d0_Self* self = static_cast<Unk_171a9d0_Self*>(a0);
-    Unk_27fb9b0 = self;
-    Unk_27fb998.field_8 = 0;
-    void* p0 = self->field_0;
-    u64 v0 = self->field_8;
-    Unk_171a9d0_Local30 l0;
-    new (&l0) Unk_2456b78;
-    l0.field_8 = reinterpret_cast<u64>("RootHeap");
-    u64 r0 = Unk_1716af0(p0, v0, &l0, 0);
-    s64 v1 = static_cast<s64>(Unk_27fb9c8.field_0);
-    if (static_cast<s32>(static_cast<u32>(v1)) < Unk_27fb9c8.field_4) {
-        static_cast<u64*>(Unk_27fb9c8.field_8)[v1] = r0;
-        Unk_27fb9c8.field_0 = static_cast<u32>(v1) + 1;
-    }
-    Unk_27fb9a8 = &Unk_27fb998;
 }
 
 // 0x710171ae70

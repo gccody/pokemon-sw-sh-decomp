@@ -6,11 +6,60 @@
 // lib/pia/README.md).
 #include "pia/common/Unk_17167f0.h"
 
+struct Unk_27fb9a8_obj;
+extern Unk_27fb9a8_obj* Unk_27fb9a8;           // the heap manager
+pead::Heap* Unk_171ae70(Unk_27fb9a8_obj*);  // the thread's heap
+
 namespace pead {
 
 // 0x71017167f0 (and 0x7101716830, deleting)
 ExpHeap::~ExpHeap() {
     Unk_17195a0();
+}
+
+// 0x7101716880
+ExpHeap* ExpHeap::Unk_1716880(size_t size, const SafeStringBase<char>& name, Heap* parent, int direction,
+                              bool isLocked) {
+    if (parent == nullptr) {
+        parent = Unk_171ae70(Unk_27fb9a8);
+        if (parent == nullptr) {
+            return nullptr;
+        }
+    }
+    if (size == 0) {
+        size = parent->vf16(4) & ~static_cast<size_t>(7);
+    } else {
+        size = (size + 7) & ~static_cast<size_t>(7);
+    }
+    if (size < sizeof(ExpHeap) + sizeof(Unk_1716c20_block) + 1) {
+        return nullptr;
+    }
+    void* memory = parent->vf6(size, direction * 4);
+    if (memory == nullptr) {
+        return nullptr;
+    }
+    int childDirection = parent->m_direction == -1 ? -direction : direction;
+    ExpHeap* heap;
+    if (childDirection == 1) {
+        heap = new (memory) ExpHeap(name, parent, memory, size, childDirection, isLocked);
+    } else {
+        heap = new (reinterpret_cast<void*>(size + reinterpret_cast<uintptr_t>(memory) - sizeof(ExpHeap)))
+            ExpHeap(name, parent, memory, size, childDirection, isLocked);
+    }
+    heap->Unk_makeFreeBlock();
+    parent->vf24(heap);
+    return heap;
+}
+
+// 0x7101716af0
+ExpHeap* ExpHeap::Unk_1716af0(void* memory, size_t size, const SafeStringBase<char>& name, bool isLocked) {
+    size &= ~static_cast<size_t>(7);
+    if (size < sizeof(ExpHeap) + sizeof(Unk_1716c20_block) + 1) {
+        return nullptr;
+    }
+    ExpHeap* heap = new (memory) ExpHeap(name, nullptr, memory, size, 1, isLocked);
+    heap->Unk_makeFreeBlock();
+    return heap;
 }
 
 // 0x7101716dd0

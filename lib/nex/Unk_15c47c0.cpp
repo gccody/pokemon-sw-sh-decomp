@@ -5,6 +5,7 @@
 
 #include "Unk_15c64b0.h"
 #include "Unk_BufferInline.h"
+#include "Unk_SingletonByIndex.h"
 
 
 // An allocator of the core's (one of its pseudo-singletons): the largest block it has, and a block of it.
@@ -18,21 +19,6 @@ u64 Unk_15c8200(u64 capacity, u64 size);
 
 namespace nn {
 namespace nex {
-// The same, by the index the thread's instance has.
-template <class T, u32 Id>
-inline T* Unk_GetSingletonByIndex() {
-    u32 index = Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0;
-    if (index != 0) {
-        qVector<Unk_InstanceEntry*>& threads = *Unk_27f3770.m_threads;
-        if (index >= threads.size()) {
-            Unk_15b8dc0(NEX_INSTANCE_TABLE_H, 71, 0xe0000003, 0);
-            return nullptr;
-        }
-        return reinterpret_cast<T*>(threads[index]->m_singletons[Id]);
-    }
-    return reinterpret_cast<T*>(Unk_27f3770.m_singletons[Id]);
-}
-
 // 0x71015c7e10: from the core's own allocator if the flags say so and it has room.
 u8* Buffer::Unk_15c7e10(size_t size) {
     if (Unk_GetSingleton<Unk_15b9c70, 14>() == nullptr ||

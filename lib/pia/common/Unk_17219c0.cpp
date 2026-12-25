@@ -18,21 +18,6 @@ int GetCurrentCoreNumber() noexcept;
 }  // namespace os
 }  // namespace nn
 
-// What Unk_27fc098 points to: the threads' list, its lock, the main thread
-// and the TLS slot that holds each thread's pead::Thread.
-struct Unk_27fc098_obj {
-    u8 _0[0x28];
-    pead::Unk_1721c60_list m_threads;
-    pead::CriticalSection m_lock;
-    pead::Thread* m_mainThread;
-    nn::os::TlsSlot m_tlsSlot;
-};
-PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_threads, 0x28);
-PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_lock, 0x40);
-PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_mainThread, 0x80);
-PKMN_OFFSET_ASSERT(Unk_27fc098_obj, m_tlsSlot, 0x88);
-
-extern Unk_27fc098_obj* Unk_27fc098;
 // A TLS slot that holds each thread's core number plus one.
 extern nn::os::TlsSlot Unk_27fbb6c;
 
@@ -56,7 +41,7 @@ Thread::Thread(const SafeStringBase<char>& name, Heap* heap, int priority, int b
     m_stack = stack;
     m_thread = reinterpret_cast<nn::os::ThreadType*>(new (heap) Unk_17219c0_thread());
     nn::os::CreateThread(m_thread, Unk_1721bf0, this, m_stack, stackSize, m_priority);
-    nn::os::SetThreadName(m_thread, name.Unk_cstr());
+    nn::os::SetThreadName(m_thread, name.cstr());
     Unk_27fc098_obj* threads = Unk_27fc098;
     if (threads != nullptr) {
         threads->m_lock.Unk_17215f0();
