@@ -23,7 +23,7 @@ PKMN_SIZE_ASSERT(Unk_c7ed40_T, 0x44);
 
 // 0x7100c7ed40
 template void std::vector<Unk_c7ed40_T, Unk_2771620_Allocator<Unk_c7ed40_T>>::__push_back_slow_path<
-    const Unk_c7ed40_T&>(const Unk_c7ed40_T&);
+    Unk_c7ed40_T>(Unk_c7ed40_T&&);
 
 struct Unk_c7e910_Param {
     u64 field_0;
@@ -83,26 +83,29 @@ static inline u64 Unk_c7e910_Hash(const char* str) {
     return hash;
 }
 
+// The hash of the n-th collider's parameter's name.
+static inline u64 Unk_c7e910_HashName(const char* format, u32 n) {
+    char name[32];
+    snprintf(name, sizeof(name), format, n);
+    return Unk_c7e910_Hash(name);
+}
+
 // The place of the n-th collider's parameter.
 static inline s32 Unk_c7e910_Find(const Unk_c7e910_Model* model,
                                   u64 material,
                                   const char* format,
                                   u32 n) {
-    char name[32];
-    snprintf(name, sizeof(name), format, n);
-    const u64 hash = Unk_c7e910_Hash(name);
+    const u64 hash = Unk_c7e910_HashName(format, n);
     return model->field_218->field_290[material].Find(hash);
 }
 
-// NON_MATCHING: the original leaves for the next material as soon as a search reaches the end,
-// without comparing the place found with it.
 // 0x7100c7e910
 void Unk_c7e910(Unk_c7e910_Self** storage, void*, Unk_c7e910_Model** arg) {
     Unk_c7e910_Self* self = *storage;
     Unk_c7e910_Model* model = *arg;
     self->field_af8.push_back(Unk_c7ed40_T());
     Unk_c7ed40_T& colliders = self->field_af8.back();
-    for (u64 i = 0; i < model->field_320.size(); ++i) {
+    for (u64 i = 0; model->field_320.size() > i; ++i) {
         bool found = false;
         for (u32 n = 0; n < 4; ++n) {
             const s32 x = Unk_c7e910_Find(model, i, "Collider%dPositionX", n);

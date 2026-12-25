@@ -303,16 +303,11 @@ bool Unk_7eb290(u16 value) {
     return value >= 0x2f5 && value <= 0x306;
 }
 
-// NON_MATCHING: the original tests the upper three cases as 0x121, 0x1be,
-// 0x186 (this clang sorts them by value).
 // 0x71007eb2b0
 bool Unk_7eb2b0(u16 value) {
-    switch (value) {
-        case 0xbf:
-        case 0x11e:
-        case 0x121:
-        case 0x186:
-        case 0x1be:
+    static const u16 list[] = {0xbf, 0x11e, 0x121, 0x186, 0x1be};
+    for (u32 i = 0; i < 5; ++i) {
+        if (list[i] == value)
             return true;
     }
     return false;

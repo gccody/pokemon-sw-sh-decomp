@@ -861,16 +861,15 @@ bool Unk_7dedc0(Unk_7cdac0_Self* self, u32*, const u32* args) {
 }
 
 // 0x71007dee10
-// NON_MATCHING: the two end commands are compared in the other order (0xc3 before 0xbd)
 bool Unk_7dee10(Unk_7cdac0_Self* self, u32*, const u32* args) {
-    if (args[0] != self->field_2a6) {
+    if (args[0] == self->field_2a6)
+        return true;
+    for (;;) {
         u8 command[0x40];
-        u16 id;
-        do {
-            id = Unk_813b40(self->field_210, command, 0x10, nullptr);
-        } while (id != 0xc3 && id != 0xbd);
+        const u16 id = Unk_813b40(self->field_210, command, 0x10, nullptr);
+        if (id == 0xbd || id == 0xc3)
+            return true;
     }
-    return true;
 }
 
 // 0x71007dee70
