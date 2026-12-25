@@ -46,7 +46,7 @@ u32 Unk_3d33d0(u64 a0, void* a1, f32 a5, u64 a2, u64 a3, void* a4) {
     } else {
         v7 = v6 > 1.0f ? 1.0f : v6 * 0.5f + 0.5f;
     }
-    void* r0 = Unk_37d6b0(reinterpret_cast<Unk_24df148_Ctx*>(reinterpret_cast<Unk_3d33d0_Self*>(a0)->field_70));
+    void* r0 = Unk_37d6b0(*reinterpret_cast<Unk_24df148_Ctx*>(reinterpret_cast<Unk_3d33d0_Self*>(a0)->field_70));
     if (r0 == nullptr) {
         return 2;
     }

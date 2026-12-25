@@ -98,7 +98,7 @@ void Unk_3c5550() {
             int pool = Unk_2381488;
             if (bus->field_48 == nullptr &&
                 !Unk_24df148_HasParent(bus->field_70)) {
-                Unk_37d6b0_T* found = Unk_37d6b0(&bus->field_70);
+                Unk_37d6b0_T* found = Unk_37d6b0(bus->field_70);
                 if (found != nullptr && (found->field_118 == bus || found->field_118 == nullptr))
                     Unk_37af50_set(reinterpret_cast<Unk_37af50*>(found));
             }
