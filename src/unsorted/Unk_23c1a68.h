@@ -9,14 +9,19 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5cf870.h"
+#include "unsorted/Unk_2771620.h"
 
 // A container allocator, 0x18 bytes: what frees through
 // Unk_239a418_Allocator::vf3 (the memory, its size and its alignment), and two
-// fields its constructors zero.
+// fields its constructors zero. Made without one, it takes the current one.
 template <class T>
 class Unk_23c1a68_Allocator {
 public:
     using value_type = T;
+
+    Unk_23c1a68_Allocator() : field_0(Unk_2771620_Current()), field_8(0), field_10(0) {}
+    explicit Unk_23c1a68_Allocator(Unk_239a418_Allocator* allocator)
+        : field_0(allocator), field_8(0), field_10(0) {}
 
     T* allocate(size_t n);
     void deallocate(T* p, size_t n) {
@@ -83,8 +88,19 @@ public:
         return &type;
     }
 
+    Unk_23c1a68();  // 0x71005d8ee0
     ~Unk_23c1a68() override;
     const Unk_239a418_Type* vf_type() override;
+
+    // Moves it, and turns it: the flag tells that it changed.
+    void Unk_SetPosition(const Unk_23c1a68_Vec& position) {
+        field_b0 = position;
+        field_c0 = 1;
+    }
+    void Unk_SetRotation(const Unk_23c1a68_Vec& rotation) {
+        field_a0 = rotation;
+        field_c0 = 1;
+    }
 
     u64 field_60;
     u64 field_68;
