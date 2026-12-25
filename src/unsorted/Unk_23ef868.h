@@ -6,17 +6,6 @@
 
 #include "unsorted/Unk_d4d590.h"
 
-// The type between Unk_27effd0's and Unk_23ef868's (0x71027da210).
-class Unk_27da210 : public Unk_27effd0 {
-public:
-    Unk_27da210() { field_70 = nullptr; }
-
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
-        return &type;
-    }
-};
-
 struct Unk_23ef868_Vec {
     float32x4_t v;
 };
