@@ -196,7 +196,8 @@ u64 Unk_14c9cd0(void* a0) {
         } else {
             l1.field_0 = l0.field_0;
         }
-        Unk_14c9e90(static_cast<Unk_14c9e90_Self*>(a0), static_cast<u8>(static_cast<u32>(v0)), reinterpret_cast<const Unk_23f4660_Name&>(l1));
+        Unk_14c9e90(static_cast<Unk_14c9e90_Self*>(a0), static_cast<u8>(static_cast<u32>(v0)),
+                    reinterpret_cast<const Unk_23f4660_Name&>(l1));
         if (l1.field_18 != 0) {
             Unk_14c9cd0_Localb0_0* p6 = l1.field_0;
             if (p6 != nullptr) {

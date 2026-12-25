@@ -1,6 +1,6 @@
 // Scope: common
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 struct Unk_59b250_Model;
 struct Unk_5b9220_Motion {
     void* field_0;
@@ -26,7 +26,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -150,7 +151,9 @@ extern u8 Unk_27dc3b0;
 extern u8 Unk_27d9bd0;
 extern f32 Unk_1f24ff0;
 
-inline f32 Unk_Clamp(const f32& v, const f32& a, const f32& b) { return v < a ? a : b < v ? b : v; }
+inline f32 Unk_Clamp(const f32& v, const f32& a, const f32& b) {
+    return v < a ? a : b < v ? b : v;
+}
 // 0x7100c98e70
 void Unk_c98e70(void* a0) {
     Unk_c98e70_Self* self = static_cast<Unk_c98e70_Self*>(a0);
@@ -162,7 +165,8 @@ void Unk_c98e70(void* a0) {
             Unk_c98e70_Self_88_408_0* p2 = *p1;
             if (p2 != nullptr) {
                 Unk_c98e70_Self_88_408_0_60* p3 = p2->field_60;
-                if (p3 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p3->vf0()), static_cast<Unk_239a418_Type*>(Unk_b4a5e0()))) {
+                if (p3 == nullptr || !Unk_IsKind(static_cast<Unk_239a418_Type*>(p3->vf0()),
+                                                 static_cast<Unk_239a418_Type*>(Unk_b4a5e0()))) {
                     p4 = nullptr;
                 } else {
                     p4 = reinterpret_cast<void*>(reinterpret_cast<u64>(p3) - 0x50);
@@ -176,38 +180,39 @@ void Unk_c98e70(void* a0) {
         Unk_5b9220_Motion l0 = Unk_59b250(static_cast<Unk_59b250_Model*>(p4));
         u32 v0 = self->field_150;
         switch (v0) {
-        case 3:
-            self->field_154 = false;
-            return;
-        case 0:
-            self->field_88->vf54(Unk_5cfaf0_Name("fi_runturn01"));
-            break;
-        case 1:
-            if (Unk_5b9400(l0)) {
+            case 3:
+                self->field_154 = false;
                 return;
+            case 0:
+                self->field_88->vf54(Unk_5cfaf0_Name("fi_runturn01"));
+                break;
+            case 1:
+                if (Unk_5b9400(l0)) {
+                    return;
+                }
+                self->field_88->vf53(&Unk_27dc3b0, 0);
+                ++self->field_150;
+            case 2: {
+                if (*Unk_5b9220(l0) != 0x82ee073b369575c6) {
+                    return;
+                }
+                f32 r0 = Unk_5b93c0(l0);
+                f32 v1 = Unk_Clamp(r0, 0.0f, 1.0f);
+                float32x4_t v2 = self->field_170;
+                f32 v3 = self->field_164;
+                float32x4_t r1 = Unk_972c70(v3 + v1 * (vgetq_lane_f32(v2, 1) - v3),
+                                            vgetq_lane_f32(v2, 0), vgetq_lane_f32(v2, 2));
+                Unk_c98e70_Self_88* p5 = self->field_88;
+                p5->field_a0 = r1;
+                p5->field_c0 = 1;
+                if (!(v1 >= 1.0f)) {
+                    return;
+                }
+                self->field_88->vf48(&Unk_27d9bd0, Unk_1f24ff0);
+                break;
             }
-            self->field_88->vf53(&Unk_27dc3b0, 0);
-            ++self->field_150;
-        case 2: {
-            if (*Unk_5b9220(l0) != 0x82ee073b369575c6) {
+            default:
                 return;
-            }
-            f32 r0 = Unk_5b93c0(l0);
-            f32 v1 = Unk_Clamp(r0, 0.0f, 1.0f);
-            float32x4_t v2 = self->field_170;
-            f32 v3 = self->field_164;
-            float32x4_t r1 = Unk_972c70(v3 + v1 * (vgetq_lane_f32(v2, 1) - v3), vgetq_lane_f32(v2, 0), vgetq_lane_f32(v2, 2));
-            Unk_c98e70_Self_88* p5 = self->field_88;
-            p5->field_a0 = r1;
-            p5->field_c0 = 1;
-            if (!(v1 >= 1.0f)) {
-                return;
-            }
-            self->field_88->vf48(&Unk_27d9bd0, Unk_1f24ff0);
-            break;
-        }
-        default:
-            return;
         }
         ++self->field_150;
         return;
