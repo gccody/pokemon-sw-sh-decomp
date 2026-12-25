@@ -140,7 +140,7 @@ PKMN_OFFSET_ASSERT(Unk_23c81e8, field_614, 0x614);
 void Unk_14e1a00(void*, bool);
 void* Unk_e83e60(Unk_23f4760*, const u64&);
 extern Unk_1f1fdf0_Data Unk_1f1fdf0 __attribute__((visibility("hidden")));
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
 void Unk_aa3260(void*, u32, bool);

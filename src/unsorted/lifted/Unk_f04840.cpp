@@ -705,7 +705,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 extern u32 Unk_2771620;
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_f0fea0(void*, u64, void*);

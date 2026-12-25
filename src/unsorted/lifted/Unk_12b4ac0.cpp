@@ -283,7 +283,7 @@ struct Unk_24430c0 {
 };
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_14bccd0(void*, void*, u32, void*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_12b5db0(void*, u32);
 u64 Unk_12a3c80(u32);
 void Unk_12b6100(void*);

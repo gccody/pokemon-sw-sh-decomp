@@ -184,7 +184,7 @@ void Unk_e80580(u64, u32, bool);
 u64 Unk_14e6510(void*, void*);
 void Unk_14e2410(Unk_24446c0_View*);
 void* Unk_e83e60(Unk_23f4760*, const u64&);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_aa1040(void*);
 bool Unk_a9d5a0(void*);
 void Unk_a95550(void*, void*, bool);

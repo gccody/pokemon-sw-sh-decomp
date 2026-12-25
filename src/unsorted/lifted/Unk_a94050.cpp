@@ -134,7 +134,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 u32 Unk_aaf5d0(u32, u32, u32);
 void Unk_14d8990(void*, void*);

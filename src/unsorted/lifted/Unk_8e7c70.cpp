@@ -81,7 +81,8 @@ Unk_8e7c70_Local48 Unk_e7eb10(u64, u32);
 u64 Unk_e7f7c0_get(const Unk_e7f7c0*);
 u64 Unk_ec8f00(void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_14ac040(u64, u64, u64, u32);
+struct Unk_14abe00_Parts;
+void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 namespace nn {
 namespace diag {
 namespace detail {
@@ -121,8 +122,7 @@ void Unk_23bcc08::Unk_8e7c70() {
                 reinterpret_cast<Unk_8e7c70_Local48_0_48*>(&p4->field_48)->vf3();
                 l0.field_0 = nullptr;
             }
-            Unk_14ac040(reinterpret_cast<u64>(p0), reinterpret_cast<u64>(&Unk_1f19e18),
-                        reinterpret_cast<u64>(p1), 0xa);
+            Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p0), reinterpret_cast<const u64&>(Unk_1f19e18), reinterpret_cast<Unk_239a418*>(p1), 0xa);
             if (p1 != nullptr) {
                 reinterpret_cast<Unk_8e7c70_Self_2b0_2e8_48*>(&p1->field_48)->vf3();
             }

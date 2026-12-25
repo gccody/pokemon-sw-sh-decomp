@@ -527,7 +527,7 @@ bool Unk_aa7cd0(void*, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_23c8348 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_23c8330 __attribute__((visibility("hidden")));
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_14aacc0(Unk_14aaec0_Parts*, const u64&, const Unk_14aae90_Vec2&);
 void Unk_14aaec0(Unk_14aaec0_Parts*, const u64&, const Unk_14aae90_Vec2&);
 bool Unk_aa8470(void*, u32, u32, u32);

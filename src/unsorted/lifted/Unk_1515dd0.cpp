@@ -68,7 +68,7 @@ void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
 f32 Unk_e83a20(void*, void*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern Unk_1f36550_Data Unk_1f36550 __attribute__((visibility("hidden")));
 extern Unk_1f36578_Data Unk_1f36578 __attribute__((visibility("hidden")));
 

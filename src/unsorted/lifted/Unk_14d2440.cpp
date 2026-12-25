@@ -367,7 +367,7 @@ u32 Unk_765520(void*);
 void Unk_14d7670(void*, f32, u32);
 u32 Unk_7651c0(void*);
 bool Unk_765a90_call(const Unk_765a90*);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void* Unk_8f3180(void*, void*);
 void Unk_14d5b10(void*, void*, void*, bool, u32, u32);
 Unk_14d9ee0_Local50 Unk_14d6af0(u64, void*, u32, u32, u32, u32);

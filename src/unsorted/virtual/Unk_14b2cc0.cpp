@@ -11,7 +11,7 @@ void Unk_14b8030(void* self);
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_685c60(u64, u32);
 void Unk_14a9520(void*, u32);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 void Unk_14ab080(u64, u64);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab200(u64, u64);
@@ -19,7 +19,9 @@ void Unk_14ab2b0(u64, u64);
 void Unk_14ab380(u64, u64);
 void Unk_14ab440(u64, u64, f32);
 void Unk_14ab9a0(u64, u64, u64);
-void Unk_14ac040(u64, u64, u64, u32);
+struct Unk_14abe00_Parts;
+struct Unk_239a418;
+void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 
 class Unk_24422d8 {
 public:
@@ -98,7 +100,8 @@ u32 Unk_24422d8::vf18() {
 
 // 0x71014b2f00
 void Unk_24422d8::vf22(u64 value, u64 arg2) {
-    Unk_14ac040(field_58, value, arg2, 0xa);
+    Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(field_58),
+                *reinterpret_cast<const u64*>(value), reinterpret_cast<Unk_239a418*>(arg2), 0xa);
 }
 
 // 0x71014b3050

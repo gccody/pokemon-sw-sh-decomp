@@ -37,12 +37,10 @@ void Unk_14abe00(void* self, void* key, void* arg, u32 arg2) {
 }
 
 // 0x71014ac040
-void Unk_14ac040(u64 self, u64 key, u64 arg, u32 arg2) {
-    Unk_14abe00_Parts* parts = reinterpret_cast<Unk_14abe00_Parts*>(self);
-    Unk_14abe00_Part* part =
-        Unk_14abe00_As<Unk_27789b0>(parts->Unk_GetPart(*reinterpret_cast<const u64*>(key)));
-    Unk_130b180_call(part, reinterpret_cast<const Unk_67bdb0*>(arg), parts->Unk_GetSlot(part), arg2,
-                     parts->field_2f8);
+void Unk_14ac040(Unk_14abe00_Parts* self, const u64& key, Unk_239a418* arg, u32 arg2) {
+    Unk_14abe00_Part* part = Unk_14abe00_As<Unk_27789b0>(self->Unk_GetPart(key));
+    Unk_130b180_call(part, reinterpret_cast<const Unk_67bdb0*>(arg), self->Unk_GetSlot(part), arg2,
+                     self->field_2f8);
 }
 
 // 0x71014ac280
@@ -53,7 +51,8 @@ void Unk_14ac280(Unk_14abe00_Parts* self, Unk_14abe00_Part* part, const Unk_67bd
 // 0x71014ac370
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg) {
     Unk_1311c60_call(self->field_2e0, self->field_2f0, self->field_2e8);
-    Unk_14ac040(reinterpret_cast<u64>(self), key, reinterpret_cast<u64>(self->field_2f0), arg);
+    Unk_14ac040(self, *reinterpret_cast<const u64*>(key),
+                static_cast<Unk_239a418*>(self->field_2f0), arg);
 }
 
 // 0x71014ac3c0

@@ -227,7 +227,7 @@ void Unk_67bfa0(void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 
 // 0x71014c6cb0
 Unk_24433d0::Unk_24433d0(void* a0, void* a1) {

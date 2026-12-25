@@ -435,7 +435,7 @@ void Unk_1315270(void*, u32, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 Unk_d0c0_String Unk_e7eb10(u64, u32);
 void Unk_eb75e0(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);

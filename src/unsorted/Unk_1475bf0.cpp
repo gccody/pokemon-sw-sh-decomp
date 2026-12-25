@@ -80,7 +80,7 @@ struct Unk_1475bf0_Self_2b0 {
 PKMN_OFFSET_ASSERT(Unk_1475bf0_Self_2b0, field_48, 0x48);
 bool Unk_145a220(void*, void*);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 
 // 0x7101475bf0
 void Unk_1475bf0(void* a0, u32 a1, u64, u32 a3) {

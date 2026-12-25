@@ -332,7 +332,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 extern u32 Unk_2771620;
 extern u8 Unk_1f35390 __attribute__((visibility("hidden")));
 void Unk_1446d20(u64);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 extern u8 Unk_1f35490 __attribute__((visibility("hidden")));
 u64 Unk_1500ea0(void*, void*);
 

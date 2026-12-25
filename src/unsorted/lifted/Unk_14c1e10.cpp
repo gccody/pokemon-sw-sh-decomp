@@ -238,7 +238,7 @@ Unk_17ac6a0_Result* Unk_17ac6a0(void*);
 void Unk_14ce1f0(void*, void*);
 void Unk_14ce4c0(void*, u32);
 void Unk_14ce6d0(void*, u32);
-void Unk_14ab040(u64, const u64&, u32);
+void Unk_14ab040(u64, const u64&, bool);
 
 // 0x71014c1e10
 bool Unk_14c1e10(void* a0) {

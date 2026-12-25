@@ -63,9 +63,9 @@ void Unk_14aafc0(Unk_14aaec0_Parts* self, const u64& key, const Unk_14aae90_Vec2
 // 0x71014ab040 takes the key by reference, as its forwarder does.
 
 // 0x71014ab040
-void Unk_14ab040(u64 self, const u64& key, u32 flag) {
+void Unk_14ab040(u64 self, const u64& key, bool flag) {
     Unk_14aaec0_Part* part = reinterpret_cast<Unk_14aaec0_Parts*>(self)->Unk_GetPart(key);
-    part->field_58 = (part->field_58 & ~1) | (flag & 1);
+    part->field_58 = (part->field_58 & ~1) | flag;
 }
 
 // 0x71014ab080
