@@ -238,7 +238,7 @@ struct Unk_a6b7b0_Arg1 {
     virtual void vf23();
 };
 struct Unk_23c3cf0 {
-    Unk_23c3cf0(void*, u32, f32, f32, u32, u32);
+    Unk_23c3cf0(void*, bool, f32, f32, u32, u32);
     u64 _0[0x1];
     Unk_a6b7b0_Arg1* field_8;
     Unk_23c3cf0* field_10;
@@ -409,7 +409,7 @@ Unk_23c3cf0*
 Unk_New::Unk_a6b7b0(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
     Unk_a6b7b0_Arg1* p1_ = static_cast<Unk_a6b7b0_Arg1*>(a0);
     void** p2_ = static_cast<void**>(a1);
-    u8* p3_ = static_cast<u8*>(a2);
+    bool* p3_ = static_cast<bool*>(a2);
     f32* p4_ = static_cast<f32*>(a3);
     f32* p5_ = static_cast<f32*>(a4);
     u32* p6_ = static_cast<u32*>(a5);

@@ -17,6 +17,7 @@ public:
         return &type;
     }
 
+    explicit Unk_239bd80(bool arg);  // 0x7100602030
     // Its key function. Its D2 is too big to be inlined: the D0 and the four
     // destructor thunks tail-call it.
     ~Unk_239bd80() override;
