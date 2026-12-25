@@ -72,12 +72,12 @@ struct Unk_b729e0_Arg2 {
 };
 class Unk_23d0ab8 : public Unk_239a418 {
 public:
-    Unk_23d0ab8(u64, void*);
+    Unk_23d0ab8(Unk_239a418_Allocator*, void*);
     virtual void vf6();
     Unk_b73bc0 field_60;
 };
 // 0x7100b729e0
-Unk_23d0ab8::Unk_23d0ab8(u64, void* a1) : Unk_239a418() {
+Unk_23d0ab8::Unk_23d0ab8(Unk_239a418_Allocator*, void* a1) : Unk_239a418() {
     Unk_b729e0_Arg2* p2_ = static_cast<Unk_b729e0_Arg2*>(a1);
     Unk_b729e0_Arg2_138* p0 = p2_->field_138;
     if (p0 == nullptr || p0->field_170 == 0)
