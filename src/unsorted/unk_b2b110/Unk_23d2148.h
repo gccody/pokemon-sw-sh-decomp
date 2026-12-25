@@ -357,7 +357,9 @@ public:
     u8 _3ac[4];
     Unk_23d2148_Owned<Unk_23d2350> field_3b0[16];
     u32 field_5b0[16];
-    u8 _5f0[0xa];
+    u8 _5f0[4];
+    bool field_5f4;
+    u8 _5f5[5];
     bool field_5fa;
     u8 _5fb[5];
     bool field_600;

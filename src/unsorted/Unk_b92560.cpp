@@ -7,6 +7,8 @@
 #include "contents/common/cast.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5b4370.h"
+#include "unsorted/unk_b2b110/Unk_23d2148.h"
+
 // A part of a model, named by a hash.
 struct Unk_b92560_Part {
     u64 field_0;
@@ -164,4 +166,54 @@ void Unk_b92560(void* a0, void* a1, void* a2) {
     setter.Set(0x803fe93b5bebb13f, digits.field_0);
     setter.Set(0x24e0ad81f49b9766, digits.field_4);
     setter.Set(0x3a4ee1388ca72971, digits.field_8);
+}
+
+// The model of a handle, null when it isn't one.
+static inline Unk_b92560_Object* Unk_b921c0_ModelOf(const Unk_23d2148_Handle& h) {
+    if (h.Get() == nullptr)
+        return nullptr;
+    Unk_239a498* object = reinterpret_cast<Unk_239a498*>(h.Get()->field_60);
+    if (object == nullptr)
+        return nullptr;
+    return Unk_61a530<Unk_239ca40>(object)
+               ? reinterpret_cast<Unk_b92560_Object*>(reinterpret_cast<u64>(object) - 0x50)
+               : nullptr;
+}
+static inline void Unk_b921c0_Show(Unk_239a418_Ref<Unk_b7c4f0_Object> object,
+                                   const Unk_5b4150_Name& name,
+                                   const s32* digits) {
+    Unk_b92560(object.Get(), const_cast<Unk_5b4150_Name*>(&name), const_cast<s32*>(digits));
+}
+static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_b921c0_ObjectOf(Unk_23d2148* self, u64 i) {
+    if (self->field_270 == nullptr)
+        return Unk_239a418_Ref<Unk_b7c4f0_Object>();
+    return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
+}
+
+// Shows a number of up to three digits on two objects ("inner_num" and
+// "bottoms_num"), or hides the first's.
+// 0x7100b921c0
+void Unk_b921c0(Unk_23d2148* self, const char* number) {
+    s32 digits[3];
+    u32 count = 0;
+    for (int i = 2; i >= 0; --i)
+        if (number[i] != 0)
+            digits[count++] = number[i] - '0';
+    for (; count < 3; ++count)
+        digits[count] = -1;
+    Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b921c0_ObjectOf(self, 9);
+    if (self->field_5f4) {
+        Unk_b921c0_Show(object, Unk_5b4150_Name("inner_num"), digits);
+    } else if (object.Get() != nullptr) {
+        Unk_23d2148_Handle handle = object.Get()->vf21();
+        if (Unk_23d2148_IsAlive(handle)) {
+            Unk_b92560_SetVisible(Unk_b921c0_ModelOf(handle), Unk_5b4150_Name("num1Skin_vis"),
+                                  false);
+            Unk_b92560_SetVisible(Unk_b921c0_ModelOf(handle), Unk_5b4150_Name("num2Skin_vis"),
+                                  false);
+            Unk_b92560_SetVisible(Unk_b921c0_ModelOf(handle), Unk_5b4150_Name("num3Skin_vis"),
+                                  false);
+        }
+    }
+    Unk_b921c0_Show(Unk_b921c0_ObjectOf(self, 12), Unk_5b4150_Name("bottoms_num"), digits);
 }
