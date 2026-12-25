@@ -1537,6 +1537,14 @@ struct Unk_161ec10_Self_10 {
 };
 PKMN_OFFSET_ASSERT(Unk_161ec10_Self_10, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_161ec10_Self_10, field_c, 0xc);
+struct Unk_1623280_Self {
+    u64 _0[0x1];
+    Unk_161ec10_Self_10* field_8;
+    u8 _10[0xa0];
+    Unk_161ec10_Self_20* field_b0;
+};
+PKMN_OFFSET_ASSERT(Unk_1623280_Self, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_1623280_Self, field_b0, 0xb0);
 struct Unk_24536e0 {
     virtual void vf0();
     virtual void vf1();
@@ -2962,6 +2970,38 @@ void Unk_161ec10(void* a0) {
     }
     new (reinterpret_cast<u8*>(self) + 0x8) Unk_24537c0;
     Unk_161ec10_Self_10* p1 = self->field_10;
+    if (p1 == nullptr) {
+        return;
+    }
+    u32 v2 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p1->field_8), -1);
+    if (v2 != 0) {
+        return;
+    }
+    p1->vf2();
+    u32 v3 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p1->field_c), -1);
+    if (v3 != 0) {
+        return;
+    }
+    p1->vf1();
+}
+
+// 0x7101623280
+void Unk_1623280(void* a0) {
+    Unk_1623280_Self* self = static_cast<Unk_1623280_Self*>(a0);
+    new (reinterpret_cast<u8*>(self) + 0xa8) Unk_24536e0;
+    Unk_161ec10_Self_20* p0 = self->field_b0;
+    if (p0 != nullptr) {
+        u32 v0 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p0->field_8), -1);
+        if (v0 == 0) {
+            p0->vf2();
+            u32 v1 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p0->field_c), -1);
+            if (v1 == 0) {
+                p0->vf1();
+            }
+        }
+    }
+    new (self) Unk_24537c0;
+    Unk_161ec10_Self_10* p1 = self->field_8;
     if (p1 == nullptr) {
         return;
     }

@@ -13,6 +13,7 @@ void Unk_15a4330(void*, void*);
 void Unk_15a3b80(void*, void*);
 void Unk_15b3e00_update();
 void Unk_15b59d0_update();
+void Unk_15b5a00(void*, void*);
 void Unk_1650b70(nn::nex::ByteStream*, ProtocolCallContext*);
 void Unk_162d520(void* stream, void* url);
 
@@ -162,6 +163,35 @@ bool Unk_1650370(void* a0, void* a1, void* result) {
             Unk_1630ac0(ctx, result);
         }
         Unk_27f9c50.m_handlers[0] = reinterpret_cast<void (*)()>(Unk_1650b70);
+        if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
+            return Unk_162f1a0(self, ctx, &msg);
+        }
+    }
+    return Unk_162f1a0(self, ctx, &msg);
+}
+
+// 0x71015b5480
+bool Unk_15b5480(void* a0, void* a1, void* result0, void* result1, void* result2, void* result3,
+                 void* result4, void* result5) {
+    ClientProtocol* self = static_cast<ClientProtocol*>(a0);
+    ProtocolCallContext* ctx = static_cast<ProtocolCallContext*>(a1);
+    Message msg;
+    {
+        Unk_ScopedCoreLock lock;
+        msg.Unk_1630b10(self->m_protocolId, true);
+        if (!Unk_1630a20(&msg, ctx)) {
+            return false;
+        }
+        msg.Unk_1630a90(6);
+        if (ctx != nullptr) {
+            Unk_1630ac0(ctx, result0);
+            Unk_1630ac0(ctx, result1);
+            Unk_1630ac0(ctx, result2);
+            Unk_1630ac0(ctx, result3);
+            Unk_1630ac0(ctx, result4);
+            Unk_1630ac0(ctx, result5);
+        }
+        Unk_27f2948.m_handlers[5] = reinterpret_cast<void (*)()>(Unk_15b5a00);
         if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
             return Unk_162f1a0(self, ctx, &msg);
         }
