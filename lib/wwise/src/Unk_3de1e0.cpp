@@ -3,6 +3,9 @@
 // 0x7102383f80: small functions. Written from the executable. Placeholder
 // names.
 #include "Unk_2384080.h"
+#include "Unk_StreamStatus.h"
+
+#include <string.h>
 
 extern int Unk_2381488;
 extern void* _ZTV11Unk_23850d8[];
@@ -10,6 +13,7 @@ extern void* _ZTV11Unk_23851d8[];
 
 extern u32 Unk_2382e78;
 
+void* Unk_3045e0(int poolId, u64 size);
 void* Unk_3046a0(int poolId, u64 size, u32 alignment);
 void Unk_3dee80(const u8* blocks, s16* samples, u32 count, u32 stride, u32 channels);
 u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u16 count, u32 rate, u32 config, Unk_3dd7b0_Buffer* buffer);
@@ -21,6 +25,7 @@ u32 Unk_3cccd0(Unk_2384080* self, u32 arg1);
 u32 Unk_3cd0c0(Unk_2384080* self);
 u32 Unk_304740(int poolId, void* ptr);
 u32 Unk_3cc0e0(Unk_2383f80* self);
+u32 Unk_3ccb80(void*);
 void Unk_3cc3a0(void* self);
 
 // The stream sources with more of their own: bytes they keep and what is
@@ -63,6 +68,76 @@ static inline Unk_3dd7b0_T* Unk_3de1e0_Virtual(void* self) {
 void Unk_3de1e0(Unk_3de1e0_T* self) {
     self->FreeKept();
     Unk_3ccad0(self);
+}
+
+// Whole samples of what the stream gave; the part of one that is left is kept
+// for the next time.
+// 0x71003de220
+void Unk_3de220(Unk_3de1e0_T* self, Unk_3dd7b0_Buffer* buffer) {
+    Unk_2386a60_Stream* stream = reinterpret_cast<Unk_2386a60_Stream*>(self->field_58);
+    u32 result = 0x2d;
+    if (self->field_20 & 2) {
+        result = Unk_405700_IsReady(stream, self->field_68);
+        if (result == 0x2d)
+            Unk_3de1e0_Virtual(self)->field_20_1 = 0;
+    }
+    if (reinterpret_cast<const u8*>(self->field_18)[0xa] & 0x40) {
+        Unk_405700_Status status;
+        Unk_405700_GetStatus(reinterpret_cast<Unk_2386a60_Stream*>(self->field_58), self->field_68, status);
+        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &status);
+    }
+    if (result != 0x2d) {
+        buffer->field_30 = result;
+        return;
+    }
+    if (self->field_68 == 0) {
+        result = Unk_3ccb80(self);
+        if (result != 0x2d) {
+            buffer->field_30 = result;
+            return;
+        }
+    }
+    const u32 align = Unk_3de1e0_Virtual(self)->vf32();
+    if (self->field_68 == 0 && self->field_82_0) {
+        buffer->field_30 = 2;
+        return;
+    }
+    u32 count = self->field_68 / align;
+    Unk_3dd7b0_Ctx* ctx = self->field_18;
+    if (count > buffer->field_10)
+        count = buffer->field_10;
+    u8* samples;
+    if (self->field_90 != 0) {
+        u32 missing = align - self->field_90;
+        if (missing > self->field_68) {
+            buffer->field_30 = 2;
+            return;
+        }
+        memcpy(static_cast<u8*>(self->field_88) + self->field_90, self->field_60, missing);
+        samples = static_cast<u8*>(self->field_88);
+        self->field_90 = 0;
+        self->field_94 = static_cast<u16>(missing);
+        count = 1;
+    } else {
+        if (self->field_88 != nullptr) {
+            Unk_3047c0(Unk_2381488, self->field_88);
+            self->field_88 = nullptr;
+        }
+        samples = self->field_60;
+        self->field_94 = count * align;
+        u32 left = self->field_68 - self->field_94;
+        if (left < align && left != 0) {
+            self->field_88 = Unk_3045e0(Unk_2381488, align);
+            if (self->field_88 == nullptr) {
+                buffer->field_30 = 2;
+                return;
+            }
+            self->field_90 = static_cast<u16>(left);
+            memcpy(self->field_88, self->field_60 + self->field_94, self->field_90);
+            self->field_94 += self->field_90;
+        }
+    }
+    Unk_3cbff0(self, samples, count, ctx->field_208, ctx->field_20c, buffer);
 }
 
 // 0x71003de500: skips what was to skip

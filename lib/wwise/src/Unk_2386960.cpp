@@ -104,35 +104,6 @@ u32 Unk_404340(void* a0) {
     return result;
 }
 
-struct Unk_405700_Status {
-    u32 field_0;
-    u32 field_4;
-};
-void Unk_390d80(void*, u32, u64, void*);
-// Whether enough of the stream is there.
-static inline u32 Unk_405700_IsReady(Unk_2386a60_Stream* stream, u32 size) {
-    u32 more;
-    u32 result = stream->vf10(&more);
-    if (result == 0x2d || result == 0x2e)
-        result = size + more < stream->vf11() ? 0x2e : 0x2d;
-    else if (result == 0x11)
-        result = 0x2d;
-    return result;
-}
-static inline void Unk_405700_GetStatus(Unk_2386a60_Stream* stream, u32 size, Unk_405700_Status& status) {
-    u32 more;
-    u32 result = stream->vf10(&more);
-    status.field_0 = 0;
-    if (result == 2) {
-        status.field_4 = 2;
-        return;
-    }
-    Unk_2386a60_Rate rate;
-    stream->vf5(&rate.field_0);
-    u32 total = size + more;
-    status.field_0 = static_cast<u32>(static_cast<f32>(total) / rate.field_0);
-    status.field_4 = result == 0x11 || total >= stream->vf11() ? 0x11 : 1;
-}
 void Unk_408100(void*, u16, u64, void*);
 void Unk_3cbff0(Unk_2383f80*, u8*, u16, u32, u32, Unk_3dd7b0_Buffer*);
 struct Unk_404ee0_Input { u8* field_0; u32 field_8; u32 field_c; u32 field_10; bool field_14; };
