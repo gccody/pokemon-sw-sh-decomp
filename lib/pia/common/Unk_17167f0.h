@@ -2,6 +2,7 @@
 // pead::ExpHeap (RTTI N4pead7ExpHeapE, derived from pead::Heap, RTTI
 // N4pead4HeapE) and its lists of blocks. Member names are placeholders
 // (vf<slot>, Unk_<addr>; lib/pia/README.md).
+#include "pia/common/SafeStringBase.h"
 #include "pia/common/Unk_17214f0.h"
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept {
@@ -20,6 +21,8 @@ void Unk_1716680(Unk_17166a0_arg0* self, Unk_17166a0_arg0* node);
 struct Unk_17166d0_arg0;
 void Unk_1716700(Unk_17166d0_arg0* self, int offset, int (*compare)(const void*, const void*));
 int Unk_1718780(const void* a, const void* b);
+
+struct Unk_171e260;  // a text stream
 
 namespace pead {
 
@@ -145,9 +148,9 @@ public:
     virtual void* vf10(void* memory, size_t size, int alignment);
     virtual void vf11();
     virtual u64 vf12();
-    virtual void vf13();
+    virtual u64 vf13();
     virtual u64 vf14();
-    virtual void vf15();
+    virtual u64 vf15();
     virtual size_t vf16(int alignment);
     virtual bool vf17(const void* memory) const;
     virtual bool vf18();
@@ -155,7 +158,7 @@ public:
     virtual u32 vf20();
     virtual u32 vf21();
     virtual void vf22();
-    virtual void vf23();
+    virtual void vf23(Unk_171e260* stream, s32 indent);  // writes what's known of it as YAML
     virtual void vf24(Heap* child);
 
     // 0x71017195a0, called by ExpHeap's destructor.
@@ -172,7 +175,11 @@ public:
         }
     }
 
-    u8 _20[0x10];
+    const SafeStringBase<char>& Unk_name() const {
+        return *reinterpret_cast<const SafeStringBase<char>*>(_20);
+    }
+
+    alignas(8) u8 _20[0x10];  // its name, a SafeStringBase<char>
     u8* m_start;
     size_t m_size;
     Heap* m_parent;
@@ -224,6 +231,7 @@ public:
     size_t vf16(int alignment) override;
     bool vf17(const void* memory) const override;
     void vf22() override;
+    void vf23(Unk_171e260* stream, s32 indent) override;
     virtual void vf25(u32 value);
     virtual u32 vf26();
 
