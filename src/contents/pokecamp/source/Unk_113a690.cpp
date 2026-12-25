@@ -46,7 +46,9 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_98, 0x98);
 extern Unk_24ba5a8_Type* Unk_24ba5a8;
 
 bool Unk_1144340(Unk_239a418_Ref<Unk_239a418> object);
-void Unk_1138c70(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_239a418> target);
+// What the camp's objects aim at (src/unsorted/Unk_121ab80.cpp has its type).
+class Unk_27771c8;
+void Unk_1138c70(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> target);
 bool Unk_1172950(u64 self);
 void Unk_1172e40(Unk_241c218_Self* self);
 u32 Unk_1108720_call(const Unk_1108720* self);
@@ -71,7 +73,7 @@ void Unk_113a6e0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_239a418> target, u3
         self->field_84c = value;
     } else {
         self->field_848 = value;
-        Unk_1138c70(self, target);
+        Unk_1138c70(self, reinterpret_cast<const Unk_239a418_Ref<Unk_27771c8>&>(target));
     }
 }
 

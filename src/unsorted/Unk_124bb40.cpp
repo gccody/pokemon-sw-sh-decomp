@@ -159,7 +159,7 @@ PKMN_OFFSET_ASSERT(Unk_7a2140_View, field_810, 0x810);
 PKMN_OFFSET_ASSERT(Unk_7a2140_View, field_824, 0x824);
 
 // Placeholders: the signatures are what the calls pass.
-void Unk_1248380(void* frame, u64 message, u32 arg2, u32 arg3);
+void Unk_1248380(void* frame, u64 message, bool arg2, u32 arg3);
 void Unk_124a3b0(void*, u32);
 void Unk_124a650(void*, u32);
 void Unk_124cd60(void*);

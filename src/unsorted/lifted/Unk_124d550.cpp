@@ -365,7 +365,7 @@ void Unk_7a0940(void*, bool);
 void Unk_7aa720(void*);
 void Unk_1315270(void*, u32, u32, u32);
 u32 Unk_7a21c0(void*);
-void Unk_1248380(void*, u64, u32, u32);
+void Unk_1248380(void*, u64, bool, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_7aaa60(void*);
 void Unk_12519b0_get() __attribute__((visibility("hidden")));

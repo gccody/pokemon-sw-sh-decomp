@@ -1,112 +1,15 @@
 // Scope: common
+//
+// Where a joint of the field's objects is: of the object a handle leads to,
+// and of the one with an id. Placeholder names: rename once the classes are
+// known.
 #include <arm_neon.h>
 #include <types.h>
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
-struct Unk_239a418_Count {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
-    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
-}
-template <typename T>
-struct Unk_239a418_Ref {
-    Unk_239a418_Ref() : m_ptr(nullptr) {}
-    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
-        if (ptr != nullptr)
-            Unk_CountOf(ptr)->vf2();
-    }
-    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
-        if (other.m_ptr != nullptr)
-            Unk_CountOf(other.m_ptr)->vf2();
-    }
-    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
-    template <typename U>
-    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
-    T* Release() {
-        T* ptr = m_ptr;
-        m_ptr = nullptr;
-        return ptr;
-    }
-    ~Unk_239a418_Ref() {
-        if (m_ptr != nullptr) {
-            Unk_CountOf(m_ptr)->vf3();
-            m_ptr = nullptr;
-        }
-    }
-    T* m_ptr;
-};
-inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
-    for (; type != nullptr; type = type->field_0) {
-        if (type == kind)
-            return true;
-    }
-    return false;
-}
-template <typename T>
-inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
-    u8* at = static_cast<u8*>(handle);
-    s32* references = reinterpret_cast<s32*>(at + 0x54);
-    s32 count = __atomic_load_n(references, __ATOMIC_RELAXED);
-    if (count == 0)
-        return Unk_239a418_Ref<T>();
-    do {
-        if (!Unk_IsKind(*reinterpret_cast<Unk_239a418_Type**>(at + 0x58), T::Unk_GetType()))
-            return Unk_239a418_Ref<T>();
-        if (__atomic_compare_exchange_n(references, &count, count + 1, true, __ATOMIC_RELAXED,
-                                        __ATOMIC_RELAXED)) {
-            Unk_239a418_Ref<T> result;
-            u8* object = *reinterpret_cast<u8**>(at + 0x60);
-            result.m_ptr = object != nullptr ? reinterpret_cast<T*>(object - 0x50) : nullptr;
-            return result;
-        }
-    } while (count != 0);
-    return Unk_239a418_Ref<T>();
-}
-struct Unk_13f6190_Self_0 {
-    u32 _0[0x15];
-    u32 field_54;
-};
-PKMN_OFFSET_ASSERT(Unk_13f6190_Self_0, field_54, 0x54);
-struct Unk_23dcdd0_Object_400_60 {
-    virtual Unk_239a418_Type* vf0();
-};
-struct Unk_23dcdd0_Object_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_2399d08 {
-    static Unk_239a418_Type* Unk_GetType();
-};
-struct Unk_239ca40 {
-    u32 vf16(void*);
-    static Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
-        return &type;
-    }
-};
-struct Unk_23dcdd0_Object_400;
-struct Unk_23dcdd0 {
-    static Unk_239a418_Type* Unk_GetType();
-    u64 _0[0x9];
-    u64 field_48;
-    u8 _50[0x3b0];
-    Unk_23dcdd0_Object_400* field_400;
-};
-PKMN_OFFSET_ASSERT(Unk_23dcdd0, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_23dcdd0, field_400, 0x400);
-struct Unk_23dcdd0_Object_400 {
-    u64 _0[0xc];
-    Unk_23dcdd0_Object_400_60* field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_23dcdd0_Object_400, field_60, 0x60);
+
+#include "contents/common/cast.h"
+#include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Lock.h"
+
 namespace nn {
 namespace diag {
 namespace detail {
@@ -114,6 +17,84 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
+
+#define UNK_CHECK(condition)                            \
+    do {                                                \
+        if (!(condition))                               \
+            nn::diag::detail::AbortImpl("", "", "", 0); \
+    } while (0)
+
+struct Unk_2399d08 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+// A model.
+class Unk_239ca40 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
+        return &type;
+    }
+
+    // The joint of that name, or -1.
+    u32 vf16(void* name);
+};
+
+// An object of the field.
+class Unk_13f6190_Object : public Unk_239a418 {
+public:
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual bool vf18();
+};
+
+// The field's objects that have an id.
+class Unk_23dcdd0 : public Unk_13f6190_Object {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+
+    u8 _60[0x1a0 - 0x60];
+    u64 field_1a0;
+    u8 _1a8[0x400 - 0x1a8];
+    Unk_239a418_Ref<Unk_239a418_Handle> field_400;
+};
+PKMN_OFFSET_ASSERT(Unk_23dcdd0, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_23dcdd0, field_400, 0x400);
+
+// An object that's there as a T, or null.
+template <class T, class U>
+inline T* Unk_Cast(U& object) {
+    Unk_239a498& interface = object;
+    return Unk_61a530<T>(&interface) ? static_cast<T*>(&interface) : nullptr;
+}
+
+// The field's objects.
+struct Unk_27d6158_Type {
+    // The one of that id: there has to be one.
+    Unk_239a418_Ref<Unk_23dcdd0> Unk_Find(const u64& id) const {
+        for (Unk_13f6190_Object **it = field_b0, **end = field_b8; it != end; ++it) {
+            Unk_23dcdd0* object = Unk_Cast<Unk_23dcdd0>(**it);
+            if (object != nullptr && object->field_1a0 == id && !(*it)->vf18())
+                return Unk_239a418_Ref<Unk_23dcdd0>(object);
+        }
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+
+    u8 _0[0xb0];
+    Unk_13f6190_Object** field_b0;
+    Unk_13f6190_Object** field_b8;
+};
+PKMN_OFFSET_ASSERT(Unk_27d6158_Type, field_b0, 0xb0);
+extern Unk_27d6158_Type* Unk_27d6158;
+
 struct Unk_618cb0_Matrix4 {
     float32x4_t field_0;
     float32x4_t field_10;
@@ -122,54 +103,39 @@ struct Unk_618cb0_Matrix4 {
 };
 Unk_618cb0_Matrix4 Unk_618cb0(void*, u32);
 
+template <class T>
+inline Unk_239a418_Ref<T> Unk_LockRef(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+    return handle.m_ptr != nullptr ? Unk_Lock<T>(handle.m_ptr) : Unk_239a418_Ref<T>();
+}
+
 // 0x71013f6190
-float32x4_t Unk_13f6190(void* a0, u64 a1) {
-    Unk_13f6190_Self_0** self = static_cast<Unk_13f6190_Self_0**>(a0);
-    Unk_13f6190_Self_0* p0 = *self;
-    if (p0 == nullptr) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
+float32x4_t Unk_13f6190(void* a0, u64 name) {
+    const Unk_239a418_Ref<Unk_239a418_Handle>& handle =
+        *static_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(a0);
+    UNK_CHECK(handle.m_ptr != nullptr);
+    UNK_CHECK(handle.m_ptr->field_54.load() != 0);
+    Unk_239ca40* model;
+    {
+        Unk_239a418_Ref<Unk_23dcdd0> object = Unk_LockRef<Unk_23dcdd0>(handle);
+        Unk_239a418_Handle* p = object.m_ptr->field_400.m_ptr;
+        model = p != nullptr
+                    ? Unk_DynamicCast<Unk_239ca40>(reinterpret_cast<Unk_239a498*>(p->field_60))
+                    : nullptr;
     }
-    if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) == 0) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    Unk_13f6190_Self_0* p1 = *self;
-    Unk_23dcdd0* p2;
-    if (p1 != nullptr) {
-        Unk_23dcdd0* r0 = Unk_LockAs<Unk_23dcdd0>(p1).Release();
-        if (r0 == nullptr) {
-            p2 = nullptr;
-        } else {
-            p2 = r0;
-        }
-    } else {
-        p2 = nullptr;
-    }
-    Unk_23dcdd0_Object_400* p3 = p2->field_400;
-    Unk_239ca40* p5;
-    if (p3 != nullptr) {
-        Unk_23dcdd0_Object_400_60* p4 = p3->field_60;
-        if (p4 != nullptr) {
-            void* r1 = p4->vf0();
-            if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), Unk_239ca40::Unk_GetType())) {
-                p5 = nullptr;
-            } else {
-                p5 = reinterpret_cast<Unk_239ca40*>(reinterpret_cast<u64>(p4) - 0x50);
-            }
-        } else {
-            p5 = nullptr;
-        }
-    } else {
-        p5 = nullptr;
-    }
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_23dcdd0_Object_48*>(&p2->field_48)->vf3();
-    }
-    if (p5 == nullptr) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    u32 r2 = p5->Unk_239ca40::vf16(reinterpret_cast<void*>(a1));
-    if (r2 == static_cast<u32>(-1)) {
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    }
-    return Unk_618cb0(p5, r2).field_30;
+    UNK_CHECK(model != nullptr);
+    u32 joint = model->vf16(reinterpret_cast<void*>(name));
+    UNK_CHECK(joint != static_cast<u32>(-1));
+    return Unk_618cb0(model, joint).field_30;
+}
+
+inline float32x4_t Unk_13f6040_Ask(Unk_239a418_Ref<Unk_239a418_Handle>&& handle, u64 name) {
+    Unk_239a418_Ref<Unk_239a418_Handle> held(
+        static_cast<Unk_239a418_Ref<Unk_239a418_Handle>&&>(handle));
+    return Unk_13f6190(&held, name);
+}
+
+// 0x71013f6040
+float32x4_t Unk_13f6040(void* a0, void* name) {
+    Unk_239a418_Ref<Unk_23dcdd0> object = Unk_27d6158->Unk_Find(*static_cast<const u64*>(a0));
+    return Unk_13f6040_Ask(object.m_ptr->vf2(), reinterpret_cast<u64>(name));
 }

@@ -63,7 +63,7 @@ void Unk_79eb80(void*, u32);
 Unk_124b9c0_Self_98* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 Unk_124b9c0_Self_98* Unk_124c220(void*);
 void Unk_124c100(void*);
-void Unk_1248380(void*, u64, u32, u32);
+void Unk_1248380(void*, u64, bool, u32);
 void Unk_7a23b0(void*);
 void Unk_7a2140(void*, bool);
 Unk_124b9c0_Self_98* Unk_7a22e0(void*);

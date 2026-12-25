@@ -160,7 +160,7 @@ void Unk_e83870(Unk_23f4760*, const char*, f32);
 extern u8 Unk_2426ad8;
 extern u8 Unk_2426b28;
 s32 Unk_117a6c0(void*);
-void Unk_1248380(void*, u64, u32, u32);
+void Unk_1248380(void*, u64, bool, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_7a3810_call(const Unk_7a3810*, bool);
 void Unk_12535a0_update() __attribute__((visibility("hidden")));
