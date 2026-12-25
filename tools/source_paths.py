@@ -27,6 +27,8 @@ of TUs (the longest matching `Source` wins):
 A compiled literal of a TU under `Source` that is a path into `Root` (after
 `\\` -> `/` and `..` folding) matches an original literal that names the same
 file under `Root`: `Original` + the path, or a relative path from `WorkDir`.
+A compiled path may be relative to the build directory (`../../lib/...`): ccache
+spells it so when worktrees share its cache (`CCACHE_BASEDIR`).
 Everything else is compared byte for byte, as before. `__LINE__` is an ordinary
 immediate and is still compared exactly.
 """
@@ -39,6 +41,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 HEADER = ["Source", "Root", "Original", "WorkDir", "Evidence"]
+# Where the presets build a game, for a compiled path that ccache's base_dir made relative
+BUILD_DIR = "build/game"
 _ABSOLUTE = re.compile(r"^(?:[A-Za-z]:)?/")
 
 
@@ -100,6 +104,8 @@ class SourcePaths:
         if rule is None:
             return None
         n = _norm(compiled)
+        if n.startswith("../"):  # ccache's base_dir: relative to the build directory
+            n = _norm(posixpath.join(self.repo, BUILD_DIR, n))
         rel = _under(n, posixpath.join(self.repo, _norm(rule.root)))
         if rel is None:
             return None
