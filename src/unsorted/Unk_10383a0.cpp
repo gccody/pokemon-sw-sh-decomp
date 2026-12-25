@@ -141,7 +141,7 @@ struct Unk_10383a0_Self_18_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_10383a0_Self_20;
+struct Unk_2409118;
 struct Unk_239aab0;
 struct Unk_10383a0_Self_30;
 struct Unk_23a7aa8;
@@ -150,7 +150,7 @@ struct Unk_10383a0_Self {
     u8 field_8[0x8];
     Unk_10383a0_Self_10* field_10;
     Unk_23b8128<Unk_1039e00>* field_18;
-    Unk_10383a0_Self_20* field_20;
+    Unk_2409118* field_20;
     Unk_239aab0* field_28;
     Unk_10383a0_Self_30* field_30;
     Unk_10383a0_Self_30* field_38;
@@ -168,7 +168,6 @@ PKMN_OFFSET_ASSERT(Unk_10383a0_Self, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_10383a0_Self, field_198, 0x198);
 PKMN_OFFSET_ASSERT(Unk_10383a0_Self, field_1a0, 0x1a0);
 struct Unk_New {
-    Unk_10383a0_Self_20* Unk_102a470(void*);
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
@@ -221,11 +220,11 @@ struct Unk_10383a0_Localb0_10 {
     virtual void vf2();
     virtual void vf3(void*, u64, u64);
 };
-struct Unk_10383a0_Self_20 {
+struct Unk_2409118 {
     u64 _0[0x9];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_10383a0_Self_20, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_2409118, field_48, 0x48);
 struct Unk_10383a0_Self_30 {
     u64 _0[0x9];
     u64 field_48;
@@ -310,8 +309,8 @@ bool Unk_10383a0(void* a0) {
             self->field_18 = nullptr;
         }
         self->field_18 = r0;
-        Unk_Assign(self->field_20,
-                   Unk_239a418_Ref<Unk_10383a0_Self_20>(Unk_New().Unk_102a470(self->field_10)));
+        Unk_Assign(self->field_20, Unk_239a418_Ref<Unk_2409118>(Unk_New().Create<Unk_2409118>(
+                                       reinterpret_cast<Unk_239a418_Allocator*>(self->field_10))));
         Unk_Assign(self->field_28, Unk_239a418_Ref<Unk_239aab0>(Unk_New().Create<Unk_239aab0>(
                                        reinterpret_cast<Unk_239a418_Allocator*>(self->field_10))));
         Unk_10383a0_Self_10* p4 = self->field_10;

@@ -14,14 +14,12 @@ void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 // test: the callee's parameter is a C++ reference in the original.
 struct Unk_adf320_Message {
     explicit Unk_adf320_Message(Unk_239a418* ptr) : m_ptr(ptr) {
-        Unk_239a458& count = *ptr;
         if (ptr)
-            count.vf4();
+            Unk_GetCount().vf4();
     }
-    ~Unk_adf320_Message() {
-        Unk_239a458& count = *m_ptr;
-        count.vf5();
-    }
+    ~Unk_adf320_Message() { Unk_GetCount().vf5(); }
+
+    Unk_239a458& Unk_GetCount() { return *m_ptr; }
 
     Unk_239a418* m_ptr;
 };

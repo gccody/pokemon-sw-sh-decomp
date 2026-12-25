@@ -53,8 +53,16 @@ public:
     const Unk_239a418_Type* vf_type() override { return Unk_27e51c8::Unk_GetType(); }
 };
 
-class Unk_24091f8 : public Unk_239a418_Base, public Unk_2409238, public Unk_2409290 {
+// The object's constructor, inline in these TUs. 0x710102a330 makes an object's
+// handle and holds it in `handle`, the owner being its interface at +0x50.
+void Unk_102a330(Unk_239a418_Ref<Unk_239a418_Handle>* handle, Unk_239a498* owner);
+
+// Both interfaces through one class, as Unk_239a418's.
+class Unk_24091f8_Interfaces : public Unk_2409238, public Unk_2409290 {};
+
+class Unk_24091f8 : public Unk_239a418_Base, public Unk_24091f8_Interfaces {
 public:
+    Unk_24091f8() { Unk_102a330(&m_handle, this); }
     ~Unk_24091f8() override;
     Unk_239a418_Ref<Unk_239a418_Handle> vf2() override;
     void vf3() override;

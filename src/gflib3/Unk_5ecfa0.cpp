@@ -29,17 +29,11 @@ PKMN_OFFSET_ASSERT(Unk_27736e0_Object, field_8, 0x8);
 
 extern Unk_27736e0_Object* Unk_27736e0;
 
-// NON_MATCHING: ordering and register allocation, as Unk_239a418's
-// constructor (src/gflib3/Unk_5e2700.cpp), the same code. The original stores
-// the +0x50 vptr with a pre-indexed store and keeps this + 0x50 for the handle
-// in a callee-saved register; here it's recomputed after the allocation, the
-// +0x48 and +0x50 vptrs are stored as a pair and the handle is zeroed before
-// them. Converting `this` to the +0x50 interface before Create keeps the
-// register, but LLVM then turns the allocation-failure path into a trap.
+// Unk_239a418's constructor (src/gflib3/Unk_5e2700.cpp), the same code.
 // 0x71005ed190
 Unk_239ab90::Unk_239ab90() {
-    m_handle = Unk_239a418_Ref<Unk_239a418_Handle>(
-        Unk_New().Create<Unk_239a418_Handle>(Unk_27736e0->field_8, this));
+    m_handle = Unk_239a418_Ref<Unk_239a418_Handle>(Unk_New().Create<Unk_239a418_Handle>(
+        Unk_27736e0->field_8, static_cast<Unk_239a498&>(*this)));
 }
 
 // 0x71005ecfa0

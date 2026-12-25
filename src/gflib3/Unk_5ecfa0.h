@@ -44,9 +44,12 @@ public:
     const Unk_239a418_Type* vf_type() override { return Unk_2774000::Unk_GetType(); }
 };
 
+// Both through one class, as Unk_239a418's.
+class Unk_239ab90_Interfaces : public Unk_239abd0, public Unk_239ac28 {};
+
 // The abstract object, 0x60 bytes: its D0 is a trap.
 // claims Unk_239ab90
-class Unk_239ab90 : public Unk_239a418_Base, public Unk_239abd0, public Unk_239ac28 {
+class Unk_239ab90 : public Unk_239a418_Base, public Unk_239ab90_Interfaces {
 public:
     Unk_239ab90();
     ~Unk_239ab90() override {}

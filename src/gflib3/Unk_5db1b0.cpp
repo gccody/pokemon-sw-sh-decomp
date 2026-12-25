@@ -21,13 +21,11 @@ Unk_2399bf0::Unk_2399bf0(u8 arg)
     : field_60{0x80, 0x80, arg, 0x80}, field_68(), field_70(1), field_74(0) {}
 
 // 0x71005db220
-// NON_MATCHING: ordering, as in Unk_239a418::Unk_239a418() (0x71005e2350,
-// src/gflib3/Unk_5e2700.cpp), whose original is the same code with that
-// class's vtables: the allocator is stored before the three vptrs (the +0x50
-// one first), where the original pairs it with the primary vptr.
+// Unk_239a418::Unk_239a418() (0x71005e2350, src/gflib3/Unk_5e2700.cpp) with
+// this class's vtables.
 Unk_23c1b18::Unk_23c1b18() {
-    m_handle = Unk_239a418_Ref<Unk_239a418_Handle>(
-        Unk_New().Create<Unk_239a418_Handle>(Unk_27736e0->field_8, this));
+    m_handle = Unk_239a418_Ref<Unk_239a418_Handle>(Unk_New().Create<Unk_239a418_Handle>(
+        Unk_27736e0->field_8, static_cast<Unk_239a498&>(*this)));
 }
 
 // 0x71005db3d0

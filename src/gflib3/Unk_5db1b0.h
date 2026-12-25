@@ -49,7 +49,10 @@ public:
     virtual void vf13(const Unk_23c1b18_Arg13* arg) = 0;
 };
 
-class Unk_23c1b18 : public Unk_239a418_Base, public Unk_23c1b18_Interface, public Unk_239a498 {
+// Both interfaces through one class, as Unk_239a418's.
+class Unk_23c1b18_Interfaces : public Unk_23c1b18_Interface, public Unk_239a498 {};
+
+class Unk_23c1b18 : public Unk_239a418_Base, public Unk_23c1b18_Interfaces {
 public:
     // 0x71005db220: Unk_239a418's constructor, with this class's vtables.
     Unk_23c1b18();

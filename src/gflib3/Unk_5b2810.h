@@ -149,6 +149,7 @@ inline const Unk_239a418_Type* Unk_2398c18::vf_type() {
 // (written as a free function, src/unsorted/virtual/Unk_59e460.cpp).
 class Unk_2398ab8 : public Unk_239a418_Base, public Unk_27715a0 {
 public:
+    Unk_2398ab8();
     ~Unk_2398ab8() override {}
     Unk_239a418_Ref<Unk_239a418_Handle> vf2() override { return m_handle; }
     void vf4() override;
