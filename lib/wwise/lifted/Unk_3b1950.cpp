@@ -45,7 +45,7 @@ struct Unk_2383688 {
     Unk_2383688() {}
 };
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
-void Unk_363510(Unk_Indexed*, u32);
+void Unk_363510(Unk_Indexed*, u32) __asm__("_ZN11Unk_2380db0C2Ej");
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 extern u32 Unk_237e820;

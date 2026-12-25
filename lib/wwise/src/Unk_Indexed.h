@@ -69,7 +69,7 @@ static inline Unk_Index* Unk_GetIndex() {
 // tools/vtables.py ctors took the destructor, slot 0 of its vtable, for the
 // constructor of a class Unk_2380db0, and that is the name it has: the
 // destructors of the derived classes end with it.
-void Unk_363510(Unk_Indexed* self, u32 id);
+void Unk_363510(Unk_Indexed* self, u32 id) __asm__("_ZN11Unk_2380db0C2Ej");
 class Unk_2380db0 {
 public:
     Unk_2380db0();
