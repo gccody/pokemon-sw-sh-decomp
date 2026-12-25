@@ -15,7 +15,8 @@ public:
 
 struct Unk_b61090_Self;
 void Unk_b61090(Unk_b61090_Self* object, void** handle, u32 value);
-void Unk_b60780(void* object, bool, const Unk_239a418_Ref<Unk_239a418_Handle>& handle, u32 value);
+struct Unk_b60780_Self;
+void Unk_b60780(Unk_b60780_Self*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
 
 template <class T>
 struct Unk_b3b830_Weak {
@@ -68,7 +69,8 @@ PKMN_OFFSET_ASSERT(Unk_b3b830, field_100, 0x100);
 static inline void Unk_b3b830_Tell(void* object,
                                    Unk_239a418_Ref<Unk_239a418_Handle> handle,
                                    u32 value = 8) {
-    Unk_b60780(object, false, Unk_239a418_Ref<Unk_239a418_Handle>(handle.Get()), value);
+    Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(object), false,
+               Unk_239a418_Ref<Unk_239a418_Handle>(handle.Get()), value);
 }
 
 // 0x7100b3b830

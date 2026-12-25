@@ -422,7 +422,8 @@ struct Unk_b87be0_Self_e8 {
 PKMN_OFFSET_ASSERT(Unk_b87be0_Self_e8, field_48, 0x48);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_b60780(void*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
+struct Unk_b60780_Self;
+void Unk_b60780(Unk_b60780_Self*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
 inline Unk_239a418::~Unk_239a418() {
     Unk_b86f10_Self_58* p0 = static_cast<Unk_23d1de8*>(this)->field_58;
     if (p0 == nullptr) {
@@ -563,7 +564,8 @@ u64 Unk_b87be0(void* a0) {
     if (p3 != nullptr) {
         reinterpret_cast<Unk_b87be0_Self_e0_48*>(&p3->field_48)->vf2();
     }
-    Unk_b60780(p2, 0, *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(&l1), v0);
+    Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(p2), 0,
+               *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(&l1), v0);
     Unk_b87be0_Self_e0* p4 = l1;
     if (p4 != nullptr) {
         reinterpret_cast<Unk_b87be0_Self_e0_48*>(&p4->field_48)->vf3();
