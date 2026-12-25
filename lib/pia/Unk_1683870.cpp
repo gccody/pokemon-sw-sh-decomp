@@ -134,8 +134,6 @@ Unk_165e060 Unk_1683bb0(void*);
 void Unk_16928b0_set(Unk_16928b0*, u32);
 void Unk_1655290(void*);
 void Unk_167f930(void*);
-void Unk_1687ae0(void*);
-void Unk_1687dd0(void*);
 struct Unk_1655080 {
     void Unk_1655220(nn::pia::Unk_165e060);
     u64 _0[0x5];
@@ -175,6 +173,19 @@ struct Unk_1682c00_Self {
     nn::ldn::NetworkConfig field_2f0;
 };
 PKMN_OFFSET_ASSERT(Unk_1682c00_Self, field_2f0, 0x2f0);
+// lib/pia/Unk_1687ae0.cpp has its steps.
+namespace nn { namespace pia { namespace local {
+class LdnBackgroundProcessJob {
+public:
+    Unk_1682c00_Result WaitCreateNetworkEvent();
+    Unk_1682c00_Result WaitConnectNetworkEvent();
+};
+} } }
+template <typename T>
+inline void Unk_SetStep(T* job, Unk_1682c00_Result (nn::pia::local::LdnBackgroundProcessJob::*step)(), const char* name) {
+    reinterpret_cast<Unk_1682c00_Result (nn::pia::local::LdnBackgroundProcessJob::*&)()>(job->field_30) = step;
+    job->field_40 = name;
+}
 u32 Unk_167f720_get(const Unk_167f720*);
 inline nn::ldn::Unk_1682c00_Intent Unk_MakeIntent(u64 id, u16 scene) {
     nn::ldn::Unk_1682c00_Intent intent;
@@ -182,12 +193,6 @@ inline nn::ldn::Unk_1682c00_Intent Unk_MakeIntent(u64 id, u16 scene) {
     intent.field_0 = id;
     intent.field_a = scene;
     return intent;
-}
-template <typename T>
-inline void Unk_SetStep(T* job, u64 function, const char* name) {
-    job->field_30 = function;
-    job->field_38 = 0;
-    job->field_40 = name;
 }
 
 // 0x7101682c00
@@ -258,7 +263,7 @@ Unk_1682c00_Result Unk_1682c00(void* a0) {
         result = Unk_1682c00_Result(1, 0);
         return result;
     }
-    Unk_SetStep(self, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1687ae0)), "LdnBackgroundProcessJob::WaitCreateNetworkEvent");
+    Unk_SetStep(self, &nn::pia::local::LdnBackgroundProcessJob::WaitCreateNetworkEvent, "LdnBackgroundProcessJob::WaitCreateNetworkEvent");
     result = Unk_1682c00_Result(4, 15);
     return result;
 }
@@ -322,7 +327,7 @@ Unk_1682c00_Result Unk_16840d0(void* a0) {
         result = Unk_1682c00_Result(1, 0);
         return result;
     }
-    Unk_SetStep(self, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1687ae0)), "LdnBackgroundProcessJob::WaitCreateNetworkEvent");
+    Unk_SetStep(self, &nn::pia::local::LdnBackgroundProcessJob::WaitCreateNetworkEvent, "LdnBackgroundProcessJob::WaitCreateNetworkEvent");
     result = Unk_1682c00_Result(4, 15);
     return result;
 }
@@ -403,7 +408,7 @@ Unk_1682c00_Result Unk_1683870(void* a0) {
         result = Unk_1682c00_Result(1, 0);
         return result;
     }
-    Unk_SetStep(self, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1687dd0)), "LdnBackgroundProcessJob::WaitConnectNetworkEvent");
+    Unk_SetStep(self, &nn::pia::local::LdnBackgroundProcessJob::WaitConnectNetworkEvent, "LdnBackgroundProcessJob::WaitConnectNetworkEvent");
     result = Unk_1682c00_Result(4, 15);
     return result;
 }
@@ -479,7 +484,7 @@ Unk_1682c00_Result Unk_1684850(void* a0) {
         result = Unk_1682c00_Result(1, 0);
         return result;
     }
-    Unk_SetStep(self, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1687dd0)), "LdnBackgroundProcessJob::WaitConnectNetworkEvent");
+    Unk_SetStep(self, &nn::pia::local::LdnBackgroundProcessJob::WaitConnectNetworkEvent, "LdnBackgroundProcessJob::WaitConnectNetworkEvent");
     result = Unk_1682c00_Result(4, 15);
     return result;
 }

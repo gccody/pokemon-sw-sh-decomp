@@ -55,6 +55,7 @@ inline Unk_Truth Unk_ToBool(bool ok) {
 // What the job keeps of an object between two calls: the checksum is of the
 // other fields.
 struct Unk_1585020_Cache {
+    Unk_1585020_Cache() { memset(this, 0, sizeof(*this)); }
     void Clear() {
         field_0 = 0;
         field_4 = 0;
@@ -236,8 +237,9 @@ PKMN_SIZE_ASSERT(Unk_244c798, 0x20);
 
 // An object in the job's list (field_18 is its ID, 0 for none).
 template <class Id>
-struct Unk_1585020_Object {
-    u8 _0[0x10];
+class Unk_1585020_Object : public nn::nex::RootObject {
+public:
+    u64 field_8;
     u64 field_10;
     Id m_id;
 };
@@ -385,12 +387,21 @@ public:
     typedef typename Traits::Object Object;
     typedef typename Traits::MetaParam MetaParam;
 
+    // inlined into the client's 0x71015735d0 and 0x7101573bd0 (lib/nex/Unk_15735d0.cpp)
+    Unk_1585020()
+        : StepSequenceJob(2, Unk_15c5880_arg()), m_callId(0), m_client(nullptr), m_client2(nullptr),
+          field_b8(true), field_bc(0), m_context(nullptr), field_180(0), m_url(""), field_1b0(0),
+          field_1b8(0), m_listener(nullptr), field_4b8(0), field_4bc(0), field_4c0(nullptr),
+          field_4e0(false), m_receiver(nullptr), field_4f0(false), field_4f8(nullptr),
+          field_500(false) {}
+    ~Unk_1585020() override { delete m_receiver; }
+
     // the call's arguments; the first gets the object's data too
-    Unk_15bbc10 Unk_1585020_Start(u32 callId, Unk_1585020_Client* client, Unk_1585020_Client2* client2, u32 a4, bool a5,
+    virtual Unk_15bbc10 Unk_1585020_Start(u32 callId, Unk_1585020_Client* client, Unk_1585020_Client2* client2, u32 a4, bool a5,
                                   u64 a6, const Unk_1585020_Cache* cache,
-                                  const nn::nex::qVector<Item>& a8, Unk_1585020_Listener* listener,
+                                  nn::nex::qVector<Item> a8, Unk_1585020_Listener* listener,
                                   bool* a10);
-    Unk_15bbc10 Unk_15855a0(u32 callId, Unk_1585020_Client* client, u32 a3, u64 a4,
+    virtual Unk_15bbc10 Unk_15855a0(u32 callId, Unk_1585020_Client* client, u32 a3, u64 a4,
                             const Unk_1585020_Cache* cache, Unk_1585020_Listener* listener,
                             bool* a7);
 

@@ -18,7 +18,7 @@ inline bool Unk_Is(const Unk_15bbc10& result, u32 code) {
 template <int Version>
 Unk_15bbc10 Unk_1585020<Version>::Unk_1585020_Start(
     u32 callId, Unk_1585020_Client* client, Unk_1585020_Client2* client2, u32 a4, bool a5, u64 a6,
-    const Unk_1585020_Cache* cache, const nn::nex::qVector<Item>& a8, Unk_1585020_Listener* listener,
+    const Unk_1585020_Cache* cache, nn::nex::qVector<Item> a8, Unk_1585020_Listener* listener,
     bool* a10) {
     Unk_ScopedCoreLock lock;
     m_callId = callId;

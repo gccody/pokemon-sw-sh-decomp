@@ -38,9 +38,6 @@ JobDataStoreGetObject<Traits>::JobDataStoreGetObject()
 }  // namespace nn
 
 // 0x7101574820
-// NON_MATCHING: instruction scheduling: the stores of the parameter's inlined
-// constructors (the job's m_param and the one on the stack) come out in
-// another order; everything else is the same.
 bool Unk_1574820(Unk_244ade8* self, nn::nex::ProtocolCallContext* ctx, void* arg2, void* arg3,
                  void* arg4, void* arg5, void* arg6) {
     if (!Unk_15c5370(ctx)) {

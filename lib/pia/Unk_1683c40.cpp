@@ -3,12 +3,6 @@
 #include <pia/common/Unk_165e060.h>
 struct Unk_16928b0;
 namespace nn { namespace pia { namespace local { struct LdnProtocol; } } }
-template <typename T>
-inline void Unk_SetStep(T* job, u64 function, const char* name) {
-    job->field_30 = function;
-    job->field_38 = 0;
-    job->field_40 = name;
-}
 struct Unk_1683c40_Local58 {
     u32 field_0;
     u8 _4[0x4];
@@ -46,9 +40,20 @@ void Unk_16822d0(void*);
 nn::pia::Unk_165e060 Unk_1680850(u64);
 void Unk_16928b0_set(Unk_16928b0*, u32);
 void Unk_1655290(void*);
-void Unk_1687fe0(void*);
 
 struct Unk_1683050_Result { u16 field_0; u16 field_2; Unk_1683050_Result(u32 a, u32 b) : field_0(a), field_2(b) {} };
+// lib/pia/Unk_1687ae0.cpp has its steps.
+namespace nn { namespace pia { namespace local {
+class LdnBackgroundProcessJob {
+public:
+    Unk_1683050_Result WaitDisconnected();
+};
+} } }
+template <typename T>
+inline void Unk_SetStep(T* job, Unk_1683050_Result (nn::pia::local::LdnBackgroundProcessJob::*step)(), const char* name) {
+    reinterpret_cast<Unk_1683050_Result (nn::pia::local::LdnBackgroundProcessJob::*&)()>(job->field_30) = step;
+    job->field_40 = name;
+}
 // 0x7101683c40
 Unk_1683050_Result Unk_1683c40(void* a0) {
     Unk_1683c40_Self* self = static_cast<Unk_1683c40_Self*>(a0);
@@ -87,7 +92,7 @@ Unk_1683050_Result Unk_1683c40(void* a0) {
             result = Unk_1683050_Result(1, 0);
             return result;
         }
-        Unk_SetStep(self, reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_1687fe0)), "LdnBackgroundProcessJob::WaitDisconnected");
+        Unk_SetStep(self, &nn::pia::local::LdnBackgroundProcessJob::WaitDisconnected, "LdnBackgroundProcessJob::WaitDisconnected");
         result = Unk_1683050_Result(4, 15);
         return result;
 }
