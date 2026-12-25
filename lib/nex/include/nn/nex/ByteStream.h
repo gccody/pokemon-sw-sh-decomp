@@ -157,11 +157,10 @@ inline bool ReadLength(ByteStream* s, u32& length) {
 inline void EndStructure(ByteStream* s, size_t start, u32 length) {
     size_t pos = s->m_pos;
     size_t end = start + length;
-    if (pos > end || s->m_buffer->m_size < end) {
+    if (pos <= end && s->m_buffer->m_size >= end)
+        s->m_pos = end;
+    else
         s->m_error = true;
-        return;
-    }
-    s->m_pos = end;
 }
 
 }  // namespace nex

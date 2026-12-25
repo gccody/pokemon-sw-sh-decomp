@@ -481,3 +481,83 @@ void Unk_158ea10(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) 
 void Unk_15af830(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
     ReadResult<Unk_23a2b20>(s, context);
 }
+
+// The readers of three of the structures: the version, the length, then the fields.
+// 0x71015911b0
+void Unk_15911b0_read(nn::nex::ByteStream* s, Unk_15911b0& v) {
+    v.field_8 = 0;
+    const bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        nn::nex::ReadField(s, v.field_8);
+        if (s->m_error) return;
+        if (!nn::nex::ReadLength(s, length)) return;
+    }
+    const size_t start = s->m_pos;
+    if (s->m_error) return;
+    if (!nn::nex::ReadField(s, v.field_10)) return;
+    if (!nn::nex::ReadField(s, v.field_18)) return;
+    if (!nn::nex::ReadField(s, v.field_20)) return;
+    if (!nn::nex::ReadField(s, v.field_24)) return;
+    const bool ok = nn::nex::ReadField(s, v.field_28);
+    if (!ok | noHeader) return;
+    nn::nex::EndStructure(s, start, length);
+}
+
+// 0x71015913f0
+void Unk_15913f0_read(nn::nex::ByteStream* s, Unk_15913f0& v) {
+    v.field_8 = 0;
+    const bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        nn::nex::ReadField(s, v.field_8);
+        if (s->m_error) return;
+        if (!nn::nex::ReadLength(s, length)) return;
+    }
+    const size_t start = s->m_pos;
+    if (s->m_error) return;
+    if (!nn::nex::ReadField(s, v.field_c)) return;
+    if (!nn::nex::ReadField(s, v.field_10)) return;
+    if (!nn::nex::ReadField(s, v.field_18)) return;
+    if (!nn::nex::ReadField(s, v.field_1c)) return;
+    const bool ok = nn::nex::ReadField(s, v.field_1e);
+    if (!ok | noHeader) return;
+    nn::nex::EndStructure(s, start, length);
+}
+
+// 0x71015afef0
+void Unk_15afef0_read(nn::nex::ByteStream* s, Unk_15afef0& v) {
+    v.field_8 = 0;
+    const bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        nn::nex::ReadField(s, v.field_8);
+        if (s->m_error) return;
+        if (!nn::nex::ReadLength(s, length)) return;
+    }
+    const size_t start = s->m_pos;
+    if (s->m_error) return;
+    if (!nn::nex::ReadField(s, v.field_10)) return;
+    if (!nn::nex::ReadField(s, v.field_18)) return;
+    if (!nn::nex::ReadField(s, v.field_20)) return;
+    if (!nn::nex::ReadField(s, v.field_28)) return;
+    if (!nn::nex::ReadField(s, v.field_2c)) return;
+    if (!nn::nex::ReadField(s, v.field_30)) return;
+    if (!nn::nex::ReadField(s, v.field_34)) return;
+    if (!nn::nex::ReadField(s, v.field_38)) return;
+    if (!nn::nex::ReadField(s, v.field_3c)) return;
+    if (!nn::nex::ReadField(s, v.field_40)) return;
+    if (!nn::nex::ReadField(s, v.field_44)) return;
+    if (!nn::nex::ReadField(s, v.field_48)) return;
+    if (!nn::nex::ReadField(s, v.field_4c)) return;
+    if (!nn::nex::ReadField(s, v.field_50)) return;
+    if (!nn::nex::ReadField(s, v.field_54)) return;
+    if (!nn::nex::ReadField(s, v.field_58)) return;
+    if (!nn::nex::ReadField(s, v.field_5c)) return;
+    if (!nn::nex::ReadField(s, v.field_60)) return;
+    if (!nn::nex::ReadField(s, v.field_64)) return;
+    if (!nn::nex::ReadField(s, v.field_68)) return;
+    const bool ok = nn::nex::ReadField(s, v.field_6a);
+    if (!ok | noHeader) return;
+    nn::nex::EndStructure(s, start, length);
+}

@@ -5,12 +5,14 @@
 #include <types.h>
 
 struct Unk_16a8350;
-struct Unk_16a8350_arg1;
+// A time. It's passed by address: it has a destructor or a copy constructor.
+struct Unk_16a8350_arg1 {
+    explicit Unk_16a8350_arg1(u64 value) : field_0(value) {}
+    Unk_16a8350_arg1(const Unk_16a8350_arg1& other) : field_0(other.field_0) {}
+    u64 field_0;
+};
 struct Unk_1655080 {
     void Unk_16551b0(nn::pia::Unk_165e060 result);
-};
-struct Unk_16a1380_Time {
-    u64 field_0;
 };
 struct Unk_16a1380_Self {
     u8 _0[0x58];
@@ -43,7 +45,7 @@ struct Unk_27fa890_Data {
     u8 _0[0x30];
     u64 field_30;  // now
 };
-void Unk_16a8350_set(Unk_16a8350*, const Unk_16a8350_arg1*);
+void Unk_16a8350_set(Unk_16a8350*, Unk_16a8350_arg1);
 bool Unk_16a8050(u64);
 s64* Unk_165c6b0();
 void Unk_16a14d0();
@@ -62,9 +64,8 @@ bool Unk_16a1380(void* a0) {
         self->field_58 = nullptr;
     }
     self->field_98 = 4;
-    const Unk_16a1380_Time now = {Unk_27fa890->field_30};
     Unk_16a8350_set(static_cast<Unk_16a8350*>(Unk_27fb2d8),
-                    reinterpret_cast<const Unk_16a8350_arg1*>(&now));
+                    Unk_16a8350_arg1(Unk_27fa890->field_30));
     if (!Unk_16a8050(reinterpret_cast<u64>(Unk_27fb2d8))) {
         const s64 ticks = Unk_27fa890->field_30 - self->field_b0;
         const s32 milliseconds = ticks / *Unk_165c6b0();
