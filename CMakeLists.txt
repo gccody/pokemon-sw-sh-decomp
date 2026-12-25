@@ -260,12 +260,13 @@ pkmn_library_settings(lib/curl
 # clang expands inline when they're builtins, like Pia's; InetAddress calls
 # memset(..., 16)). Its containers are libc++'s (RTTI
 # std::__1::list<nn::nex::URLProbe, nn::nex::MemAllocator<...>>), so libc++
-# 7.0.1's headers come first; lib/nex/include holds the reconstructed headers.
+# 7.0.1's headers come first; lib/nex/include holds the reconstructed headers,
+# lib/rapidjson the headers of RapidJSON 1.1.0, which it reads JSON with.
 pkmn_library_settings(lib/nex
   EVIDENCE "docs/compiler.md, section NEX 4.6.8"
   DEFINES _GNU_SOURCE _LIBCPP_HAS_MUSL_LIBC _LIBCPP_HAS_THREAD_API_PTHREAD
   OPTIONS -fstrict-aliasing -fno-builtin
-  INCLUDES lib/nex/include
+  INCLUDES lib/nex/include lib/rapidjson
   SYSTEM_INCLUDES include/libcxx)
 
 # FreeType 2.8.1, which YEBIS's SiGfx links: the game's clang 7.0.x and global
