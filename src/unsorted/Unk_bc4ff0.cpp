@@ -18,11 +18,11 @@ template Unk_bc80f0& Unk_2771620_AlignedMap<s32, Unk_bc80f0, 4>::operator[](cons
 template Unk_bc80f0& Unk_2771620_AlignedMap<s32, Unk_bc80f0, 4>::operator[](s32&&);
 
 struct Unk_bd59a0 {
-    u32 field_0;
+    f32 field_0;
 };
 
 // 0x7100bd55e0
-template Unk_bd59a0& Unk_2771620_AlignedMap<s32, Unk_bd59a0, 4>::operator[](s32&&);
+template Unk_bd59a0& Unk_2771620_AlignedMap<s32, Unk_bd59a0, 4>::operator[](const s32&);
 
 struct Unk_de9dd0 {
     u64 field_0[13];
