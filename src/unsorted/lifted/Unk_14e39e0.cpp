@@ -440,7 +440,8 @@ struct Unk_23c44f8 {
 PKMN_OFFSET_ASSERT(Unk_23c44f8, field_b4, 0xb4);
 PKMN_OFFSET_ASSERT(Unk_23c44f8, field_b8, 0xb8);
 void Unk_14e3a80(void*);
-void Unk_14e3e60(void*);
+struct Unk_14e3e60_Self;
+void Unk_14e3e60(Unk_14e3e60_Self* a0);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
 extern const u64 Unk_1b16000[] __attribute__((visibility("hidden")));
 void Unk_14e7990(void*);
@@ -465,7 +466,7 @@ void Unk_14e39e0(void* a0, u64 a1, u32 a2) {
     self->field_481 = false;
     self->field_a0 = 4;
     Unk_14e3a80(self);
-    Unk_14e3e60(self);
+    Unk_14e3e60(reinterpret_cast<Unk_14e3e60_Self*>(self));
     u64 v0 = self->field_88;
     Unk_14e39e0_Self_98* p0 = self->field_98;
     u64 l1;
@@ -489,7 +490,7 @@ void Unk_14e4040(void* a0, u32 a1, u32 a2, u32 a3) {
     self->field_481 = false;
     self->field_a0 = a2;
     Unk_14e3a80(self);
-    Unk_14e3e60(self);
+    Unk_14e3e60(reinterpret_cast<Unk_14e3e60_Self*>(self));
     u64 l0;
     l0 = 0;
     u64 v1;
