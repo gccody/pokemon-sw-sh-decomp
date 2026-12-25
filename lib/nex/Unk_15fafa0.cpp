@@ -164,7 +164,7 @@ struct Unk_15fafa0_Keys {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual u64 vf3(bool a1, u32 a2);
+    virtual u64 vf3(u8 a1, u32 a2);
 };
 
 struct Unk_15fafa0_Self;
@@ -274,7 +274,7 @@ struct Unk_15fafa0_Self {
     u8 _1a0[0x49];
     u8 field_1e9;
     u8 _1ea;
-    bool field_1eb;
+    u8 field_1eb;
     u32 field_1ec;
     u64 field_1f0;
     u8 _1f8[0x100];

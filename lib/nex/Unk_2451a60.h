@@ -78,17 +78,31 @@ struct Unk_2451a00_Signature {
     u64 field_10;
 };
 
+// The start of a message over a stream (PRUDP Lite).
+struct Unk_2451a00_LiteHeader {
+    u8 field_0;  // 0x80
+    u8 field_1;  // the options' size
+    u16 field_2;  // the data's size
+    u8 field_4;  // the ends' kinds
+    u8 field_5;
+    u8 field_6;
+    u8 field_7;
+    u16 field_8;
+    u16 field_a;
+};
+PKMN_SIZE_ASSERT(Unk_2451a00_LiteHeader, 0xc);
+
 class Unk_2451a00 : public nn::nex::RefCountedObject {
 public:
     Unk_2451a00()
-        : field_10(0), field_18(0), field_20(0), field_28(0), field_30(0), field_38(0), field_40(false), field_60(0), field_98(0), field_a0(0), field_a1{}, field_a4(0), field_a8(0), field_ac(0), field_cc(0), field_d0(0),
+        : field_10(0), field_18(0), field_20(0), field_28(0), field_30(0), field_38(0), field_40(0), field_60(0), field_a0(0), field_a1{}, field_a4(0), field_a8(0), field_ac(0), field_cc(false), field_cd(false), field_d0(0),
           field_138(nullptr), field_1d0(0), field_1d8(0), field_1e0(0), field_1e8(-1) {}
     ~Unk_2451a00() override {
         if (field_138 != nullptr) field_138->Release();
     }
 
     u64 field_10, field_18, field_20, field_28, field_30, field_38;
-    bool field_40;
+    u8 field_40;
     u8 _41;
     Unk_2451a00_Port field_42;
     Unk_2451a00_Port field_44;
@@ -96,15 +110,17 @@ public:
     u16 field_60;
     Unk_2452af8 field_68;
     Unk_2452af8 field_78;
-    u64 _88, _90;
-    u64 field_98;
+    Unk_2451a00_Signature field_88;
     u8 field_a0;
     u8 field_a1[3];
     u8 field_a4;  // the channel
     u32 field_a8;
     u16 field_ac;
-    u8 _ae[0x1e];
-    u16 field_cc;
+    u8 _ae[2];
+    Unk_2451a00_LiteHeader field_b0;
+    u8 _bc[0x10];
+    bool field_cc;
+    bool field_cd;  // field_b0 has been read
     u32 field_d0;
     Unk_24530e8 field_d8;
     nn::nex::RefCountedObject* field_138;
@@ -175,5 +191,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_1e8, 0x1e8);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_138, 0x138);
-PKMN_OFFSET_ASSERT(Unk_2451a60, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_2451a60, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_2451a60, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_2451a60, field_cc, 0xcc);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_230, 0x230);

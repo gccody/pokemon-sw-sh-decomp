@@ -1,26 +1,9 @@
 // Scope: common
-#include <types.h>
-extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15b8dc0(const char*, u32, u32, u32);
-namespace nn {
-namespace nex {
-struct Buffer;
-struct ByteStream {
-    bool Unk_15c8af0(void* data, u64 size);
-    u64 _0;
-    bool field_8;
-    Buffer* field_10;
-    u64 field_18;
-};
-struct Buffer {
-    u64 _0[2];
-    u8* field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-};
-}  // namespace nex
-}  // namespace nn
+// N2nn3nex14PRUDPMessageV1E: its messages' header, options and data read.
+#include <cstring>
+
+#include "Unk_1609560.h"
+
 enum class Unk_1607fe0_Kind : u8 {};
 struct Unk_1607fe0_Arg2 {
     u64 _0[0x10];
@@ -63,14 +46,14 @@ inline bool Unk_AppendU16(T* p, u8* b, u16 v) { b[0] = v; b[1] = v >> 8; return 
 template <class T>
 inline bool Unk_AppendU32(T* p, u8* b, u32 v) { b[0] = v; b[1] = v >> 8; b[2] = v >> 16; b[3] = v >> 24; return Unk_Append(p, b, 4); }
 template <class T>
-inline bool Unk_Read(nn::nex::ByteStream* s, T& value) {
-    if (s->field_10->field_18 - s->field_18 >= sizeof(T)) { T v = *reinterpret_cast<T*>(s->field_10->field_10 + s->field_10->field_28 + s->field_18); s->field_18 += sizeof(T); value = v; return true; }
-    s->field_8 = true;
+inline bool Unk_ReadValue(nn::nex::ByteStream* s, T& value) {
+    if (Unk_GetBuffer(s)->m_size - s->m_pos >= sizeof(T)) { T v = *reinterpret_cast<T*>(Unk_GetBuffer(s)->m_data + Unk_GetBuffer(s)->m_offset + s->m_pos); s->m_pos += sizeof(T); value = v; return true; }
+    s->m_error = true;
     return false;
 }
 template <class T>
 inline bool Unk_ReadOption(nn::nex::ByteStream* s, u8 length, T& value) {
-    return length == sizeof(T) && Unk_Read(s, value);
+    return length == sizeof(T) && Unk_ReadValue(s, value);
 }
 
 // 0x7101607fe0
@@ -78,35 +61,35 @@ bool Unk_1607fe0(void*, nn::nex::ByteStream* s, Unk_1607fe0_Arg2* p, u32 size) {
     if (size > 0x33) {
         return false;
     }
-    u64 start = s->field_18;
+    u64 start = s->m_pos;
     u64 end = start + size;
-    if (s->field_10->field_18 < end) {
+    if (Unk_GetBuffer(s)->m_size < end) {
         return false;
     }
-    while (s->field_18 < end) {
+    while (s->m_pos < end) {
         u8 type;
         u8 length;
-        if (!Unk_Read(s, type) || !Unk_Read(s, length)) {
+        if (!Unk_ReadValue(s, type) || !Unk_ReadValue(s, length)) {
             return false;
         }
-        if (s->field_18 + length > end) {
+        if (s->m_pos + length > end) {
             return false;
         }
         switch (type) {
         case 0xff: {
-            u64 next = s->field_18 + length;
-            if (s->field_10->field_18 < next) {
+            u64 next = s->m_pos + length;
+            if (Unk_GetBuffer(s)->m_size < next) {
                 return false;
             }
-            s->field_18 = next;
+            s->m_pos = next;
             break;
         }
         default: {
-            u64 next = s->field_18 + length;
-            if (s->field_10->field_18 < next) {
+            u64 next = s->m_pos + length;
+            if (Unk_GetBuffer(s)->m_size < next) {
                 return false;
             }
-            s->field_18 = next;
+            s->m_pos = next;
             break;
         }
         case 0:
@@ -148,6 +131,113 @@ bool Unk_1607fe0(void*, nn::nex::ByteStream* s, Unk_1607fe0_Arg2* p, u32 size) {
     p->field_f0 = 0;
     p->field_e0 = 0;
     p->field_130 = false;
-    if (Unk_Append(p, s->field_10->field_10 + s->field_10->field_28 + start, size)) return true;
+    if (Unk_Append(p, Unk_GetBuffer(s)->m_data + Unk_GetBuffer(s)->m_offset + start, size)) return true;
     return false;
+}
+
+// The start of a message, after two bytes.
+struct Unk_1608290_Header {
+    u8 field_0;
+    u8 field_1;   // the options' size
+    u16 field_2;  // the data's size
+    u8 field_4;   // the ends' kinds and ports
+    u8 field_5;
+    u16 field_6;
+    u8 field_8;
+    u8 field_9;
+    u16 field_a;
+};
+
+inline bool Unk_ReadHeader(nn::nex::ByteStream* s, Unk_2451a00* packet, u8& optionsSize, u16& dataSize) {
+    Unk_1608290_Header& header = reinterpret_cast<Unk_1608290_Header&>(packet->field_b0);
+    if (packet->field_cd) {
+        packet->field_cd = true;
+        if (!Unk_Skip(s, sizeof(header))) {
+            return false;
+        }
+        optionsSize = header.field_1;
+        dataSize = header.field_2;
+        return true;
+    }
+    if (!s->Unk_15c8af0(&header, sizeof(header))) {
+        return false;
+    }
+    packet->field_40 = 1;
+    optionsSize = header.field_1;
+    dataSize = header.field_2;
+    packet->field_42 = Unk_GetPort(header.field_4);
+    packet->field_44 = Unk_GetPort(header.field_5);
+    packet->field_60 = header.field_6;
+    packet->field_a1[0] = header.field_8;
+    packet->field_a4 = header.field_9;
+    packet->field_68.field_8 = header.field_a;
+    return true;
+}
+
+// 0x7101608290
+bool Unk_1608290(void* self, nn::nex::ByteStream* s, Unk_2451a00* packet, size_t* pos) {
+    if (Unk_GetBuffer(s)->m_size == 0 || !Unk_Skip(s, 2)) {
+        return false;
+    }
+    u8 optionsSize;
+    u16 size;
+    if (!Unk_ReadHeader(s, packet, optionsSize, size)) {
+        return false;
+    }
+    if (!Unk_ReadSignature(s, packet->field_48, 0x10)) {
+        return false;
+    }
+    const Unk_1609560_Buffer* source = Unk_GetBuffer(s);
+    if (optionsSize != 0 && !Unk_1607fe0(self, s, reinterpret_cast<Unk_1607fe0_Arg2*>(packet), optionsSize)) {
+        return false;
+    }
+    u8 kind = packet->field_42.field_0;
+    if (kind > 0xb) {
+        return false;
+    }
+    nn::nex::Buffer* data = static_cast<nn::nex::Buffer*>(packet->field_138);
+    data->Clear();
+    bool ok = true;
+    if (size != 0) {
+        if (source->m_size < s->m_pos + size) {
+            return false;
+        }
+        ok = Unk_15c3ee0(reinterpret_cast<u64>(data), source->m_data + source->m_offset + s->m_pos, size, static_cast<u64>(-1));
+        if (ok) {
+            Unk_Skip(s, size);
+            if (static_cast<nn::nex::Buffer*>(packet->field_138)->m_size != 0) {
+                Unk_1609560_Codec* codec = Unk_GetValue(Unk_27f3b38[kind]).field_30;
+                if (codec != nullptr) {
+                    codec->vf5(static_cast<nn::nex::Buffer*>(packet->field_138));
+                }
+            }
+        }
+    }
+    if (pos != nullptr) {
+        *pos = s->m_pos;
+    }
+    return ok;
+}
+
+// 0x71016084e0
+bool Unk_16084e0(void*, nn::nex::ByteStream* s, Unk_2451a00* packet, size_t* size) {
+    size_t start = s->m_pos;
+    if (Unk_GetBuffer(s)->m_size <= start) {
+        return false;
+    }
+    if (!Unk_Skip(s, 2)) {
+        return false;
+    }
+    u8 optionsSize;
+    u16 dataSize;
+    if (!Unk_ReadHeader(s, packet, optionsSize, dataSize)) {
+        return false;
+    }
+    if (!Unk_Skip(s, 0x10) || !Unk_Skip(s, optionsSize) || !Unk_Skip(s, dataSize)) {
+        return false;
+    }
+    if (size != nullptr) {
+        *size = s->m_pos - start;
+    }
+    return true;
 }
