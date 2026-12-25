@@ -290,7 +290,7 @@ u16 Unk_7f0130(const Unk_7ee6b0*, u8);
 void Unk_819a10_call(const Unk_819a10*);
 void Unk_81a5c0(const Unk_819600_Self*, const Unk_850fb0_Arg&);
 void Unk_819640_call(const Unk_819640*, u32, u32);
-void Unk_859b00(void*, u32, u32, u32);
+void Unk_859b00(void*, u16, bool, bool);
 u32 Unk_8196a0_call(const Unk_8196a0*, u32);
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
 bool Unk_85b420(void*, u8, u32);

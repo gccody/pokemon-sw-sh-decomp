@@ -685,7 +685,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-u16 Unk_786c10_call(u32);
+u16 Unk_786c10_call(u16);
 u32 Unk_7a21c0(void*);
 
 // 0x71007967a0

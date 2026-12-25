@@ -39,7 +39,7 @@ s32 Unk_137bb60(Unk_239a418* self);
 s32 Unk_137bbb0_getField27e(const Unk_137bbb0* self);
 
 // The checks of a value (src/unsorted/leaf/Unk_782c90.cpp).
-u16 Unk_786c10_call(u32 value);
+u16 Unk_786c10_call(u16 value);
 s32 Unk_786a40(u32 value, u32 arg1);
 bool Unk_786b80(u16 value);
 bool Unk_786d90(u16 value);

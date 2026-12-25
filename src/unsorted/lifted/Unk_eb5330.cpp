@@ -302,10 +302,10 @@ u64 Unk_ebc8a0(void*, u32);
 u64 Unk_eba1b0(void*, u32);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_14bb4c0(void*, u32);
+void Unk_14bb4c0(void*, u16);
 bool Unk_786b80(u16);
 void Unk_1314fd0(void*, u32, u32);
-u16 Unk_786c10_call(u32);
+u16 Unk_786c10_call(u16);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_1315270(void*, u32, u32, u32);
@@ -419,7 +419,7 @@ Unk_ebfd00_S0 Unk_ebfd00() {
 }
 
 // 0x7100ec6b00
-void Unk_ec6b00(void* a0, u32 a1) {
+void Unk_ec6b00(void* a0, u16 a1) {
     Unk_ec6b00_Self* self = static_cast<Unk_ec6b00_Self*>(a0);
     Unk_ec6b00_Self_9b0* p0;
     Unk_ec6b00_Self_9b0* p1;

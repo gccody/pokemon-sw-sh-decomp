@@ -404,7 +404,7 @@ struct Unk_14a4900_S2 {
     u8 _18[0x18];
 };
 PKMN_OFFSET_ASSERT(Unk_14a4900_S2, field_10, 0x10);
-void Unk_1498f60(void*, u64, u32, void*, u8);
+void Unk_1498f60(void*, u32, u32, void*, u8);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_1394530(Unk_1394530_T*, s32, u16, bool);

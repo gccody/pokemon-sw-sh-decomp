@@ -124,10 +124,10 @@ struct Unk_e6e8b0 {
 };
 PKMN_OFFSET_ASSERT(Unk_e6e8b0, field_10, 0x10);
 
-void Unk_ec6b00(void*, u32);
+void Unk_ec6b00(void*, u16);
 
 // 0x7100e6e8b0
-void Unk_e6e8b0_call(const Unk_e6e8b0* self, u32 value) {
+void Unk_e6e8b0_call(const Unk_e6e8b0* self, u16 value) {
     Unk_ec6b00(self->field_10, value);
 }
 

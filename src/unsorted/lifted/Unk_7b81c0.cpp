@@ -206,7 +206,7 @@ struct Unk_23f41d0 {
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 bool Unk_7a30a0(void*);
-u16 Unk_786c10_call(u32);
+u16 Unk_786c10_call(u16);
 u32 Unk_7a21c0(void*);
 void Unk_7b84c0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
