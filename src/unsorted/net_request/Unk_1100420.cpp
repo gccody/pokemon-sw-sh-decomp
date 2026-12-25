@@ -1,7 +1,7 @@
 // Scope: common
 // Slots 7 and 8 of Unk_2418218 (vtable 0x7102418228, on gflib3's object),
 // written as free functions: the class is declared by generators
-// (src/unsorted/virtual/Unk_1100500.cpp, src/unsorted/types/Unk_1100570.cpp)
+// (src/unsorted/virtual/Unk_1100500.cpp, src/unsorted/Unk_1100700.cpp)
 // without its bases. They hand what they're given to the global object
 // Unk_24ba5b8 (vtable 0x710240ca38).
 // Placeholder types: rename and move once the classes are known.
