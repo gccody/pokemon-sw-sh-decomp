@@ -11,22 +11,6 @@
 #include "contents/btl_spot/source/state/Unk_b1ca10.h"
 #include "unsorted/net_request/Unk_b1c660_Callable.h"
 
-namespace nn {
-namespace time {
-
-// What ToCalendarTime gives besides the calendar time (0x18 bytes).
-struct CalendarAdditionalInfo {
-    u8 field_0[0x18];
-};
-static_assert(sizeof(CalendarAdditionalInfo) == 0x18, "CalendarAdditionalInfo");
-
-Result ToCalendarTime(CalendarTime* outCalendar,
-                      CalendarAdditionalInfo* outInfo,
-                      const PosixTime& time) noexcept;
-
-}  // namespace time
-}  // namespace nn
-
 // 0x7100abf970
 Unk_abf970_Result Unk_abf970(const nn::time::CalendarTime& time);
 

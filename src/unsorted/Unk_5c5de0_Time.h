@@ -35,13 +35,6 @@ inline bool operator==(const LocationName& lhs, const LocationName& rhs) {
     return compare(lhs._value, rhs._value, sizeof(lhs._value)) == 0;
 }
 
-// What ToCalendarTime gives besides the calendar time: 0x18 bytes on
-// 0x71005c63d0's stack.
-struct CalendarAdditionalInfo {
-    u8 _0[0x18];
-};
-static_assert(sizeof(CalendarAdditionalInfo) == 0x18, "CalendarAdditionalInfo");
-
 // 0x4000 bytes on 0x71005c63d0's stack.
 struct TimeZoneRule {
     u8 _0[0x4000];
@@ -60,9 +53,6 @@ public:
     u8 _0[0xd0];
 };
 
-Result ToCalendarTime(CalendarTime* calendar,
-                      CalendarAdditionalInfo* info,
-                      const PosixTime& time) noexcept;
 CalendarTime ToCalendarTimeInUtc(const PosixTime& time) noexcept;
 Result LoadTimeZoneRule(TimeZoneRule* rule, const LocationName& name) noexcept;
 Result ToPosixTime(int* count,
