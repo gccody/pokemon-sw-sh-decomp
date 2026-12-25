@@ -146,8 +146,9 @@ struct alignas(8) Unk_e53300 {
 struct alignas(16) Unk_e56440 {
     u8 _0[0x30];
 };
-struct alignas(4) Unk_ee06d0 {
-    u8 _0[0x8];
+struct Unk_ee06d0 {
+    s32 field_0;
+    s32 field_4;
 };
 struct alignas(8) Unk_f17920 {
     u8 _0[0x8];
@@ -332,8 +333,7 @@ template Unk_e56440* Unk_2771620_Vector<Unk_e56440>::__swap_out_circular_buffer(
     std::__split_buffer<Unk_e56440, Unk_2771620_Allocator<Unk_e56440>&>&,
     Unk_e56440*);
 // 0x7100ee06d0
-template void Unk_2771620_Vector<Unk_ee06d0>::__push_back_slow_path<const Unk_ee06d0&>(
-    const Unk_ee06d0&);
+template void Unk_2771620_Vector<Unk_ee06d0>::__push_back_slow_path<Unk_ee06d0>(Unk_ee06d0&&);
 // 0x7100f17920
 template void Unk_2771620_Vector<Unk_f17920>::reserve(size_t);
 // 0x7100f6eea0

@@ -4,6 +4,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23f7cf8.h"
 
 struct Unk_ed29e0_148 {
     u8 _0[0x148];
@@ -483,28 +484,26 @@ void Unk_eda820_update() {}
 
 struct Unk_ede180 {
     u8 _0[0x78];
-    u64 field_78;
+    Unk_23f7cf8* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ede180, field_78, 0x78);
 
-void Unk_edb0b0(u64, u64, u64, u64);
-
 // 0x7100ede180
 void Unk_ede180_call(const Unk_ede180* self, u64 value, u64 arg2) {
-    Unk_edb0b0(self->field_78, value, arg2, 0);
+    self->field_78->Unk_edb0b0(*reinterpret_cast<const Unk_5cfaf0_Name*>(value),
+                               reinterpret_cast<const Unk_add740_Callable*>(arg2), nullptr);
 }
 
 struct Unk_ede190 {
     u8 _0[0x78];
-    u64 field_78;
+    Unk_23f7cf8* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ede190, field_78, 0x78);
 
-void Unk_edb4e0(u64, u64, u64, u64);
-
 // 0x7100ede190
 void Unk_ede190_call(const Unk_ede190* self, u64 value, u64 arg2) {
-    Unk_edb4e0(self->field_78, value, arg2, 0);
+    self->field_78->Unk_edb4e0(*reinterpret_cast<const Unk_5cfaf0_Name*>(value),
+                               reinterpret_cast<const Unk_add740_Callable*>(arg2), nullptr);
 }
 
 struct Unk_ede1a0 {
@@ -574,41 +573,35 @@ void Unk_ede1e0_call(const Unk_ede1e0* self, void* value, void* arg2) {
 
 struct Unk_ede1f0 {
     u8 _0[0x78];
-    void* field_78;
+    Unk_23f7cf8* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ede1f0, field_78, 0x78);
 
-void Unk_edbdd0(void*, void*);
-
 // 0x7100ede1f0
 void Unk_ede1f0_call(const Unk_ede1f0* self, void* value) {
-    Unk_edbdd0(self->field_78, value);
+    self->field_78->Unk_edbdd0(*static_cast<const Unk_5cfaf0_Name*>(value));
 }
 
 struct Unk_ede200 {
     u8 _0[0x78];
-    void* field_78;
+    Unk_23f7cf8* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ede200, field_78, 0x78);
 
-void Unk_edc3d0(void*, void*);
-
 // 0x7100ede200
 void Unk_ede200_call(const Unk_ede200* self, void* value) {
-    Unk_edc3d0(self->field_78, value);
+    self->field_78->Unk_edc3d0(*static_cast<const Unk_5cfaf0_Name*>(value));
 }
 
 struct Unk_ede210 {
     u8 _0[0x78];
-    void* field_78;
+    Unk_23f7cf8* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ede210, field_78, 0x78);
 
-void Unk_edc9b0(void*, void*);
-
 // 0x7100ede210
 void Unk_ede210_call(const Unk_ede210* self, void* value) {
-    Unk_edc9b0(self->field_78, value);
+    self->field_78->Unk_edc9b0(*static_cast<const Unk_5cfaf0_Name*>(value));
 }
 
 struct Unk_ede220 {

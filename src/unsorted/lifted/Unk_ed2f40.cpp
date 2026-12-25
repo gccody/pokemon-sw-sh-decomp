@@ -628,13 +628,17 @@ void Unk_69a210_call(Unk_69a210*, u32, void*);
 void Unk_63d820(void*, void*);
 void Unk_63b210(void*, void*, void*);
 u32 Unk_63d6d0(void*, void*);
-void Unk_edac90(void*, void*, void*, void*);
-void Unk_edb0b0(u64, u64, u64, u64);
-void Unk_edb4e0(u64, u64, u64, u64);
+struct Unk_5cfaf0_Name;
+struct Unk_add740_Callable;
+struct Unk_ee0410_Vec;
+struct Unk_23f7cf8 {
+    void Unk_edac90(const Unk_5cfaf0_Name&, const Unk_add740_Callable*, const Unk_ee0410_Vec*);
+    void Unk_edb0b0(const Unk_5cfaf0_Name&, const Unk_add740_Callable*, const f32*);
+    void Unk_edb4e0(const Unk_5cfaf0_Name&, const Unk_add740_Callable*, const bool*);
+};
 void Unk_edd450(void*, void*);
 void Unk_edd830(void*, void*);
 void Unk_eddc50(void*, void*);
-void Unk_ede8e0(void*);
 void Unk_60e2c0(void*, void*, void*, u32);
 
 // 0x7100ed2f40
@@ -905,27 +909,32 @@ Unk_ed82e0_Self* Unk_ed82e0(void* a0, void* a1) {
 
 // 0x7100edb0a0
 void Unk_edb0a0(void* a0, void* a1, void* a2) {
-    Unk_edac90(a0, a1, nullptr, a2);
+    static_cast<Unk_23f7cf8*>(a0)->Unk_edac90(*static_cast<const Unk_5cfaf0_Name*>(a1), nullptr,
+                                              static_cast<const Unk_ee0410_Vec*>(a2));
 }
 
 // 0x7100edb4b0
 void Unk_edb4b0(u64 a0, u64 a1, f32 a2) {
     f32 l0;
     l0 = a2;
-    Unk_edb0b0(a0, a1, 0, reinterpret_cast<u64>(&l0));
+    reinterpret_cast<Unk_23f7cf8*>(a0)->Unk_edb0b0(*reinterpret_cast<const Unk_5cfaf0_Name*>(a1),
+                                                   nullptr, &l0);
 }
 
 // 0x7100edb8e0
 void Unk_edb8e0(u64 a0, u64 a1, u32 a2) {
     bool l0;
     l0 = (a2 & 1) != 0;
-    Unk_edb4e0(a0, a1, 0, reinterpret_cast<u64>(&l0));
+    reinterpret_cast<Unk_23f7cf8*>(a0)->Unk_edb4e0(*reinterpret_cast<const Unk_5cfaf0_Name*>(a1),
+                                                   nullptr, &l0);
 }
 
 // 0x7100ede170
 void Unk_ede170(void* a0, void* a1, void* a2) {
     Unk_ede170_Self* self = static_cast<Unk_ede170_Self*>(a0);
-    Unk_edac90(self->field_78, a1, a2, nullptr);
+    reinterpret_cast<Unk_23f7cf8*>(self->field_78)
+        ->Unk_edac90(*static_cast<const Unk_5cfaf0_Name*>(a1),
+                     static_cast<const Unk_add740_Callable*>(a2), nullptr);
 }
 
 // 0x7100ede250
@@ -1018,12 +1027,6 @@ void Unk_ede2e0(void* a0) {
         Unk_ede2e0_Self_30_20_28* p12 = p11->field_0;
         p11 = p12;
     }
-}
-
-// 0x7100edeb20
-void Unk_edeb20(void* a0) {
-    Unk_ede8e0(a0);
-    operator delete(a0);
 }
 
 // 0x7100ee17c0

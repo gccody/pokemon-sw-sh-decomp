@@ -5,6 +5,7 @@
 // Unk_678410.cpp): their sizes and what a new one holds are known.
 #include <types.h>
 
+#include "unsorted/Unk_23f7cf8.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
 
@@ -31,56 +32,25 @@ struct Unk_de9dd0 {
 // 0x7100de9890
 template Unk_de9dd0& Unk_2771620_Map<u64, Unk_de9dd0>::operator[](u64&&);
 
-struct Unk_edf790 {
-    u64 field_0[18];
-};
-
 // 0x7100edc0e0
 template Unk_edf790& Unk_2771620_Map<Unk_5cfaf0_Name, Unk_edf790>::operator[](
     const Unk_5cfaf0_Name&);
-
-struct Unk_edfb60 {
-    u64 field_0[18];
-};
 
 // 0x7100edc6c0
 template Unk_edfb60& Unk_2771620_Map<Unk_5cfaf0_Name, Unk_edfb60>::operator[](
     const Unk_5cfaf0_Name&);
 
-struct Unk_edff30 {
-    u64 field_0[48];
-};
-
 // 0x7100edccd0
 template Unk_edff30& Unk_2771620_AlignedMap<Unk_5cfaf0_Name, Unk_edff30, 16>::operator[](
     const Unk_5cfaf0_Name&);
-
-// What three of the maps hold, with a container's allocator of its own.
-struct Unk_edd5b0_Value {
-    u64 field_0[3];
-    Unk_2771620_Allocator<u8> field_18;
-    u64 field_30 = 0;
-    u64 field_38 = 0;
-    u64 field_40 = 0;
-    u64 field_48 = 0;
-    alignas(16) u8 field_50[0x70];
-};
-PKMN_SIZE_ASSERT(Unk_edd5b0_Value, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_edd5b0_Value, field_18, 0x18);
-
-struct Unk_ee0410 : Unk_edd5b0_Value {};
 
 // 0x7100edd5b0, and the construct it calls (0x7100ee0300)
 template Unk_ee0410& Unk_2771620_AlignedMap<Unk_5cfaf0_Name, Unk_ee0410, 16>::operator[](
     const Unk_5cfaf0_Name&);
 
-struct Unk_ee0ab0 : Unk_edd5b0_Value {};
-
 // 0x7100edd9d0, and the construct it calls (0x7100ee09a0)
 template Unk_ee0ab0& Unk_2771620_AlignedMap<Unk_5cfaf0_Name, Unk_ee0ab0, 16>::operator[](
     const Unk_5cfaf0_Name&);
-
-struct Unk_ee0f90 : Unk_edd5b0_Value {};
 
 // 0x7100edde60, and the construct it calls (0x7100ee0e80)
 template Unk_ee0f90& Unk_2771620_AlignedMap<Unk_5cfaf0_Name, Unk_ee0f90, 16>::operator[](
