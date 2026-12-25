@@ -220,7 +220,7 @@ void Unk_86a6c0(void* a0, u8 a1) {
             Unk_85cfe0_Arg l0;
             l0.field_4 = 3;
             l0.field_26 = 1 != 0;
-            l0.field_8 = r1;
+            l0.field_8[0] = r1;
             l0.field_0 = a1;
             Unk_819c80(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const void*>(&l0));
         }
@@ -251,7 +251,7 @@ void Unk_86a7d0(void* a0, u8 a1) {
         l0.field_0 = a1;
         l0.field_4 = 4;
         l0.field_26 = 1 != 0;
-        l0.field_8 = r1;
+        l0.field_8[0] = r1;
         Unk_819c80(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const void*>(&l0));
         u32 v1 = v0 + 1;
         v0 = v1;
@@ -304,7 +304,7 @@ void Unk_86cd40(void* a0, u8 a1) {
             l0.field_0 = a1;
             l0.field_4 = 0x1a;
             l0.field_26 = 1;
-            l0.field_8 = a1;
+            l0.field_8[0] = a1;
             Unk_819c80(reinterpret_cast<const Unk_819600_Self*>(self),
                        reinterpret_cast<const void*>(&l0));
         }
@@ -312,7 +312,7 @@ void Unk_86cd40(void* a0, u8 a1) {
         l1.field_0 = a1;
         l1.field_4 = 0x27;
         l1.field_26 = 1;
-        l1.field_8 = a1;
+        l1.field_8[0] = a1;
         Unk_819c80(reinterpret_cast<const Unk_819600_Self*>(self),
                    reinterpret_cast<const void*>(&l1));
     }
@@ -901,7 +901,7 @@ void Unk_87b1d0(void* a0, u8 a1) {
             {
                 Unk_85cfe0_Arg l0;
                 l0.field_0 = a1;
-                l0.field_8 = r2;
+                l0.field_8[0] = r2;
                 l0.field_26 = 1;
                 l0.field_4 = r3;
                 Unk_819c80(static_cast<const Unk_819600_Self*>(a0),

@@ -185,7 +185,7 @@ void Unk_8886b0(void* a0, u8 a1) {
             u8 v4 = *p0;
             l2.field_0 = a1;
             l2.field_4 = 0x2d;
-            l2.field_8 = v4;
+            l2.field_8[0] = v4;
             l2.field_26 = 1 != 0;
             l2.field_2a = 1 != 0;
             Unk_819c80(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const void*>(&l2));

@@ -149,7 +149,7 @@ void Unk_85cfe0(void* self, u8 pokeId) {
     Unk_85cfe0_Arg arg;
     arg.field_0 = pokeId;
     arg.field_26 = 1;
-    arg.field_8 = pokeId;
+    arg.field_8[0] = pokeId;
     arg.field_4 = 0x1c;
     arg.field_28 = Unk_819690_call(static_cast<const Unk_819690*>(self));
     arg.field_2b = 1;

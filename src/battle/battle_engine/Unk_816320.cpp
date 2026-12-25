@@ -96,7 +96,7 @@ void Unk_816500(void* que, u32 pos, u16 id, ...) {
     Unk_8151d0_WriteAt(static_cast<Unk_8151d0_Que*>(que), pos, id, args);
 }
 // 0x7100816680
-void Unk_816680(void* que, u32 pos, u16 id, ...) {
+void Unk_816680(void* que, u16 pos, u16 id, ...) {
     va_list list;
     u32 args[16] = {};
     va_start(list, id);

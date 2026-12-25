@@ -78,3 +78,18 @@ struct Unk_839ca0_Arg {
 struct Unk_839ca0_Result {
     u8 field_0;
 };
+
+// What Unk_83ba90 (0x710083ba90) takes and gives: the damage it did.
+struct Unk_83ba90_Arg {
+    void* field_0;
+    void* field_8;
+    u16 field_10;
+    s32 field_14;
+    u32 field_18;
+    const Unk_806e40_Arg* field_20;
+    const u32* field_28;
+};
+PKMN_SIZE_ASSERT(Unk_83ba90_Arg, 0x30);
+struct Unk_83ba90_Result {
+    u16 field_0;
+};

@@ -43,7 +43,7 @@ void Unk_818f90(void* a0, u8 a1, void* a2, u8 a3) {
         Unk_85cfe0_Arg l2;
         l2.field_0 = a1;
         l2.field_26 = 1;
-        l2.field_8 = a1;
+        l2.field_8[0] = a1;
         l2.field_4 = 0x2d;
         Unk_819c80(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const void*>(&l2));
     }

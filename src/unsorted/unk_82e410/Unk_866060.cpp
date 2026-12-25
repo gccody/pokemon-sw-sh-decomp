@@ -120,7 +120,7 @@ void Unk_86c610(void* self, u8 pokeId) {
         Unk_85cfe0_Arg arg;
         arg.field_4 = 0x1a;
         arg.field_26 = 1;
-        arg.field_8 = pokeId;
+        arg.field_8[0] = pokeId;
         arg.field_0 = pokeId;
         Unk_819c80(flow, &arg);
     }
@@ -128,7 +128,7 @@ void Unk_86c610(void* self, u8 pokeId) {
         Unk_85cfe0_Arg arg;
         arg.field_4 = 0x28;
         arg.field_26 = 1;
-        arg.field_8 = pokeId;
+        arg.field_8[0] = pokeId;
         arg.field_0 = pokeId;
         Unk_819c80(flow, &arg);
     }
@@ -269,7 +269,7 @@ inline void Unk_877720_Cure(void* self, u8 pokeId, u8 otherId, u32 condition) {
     Unk_85cfe0_Arg arg;
     arg.field_0 = pokeId;
     arg.field_26 = 1;
-    arg.field_8 = otherId;
+    arg.field_8[0] = otherId;
     arg.field_4 = condition;
     arg.field_2b = 1;
     Unk_819c80(Unk_Flow(self), &arg);

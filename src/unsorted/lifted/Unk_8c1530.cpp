@@ -98,7 +98,7 @@ PKMN_OFFSET_ASSERT(Unk_8c1610_Self_b0, field_48, 0x48);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u32 Unk_7cb420(const Unk_7c2d80_Main*, Unk_7ecc90_Con*, u8);
-u32 Unk_7cb3b0_call(const Unk_7cb3b0*, u32, u32);
+u32 Unk_7cb3b0_call(const Unk_7cb3b0*, u8, u32);
 u32 Unk_8c6820_getField5c(const Unk_8c6820*);
 u64 Unk_7ed5e0(Unk_7ecc90_Con*, u8);
 u8 Unk_8c6810_getField64(const Unk_8c6810*);

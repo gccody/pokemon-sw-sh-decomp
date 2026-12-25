@@ -119,7 +119,7 @@ u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u64 Unk_7cc890(const Unk_7c2d80_Main*, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 u32 Unk_7cb420(const Unk_7c2d80_Main*, Unk_7ecc90_Con*, u8);
-u32 Unk_7cb3b0_call(const Unk_7cb3b0*, u32, u32);
+u32 Unk_7cb3b0_call(const Unk_7cb3b0*, u8, u32);
 u32 Unk_8c6820_getField5c(const Unk_8c6820*);
 void* Unk_7d72b0_getField340(const Unk_7d72b0*);
 u64 Unk_7fc450(Unk_7fc430_Party*, u8);

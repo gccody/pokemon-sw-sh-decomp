@@ -182,7 +182,7 @@ void Unk_86c990(void* a0, u8 a1) {
                 u8 v2 = *p0;
                 l5.field_0 = a1;
                 l5.field_4 = 2;
-                l5.field_8 = v2;
+                l5.field_8[0] = v2;
                 Unk_803d20_set(reinterpret_cast<Unk_803d20*>(&l5.field_2c), 2,
                                static_cast<u16>(0x3b8));
                 Unk_803d60(reinterpret_cast<Unk_840b50_List*>(&l5.field_2c), *p0);

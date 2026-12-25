@@ -199,6 +199,7 @@ struct Unk_82aa30_Data {
     u8 _f;
     u8 field_10[0x24];
     u8 field_34;
+    bool field_35;
 };
 PKMN_OFFSET_ASSERT(Unk_82aa30_Data, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_82aa30_Data, field_e, 0xe);
@@ -222,7 +223,7 @@ struct Unk_8294b0_Arg {
     u64 field_10;
 };
 PKMN_SIZE_ASSERT(Unk_8294b0_Arg, 0x18);
-void Unk_8294b0(Unk_23acbf8* self, Unk_23acc98_Result& result, const Unk_8294b0_Arg& arg);
+void Unk_8294b0(void* self, void* result, void* arg);  // an Unk_8294b0_Arg
 
 // --- Unk_23acfb8 (Unk_7e0080::field_18a0), 0x710082fe80
 struct Unk_82fe80_Arg {
@@ -236,7 +237,7 @@ struct Unk_82fe80_Arg {
 PKMN_OFFSET_ASSERT(Unk_82fe80_Arg, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_82fe80_Arg, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_82fe80_Arg, field_18, 0x18);
-void Unk_82fe80(Unk_23acfb8* self, Unk_23acc98_Result& result, const Unk_82fe80_Arg& arg);
+void Unk_82fe80(void* self, void* result, void* arg);  // an Unk_82fe80_Arg
 
 // --- Unk_23acfd8 (Unk_7e0080::field_6a0), 0x7100830320 and 0x7100830400
 struct Unk_830400_Arg {

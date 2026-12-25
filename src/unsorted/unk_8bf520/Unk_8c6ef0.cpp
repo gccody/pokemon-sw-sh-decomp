@@ -22,7 +22,7 @@ struct Unk_7efe00;
 struct Unk_8c1d30;
 struct Unk_8c6810;
 struct Unk_8c6820;
-u8 Unk_7cb3b0_call(const Unk_7cb3b0* self, u32 value, u32 arg2);
+u8 Unk_7cb3b0_call(const Unk_7cb3b0* self, u8 value, u32 arg2);
 u8 Unk_7cb3d0_call(const Unk_7cb3d0* self, u32 value, u32 arg2);
 bool Unk_7caa70_check(const Unk_7caa70* self);
 u32 Unk_7ca1c0_getField150(const Unk_7ca1c0* self);
