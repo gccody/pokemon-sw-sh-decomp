@@ -446,6 +446,8 @@ public:
     // the info's answer: 0x7101581320, then 0x71015814a0 (version 1's)
     void Unk_1581320();
     void Unk_15814a0();
+    // the data's end (lib/nex/Unk_1580d10.cpp)
+    void Unk_1581780();
 
     // the call's context (null once it's gone)
     ProtocolCallContext* Unk_Context() { return Unk_15c5e40(Unk_CallContexts(), m_callId); }
