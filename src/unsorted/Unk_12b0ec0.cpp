@@ -18,9 +18,15 @@ struct Unk_e83850;
 void Unk_e83430_call(const Unk_e83430* self, void* key);
 void Unk_e83850_call(const Unk_e83850* self, void* key);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
+void Unk_14ab040(u64 self, const u64& pane, bool visible);
 void Unk_14bccd0(void* self, void* name, u32 arg2, void* done);
 
 namespace {
+
+// One of the icons a page has (the class of Unk_14bccd0).
+struct Unk_Icon {
+    u8 _0[0x3d0];
+};
 
 // What these functions read of the derived classes.
 struct Unk_View : public Unk_242be70 {
@@ -29,14 +35,22 @@ struct Unk_View : public Unk_242be70 {
         Unk_12adfd0(reinterpret_cast<u64>(&pane), const_cast<u64*>(&text), id);
     }
 
+    // The parts of the layout.
+    Unk_239a418_Ref2<Unk_242be70_Parts> Unk_Parts() { return Body()->field_1b0; }
+
     void* field_6e0;
-    u8 _6e8[0x148];
+    Unk_Icon* field_6e8;
+    u8 _6f0[0x140];
     Unk_1298270_Jobs* field_830;
     s32 field_838;
+    u32 field_83c;
+    bool field_840;
 };
 PKMN_OFFSET_ASSERT(Unk_View, field_6e0, 0x6e0);
+PKMN_OFFSET_ASSERT(Unk_View, field_6e8, 0x6e8);
 PKMN_OFFSET_ASSERT(Unk_View, field_830, 0x830);
 PKMN_OFFSET_ASSERT(Unk_View, field_838, 0x838);
+PKMN_OFFSET_ASSERT(Unk_View, field_840, 0x840);
 
 inline void Unk_Play(Unk_23f4760* player, const u64& anime) {
     Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(player), const_cast<u64*>(&anime));
@@ -50,6 +64,28 @@ inline void Unk_Stop(Unk_23f4760* player, const u64& anime) {
 template <class T>
 inline void* Unk_ByValue(T value) {
     return &value;
+}
+
+// The frame of a job's state.
+inline void Unk_PlayState(Unk_23f4760* player,
+                          const u64& anime,
+                          const Unk_13736e0_Entry* job,
+                          Unk_View* self,
+                          s32 id) {
+    switch (job->field_0) {
+        case 3:
+            Unk_e83930(player, anime, 3.0f);
+            break;
+        case 2:
+            Unk_e83930(player, anime, 2.0f);
+            break;
+        default:
+            if (self->field_830->Unk_129e870(id) == 0) {
+                Unk_e83930(player, anime, 0.0f);
+            } else {
+                Unk_e83930(player, anime, 1.0f);
+            }
+    }
 }
 
 }  // namespace
@@ -132,6 +168,30 @@ void Unk_12b52e0(void* a0) {
     self->Unk_SetText(parts.Pane("T_contents_00_00"), 0x27f2cf26a4da2fa, 0);
     self->Unk_SetText(parts.Pane("T_contents_01_00"), 0x282aff26a50b76a, 0);
     self->Unk_SetText(parts.Pane("T_contents_03_00"), 0x282a9f26a50ad38, 0);
+}
+
+// 0x71012b5790
+void Unk_12b5790(u64 a0, u32 a1, u32 a2) {
+    Unk_View* self = reinterpret_cast<Unk_View*>(a0);
+    Unk_1298270_Jobs* list = self->field_830;
+    s32 id = list->field_140[static_cast<s32>(a1)];
+    Unk_239a418_Ref<Unk_13736e0_Owner> jobs = Unk_24ba4e0->field_268;
+    const Unk_13736e0_Entry* job = Unk_13736e0(jobs.m_ptr, id);
+    Unk_23d3240_Parts parts{};
+    Unk_23d3240_Parts button =
+        Unk_23d3240_Sub(parts, Unk_23d3240_Numbered("L_button_item_%02d", a2));
+    if (!self->field_840) {
+        Unk_11069b0_String title = list->Unk_129e550(id);
+        self->Unk_SetText(button.Pane("T_com_msg_01"), u64(title.hash), 0);
+        Unk_14ab040(reinterpret_cast<u64>(self->Unk_Parts().Get()), button.Pane("L_new_00"),
+                    job->field_19);
+        Unk_11069b0_String icon = self->field_830->Unk_129e740(id);
+        Unk_14bccd0(self->field_6e8 + static_cast<s32>(a2),
+                    Unk_ByValue(reinterpret_cast<const Unk_5cfaf0_Name&>(icon)), 0,
+                    Unk_ByValue(Unk_c6e010_Callable{}));
+    }
+    u64 anime = button.Anime("change_icon");
+    Unk_PlayState(&self->field_100, anime, job, self, id);
 }
 
 // 0x71012b6100
