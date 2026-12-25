@@ -382,20 +382,14 @@ void Unk_410200(MATRIXT44* out, f32 x, f32 y, f32 z, f32 w) {
 }
 
 // 0x71004102a0: a scale about the centre of the unit cube
-// NON_MATCHING: the three subtractions and the three multiplications of the
-// translation come in another order (the original: x, z, y and z, y, x).
-// Statement and declaration orders get to two instructions at best (the
-// subtractions x, y, z); the vector struct operators give 5, and building it
-// with Unk_40f660 (scale, then translation) 15-18.
 void Unk_4102a0(MATRIXT44* out, f32 x, f32 y, f32 z) {
+    out->field_0[3][0] = 0.5f * (1.0f - x);
     out->field_0[0][0] = x;
+    out->field_0[0][1] = out->field_0[0][2] = out->field_0[0][3] = out->field_0[1][0] = out->field_0[1][2] = out->field_0[1][3] = out->field_0[2][0] = out->field_0[2][1] = out->field_0[2][3] = 0.0f;
+    out->field_0[3][1] = 0.5f * (1.0f - y);
     out->field_0[1][1] = y;
     out->field_0[2][2] = z;
-    out->field_0[3][0] = (1.0f - x) * 0.5f;
-    out->field_0[3][1] = (1.0f - y) * 0.5f;
     out->field_0[3][2] = (1.0f - z) * 0.5f;
-    out->field_0[0][1] = out->field_0[0][2] = out->field_0[0][3] = out->field_0[1][0] = out->field_0[1][2] =
-        out->field_0[1][3] = out->field_0[2][0] = out->field_0[2][1] = out->field_0[2][3] = 0.0f;
     out->field_0[3][3] = 1.0f;
 }
 
