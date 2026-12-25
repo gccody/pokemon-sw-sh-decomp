@@ -63,9 +63,11 @@ struct Unk_1787ac0_Buffer {
     u8 _2[0x6];
     void* field_8;
     u8 field_10[0x30];
+    u8 _40[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_1787ac0_Buffer, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1787ac0_Buffer, field_10, 0x10);
+PKMN_SIZE_ASSERT(Unk_1787ac0_Buffer, 0x48);
 
 // A command buffer: a state, flags, the device, its NVN command buffer, the
 // handle of the last recording and the two out-of-memory callbacks.

@@ -24,7 +24,6 @@ static_assert(sizeof(Unk_ee3f80_Data) == 0x30, "Unk_ee3f80_Data");
 // A buffer and its size.
 struct Unk_ee3f80_Buffer {
     Unk_1787ac0_Buffer field_0;
-    u64 field_40;
     size_t field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_ee3f80_Buffer, field_48, 0x48);
