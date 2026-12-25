@@ -45,6 +45,25 @@ u32 Unk_34d0c0(void* a0, void* a1) {
     return 1;
 }
 
+extern nn::os::ThreadType* Unk_24df0a0;
+
+// 0x710034d280: removes a user once; waits, on any other thread than the bank
+// manager's, until nobody is being told
+void Unk_34d280(void* a0, void* cookie) {
+    Unk_34d0c0_Self* self = static_cast<Unk_34d0c0_Self*>(a0);
+    nn::os::LockMutex(&self->field_10);
+    auto it = self->field_0.FindEx(cookie);
+    if (it != self->field_0.End()) {
+        if (it.item->item.field_0 <= 1)
+            self->field_0.Unset(cookie);
+        else
+            --it.item->item.field_0;
+    }
+    nn::os::UnlockMutex(&self->field_10);
+    if (Unk_24df0a0 != nn::os::GetCurrentThread())
+        nn::os::WaitEvent(self->Unk_Event());
+}
+
 // 0x710034d450: tells a user, unless told not to
 void Unk_34d450(void* a0, u64 a1, u32 id, u64 object, u32 result, u32 pool, u64 a6) {
     Unk_34d0c0_Self* self = static_cast<Unk_34d0c0_Self*>(a0);

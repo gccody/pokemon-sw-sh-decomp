@@ -69,7 +69,7 @@ struct Unk_675390_Self {
 PKMN_OFFSET_ASSERT(Unk_675390_Self, field_80, 0x80);
 void Unk_662e70(u64);
 extern u64 Unk_27787b8;
-void Unk_3311e0(u64, u64, u32, u64, u64, u32, u64, u32);
+void Unk_3311e0(const wchar_t*, u64, u32, u64, u64, u32, u64, u32);
 
 // 0x7100660900
 void Unk_660900(void* a0) {
@@ -101,5 +101,5 @@ bool Unk_675390(void* a0, u64 a1) {
 
 // 0x7100679ef0
 void Unk_679ef0(void*, u64 a1, u64 a2, u32 a3, u64 a4, u64 a5, u32 a6, u64 a7, u32 a8) {
-    Unk_3311e0(a1, a2, a3, a4, a5, a6, a7, a8);
+    Unk_3311e0(reinterpret_cast<const wchar_t*>(a1), a2, a3, a4, a5, a6, a7, a8);
 }

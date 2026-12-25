@@ -6,6 +6,8 @@
 // RTTI N2nn4ui2d28DummyRenderTargetTextureInfoE). Placeholder names.
 #include "nx_middleware/gfx/Unk_17b8310.h"
 
+#include <string.h>
+
 void operator delete(void* ptr) noexcept;
 
 // The render target allocator's functions and their user data (next to
@@ -181,4 +183,61 @@ void Unk_17b8f20(nn::ui2d::DummyRenderTargetTextureInfo* self) {
 // 0x71017b8f30
 Unk_17b8310_Size nn::ui2d::DummyRenderTargetTextureInfo::vf4() {
     return Unk_17b8310_Size(0, 0);
+}
+
+// A texture view's info, as Unk_17b8a10_ViewInfo is a color target's.
+struct Unk_17b8f70_ViewInfo {
+    u8 field_0;
+    u8 _1[0x3];
+    s32 field_4;
+    u32 field_8;
+    u8 _c[0x6];
+    u16 field_12;
+    u8 _14[0x10];
+    s32 field_24;
+    u8 _28[0x8];
+    const Unk_1790b60_Texture* field_30;
+    u8 _38[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_17b8f70_ViewInfo, field_12, 0x12);
+PKMN_OFFSET_ASSERT(Unk_17b8f70_ViewInfo, field_24, 0x24);
+PKMN_OFFSET_ASSERT(Unk_17b8f70_ViewInfo, field_30, 0x30);
+PKMN_SIZE_ASSERT(Unk_17b8f70_ViewInfo, 0x40);
+
+struct Unk_178dac0_Info;
+struct Unk_1787640_Info;
+struct Unk_1790ca0_Info;
+void Unk_1787640(Unk_1787640_Info* self);
+void Unk_1790b60(Unk_1790b60_Texture* self, const Unk_1791080_Device* device, const Unk_178dac0_Info& info,
+                 const Unk_1790b60_Pool* pool, s64 offset, size_t size);
+void Unk_1790ca0(Unk_1790ca0_View* self, const Unk_1791080_Device* device, const Unk_1790ca0_Info& info);
+
+// 0x71017b8f70: sets the texture and the view of `resource` up in its file's
+// memory pool, once.
+bool Unk_17b8f70(nn::ui2d::ResourceTextureInfo* self, const Unk_1791080_Device* device,
+                 Unk_17b8310_Resource* resource) {
+    self->field_10 = resource;
+    Unk_1790b60_Texture* texture = resource->field_80;
+    if (texture != nullptr && texture->field_0 != 0) {
+        return true;
+    }
+
+    const Unk_17b8310_File* file = resource->field_68;
+    const Unk_178dac0_Info& textureInfo = reinterpret_cast<const Unk_178dac0_Info&>(resource->field_10);
+    u64 offset = file->field_30 - reinterpret_cast<u64>(file->field_10 + 0x10);
+    s64 base = *resource->field_70;
+    Unk_1790b60(texture, device, textureInfo, file->field_28, offset + base, resource->field_50);
+
+    Unk_17b8f70_ViewInfo info;
+    memset(&info, 0, sizeof(info));
+    Unk_1787640(reinterpret_cast<Unk_1787640_Info*>(&info));
+    info.field_0 = resource->field_5c;
+    info.field_8 = resource->field_58;
+    info.field_4 = resource->field_1c;
+    info.field_30 = resource->field_80;
+    info.field_24 = resource->field_30;
+    info.field_12 = resource->field_16;
+    Unk_1790ca0(reinterpret_cast<Unk_1790ca0_View*>(resource->field_88), device,
+                reinterpret_cast<const Unk_1790ca0_Info&>(info));
+    return true;
 }

@@ -1,11 +1,6 @@
 // Scope: common
 #include <types.h>
 #include <nn/os.h>
-namespace nn {
-namespace os {
-void WaitEvent(EventType*);
-}
-}
 extern nn::os::ThreadType* Unk_24df0a0;
 struct Unk_34d6a0_Value {
     u32 field_0;
