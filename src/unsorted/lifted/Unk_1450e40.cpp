@@ -202,7 +202,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 bool Unk_144f230(void*, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1313580(void*, u32, void*);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+struct Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
@@ -417,7 +418,7 @@ void Unk_1450e40(void* a0, void* a1) {
         if (r12 != nullptr) {
             reinterpret_cast<Unk_1450e40_Arg1_278_48*>(&r12->field_48)->vf2();
         }
-        Unk_1314a80(r9, 1, r12, self->field_aa, self->field_a9);
+        Unk_1314a80(r9, 1, *reinterpret_cast<Unk_239a418*>(r12), self->field_aa, self->field_a9);
         Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_278, r7);
         Unk_1313580(r9, 2, self->field_98);
         if (self->field_a0 != 0) {

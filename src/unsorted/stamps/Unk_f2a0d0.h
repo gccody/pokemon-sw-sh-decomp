@@ -100,6 +100,9 @@ PKMN_SIZE_ASSERT(Unk_f2a0d0_Stamp, 0xa0);
 struct Unk_f2a0d0_Stamps {
     static const u32 kPage = 50;
 
+    // A stamp of the page shown: the selection's, but in mode 8.
+    Unk_f2a0d0_Stamp GetShown(s32 index) const { return field_0[field_119e8 == 8 ? 0 : 2][index]; }
+
     // The ones there are (0), the new ones (1), the selection shown (2), and
     // what those three were (3 to 5).
     Unk_f2a0d0_Stamp field_0[7][kPage];

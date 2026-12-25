@@ -26,7 +26,7 @@ PKMN_OFFSET_ASSERT(Unk_14cec60_Object, field_2e8, 0x2e8);
 
 // Placeholders: the signatures are what the calls pass.
 void Unk_67d450(Unk_239a418* self, u64* key, Unk_239a418* text);
-void Unk_1314a80(void* self, u32 index, void* arg2, u8 arg3, u8 arg4);
+void Unk_1314a80(void* self, u32 index, Unk_239a418& arg2, u8 arg3, u8 arg4);
 void Unk_14ab040(u64 self, const u64& pane, bool visible);
 void Unk_14ac040(Unk_14abe00_Parts* self, const u64& pane, Unk_239a418* text, u32 arg3);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 pane, u32 arg2);
@@ -109,7 +109,8 @@ inline void Unk_Set(Unk_14cec60_Object* self, const u64& pane, const u32& arg) {
 void Unk_14cea80(void* a0, void* a1, u8 a2, u8 a3) {
     Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
     Unk_Read(self->field_68, 0xe87e4e463c318d5f, self->Text().Get());
-    Unk_1314a80(self->Words().Get(), 0, *static_cast<void**>(a1), a2, a3);
+    Unk_1314a80(self->Words().Get(), 0, *reinterpret_cast<Unk_239a418*>(*static_cast<void**>(a1)),
+                a2, a3);
     Unk_Set(self->field_78.m_ptr, self->field_80.Pane("T_playername_01"), self->field_554);
 }
 

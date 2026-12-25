@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+class Unk_239a418;
+
 struct Unk_1305db0;
 struct Unk_67be10;
 struct Unk_67be10_arg1;
@@ -187,7 +189,8 @@ void Unk_1313e50(void* a0, u32 a1, void* a2) {
 }
 
 // 0x7101314a80
-void Unk_1314a80(void* a0, u32 a1, void* a2, u8 a3, u8 a4) {
+void Unk_1314a80(void* a0, u32 a1, Unk_239a418& a2_, u8 a3, u8 a4) {
+    void* a2 = &a2_;
     Unk_1314a80_Self* self = static_cast<Unk_1314a80_Self*>(a0);
     u32 r0 = Unk_7c2af0(a4, false);
     void* p0 = Unk_24ba5d8;

@@ -335,7 +335,8 @@ extern Unk_5cfad0_Literal Unk_23ca2b0 __attribute__((visibility("hidden")));
 void Unk_eb8a30(void*, u32);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67be60_call(Unk_67be60*, u64);
-void Unk_1314a80(void*, u32, void*, u8, u8);
+struct Unk_239a418;
+void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
@@ -466,8 +467,8 @@ void Unk_ae30e0(void* a0) {
     const char* p3 = static_cast<Unk_23ca420*>(a0)->field_708;
     Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), static_cast<Unk_23ca420*>(a0)->field_730);
     Unk_1314a80(static_cast<Unk_23ca420*>(a0)->field_b38, 0,
-                static_cast<Unk_23ca420*>(a0)->field_b30, static_cast<Unk_23ca420*>(a0)->field_738,
-                static_cast<Unk_23ca420*>(a0)->field_73a);
+                *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30),
+                static_cast<Unk_23ca420*>(a0)->field_738, static_cast<Unk_23ca420*>(a0)->field_73a);
     void* p4 = static_cast<Unk_23ca420*>(a0)->field_b28;
     u64 v0 = Unk_Hash(p3);
     u64 l0;
