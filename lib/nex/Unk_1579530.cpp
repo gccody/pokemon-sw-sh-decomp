@@ -35,6 +35,86 @@ bool Unk_1579530(void* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::q
     return Unk_1579610(reinterpret_cast<nn::nex::ClientProtocol*>(static_cast<u8*>(self) + 0x28), ctx, arg2, list, arg4, arg5 != nullptr, arg5, arg6);
 }
 
+// The input's file part, with the vtable 0x710240d0d8 (lib/nex/ddl/Vectors.cpp
+// has its slow path).
+class Unk_240d0f8 {
+public:
+    Unk_240d0f8(const Unk_240d0f8& other);
+    virtual ~Unk_240d0f8();
+
+    u8 _8[0x128];
+};
+class Unk_240d0d8 : public Unk_240d0f8 {
+public:
+    Unk_240d0d8(const Unk_240d0d8& other) : Unk_240d0f8(other) {}
+    virtual ~Unk_240d0d8();
+};
+PKMN_SIZE_ASSERT(Unk_240d0d8, 0x130);
+extern template void std::vector<Unk_240d0d8, nn::nex::MemAllocator<Unk_240d0d8>>::__push_back_slow_path(const Unk_240d0d8&);
+
+class Unk_1579e50 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual bool vf48(nn::nex::ProtocolCallContext* ctx, void* arg2, const nn::nex::qVector<Unk_158ec60>& arg3, const nn::nex::qVector<Unk_240d0d8>& arg4, bool arg5, void* arg6, void* arg7);
+    bool Unk_1579e50_One(nn::nex::ProtocolCallContext* ctx, void* arg2, const Unk_158ec60& arg3, const Unk_240d0d8& arg4, bool arg5, void* arg6, void* arg7);
+};
+
+// 0x7101579e50: the call on several objects, for one.
+bool Unk_1579e50::Unk_1579e50_One(nn::nex::ProtocolCallContext* ctx, void* arg2, const Unk_158ec60& arg3, const Unk_240d0d8& arg4, bool arg5, void* arg6, void* arg7) {
+    nn::nex::qVector<Unk_158ec60> inputs;
+    nn::nex::qVector<Unk_240d0d8> params;
+    inputs.push_back(arg3);
+    params.push_back(arg4);
+    return vf48(ctx, arg2, inputs, params, arg5, arg6, arg7);
+}
+
 // 0x7101598bc0 (which emits Unk_158ec60's D0, 0x71010e32c0)
 template void std::vector<Unk_158ec60, nn::nex::MemAllocator<Unk_158ec60>>::__push_back_slow_path(const Unk_158ec60&);
 

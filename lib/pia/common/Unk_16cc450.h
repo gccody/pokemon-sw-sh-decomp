@@ -20,6 +20,8 @@ public:
         m_Pool.m_Root.prev = nullptr;
         m_Pool.m_Root.next = nullptr;
         m_Pool.Unk_16580b0_init();
+        m_Entries = nullptr;
+        m_Capacity = 0;
         m_Pool.m_Offset = 0;
     }
     void Init(Entry* entries, u32 count) {

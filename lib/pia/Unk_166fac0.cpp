@@ -100,6 +100,8 @@ inline u64 Unk_GetLimit(const Unk_27fa890_Data& clock, const Unk_166f100_Order& 
     return *Unk_165c6b0() * order.Unk_GetWait(station) + clock.field_30;
 }
 
+// NON_MATCHING: this station's index is truncated before the clock's call in the original, and the
+// registers after it differ.
 // 0x710166f100
 Unk_165bb20_result Unk_166f100(void* a0) {
     auto* self = static_cast<Unk_166fac0_Self*>(a0);

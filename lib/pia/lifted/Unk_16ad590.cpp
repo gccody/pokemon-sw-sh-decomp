@@ -145,7 +145,7 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 u32 Unk_16a7a50_get(const Unk_16a7a50*);
 u32 Unk_165c9d0_get(const Unk_165c9d0*);
 u16 Unk_174b0e0_get(const Unk_174b0e0*);
-void Unk_16adfd0(void*, u32, u32, u32);
+void Unk_16adfd0(void*, u8, u32, u32);
 u32 Unk_16a7eb0_get(const Unk_16a7eb0*);
 struct Unk_16bcaa0_Job;
 u32 Unk_16bc3e0(Unk_16bcaa0_Job*, const u8*, u32, bool);

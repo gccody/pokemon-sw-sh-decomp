@@ -479,7 +479,7 @@ struct Unk_1630bf0_Target {
 PKMN_OFFSET_ASSERT(Unk_1630bf0_Target, m_result, 0x40);
 
 // 0x7101630bf0
-void Unk_1630bf0(Unk_1630bf0* self, const Unk_15bbc10& value) {
+void Unk_1630bf0(Unk_1630bf0* self, Unk_15bbc10 value) {
     u64 target = Unk_15ce860_get(&self->field_58->field_50);
     reinterpret_cast<Unk_1630bf0_Target*>(target)->Set(value);
 }

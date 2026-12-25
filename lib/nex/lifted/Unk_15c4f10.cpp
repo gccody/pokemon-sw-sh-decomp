@@ -7,7 +7,6 @@
 
 namespace nn { namespace nex { struct Buffer; } }
 namespace nn { namespace nex { struct MD5Checksum; } }
-void Unk_15b6e10(void*);
 template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
@@ -53,18 +52,6 @@ struct Unk_15d3e00_Self_8;
 struct Unk_2450838_0 {
     virtual ~Unk_2450838_0() {}
 };
-struct Unk_2450838 : Unk_2450838_0 {
-    ~Unk_2450838();
-    static void operator delete(void* p) { Unk_15b6e10(p); }
-    Unk_15d3e00_Self_8* field_8;
-    Unk_15d3e00_Self_8* field_10;
-    Unk_15d3e00_Self_8* field_18;
-    u64 field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_2450838, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2450838, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_2450838, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_2450838, field_20, 0x20);
 struct Unk_15d3e00_Self_8 {
     u64 _0[0x1];
     Unk_15d3e00_Self_8* field_8;
@@ -99,37 +86,4 @@ Unk_15c4f10_Return nn::nex::MD5Checksum::Unk_15c4f10(const char* a0, u32 a1) {
     new (&l0) Unk_244f8e8;
     Unk_15b9390(reinterpret_cast<void*>(v1));
     return result;
-}
-
-// 0x71015d3e00
-Unk_2450838::~Unk_2450838() {
-    Unk_15d3e00_Self_8* p0 = field_8;
-    Unk_15d3e00_Self_8* p1 = field_18;
-    if (p1 == p0) {
-        return;
-    }
-    u64 v0 = field_20;
-    Unk_15d3e00_Self_8* p2 = p0;
-    u64 v1 = v0;
-    do {
-        Unk_15d3e00_Self_8* p3 = p2->field_8;
-        Unk_15d3e00_Self_8* p4 = p2->field_10;
-        if (p4 != nullptr) {
-            p4->field_8 = p3;
-        }
-        p2->field_10 = nullptr;
-        if (p3 != nullptr) {
-            p3->field_10 = p4;
-        }
-        p2->field_8 = nullptr;
-        if (Unk_Get(field_8) == p2) {
-            field_8 = p3;
-        }
-        if (field_10 == p2) {
-            field_10 = p4;
-        }
-        p2 = p3;
-        v1 = v1 - 1;
-    } while (p1 != p2);
-    field_20 = v1;
 }
