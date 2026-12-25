@@ -917,8 +917,8 @@ void Unk_c67280(void* a0) {
                 l1 = *p3;
                 p4 = l0.field_8;
                 if (p4 >= l0.field_10) {
-                    (&l0)->__push_back_slow_path<Unk_c687b0* const&>(
-                        *reinterpret_cast<Unk_c687b0* const*>(&l1));
+                    (&l0)->__push_back_slow_path<Unk_c687b0*>(
+                        static_cast<Unk_c687b0*&&>(*reinterpret_cast<Unk_c687b0**>(&l1)));
                     if (p2 == p3 + 1) {
                     label1:;
                         p5 = l0.field_8;

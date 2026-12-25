@@ -907,7 +907,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 u64* Unk_13b2310_getField68Ptr(Unk_13b2310*);
 u64* Unk_13b2330_getField70Ptr(Unk_13b2330*);
 void Unk_d27340(void*, u32, u32, bool, f32, f32);
-void Unk_d21110(void*, u32, u32, u32, u32, f32, f32);
+void Unk_d21110(void*, u32, u32, bool, bool, f32, f32);
 u16 Unk_d4fba0_getField5c0(const Unk_d4fba0*);
 namespace nn {
 namespace os {

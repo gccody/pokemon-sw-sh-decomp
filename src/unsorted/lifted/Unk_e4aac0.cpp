@@ -3,6 +3,19 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_e4ae20_Entry;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
+template <>
+struct std::__1::vector<Unk_e4ae20_Entry, Unk_2771620_Allocator<Unk_e4ae20_Entry>> {
+    void reserve(u64);
+};
 struct Unk_e4afa0_Item;
 struct Unk_e4b0e0;
 struct Unk_e4b290;
@@ -247,7 +260,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 u64 Unk_65d700();
-void Unk_e4ae20(void*, u64);
 void Unk_e4b7a0(void*, void*);
 namespace nn {
 namespace os {
@@ -517,7 +529,9 @@ Unk_23f2048::Unk_23f2048() : Unk_236d378() {
     field_260 = 0;
     field_258 = 0;
     field_250 = 0;
-    Unk_e4ae20(&field_68, 0x100);
+    reinterpret_cast<std::__1::vector<Unk_e4ae20_Entry, Unk_2771620_Allocator<Unk_e4ae20_Entry>>*>(
+        &field_68)
+        ->reserve(0x100);
     reinterpret_cast<std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>>*>(
         &field_c8)
         ->reserve(0x100);
