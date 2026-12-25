@@ -621,7 +621,8 @@ Unk_b8b750_Local40 Unk_670830(void*);
 f32 Unk_671e80(void*, u32);
 bool Unk_b8cf10(void*);
 void Unk_b3b430(void*);
-void Unk_b8d160(void*);
+class Unk_23d2148;
+void Unk_b8d160(Unk_23d2148*);
 u64 Unk_b8d460(void*);
 void Unk_59b2c0_set(Unk_59b2c0*);
 class Unk_23d2148;
@@ -727,7 +728,7 @@ bool Unk_b8cec0(void* a0) {
 u64 Unk_b8d030(void* a0) {
     Unk_b8d030_Self* self = static_cast<Unk_b8d030_Self*>(a0);
     Unk_b3b430(self);
-    Unk_b8d160(self);
+    Unk_b8d160(reinterpret_cast<Unk_23d2148*>(self));
     u64 r0 = Unk_b8d460(self);
     Unk_b8d030_Self_6a0* p0 = self->field_6a0;
     if (p0 != nullptr) {

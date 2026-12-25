@@ -41,9 +41,6 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_LockOwner(Unk_239a418_Han
     } while (count != 0);
     return Unk_239a418_Ref<Unk_23d08c0>();
 }
-static inline bool Unk_23d2148_IsAlive(const Unk_23d2148_Handle& h) {
-    return h.Get() != nullptr && h.Get()->field_54.load(std::memory_order_acquire) != 0;
-}
 static inline void Unk_23d2148_Tell(Unk_23d08c0* p, Unk_23d2148_Handle h, u32 value) {
     Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(p), false, Unk_23d2148_Handle(h.Get()), value);
 }
@@ -52,12 +49,6 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_OwnerOf(const Unk_23d2148
 }
 static inline Unk_239a418_Ref<Unk_23d0eb0> Unk_23d2148_Lock(const Unk_23d2148_Handle& h) {
     return h.Get() != nullptr ? Unk_Lock<Unk_23d0eb0>(h.Get()) : Unk_239a418_Ref<Unk_23d0eb0>();
-}
-static inline bool Unk_23d2148_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
-    for (; type != nullptr; type = type->field_0)
-        if (type == kind)
-            return true;
-    return false;
 }
 template <class T>
 static inline T* Unk_23d2148_Cast(const Unk_23d2148_Handle& h) {
@@ -192,14 +183,6 @@ void Unk_b8ffc0(Unk_23d2148* self, const std::function<void(Unk_23c1a68*, s32)>&
 void Unk_b90270(Unk_23d2148* self, const Unk_23d2148_Handle& h) {
     Unk_b3fc60(self, h);
     Unk_23d2148_SetObjects(self, self->field_88);
-}
-
-// The object as a T, null when it isn't one.
-template <class T>
-static inline T* Unk_23d2148_As(Unk_239a498& object) {
-    if (!Unk_23d2148_IsKind(object.vf_type(), T::Unk_GetType()))
-        return nullptr;
-    return &static_cast<T&>(object);
 }
 
 // The address of a handle made for a call.
@@ -544,5 +527,163 @@ void Unk_b93db0(Unk_23d2148* self) {
         Unk_239a418_Ref<Unk_23d2728> view(Unk_23d2148_As<Unk_23d2728>(*object.Get()));
         view.Get()->vf31(self->field_610,
                          Unk_Lock<Unk_23d0eb0>(self->field_608.Get()).Get()->vf19());
+    }
+}
+
+class Unk_23d2390;
+class Unk_23c1b18;
+struct Unk_New {
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
+};
+void Unk_5d99d0(Unk_239a418* owner, const Unk_239a418_Ref<Unk_23c1b18>& child);
+void Unk_b36ea0(void* self, void* owner, void* object);
+void Unk_b45be0(Unk_239a418* self, const Unk_23d2148_Handle& handle);
+bool Unk_b3cb20(void* self);
+
+static inline void Unk_b8eb80_SetHandle(Unk_23d2148* self, Unk_23d2148_Handle handle) {
+    Unk_b45be0(self, handle);
+}
+static inline void Unk_b8eb80_AddToList(void* list,
+                                        Unk_23d2148_Handle owner,
+                                        Unk_23d2148_Handle object) {
+    Unk_b36ea0(list, &owner, &object);
+}
+static inline void Unk_b8eb80_Assign(Unk_239a418_Ref<Unk_239a418>& to,
+                                     Unk_239a418_Ref<Unk_239a418> from) {
+    std::swap(to.m_ptr, from.m_ptr);
+}
+// Makes a component and hands it to its owner.
+static inline Unk_239a418* Unk_b8eb80_Add(Unk_239a418* owner, Unk_239a418_Allocator* allocator) {
+    Unk_239a418* component =
+        reinterpret_cast<Unk_239a418*>(Unk_New().Create<Unk_23d2390>(allocator));
+    Unk_239a418_Ref<Unk_239a418> held(component);
+    Unk_239a418_Ref<Unk_239a418> child(std::move(held));
+    Unk_5d99d0(owner, reinterpret_cast<const Unk_239a418_Ref<Unk_23c1b18>&>(child));
+    return component;
+}
+
+// Gives the owner's object its component once that is ready, lists the two, and
+// asks the others whether they are. Returns whether there was nothing left to
+// wait for.
+// 0x7100b8eb80
+bool Unk_b8eb80(Unk_23d2148* self, Unk_239a418_Allocator* allocator) {
+    if (self->field_94 != 3) {
+        if (self->field_94 == 5)
+            return true;
+        return false;
+    }
+    if (!Unk_b3cb20(self))
+        return false;
+    {
+        Unk_239a418_Ref<Unk_23c1a68> owner = Unk_23d2148_LockIn<Unk_23c1a68>(self->field_108);
+        Unk_b8eb80_Assign(self->field_110,
+                          Unk_239a418_Ref<Unk_239a418>(Unk_b8eb80_Add(owner.Get(), allocator)));
+    }
+    Unk_b8eb80_AddToList(self->field_a0, self->field_108, std::move(self->field_110.Get()->vf2()));
+    Unk_b8eb80_SetHandle(self, std::move(self->field_110.Get()->vf2()));
+    Unk_b8ee70(self);
+    return true;
+}
+
+void Unk_b7c6a0(void* entry);
+
+// Calls `f` with the entry of each of the sixteen others, and returns it, as
+// std::for_each does.
+template <class F>
+static inline F Unk_b8d160_ForEach(Unk_23d2148* self, F f) {
+    for (int i = 0; i < 16; ++i)
+        f(Unk_b7d410(self->field_270, self->field_2dc[i].id));
+    return f;
+}
+
+namespace {
+// Whether every object an entry has is ready.
+struct Unk_b8d160_Ready {
+    void operator()(void* entry) {
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b7c540(entry);
+        if (object.Get() == nullptr)
+            return;
+        if (!object.Get()->vf10())
+            all = false;
+    }
+    bool all = true;
+};
+
+// Whether every entry's objects have ended; lets go of the ones that have.
+struct Unk_b8d160_Done {
+    void operator()(void* entry) {
+        Unk_239a418_Ref<Unk_b7c4f0_Object> a = Unk_b7c4f0(entry);
+        Unk_239a418_Ref<Unk_b7c4f0_Object> b = Unk_b7c540(entry);
+        bool done = true;
+        if (a.Get() != nullptr)
+            done &= a.Get()->vf14();
+        if (b.Get() != nullptr)
+            done &= b.Get()->vf14();
+        if (done)
+            Unk_b7c6a0(entry);
+        else
+            all = false;
+    }
+    bool all = true;
+};
+}  // namespace
+
+static inline bool Unk_b8d160_AreReady(Unk_23d2148* self) {
+    if (self->field_270 == nullptr)
+        return true;
+    return Unk_b8d160_ForEach(self, Unk_b8d160_Ready()).all;
+}
+static inline bool Unk_b8d160_AreDone(Unk_23d2148* self) {
+    if (self->field_270 == nullptr)
+        return true;
+    return Unk_b8d160_ForEach(self, Unk_b8d160_Done()).all;
+}
+
+// Each frame: updates the sixteen others, then does the step the state is at:
+// starting them, waiting for them, or waiting for them to end and three frames
+// more.
+// 0x7100b8d160
+void Unk_b8d160(Unk_23d2148* self) {
+    if (self->field_270 != nullptr) {
+        Unk_b8d160_ForEach(self, [](void* entry) {
+            Unk_239a418_Ref<Unk_b7c4f0_Object> a = Unk_b7c4f0(entry);
+            Unk_239a418_Ref<Unk_b7c4f0_Object> b = Unk_b7c540(entry);
+            if (a.Get() != nullptr)
+                a.Get()->vf7();
+            if (b.Get() != nullptr)
+                b.Get()->vf7();
+        });
+    }
+    switch (self->field_3a4.state) {
+        case 1:
+            Unk_b92ec0(self, true);
+            break;
+        case 2: {
+            bool waiting = !Unk_b8d160_AreReady(self);
+            bool unknown = self->field_94 != 3 && self->field_94 != 5;
+            if (waiting || unknown)
+                break;
+            self->field_3a4.state = 3;
+            self->field_600 = false;
+            if (self->field_39d)
+                Unk_b934f0(self, true);
+            else if (self->field_39c)
+                Unk_b8ee70(self);
+            break;
+        }
+        case 6:
+            if (self->field_3a4.field_4 == 0) {
+                if (Unk_b8d160_AreDone(self)) {
+                    Unk_b8e8a0(self);
+                    self->field_3a0 = 3;
+                    self->field_3a4.field_4 = 1;
+                }
+            } else if (self->field_3a0 <= 0) {
+                self->field_3a4.state = 0;
+            } else {
+                --self->field_3a0;
+            }
+            break;
     }
 }

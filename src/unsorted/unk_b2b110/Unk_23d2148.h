@@ -72,18 +72,18 @@ public:
     virtual void vf7();
     virtual void vf8(Unk_23d2350* settings);
     virtual void vf9(Unk_23d2350* settings);
-    virtual void vf10();
+    virtual bool vf10();
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual bool vf14();
     virtual void vf15();
     virtual void vf16();
     virtual bool vf17();
     virtual void vf18();
     virtual Unk_23d2148_Handle vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual Unk_23d2148_Handle vf21();
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
@@ -351,7 +351,8 @@ public:
     Unk_23d2148_Entry field_2dc[16];
     bool field_39c;
     bool field_39d;
-    u8 _39e[6];
+    u8 _39e[2];
+    s32 field_3a0;
     Unk_3a4 field_3a4;
     u8 _3ac[4];
     Unk_23d2148_Owned<Unk_23d2350> field_3b0[16];
@@ -384,3 +385,23 @@ void Unk_b948f0(Unk_23d2148* self,
                 Unk_23d2148_Owned<Unk_23d2350>* out,
                 void* entry,
                 const Unk_23d2350_Setup* setup);
+
+// Whether the handle has an object that is still there.
+static inline bool Unk_23d2148_IsAlive(const Unk_23d2148_Handle& h) {
+    return h.Get() != nullptr && h.Get()->field_54.load(std::memory_order_acquire) != 0;
+}
+// Whether the type is that kind, or derives from it.
+static inline bool Unk_23d2148_IsKind(const Unk_239a418_Type* type, const Unk_239a418_Type* kind) {
+    for (; type != nullptr; type = type->field_0)
+        if (type == kind)
+            return true;
+    return false;
+}
+
+// The object as a T, null when it isn't one.
+template <class T>
+static inline T* Unk_23d2148_As(Unk_239a498& object) {
+    if (!Unk_23d2148_IsKind(object.vf_type(), T::Unk_GetType()))
+        return nullptr;
+    return &static_cast<T&>(object);
+}
