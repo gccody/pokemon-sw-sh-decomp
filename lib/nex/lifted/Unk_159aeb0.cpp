@@ -57,7 +57,7 @@ inline T* Unk_GetInstance() {
 }
 
 // 0x710159aeb0
-bool Unk_159aeb0(void* a0, void* a1) {
+bool Unk_159aeb0(void* a0, nn::nex::ProtocolCallContext* a1) {
     if (a1 == nullptr) {
         return false;
     }
@@ -65,6 +65,6 @@ bool Unk_159aeb0(void* a0, void* a1) {
     if (r0 != nullptr) {
         return Unk_1648040(r0, a1);
     }
-    Unk_15c9360(static_cast<nn::nex::ProtocolCallContext*>(a1), Unk_15bbc10(0x80010004));
+    Unk_15c9360(a1, Unk_15bbc10(0x80010004));
     return true;
 }
