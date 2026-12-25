@@ -19,25 +19,22 @@ void Unk_938d00_call(void* self, u64 value) {
     Unk_938ab0(self, value, 0, 0);
 }
 
-void Unk_9394d0(void*, u64, u32, u32);
+struct Unk_939230_Self;
+void Unk_9394d0(Unk_939230_Self* self, void* text, bool on, u32 mode);
 
 // 0x7100939600
 void Unk_939600_call(void* self, u64 value, bool arg2) {
-    Unk_9394d0(self, value, arg2, 1);
+    Unk_9394d0(reinterpret_cast<Unk_939230_Self*>(self), reinterpret_cast<void*>(value), arg2, 1);
 }
-
-void Unk_9394d0(void*, u64, u32, u32);
 
 // 0x7100939610
 void Unk_939610_call(void* self, u64 value, bool arg2) {
-    Unk_9394d0(self, value, arg2, 2);
+    Unk_9394d0(reinterpret_cast<Unk_939230_Self*>(self), reinterpret_cast<void*>(value), arg2, 2);
 }
-
-void Unk_9394d0(void*, u64, u32, u32);
 
 // 0x7100939620
 void Unk_939620_call(void* self, u64 value, bool arg2) {
-    Unk_9394d0(self, value, arg2, 3);
+    Unk_9394d0(reinterpret_cast<Unk_939230_Self*>(self), reinterpret_cast<void*>(value), arg2, 3);
 }
 
 struct Unk_939650 {

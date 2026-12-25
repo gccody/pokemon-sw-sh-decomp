@@ -22,3 +22,35 @@ void Unk_23c6f30::vf7() {
     UNK_CHECK(field_78 != nullptr);
     field_80 = 0;
 }
+
+// 0x7100a82ae0
+u32 Unk_23c6f30::vf8() {
+    if (!field_78->Unk_aa9ba0(&field_80))
+        return 0;
+    Unk_23c63c8* app = Unk_BoxApp(this);
+    Unk_a77610(app, field_78->Unk_aab510());
+    app->Unk_SetField64(4);
+    u32 mode = field_78->Unk_CallAa3130();
+    field_78->Unk_CallAa3140();
+    switch (mode) {
+        case 0:
+            app->Unk_SetField64(4);
+            break;
+        case 19:
+            field_78->Unk_aa4680(20, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 20:
+            field_78->Unk_aa4680(6, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 21:
+            field_78->Unk_aa4680(11, 0);
+            app->Unk_SetField64(10);
+            break;
+        default:
+            app->Unk_SetField64(4);
+            break;
+    }
+    return 1;
+}

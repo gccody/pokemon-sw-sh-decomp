@@ -106,7 +106,7 @@ void Unk_a93c70(void*, u32, bool);
 void Unk_13547b0(void*, u32);
 void Unk_14e6550(u64, void*, bool, bool);
 u32 Unk_aaf5d0(u32, u32, u32);
-u64 Unk_ab18f0(void*, bool);
+void Unk_ab18f0(void*, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -126,7 +126,7 @@ inline s32 Unk_a9f540_IndexAt(const Unk_a9f540_Local38& cell) {
 }
 
 // 0x7100a9f540
-u64 Unk_a9f540(void* a0) {
+void Unk_a9f540(void* a0) {
     Unk_a9f540_Self* self = static_cast<Unk_a9f540_Self*>(a0);
     void* p0 = self->field_5f0;
     Unk_ab1ad0_Result* r0 = Unk_ab1ad0_get(static_cast<const Unk_ab1ad0*>(p0));
@@ -179,7 +179,6 @@ u64 Unk_a9f540(void* a0) {
                     Unk_e840a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "poke_panel")),
                 &l0, true, false);
     self->field_624 = Unk_a9f540_IndexAt(l0);
-    u64 result = Unk_ab18f0(self->field_5f0, false);
+    Unk_ab18f0(self->field_5f0, false);
     self->field_608 = 6;
-    return result;
 }

@@ -42,6 +42,7 @@ public:
     void Unk_137ca10(s32 index, const u64& key, bool value);
     bool Unk_137cb30(s32 index, u32 bit);
     void Unk_137cb80(s32 index, u32 bit, bool value);
+    void Unk_137cbd0(s32 index, const u64& key, bool value);
 
     void Unk_Reset() {
         std::memset(field_68.field_0, 0, sizeof(field_68.field_0));
