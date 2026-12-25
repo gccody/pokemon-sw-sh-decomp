@@ -29,16 +29,6 @@ struct Unk_1130090_Self {
     u64 field_220;
 };
 PKMN_OFFSET_ASSERT(Unk_1130090_Self, field_220, 0x220);
-struct Unk_1130810_Self_0 {
-    u64 _0[0x44];
-    u64 field_220;
-};
-PKMN_OFFSET_ASSERT(Unk_1130810_Self_0, field_220, 0x220);
-struct Unk_1130860_Self_0 {
-    u64 _0[0x44];
-    u64 field_220;
-};
-PKMN_OFFSET_ASSERT(Unk_1130860_Self_0, field_220, 0x220);
 struct Unk_1131da0_Self_8;
 struct Unk_1131da0_Self_28;
 struct Unk_1131da0_Self_48;
@@ -182,18 +172,6 @@ void Unk_12faeb0(void*, u32, void*);
 bool Unk_1130090(void* a0) {
     Unk_1130090_Self* self = static_cast<Unk_1130090_Self*>(a0);
     return __atomic_load_n(&self->field_220, __ATOMIC_ACQUIRE) == 0;
-}
-
-// 0x7101130810
-void Unk_1130810(void* a0) {
-    Unk_1130810_Self_0** self = static_cast<Unk_1130810_Self_0**>(a0);
-    __atomic_fetch_sub(&(*self)->field_220, 1, __ATOMIC_ACQ_REL);
-}
-
-// 0x7101130860
-void Unk_1130860(void* a0) {
-    Unk_1130860_Self_0** self = static_cast<Unk_1130860_Self_0**>(a0);
-    __atomic_fetch_sub(&(*self)->field_220, 1, __ATOMIC_ACQ_REL);
 }
 
 // 0x710113af20

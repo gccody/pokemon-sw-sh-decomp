@@ -81,30 +81,34 @@ public:
     using Dispose = void (*)(void* storage);
     using Copy = void (*)(const void* from, void* to);
 
+    struct Ops {
+        Dispose field_0;
+        Copy field_8;
+        Copy field_10;
+    };
+
     template <class F, class I, class D, class C, class M>
     Unk_b16c90_Callable(const F& function, I invoke, D dispose, C copy, M move)
-        : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {
+        : field_0(nullptr), m_ops() {
         ::new (static_cast<void*>(field_20)) F(function);
         field_0 = reinterpret_cast<Invoke>(invoke);
-        field_8 = reinterpret_cast<Dispose>(dispose);
-        field_10 = reinterpret_cast<Copy>(copy);
-        field_18 = reinterpret_cast<Copy>(move);
+        m_ops.field_0 = reinterpret_cast<Dispose>(dispose);
+        m_ops.field_8 = reinterpret_cast<Copy>(copy);
+        m_ops.field_10 = reinterpret_cast<Copy>(move);
     }
 
     ~Unk_b16c90_Callable() {
-        if (Dispose dispose = field_8) {
-            field_18 = nullptr;
-            field_10 = nullptr;
-            field_8 = nullptr;
+        if (Dispose dispose = m_ops.field_0) {
+            m_ops.field_10 = nullptr;
+            m_ops.field_8 = nullptr;
+            m_ops.field_0 = nullptr;
             field_0 = nullptr;
             dispose(field_20);
         }
     }
 
     Invoke field_0;
-    Dispose field_8;
-    Copy field_10;
-    Copy field_18;
+    Ops m_ops;
     alignas(16) u8 field_20[0x60];
 };
 static_assert(sizeof(Unk_b16c90_Callable<void()>) == 0x80, "Unk_b16c90_Callable");
