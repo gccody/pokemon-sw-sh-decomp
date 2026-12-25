@@ -25,20 +25,20 @@ struct Unk_14e6d90_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_14e6d90_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_14e6d90_Arg1, field_4, 0x4);
-void Unk_14f45e0(void*, u32, u64);
+void Unk_14f45e0(void*, u32, bool);
 
 // 0x71014e6d90
-void Unk_14e6d90(u64 a0, const Unk_14e62c0_Cell& a1, u32 a2) {
+void Unk_14e6d90(u64 a0, const Unk_14e62c0_Cell& a1, bool a2) {
     Unk_14e6d90_Self_408* p0 = reinterpret_cast<Unk_14e6d90_Self*>(a0)->field_408;
     u32 v0 = p0->field_1c;
     u32 v1 = reinterpret_cast<Unk_14e6d90_Arg1*>(const_cast<Unk_14e62c0_Cell*>(&a1))->field_0;
     if (v0 != 0) {
         u32 v2 = p0->field_10;
         u32 v3 = reinterpret_cast<Unk_14e6d90_Arg1*>(const_cast<Unk_14e62c0_Cell*>(&a1))->field_4;
-        Unk_14f45e0(p0, v3 + v2 * v1, static_cast<u64>(a2 & 1));
+        Unk_14f45e0(p0, v3 + v2 * v1, a2);
         return;
     }
     u32 v4 = reinterpret_cast<Unk_14e6d90_Arg1*>(const_cast<Unk_14e62c0_Cell*>(&a1))->field_4;
     u32 v5 = p0->field_c;
-    Unk_14f45e0(p0, v1 + v5 * v4, static_cast<u64>(a2 & 1));
+    Unk_14f45e0(p0, v1 + v5 * v4, a2);
 }

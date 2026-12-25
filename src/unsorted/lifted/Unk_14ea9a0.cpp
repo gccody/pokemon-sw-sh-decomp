@@ -2530,11 +2530,11 @@ Unk_14f3e80_S0* Unk_14f3e80(void* a0) {
 }
 
 // 0x71014f45e0
-void Unk_14f45e0(void* a0, u32 a1, u64 a2) {
+void Unk_14f45e0(void* a0, u32 a1, bool a2) {
     Unk_14f45e0_Self* self = static_cast<Unk_14f45e0_Self*>(a0);
     Unk_14f45e0_S0* p0 =
         &static_cast<Unk_14f45e0_S0*>(reinterpret_cast<void*>(self->field_40->field_40))[a1];
-    p0->field_8 = p0->field_8 & -2 | a2 & 1;
+    p0->field_8 = p0->field_8 & -2 | a2;
 }
 
 // 0x71014f4600

@@ -65,6 +65,29 @@ struct Unk_1446d20_Picture {
     u8 _0[0x3e0];
 };
 
+// The map and the cursor (Unk_1443210.cpp).
+struct Unk_1446d20_Scroll {
+    // Stops, and tells who asked.
+    void Unk_Stop() {
+        field_270 = 0;
+        field_64 = 0;
+        if (field_f0)
+            field_f0(field_110);
+    }
+
+    u8 _0[0x64];
+    u16 field_64;
+    u8 _66[0xf0 - 0x66];
+    void (*field_f0)(void*);
+    u8 _f8[0x18];
+    u8 field_110[0x160];
+    u32 field_270;
+};
+PKMN_OFFSET_ASSERT(Unk_1446d20_Scroll, field_64, 0x64);
+PKMN_OFFSET_ASSERT(Unk_1446d20_Scroll, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_1446d20_Scroll, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_1446d20_Scroll, field_270, 0x270);
+
 struct Unk_1446d20_View {
     Unk_1446d20_Item& Unk_At(u32 index) { return field_888[index]; }
     Unk_14aad40_Result* Unk_Find(u64 key) { return Unk_14aad40(field_2b0, key); }
@@ -81,10 +104,14 @@ struct Unk_1446d20_View {
     u8 _2b8[0x4c8 - 0x2b8];
     Unk_1446d20_Picture* field_4c8;  // the four Pokemon's
     u8 _4d0[0x5d0 - 0x4d0];
-    u8 field_5d0[0x880 - 0x5d0];  // the map and the cursor (Unk_1443210.cpp)
-    u16 field_880;                // the place that's shown
+    Unk_1446d20_Scroll field_5d0;
+    u8 _848[0x880 - 0x848];
+    u16 field_880;  // the place that's shown
     Unk_1446d20_Item field_888[60];
+    u8 _24a8[0x31b8 - 0x24a8];
+    s8 field_31b8;  // the place that's chosen, or -1
 };
+PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_31b8, 0x31b8);
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_4c8, 0x4c8);
 PKMN_OFFSET_ASSERT(Unk_1446d20_View, field_880, 0x880);
@@ -132,7 +159,7 @@ void Unk_14462a0(Unk_1446d20_View* self, bool side) {
             break;
         if (key != place.field_0)
             continue;
-        Unk_ShowAround(self->field_5d0,
+        Unk_ShowAround(&self->field_5d0,
                        reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418>&>(self->field_2b0),
                        self->field_888[i].field_70, side);
         self->field_880 = i;
@@ -238,3 +265,29 @@ template std::ptrdiff_t std::uniform_int_distribution<std::ptrdiff_t>::operator(
 // 0x7101449cf0
 template std::uint64_t std::__independent_bits_engine<std::mt19937, std::uint64_t>::__eval(
     std::true_type);
+
+// Shows the map at the place with the name's hash.
+static inline void Unk_ShowPlace(Unk_1446d20_View* self, u64 key, bool side) {
+    for (u32 i = 0; i < 60; ++i) {
+        if (self->field_888[i].field_0 == key) {
+            Unk_ShowAround(&self->field_5d0,
+                           reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418>&>(self->field_2b0),
+                           self->field_888[i].field_70, side);
+            self->field_5d0.Unk_Stop();
+            return;
+        }
+    }
+}
+
+// 0x7101448ba0
+void Unk_1448ba0(void* a0, u64 a1, bool a2) {
+    Unk_ShowPlace(static_cast<Unk_1446d20_View*>(a0), a1, a2);
+}
+
+// 0x7101449180
+void Unk_1449180(void* a0) {
+    Unk_1446d20_View* self = static_cast<Unk_1446d20_View*>(a0);
+    if (self->field_31b8 < 0)
+        return;
+    Unk_ShowPlace(self, self->field_888[self->field_31b8].field_0, false);
+}

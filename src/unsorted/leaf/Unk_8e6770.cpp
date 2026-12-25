@@ -297,15 +297,15 @@ void Unk_8ead00_call(const Unk_8ead00* self) {
 }
 
 u32 Unk_8ebc70();
-void Unk_900780(u64, u32);
+bool Unk_900780(u64 a0, bool a1);
 
 u32 Unk_8ebc70();
 
 u32 Unk_8ebc70();
-void Unk_900780(u64, u32);
+bool Unk_900780(u64 a0, bool a1);
 
 u32 Unk_8ebc70();
-void Unk_900780(u64, u32);
+bool Unk_900780(u64 a0, bool a1);
 
 struct Unk_8eb1e0 {
     u8 _0[0x20];

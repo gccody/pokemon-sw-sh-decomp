@@ -73,7 +73,7 @@ void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_12edfc0(void*, u16);
 void Unk_14e1a30(u64, bool);
 void Unk_14e1a00(void*, bool);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 void Unk_1500c40(u64);
 extern u8 Unk_242e838;
 
