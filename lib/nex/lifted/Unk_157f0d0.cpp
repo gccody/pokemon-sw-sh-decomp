@@ -2,8 +2,9 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <vector>
+#include <nn/nex/MemAllocator.h>
 #include <new>
-#include "../Unk_10fb680.h"
 
 namespace nn { namespace nex { struct String; } }
 struct Unk_244b758_0 {
@@ -342,7 +343,7 @@ bool Unk_244b758::vf16(void* a0, u64 a1) {
             field_29c = 1;
             return false;
         }
-        Unk_10fb680_Insert(&field_280, p8, a0, static_cast<u8*>(a0) + a1);
+        reinterpret_cast<std::vector<u8, nn::nex::MemAllocator<u8>>*>(&field_280)->insert(reinterpret_cast<std::vector<u8, nn::nex::MemAllocator<u8>>*>(&field_280)->end(), static_cast<const u8*>(a0), static_cast<const u8*>(a0) + a1);
         return true;
     }
     Unk_15bbc10 l0(0x80010004);
