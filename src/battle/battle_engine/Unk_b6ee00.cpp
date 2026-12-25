@@ -68,13 +68,21 @@ PKMN_OFFSET_ASSERT(Unk_23d1660, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23d1660, field_a0, 0xa0);
 PKMN_SIZE_ASSERT(Unk_23d1660, 0xb0);
 
-// A weak reference with two fields before it (vtable 0x71023d0a68).
-class Unk_23d0a58 {
+// What Unk_23d0a58 is made on: two fields. That they're a base's shows in the
+// order of the stores of 0x7100b6ef40 only.
+class Unk_23d0a58_Base {
 public:
-    virtual ~Unk_23d0a58();
+    virtual ~Unk_23d0a58_Base() {}
 
     u64 field_8 = 0;
     u64 field_10 = 0;
+};
+
+// A weak reference with two fields before it (vtable 0x71023d0a68).
+class Unk_23d0a58 : public Unk_23d0a58_Base {
+public:
+    ~Unk_23d0a58() override;
+
     Unk_239a418_Ref<Unk_239a418_Handle> field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_23d0a58, field_18, 0x18);
@@ -125,9 +133,6 @@ public:
 template Unk_23d1660* Unk_New::Create<Unk_23d1660>(Unk_239a418_Allocator*);
 
 // 0x7100b6ef40
-// NON_MATCHING: the constructors' stores after the second TLS call are
-// scheduled and paired differently (the original pairs +0x70 with +0x78 and
-// stores +0x68 alone; here +0x68 pairs with +0x70 and +0x78 goes first).
 template Unk_23d09f0* Unk_New::Create<Unk_23d09f0>(Unk_239a418_Allocator*);
 
 // 0x7100b6f0e0, 0x7100b6f160 (D0), thunks 0x7100b6f1e0/0x7100b6f260 (+0x48)
