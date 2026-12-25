@@ -20,21 +20,21 @@ struct Unk_17e9010_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_1044420_Self_8;
-struct Unk_76f440 {
-    Unk_76f440(Unk_239a418_Allocator*);
+struct Unk_23a7aa8 {
+    Unk_23a7aa8(Unk_239a418_Allocator*);
     u64 _0[0x1];
     Unk_1044420_Self_8* field_8;
-    Unk_76f440* field_10;
+    Unk_23a7aa8* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_76f440, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_48, 0x48);
 struct Unk_1044420_Self_70_48 {
     virtual void vf0();
     virtual void vf1();
@@ -46,7 +46,7 @@ struct Unk_1044420_Self {
     u64 _0[0x1];
     Unk_1044420_Self_8* field_8;
     u8 _10[0x60];
-    Unk_76f440* field_70;
+    Unk_23a7aa8* field_70;
     Unk_240add0* field_78;
     Unk_1044420_Self_8* field_80;
     u64 field_88;
@@ -73,7 +73,7 @@ struct Unk_240add0 {
 struct Unk_1044420_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_76f440* vf2(u64, u64);
+    virtual Unk_23a7aa8* vf2(u64, u64);
     virtual void vf3(void*, u64, u64);
     virtual void vf4();
     virtual void vf5();
@@ -239,10 +239,10 @@ u64 Unk_1044420(void* a0, void* a1, void* a2) {
     Unk_1044420_Self_8* p0;
     Unk_17e9010_Result* r0;
     u64 v0;
-    Unk_76f440* r1;
-    Unk_76f440* p1;
+    Unk_23a7aa8* r1;
+    Unk_23a7aa8* p1;
     Unk_1044420_Self_8* p2;
-    Unk_76f440* r2;
+    Unk_23a7aa8* r2;
     Unk_17e9010_Result* r3;
     u64 v1;
     Unk_240add0* r4;
@@ -281,7 +281,7 @@ label2:;
         p0->vf23();
     }
 label4:;
-    new (r1) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(p0));
+    new (r1) Unk_23a7aa8(reinterpret_cast<Unk_239a418_Allocator*>(p0));
     r1->field_8 = p0;
     r1->field_10 = r1;
     r1->field_18 = 0xb8;

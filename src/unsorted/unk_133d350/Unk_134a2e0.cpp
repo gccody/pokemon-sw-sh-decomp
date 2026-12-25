@@ -2,7 +2,7 @@
 // Unk_2431a38 (vtable 0x7102431a48), a class of the block store
 // (src/unsorted/Unk_2431de8.h) whose block is two entries of two slots each.
 // A slot holds what 0x710076f7f0 writes of one of game/unk_761f70's objects
-// (Unk_76f440), and what that object's slot 5 reads back. vf7 is its key
+// (Unk_23a7aa8), and what that object's slot 5 reads back. vf7 is its key
 // function: its vtables, destructors and thunks are emitted here. Placeholder
 // names: rename once the class is known.
 #include <cstring>
@@ -22,9 +22,9 @@
 // 3, as Unk_239a418_Handle's are (src/gflib3/Unk_239a418.h).
 // src/unsorted/Unk_1373180.h declares it on Unk_239a418, which has the same
 // reference calls but its own slot 5.
-class Unk_76f440 : public Unk_239a4c0_Base, public Unk_239a458 {
+class Unk_23a7aa8 : public Unk_239a4c0_Base, public Unk_239a458 {
 public:
-    Unk_76f440(Unk_239a418_Allocator* allocator, u32 arg1, u32 arg2, void* arg3);
+    Unk_23a7aa8(Unk_239a418_Allocator* allocator, u32 arg1, u32 arg2, void* arg3);
 
     using Unk_239a458::vf5;
     // Reads `slot` (vtable 0x71023a7ab8 slot 5, 0x710076f800).
@@ -32,16 +32,16 @@ public:
 
     u8 _50[0x68];
 };
-PKMN_SIZE_ASSERT(Unk_76f440, 0xb8);
+PKMN_SIZE_ASSERT(Unk_23a7aa8, 0xb8);
 
 struct Unk_7871c0_Arg;
 
 // 0x71007871c0 (game/unk_761f70): an object made of `first` and `second`.
-Unk_239a418_Ref<Unk_76f440> Unk_7871c0(Unk_239a418_Allocator* allocator,
-                                       Unk_239a418_Allocator* allocator2,
-                                       Unk_76f440* first,
-                                       Unk_76f440* second,
-                                       const Unk_7871c0_Arg& arg);
+Unk_239a418_Ref<Unk_23a7aa8> Unk_7871c0(Unk_239a418_Allocator* allocator,
+                                        Unk_239a418_Allocator* allocator2,
+                                        Unk_23a7aa8* first,
+                                        Unk_23a7aa8* second,
+                                        const Unk_7871c0_Arg& arg);
 
 // 0x710076f7f0 (game/unk_761f70): writes `self` into `slot`.
 void Unk_76f7f0(void* self, void* slot);
@@ -190,7 +190,7 @@ public:
     void vf8() override;
     void vf9() override;
 
-    Unk_239a418_Ref<Unk_76f440> Unk_134a700(Unk_239a418_Allocator* allocator, u32 index, u32 slot);
+    Unk_239a418_Ref<Unk_23a7aa8> Unk_134a700(Unk_239a418_Allocator* allocator, u32 index, u32 slot);
     u8 Unk_134a6d0(u32 index);
     bool Unk_134a830(u32 index, void* object);
     void Unk_134a8f0(u32 index, u32 slot);
@@ -199,7 +199,7 @@ public:
     bool Unk_134aa40(u32 index);
     void Unk_134aa70(Unk_239a418_Allocator* allocator);
     u32 Unk_134ad20(Unk_239a418_Allocator* allocator, u32 index);
-    Unk_239a418_Ref<Unk_76f440> Unk_134ae00(Unk_239a418_Allocator* allocator, u32 index);
+    Unk_239a418_Ref<Unk_23a7aa8> Unk_134ae00(Unk_239a418_Allocator* allocator, u32 index);
     void Unk_134b0b0(u32 index);
 
     Unk_134a4a0_T field_60;
@@ -222,8 +222,8 @@ Unk_2431a38::Unk_2431a38() : field_60() {}
 // block.
 void Unk_2431a38::vf7() {
     Unk_239a418_Allocator* allocator = field_8;
-    Unk_239a418_Ref<Unk_76f440> object(
-        Unk_New().Create<Unk_76f440>(allocator, allocator, 0, 0, nullptr));
+    Unk_239a418_Ref<Unk_23a7aa8> object(
+        Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0, 0, nullptr));
     for (Unk_134a4a0_Entry& entry : field_60.field_0) {
         for (Unk_134a4a0_Slot& slot : entry.field_0) {
             Unk_76f7f0(object.m_ptr, slot.field_1);
@@ -268,13 +268,13 @@ u8 Unk_2431a38::Unk_134a6d0(u32 index) {
 // store moves before vf5, which becomes a tail call); only `return
 // std::move(object)` there gives the original's code, with its compare as
 // `cmp #1; b.hi`.
-Unk_239a418_Ref<Unk_76f440> Unk_2431a38::Unk_134a700(Unk_239a418_Allocator* allocator,
-                                                     u32 index,
-                                                     u32 slot) {
+Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134a700(Unk_239a418_Allocator* allocator,
+                                                      u32 index,
+                                                      u32 slot) {
     if (index > 1 || slot > 1)
-        return Unk_239a418_Ref<Unk_76f440>();
-    Unk_239a418_Ref<Unk_76f440> object(
-        Unk_New().Create<Unk_76f440>(allocator, allocator, 0, 0, nullptr));
+        return Unk_239a418_Ref<Unk_23a7aa8>();
+    Unk_239a418_Ref<Unk_23a7aa8> object(
+        Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0, 0, nullptr));
     object.m_ptr->vf5(field_60.field_0[index].field_0[slot].field_1);
     return object;
 }
@@ -311,7 +311,7 @@ void Unk_2431a38::Unk_134a8f0(u32 index, u32 slot) {
 // 0x710134a960
 u32 Unk_2431a38::Unk_134a960(Unk_239a418_Allocator* allocator, u32 index, u32 slot) {
     if (index < 2 && slot < 2) {
-        Unk_239a418_Ref<Unk_76f440> object = Unk_134a700(allocator, index, slot);
+        Unk_239a418_Ref<Unk_23a7aa8> object = Unk_134a700(allocator, index, slot);
         return Unk_762930_call(reinterpret_cast<const Unk_762930*>(object.m_ptr));
     }
     return 0;
@@ -320,7 +320,7 @@ u32 Unk_2431a38::Unk_134a960(Unk_239a418_Allocator* allocator, u32 index, u32 sl
 // 0x710134a9d0
 u16 Unk_2431a38::Unk_134a9d0(Unk_239a418_Allocator* allocator, u32 index, u32 slot) {
     if (index < 2 && slot < 2) {
-        Unk_239a418_Ref<Unk_76f440> object = Unk_134a700(allocator, index, slot);
+        Unk_239a418_Ref<Unk_23a7aa8> object = Unk_134a700(allocator, index, slot);
         return Unk_762940_call(reinterpret_cast<const Unk_762940*>(object.m_ptr));
     }
     return 0;
@@ -337,8 +337,8 @@ bool Unk_2431a38::Unk_134aa40(u32 index) {
 u32 Unk_2431a38::Unk_134ad20(Unk_239a418_Allocator* allocator, u32 index) {
     if (Unk_134a6d0(index) < 2)
         return true;
-    Unk_239a418_Ref<Unk_76f440> first = Unk_134a700(allocator, index, 0);
-    Unk_239a418_Ref<Unk_76f440> second = Unk_134a700(allocator, index, 1);
+    Unk_239a418_Ref<Unk_23a7aa8> first = Unk_134a700(allocator, index, 0);
+    Unk_239a418_Ref<Unk_23a7aa8> second = Unk_134a700(allocator, index, 1);
     return Unk_767c40(first.m_ptr, second.m_ptr);
 }
 
@@ -360,8 +360,8 @@ void Unk_2431a38::Unk_134aa70(Unk_239a418_Allocator* allocator) {
                 entry.field_2a0 = 1;
                 entry.field_298 = Unk_ead110();
             }
-            Unk_239a418_Ref<Unk_76f440> first = Unk_134a700(allocator, i, 0);
-            Unk_239a418_Ref<Unk_76f440> second = Unk_134a700(allocator, i, 1);
+            Unk_239a418_Ref<Unk_23a7aa8> first = Unk_134a700(allocator, i, 0);
+            Unk_239a418_Ref<Unk_23a7aa8> second = Unk_134a700(allocator, i, 1);
             Unk_765f10(first.m_ptr, second.m_ptr);
             Unk_765f10(second.m_ptr, first.m_ptr);
             Unk_76f7f0(first.m_ptr, entry.field_0[0].field_1);
@@ -372,11 +372,11 @@ void Unk_2431a38::Unk_134aa70(Unk_239a418_Allocator* allocator) {
 
 // 0x710134ae00: the object the entry's two slots make, once its flag is set
 // (clearing it).
-Unk_239a418_Ref<Unk_76f440> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* allocator, u32 index) {
+Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* allocator, u32 index) {
     if (index >= 2)
-        return Unk_239a418_Ref<Unk_76f440>();
+        return Unk_239a418_Ref<Unk_23a7aa8>();
     if (!field_60.field_0[index].field_2a0)
-        return Unk_239a418_Ref<Unk_76f440>();
+        return Unk_239a418_Ref<Unk_23a7aa8>();
     field_60.field_0[index].field_2a0 = 0;
     Unk_239a418_Ref<Unk_239a418> owner_1d8 = Unk_24ba4e0->field_1d8;
     Unk_239a418_Ref<Unk_239a418> owner_208 = Unk_24ba4e0->field_208;
@@ -392,8 +392,8 @@ Unk_239a418_Ref<Unk_76f440> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* allo
         static_cast<u8>(
             Unk_137baf0_getField190(reinterpret_cast<const Unk_137baf0*>(owner_208.m_ptr))),
     };
-    Unk_239a418_Ref<Unk_76f440> first = Unk_134a700(allocator, index, 0);
-    Unk_239a418_Ref<Unk_76f440> second = Unk_134a700(allocator, index, 1);
+    Unk_239a418_Ref<Unk_23a7aa8> first = Unk_134a700(allocator, index, 0);
+    Unk_239a418_Ref<Unk_23a7aa8> second = Unk_134a700(allocator, index, 1);
     return Unk_7871c0(allocator, allocator, first.m_ptr, second.m_ptr, arg);
 }
 

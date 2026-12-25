@@ -5,6 +5,7 @@
 #include <string.h>
 #include <types.h>
 #include <new>
+#include <vector>
 
 struct Unk_892380;
 template <typename>
@@ -116,9 +117,17 @@ PKMN_OFFSET_ASSERT(Unk_23b7e40, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_23b7e40, field_104, 0x104);
 struct Unk_23b7ea8 {
     Unk_23b7ea8();
-    Unk_23b7ea8(void*);
+    Unk_23b7ea8(const Unk_23b7ea8&);
     ~Unk_23b7ea8();
     u64 _0[0x4e5];
+};
+template <class T>
+struct Unk_683020_Allocator;
+template <>
+class std::vector<Unk_23b7ea8, Unk_683020_Allocator<Unk_23b7ea8>> {
+public:
+    template <class U>
+    void __push_back_slow_path(U&&);
 };
 struct Unk_17e9010_Result {
     u64 _0[0x10];
@@ -131,7 +140,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_8920d0(void*, void*);
 void Unk_892380_set(Unk_892380*);
 struct Unk_2771620_Scope {
     struct Stack {
@@ -189,11 +197,13 @@ Unk_23b7e40::Unk_23b7e40(u64 a0, u32 a1) : Unk_236d378() {
             if (p0 < field_b0) {
                 {
                     Unk_2771620_Scope s0(reinterpret_cast<void*>(field_c0));
-                    new (p0) Unk_23b7ea8(&l0);
+                    new (p0) Unk_23b7ea8(l0);
                 }
                 ++field_a8;
             } else {
-                Unk_8920d0(&field_a0, &l0);
+                reinterpret_cast<std::vector<Unk_23b7ea8, Unk_683020_Allocator<Unk_23b7ea8>>*>(
+                    &field_a0)
+                    ->__push_back_slow_path<const Unk_23b7ea8&>(l0);
             }
         }
         field_104 = 0;

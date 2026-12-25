@@ -11,7 +11,7 @@ struct Unk_762940;
 struct Unk_762d40;
 struct Unk_762d50;
 struct Unk_763dc0;
-struct Unk_76f440;
+struct Unk_23a7aa8;
 struct Unk_7863b0_Accessor;
 struct Unk_7871c0_Arg;
 struct Unk_7842b0_Self {
@@ -524,8 +524,8 @@ void Unk_7863b0(Unk_7863b0_Accessor* a0, u32 a1) {
 // 0x71007871c0
 Unk_7871c0_Return Unk_7871c0(Unk_239a418_Allocator* a0,
                              Unk_239a418_Allocator* a1,
-                             Unk_76f440* a2,
-                             Unk_76f440* a3,
+                             Unk_23a7aa8* a2,
+                             Unk_23a7aa8* a3,
                              const Unk_7871c0_Arg& a4) {
     Unk_7871c0_Self* self = reinterpret_cast<Unk_7871c0_Self*>(a0);
     Unk_7871c0_Return result;

@@ -3,22 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_23b7ea8;
 struct Unk_23b7ee8;
 struct Unk_8a6bc0;
-struct Unk_892430_Self {
-    u8 _0[0x8];
-    u16 field_8;
-    u16 field_a;
-    u16 field_c;
-    u16 field_e;
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_892430_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_892430_Self, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_892430_Self, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_892430_Self, field_e, 0xe);
-PKMN_OFFSET_ASSERT(Unk_892430_Self, field_10, 0x10);
 struct Unk_8925d0_Self {};
 struct Unk_8925d0_Arg1 {
     u64 field_0;
@@ -376,16 +362,6 @@ void Unk_8a6f70(void*);
 extern u32 Unk_27d1040;
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_8a6bc0_check(const Unk_8a6bc0*);
-
-// 0x7100892430
-void Unk_892430(Unk_23b7ea8* a0, u16 a1, u8 a2, u8 a3, const void* a4, u32 a5) {
-    Unk_892430_Self* self = reinterpret_cast<Unk_892430_Self*>(a0);
-    self->field_e = a2;
-    self->field_8 = a1;
-    self->field_c = a5;
-    self->field_a = a3;
-    memcpy(self->field_10, a4, static_cast<u64>(a5));
-}
 
 // 0x71008925d0
 void Unk_8925d0(void* a0, void* a1) {

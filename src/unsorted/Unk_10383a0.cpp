@@ -144,7 +144,7 @@ struct Unk_10383a0_Self_18_48 {
 struct Unk_10383a0_Self_20;
 struct Unk_239aab0;
 struct Unk_10383a0_Self_30;
-struct Unk_76f440;
+struct Unk_23a7aa8;
 struct Unk_10383a0_Self {
     u64 _0[0x1];
     u8 field_8[0x8];
@@ -155,7 +155,7 @@ struct Unk_10383a0_Self {
     Unk_10383a0_Self_30* field_30;
     Unk_10383a0_Self_30* field_38;
     u8 _40[0x158];
-    Unk_76f440* field_198;
+    Unk_23a7aa8* field_198;
     u64 field_1a0;
 };
 PKMN_OFFSET_ASSERT(Unk_10383a0_Self, field_8, 0x8);
@@ -177,21 +177,21 @@ struct Unk_239aab0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_239aab0, field_48, 0x48);
-struct Unk_76f440 {
-    Unk_76f440(Unk_239a418_Allocator*, u32, u32, void*);
+struct Unk_23a7aa8 {
+    Unk_23a7aa8(Unk_239a418_Allocator*, u32, u32, void*);
     u64 _0[0x1];
     Unk_10383a0_Self_10* field_8;
-    Unk_76f440* field_10;
+    Unk_23a7aa8* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_76f440, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_48, 0x48);
 struct Unk_10383a0_Self_198_48 {
     virtual void vf0();
     virtual void vf1();
@@ -315,15 +315,15 @@ bool Unk_10383a0(void* a0) {
         Unk_Assign(self->field_28, Unk_239a418_Ref<Unk_239aab0>(Unk_New().Create<Unk_239aab0>(
                                        reinterpret_cast<Unk_239a418_Allocator*>(self->field_10))));
         Unk_10383a0_Self_10* p4 = self->field_10;
-        Unk_76f440* r3;
+        Unk_23a7aa8* r3;
         {
             Unk_2771620_Scope s1(p4);
-            r3 = reinterpret_cast<Unk_76f440*>(p4->vf2(0xb8, 8));
+            r3 = reinterpret_cast<Unk_23a7aa8*>(p4->vf2(0xb8, 8));
             if (r3 == nullptr) {
                 p4->vf23();
             }
-            new (r3) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(self->field_10), 0, 0,
-                                reinterpret_cast<void*>(0xffffffffffffffff));
+            new (r3) Unk_23a7aa8(reinterpret_cast<Unk_239a418_Allocator*>(self->field_10), 0, 0,
+                                 reinterpret_cast<void*>(0xffffffffffffffff));
             r3->field_8 = p4;
             r3->field_10 = r3;
             r3->field_18 = 0xb8;
@@ -332,7 +332,7 @@ bool Unk_10383a0(void* a0) {
         if (r3 != nullptr) {
             reinterpret_cast<Unk_10383a0_Self_198_48*>(&r3->field_48)->vf2();
         }
-        Unk_76f440* p5 = self->field_198;
+        Unk_23a7aa8* p5 = self->field_198;
         if (p5 != nullptr) {
             reinterpret_cast<Unk_10383a0_Self_198_48*>(&p5->field_48)->vf3();
             self->field_198 = nullptr;

@@ -4,26 +4,7 @@
 #include <types.h>
 
 #include "battle/battle_logic/source/net/Unk_8974a0.h"
-
-// A packet (vtable 0x71023b7ea8): a header of four 16-bit fields at +0x8
-// (the last 0x33 when it's reset, 0x7100892380), the body's size among them
-// (+0xc), then the body. src/unsorted/virtual/Unk_8923e0.cpp declares it
-// without its fields.
-class Unk_23b7ea8 {
-public:
-    Unk_23b7ea8();
-    virtual ~Unk_23b7ea8();
-
-    u16 field_8;
-    u16 field_a;
-    u16 field_c;  // the body's size
-    u16 field_e;
-    u8 field_10[0x2718];
-};
-PKMN_SIZE_ASSERT(Unk_23b7ea8, 0x2728);
-PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_23b7ea8, field_10, 0x10);
+#include "unsorted/Unk_23b7ea8.h"
 
 // The exchange: the peer (none in a local battle), the packet to send, the
 // reply, and its state (0 idle, 1 to send, 3 sent, 4 replied).

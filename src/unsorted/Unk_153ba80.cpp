@@ -77,7 +77,7 @@ struct Unk_23f4318 : Unk_23f4318_0, Unk_23f4318_48, Unk_23f4318_50 {
     Unk_23f4318(void*);
     u8 _58[0x8];
 };
-struct Unk_76f440;
+struct Unk_23a7aa8;
 template <class T>
 struct Unk_153ba80_Ref {
     Unk_153ba80_Ref() : m_ptr(nullptr) {}
@@ -100,7 +100,7 @@ struct Unk_153ba80_Ref {
     }
     T* m_ptr;
 };
-struct Unk_76f440;
+struct Unk_23a7aa8;
 struct Unk_2449478 : Unk_23f4318 {
     void vf0();
     Unk_2449478(u64);
@@ -108,8 +108,8 @@ struct Unk_2449478 : Unk_23f4318 {
     u32 field_68;
     u32 field_6c;
     u32 field_70;
-    Unk_153ba80_Ref<Unk_76f440> field_78;
-    Unk_153ba80_Ref<Unk_76f440> field_80;
+    Unk_153ba80_Ref<Unk_23a7aa8> field_78;
+    Unk_153ba80_Ref<Unk_23a7aa8> field_80;
     u16 field_88[3];
     u32 field_90;
     u16 field_94;
@@ -127,7 +127,7 @@ PKMN_OFFSET_ASSERT(Unk_2449478, field_b8, 0xb8);
 struct Unk_153ba80_Self_78_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_76f440* vf2(u64, u64);
+    virtual Unk_23a7aa8* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -150,21 +150,21 @@ struct Unk_153ba80_Self_78_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_76f440 {
-    Unk_76f440(Unk_239a418_Allocator*);
+struct Unk_23a7aa8 {
+    Unk_23a7aa8(Unk_239a418_Allocator*);
     u64 _0[0x1];
     Unk_153ba80_Self_78_8* field_8;
-    Unk_76f440* field_10;
+    Unk_23a7aa8* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_76f440, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_76f440, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a7aa8, field_48, 0x48);
 struct Unk_153ba80_Self_78_48 {
     virtual void vf0();
     virtual void vf1();
@@ -199,12 +199,12 @@ struct Unk_2771620_Scope {
     Stack* m_stack;
 };
 
-inline Unk_76f440* Unk_153ba80_Make(Unk_153ba80_Self_78_8* allocator) {
+inline Unk_23a7aa8* Unk_153ba80_Make(Unk_153ba80_Self_78_8* allocator) {
     Unk_2771620_Scope scope(allocator);
-    Unk_76f440* object = allocator->vf2(0xb8, 8);
+    Unk_23a7aa8* object = allocator->vf2(0xb8, 8);
     if (object == nullptr)
         allocator->vf23();
-    new (object) Unk_76f440(reinterpret_cast<Unk_239a418_Allocator*>(allocator));
+    new (object) Unk_23a7aa8(reinterpret_cast<Unk_239a418_Allocator*>(allocator));
     object->field_8 = allocator;
     object->field_10 = object;
     object->field_18 = 0xb8;
@@ -229,6 +229,6 @@ Unk_2449478::Unk_2449478(u64 a0)
       field_b0(0),
       field_b8(0) {
     Unk_153ba80_Self_78_8* allocator = Unk_27f1ed0->field_8;
-    field_78 = Unk_153ba80_Ref<Unk_76f440>(Unk_153ba80_Make(allocator));
-    field_80 = Unk_153ba80_Ref<Unk_76f440>(Unk_153ba80_Make(allocator));
+    field_78 = Unk_153ba80_Ref<Unk_23a7aa8>(Unk_153ba80_Make(allocator));
+    field_80 = Unk_153ba80_Ref<Unk_23a7aa8>(Unk_153ba80_Make(allocator));
 }

@@ -158,11 +158,11 @@ bool Unk_2432938::Unk_13737c0(s32 list, void* const& object) {
 }
 
 // 0x7101373860
-Unk_239a418_Ref<Unk_76f440> Unk_2432938::Unk_1373860(s32 list,
-                                                     s32 index,
-                                                     Unk_239a418_Allocator* allocator) {
+Unk_239a418_Ref<Unk_23a7aa8> Unk_2432938::Unk_1373860(s32 list,
+                                                      s32 index,
+                                                      Unk_239a418_Allocator* allocator) {
     Unk_2432938_List* entries = &field_1fb0.field_0[list];
-    Unk_239a418_Ref<Unk_76f440> object(Unk_New().Create<Unk_76f440>(allocator, allocator));
+    Unk_239a418_Ref<Unk_23a7aa8> object(Unk_New().Create<Unk_23a7aa8>(allocator, allocator));
     Unk_76f7e0(object.m_ptr, &entries->field_1[index]);
     return object;
 }

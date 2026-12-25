@@ -4,21 +4,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_8f9bd0_Self {
-    u8 _0[0x8];
-    void* field_8;
-    u8 _10[0xf0];
-    u8 field_100[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_8f9bd0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_8f9bd0_Self, field_100, 0x100);
 struct Unk_8f9bd0_Return_0;
-struct Unk_8f9bd0_Return {
-    Unk_8f9bd0_Return() {}
-    Unk_8f9bd0_Return(const Unk_8f9bd0_Return&);
-    Unk_8f9bd0_Return_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_8f9bd0_Return, field_0, 0x0);
 struct Unk_8f9bd0_Return_0 {
     u8 _0[0x1e0];
     u8 field_1e0[0x1e0];
@@ -72,33 +58,6 @@ PKMN_OFFSET_ASSERT(Unk_23bd7f8, field_178, 0x178);
 PKMN_OFFSET_ASSERT(Unk_23bd7f8, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_23bd7f8, field_188, 0x188);
 PKMN_OFFSET_ASSERT(Unk_23bd7f8, field_190, 0x190);
-Unk_8f9bd0_Return Unk_8fb170(void*, u64, void*, void*);
-void Unk_8fcc00(void*);
-
-// 0x71008f9bd0
-Unk_8f9bd0_Return Unk_8f9bd0(void* a0) {
-    Unk_8f9bd0_Self* self = static_cast<Unk_8f9bd0_Self*>(a0);
-    Unk_8f9bd0_Return result;
-    void* p0 = self->field_8;
-    Unk_8f9bd0_Self* l0;
-    l0 = self;
-    void* l1;
-    l1 = self->field_100;
-    new (&result) Unk_8f9bd0_Return(Unk_8fb170(p0, 0xc, &l0, &l1));
-    Unk_8fcc00(result.field_0);
-    Unk_8fcc00(result.field_0->field_1e0);
-    Unk_8fcc00(result.field_0->field_3c0);
-    Unk_8fcc00(result.field_0->field_5a0);
-    Unk_8fcc00(result.field_0->field_780);
-    Unk_8fcc00(result.field_0->field_960);
-    Unk_8fcc00(result.field_0->field_b40);
-    Unk_8fcc00(result.field_0->field_d20);
-    Unk_8fcc00(result.field_0->field_f00);
-    Unk_8fcc00(result.field_0->field_10e0);
-    Unk_8fcc00(result.field_0->field_12c0);
-    Unk_8fcc00(result.field_0->field_14a0);
-    return result;
-}
 
 // 0x71008fb660
 Unk_23bd7f8::~Unk_23bd7f8() {

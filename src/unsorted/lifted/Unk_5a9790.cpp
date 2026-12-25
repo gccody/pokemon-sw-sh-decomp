@@ -6,13 +6,6 @@
 #include <types.h>
 #include <new>
 
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
 namespace std {
 inline namespace __1 {
 template <bool>
@@ -86,26 +79,6 @@ struct Unk_5ab360_Self_18 {
     virtual void vf22();
     virtual void* vf23();
 };
-struct Unk_17e9010_Result {
-    u64 _0[0x10];
-    u64 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_5ab360_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x8];
-    Unk_5ab360_Self_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_5ab360_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5ab360_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5ab360_Arg1, field_18, 0x18);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
-extern u32 Unk_2771620;
 
 // 0x71005a9790
 void Unk_5a9790(void* a0, u64 a1) {
@@ -115,67 +88,4 @@ void Unk_5a9790(void* a0, u64 a1) {
     new (self) Unk_23c2620;
     self->field_110 = a1;
     self->field_8 = 0;
-}
-
-// 0x71005ab360
-void* Unk_5ab360(void* a0, void* a1) {
-    Unk_5ab360_Arg1* p1_ = static_cast<Unk_5ab360_Arg1*>(a1);
-    Unk_5ab360_Self_18* p0 = p1_->field_18;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0 = nullptr;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = nullptr;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_10 = nullptr;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_18 = p0;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_20 = 0;
-    static_cast<std::__1::__vector_base_common<true>*>(a0)->field_28 = 0;
-    void* p1 = p1_->field_0;
-    void* p2 = p1_->field_8;
-    u64 v0 = reinterpret_cast<u64>(p2) - reinterpret_cast<u64>(p1);
-    if (p2 != p1) {
-        s64 v1 = static_cast<s64>(v0) >> 5;
-        if (static_cast<u64>(v1) >> 0x3b != 0) {
-            static_cast<std::__1::__vector_base_common<true>*>(a0)->__throw_length_error();
-        }
-        void* r0 = p0->vf2(v0, 0x10);
-        void* p3;
-        if (r0 == nullptr) {
-            void* r1 = static_cast<std::__1::__vector_base_common<true>*>(a0)->field_18->vf23();
-            p3 = r1;
-        } else {
-            p3 = r0;
-        }
-        static_cast<std::__1::__vector_base_common<true>*>(a0)->field_0 = r0;
-        static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 = r0;
-        static_cast<std::__1::__vector_base_common<true>*>(a0)->field_10 =
-            static_cast<Unk_Stride<0x20>*>(r0) + v1;
-        void* p4 = p1_->field_0;
-        void* p5 = p1_->field_8;
-        if (p4 == p5) {
-            return p3;
-        }
-        void* p6 = r0;
-        void* p7 = p4;
-        Unk_17e9010_Result* r2;
-        do {
-            u32 v2 = Unk_2771620;
-            Unk_5ab360_Self_18* p8 =
-                static_cast<std::__1::__vector_base_common<true>*>(a0)->field_18;
-            r2 = nn::os::GetTlsValue(nn::os::TlsSlot{v2});
-            u64 v3 = r2->field_80;
-            if (v3 >= 0x10) {
-                abort();
-            }
-            reinterpret_cast<u64*>(r2)[v3] = reinterpret_cast<u64>(p8);
-            ++r2->field_80;
-            *static_cast<Unk_Block16<0x20>*>(p6) = *static_cast<Unk_Block16<0x20>*>(p7);
-            --r2->field_80;
-            void* p9 = static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8;
-            void* p10 = static_cast<u8*>(p7) + 0x20;
-            static_cast<std::__1::__vector_base_common<true>*>(a0)->field_8 =
-                static_cast<u8*>(p9) + 0x20;
-            p6 = static_cast<u8*>(p9) + 0x20;
-            p7 = p10;
-        } while (p5 != p7);
-        return r2;
-    }
-    return p0;
 }
