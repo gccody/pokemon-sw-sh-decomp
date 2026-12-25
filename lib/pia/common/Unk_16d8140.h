@@ -6,9 +6,34 @@
 // Member names are placeholders (vf<slot>, lib/pia/README.md).
 #include <types.h>
 
+#include "pia/common/Unk_1654a80.h"
+
 namespace pead {
 class Heap;
 }
+
+// What NexCommunityInfo has two of (placeholder name after its vtable,
+// 0x710245d868): 8 bytes, which are one number or four of 16 bits.
+struct Unk_245d868 {
+    struct Pair {
+        u16 field_0;
+        u16 field_2;
+    };
+    struct Parts {
+        u16 field_0;
+        Pair field_2;
+        u16 field_6;
+    };
+
+    Unk_245d868() {}
+    virtual ~Unk_245d868();
+
+    union {
+        u64 field_8;
+        Parts m_Parts;
+    };
+};
+PKMN_SIZE_ASSERT(Unk_245d868, 0x10);
 
 namespace nn {
 namespace pia {
@@ -38,8 +63,22 @@ public:
     virtual void vf15();
     virtual void vf16();  // 0x71016d8bb0: its list's vf8 calls it on every entry
 
-    u8 _8[0x688 - 0x8];
+    u32 field_8;
+    u16 field_c;
+    alignas(8) u8 field_10[0x18];
+    u32 field_28;
+    u16 field_2c;
+    u64 field_30;
+    u32 field_38;
+    common::FixedString<256> field_40;
+    u8 field_460[0x200];
+    u32 field_660;
+    Unk_245d868 field_668;
+    Unk_245d868 field_678;
 };
+PKMN_OFFSET_ASSERT(NexCommunityInfo, field_40, 0x40);
+PKMN_OFFSET_ASSERT(NexCommunityInfo, field_460, 0x460);
+PKMN_OFFSET_ASSERT(NexCommunityInfo, field_668, 0x668);
 PKMN_SIZE_ASSERT(NexCommunityInfo, 0x688);
 
 class NexCommunityInfoList {

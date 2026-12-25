@@ -11,6 +11,7 @@
 
 void Unk_15835b0(void* job, void* result);
 void Unk_1584610(void* job, void* result);
+void Unk_15896b0(void* job, void* result);
 
 // The parameters of the call that completes the post in each version
 // (vtables 0x710244c658 and 0x710244c738).
@@ -28,6 +29,15 @@ public:
     bool m_success;
 };
 class Unk_244c738 : public Unk_244c738_Base {};
+// and of the one that completes an update of an object's data (vtable 0x710244cab8)
+class Unk_244cab8_Base : public nn::nex::RootObject {
+public:
+    bool field_8 = false;
+    u64 field_10;
+    u32 field_18;
+    bool m_success;
+};
+class Unk_244cab8 : public Unk_244cab8_Base {};
 
 // The parameter of the call that prepares the post (0x710158c8a0 and 0x710158c550
 // copy it).
@@ -125,6 +135,9 @@ struct Unk_1583130_Client {
     virtual bool vf7(nn::nex::ProtocolCallContext* context, const void* param, void* info);
     virtual bool vf8(nn::nex::ProtocolCallContext* context, const Unk_244c738& param);
     virtual bool vf9(nn::nex::ProtocolCallContext* context, const Unk_244c658& param);
+    virtual void vf10();
+    virtual bool vf11(nn::nex::ProtocolCallContext* context, const void* param, void* info);
+    virtual bool vf12(nn::nex::ProtocolCallContext* context, const Unk_244cab8& param);
 };
 
 template <int Version>
@@ -186,6 +199,30 @@ struct Unk_1583130_Traits<1> {
     }
     static void Complete(void* job, Unk_15bbc10* result) { Unk_1584610(job, result); }
 };
+// The job that updates an object's data: the same steps with other calls.
+template <>
+struct Unk_1583130_Traits<2> {
+    typedef u32 DataId;
+    struct Param {
+        u8 _0[0x10];
+        u64 field_10;
+        u32 m_size;
+        u8 _1c[0x24];
+    };
+    struct Members {
+        Param m_param;
+        Unk_1583130_Info<u32> m_info;
+        void* m_copy;
+        const void* m_data;
+        Unk_15bbc10 m_result;
+        Unk_244b718* m_request;
+    };
+    static bool Prepare(Unk_1583130_Client* client, nn::nex::ProtocolCallContext* context,
+                        const Param& param, void* info) {
+        return client->vf11(context, &param, info);
+    }
+    static void Complete(void* job, Unk_15bbc10* result) { Unk_15896b0(job, result); }
+};
 
 template <int Version>
 class Unk_1583130 : public nn::nex::StepSequenceJob {
@@ -233,6 +270,10 @@ PKMN_OFFSET_ASSERT(Unk_1583130<0>, m.m_result, 0x358);
 PKMN_OFFSET_ASSERT(Unk_1583130<1>, m.m_param.m_flags, 0x280);
 PKMN_OFFSET_ASSERT(Unk_1583130<1>, m.m_info.m_dataId, 0x300);
 PKMN_OFFSET_ASSERT(Unk_1583130<1>, m.m_result, 0x388);
+PKMN_OFFSET_ASSERT(Unk_1583130<2>, m.m_param.m_size, 0x1d0);
+PKMN_OFFSET_ASSERT(Unk_1583130<2>, m.m_info, 0x1f8);
+PKMN_OFFSET_ASSERT(Unk_1583130<2>, m.m_result, 0x288);
+PKMN_OFFSET_ASSERT(Unk_1583130<2>, m.m_request, 0x2a0);
 
 inline bool Unk_Is(const Unk_15bbc10& result, u32 code) {
     return Unk_15bbc70_check(reinterpret_cast<const Unk_15bbc70*>(&result), &code);
@@ -272,6 +313,11 @@ Unk_15bbc10 Unk_1583130<Version>::Unk_1583130_Start(
     this->Unk_15cc060(Step(&Unk_1583130::Unk_15833e0, ""));
     return Unk_MakeResult(true);
 }
+
+template <>
+void Unk_1583130<2>::Unk_1583a80();
+template <>
+void Unk_1583130<2>::Unk_1583d60();
 
 // 0x71015833e0, 0x7101584440: prepares the post.
 template <int Version>
@@ -380,8 +426,63 @@ void Unk_1583130<Version>::Unk_1583d60() {
     Complete(m_context.m_state == 2 ? Unk_15bbc10(0x10001) : m_context.GetResult());
 }
 
+// The upload of an update is done.
+// 0x7101589b70
+template <>
+void Unk_1583130<2>::Unk_1583a80() {
+    if (Unk_Context() == nullptr) {
+        Complete(Unk_15bbc10(0x80010004));
+        return;
+    }
+    if (m_context.m_state != 2) {
+        m.m_result = m_context.GetResult();
+    }
+    Unk_15c9c60(&m_context);
+    Unk_244cab8 param;
+    param.field_18 = m.m_info.m_dataId;
+    param.field_10 = m.m_param.field_10;
+    param.m_success = Unk_ToBool(static_cast<s32>(m.m_result.m_code) >= 0) != nullptr;
+    if (m_client->vf12(&m_context, param)) {
+        Unk_15cbf00(Unk_CallContexts(), m_callId, m_context.m_callId);
+        Unk_15ce0f0(reinterpret_cast<u64>(this), 2);
+        Unk_15cc0b0(this, &m_context,
+                    reinterpret_cast<u64>(new Step(&Unk_1583130::Unk_1583d60, "")));
+    } else {
+        Complete(Unk_15bbc10(0x8001000d));
+    }
+}
+
+// The update is complete.
+// 0x7101589db0
+template <>
+void Unk_1583130<2>::Unk_1583d60() {
+    if (Unk_Context() == nullptr) {
+        Complete(Unk_15bbc10(0x80010004));
+        return;
+    }
+    if (m_context.m_state != 2) {
+        Unk_15bbc10 result = m_context.GetResult();
+        if (Unk_Is(result, 0x80050018)) {
+            result = Unk_15bbc10(0x80690004);
+        } else if (Unk_Is(result, 0x80010012)) {
+            result = Unk_15bbc10(0x80690009);
+        }
+        Complete(result);
+        return;
+    }
+    if (!Unk_ToBool(static_cast<s32>(m.m_result.m_code) >= 0)) {
+        Complete(m.m_result);
+        return;
+    }
+    Complete(Unk_15bbc10(0x10001));
+}
+
 template class Unk_1583130<0>;
 template class Unk_1583130<1>;
+// 0x71015894e0
+template void Unk_1583130<2>::Unk_15833e0();
+// 0x71015897f0
+template void Unk_1583130<2>::Unk_1583700();
 
 // 0x7101593120
 template void std::vector<Unk_240d158, nn::nex::MemAllocator<Unk_240d158>>::assign<Unk_240d158*>(Unk_240d158*, Unk_240d158*);
