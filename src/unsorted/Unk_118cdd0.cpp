@@ -3,13 +3,12 @@
 // Makes the camp's visitors with their parts, and asks for their effects' particles
 // (0x710118c7c0, 0x710118cdd0).
 // Placeholder names: rename once the classes are known.
-#include "gflib3/Unk_New.h"
+#include "unsorted/Unk_118cdd0.h"
 #include "unsorted/Unk_1266a80.h"
 
 struct Unk_11315f0_Self;
 struct Unk_11319e0;
 struct Unk_118e810_Self;
-class Unk_23c1b18 : public Unk_239a418 {};
 class Unk_2419ad0 : public Unk_23c1b18 {};
 class Unk_241d0c0 : public Unk_239a418 {};
 class Unk_241ebd8 : public Unk_239a418 {};
@@ -31,21 +30,15 @@ template <>
 Unk_241f290* Unk_New::Create<Unk_241f290>(Unk_239a418_Allocator* allocator);
 template <>
 Unk_241ed90* Unk_New::Create<Unk_241ed90>(Unk_239a418_Allocator* allocator);
-// As Create, with an argument.
-Unk_23c1b18* Unk_118f4a0(void* self, void* allocator, void* arg);
-
-Unk_239a418_Ref<Unk_239a418> Unk_1157620(void* self, u32 kind);
 void* Unk_1133c40_call(u32 self, u32 value);
 void Unk_118ccd0(void* owner, void* allocator, void* arg);
 void Unk_118d180(void* owner, void* allocator, void* name);
-void Unk_5d99d0(Unk_239a418* self, const Unk_239a418_Ref<Unk_23c1b18>& child);
 void Unk_11319e0_set(Unk_11319e0* self, bool value);
 void Unk_118eb70(Unk_118e810_Self* self,
                  Unk_11315f0_Self* list,
                  u32 kind,
                  const Unk_1266a80_Callable& done);
 Unk_239a418* Unk_11911d0(void* owner, void* allocator, void* flag, void* arg);
-void Unk_1161880(void* owner, Unk_239a418_Ref<Unk_239a418>&& part);
 Unk_239a418* Unk_1190ba0(void* owner, void* allocator, void* name, void* arg);
 extern void* Unk_27d1048;
 u8 Unk_1061800_call(void* self, u64 name);
@@ -70,62 +63,13 @@ void Unk_11911b0_update();
 void Unk_11911c0_update();
 #pragma GCC visibility pop
 
-struct Unk_118cdd0_Self {
-    u8 _0[0x58];
-    void* field_58;
-    u8 field_60[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_118cdd0_Self, field_58, 0x58);
-
 struct Unk_118cdd0_Arg {
     u8 _0[0x10];
     u8 field_10[0x8];
 };
 
-// What a callable that captures nothing stores.
-struct Unk_118cdd0_Nothing {};
-
-template <class T>
-inline void* Unk_AddressOf(const T& object) {
-    return const_cast<T*>(&object);
-}
-
-// A new reference to an object: its count raised, then the object taken as it is.
-template <class T>
-inline Unk_239a418_Ref<T> Unk_118cdd0_Hold(T* object) {
-    if (object != nullptr)
-        static_cast<Unk_239a458*>(object)->vf4();
-    Unk_239a418_Ref<T> ref;
-    ref.m_ptr = object;
-    return ref;
-}
-
-// Makes an object, and adds it to its owner's.
-template <class T>
-inline T* Unk_118cdd0_MakeChild(Unk_239a418* owner) {
-    T* object = Unk_New().Create<T>(owner->field_8);
-    Unk_5d99d0(owner, Unk_118cdd0_Hold<Unk_23c1b18>(object));
-    return object;
-}
-inline void Unk_118cdd0_MakeChild(Unk_239a418* owner, void* arg) {
-    Unk_23c1b18* object = Unk_118f4a0(Unk_AddressOf(Unk_New()), owner->field_8, arg);
-    Unk_5d99d0(owner, Unk_118cdd0_Hold<Unk_23c1b18>(object));
-}
 inline Unk_239a418* Unk_118cdd0_MakeParts(Unk_239a418* owner, u8 kind, void* arg) {
     return Unk_11911d0(owner, owner->field_8, &kind, arg);
-}
-
-// The object as a part, if there's one.
-inline Unk_239a418_Ref<Unk_239a418> Unk_118cdd0_As(const Unk_239a418_Ref<Unk_239a418>& object) {
-    return object.m_ptr ? Unk_239a418_Ref<Unk_239a418>(object.m_ptr)
-                        : Unk_239a418_Ref<Unk_239a418>();
-}
-
-// Makes a part, and gives it to the parts.
-template <class T>
-inline void Unk_118cdd0_MakePart(Unk_239a418* parts) {
-    Unk_239a418_Ref<Unk_239a418> part(Unk_New().Create<T>(parts->field_8));
-    Unk_1161880(parts, Unk_118cdd0_As(part));
 }
 
 // 0x710118c7c0
