@@ -60,7 +60,9 @@ struct Unk_391c10_Result {
 PKMN_OFFSET_ASSERT(Unk_391c10_Result, field_8, 0x8);
 
 void Unk_394270(Unk_23829b0*, u16);
-void* Unk_385c60(void*);
+struct Unk_35b0d0_Owner;
+struct Unk_2382b58;
+Unk_2382b58* Unk_385c60(Unk_35b0d0_Owner*);
 u32 Unk_395ed0(void*, void*);
 Unk_391c10_Result* Unk_391c10(void*, u64);
 struct Unk_391fd0_Item {
@@ -112,7 +114,7 @@ Unk_23829b0* Unk_391fd0(void* a0, u32 a1, void* a2) {
         return nullptr;
     Unk_394270(p, a1);
     if (Unk_391fd0_Init(self, p)) {
-        void* r = Unk_385c60(a2);
+        void* r = Unk_385c60(reinterpret_cast<Unk_35b0d0_Owner*>(a2));
         if (r != nullptr && Unk_395ed0(r, self) == 1) {
             Unk_391fd0_Item* made = reinterpret_cast<Unk_391fd0_Item*>(
                 Unk_391c10(&self->field_d0, reinterpret_cast<u64>(a2)));
