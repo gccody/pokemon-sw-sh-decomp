@@ -6,11 +6,6 @@
 // known.
 #include "unsorted/Unk_d3aae0.h"
 
-class Unk_23e9aa8 : public Unk_23e99f0 {
-public:
-    ~Unk_23e9aa8() override;
-};
-
 // 0x7100d3b000: its key function (the D0; the thunks follow it)
 // 0x7100d3b050
 // 0x7100d3b0a0

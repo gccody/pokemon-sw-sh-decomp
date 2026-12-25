@@ -81,9 +81,6 @@ inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_1253b10_Add(Unk_1253b10_Manager* 
     return static_cast<Unk_239a418_Ref<Unk_239a418_Handle>&&>(handle);
 }
 struct Unk_672c10_Step;
-struct Unk_New {
-    Unk_672c10_Step* Unk_d9ca80(void*, void*, void*, void*);
-};
 struct Unk_672c10_Step {
     Unk_672c10_Step() {}
     Unk_672c10_Step(const Unk_672c10_Step&);
@@ -92,10 +89,3 @@ struct Unk_239a418_Handle {
     Unk_239a418_Handle() {}
     Unk_239a418_Handle(const Unk_239a418_Handle&);
 };
-
-// 0x7100d9c970
-Unk_239a418_Ref<Unk_239a418_Handle> Unk_d9c970(void* a0, void* a1, void* a2, void* a3, void* a4) {
-    Unk_672c10_Step* r0 = Unk_New().Unk_d9ca80(a1, a2, a3, a4);
-    return Unk_1253b10_Add(static_cast<Unk_1253b10_Manager*>(a0),
-                           Unk_239a418_Ref<Unk_672c10_Step>(r0));
-}
