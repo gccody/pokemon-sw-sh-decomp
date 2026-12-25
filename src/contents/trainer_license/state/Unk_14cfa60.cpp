@@ -113,7 +113,7 @@ void Unk_14cf610(void* a0, u16 year, u8 month, u8 day) {
 }
 
 // 0x71014cfa60
-void Unk_14cfa60(void* a0, u16 value) {
+void Unk_14cfa60(void* a0, u16 value, u8) {
     Unk_14cfa60_View* view = static_cast<Unk_14cfa60_View*>(a0);
     const bool visible = value != static_cast<u16>(-1);
     if (visible) {
