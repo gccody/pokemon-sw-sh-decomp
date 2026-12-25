@@ -9,7 +9,7 @@ struct Unk_7fe210;
 struct Unk_7fe230;
 struct Unk_8022b0_Entry;
 Unk_8022b0_Entry* Unk_7fe210_call(const Unk_7fe210* self, u32 value, u32 arg2);
-void* Unk_7fe230_call(const Unk_7fe230* self, u32 value, u32 arg2);
+void* Unk_7fe230_call(const Unk_7fe230* self, u8 value, u32 arg2);
 void* Unk_7fe250_getFielda8(const Unk_7fe250* self);
 
 bool Unk_802430(Unk_8022b0_Entry* self);
@@ -88,8 +88,12 @@ bool Unk_80f280(const Unk_80e920_Self* self, u32 arg1, u32 arg2, u32 arg3) {
 }
 
 // 0x710080f2f0
-bool Unk_80f2f0(const Unk_80e920_Self* self, u32 key1, u32 key2, const Unk_801780_arg1* value) {
-    void* other = Unk_7fe230_call(static_cast<const Unk_7fe230*>(self->field_10), key1, key2);
+bool Unk_80f2f0(const Unk_80e920_Self* self,
+                Unk_80f3e0_Client key1,
+                u32 key2,
+                const Unk_801780_arg1* value) {
+    void* other = Unk_7fe230_call(static_cast<const Unk_7fe230*>(self->field_10),
+                                  static_cast<u8>(key1), key2);
     if (!Unk_801780_update(static_cast<Unk_801780*>(other), value))
         return false;
     Unk_8150c0(self->field_18, 0x43, key2, key1, value->field_0);

@@ -10,7 +10,7 @@ u64 Unk_7fe1e0_getField28(const Unk_7fe1e0* self);
 struct Unk_7fe210;
 void Unk_7fe210_call(const Unk_7fe210* self, u32 value, u32 arg2);
 struct Unk_7fe230;
-void Unk_7fe230_call(const Unk_7fe230* self, u32 value, u32 arg2);
+void Unk_7fe230_call(const Unk_7fe230* self, u8 value, u32 arg2);
 struct Unk_7c58b0;
 u32 Unk_7c58b0_get(const Unk_7c58b0* self);
 struct Unk_7ca1c0;

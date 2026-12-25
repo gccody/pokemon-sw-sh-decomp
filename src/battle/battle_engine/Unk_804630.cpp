@@ -661,7 +661,7 @@ void Unk_809440(Unk_804630_Flow* self,
 }
 
 // 0x7100809650
-void Unk_809650(Unk_804630_Flow* self, const Unk_7ee6b0* poke) {
+void Unk_809650(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u8 /*kind*/) {
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 2, Unk_7ee6b0_getField7d(poke));
     Unk_7e8f60_call(self->field_10, 0x90);
@@ -1432,7 +1432,7 @@ void Unk_80bc10(Unk_804630_Flow* self, const Unk_7ee6b0* poke) {
 }
 
 // 0x710080bc70
-void Unk_80bc70(Unk_804630_Flow* self, const Unk_7ee6b0* poke) {
+void Unk_80bc70(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32 /*move*/) {
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 3, Unk_7ee6b0_getField7d(poke));
     Unk_7e8f60_call(self->field_10, 0xba);
@@ -1440,7 +1440,10 @@ void Unk_80bc70(Unk_804630_Flow* self, const Unk_7ee6b0* poke) {
 }
 
 // 0x710080bcd0
-bool Unk_80bcd0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, const Unk_813270* targets) {
+bool Unk_80bcd0(Unk_804630_Flow* self,
+                const Unk_7ee6b0* poke,
+                const Unk_813270* targets,
+                u32 /*move*/) {
     u32 count = Unk_813270_getField4c(targets);
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 3, Unk_7ee6b0_getField7d(poke));

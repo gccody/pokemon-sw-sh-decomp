@@ -239,8 +239,8 @@ PKMN_SIZE_ASSERT(Unk_84a910_Arg, 0x40);
 struct Unk_84d780_Arg {
     u8 field_0;
     u8 field_1;
-    u8 field_2;
-    u8 field_3;
+    bool field_2;
+    bool field_3;
     u32 field_4;
     u8 field_8;
     u8 _9[3];
@@ -267,7 +267,7 @@ struct Unk_84d950_Arg {
     u8 field_4;
     u8 field_5;
     u8 field_6;
-    u8 field_7;
+    bool field_7;
     u8 field_8;
     u8 field_9;
     u16 field_a;
@@ -692,11 +692,11 @@ struct Unk_82ec20_Arg {
     u8 field_1;
     u16 field_2;
     u16 field_4;
-    u8 field_6;
-    u8 field_7;
-    u8 field_8;
-    u8 field_9;
-    u8 field_a;
+    bool field_6;
+    bool field_7;
+    bool field_8;
+    bool field_9;
+    bool field_a;
     u8 _b;
     Unk_23acc98_Message field_c;
 

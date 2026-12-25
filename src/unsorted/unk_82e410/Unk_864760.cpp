@@ -7,7 +7,7 @@ struct Unk_8017c0;
 struct Unk_8017c0_arg1 {
     u32 field_0;
 };
-void* Unk_7fe230_call(const Unk_7fe230* self, u32 value, u32 arg2);
+void* Unk_7fe230_call(const Unk_7fe230* self, u8 value, u32 arg2);
 void Unk_8017c0_set(Unk_8017c0* self, const Unk_8017c0_arg1* value);
 void Unk_8150c0(u64 que, u32 cmd, ...);
 

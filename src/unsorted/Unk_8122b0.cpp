@@ -72,9 +72,9 @@ void Unk_812340(const Unk_811d90_Self* self, u8 pokeId, u32 value) {
 }
 
 // 0x7100812390
-void Unk_812390(const Unk_811d90_Self* self, u8 pokeId) {
+void Unk_812390(const Unk_811d90_Self* self, u32 pokeId) {
     Unk_818310(self->field_20, pokeId);
-    Unk_8150c0(self->field_18, 0x50, pokeId);
+    Unk_8150c0(self->field_18, 0x50, static_cast<u8>(pokeId));
 }
 
 // 0x71008123d0

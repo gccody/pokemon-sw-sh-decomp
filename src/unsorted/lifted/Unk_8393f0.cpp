@@ -1,22 +1,13 @@
 // Scope: common
-// Lifted from the original's instructions by tools/liftgen.py: placeholder
-// types and names. Rename and move once the owning classes are known.
+// Whether any of 0x7100839560's flags is set (two objects, 22 kinds).
 #include <types.h>
 
-struct Unk_8393f0_Self {
-    u8 field_0[43];
-    u8 field_2b;
-};
-PKMN_OFFSET_ASSERT(Unk_8393f0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_8393f0_Self, field_2b, 0x2b);
-
 // 0x71008393f0
-u8 Unk_8393f0(void* a0) {
-    Unk_8393f0_Self* self = static_cast<Unk_8393f0_Self*>(a0);
-    for (u32 i = 0; i < 43; ++i) {
-        if (self->field_0[i] != 0) {
-            return 1;
-        }
+bool Unk_8393f0(void* a0) {
+    const bool* flags = static_cast<const bool*>(a0);
+    for (u32 i = 0; i < 44; ++i) {
+        if (flags[i])
+            return true;
     }
-    return self->field_2b;
+    return false;
 }

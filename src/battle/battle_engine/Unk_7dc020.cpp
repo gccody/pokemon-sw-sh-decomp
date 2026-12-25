@@ -17,7 +17,7 @@ struct Unk_7fe210;
 struct Unk_7fe230;
 struct Unk_8022b0_Entry;
 Unk_8022b0_Entry* Unk_7fe210_call(const Unk_7fe210* self, u32 value, u32 arg2);
-void* Unk_7fe230_call(const Unk_7fe230* self, u32 value, u32 arg2);
+void* Unk_7fe230_call(const Unk_7fe230* self, u8 value, u32 arg2);
 
 bool Unk_802430(Unk_8022b0_Entry* self);
 bool Unk_8023b0(Unk_8022b0_Entry* self, const u64* value);
