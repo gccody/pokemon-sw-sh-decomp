@@ -113,11 +113,12 @@ PKMN_OFFSET_ASSERT(Unk_b7a110, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b7a110, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_b7a110, field_18, 0x18);
 
-void Unk_b7a150(void*);
+struct Unk_b7a150_Self;
+void Unk_b7a150(Unk_b7a150_Self*);
 
 // 0x7100b7a130
 void Unk_b7a130_call(void* self) {
-    Unk_b7a150(self);
+    Unk_b7a150(reinterpret_cast<Unk_b7a150_Self*>(self));
 }
 
 struct Unk_b7a570 {
