@@ -111,26 +111,25 @@ struct Unk_2386960_State {
         field_8 = 3;
     }
 
-    // Where to go on to get to a sample.
-    u32 Unk_FindSeek(u32 desired, u32& position, u32& offset) {
-        if (desired != 0) {
-            u32 n = field_70.field_c / sizeof(Unk_2386960_SeekEntry);
-            if (field_a0 == nullptr || n == 0) {
-                position = 0;
-                offset = 0;
-                return 2;
-            }
-            s32 i = 0;
-            u32 samples = 0;
-            u32 bytes = 0;
-            do {
-                u32 next = samples + field_a0[i].field_0;
-                if (next > desired)
-                    break;
-                bytes += field_a0[i].field_2;
-                samples = next;
-                ++i;
-            } while (i < n);
+    // The entry to go on from to get to a sample.
+    u32 Unk_FindEntry(u32 desired, u32& position, u32& offset) {
+        u32 n = field_70.field_c / sizeof(Unk_2386960_SeekEntry);
+        if (field_a0 == nullptr || n == 0) {
+            position = 0;
+            offset = 0;
+            return 2;
+        }
+        s32 i = 0;
+        u32 samples = 0;
+        u32 bytes = 0;
+        do {
+            u32 next = samples + field_a0[i].field_0;
+            if (next > desired)
+                break;
+            bytes += field_a0[i].field_2;
+            samples = next;
+            ++i;
+        } while (i < n);
             if (i > 0) {
                 offset = field_70.field_c + bytes;
                 position = samples;
@@ -138,11 +137,17 @@ struct Unk_2386960_State {
                 offset = field_70.field_10;
                 position = 0;
             }
-        } else {
+        return 1;
+    }
+
+    // Where to go on to get to a sample.
+    u32 Unk_FindSeek(u32 desired, u32& position, u32& offset) {
+        if (desired == 0) {
             position = 0;
             offset = field_70.field_10;
+            return 1;
         }
-        return 1;
+        return Unk_FindEntry(desired, position, offset);
     }
 };
 PKMN_OFFSET_ASSERT(Unk_2386960_State, field_28, 0x28);
@@ -182,13 +187,69 @@ struct Unk_2386960_T : Unk_2383f80 {
 };
 PKMN_OFFSET_ASSERT(Unk_2386960_T, field_108, 0x108);
 
+// What the stream says about itself.
+struct Unk_2386a60_Rate {
+    f32 field_0;
+    u32 field_4;
+    u64 field_8;
+};
+
+// The stream, as far as its status is asked here.
+struct Unk_2386a60_Stream {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(f32* info);
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual u32 vf10(u32* size);
+    virtual u32 vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual u32 vf16(u64* data, u32* size, u32 arg3);
+    virtual void vf17();
+};
+
 struct Unk_2386a60_T : Unk_2384080 {
     Unk_2386960_State field_88;
     u32 field_130;  // how much of the table there is
     u8 _134[4];
     Unk_2386960_Packet field_138;  // the packet that is not whole yet
+
+    Unk_2386a60_Stream* Unk_Stream() { return reinterpret_cast<Unk_2386a60_Stream*>(field_58); }
+
+    // Goes on in what the stream gave.
+    void Unk_Consume(u32 n) {
+        field_60 += n;
+        field_68 -= n;
+        field_6c += n;
+    }
+
+    // Gives it back.
+    void Unk_Release() {
+        if (field_82_1)
+            field_82_1 = 0;
+        else
+            field_58->vf17();
+    }
+
+    // The samples to leave out after going to one.
+    u32 Unk_TakeSkip() {
+        u32 skip = !field_18->field_26b_22 ? field_18->field_264 : 0;
+        field_18->ResetSeek();
+        field_28 += skip;
+        return skip;
+    }
 };
 PKMN_OFFSET_ASSERT(Unk_2386a60_T, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_2386a60_T, field_138, 0x138);
 
 u32 Unk_403ed0(void* a0);
+s32 Unk_405270(void* a0);
+u32 Unk_405b00(void* a0);
