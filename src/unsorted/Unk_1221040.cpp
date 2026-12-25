@@ -174,7 +174,8 @@ struct Unk_241cb78 {
 Unk_239a418_Ref<void> Unk_117faf0(void*);
 bool Unk_1179ec0_getField58(const Unk_1179ec0*);
 bool Unk_1179ed0_getField59(const Unk_1179ed0*);
-Unk_239a418_Ref<void> Unk_118df00(void*, bool);
+struct Unk_118cdd0_Self;
+Unk_239a418_Ref<void> Unk_118df00(Unk_118cdd0_Self*, bool);
 void Unk_1115380(void*, u32);
 u32 Unk_1179f00_getField68(const Unk_1179f00*);
 void Unk_1185b20_set(Unk_1185b20*, bool);
@@ -207,9 +208,10 @@ void Unk_1221040(void* a0) {
             v0 = false;
         }
     }
-    Unk_118df00(Unk_239a418_Ref<Unk_1221040_S1>(
-                    reinterpret_cast<const Unk_239a418_Ref<Unk_1221040_S1>&>(p1->field_370))
-                    .m_ptr,
+    Unk_118df00(reinterpret_cast<Unk_118cdd0_Self*>(
+                    Unk_239a418_Ref<Unk_1221040_S1>(
+                        reinterpret_cast<const Unk_239a418_Ref<Unk_1221040_S1>&>(p1->field_370))
+                        .m_ptr),
                 v0);
     {
         Unk_239a418_Ref<Unk_1221040_S3> p3(

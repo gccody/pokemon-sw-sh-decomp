@@ -203,7 +203,8 @@ Unk_239a418_Ref<Unk_239a418> Unk_118b1d0(Unk_118cdd0_Self* self,
     Unk_11323a0(effects, Unk_1139900_KeyOf(19), 2.5f);
     Unk_11323a0(effects, Unk_1139900_KeyOf(20), 2.5f);
     Unk_118cdd0_MakeChild(pokemon.m_ptr, self->field_60);
-    Unk_239a418* parts = Unk_118cdd0_MakeChild<Unk_2419c38>(pokemon.m_ptr);
+    Unk_239a418* parts =
+        reinterpret_cast<Unk_239a418*>(Unk_118cdd0_MakeChild<Unk_2419c38>(pokemon.m_ptr));
     Unk_118cdd0_MakePart<Unk_241eca8>(parts);
     Unk_118cdd0_MakePart<Unk_241d190>(parts);
     Unk_118cdd0_MakePart<Unk_241e110>(parts);

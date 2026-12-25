@@ -1,9 +1,8 @@
 #pragma once
 // How the camp makes a visitor or a toy (src/unsorted/Unk_118cdd0.cpp, Unk_118b1d0.cpp,
 // Unk_118d280.cpp): an object, its children, and its parts. Placeholder names.
+#include "gflib3/Unk_5db1b0.h"
 #include "gflib3/Unk_New.h"
-
-class Unk_23c1b18 : public Unk_239a418 {};
 
 // As Create, with an argument.
 Unk_23c1b18* Unk_118f4a0(void* self, void* allocator, void* arg);
