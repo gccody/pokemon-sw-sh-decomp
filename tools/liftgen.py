@@ -44,6 +44,7 @@ from lift import arms, arranged, callmembers, edits, fitted, inlineds, inserts, 
 from lift.bytefields import with_setters  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.byforward import by_forward  # noqa: E402
+from lift.bounded import bounded  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
 from lift.thunked import thunked  # noqa: E402
@@ -583,6 +584,8 @@ def lift(addr: int, opts=None):
             if opts.get("owned", True):
                 r = with_references(*r, opts.get("owned", True))
                 r = with_handles(*r)
+            if opts.get("bounded", True):
+                r = with_bounds(*r)
             r = with_lambdas(*r)
             if opts.get("views", True):
                 r = with_lookups(*r)
@@ -1008,6 +1011,13 @@ def with_handles(decls, func: str):
     if (new := alive(func)) != func:
         decls.raw = {"Unk_IsAlive": ALIVE, **decls.raw}
     return decls, new
+
+
+def with_bounds(decls, func: str):
+    """The function with the values that it keeps between two bounds by reference as calls (lift/bounded.py)."""
+    func, found = bounded(func)
+    decls.raw = {**found, **decls.raw} if found else decls.raw
+    return decls, func
 
 
 def with_references(decls, func: str, how):
