@@ -23,6 +23,10 @@ template <class T>
 class Unk_23ce230_Optional {
 public:
     Unk_23ce230_Optional() : m_engaged(false) {}
+    explicit Unk_23ce230_Optional(const T& value) : m_engaged(false) {
+        ::new (&m_value) T(value);
+        m_engaged = true;
+    }
     ~Unk_23ce230_Optional() { Reset(); }
 
     Unk_23ce230_Optional& operator=(const T& value) {
