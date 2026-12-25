@@ -59,7 +59,7 @@ Unk_16d0220_Localf0 Unk_16cf9e0(void*, void*);
 Unk_16cebf0_Result* Unk_16cebf0(void*, void*);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_16ceaf0(void*, void*);
-void Unk_16d00e0(void*, void*, u32);
+void Unk_16d00e0(void*, void*, bool);
 
 // 0x71016d0220
 void Unk_16d0220(void* a0, void* a1) {
@@ -82,7 +82,7 @@ void Unk_16d0220(void* a0, void* a1) {
             l2.field_94 = 0;
             Unk_16ceaf0(self->field_268, &l2);
         }
-        Unk_16d00e0(self, a1, 0);
+        Unk_16d00e0(self, a1, false);
     }
     new (&l0) Unk_245cd28;
     reinterpret_cast<nn::pia::transport::StationLocation*>(l0.field_8)->~StationLocation();

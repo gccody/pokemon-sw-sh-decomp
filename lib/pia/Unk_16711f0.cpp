@@ -79,3 +79,20 @@ nn::pia::Unk_165e060 Unk_1674a90(void* a0, const void* data, u32 size, void* out
     memcpy(out, digest, 0x10);
     return nn::pia::Unk_165e060Value<0>();
 }
+
+// 0x7101674bd0
+// NON_MATCHING: the original passes the parameter size on, here its known value 0x100 is passed.
+nn::pia::Unk_165e060 Unk_1674bd0(void* a0, const void* data, u32 size, void* out, u32 outSize) {
+    auto* self = static_cast<Unk_16711f0_Self*>(a0);
+    if (out == nullptr || size != 0x100 || data == nullptr || outSize != 0x10)
+        return nn::pia::Unk_165e060Value<0x10c07>();
+    if (self->field_134c == 0)
+        return nn::pia::Unk_165e060Value<0>();
+    Unk_16711f0_State state;
+    Unk_24571d8 algorithm;
+    Unk_1660cc0(&state, &algorithm, self->field_1350, 0x10);
+    u8 digest[0x20];
+    Unk_1660f00(&state, digest, reinterpret_cast<u64>(data), size);
+    memcpy(out, digest, 0x10);
+    return nn::pia::Unk_165e060Value<0>();
+}

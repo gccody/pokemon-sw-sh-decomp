@@ -104,7 +104,7 @@ struct StationLocation {
 };
 } } }
 struct Unk_245ca48 {
-    Unk_245ca48(void*, void*, void*, u8, u8, u8);
+    Unk_245ca48(void*, const Unk_165c600&, const Unk_165c600&, u8, u8, u8);
     virtual ~Unk_245ca48() {}
     virtual void vf2();
     nn::pia::transport::StationLocation field_8;
@@ -117,9 +117,6 @@ inline Unk_165c600 Unk_16cce30_Ticks(s32 milliseconds) {
     Unk_165c600 ticks = {milliseconds * *Unk_165c6b0()};
     return ticks;
 }
-inline void* Unk_16cce30_Address(const Unk_165c600& ticks) {
-    return const_cast<Unk_165c600*>(&ticks);
-}
 
 // 0x71016cce30
 bool Unk_16cce30(void* a0, void* a1, u32 a2) {
@@ -131,7 +128,7 @@ bool Unk_16cce30(void* a0, void* a1, u32 a2) {
         item = self->FindId(Unk_1749da0_get(static_cast<const Unk_1749da0*>(a1)));
     }
     if (item == nullptr) {
-        Unk_245ca48 made(a1, &time, Unk_16cce30_Address(Unk_16cce30_Ticks(Unk_245c94c)), static_cast<u8>(a2), Unk_245c950, 0);
+        Unk_245ca48 made(a1, time, Unk_16cce30_Ticks(Unk_245c94c), static_cast<u8>(a2), Unk_245c950, 0);
         return Unk_16cc710(self, &made);
     }
     bool result = Unk_16cd960(item, a1);

@@ -202,7 +202,7 @@ Unk_16cb990_Result* Unk_16cb990(u64, u32);
 bool Unk_1749dc0_check(const Unk_1749dc0*);
 Unk_16cebf0_Result* Unk_16cebf0(void*, void*);
 void Unk_165c600_call(Unk_165c600*);
-void Unk_16d00e0(void*, void*, u32);
+void Unk_16d00e0(void*, void*, bool);
 void Unk_16d2250(void*, void*);
 
 // 0x71016cbc20

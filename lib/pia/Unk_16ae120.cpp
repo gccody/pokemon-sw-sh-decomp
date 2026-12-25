@@ -3,6 +3,7 @@
 // lib/pia/Unk_16ade80.cpp's).
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
+#include <pia/common/Unk_16c1030.h>
 
 using nn::pia::Unk_165e060;
 
@@ -43,11 +44,53 @@ struct Unk_16ae120_Self {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual u32 vf3();
+    virtual Unk_16c1030_Id vf3();
 
     nn::pia::transport::PacketWriter* field_8;
 };
+namespace nn {
+namespace pia {
+namespace transport {
+class StationManager {
+public:
+    struct Station {
+        u8 _0[0x38];
+        u8 field_38;  // its index
+    };
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual Station* vf9(u8 index);
+
+    u8 _8[0x90];
+    Station* field_98;  // this station
+};
+PKMN_OFFSET_ASSERT(StationManager, field_98, 0x98);
+}  // namespace transport
+}  // namespace pia
+}  // namespace nn
+
+struct Unk_16a7a50;
+struct Unk_16a8380;
+struct Unk_16a8390;
+struct Unk_174de50;
+struct Unk_27fb2d8_Data {
+    u8 _0[0x38];
+    void* field_38;  // the round trip times
+};
 extern void* Unk_27fb2d8;
+extern void* Unk_27fc2d8;
+nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
+u8 Unk_16a7a50_get(const Unk_16a7a50*);
+u8 Unk_16a65e0(Unk_16a8390*);
+void* Unk_16a8380_get(const Unk_16a8380*);
+Unk_165e060 Unk_16b7920(void*, u8, u8, void*, void*, void*);
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 void Unk_165c9b0_set(Unk_165c9b0*, u32);
 void Unk_173ef20(u64 message, void* data, u32 at, u32 size);
@@ -60,7 +103,7 @@ bool Unk_16ae120(void* a0, u32 stations, u8 a2, u8 a3, u8 a4, u32 number) {
         return false;
     }
     nn::pia::transport::PacketWriter* writer = self->field_8;
-    u64 message = writer->vf17(self->vf3(), stations, 9, false, false, false, true);
+    u64 message = writer->vf17(self->vf3().m_Value, stations, 9, false, false, false, true);
     if (message == 0) {
         return false;
     }
@@ -73,4 +116,39 @@ bool Unk_16ae120(void* a0, u32 stations, u8 a2, u8 a3, u8 a4, u32 number) {
     Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(&data[5]), number);  // its high byte first
     Unk_173ef20(message, data, 0, sizeof(data));
     return writer->Unk_173caa0().m_Value == 0;
+}
+
+// 0x71016af560
+bool Unk_16af560(void* a0, u8 station, u64 limit, s32* id) {
+    Unk_16ae120_Self* self = static_cast<Unk_16ae120_Self*>(a0);
+    auto* own = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))->field_98;
+    if (own == nullptr) {
+        return false;
+    }
+    u8 index = Unk_16a7ea0_get(static_cast<const Unk_16a7ea0*>(Unk_27fb2d8));
+    if (index >= 0x20 || index != own->field_38) {
+        return false;
+    }
+    if (Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))->vf9(station) == nullptr) {
+        return false;
+    }
+    u32 first;
+    u32 second;
+    bool known;
+    Unk_165e060 result = Unk_16b7920(static_cast<Unk_27fb2d8_Data*>(Unk_27fb2d8)->field_38, index,
+                                     station, &known, &first, &second);
+    if (result.m_Value != 0) {
+        return false;
+    }
+    u8 data[13];
+    data[0] = 0x4a;
+    data[1] = index;
+    data[2] = Unk_16a7a50_get(static_cast<const Unk_16a7a50*>(Unk_27fb2d8));
+    data[3] = Unk_16a65e0(static_cast<Unk_16a8390*>(Unk_27fb2d8));
+    data[4] = !known;
+    Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(&data[5]), first);
+    Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(&data[9]), second);
+    result = Unk_16c1030(Unk_16a8380_get(static_cast<const Unk_16a8380*>(Unk_27fb2d8)),
+                         id, data, sizeof(data), station, self->vf3(), true, limit);
+    return result.m_Value == 0;
 }
