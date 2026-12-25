@@ -90,6 +90,7 @@ struct Unk_173a5a0_Signer {
     virtual Unk_165e060 vf3(void* nonce, u32 size, void* packet);
 };
 
+// claims nn::pia::transport::PacketHandler
 class PacketHandler {
 public:
     PacketHandler();

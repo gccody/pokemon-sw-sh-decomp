@@ -10,8 +10,6 @@ namespace nn {
 namespace pia {
 namespace transport {
 
-// claims nn::pia::transport::PacketHandler
-
 // 0x710173b080
 PacketHandler::PacketHandler() : field_8(0), field_10(0), field_14(0), field_2c(false), field_2d(false) {}
 
