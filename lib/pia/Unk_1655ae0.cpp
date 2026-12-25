@@ -48,13 +48,12 @@ struct Unk_1655ae0_Job {
 };
 PKMN_OFFSET_ASSERT(Unk_1655ae0_Job, m_Time, 0x10);
 
-// NON_MATCHING: the kind is truncated once more, before the section is entered again.
 // 0x7101655ae0
 void Unk_1655ae0(void* a0, bool queued) {
     Unk_1655ae0_Job* self = static_cast<Unk_1655ae0_Job*>(a0);
     self->m_State = queued ? 6 : 3;
     Unk_1655ae0_Result result;
-    u32 kind;
+    u16 kind;
     {
         Unk_1655ae0_Unlock unlock(&Unk_27fa890->field_40);
         result = self->vf3();
