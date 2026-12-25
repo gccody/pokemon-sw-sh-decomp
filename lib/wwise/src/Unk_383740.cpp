@@ -68,15 +68,11 @@ struct Unk_383740_Self {
 PKMN_OFFSET_ASSERT(Unk_383740_Self, field_60, 0x60);
 struct Unk_383740_Value {
     u32 field_0;
-    union {
-        u16 field_4;
-        struct {
-            bool field_4_0;
-            bool field_4_1;
-        };
-    };
+    bool field_4_0;
+    bool field_4_1;
     Unk_383740_Value() {
-        field_4 = 0;
+        field_4_0 = false;
+        field_4_1 = false;
         field_0 = 0;
     }
 };
@@ -84,15 +80,38 @@ struct Unk_383740_Self_60 {
     u32 field_0;
     Unk_383740_Value field_4[4];
     u8 field_24;
-    Unk_383740_Self_60() : field_24(0) {
-        field_4[0].field_4 = 0;
-        field_0 = 0;
-        field_4[0].field_0 = 0;
-    }
+    Unk_383740_Self_60() : field_0(0), field_24(0) {}
 };
 PKMN_OFFSET_ASSERT(Unk_383740_Self_60, field_24, 0x24);
 void* Unk_3045e0(s32, u64);
 extern u32 Unk_237e820;
+
+// 0x7100383520
+u32 Unk_383520(Unk_2382098* a0, u32 index, u32 id, bool shared, u32 level) {
+    Unk_383740_Self* self = reinterpret_cast<Unk_383740_Self*>(a0);
+    if (index >= 4)
+        return 0x1f;
+    if (self->field_60 == nullptr) {
+        self->field_60 = static_cast<Unk_383740_Self_60*>(Unk_3045e0(Unk_237e820, sizeof(Unk_383740_Self_60)));
+        if (self->field_60 != nullptr) {
+            new (self->field_60) Unk_383740_Self_60;
+        }
+        if (self->field_60 == nullptr) {
+            return 0x34;
+        }
+    }
+    if (static_cast<s32>(self->field_60->field_0) <= static_cast<s32>(level)) {
+        self->field_60->field_0 = level;
+        Unk_383740_Self_60* values = self->field_60;
+        if (values->field_4[index].field_4_1 != shared || values->field_4[index].field_0 != id) {
+            values->field_4[index].field_4_1 = shared;
+            values->field_4[index].field_0 = id;
+            self->vf48(false);
+            self->vf34(index);
+        }
+    }
+    return 1;
+}
 
 // 0x7100383640
 u32 Unk_383640(void* a0, u32 a1, bool a2) {

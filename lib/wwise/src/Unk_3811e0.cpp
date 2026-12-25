@@ -2,12 +2,13 @@
 #include <types.h>
 #include "wwise/src/sorted_array.h"
 
-namespace {
 struct Unk_3811e0_Key {
     f32 field_0;
     u32 field_4;
     u32 field_8;
 };
+
+namespace {
 struct Unk_3811e0_Item {
     u8 _0[0x270];
     Unk_3811e0_Key field_270;
@@ -57,11 +58,8 @@ struct Unk_3811e0_Array : Unk_Array<Unk_3811e0_Item*, Unk_PoolDefault, 8> {
 }
 
 // 0x71003811e0
-void* Unk_3811e0(void* a0, u64 a1, u64 a2) {
+void* Unk_3811e0(void* a0, Unk_3811e0_Key key) {
     auto* self = static_cast<Unk_3811e0_Array*>(a0);
-    Unk_3811e0_Key key;
-    reinterpret_cast<u64&>(key) = a1;
-    key.field_8 = static_cast<u32>(a2);
     bool found;
     Unk_3811e0_Item** item = self->BinarySearch(key, found);
     if (item != nullptr) {
