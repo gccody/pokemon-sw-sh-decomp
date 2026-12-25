@@ -34,7 +34,8 @@ void* Unk_6ae890(void* a0) {
     if (session != nullptr) {
         Unk_6ae890_Links* end = &session->field_198;
         for (Unk_6ae890_Links* node = end->field_8; node != end; node = node->field_8)
-            self->field_160.PushBackInsert(static_cast<Unk_6ae890_Node*>(node)->field_10, Unk_6afc50);
+            self->field_160.PushBackInsert(static_cast<Unk_6ae890_Node*>(node)->field_10,
+                                           Unk_6afc50);
     }
     return &self->field_160;
 }

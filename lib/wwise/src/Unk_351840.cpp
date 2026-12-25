@@ -751,30 +751,24 @@ void Unk_237ff98::vf48(bool a1) {
 
 void Unk_382ac0(Unk_2382098* self, void* a1, u32 a2, u32 a3, u32 a4);
 
-// NON_MATCHING: 12 bytes short. The original keeps the new object's pointer in x8 and sets the
-// result before the last test; the structure of the returns isn't found
 // 0x7100356d50
 u32 Unk_237ff98::vf55(u32 a1, bool a2, s32 a3) {
     if (a1 != 0 && field_b0 == nullptr) {
         field_b0 = static_cast<Unk_237ff98_b0*>(Unk_3045e0(Unk_237e820, sizeof(Unk_237ff98_b0)));
-        if (field_b0 != nullptr)
-            new (field_b0, Unk_Placement()) Unk_237ff98_b0;
-        if (field_b0 == nullptr)
-            return 2;
+        if (field_b0 != nullptr) new (field_b0, Unk_Placement()) Unk_237ff98_b0;
+        if (field_b0 == nullptr) return 2;
     }
     if (field_b0 != nullptr) {
-        if (field_b0->field_0 > a3)
-            return 1;
+        if (field_b0->field_0 > a3) return 1;
         field_b0->field_0 = a3;
-        if (field_b0 == nullptr)
-            return 1;
+        if (field_b0 == nullptr) return 1;
         if (field_b0->field_9 != a2 || field_b0->field_4 != a1) {
             field_b0->field_9 = a2;
             field_b0->field_4 = a1;
             Unk_382ac0(this, nullptr, 0, 0, 4);
         }
     }
-    if (a1 == 0 && field_b0 != nullptr) {
+    if (field_b0 != nullptr && a1 == 0) {
         Unk_3047c0(Unk_237e820, field_b0);
         field_b0 = nullptr;
     }

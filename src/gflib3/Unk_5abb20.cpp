@@ -100,7 +100,7 @@ Unk_2398808::Unk_2398808(Unk_2398808_Owner* owner) : field_8(0) {
 // NON_MATCHING: the loop index: LSR makes it a 64-bit offset induction variable;
 // the original keeps the 32-bit counter (zero-extended, madd) each iteration.
 void Unk_2398808::vf2() {
-    for (u32 i = 0; i < static_cast<u32>(field_10.size()); i++) {
+    for (u32 i = 0; static_cast<s32>(field_10.size()) > i; i++) {
         Unk_5ab480& entry = field_10.at(i);
         entry.field_4 = 0.0f;
         entry.field_0 = 1;
@@ -114,16 +114,16 @@ void Unk_2398808::vf3(Unk_2398808_Owner* owner, const Unk_59f2f0* arg) {
 }
 
 // 0x71005abc90
-// NON_MATCHING: the loop index, as in 0x71005abc00: 64-bit induction variables
-// here, the original keeps i and i * 3 + 1 as 32-bit counters.
 void Unk_2398808::vf4(Unk_2398808_Owner* owner, f32 t) {
     if (t >= 0.999999f)
         return;
-    for (u32 i = 0; i < static_cast<u32>(field_10.size()); i++) {
-        if (field_10.at(i).field_4 > 0.0f) {
-            f32 value = owner->field_360->field_170[i * 3 + 1] ? 1.0f : 0.0f;
-            (field_10.at(i).*Unk_2398678[field_10.at(i).field_0])(1.0f - t, &value);
+    for (u32 i = 0; static_cast<s32>(field_10.size()) > i; i++) {
+        const bool idle = !(field_10.at(i).field_4 > 0.0f);
+        if (idle) {
+            continue;
         }
+        f32 value = owner->field_360->field_170[i * 3 + 1] ? 1.0f : 0.0f;
+        (field_10.at(i).*Unk_2398678[field_10.at(i).field_0])(1.0f - t, &value);
     }
 }
 
