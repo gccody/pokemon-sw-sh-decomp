@@ -9,24 +9,13 @@
 #include <types.h>
 #include <vector>
 
+#include "gflib3/Unk_5ab480.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_d6a8a0.h"
 
 template <class T>
 using Unk_2771620_Vector = std::vector<T, Unk_2771620_Allocator<T>>;
 
-struct alignas(2) Unk_5a1660 {
-    u8 _0[0x2];
-};
-struct alignas(8) Unk_5a1ae0 {
-    u8 _0[0x8];
-};
-struct alignas(4) Unk_5ab480 {
-    u8 _0[0xc];
-};
-struct alignas(16) Unk_5ab6d0 {
-    u8 _0[0x20];
-};
 struct alignas(16) Unk_5acb00 {
     u8 _0[0xf0];
 };
@@ -223,13 +212,13 @@ struct alignas(8) Unk_14f7ad0 {
 };
 
 // 0x71005a1660
-template void Unk_2771620_Vector<Unk_5a1660>::__append(size_t);
+template void Unk_2771620_Vector<s16>::__append(size_t);
 // 0x71005a1ae0
-template void Unk_2771620_Vector<Unk_5a1ae0>::__append(size_t);
+template void Unk_2771620_Vector<u64>::__append(size_t);
 // 0x71005ab480
 template void Unk_2771620_Vector<Unk_5ab480>::__append(size_t);
 // 0x71005ab6d0
-template void Unk_2771620_Vector<Unk_5ab6d0>::__append(size_t);
+template void Unk_2771620_Vector<Unk_5ab4c0>::__append(size_t);
 // 0x71005acb00
 template void Unk_2771620_Vector<Unk_5acb00>::reserve(size_t);
 // 0x71005bc5b0

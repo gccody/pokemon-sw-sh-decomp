@@ -215,11 +215,11 @@ struct Unk_17e9010_Result {
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_2398420 {
     virtual void vf0();
-    Unk_2398420(void*);
+    Unk_2398420(Unk_2398808_Owner*);
 };
 struct Unk_2398788 {
     virtual void vf0();
-    Unk_2398788(void*);
+    Unk_2398788(Unk_2398808_Owner*);
 };
 struct Unk_2398808 {
     virtual void vf0();
@@ -719,7 +719,7 @@ void Unk_59d200(void* a0, void* a1, void* a2) {
     }
     reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(p1_);
     ++r1->field_80;
-    new (r0) Unk_2398420(a2);
+    new (r0) Unk_2398420(reinterpret_cast<Unk_2398808_Owner*>(a2));
     --r1->field_80;
     Unk_2398420* p0 = self->field_10;
     self->field_10 = r0;
@@ -738,7 +738,7 @@ void Unk_59d200(void* a0, void* a1, void* a2) {
     }
     reinterpret_cast<u64*>(r3)[v1] = reinterpret_cast<u64>(p1_);
     ++r3->field_80;
-    new (r2) Unk_2398788(a2);
+    new (r2) Unk_2398788(reinterpret_cast<Unk_2398808_Owner*>(a2));
     --r3->field_80;
     Unk_2398788* p1 = self->field_30;
     self->field_30 = r2;
