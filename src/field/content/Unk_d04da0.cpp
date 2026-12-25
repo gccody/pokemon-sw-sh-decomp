@@ -84,7 +84,7 @@ void Unk_23dd0b8::vf8() {
     field_418.clear();
 }
 
-// Its slot 13 (0x7100c70840, not decompiled), with the parameters the slot
+// Its slot 13 (0x7100c70840, src/unsorted/Unk_c70100.cpp), with the parameters the slot
 // has: Unk_23dc940's version (0x7100c628d0) stores the last two at +0x2a8 and
 // +0x348. A free function: Unk_23dc940.h declares vf13 without them.
 bool Unk_c70840(Unk_23dd0b8* self,

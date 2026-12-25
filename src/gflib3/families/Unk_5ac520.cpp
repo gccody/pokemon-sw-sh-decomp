@@ -461,8 +461,7 @@ template void Unk_2771620_Vector<Unk_cee200>::__push_back_slow_path<Unk_cee200 c
 struct Unk_cee3c0 {
     u32 field_0;
 };
-template void Unk_2771620_Vector<Unk_cee3c0>::__push_back_slow_path<Unk_cee3c0 const&>(
-    Unk_cee3c0 const&);
+template void Unk_2771620_Vector<Unk_cee3c0>::__push_back_slow_path<Unk_cee3c0>(Unk_cee3c0&&);
 
 // 0x7100da5900
 struct Unk_da5900 {

@@ -2,7 +2,7 @@
 //
 // The constructor of Unk_23dee88, a field object on Unk_23dcdd0
 // (src/unsorted/Unk_23dcdd0.h): three values and its area (field 6 of its table), and up
-// to eight names with two values each (field 8).
+// to eight names with two values each (field 8). Its slot 13 makes the part for the area.
 #include <arm_neon.h>
 
 #include <types.h>
@@ -10,6 +10,7 @@
 #include "flatbuffers/flatbuffers.h"
 #include "unsorted/Unk_23dcdd0.h"
 #include "unsorted/Unk_Table.h"
+#include "unsorted/Unk_c70ef0.h"
 #include "unsorted/Unk_d0c0.h"
 
 using Unk_Tables = flatbuffers::Vector<flatbuffers::Offset<Unk_Table>>;
@@ -32,7 +33,7 @@ public:
     u32 field_530;
     u32 field_534;
     f32 field_538;
-    u64 field_540;
+    Unk_2399bf0* field_540;
     u32 field_548;
     float32x4_t field_550;
     float32x4_t field_560;
@@ -82,5 +83,41 @@ Unk_23dee88::Unk_23dee88(Unk_239a418_Allocator* allocator,
                 break;
         }
     }
-    field_540 = 0;
+    field_540 = nullptr;
+}
+
+struct Unk_c8c840_Vector {
+    u64 field_0 = 0;
+    u64 field_8 = 0;
+};
+
+// 0x7100c8ce70: slot 13: the base's, then the part for the area, if it has none yet.
+bool Unk_c8ce70(Unk_23dee88* self,
+                void* arg,
+                Unk_239a418_Ref<Unk_239a418> first,
+                Unk_239a418_Ref<Unk_239a418> second,
+                Unk_239a418_Ref<Unk_239a418> third,
+                u64 field_2a8,
+                u64 field_348) {
+    if (!self->Unk_23dcdd0::vf13(arg, first, second, third, field_2a8, field_348))
+        return false;
+    Unk_c70cc0(self,
+               reinterpret_cast<const float32x4_t&>(
+                   static_cast<const Unk_c8c840_Vector&>(Unk_c8c840_Vector())),
+               2, self->field_538);
+    if (self->field_540 == nullptr) {
+        self->field_540 = Unk_Create(self, field_348);
+        if (self->field_540 != nullptr) {
+            switch (self->field_548) {
+                case 1:
+                    Unk_c70ef0(self->field_540, &self->field_550, self->field_580);
+                    break;
+                case 2:
+                    Unk_c71010(self->field_540, self->field_550, self->field_570, self->field_560);
+                    break;
+            }
+            Unk_11161b0(self->field_540, 0x10);
+        }
+    }
+    return true;
 }

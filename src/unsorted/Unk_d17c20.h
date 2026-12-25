@@ -83,8 +83,8 @@ public:
     virtual void vf46();
     virtual f32 vf47(const void* name, f32 none);
     virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
+    virtual u32 vf49(const void* name, u32 none);
+    virtual void vf50(const void* name, u32 value);
     virtual bool vf51(const void* name, u32 arg);
     virtual void vf52();
     virtual void vf53();
