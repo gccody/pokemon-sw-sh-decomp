@@ -88,7 +88,8 @@ struct Unk_cea260_Self_0 {
 void Unk_c88f00(void*);
 void Unk_ce8e50(void*);
 void Unk_ce9160(void*);
-void Unk_ce89c0(void*);
+class Unk_23e4008;
+void Unk_ce89c0(Unk_23e4008*);
 void Unk_c88f10(void*);
 
 // 0x7100ce9ea0
@@ -116,6 +117,6 @@ void Unk_cea260(void* a0) {
         Unk_ce8e50(p0);
     }
     Unk_ce9160(p0);
-    Unk_ce89c0(p0);
+    Unk_ce89c0(reinterpret_cast<Unk_23e4008*>(p0));
     Unk_c88f10(p0);
 }

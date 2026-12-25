@@ -101,9 +101,9 @@ inline void Unk_Fade(Unk_d0e150_Self* self) {
 
 // The swing's step: what it adds to the place.
 // 0x7100d0ea50
-float32x4_t Unk_d0ea50(Unk_d0e150_Self* self) {
+Unk_Vector Unk_d0ea50(Unk_d0e150_Self* self) {
     if (!self->field_4a0)
-        return vdupq_n_f32(0.0f);
+        return {vdupq_n_f32(0.0f)};
     if (self->field_4e0)
         Unk_Fade(self);
     self->field_4d0 += self->field_4d4;
@@ -130,15 +130,15 @@ float32x4_t Unk_d0ea50(Unk_d0e150_Self* self) {
     if (self->field_498 != -1)
         rate = Unk_23c1e98[self->field_498](self->field_4d0);
     ++self->field_4d8;
-    return vfmaq_n_f32(self->field_4b0.value,
-                       vsubq_f32(self->field_4c0.value, self->field_4b0.value), rate);
+    return {vfmaq_n_f32(self->field_4b0.value,
+                        vsubq_f32(self->field_4c0.value, self->field_4b0.value), rate)};
 }
 
 // The random one's step. The next place's easing starts before this one's ends.
 // 0x7100d0ec10
-float32x4_t Unk_d0ec10(Unk_d0e150_Self* self) {
+Unk_Vector Unk_d0ec10(Unk_d0e150_Self* self) {
     if (self->field_510 == 0 || self->field_514 == 0)
-        return vdupq_n_f32(0.0f);
+        return {vdupq_n_f32(0.0f)};
     self->field_560 += self->field_564;
     self->field_568 += self->field_56c;
     if (self->field_580 != 0) {
@@ -166,7 +166,7 @@ float32x4_t Unk_d0ec10(Unk_d0e150_Self* self) {
             self->field_580 = 0;
             self->field_510 = 0;
             self->field_514 = 0;
-            return vdupq_n_f32(0.0f);
+            return {vdupq_n_f32(0.0f)};
         }
         self->field_560 = self->field_568;
         self->field_564 = self->field_56c;
@@ -184,7 +184,7 @@ float32x4_t Unk_d0ec10(Unk_d0e150_Self* self) {
         place = vaddq_f32(
             place, vmulq_n_f32(vsubq_f32(self->field_550.value, self->field_540.value), next));
     }
-    return place;
+    return {place};
 }
 
 // The place along three axes.
@@ -195,7 +195,6 @@ inline float32x4_t Unk_Along(float32x4_t v, float32x4_t x, float32x4_t y, float3
 }
 
 // 0x7100d0e150
-// NON_MATCHING: the operands of the second shake's last sum are swapped
 void Unk_d0e150(void* a0) {
     Unk_d0e150_Self* self = static_cast<Unk_d0e150_Self*>(a0);
     Unk_d39c60_Target value = self->field_420;
@@ -215,10 +214,10 @@ void Unk_d0e150(void* a0) {
     float32x4_t z = Unk_Normalize(vsubq_f32(value.field_10, value.field_0));
     float32x4_t x = Unk_Cross(z, up);
     float32x4_t y = Unk_Cross(x, z);
-    float32x4_t move = Unk_Along(Unk_d0ea50(self), x, y, z);
+    float32x4_t move = Unk_Along(Unk_d0ea50(self).value, x, y, z);
     value.field_10 = vaddq_f32(value.field_10, move);
     value.field_0 = vaddq_f32(value.field_0, move);
-    move = Unk_Along(Unk_d0ec10(self), x, y, z);
+    move = Unk_Along(Unk_d0ec10(self).value, x, y, z);
     value.field_10 = vaddq_f32(value.field_10, move);
     value.field_0 = vaddq_f32(value.field_0, vmulq_n_f32(move, self->field_574));
     self->field_3a0 = value;
