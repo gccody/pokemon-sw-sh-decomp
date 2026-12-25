@@ -58,9 +58,11 @@ namespace pia {
 // common::InetAddress (lib/pia/common/Unk_165fb10.h has the rest).
 class Unk_1652c70 {
 public:
+    Unk_1652c70();
     virtual ~Unk_1652c70();
 
     bool Unk_1652f60() const;  // whether its 16 bytes aren't all zero
+    void Unk_16538d0();        // clears both fields
 
     u8 field_8[0x10];
     u16 field_18;
