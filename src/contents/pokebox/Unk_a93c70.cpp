@@ -13,6 +13,7 @@
 struct Unk_e83430;
 struct Unk_1354890;
 struct Unk_aafbb0;
+class Unk_762d70;
 
 struct Unk_14e6d50;
 
@@ -51,6 +52,10 @@ Unk_14e6d50_Pair Unk_14e6540(void* list);
 u64 Unk_14e6510(void* list, void* cell);
 Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
 u32 Unk_1354890_getField56e(const Unk_1354890* self);
+void Unk_13547b0(void* self, u32 box);
+u16 Unk_762d70_call(const Unk_762d70* self);
+const u8* Unk_ab1140(u64 self, u32 arg1);
+void Unk_aaf920(void* self, u32 item, u32 arg2, u32 arg3);
 
 // The game's data (0x71024ba4e0), and its field (0x71024ba5a8).
 struct Unk_24ba4e0_Type {
@@ -72,6 +77,7 @@ struct Unk_TopView_At {
     u32 field_0;
     u8 field_4;
     u8 field_5;
+    u16 field_6;  // the item it holds
 };
 
 struct Unk_TopView {
@@ -247,6 +253,62 @@ void Unk_a95e60(void* a0, u32 a1) {
             }
         }
     }
+}
+
+// 0x7100a9a7e0
+// Goes to another box, a1 further: fills in the second list, which slides in.
+bool Unk_a9a7e0(void* a0, u32 a1) {
+    Unk_TopView* self = static_cast<Unk_TopView*>(a0);
+    Unk_239a418_Ref<Unk_239a418> boxes = Unk_Boxes();
+    const s32 current = Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(boxes.m_ptr));
+    const s32 count = Unk_13533f0(boxes.m_ptr);
+    s32 box = current + static_cast<s32>(a1);
+    if (box < 0)
+        box += count;
+    else if (box >= count)
+        box -= count;
+    if (box == current)
+        return false;
+    for (u32 i = 0; i < 30; ++i) {
+        const u64 pokemon = Unk_ab16d0(self->field_5f0, 0, box, i)
+                                ? 0
+                                : Unk_aac6b0_call(self->field_5e8, 0, box, i);
+        Unk_ab0d70(self->field_5f0, pokemon, 2, i, false);
+        bool empty = false;
+        if (self->field_618 == 1) {
+            const u8* items = Unk_ab1140(reinterpret_cast<u64>(self->field_5f0), 2);
+            u32 item = 0;
+            if (pokemon != 0)
+                item = Unk_762d70_call(reinterpret_cast<const Unk_762d70*>(pokemon));
+            const Unk_TopView_At* at = reinterpret_cast<const Unk_TopView_At*>(
+                Unk_aafbb0_getField690Ptr(static_cast<Unk_aafbb0*>(self->field_5f8)));
+            if (at->field_6 != 0 && at->field_0 == 0 && at->field_4 == box && at->field_5 == i)
+                Unk_aaf920(self->field_5f8, 0, 0, items[i]);
+            else
+                Unk_aaf920(self->field_5f8, item, 0, items[i]);
+            empty = item == 0;
+        }
+        if (pokemon != 0) {
+            void* icons = self->field_5f0;
+            Unk_ab2d40(icons, 2, i, Unk_aa8470(self, 0, box, i) ? 0 : 2, empty);
+            icons = self->field_5f0;
+            Unk_ab2e90(icons, 2, i, Unk_a98a80(self, 0, box, i));
+        }
+    }
+    Unk_ab0c80(self->field_5f0, 0, true);
+    Unk_a9aba0(self, box, true);
+    Unk_SetWallpaper(self, Unk_13546c0(reinterpret_cast<u64>(boxes.m_ptr), box), true);
+    Unk_13547b0(boxes.m_ptr, box);
+    if (static_cast<s32>(a1) >= 0) {
+        Unk_e837c0(self->Layout(), "anime_box_shift_right");
+        Unk_e833a0(self->Layout(), "anime_box_shift_left");
+        Unk_e833a0(self->Layout(), "anime_L_header_box_00_arrow_r");
+    } else {
+        Unk_e837c0(self->Layout(), "anime_box_shift_left");
+        Unk_e833a0(self->Layout(), "anime_box_shift_right");
+        Unk_e833a0(self->Layout(), "anime_L_header_box_00_arrow_l");
+    }
+    return true;
 }
 
 // 0x7100a9ad10
