@@ -147,7 +147,7 @@ void CreateSessionJob::Unk_17231d0(u32 state) {
 }
 
 // 0x71017231f0
-void CreateSessionJob::Unk_17231f0(u32 state, u32 value, const Unk_165e060& result) {
+void CreateSessionJob::Unk_17231f0(u32 state, u32 value, Unk_165e060 result) {
     Unk_172c670(Unk_27fc0a8, state, value, result);
 }
 

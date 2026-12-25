@@ -368,7 +368,7 @@ void RandomMatchmakeJob::Unk_1729140(u32 state) {
 }
 
 // 0x7101729160
-void RandomMatchmakeJob::Unk_1729160(u32 state, u32 value, const Unk_165e060& result) {
+void RandomMatchmakeJob::Unk_1729160(u32 state, u32 value, Unk_165e060 result) {
     Unk_172c670(Unk_27fc0a8, state, value, result);
 }
 

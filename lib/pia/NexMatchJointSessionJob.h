@@ -6,8 +6,8 @@
 
 // What a job's step returns: what to do next, and after how many frames.
 struct Unk_JobResult {
-    Unk_JobResult(u16 kind, u16 wait = 0) : kind(kind), wait(wait) {}
-    u16 kind;
+    Unk_JobResult(u8 kind, u16 wait = 0) : kind(kind), wait(wait) {}
+    u8 kind;
     u16 wait;
 };
 
@@ -70,6 +70,8 @@ struct Unk_1734ed0 {
     bool Unk_17352d0(const u64*, u16) const;
     bool Unk_17354c0(u64) const;
     void Unk_1735260();
+    void Unk_1735840();
+    void Unk_1735b00(u64, bool);
     void Unk_1735510();
     u32 Unk_1735590(u64) const;
     void Unk_17355d0();
@@ -82,20 +84,20 @@ struct Unk_NexMatchMesh {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual bool vf4(u32*, bool*);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual nn::pia::Unk_165e060 vf8(void*, void*, u32, u32);
     virtual void vf9();
-    virtual void vf10();
+    virtual nn::pia::Unk_165e060 vf10(void*, u32);
     virtual void vf11();
     virtual nn::pia::Unk_165e060 vf12(void*, u32);
     virtual bool vf13();
     virtual nn::pia::Unk_165e060 vf14(void*, u32);
     virtual bool vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual bool vf17();
     virtual nn::pia::Unk_165e060 vf18(void*, u32);
     virtual bool vf19();
     virtual nn::pia::Unk_165e060 vf20(void*, u32);
@@ -137,13 +139,19 @@ struct Unk_27fc0a8_Data_8 {
 };
 
 struct Unk_27fc0a8_Data {
+    void Unk_Set(u32 value) {
+        field_20c = value;
+        field_210 = true;
+    }
     u8 _0[0x8];
     Unk_27fc0a8_Data_8* field_8;
     u8 _10[0xa8];
     nn::pia::common::Unk_1734ed0* field_b8;
     u8 _c0[0x8];
     void* field_c8;
-    u8 _d0[0x20];
+    u8 _d0[0x4];
+    u32 field_d4;
+    u8 _d8[0x18];
     u64 field_f0;
     u64 field_f8;
     u8 _100[0x5c];
@@ -157,7 +165,9 @@ struct Unk_27fc0a8_Data {
     u32 field_180[2];
     u8 _188[0x8];
     u32 field_190[2];
-    u8 _198[0x7c];
+    u8 _198[0x74];
+    u32 field_20c;
+    bool field_210;
     u32 field_214;
     bool field_218;
 };
@@ -179,11 +189,15 @@ struct Unk_27fa890_Data {
 PKMN_OFFSET_ASSERT(Unk_27fa890_Data, field_30, 0x30);
 
 struct Unk_1655080 {
+    void Unk_1655110();
     void Unk_16551b0(nn::pia::Unk_165e060);
     void Unk_1655220(nn::pia::Unk_165e060);
     bool Unk_IsDone() const { return field_0 == 2 || field_0 == 3 || field_0 == 4; }
-    u32 field_0;
-    u8 _4[0x24];
+    // The result that it is done with.
+    nn::pia::Unk_165e060 Unk_Result() const { return field_4; }
+    u32 field_0;  // the state
+    nn::pia::Unk_165e060 field_4;
+    u8 _14[0x14];
     bool field_28;
 };
 PKMN_OFFSET_ASSERT(Unk_1655080, field_28, 0x28);
@@ -211,7 +225,7 @@ public:
     u64 field_200;
     u64 field_208;
     u64 field_210;
-    u8 _218[0x8];
+    u64 field_218;
     nn::pia::Unk_165e060 field_220;
     u32 field_230;
     bool field_234;
