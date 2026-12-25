@@ -65,9 +65,6 @@ struct Unk_658e70_Self {
     u8 field_68[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_658e70_Self, field_68, 0x68);
-struct Unk_239f5e8 {
-    void vf_type();
-};
 struct Unk_239f6c0 {
     void vf_type();
 };
@@ -259,16 +256,6 @@ void Unk_658e60(void* a0) {
 void Unk_658e70(void* a0, u32 a1) {
     Unk_658e70_Self* self = static_cast<Unk_658e70_Self*>(a0);
     reinterpret_cast<nn::hid::VibrationPlayer*>(self->field_68)->SetCurrentPosition(a1);
-}
-
-// 0x71006592a0
-void Unk_6592a0(u64 a0) {
-    reinterpret_cast<Unk_239f5e8*>(a0 - 0x48)->vf_type();
-}
-
-// 0x71006592b0
-void Unk_6592b0(u64 a0) {
-    reinterpret_cast<Unk_239f5e8*>(a0 - 0x50)->vf_type();
 }
 
 // 0x710065a770
