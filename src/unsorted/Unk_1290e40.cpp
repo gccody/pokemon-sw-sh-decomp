@@ -17,29 +17,8 @@
 // emitted in: Unk_242ae80's vf7 stores what makes Unk_242b020 and
 // Unk_242b0f0 (0x7101291cb0 and 0x7101292440, lambdas in the original,
 // functions local to the TU here), and its vf8 makes Unk_242b1c0.
-#include "unsorted/Unk_23f43c8.h"
+#include "unsorted/Unk_24283e8.h"
 #include "unsorted/Unk_24284d0_Make.h"
-
-// A class on Unk_23f43c8 (vtable 0x71024283f8), in game/pokecamp: only what
-// Unk_242ad98 uses of it is written here.
-class Unk_24283e8 : public Unk_23f43c8 {
-public:
-    ~Unk_24283e8() override;  // 0x710126b950
-    const Unk_239a418_Type* vf_type() override;
-    void vf7() override;  // 0x7101269310
-    u32 vf8() override;
-    void vf9() override;
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-
-    u8 _78[0x348];
-    // What vf7 makes (a class on Unk_24284d0); vf7 runs it with the object.
-    Unk_239a418_Ref<Unk_239a418> field_3c0;
-    u8 _3c8[0x768];
-};
-PKMN_OFFSET_ASSERT(Unk_24283e8, field_3c0, 0x3c0);
-PKMN_SIZE_ASSERT(Unk_24283e8, 0xb30);
 
 // 0x710128c0e0 (in game/pokecamp, not decompiled yet): takes what the
 // owner keeps under `hash` into `out`, with the owner locked; whether there

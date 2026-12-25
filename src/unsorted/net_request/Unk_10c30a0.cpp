@@ -1,11 +1,12 @@
 // Scope: common
 //
-// A net_request step base.
-// Written by tools/stepgen.py: regenerate, don't edit. Placeholder names
-// (classes after their vtables): rename them once the classes are known.
+// A net_request step base and the step on it that waits on a context of nn::account's. Placeholder
+// names (classes after their vtables): rename them once the classes are known.
+// claims Unk_2413718
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "nn/account.h"
 #include "unsorted/net_request/Unk_109fbe0.h"
 
 // A request step base (vtable 0x7102413718).
@@ -42,6 +43,32 @@ PKMN_OFFSET_ASSERT(Unk_2413718, field_28, 0x28);
 
 // 0x71010c3200 (D2), 0x71010c3260 (D0, a trap: the class is abstract)
 Unk_2413718::~Unk_2413718() = default;
+
+// An interface without data (vtable 0x71024132a8).
+class Unk_2413298 {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+};
+
+// vtable 0x71024136b8: the request that has a context of nn::account's (its vf3 is in
+// src/unsorted/virtual/Unk_10c3070.cpp).
+class Unk_24136a8 : public Unk_2413718 {
+public:
+    ~Unk_24136a8() override;
+    bool vf2() override;  // 0x71010c2e80
+    u32 vf3() override;
+    Unk_109fbe0_Callable* vf11() override;  // 0x71010c3030
+
+    Unk_2413298 field_30;
+    nn::account::AsyncNetworkServiceLicenseInfoContext field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_24136a8, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_24136a8, field_38, 0x38);
+
+// 0x71010c30a0 (D2), 0x71010c3110 (D0)
+Unk_24136a8::~Unk_24136a8() = default;
 
 // 0x71010c3180
 void Unk_2413718::vf4() {

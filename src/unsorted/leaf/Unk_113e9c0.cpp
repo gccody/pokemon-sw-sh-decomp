@@ -404,39 +404,6 @@ void Unk_1147fe0_set(Unk_1147fe0* self, Unk_1147fe0_arg1* value) {
     value->field_10 = v1;
 }
 
-struct Unk_1148770 {
-    u8 _0[0x18];
-    u32 field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_1148770, field_18, 0x18);
-
-// 0x7101148770
-void Unk_1148770_set(Unk_1148770* self, u32 value) {
-    self->field_18 = value;
-}
-
-struct Unk_1148780 {
-    u8 _0[0x1c];
-    u32 field_1c;
-};
-PKMN_OFFSET_ASSERT(Unk_1148780, field_1c, 0x1c);
-
-// 0x7101148780
-void Unk_1148780_set(Unk_1148780* self, u32 value) {
-    self->field_1c = value;
-}
-
-struct Unk_1148790 {
-    u8 _0[0x20];
-    u32 field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_1148790, field_20, 0x20);
-
-// 0x7101148790
-void Unk_1148790_set(Unk_1148790* self, u32 value) {
-    self->field_20 = value;
-}
-
 struct Unk_1148810 {
     virtual void vf0();
 };
