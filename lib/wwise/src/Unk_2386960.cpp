@@ -134,7 +134,7 @@ static inline void Unk_405700_GetStatus(Unk_2386a60_Stream* stream, u32 size, Un
     status.field_4 = result == 0x11 || total >= stream->vf11() ? 0x11 : 1;
 }
 void Unk_408100(void*, u16, u64, void*);
-void Unk_3cbff0(Unk_2383f80*, u8*, u32, u32, u32, Unk_3dd7b0_Buffer*);
+void Unk_3cbff0(Unk_2383f80*, u8*, u16, u32, u32, Unk_3dd7b0_Buffer*);
 struct Unk_404ee0_Input { u8* field_0; u32 field_8; u32 field_c; u32 field_10; bool field_14; };
 struct Unk_404ee0_State { u32 field_0; u32 field_4; u32 field_8; u32 field_c; u8 _10[0x48]; Unk_404ee0_Input field_58; };
 // 0x7100404ee0

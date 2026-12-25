@@ -14,7 +14,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_2384ec0_T, field_58, 0x58);
 
 void Unk_3cbca0(Unk_2383f80* self);
-u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u32 count, u32 arg3, u32 arg4,
+u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u16 count, u32 arg3, u32 arg4,
                Unk_3dd7b0_Buffer* buffer);
 u32 Unk_3cc0e0(Unk_2383f80* self);
 

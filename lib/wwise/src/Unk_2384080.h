@@ -28,7 +28,7 @@ struct Unk_2384080_Stream {
     virtual u32 vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15();
+    virtual u32 vf15(u64 offset, u32 whence, s64* position);
     virtual void vf16();
     virtual void vf17();
 };
