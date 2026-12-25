@@ -27,7 +27,7 @@ void Unk_349ab0(void* a0, void*, u64, u64);
 void Unk_34e6e0(void* a0);
 void Unk_37e0e0(void* a0);
 void Unk_37e350(void* a0, u32 a1, s32 a2, s32 a3, s32 a4);
-void Unk_3862d0(void* a0);
+void Unk_3862d0(void* a0, u64 a1, u32 a2, u32 a3);
 void Unk_3a44a0(void* a0);
 void Unk_3c2c30(void* a0);
 void Unk_3cc3a0(void* a0);
@@ -361,8 +361,8 @@ void Unk_349ef0(void* a0, u64 a1) {
 
 
 // 0x7100356f70
-void Unk_356f70(void* a0) {
-    Unk_3862d0(a0);
+void Unk_356f70(void* a0, u64 a1, u32 a2, u32 a3) {
+    Unk_3862d0(a0, a1, a2, a3);
 }
 
 // 0x7100357af0
