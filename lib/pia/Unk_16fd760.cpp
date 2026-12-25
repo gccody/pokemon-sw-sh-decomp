@@ -11,7 +11,7 @@ Unk_JobResult Unk_16fdc40(void*);
 Unk_JobResult Unk_16fe0d0(void*);
 Unk_JobResult Unk_16fe460(void*);
 Unk_JobResult Unk_16fee50(void*);
-nn::pia::Unk_165e060 Unk_1733220(void*, u32, u32, u32, u64, const u8*, u16, const u64*, u16);
+nn::pia::Unk_165e060 Unk_1733220(void*, u8, u32, u32, u64, const u8*, u32, const u64*, u16);
 void Unk_16faae0(void*);
 Unk_JobResult Unk_16fc900(void*);
 Unk_16a8300_Result* Unk_16a8300_get(const Unk_16a8300*);

@@ -69,7 +69,7 @@ public:
     void vf3() override;
     bool vf4() override;
     bool vf5(Station* station) override;
-    Station* vf6(u32 index) override;
+    Station* vf6() override;
     void vf7(const Event& event) override;
     s32 vf8(Station* station) override;
     bool vf9(void* writer, const SendMessage& message, u32 size, u32 a4) override;

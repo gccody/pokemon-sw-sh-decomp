@@ -6,6 +6,14 @@
 // placeholder names, the class after its first member here.
 #include "pia/common/Unk_165e060.h"
 
+namespace nn {
+namespace pia {
+namespace common {
+class Unk_1734ed0;
+}  // namespace common
+}  // namespace pia
+}  // namespace nn
+
 // The object behind the global Unk_27fc0a8 (no RTTI; its members are free
 // placeholder functions, as Unk_172bd80 is).
 struct Unk_172c3e0_arg0 {
@@ -13,21 +21,39 @@ struct Unk_172c3e0_arg0 {
     struct Unk_70 {
         u8 _0[0x90];
         s32 field_90;
+        u8 _94[4];
+        u32 field_98;
+        u64 field_a0;
+        u8 _a8[0xfb - 0xa8];
+        bool field_fb;  // whether it failed, with the result after it
+        u8 _fc[4];
+        nn::pia::Unk_165e060 field_100;
     }* field_70;
-    u8 _78[0xf0 - 0x78];
+    u8 _78[0xb8 - 0x78];
+    nn::pia::common::Unk_1734ed0* field_b8;
+    u8 _c0[0xf0 - 0xc0];
     u64 field_f0;
     u64 field_f8;
     u8 _100[0x15c - 0x100];
     u8 field_15c;
+    u8 _15d;
+    u16 field_15e[2];
+    u8 field_162;  // which of the pairs is used
+    u8 _163[0x180 - 0x163];
+    u32 field_180[2];
 };
 PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0::Unk_70, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0::Unk_70, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0::Unk_70, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0, field_15c, 0x15c);
+PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0, field_15e, 0x15e);
+PKMN_OFFSET_ASSERT(Unk_172c3e0_arg0, field_180, 0x180);
 
 extern Unk_172c3e0_arg0* Unk_27fc0a8;
 
-bool Unk_172abd0(Unk_172c3e0_arg0* self, u64 id, u8 value, void* arg3, bool arg4);
+bool Unk_172abd0(Unk_172c3e0_arg0* self, u64 id, u8 value, void* arg3, u32 arg4);
 void Unk_172c3e0(Unk_172c3e0_arg0* self, u64 id);
 void Unk_172c450(Unk_172c3e0_arg0* self, u64 id);
 

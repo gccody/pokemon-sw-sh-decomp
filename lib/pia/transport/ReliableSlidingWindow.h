@@ -321,7 +321,7 @@ public:
     virtual void vf3();
     virtual bool vf4();
     virtual bool vf5(Station* station);  // whether it's connected
-    virtual Station* vf6(u32 index);
+    virtual Station* vf6();
     virtual void vf7(const Event& event);
     virtual s32 vf8(Station* station);  // its index
     virtual bool vf9(void* writer, const SendMessage& message, u32 size, u32 a4);
