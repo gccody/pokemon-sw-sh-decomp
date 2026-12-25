@@ -56,9 +56,11 @@ struct Unk_242be70_Body {
     Unk_239a418_Ref<Unk_242be70_Parts> field_1b0;
     u8 _1b8[0x3c0 - 0x1b8];
     void* field_3c0;
+    void* field_3c8;
 };
 PKMN_OFFSET_ASSERT(Unk_242be70_Body, field_1b0, 0x1b0);
 PKMN_OFFSET_ASSERT(Unk_242be70_Body, field_3c0, 0x3c0);
+PKMN_OFFSET_ASSERT(Unk_242be70_Body, field_3c8, 0x3c8);
 
 // The +0x100 member's: plays the animation of a name (its hash taken at run
 // time). Placeholder signature: what the calls pass.
