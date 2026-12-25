@@ -3344,6 +3344,19 @@ way libc++ 7.0.1's do (begin and end pointers, `std::list`'s sentinel and
 size). `include/libcxx` gains libc++ 7.0.1's `<list>`, unchanged (from
 `libcxx-7.0.1.src.tar.xz`, like the headers already there).
 
+### RapidJSON 1.1.0
+
+NEX reads JSON with RapidJSON 1.1.0 (`0x71015c0f20`-`0x71015c33f0` and the
+lookups at `0x71015bb910`-`0x71015bbbe0`). `lib/rapidjson` has the headers of
+its v1.1.0 tag, unchanged but for `msinttypes` (only for MSVC), which is left
+out. A `GenericDocument<UTF8<>, MemoryPoolAllocator<A>, A>` with an allocator
+A over NEX's two allocation hooks (`Unk_15c0f20_Allocator`, whose name isn't
+known) compiles to the executable's 19 functions, `ParseNumber`'s 2,200 bytes
+and `ParseStream` among them, with no change to the library: its layouts, the
+0x100 bytes of the reader's stack, the parse flags (none) and the order of the
+checks are all upstream's. It is instantiated by the file that parses,
+`lib/nex/include/nn/nex/Unk_15bb6c0.cpp`.
+
 ### Strict aliasing
 
 The DDL stream-in functions inline `ByteStream`'s reads. Each read checks the

@@ -783,6 +783,8 @@ Sword,Shield,Size,Name
 0x7101f38148,0x7101f38148,12,f_seek.mode@liolib
 0x7101f38154,0x7101f38154,12,f_setvbuf.mode@liolib
 0x7101f38160,0x7101f38160,4,CLIBS@loadlib
+0x7101f3aba6,0x7101f3aba6,,_ZZN9rapidjson13GenericReaderINS_4UTF8IcEES2_21Unk_15c0f20_AllocatorE19ParseStringToStreamILj0ES2_S2_NS_19GenericStringStreamIS2_EENS4_11StackStreamIcEEEEvRT2_RT3_E6escape
+0x7101f3aca8,0x7101f3aca8,,_ZZN9rapidjson8internal5Pow10EiE1e
 0x7101f3c0f7,0x7101f3c0f7,,Unk_1f3c0f7
 0x7101f3c0fb,0x7101f3c0fb,,Unk_1f3c0fb
 0x7101f3c0ff,0x7101f3c0ff,,Unk_1f3c0ff

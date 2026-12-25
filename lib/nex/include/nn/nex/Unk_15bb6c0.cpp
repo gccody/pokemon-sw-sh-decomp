@@ -4,10 +4,12 @@
 // it: String's assignments, a byte ring buffer, a random generator's seeding
 // and rapidjson 1.1 object lookups. Everything the executable doesn't name
 // keeps a placeholder.
+#include <stdlib.h>
 #include <string.h>
 
 #include <nn/nex/Call.h>
 #include <nn/nex/String.h>
+#include <rapidjson/document.h>
 
 // 0x71015bab00
 nn::nex::String& nn::nex::String::operator=(const String& other) {
@@ -111,184 +113,90 @@ void Unk_15bb890_init(Unk_15bb890* self) {
 // 0x71015bb900
 void Unk_15bb900(void*) {}
 
-// rapidjson 1.1's GenericValue, as these functions use it (64-bit, no 48-bit
-// pointers; the flags are rapidjson's): a
-// value is 0x18 bytes, its flags in the last two, a short string inline.
-enum {
-    kBoolFlag = 0x0008,
-    kNumberFlag = 0x0010,
-    kStringFlag = 0x0400,
-    kInlineStrFlag = 0x1000,
-    kTrueFlag = 2 | kBoolFlag,
-    kConstStringFlag = 5 | kStringFlag,
+// NEX's allocation hooks, null for malloc and free. A block starts with the
+// function that frees it.
+extern void* (*Unk_27f2a70)(size_t size);
+extern void (*Unk_27f2a78)(void* p);
+
+struct Unk_15c0f20_Block {
+    void (*m_free)(void* p);
+    u64 field_8;
 };
 
-struct Unk_15bb950_Member;
+inline void* Unk_15c0f20_Allocate(size_t size) {
+    size_t total = (size + sizeof(Unk_15c0f20_Block) + 7) & ~static_cast<size_t>(7);
+    Unk_15c0f20_Block* block =
+        static_cast<Unk_15c0f20_Block*>(Unk_27f2a70 != nullptr ? Unk_27f2a70(total) : malloc(total));
+    block->m_free = Unk_27f2a78;
+    return block + 1;
+}
 
-class Unk_15bb950_Value {
+inline void Unk_15c0f20_Free(void* p) {
+    if (p == nullptr) {
+        return;
+    }
+    Unk_15c0f20_Block* block = static_cast<Unk_15c0f20_Block*>(p) - 1;
+    if (block->m_free != nullptr) {
+        block->m_free(block);
+    } else {
+        free(block);
+    }
+}
+
+// The allocator rapidjson is instantiated with, itself allocated by the hooks.
+class Unk_15c0f20_Allocator {
 public:
-    struct String {
-        u32 length;
-        u32 hashcode;
-        const char* str;
-    };
-    struct ShortString {
-        enum { MaxChars = 22, MaxSize = MaxChars - 1, LenPos = MaxSize };
-        char str[MaxChars];
-        u32 GetLength() const { return static_cast<u32>(MaxSize - str[LenPos]); }
-    };
-    struct Number {
-        int i;
-        int padding;
-    };
-    struct Object {
-        u32 size;
-        u32 capacity;
-        Unk_15bb950_Member* members;
-    };
-    struct Flag {
-        char payload[22];
-        u16 flags;
-    };
-    union Data {
-        String s;
-        ShortString ss;
-        Number n;
-        Object o;
-        Flag f;
-    };
+    static const bool kNeedFree = true;
 
-    // rapidjson's GenericStringRef: a string and its length.
-    struct StringRef {
-        explicit StringRef(const char* str) : s(str), length(StrLen(str)) {}
+    static void* operator new(size_t size) noexcept { return Unk_15c0f20_Allocate(size); }
+    static void operator delete(void* p) noexcept { Unk_15c0f20_Free(p); }
 
-        static u32 StrLen(const char* str) {
-            const char* end = str;
-            while (*end != '\0') {
-                ++end;
-            }
-            return static_cast<u32>(end - str);
+    void* Malloc(size_t size) { return size != 0 ? Unk_15c0f20_Allocate(size) : nullptr; }
+    void* Realloc(void* old, size_t oldSize, size_t size) {
+        if (size == 0) {
+            Unk_15c0f20_Free(old);
+            return nullptr;
         }
-
-        const char* s;
-        u32 length;
-    };
-
-    explicit Unk_15bb950_Value(StringRef ref) : data_() {
-        data_.f.flags = kConstStringFlag;
-        data_.s.str = ref.s;
-        data_.s.length = ref.length;
+        void* p = Unk_15c0f20_Allocate(size);
+        memcpy(p, old, oldSize > size ? size : oldSize);
+        Unk_15c0f20_Free(old);
+        return p;
     }
-
-    bool IsBool() const { return (data_.f.flags & kBoolFlag) != 0; }
-    bool IsTrue() const { return data_.f.flags == kTrueFlag; }
-    bool IsNumber() const { return (data_.f.flags & kNumberFlag) != 0; }
-    int GetInt() const { return data_.n.i; }
-
-    u32 GetStringLength() const {
-        return (data_.f.flags & kInlineStrFlag) ? data_.ss.GetLength() : data_.s.length;
-    }
-    const char* GetString() const {
-        return (data_.f.flags & kInlineStrFlag) ? data_.ss.str : data_.s.str;
-    }
-    bool StringEqual(const Unk_15bb950_Value& rhs) const {
-        const u32 len1 = GetStringLength();
-        const u32 len2 = rhs.GetStringLength();
-        if (len1 != len2) {
-            return false;
-        }
-        const char* const str1 = GetString();
-        const char* const str2 = rhs.GetString();
-        if (str1 == str2) {
-            return true;
-        }
-        return memcmp(str1, str2, len1) == 0;
-    }
-
-    inline Unk_15bb950_Member* MemberBegin() const;
-    inline Unk_15bb950_Member* MemberEnd() const;
-    inline Unk_15bb950_Member* FindMember(const Unk_15bb950_Value& name) const;
-    Unk_15bb950_Member* FindMember(const char* name) const {
-        Unk_15bb950_Value n{StringRef(name)};
-        return FindMember(n);
-    }
-
-    Data data_;
-};
-PKMN_SIZE_ASSERT(Unk_15bb950_Value, 0x18);
-
-struct Unk_15bb950_Member {
-    Unk_15bb950_Value name;
-    Unk_15bb950_Value value;
-};
-PKMN_SIZE_ASSERT(Unk_15bb950_Member, 0x30);
-
-Unk_15bb950_Member* Unk_15bb950_Value::MemberBegin() const {
-    return data_.o.members;
-}
-Unk_15bb950_Member* Unk_15bb950_Value::MemberEnd() const {
-    return data_.o.members + data_.o.size;
-}
-Unk_15bb950_Member* Unk_15bb950_Value::FindMember(const Unk_15bb950_Value& name) const {
-    Unk_15bb950_Member* member = MemberBegin();
-    for (; member != MemberEnd(); ++member) {
-        if (name.StringEqual(member->name)) {
-            break;
-        }
-    }
-    return member;
-}
-
-// A parsed document: its root value first, the parse result's code at 0x58.
-struct Unk_15bb910 {
-    Unk_15bb950_Value m_root;
-    u8 _18[0x40];
-    int m_parseError;
-};
-PKMN_OFFSET_ASSERT(Unk_15bb910, m_parseError, 0x58);
-
-// rapidjson's StringStream: where it reads and where it started.
-struct Unk_15bb910_Stream {
-    explicit Unk_15bb910_Stream(const char* str) : m_src(str), m_head(str) {}
-
-    const char* m_src;
-    const char* m_head;
+    static void Free(void* p) { Unk_15c0f20_Free(p); }
 };
 
-// 0x71015c0f20: parses the stream into the document.
-Unk_15bb910* Unk_15c0f20(Unk_15bb910* self, Unk_15bb910_Stream& stream);
+typedef rapidjson::GenericDocument<rapidjson::UTF8<>,
+                                   rapidjson::MemoryPoolAllocator<Unk_15c0f20_Allocator>,
+                                   Unk_15c0f20_Allocator>
+    Unk_15bb910;
+typedef Unk_15bb910::ValueType Unk_15bb950_Value;
 
 // 0x71015bb910: true when `json` parses.
 bool Unk_15bb910_parse(Unk_15bb910* self, const char* json) {
-    Unk_15bb910_Stream stream(json);
-    Unk_15c0f20(self, stream);
-    return self->m_parseError == 0;
+    self->Parse(json);
+    return self->GetParseError() == rapidjson::kParseErrorNone;
 }
 
-// NON_MATCHING: register allocation: the original keeps the members pointer in
-// one register (x22) from the first load through the end of the search.
 // 0x71015bb950: the bool member `name` of `object`.
 bool Unk_15bb950(const Unk_15bb910* self,
                  const Unk_15bb950_Value& object,
                  const char* name,
                  bool* value) {
-    Unk_15bb950_Member* member = object.FindMember(name);
-    if (member != self->m_root.MemberEnd() && member->value.IsBool()) {
-        *value = member->value.IsTrue();
+    Unk_15bb950_Value::ConstMemberIterator member = object.FindMember(name);
+    if (member != self->MemberEnd() && member->value.IsBool()) {
+        *value = member->value.GetBool();
         return true;
     }
     return false;
 }
 
-// NON_MATCHING: register allocation: the original keeps the members pointer in
-// one register (x22) from the first load through the end of the search.
 // 0x71015bbaa0: the number member `name` of `object`, as an int.
 bool Unk_15bbaa0(const Unk_15bb910* self,
                  const Unk_15bb950_Value& object,
                  const char* name,
                  int* value) {
-    Unk_15bb950_Member* member = object.FindMember(name);
-    if (member == self->m_root.MemberEnd()) {
+    Unk_15bb950_Value::ConstMemberIterator member = object.FindMember(name);
+    if (member == self->MemberEnd()) {
         return false;
     }
     if (!member->value.IsNumber()) {
