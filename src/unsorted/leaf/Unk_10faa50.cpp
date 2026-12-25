@@ -10,7 +10,8 @@ struct Unk_10faa50 {
 PKMN_OFFSET_ASSERT(Unk_10faa50, field_50, 0x50);
 
 u32 Unk_6a0d40();
-void Unk_10faaa0(void*);
+struct Unk_10faaa0_Self;
+void Unk_10faaa0(Unk_10faaa0_Self*);
 
 // 0x71010faa50
 void Unk_10faa50_call(Unk_10faa50* self) {
@@ -18,7 +19,7 @@ void Unk_10faa50_call(Unk_10faa50* self) {
         u32 r0 = Unk_6a0d40();
         if ((r0 & 0xff) != 2)
             return;
-        Unk_10faaa0(self);
+        Unk_10faaa0(reinterpret_cast<Unk_10faaa0_Self*>(self));
         self->field_50 = 0;
     }
 }

@@ -22,7 +22,7 @@ struct Unk_159b400 {
 };
 PKMN_OFFSET_ASSERT(Unk_159b400, field_8, 0x8);
 
-void Unk_163ece0(u64);
+void Unk_163ece0(u64, u64);
 
 struct Unk_159b410 {
     u8 _0[0x8];
@@ -37,7 +37,7 @@ namespace nex {
 class NgsBridgeImp {
 public:
     u64 vf2();
-    void vf4();
+    void vf4(u64 value);
     void vf5(u64 value);
 };
 }  // namespace nex
@@ -50,9 +50,9 @@ u64 nn::nex::NgsBridgeImp::vf2() {
 }
 
 // 0x710159b400
-void nn::nex::NgsBridgeImp::vf4() {
+void nn::nex::NgsBridgeImp::vf4(u64 value) {
     const Unk_159b400* self = reinterpret_cast<const Unk_159b400*>(this);
-    Unk_163ece0(self->field_8);
+    Unk_163ece0(self->field_8, value);
 }
 
 // 0x710159b410

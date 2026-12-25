@@ -87,7 +87,8 @@ void Unk_104bf60(u64);
 extern u64 Unk_27d1048;
 extern u64 Unk_24ba150;
 void Unk_e80580(u64, u32, bool);
-void Unk_bba890(void*, u64, u32, void*, bool, bool, bool);
+struct Unk_bba890_Self;
+void Unk_bba890(Unk_bba890_Self*, u64, u32, void*, bool, bool, bool);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 
 // 0x7100ba8da0
@@ -174,7 +175,8 @@ void Unk_bb5540(void* a0) {
     l0.field_18 = 0;
     l0.field_0 = 0;
     l0.field_8 = 0;
-    Unk_bba890(p0, v3 == 0 ? 0xce898ec959013589 : 0xce898dc9590133d6, 0, &l0, 0, 1, 0);
+    Unk_bba890(reinterpret_cast<Unk_bba890_Self*>(p0),
+               v3 == 0 ? 0xce898ec959013589 : 0xce898dc9590133d6, 0, &l0, 0, 1, 0);
     u64 v4 = l0.field_8;
     if (v4 == 0) {
         return;

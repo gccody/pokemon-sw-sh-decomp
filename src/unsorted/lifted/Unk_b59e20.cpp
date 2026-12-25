@@ -903,11 +903,15 @@ extern u64 Unk_27d8678;
 extern u64 Unk_27d8680;
 extern u64 Unk_27d8688;
 extern u64 Unk_27d8690;
-void Unk_b68140(void*, void*, void*, void*);
-void Unk_b68290(void*, void*, void*, void*);
-void Unk_b683e0(void*, void*, void*, void*);
+struct Unk_b68140_Self;
+void Unk_b68140(Unk_b68140_Self*, void*, void*, void*);
+struct Unk_b68290_Self;
+void Unk_b68290(Unk_b68290_Self*, void*, void*, void*);
+struct Unk_b683e0_Self;
+void Unk_b683e0(Unk_b683e0_Self*, void*, void*, void*);
 void Unk_b68540(void*, void*, void*, void*);
-void Unk_b686b0(void*, void*, void*, void*);
+struct Unk_b686b0_Self;
+void Unk_b686b0(Unk_b686b0_Self*, void*, void*, void*);
 
 // 0x7100b59e20
 void Unk_23cfe40::Unk_b59e20() {
@@ -1613,21 +1617,25 @@ void Unk_b676b0(void* a0, void* a1, void* a2, u64 a3) {
     Unk_b676b0_Arg1* p1_ = static_cast<Unk_b676b0_Arg1*>(a1);
     switch (p1_->field_8) {
         case 3:
-            Unk_b68140(a0, p1_, a2, reinterpret_cast<void*>(a3));
+            Unk_b68140(reinterpret_cast<Unk_b68140_Self*>(a0), p1_, a2,
+                       reinterpret_cast<void*>(a3));
             return;
         case 4:
-            Unk_b68290(a0, p1_, a2, reinterpret_cast<void*>(a3));
+            Unk_b68290(reinterpret_cast<Unk_b68290_Self*>(a0), p1_, a2,
+                       reinterpret_cast<void*>(a3));
             return;
         default:
             return;
         case 6:
-            Unk_b683e0(a0, p1_, a2, reinterpret_cast<void*>(a3));
+            Unk_b683e0(reinterpret_cast<Unk_b683e0_Self*>(a0), p1_, a2,
+                       reinterpret_cast<void*>(a3));
             return;
         case 0xc:
             Unk_b68540(a0, p1_, a2, reinterpret_cast<void*>(a3));
             return;
         case 0xd:
-            Unk_b686b0(a0, p1_, a2, reinterpret_cast<void*>(a3));
+            Unk_b686b0(reinterpret_cast<Unk_b686b0_Self*>(a0), p1_, a2,
+                       reinterpret_cast<void*>(a3));
             return;
     }
 }
