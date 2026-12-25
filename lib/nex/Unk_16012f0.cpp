@@ -33,7 +33,7 @@ void Unk_16012f0(void* a0) {
 
 f32 Unk_15bb130(f32 limit);  // a random number
 u32 Unk_15baeb0(u32 limit);  // a random number
-void Unk_1612240(void* self, void* packet, Unk_15b7b20 time);
+void Unk_1612240(void* self, void* packet, const Unk_15b7b20& time);
 
 struct Unk_160cb00_Settings {
     u8 _0[0x1c];
@@ -49,6 +49,10 @@ struct Unk_160cb00_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_160cb00_Self, field_20, 0x20);
 
+inline void Unk_Insert(void* self, void* packet, Unk_15b7b20 time) {
+    Unk_1612240(self, packet, time);
+}
+
 // 0x710160cb00
 void Unk_160cb00(void* a0, void* packet, const Unk_15b7b20& time) {
     auto* self = static_cast<Unk_160cb00_Self*>(a0);
@@ -58,9 +62,9 @@ void Unk_160cb00(void* a0, void* packet, const Unk_15b7b20& time) {
         u32 jitter = self->field_20->field_20;
         Unk_15b7b20 start = time;
         if (jitter != 0) {
-            Unk_1612240(self, packet, start + delay + Unk_15baeb0(jitter));
+            Unk_Insert(self, packet, start + delay + Unk_15baeb0(jitter));
         } else {
-            Unk_1612240(self, packet, start + delay);
+            Unk_Insert(self, packet, start + delay);
         }
     }
 }
