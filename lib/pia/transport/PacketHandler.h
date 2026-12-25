@@ -151,6 +151,7 @@ public:
     virtual Unk_165e060 vf14(bool arg1, bool arg2, u32 arg3, u32 arg4);
     virtual Unk_165e060 vf15(void* arg1, void* arg2, void* arg3);
     void vf9(Unk_16a9320_arg1* arg) override;
+    Unk_165e060 Unk_173caa0();  // the message is complete
 
     Unk_16aa1b0_Ring* field_30;
     ::Unk_173eb50 field_38;
