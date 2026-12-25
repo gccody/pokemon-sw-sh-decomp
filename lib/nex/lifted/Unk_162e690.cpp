@@ -80,24 +80,8 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-struct Unk_1638ca0_Self {
-    u8 _0[0x18];
-    u8 field_18[0x38];
-    u8 field_50[0x78];
-    u8 field_c8[0x28];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1638ca0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_1638ca0_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_1638ca0_Self, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_1638ca0_Self, field_f0, 0xf0);
 struct nn::nex::StationURL {
     ~StationURL();
-};
-struct Unk_24551c8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_24551c8() {}
 };
 struct Unk_1638de0_Self_40;
 struct Unk_1638de0_Self {
@@ -141,18 +125,6 @@ void Unk_1636e90(void* a0) {
     reinterpret_cast<nn::nex::String*>(self->field_90)->Unk_15bc310();
     reinterpret_cast<nn::nex::Key*>(self->field_58)->~Key();
     reinterpret_cast<nn::nex::Buffer*>(self->field_10)->~Buffer();
-}
-
-// 0x7101638ca0
-void Unk_1638ca0(void* a0) {
-    Unk_1638ca0_Self* self = static_cast<Unk_1638ca0_Self*>(a0);
-    new (self) Unk_24551c8;
-    new (reinterpret_cast<u8*>(self) + 0xf0) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_f0)->Unk_15bc310();
-    new (reinterpret_cast<u8*>(self) + 0xc8) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_c8)->Unk_15bc310();
-    reinterpret_cast<nn::nex::StationURL*>(self->field_50)->~StationURL();
-    reinterpret_cast<nn::nex::Buffer*>(self->field_18)->~Buffer();
 }
 
 // 0x7101638de0
