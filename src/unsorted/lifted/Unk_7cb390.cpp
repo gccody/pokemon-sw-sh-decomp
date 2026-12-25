@@ -17,7 +17,7 @@ struct Unk_7cb390_Self_88 {
     u8 field_3a5;
 };
 PKMN_OFFSET_ASSERT(Unk_7cb390_Self_88, field_3a5, 0x3a5);
-void Unk_7fb3c0(u32, u32, u32);
+u32 Unk_7fb3c0(u32, u8, u32);
 
 // 0x71007cb390
 void Unk_7cb390(void* a0, u8 a1) {

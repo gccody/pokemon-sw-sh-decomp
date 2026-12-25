@@ -664,7 +664,7 @@ PKMN_OFFSET_ASSERT(Unk_17e8140_Self, field_398, 0x398);
 PKMN_OFFSET_ASSERT(Unk_17e8140_Self, field_528, 0x528);
 extern Unk_24942d4_Data Unk_24942d4;
 void Unk_17c1f70(Unk_17c1f70_T*, void*);
-void Unk_17d42c0(void*, void*, u64);
+bool Unk_17d42c0(void*, void*, u64);
 u64 Unk_17d4960(void*, u64);
 void Unk_17c1fa0(Unk_17c1fa0_T*, Unk_17c1fa0_Heap*);
 void Unk_17c2cd0(void*, void*);
