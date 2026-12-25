@@ -646,7 +646,7 @@ void Unk_15e6170(void* a0) {
     Unk_15e6170_Self_10* p0 = self->field_10;
     u32 v0 = self->field_8;
     u8 v1 = self->field_18;
-    Unk_15ece10(p0->field_f0, static_cast<u8>(v0), v1);
+    Unk_15ece10(p0->field_f0, v0, v1);
     Unk_15e6170_Self_28* p1 = self->field_28;
     if (p1 != nullptr) {
         p1->vf1();

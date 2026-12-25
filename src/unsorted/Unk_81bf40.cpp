@@ -35,7 +35,7 @@ struct Unk_7caaf0;
 struct Unk_7cb2c0;
 struct Unk_7cb850;
 u32 Unk_7ca1c0_getField150(const Unk_7ca1c0* self);
-u8 Unk_7ca890_get(const Unk_7ca890* self);
+u32 Unk_7ca890_get(const Unk_7ca890* self);
 bool Unk_7caa70_check(const Unk_7caa70* self);
 bool Unk_7caaf0_check(const Unk_7caaf0* self);
 u8 Unk_7cb2c0(void* self, u8 value);
@@ -144,7 +144,7 @@ u8 Unk_81c100(const Unk_819600_Self* self, u8 pokeId, u8* out) {
 // 0x710081c1b0
 void Unk_81c1b0(const Unk_819600_Self* self, const Unk_7f98e0_Arg* arg, void* out) {
     u32 rule = Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(self->field_0));
-    u8 value = Unk_7ca890_get(static_cast<const Unk_7ca890*>(self->field_0));
+    u32 value = Unk_7ca890_get(static_cast<const Unk_7ca890*>(self->field_0));
     Unk_7f98e0(arg, rule, value, Con(self), out);
 }
 

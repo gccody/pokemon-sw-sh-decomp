@@ -158,7 +158,7 @@ void Unk_15d8b50(void* a0) {
 Unk_2450b98::~Unk_2450b98() {
     Unk_15d94a0_Self_10* p0 = field_10;
     u32 v0 = field_8;
-    Unk_15ece10(p0->field_f0, static_cast<u8>(v0), field_18);
+    Unk_15ece10(p0->field_f0, v0, field_18);
     Unk_15d94a0_Self_28* p1 = field_28;
     if (p1 != nullptr) {
         u64 r0 = p1->vf1();

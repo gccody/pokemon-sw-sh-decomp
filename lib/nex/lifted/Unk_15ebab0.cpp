@@ -2530,7 +2530,7 @@ bool Unk_1601b40(void* a0) {
     Unk_1601b40_Self_18* p0 = self->field_18;
     u32 v0 = self->field_8;
     u8 v1 = self->field_20;
-    if (Unk_15ece10(p0->field_f0, static_cast<u8>(v0), v1)) {
+    if (Unk_15ece10(p0->field_f0, v0, v1)) {
         self->field_20 = 0;
     }
     Unk_1601b40_S0* p1 = Unk_GetInstance<Unk_1601b40_S0, 0x28>();

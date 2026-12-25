@@ -832,7 +832,7 @@ bool Unk_15d8090(void* a0) {
     Unk_15d8090_Self_18* p0 = self->field_18;
     u32 v0 = self->field_8;
     u8 v1 = self->field_20;
-    if (!Unk_15ece10(p0->field_f0, static_cast<u8>(v0), v1)) {
+    if (!Unk_15ece10(p0->field_f0, v0, v1)) {
         return false;
     }
     self->field_20 = 0;
