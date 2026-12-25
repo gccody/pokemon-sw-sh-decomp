@@ -105,25 +105,6 @@ PKMN_OFFSET_ASSERT(Unk_b33bf0_Arg1_0, field_48, 0x48);
 struct Unk_b33bf0_S0 {
     u64 _0[0x3];
 };
-struct Unk_b33cd0_Arg1_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_b33cd0_Self {
-    u64 _0[0xb];
-    void* field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_b33cd0_Self, field_58, 0x58);
-struct Unk_b33cd0_Arg1_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_b33cd0_Arg1_0, field_48, 0x48);
-struct Unk_b33cd0_S0 {
-    u64 _0[0x3];
-};
 struct Unk_b399d0_Self_18;
 struct Unk_b399d0_Self_58;
 struct Unk_b399d0_Self {
@@ -1437,7 +1418,6 @@ u32 Unk_b32350(void*);
 extern void* Unk_27f0358;
 Unk_b33b80_S0 Unk_b392d0(void*, void*);
 Unk_b33bf0_S0 Unk_b39540(void*, void*);
-Unk_b33cd0_S0 Unk_b35f80(void*, void*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -1527,34 +1507,6 @@ Unk_b33bf0_S0 Unk_b33bf0(const Unk_b33500_Self* a0, Unk_239a418_Ref<Unk_239a418>
     }
     reinterpret_cast<Unk_b33bf0_Arg1_0_48*>(&p2->field_48)->vf3();
     l0 = nullptr;
-    return result;
-}
-
-// 0x7100b33cd0
-Unk_b33cd0_S0 Unk_b33cd0(void* a0, void* a1) {
-    Unk_b33cd0_Self* self = static_cast<Unk_b33cd0_Self*>(a0);
-    Unk_b33cd0_Arg1_0** p1_ = static_cast<Unk_b33cd0_Arg1_0**>(a1);
-    Unk_b33cd0_S0 result;
-    void* p0 = self->field_58;
-    Unk_b33cd0_Arg1_0* p1 = *p1_;
-    Unk_b33cd0_Arg1_0* l0;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_b33cd0_Arg1_0_48*>(&p1->field_48)->vf2();
-        l0 = p1;
-        reinterpret_cast<Unk_b33cd0_Arg1_0_48*>(&p1->field_48)->vf2();
-    } else {
-        l0 = nullptr;
-    }
-    new (&result) Unk_b33cd0_S0(Unk_b35f80(p0, &l0, 0));
-    Unk_b33cd0_Arg1_0* p2 = l0;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_b33cd0_Arg1_0_48*>(&p2->field_48)->vf3();
-        l0 = nullptr;
-    }
-    if (p1 == nullptr) {
-        return result;
-    }
-    reinterpret_cast<Unk_b33cd0_Arg1_0_48*>(&p1->field_48)->vf3();
     return result;
 }
 

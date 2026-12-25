@@ -99,9 +99,9 @@ void Unk_c33910(void*, u32);
 void Unk_c2d8f0(void*);
 u64 Unk_1500c40(u64);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 u32 Unk_c25c90(u64, void*);
-u32 Unk_c20cb0(void*, void*, void*, void*);
+u32 Unk_c20cb0(const u32&, const u32&, const bool&, const bool&);
 u64 Unk_c314e0(void*, void*);
 
 // 0x7100c316d0
@@ -134,7 +134,7 @@ u64 Unk_c316d0(void* a0) {
 u64 Unk_c32b70(void* a0) {
     Unk_c32b70_Self_0** self = static_cast<Unk_c32b70_Self_0**>(a0);
     Unk_c32b70_Self_0* p0 = *self;
-    u8 r0 = Unk_c20c10(p0->field_5dc);
+    u8 r0 = Unk_c20c10(*reinterpret_cast<const u32*>(p0->field_5dc));
     Unk_c32b70_Self_0_5d0* p1 = p0->field_5d0;
     u8 v0 = p1->field_278->field_58;
     void* p2 = p1->field_280;
@@ -147,8 +147,9 @@ u64 Unk_c32b70(void* a0) {
     u32 l1;
     l1 = 0xb;
     l2 = Unk_c25c90(reinterpret_cast<u64>(p3), &l1) != 0;
-    l3 = Unk_c20cb0(p0->field_5dc, p2, &l0, &l2);
-    if (v1 > Unk_c20c10(&l3)) {
+    l3 = Unk_c20cb0(*reinterpret_cast<const u32*>(p0->field_5dc), *static_cast<const u32*>(p2),
+                    reinterpret_cast<const bool&>(l0), l2);
+    if (v1 > Unk_c20c10(l3)) {
         bool l4;
         l4 = false;
         return Unk_c314e0(p0, &l4);
@@ -164,7 +165,7 @@ u64 Unk_c32b70(void* a0) {
 u64 Unk_c32c60(void* a0) {
     Unk_c32c60_Self_0** self = static_cast<Unk_c32c60_Self_0**>(a0);
     Unk_c32c60_Self_0* p0 = *self;
-    u8 r0 = Unk_c20c10(p0->field_5dc);
+    u8 r0 = Unk_c20c10(*reinterpret_cast<const u32*>(p0->field_5dc));
     Unk_c32c60_Self_0_5d0* p1 = p0->field_5d0;
     u8 v0 = p1->field_278->field_58;
     void* p2 = p1->field_280;
@@ -177,8 +178,9 @@ u64 Unk_c32c60(void* a0) {
     u32 l1;
     l1 = 0xb;
     l2 = Unk_c25c90(reinterpret_cast<u64>(p3), &l1) != 0;
-    l3 = Unk_c20cb0(p0->field_5dc, p2, &l0, &l2);
-    if (v1 > Unk_c20c10(&l3)) {
+    l3 = Unk_c20cb0(*reinterpret_cast<const u32*>(p0->field_5dc), *static_cast<const u32*>(p2),
+                    reinterpret_cast<const bool&>(l0), l2);
+    if (v1 > Unk_c20c10(l3)) {
         u64 v2 = p0->field_4c0;
         if (v2 == 0) {
             return 0;

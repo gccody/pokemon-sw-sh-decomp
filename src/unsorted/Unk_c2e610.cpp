@@ -15,7 +15,7 @@ struct Unk_c2e610_Self {
     u64 _0[0x20];
     u8 field_100[0x8];
 };
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 Unk_c20ea0_Result* Unk_c20ea0(const u8&);
 void Unk_e83850_call(const Unk_e83850*, void*);
 void Unk_e83430_call(const Unk_e83430*, void*);
@@ -34,7 +34,7 @@ static inline void Unk_c2e610_B(void* list, u64 a) {
 void Unk_c2e610(void* a0, void* a1, void* a2) {
     Unk_c2e610_Self* self = static_cast<Unk_c2e610_Self*>(a0);
     u32* p2_ = static_cast<u32*>(a2);
-    const Unk_c20ea0_Result* r0 = Unk_c20ea0(Unk_c20c10(a1));
+    const Unk_c20ea0_Result* r0 = Unk_c20ea0(Unk_c20c10(*static_cast<const u32*>(a1)));
     const u64 v1 = r0->field_10;
     const u64 v2 = r0->field_18;
     switch (*p2_) {

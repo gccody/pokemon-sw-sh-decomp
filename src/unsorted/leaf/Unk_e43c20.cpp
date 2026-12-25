@@ -133,12 +133,12 @@ struct Unk_e47350 {
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(f32 value);
 };
 
 // 0x7100e47350
-void Unk_e47350_call(Unk_e47350* self) {
-    self->vf11();
+void Unk_e47350_call(Unk_e47350* self, f32 value) {
+    self->vf11(value);
 }
 
 void Unk_e4c3c0(void*);

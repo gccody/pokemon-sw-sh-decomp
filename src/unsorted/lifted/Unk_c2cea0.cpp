@@ -135,7 +135,7 @@ struct Unk_c30dd0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_c30dd0_Self, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_c30dd0_Self, field_5f0, 0x5f0);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 Unk_c20ea0_Result* Unk_c20ea0(const u8&);
 bool Unk_14ab2b0(u64, u64);
 void Unk_c2cf70(void*, void*);
@@ -160,12 +160,12 @@ void Unk_c2cea0(void* a0) {
 label0:;
     if (self->field_5d8 == 2) {
     label1:;
-        l0.field_0 = Unk_c20c10(self->field_5dc);
+        l0.field_0 = Unk_c20c10(*reinterpret_cast<const u32*>(self->field_5dc));
         *reinterpret_cast<u64*>(&l0) = Unk_c20ea0(*reinterpret_cast<u8*>(&l0))->field_18;
         v0 = self->field_2b0;
         if (v0 == 0 || Unk_14ab2b0(v0, reinterpret_cast<u64>(&l0))) {
         label2:;
-            l0.field_0 = Unk_c20c10(self->field_5e0);
+            l0.field_0 = Unk_c20c10(*reinterpret_cast<const u32*>(self->field_5e0));
             *reinterpret_cast<u64*>(&l0) = Unk_c20ea0(*reinterpret_cast<u8*>(&l0))->field_10;
             v1 = self->field_2b0;
             if (v1 == 0 || Unk_14ab2b0(v1, reinterpret_cast<u64>(&l0))) {

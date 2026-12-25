@@ -112,9 +112,9 @@ struct Unk_d280d0_S1 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d280d0_S1, field_48, 0x48);
-void Unk_c73490(void*, u32);
+void Unk_c73490(void*, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
-void Unk_d2b100(void*, u32);
+void Unk_d2b100(void*, bool);
 bool Unk_d25a40(void*);
 void Unk_13c9e50(f32);
 template <class T0>
