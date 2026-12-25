@@ -292,6 +292,42 @@ struct Unk_PropBundle {
         return nullptr;
     }
 
+    // Over the properties: where the ID and the value are.
+    struct Iterator {
+        Id* id;
+        T* value;
+
+        Iterator& operator++() {
+            ++id;
+            ++value;
+            return *this;
+        }
+        bool operator!=(const Iterator& other) const { return id != other.id; }
+    };
+
+    Iterator Begin() const {
+        Iterator it;
+        if (field_0 != nullptr) {
+            it.id = reinterpret_cast<Id*>(field_0) + 1;
+            it.value = reinterpret_cast<T*>(field_0 + ValuesOffset(*reinterpret_cast<Id*>(field_0)));
+        } else {
+            it.id = nullptr;
+            it.value = nullptr;
+        }
+        return it;
+    }
+
+    Iterator End() const {
+        Iterator it;
+        if (field_0 != nullptr)
+            it.id = reinterpret_cast<Id*>(field_0 + *reinterpret_cast<Id*>(field_0) * sizeof(Id) +
+                                          sizeof(Id));
+        else
+            it.id = nullptr;
+        it.value = nullptr;
+        return it;
+    }
+
     // The property's value, or `def` when the set doesn't have it.
     T& GetProp(Id id, T& def) const {
         T* value = FindProp(id);
@@ -307,7 +343,8 @@ struct Unk_PropBundle {
     T* AddProp(Id id) {
         u32 count = field_0 != nullptr ? *reinterpret_cast<Id*>(field_0) : 0;
         u32 offset = ValuesOffset(count + 1);
-        u8* data = static_cast<u8*>(Unk_PoolDefault::Alloc(offset + (count + 1) * sizeof(T)));
+        u32 size = (count + 1) * sizeof(T);
+        u8* data = static_cast<u8*>(Unk_PoolDefault::Alloc(offset + size));
         if (data == nullptr)
             return nullptr;
         if (field_0 != nullptr) {
@@ -328,6 +365,13 @@ struct Unk_PropBundle {
         if (value == nullptr)
             value = AddProp(id);
         return value;
+    }
+
+    // Gives the property a value, adding it when the set doesn't have it.
+    void SetProp(Id id, T value) {
+        T* prop = FindOrAddProp(id);
+        if (prop != nullptr)
+            *prop = value;
     }
 
     void Term() {

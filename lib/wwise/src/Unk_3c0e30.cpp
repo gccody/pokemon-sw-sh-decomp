@@ -2,7 +2,7 @@
 // The work memory of the functions at 0x71003c08f0-0x71003c1c60 (points and
 // what is built from them): four arrays of 0x18-byte items and three buffers
 // from an allocator object. Written from the executable. Placeholder names.
-#include "containers.h"
+#include "Unk_3c0e30.h"
 
 // What the buffers come from.
 struct Unk_3c0e30_Alloc {
@@ -11,28 +11,6 @@ struct Unk_3c0e30_Alloc {
     virtual void* vf2(u64 size);  // allocates
     virtual void vf3(void* ptr);  // frees
 };
-
-struct Unk_3c0e30_Item {
-    u8 field_0[0x18];
-};
-
-typedef Unk_Array<Unk_3c0e30_Item, Unk_Pool2381488> Unk_3c0e30_Array;
-
-struct Unk_3c0e30_Point {
-    f32 field_0[3];
-};
-
-struct Unk_3c0e30_T {
-    u32 field_0;  // number of points and one
-    Unk_3c0e30_Array field_8;
-    Unk_3c0e30_Array field_18;
-    Unk_3c0e30_Array field_28;
-    Unk_3c0e30_Array field_38;
-    Unk_3c0e30_Point* field_48;
-    u64* field_50;
-    u64* field_58;
-};
-PKMN_SIZE_ASSERT(Unk_3c0e30_T, 0x60);
 
 void Unk_3c0fb0(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc);
 
