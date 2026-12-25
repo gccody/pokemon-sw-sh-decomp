@@ -104,8 +104,11 @@ void* Unk_7c56e0_check(const Unk_7c56e0*, u32);
 void Unk_794330(Unk_23a8100_Self*, const void*);
 extern Unk_24ba4f0_Data_0* Unk_24ba4f0;
 
+// A parameter that nothing sets: an empty class.
+struct Unk_9bad50_Tag {};
+
 // 0x71009bad50
-Unk_9bad50_Return Unk_9bad50(void*, u16 a1) {
+Unk_9bad50_Return Unk_9bad50(Unk_9bad50_Tag, u16 a1) {
     switch (a1) {
         case 0x30:
         case 0xb6:

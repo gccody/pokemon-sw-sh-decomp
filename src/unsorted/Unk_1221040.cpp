@@ -179,7 +179,8 @@ void Unk_1115380(void*, u32);
 u32 Unk_1179f00_getField68(const Unk_1179f00*);
 void Unk_1185b20_set(Unk_1185b20*, bool);
 bool Unk_1179ee0_getField5a(const Unk_1179ee0*);
-void Unk_11834f0(void*, void*);
+struct Unk_11834f0_Self;
+void Unk_11834f0(Unk_11834f0_Self*, Unk_5cfaf0_Name const&);
 Unk_d0c0_String Unk_1179f10(void*);
 bool Unk_10617a0(u64);
 void Unk_11802c0(u64, u32, bool);
@@ -228,7 +229,8 @@ void Unk_1221040(void* a0) {
     if (r2) {
         Unk_239a418_Ref<Unk_1221040_S7> p5(
             reinterpret_cast<const Unk_239a418_Ref<Unk_1221040_S7>&>(p1->field_3c8));
-        Unk_11834f0(p5.m_ptr, Unk_AddressOf(Unk_1179f10(Unk_117faf0(p1).m_ptr).Unk_5cfaf0()));
+        Unk_11834f0(reinterpret_cast<Unk_11834f0_Self*>(p5.m_ptr),
+                    Unk_1179f10(Unk_117faf0(p1).m_ptr).Unk_5cfaf0());
     }
     if (Unk_10617a0(Unk_27d1048)) {
         return;
