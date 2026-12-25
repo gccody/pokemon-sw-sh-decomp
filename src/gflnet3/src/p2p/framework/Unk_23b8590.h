@@ -30,6 +30,7 @@ class Unk_23b8590 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<gflnet::p2p::framework::pb::SequenceDataHolder>;
 
+    explicit Unk_23b8590(u16 id) : Unk_23a3578(id), field_168(nullptr) {}
     void vf8(const void* data, int size, u64 peer) override;
 
     Message Unk_89a920(const gflnet::p2p::framework::pb::CancelAccepted& cancelAccepted,

@@ -186,7 +186,9 @@ struct Unk_120dd10_Local20 {
 };
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_120dd10_Local20, field_8, 0x8);
-void Unk_12097b0(void*, u16, bool);
+struct Unk_120b710;
+template <class T>
+void Unk_11f2320(void*, u16, bool);
 template <class T>
 void Unk_fe43a0_Update(void* a0);
 struct Unk_120d220;
@@ -221,11 +223,11 @@ void Unk_1209740(void* a0) {
     Unk_1209740_Self_88* p0 = self->field_88;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1209740_Self_88_48*>(&p0->field_48)->vf2();
-        Unk_12097b0(p0, 0, 0);
+        Unk_11f2320<Unk_120b710>(p0, 0, 0);
         reinterpret_cast<Unk_1209740_Self_88_48*>(&p0->field_48)->vf3();
         return;
     }
-    Unk_12097b0(nullptr, 0, 0);
+    Unk_11f2320<Unk_120b710>(nullptr, 0, 0);
 }
 
 // 0x7101209c90
@@ -234,11 +236,11 @@ void Unk_1209c90(void* a0) {
     Unk_1209c90_Self_10* p0 = self->field_10;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1209c90_Self_10_48*>(&p0->field_48)->vf2();
-        Unk_12097b0(p0, 0, 0);
+        Unk_11f2320<Unk_120b710>(p0, 0, 0);
         reinterpret_cast<Unk_1209c90_Self_10_48*>(&p0->field_48)->vf3();
         return;
     }
-    Unk_12097b0(nullptr, 0, 0);
+    Unk_11f2320<Unk_120b710>(nullptr, 0, 0);
 }
 
 // 0x710120b480

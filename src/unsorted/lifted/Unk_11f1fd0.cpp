@@ -347,6 +347,8 @@ PKMN_OFFSET_ASSERT(Unk_11f2fa0_S0, field_a8, 0xa8);
 struct Unk_11f2fa0_S1 {
     u64 _0[0x1];
 };
+struct Unk_11f4ee0;
+template <class T>
 void Unk_11f2320(void*, u16, bool);
 void Unk_6aea40(u64, const Unk_fefcb0_Weak<Unk_23b8fb8>&);
 extern u64 Unk_24ba170;
@@ -405,7 +407,7 @@ void Unk_11f1fd0(void* a0) {
     if (p8 != nullptr) {
         reinterpret_cast<Unk_11f1fd0_Self_5b0_48*>(&p8->field_48)->vf2();
     }
-    Unk_11f2320(p8, 0, false);
+    Unk_11f2320<Unk_11f4ee0>(p8, 0, false);
     if (p8 != nullptr) {
         reinterpret_cast<Unk_11f1fd0_Self_5b0_48*>(&p8->field_48)->vf3();
     }
