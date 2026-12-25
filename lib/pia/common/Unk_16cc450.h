@@ -1,6 +1,7 @@
 #pragma once
 // Pia's pools: elements in a buffer, a list of those in use and one of the others
 // (placeholders, lib/pia/README.md).
+#include <stddef.h>
 #include <types.h>
 
 #include "pia/common/Unk_1734ed0.h"
@@ -9,6 +10,8 @@ template <typename T>
 class Unk_16cc450_Pool {
 public:
     struct Entry {
+        Entry() : data() {}
+
         nn::pia::common::Unk_16580b0_node node;
         T data;
     };
@@ -52,9 +55,15 @@ public:
             node != nullptr
                 ? reinterpret_cast<Entry*>(reinterpret_cast<u64>(node) - static_cast<s64>(m_Pool.m_Offset))
                 : nullptr;
-        new (&entry->data) T();
+        new (entry) Entry;
         m_List.Unk_16580c0(&m_List.m_Root, &entry->node);
         return &entry->data;
+    }
+    // Gives an element back.
+    void Unk_Remove(T* data) {
+        Entry* entry = reinterpret_cast<Entry*>(reinterpret_cast<u64>(data) - offsetof(Entry, data));
+        m_List.Unk_1658120(&entry->node);
+        m_Pool.Unk_16580f0(&m_Pool.m_Root, ToNode(entry));
     }
     nn::pia::common::Unk_16580b0_node* ToNode(void* entry) {
         return reinterpret_cast<nn::pia::common::Unk_16580b0_node*>(m_Pool.m_Offset + reinterpret_cast<u64>(entry));
