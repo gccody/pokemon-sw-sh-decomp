@@ -73,7 +73,7 @@ struct Unk_14b9640_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_14b9640_Self, field_360, 0x360);
 void Unk_14b21c0(void*, u64);
-Unk_14b1a10_Return Unk_14b1a60(u64, bool, u32);
+Unk_14b1a10_Return Unk_14b1a60(const char*, bool, u32);
 u32 Unk_7c2b60(void*);
 extern void* Unk_24ba5d8;
 
@@ -134,7 +134,7 @@ void Unk_14b18e0(void* a0, u64 a1) {
 
 // 0x71014b1a10
 Unk_14b1a10_Return Unk_14b1a10(u64 a0, bool a1) {
-    return Unk_14b1a60(a0, (a1 & 1) != 0, Unk_7c2b60(Unk_24ba5d8));
+    return Unk_14b1a60(reinterpret_cast<const char*>(a0), (a1 & 1) != 0, Unk_7c2b60(Unk_24ba5d8));
 }
 
 // 0x71014b9640
