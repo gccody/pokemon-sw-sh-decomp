@@ -8,7 +8,9 @@ struct Unk_24ba4e0_Type;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -51,7 +53,9 @@ void Unk_136d1a0(void* a0) {
     void* p0 = Unk_24ba4e0;
     l1 = 0;
     Unk_137e480_Result* r0 = Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p0), l1);
-    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r0), *reinterpret_cast<u32*>(&Unk_1f3411c), &l0, *reinterpret_cast<s32*>(&Unk_1f34118))) {
+    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r0),
+                     *reinterpret_cast<u32*>(&Unk_1f3411c), &l0,
+                     *reinterpret_cast<s32*>(&Unk_1f34118))) {
         Unk_137e480_Result_58* p1 = r0->field_58;
         if (p1 != nullptr) {
             p1->vf10(&Unk_1f3411c);
@@ -73,7 +77,9 @@ void Unk_136d1a0(void* a0) {
     l1 = 0;
     Unk_137e480_Result* r1 = Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p2), l1);
     u64 v2;
-    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r1), *reinterpret_cast<u32*>(&Unk_1f3411c), &l0, *reinterpret_cast<s32*>(&Unk_1f34118))) {
+    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r1),
+                     *reinterpret_cast<u32*>(&Unk_1f3411c), &l0,
+                     *reinterpret_cast<s32*>(&Unk_1f34118))) {
         Unk_137e480_Result_58* p3 = r1->field_58;
         if (p3 != nullptr) {
             p3->vf10(&Unk_1f3411c);
@@ -114,7 +120,9 @@ void Unk_136d1a0(void* a0) {
     void* p4 = Unk_24ba4e0;
     l1 = 0;
     Unk_137e480_Result* r2 = Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p4), l1);
-    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r2), *reinterpret_cast<u32*>(&Unk_1f3411c), &l0, *reinterpret_cast<s32*>(&Unk_1f34118))) {
+    if (!Unk_136d5e0(reinterpret_cast<Unk_13471e0_Store*>(r2),
+                     *reinterpret_cast<u32*>(&Unk_1f3411c), &l0,
+                     *reinterpret_cast<s32*>(&Unk_1f34118))) {
         Unk_137e480_Result_58* p5 = r2->field_58;
         if (p5 != nullptr) {
             p5->vf10(&Unk_1f3411c);
@@ -124,5 +132,6 @@ void Unk_136d1a0(void* a0) {
     void* p6 = Unk_24ba4e0;
     l1 = 0;
     reinterpret_cast<u64*>(&l0)[static_cast<s32>(static_cast<u32>(v5))] = v6;
-    Unk_136d4a0(Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p6), l1), &Unk_1f3411c, reinterpret_cast<u64>(&l0), &Unk_1f34118);
+    Unk_136d4a0(Unk_137e480(static_cast<Unk_24ba4e0_Type*>(p6), l1), &Unk_1f3411c,
+                reinterpret_cast<u64>(&l0), &Unk_1f34118);
 }

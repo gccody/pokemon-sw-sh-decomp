@@ -1,20 +1,36 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <new>
-#include <stdlib.h>
 
 struct Unk_17e9010_Result;
 struct Unk_66abf0;
-template <typename> struct Unk_239a418_Ref2;
-template <typename> struct Unk_239a418_Ref;
-template <typename> struct Unk_2771620_Allocator;
-namespace nn { namespace os { struct LightEventType; } }
-namespace nn { namespace os { struct TlsSlot {
+template <typename>
+struct Unk_239a418_Ref2;
+template <typename>
+struct Unk_239a418_Ref;
+template <typename>
+struct Unk_2771620_Allocator;
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+};
+}  // namespace os
+}  // namespace nn
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -132,8 +148,11 @@ struct Unk_66a400_Local58 {
     Unk_66a400_Local58_0* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_66a400_Local58, field_0, 0x0);
-template <> struct std::__1::vector<Unk_239a418_Ref2<Unk_66abf0>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_66abf0>>> {
-    template <class T0> void __push_back_slow_path(T0&&);
+template <>
+struct std::__1::vector<Unk_239a418_Ref2<Unk_66abf0>,
+                        Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_66abf0>>> {
+    template <class T0>
+    void __push_back_slow_path(T0&&);
 };
 struct Unk_66a400_Local58_0_48 {
     virtual void vf0();
@@ -147,10 +166,18 @@ struct Unk_66a400_Local58_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_66a400_Local58_0, field_48, 0x48);
 extern u32 Unk_2771620;
-namespace nn { namespace os { u64 GetCurrentThread(); }}
+namespace nn {
+namespace os {
+u64 GetCurrentThread();
+}
+}  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -191,13 +218,15 @@ Unk_66a400_Return Unk_66a400(void* a0, void* a1) {
     }
     u64 r1 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&self->field_48, &c0, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&self->field_48, &c0, r1, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
             Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(self->field_3c));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&self->field_48, &c1, r1, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&self->field_48, &c1, r1, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
     Unk_66a400_Local58_0* l1;
@@ -215,7 +244,12 @@ Unk_66a400_Return Unk_66a400(void* a0, void* a1) {
         }
         ++self->field_10;
     } else {
-        reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_66abf0>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_66abf0>>>*>(self->field_8)->__push_back_slow_path<Unk_239a418_Ref2<Unk_66abf0>>(static_cast<Unk_239a418_Ref2<Unk_66abf0>&&>(*reinterpret_cast<Unk_239a418_Ref2<Unk_66abf0>*>(&l1)));
+        reinterpret_cast<std::__1::vector<Unk_239a418_Ref2<Unk_66abf0>,
+                                          Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_66abf0>>>*>(
+            self->field_8)
+            ->__push_back_slow_path<Unk_239a418_Ref2<Unk_66abf0>>(
+                static_cast<Unk_239a418_Ref2<Unk_66abf0>&&>(
+                    *reinterpret_cast<Unk_239a418_Ref2<Unk_66abf0>*>(&l1)));
     }
     Unk_66a400_Local58_0* p4 = l1;
     if (p4 != nullptr) {

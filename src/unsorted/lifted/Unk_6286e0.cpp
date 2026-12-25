@@ -7,9 +7,20 @@
 struct Unk_236d2e8;
 struct Unk_239a360_Self;
 struct Unk_239a418;
-template <typename> struct Unk_2771620_Allocator;
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
-namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
+template <typename>
+struct Unk_2771620_Allocator;
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
+namespace std {
+inline namespace __1 {
+template <typename, typename>
+struct vector;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -45,8 +56,12 @@ struct Unk_23f4660_Name {
     void* field_20;
     u32 field_28;
 };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
-template <> struct std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>> {
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
+template <>
+struct std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>> {
     void resize(u64);
     void* field_0;
     u64 field_8;
@@ -106,7 +121,8 @@ struct Unk_6286e0_Local68_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_6286e0_Local68_0, field_48, 0x48);
-template <> struct std::__1::__vector_base_common<true> {
+template <>
+struct std::__1::__vector_base_common<true> {
     [[noreturn]] void __throw_out_of_range() const;
 };
 Unk_23f4660_Name Unk_628a10(void*, void*, void*);
@@ -130,7 +146,8 @@ void Unk_6286e0(void* a0, void* a1, void* a2, u64 a3) {
         return;
     }
     u32 v0 = p2_->field_0;
-    static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)->resize(static_cast<u64>(v0));
+    static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)->resize(
+        static_cast<u64>(v0));
     u32 v1 = p2_->field_0;
     if (v1 == 0) {
         return;
@@ -142,9 +159,13 @@ void Unk_6286e0(void* a0, void* a1, void* a2, u64 a3) {
         u32 v3 = *p0;
         u64 l1;
         l1 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p0) + static_cast<u64>(v3)) + 4;
-        void* p1 = static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)->field_0;
-        u64 v4 = static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)->field_8;
-        if (static_cast<u64>(reinterpret_cast<Unk_Stride<0x110>*>(v4) - reinterpret_cast<Unk_Stride<0x110>*>(p1)) <= static_cast<u64>(v2)) {
+        void* p1 =
+            static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)
+                ->field_0;
+        u64 v4 = static_cast<std::__1::vector<Unk_236d2e8, Unk_2771620_Allocator<Unk_236d2e8>>*>(a1)
+                     ->field_8;
+        if (static_cast<u64>(reinterpret_cast<Unk_Stride<0x110>*>(v4) -
+                             reinterpret_cast<Unk_Stride<0x110>*>(p1)) <= static_cast<u64>(v2)) {
             static_cast<std::__1::__vector_base_common<true>*>(a1)->__throw_out_of_range();
         }
         {
@@ -172,7 +193,8 @@ void Unk_6286e0(void* a0, void* a1, void* a2, u64 a3) {
                 reinterpret_cast<Unk_6286e0_Local68_0_48*>(&p5->field_48)->vf2();
                 u64 v8 = static_cast<Unk_6286e0_S1*>(p1)[v2].field_10;
                 if (v8 != 0 || static_cast<Unk_6286e0_S2*>(p1)[v2].field_90 != 0) {
-                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(p5), static_cast<Unk_Stride<0x110>*>(p1) + v2, 1);
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(p5),
+                               static_cast<Unk_Stride<0x110>*>(p1) + v2, 1);
                 }
                 Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p5));
                 reinterpret_cast<Unk_6286e0_Local68_0_48*>(&p5->field_48)->vf3();

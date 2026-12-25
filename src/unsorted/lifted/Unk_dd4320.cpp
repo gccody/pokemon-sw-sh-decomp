@@ -112,9 +112,9 @@ struct Unk_23dcdd0 {
 };
 struct Unk_23e44b8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23dcdd0::Unk_GetType());
+        return &type;
+    }
 };
 void* Unk_c9f940(Unk_c9f940_Manager*, const Unk_c9f940_Tag&);
 void Unk_c6ccb0(Unk_23dcdd0*, const u64&, bool, bool, bool);
@@ -141,7 +141,8 @@ void Unk_dd4320(void* a0) {
             p4 = nullptr;
             break;
         }
-        Unk_27d6158_Data_0_b0_0_50* p5 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
+        Unk_27d6158_Data_0_b0_0_50* p5 =
+            reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50);
         void* r0 = p5->vf0();
         if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23e44b8::Unk_GetType())) {
             p3 = p3 + 1;
@@ -156,7 +157,8 @@ void Unk_dd4320(void* a0) {
     p4->field_590 = 1;
     p4->field_598 = 0x792a928c153e0d12;
     Unk_dd4320_Local70 l0;
-    void* r1 = Unk_c9f940(reinterpret_cast<Unk_c9f940_Manager*>(Unk_27d6158), *reinterpret_cast<Unk_c9f940_Tag*>(&l0));
+    void* r1 = Unk_c9f940(reinterpret_cast<Unk_c9f940_Manager*>(Unk_27d6158),
+                          *reinterpret_cast<Unk_c9f940_Tag*>(&l0));
     if (self->field_110 != 0) {
         l0.field_0 = 0x44796140f49488ec;
         Unk_c6ccb0(static_cast<Unk_23dcdd0*>(r1), *reinterpret_cast<u64*>(&l0), true, false, false);
@@ -172,6 +174,9 @@ void Unk_dd4320(void* a0) {
         l0.field_18 = nullptr;
     }
     Unk_24ba608_Data_0* p7 = Unk_24ba608;
-    Unk_ea7c40(reinterpret_cast<Unk_ea8c70_List*>(p7->field_390), Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p7->field_390), reinterpret_cast<const u64*>(&Unk_23eff08)), 0);
+    Unk_ea7c40(reinterpret_cast<Unk_ea8c70_List*>(p7->field_390),
+               Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p7->field_390),
+                          reinterpret_cast<const u64*>(&Unk_23eff08)),
+               0);
     self->field_dc = 1;
 }

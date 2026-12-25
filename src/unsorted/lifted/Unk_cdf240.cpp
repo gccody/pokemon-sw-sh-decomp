@@ -148,8 +148,10 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 // 0x7100cdf240
 u32 Unk_cdf240(void*, void* a1) {
     Unk_cdf240_Arg1* p1_ = static_cast<Unk_cdf240_Arg1*>(a1);
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
-    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790>&>(p0.m_ptr->field_790));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90>&>(Unk_24ba5a8->field_90));
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790> p1(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_24ba5a8_Data_0_90_790>&>(p0.m_ptr->field_790));
     u32 v0 = p1.m_ptr->field_98;
     u32 v10;
     if (v0 != 0) {

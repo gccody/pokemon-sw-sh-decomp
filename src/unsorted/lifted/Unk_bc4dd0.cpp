@@ -1,14 +1,15 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <string.h>
+#include <types.h>
 
 struct Unk_14a92b0;
 struct Unk_239a418_Handle;
 struct Unk_ea3d10;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -59,7 +60,8 @@ struct Unk_5cfad0_Literal {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfad0_Literal(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1) {}
+    constexpr Unk_5cfad0_Literal(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1) {}
     Unk_5cfaf0_Name Unk_5cfad0() const;
     u64 field_0;
     const char* field_8;
@@ -73,7 +75,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -135,15 +138,15 @@ struct Unk_23d4470 {
 };
 struct Unk_23d9430 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23d4470::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23d4470::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_23d9370 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_23d4470::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_23d4470::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_bea040_S1 {
     virtual void vf0();
@@ -181,7 +184,8 @@ struct Unk_23d9690 {
     Unk_23d9690() {}
     Unk_23d9690(const Unk_23d9690&);
 };
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_14a8fd0(void*);
 bool Unk_c182b0(void*, u64);
 u32 Unk_14a92b0_getField78(const Unk_14a92b0*);
@@ -201,7 +205,8 @@ void Unk_bc4dd0(void* a0, void* a1, void* a2) {
     Unk_239a418_Type* p1 = r0;
     for (;;) {
         if (p1 == nullptr) {
-            Unk_239a418_Type* r1 = reinterpret_cast<Unk_bc4dd0_Arg2_0_50*>(&(*p2_)->field_50)->vf0();
+            Unk_239a418_Type* r1 =
+                reinterpret_cast<Unk_bc4dd0_Arg2_0_50*>(&(*p2_)->field_50)->vf0();
             Unk_239a418_Type* p2 = Unk_23d9370::Unk_GetType();
             Unk_239a418_Type* p3 = r1;
             for (;;) {
@@ -261,8 +266,10 @@ void Unk_bea040(void* a0) {
     Unk_bea040_Self_0* p0 = *self;
     Unk_bea040_S0* p1;
     {
-        Unk_239a418_Ref<Unk_23d9690> l0 = Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90));
-        p1 = Unk_Copied(reinterpret_cast<Unk_bea040_S0**>(reinterpret_cast<u8*>(l0.m_ptr) + 0x2c8)[static_cast<u8>(p0->field_378 + 0xe2)]);
+        Unk_239a418_Ref<Unk_23d9690> l0 =
+            Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90));
+        p1 = Unk_Copied(reinterpret_cast<Unk_bea040_S0**>(
+            reinterpret_cast<u8*>(l0.m_ptr) + 0x2c8)[static_cast<u8>(p0->field_378 + 0xe2)]);
     }
     Unk_14a8fd0(p1);
     if (p0->field_381 != 0) {
@@ -270,7 +277,10 @@ void Unk_bea040(void* a0) {
         if (p0->field_386 != 0) {
             bool r0;
             {
-                Unk_239a418_Ref<Unk_23d9690> l1 = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
+                Unk_239a418_Ref<Unk_23d9690> l1 =
+                    p0->field_90 != nullptr
+                        ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90))
+                        : Unk_239a418_Ref<Unk_23d9690>();
                 r0 = Unk_c182b0(l1.m_ptr, 0xeb1355810f366f62);
             }
             v0 = r0;
@@ -281,34 +291,42 @@ void Unk_bea040(void* a0) {
             u32 v1 = p0->field_368;
             u32 v2;
             switch (v1) {
-            case 0: {
-                u32 r1 = Unk_14a92b0_getField78(reinterpret_cast<const Unk_14a92b0*>(p1));
-                if (r1 != 6 && Unk_14a92b0_getField78(reinterpret_cast<const Unk_14a92b0*>(p1)) != 7) {
+                case 0: {
+                    u32 r1 = Unk_14a92b0_getField78(reinterpret_cast<const Unk_14a92b0*>(p1));
+                    if (r1 != 6 &&
+                        Unk_14a92b0_getField78(reinterpret_cast<const Unk_14a92b0*>(p1)) != 7) {
+                        break;
+                    }
+                    if (p0->field_383 != 0) {
+                        Unk_14a92d0(p1, true, true);
+                        v2 = 1;
+                    } else {
+                        v2 = 1;
+                    }
+                    p0->field_368 = v2;
                     break;
                 }
-                if (p0->field_383 != 0) {
-                    Unk_14a92d0(p1, true, true);
-                    v2 = 1;
-                } else {
-                    v2 = 1;
-                }
-                p0->field_368 = v2;
-                break;
-            }
-            case 1: {
-                if (p0->field_382 != 0 && !Unk_ea4760(static_cast<const void*>(Unk_ea3d10_getField70Ptr(static_cast<Unk_ea3d10*>(Unk_24ba608))), 0x3000000000000)) {
+                case 1: {
+                    if (p0->field_382 != 0 &&
+                        !Unk_ea4760(static_cast<const void*>(Unk_ea3d10_getField70Ptr(
+                                        static_cast<Unk_ea3d10*>(Unk_24ba608))),
+                                    0x3000000000000)) {
+                        break;
+                    }
+                    {
+                        Unk_239a418_Ref<Unk_23d9690> l2 =
+                            p0->field_90 != nullptr
+                                ? Unk_Lock<Unk_23d9690>(
+                                      static_cast<Unk_239a418_Handle*>(p0->field_90))
+                                : Unk_239a418_Ref<Unk_23d9690>();
+                        Unk_23d9690* p2 = l2.m_ptr;
+                        Unk_5cfaf0_Name l4 = Unk_5cfad0_Literal("message_wait").Unk_5cfad0();
+                        Unk_c18230(p2, l4.field_0);
+                    }
+                    v2 = 2;
+                    p0->field_368 = v2;
                     break;
                 }
-                {
-                    Unk_239a418_Ref<Unk_23d9690> l2 = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
-                    Unk_23d9690* p2 = l2.m_ptr;
-                    Unk_5cfaf0_Name l4 = Unk_5cfad0_Literal("message_wait").Unk_5cfad0();
-                    Unk_c18230(p2, l4.field_0);
-                }
-                v2 = 2;
-                p0->field_368 = v2;
-                break;
-            }
             }
         }
     }

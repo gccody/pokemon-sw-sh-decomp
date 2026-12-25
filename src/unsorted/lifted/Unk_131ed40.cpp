@@ -19,7 +19,9 @@ inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -30,7 +32,10 @@ inline void Unk_Release(T*& slot) {
         slot = nullptr;
     }
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_131ed40_Local58__0;
 struct Unk_131ed40_Local58_ {
     Unk_131ed40_Local58_() {}
@@ -160,76 +165,84 @@ void Unk_131ed40(void* a0, u32 a1) {
     void* r0;
     u32 r1;
     u32 v0;
-    label0:;
+label0:;
     {
         Unk_131ed40_Local58_ l0 = Unk_e7eb10(self->field_60->field_b0, 0);
         p0 = l0.field_0->field_60;
         if (p0 != nullptr) {
-            label1:;
+        label1:;
             reinterpret_cast<Unk_131ed40_Local58__0_60_48*>(&p0->field_48)->vf2();
         }
-        label2:;
+    label2:;
         Unk_Release(l0.field_0);
     }
     p1 = self->field_2b0;
     if (p1 != nullptr) {
-        label3:;
+    label3:;
         reinterpret_cast<Unk_131ed40_Self_2b0_48*>(&p1->field_48)->vf2();
     }
-    label4:;
+label4:;
     p2 = p1->field_2e0;
     if (p2 != nullptr) {
-        label5:;
+    label5:;
         reinterpret_cast<Unk_131ed40_Self_2b0_2e0_48*>(&p2->field_48)->vf2();
     }
-    label6:;
+label6:;
     p3 = p1->field_2f0;
     if (p3 != nullptr) {
-        label7:;
+    label7:;
         reinterpret_cast<Unk_131ed40_Self_2b0_2f0_48*>(&p3->field_48)->vf2();
     }
-    label8:;
+label8:;
     p4 = p1->field_2e8;
     if (p4 != nullptr) {
-        label9:;
+    label9:;
         reinterpret_cast<Unk_131ed40_Self_2b0_2e8_48*>(&p4->field_48)->vf2();
     }
-    label10:;
+label10:;
     if (a1 == 1) {
-        label11:;
+    label11:;
         p5 = self->field_100;
         l1 = 0x6aeb7356315d2e51;
         r0 = Unk_e84250(p5, &l1);
         r1 = Unk_14eebd0_get(static_cast<const Unk_14eebd0*>(r0));
         v0 = Unk_14eebe0_get(static_cast<const Unk_14eebe0*>(r0)) + r1;
         if (reinterpret_cast<Unk_ItemsAt<Unk_131ed40_S0, 0x5d0>*>(self)->Unk_At(v0).field_2c != 0) {
-            label12:;
-            Unk_1313270(p2, 0, p0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x30>*>(self) + v0) + 0x5d8, 0);
+        label12:;
+            Unk_1313270(
+                p2, 0, p0,
+                reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x30>*>(self) + v0) + 0x5d8, 0);
         } else {
-            label13:;
-            Unk_13133a0(p2, 0, reinterpret_cast<Unk_ItemsAt<Unk_131ed40_S1, 0x5d0>*>(self)->Unk_At(v0).field_10, 0, 0);
+        label13:;
+            Unk_13133a0(
+                p2, 0,
+                reinterpret_cast<Unk_ItemsAt<Unk_131ed40_S1, 0x5d0>*>(self)->Unk_At(v0).field_10, 0,
+                0);
         }
     }
-    label14:;
-    Unk_67d450(reinterpret_cast<Unk_239a418*>(p0), reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f338a0) + static_cast<s32>(a1)), reinterpret_cast<Unk_239a418*>(p4));
+label14:;
+    Unk_67d450(reinterpret_cast<Unk_239a418*>(p0),
+               reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f338a0) +
+                                      static_cast<s32>(a1)),
+               reinterpret_cast<Unk_239a418*>(p4));
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p3, p4);
     reinterpret_cast<Unk_131ed40_Self_2b0_2e8_48*>(&p4->field_48)->vf3();
     if (p3 != nullptr) {
-        label15:;
+    label15:;
         reinterpret_cast<Unk_131ed40_Self_2b0_2f0_48*>(&p3->field_48)->vf3();
     }
-    label16:;
+label16:;
     if (p2 != nullptr) {
-        label17:;
+    label17:;
         reinterpret_cast<Unk_131ed40_Self_2b0_2e0_48*>(&p2->field_48)->vf3();
     }
-    label18:;
+label18:;
     reinterpret_cast<Unk_131ed40_Self_2b0_48*>(&p1->field_48)->vf3();
     if (p0 != nullptr) {
-        label19:;
+    label19:;
         reinterpret_cast<Unk_131ed40_Local58__0_60_48*>(&p0->field_48)->vf3();
-        label20:;
+    label20:;
         return;
     }
-    label21:;
+label21:;
 }

@@ -20,7 +20,9 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -29,7 +31,12 @@ struct Unk_14aad40_Result {
     virtual void vf1();
     virtual void* vf2();
     u8 _8[0x50];
-    union { u8 field_58; struct { u8 field_58_0 : 1, : 7; }; };
+    union {
+        u8 field_58;
+        struct {
+            u8 field_58_0 : 1, : 7;
+        };
+    };
 };
 struct Unk_9369d0_Self_10 {
     u64 _0[0x36];
@@ -54,9 +61,9 @@ PKMN_OFFSET_ASSERT(Unk_1f1b5d8_Data, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_1f1b5d8_Data, field_8, 0x8);
 struct Unk_27789a0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(nullptr);
-    return &type;
-}
+        static Unk_239a418_Type type(nullptr);
+        return &type;
+    }
 };
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_e83430_call(const Unk_e83430*, void*);
@@ -86,97 +93,98 @@ void Unk_9369d0(void* a0, u32 a1) {
     Unk_14aad40_Result* r2;
     Unk_239a418_Type* p7;
     void* r3;
-    label0:;
+label0:;
     v0 = static_cast<s32>(a1) < 6 ? 6 - a1 : a1 - 6;
     p0 = self->field_10;
     p1 = &Unk_1f1b5d8;
     for (;;) {
-        label1:;
+    label1:;
         v1 = p1->field_4;
         v2 = reinterpret_cast<Unk_ItemsAt<u64, 0x18>*>(self)->Unk_At(p1->field_0);
         v3 = p1->field_8;
         v4 = p1->field_0;
         if (v2 == 0xcbf29ce484222645 || v2 == 0) {
-            label2:;
+        label2:;
             p2 = nullptr;
         } else {
-            label3:;
+        label3:;
             p3 = p0->field_1b0;
             l0 = v2;
             r0 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p3), l0);
             p4 = Unk_27789a0::Unk_GetType();
             if (r0 != nullptr) {
-                label4:;
+            label4:;
                 r1 = r0->vf2();
                 if (r1 != nullptr) {
-                    label5:;
+                label5:;
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), p4)) {
-                        label6:;
+                    label6:;
                         p2 = nullptr;
                     } else {
-                        label7:;
+                    label7:;
                         p2 = r0;
                     }
                 } else {
-                    label8:;
+                label8:;
                     p2 = nullptr;
                 }
             } else {
-                label9:;
+            label9:;
                 p2 = nullptr;
             }
         }
-        label10:;
+    label10:;
         v5 = reinterpret_cast<Unk_ItemsAt<u64, 0x18>*>(self)->Unk_At(v1);
         if (v5 == 0xcbf29ce484222645 || v5 == 0) {
-            label11:;
+        label11:;
             p5 = nullptr;
         } else {
-            label12:;
+        label12:;
             p6 = p0->field_1b0;
             l0 = v5;
             r2 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(p6), l0);
             p7 = Unk_27789a0::Unk_GetType();
             if (r2 != nullptr) {
-                label13:;
+            label13:;
                 r3 = r2->vf2();
                 if (r3 != nullptr) {
-                    label14:;
+                label14:;
                     if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r3), p7)) {
-                        label15:;
+                    label15:;
                         p5 = nullptr;
                     } else {
-                        label16:;
+                    label16:;
                         p5 = r2;
                     }
                 } else {
-                    label17:;
+                label17:;
                     p5 = nullptr;
                 }
             } else {
-                label18:;
+            label18:;
                 p5 = nullptr;
             }
         }
-        label19:;
+    label19:;
         if (p2 != nullptr) {
-            label20:;
+        label20:;
             p2->field_58_0 = v3 <= v0;
         }
-        label21:;
+    label21:;
         if (p5 != nullptr) {
-            label22:;
+        label22:;
             p5->field_58_0 = v3 > v0;
         }
-        label23:;
+    label23:;
         if (static_cast<void*>(p1 + 1) == &Unk_1f1b620) {
             break;
         }
-        label24:;
+    label24:;
         p1 = p1 + 1;
     }
-    label25:;
-    l0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + (static_cast<s32>(a1) > 6 ? 0x78 : 0x80));
+label25:;
+    l0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) +
+                                 (static_cast<s32>(a1) > 6 ? 0x78 : 0x80));
     Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(p0), &l0);
     l0 = self->field_88;
     Unk_e83850_call(reinterpret_cast<const Unk_e83850*>(p0), &l0);

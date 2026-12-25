@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_239a418_Allocator;
 struct Unk_ca07d0;
@@ -87,7 +87,8 @@ PKMN_OFFSET_ASSERT(Unk_13bf380_Local48_0_70, field_1a0, 0x1a0);
 PKMN_OFFSET_ASSERT(Unk_13bf380_Local48_0_70, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_13bf380_Local48_0_70, field_208, 0x208);
 struct Unk_New {
-    template <class T0, class... T1> T0* Create(Unk_239a418_Allocator*, T1&&...);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_23e0a50 {
     virtual void vf0();
@@ -185,7 +186,8 @@ u64 Unk_13bf380(void*, void* a1) {
                     void* p10 = p4->field_1f8;
                     Unk_23e0a50* p14;
                     if (p10 != nullptr) {
-                        Unk_239a418_Ref<Unk_23e0a50> r0(Unk_New().Create<Unk_23e0a50>(static_cast<Unk_239a418_Allocator*>(p10)));
+                        Unk_239a418_Ref<Unk_23e0a50> r0(Unk_New().Create<Unk_23e0a50>(
+                            static_cast<Unk_239a418_Allocator*>(p10)));
                         r0.m_ptr->field_70 = p4;
                         r0.m_ptr->vf7();
                         void* p11 = &p4->field_208;
@@ -204,7 +206,8 @@ u64 Unk_13bf380(void*, void* a1) {
                     } else {
                         p14 = nullptr;
                     }
-                    Unk_ca07d0_set(reinterpret_cast<Unk_ca07d0*>(p14), reinterpret_cast<const Unk_ca07d0_arg1*>(&l1), v2);
+                    Unk_ca07d0_set(reinterpret_cast<Unk_ca07d0*>(p14),
+                                   reinterpret_cast<const Unk_ca07d0_arg1*>(&l1), v2);
                     v7 = 1;
                 }
                 reinterpret_cast<Unk_13bf380_Local48_0_70_48*>(&p9->field_48)->vf3();

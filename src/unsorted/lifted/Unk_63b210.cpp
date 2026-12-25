@@ -1,12 +1,17 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <stdlib.h>
 #include <types.h>
 #include <algorithm>
-#include <stdlib.h>
 #include <vector>
 
-namespace std { inline namespace __1 { template <bool> struct __vector_base_common; } }
+namespace std {
+inline namespace __1 {
+template <bool>
+struct __vector_base_common;
+}
+}  // namespace std
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -24,7 +29,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -43,8 +49,14 @@ struct Unk_8a9570_Name : Unk_5cfaf0_Name {
         return s_default;
     }
 };
-template <u32 Size> struct Unk_Item { u64 _0[Size / 8]; };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 Size>
+struct Unk_Item {
+    u64 _0[Size / 8];
+};
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_VectorErrors : std::__1::__vector_base_common<true> {
     using std::__1::__vector_base_common<true>::__throw_length_error;
     using std::__1::__vector_base_common<true>::__throw_out_of_range;
@@ -76,7 +88,8 @@ void Unk_63b210(void* a0, void* a1, void* a2) {
     auto* q0 = self->field_20;
     u32* p2_ = static_cast<u32*>(a2);
     u64 v0 = self->field_5f0;
-    std::__1::__vector_base_common<true>* p0 = reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_7b8);
+    std::__1::__vector_base_common<true>* p0 =
+        reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_7b8);
     u64 v1 = v0;
     while (v1 != 3) {
         void* p1 = self->field_7c0;
@@ -89,12 +102,16 @@ void Unk_63b210(void* a0, void* a1, void* a2) {
         if (v2 >= 3) {
             abort();
         }
-        Unk_5fc9d0(reinterpret_cast<Unk_Stride<0x1f0>*>(self->field_20) + v2, p2, 4, static_cast<u32>(v1), p3);
+        Unk_5fc9d0(reinterpret_cast<Unk_Stride<0x1f0>*>(self->field_20) + v2, p2, 4,
+                   static_cast<u32>(v1), p3);
         u64 v3 = self->field_5f0;
         self->field_5f0 = v3 + 1;
         v1 = v3 + 1;
     }
-    Unk_63b210_S0* p4 = reinterpret_cast<Unk_63b210_S0*>(&reinterpret_cast<std::vector<Unk_Item<0x1f0>>*>(reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_7b8))->at(static_cast<u64>(*p2_)));
+    Unk_63b210_S0* p4 = reinterpret_cast<Unk_63b210_S0*>(
+        &reinterpret_cast<std::vector<Unk_Item<0x1f0>>*>(
+             reinterpret_cast<std::__1::__vector_base_common<true>*>(&self->field_7b8))
+             ->at(static_cast<u64>(*p2_)));
     s32 v4 = *p1_;
     Unk_63b210_S1 l0;
     Unk_5fc9d0(&l0, p4, 4, v4, &Unk_8a9570_Name::Default());

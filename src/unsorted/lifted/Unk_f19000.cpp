@@ -9,8 +9,14 @@ struct Unk_106bb30;
 struct Unk_106bb40;
 struct Unk_106bb50;
 struct Unk_106dc30;
-template <u32 N> struct Unk_Block { u32 words[N / 4]; };
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Block {
+    u32 words[N / 4];
+};
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_f19000_Locala0 {
     u64 _0[0x5];
 };
@@ -81,7 +87,8 @@ extern void* Unk_24ba5b8;
 void Unk_f19000(void* a0) {
     Unk_f19000_Self* self = static_cast<Unk_f19000_Self*>(a0);
     void* p0 = Unk_24ba5b8;
-    Unk_106bb30_Result* r0 = Unk_106bb30_getFieldc0Ptr(static_cast<Unk_106bb30*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
+    Unk_106bb30_Result* r0 = Unk_106bb30_getFieldc0Ptr(
+        static_cast<Unk_106bb30*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
     u64 v0 = r0->field_48;
     if (v0 != 0) {
         void* p1 = r0->field_40;
@@ -98,7 +105,8 @@ void Unk_f19000(void* a0) {
                     bool r1 = Unk_106de30(p4);
                     if (r1 && Unk_106dfe0(p4, &l0)) {
                         Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l1));
-                        *static_cast<Unk_Block<0x28>*>(p4) = *reinterpret_cast<Unk_Block<0x28>*>(&l1);
+                        *static_cast<Unk_Block<0x28>*>(p4) =
+                            *reinterpret_cast<Unk_Block<0x28>*>(&l1);
                         break;
                     }
                     if (v1 + 1 >= 0x64) {
@@ -111,12 +119,15 @@ void Unk_f19000(void* a0) {
             p3 = static_cast<u8*>(p3) + 0x28;
         } while (p3 != p2);
     }
-    Unk_106bb20_Result* r2 = Unk_106bb20_getField60Ptr(static_cast<Unk_106bb20*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
+    Unk_106bb20_Result* r2 = Unk_106bb20_getField60Ptr(
+        static_cast<Unk_106bb20*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
     u64 v2 = r2->field_48;
     if (v2 != 0) {
         void* p5 = Unk_24ba5b8;
         void* p6 = r2->field_40;
-        void* p7 = static_cast<Unk_Stride<0x8>*>(p6) + reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v2)) + v2);
+        void* p7 =
+            static_cast<Unk_Stride<0x8>*>(p6) +
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v2)) + v2);
         void* p8 = p6;
         do {
             void* p9;
@@ -136,7 +147,9 @@ void Unk_f19000(void* a0) {
     if (v3 != 0) {
         void* p10 = Unk_24ba5b8;
         void* p11 = r3->field_40;
-        void* p12 = static_cast<Unk_Stride<0x8>*>(p11) + reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v3)) + v3);
+        void* p12 =
+            static_cast<Unk_Stride<0x8>*>(p11) +
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v3)) + v3);
         void* p13 = p11;
         do {
             void* p14;
@@ -150,12 +163,15 @@ void Unk_f19000(void* a0) {
             p13 = static_cast<u8*>(p13) + 0x28;
         } while (p13 != p12);
     }
-    Unk_106bb40_Result* r4 = Unk_106bb40_getField120Ptr(static_cast<Unk_106bb40*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
+    Unk_106bb40_Result* r4 = Unk_106bb40_getField120Ptr(
+        static_cast<Unk_106bb40*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
     u64 v4 = r4->field_48;
     if (v4 != 0) {
         void* p15 = Unk_24ba5b8;
         void* p16 = r4->field_40;
-        void* p17 = static_cast<Unk_Stride<0x8>*>(p16) + reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v4)) + v4);
+        void* p17 =
+            static_cast<Unk_Stride<0x8>*>(p16) +
+            reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v4)) + v4);
         void* p18 = p16;
         do {
             void* p19;
@@ -169,14 +185,17 @@ void Unk_f19000(void* a0) {
             p18 = static_cast<u8*>(p18) + 0x28;
         } while (p18 != p17);
     }
-    Unk_106bb50_Result* r5 = Unk_106bb50_getField180Ptr(static_cast<Unk_106bb50*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
+    Unk_106bb50_Result* r5 = Unk_106bb50_getField180Ptr(
+        static_cast<Unk_106bb50*>(Unk_1064e20_getFieldc0Ptr(static_cast<Unk_1064e20*>(p0))));
     u64 v5 = r5->field_48;
     if (v5 == 0) {
         return;
     }
     void* p20 = Unk_24ba5b8;
     void* p21 = r5->field_40;
-    void* p22 = static_cast<Unk_Stride<0x8>*>(p21) + reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v5)) + v5);
+    void* p22 =
+        static_cast<Unk_Stride<0x8>*>(p21) +
+        reinterpret_cast<u64>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(v5)) + v5);
     void* p23 = p21;
     do {
         void* p24;

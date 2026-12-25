@@ -1,9 +1,9 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-#include <arm_neon.h>
 
 struct Unk_23dc940;
 struct Unk_239a418_Type {
@@ -71,9 +71,9 @@ struct Unk_5cbe20 {
 };
 struct Unk_23991b0 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_5cbe20::Unk_GetType());
+        return &type;
+    }
 };
 void Unk_c70cc0(Unk_23dc940*, const float32x4_t&, u32, f32);
 
