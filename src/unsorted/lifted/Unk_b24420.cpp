@@ -68,7 +68,7 @@ void* Unk_abaeb0(void*);
 u32 Unk_ac1ce0(const Unk_ac1b10_Table*, u32);
 u32 Unk_ac1b10(const Unk_ac1b10_Table*, u32);
 u32 Unk_ac1c60(const Unk_ac1b10_Table*, u32);
-u32 Unk_ac0c60(u32);
+u32 Unk_ac0c60(u64);
 
 // 0x7100b24420
 Unk_b24420_Return Unk_b24420(void* a0) {

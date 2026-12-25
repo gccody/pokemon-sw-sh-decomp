@@ -37,6 +37,7 @@ struct Unk_b6f8c0 {
     u32 Unk_b6fa70(Unk_67be60* target) const;
     void Unk_b6fad0(const Unk_67bdb0* source);
     void Unk_b6fb70(s32 index, u64 id);
+    void Unk_b70d80();
 
     u8 field_0;
     char field_1[3];
@@ -159,6 +160,25 @@ Unk_b6f8c0::Unk_b6f8c0() : field_0(0), field_6(0) {
     for (u64& id : field_8)
         id = empty;
     field_88 = empty;
+}
+
+// 0x7100b70440 (src/unsorted/lifted/Unk_b70440.cpp): fills the empty IDs from
+// the seed.
+void Unk_b70440(void*, void*, void*);
+
+// 0x7100b70d80: the class's reset: a new one with a constant seed, its IDs
+// filled from it.
+void Unk_b6f8c0::Unk_b70d80() {
+    bool flag;
+    u64 seed;
+    Unk_b6f8c0 result;
+    flag = true;
+    seed = 0xeccce1e75b698c;
+    result.field_0 = flag;
+    result.field_88 = seed;
+    Unk_b70440(&result, &seed, &flag);
+    std::memcpy(result.field_1, "000", sizeof(result.field_1));
+    *this = result;
 }
 
 // 0x7100b6f920

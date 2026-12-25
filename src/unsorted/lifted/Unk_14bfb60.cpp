@@ -486,7 +486,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_14d4080(void*, u64, u32, u32);
 void Unk_14d41f0(void*, void*, bool);
 void Unk_14d4380(void*, u8);
-void Unk_14d4410(void*, u64);
+void Unk_14d4410(void* a0, u8 a1);
 void Unk_14d44d0_set(const Unk_14d44d0*, bool);
 void Unk_14d3f20_set(const Unk_14d3f20*, bool);
 void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
@@ -574,7 +574,7 @@ u32 Unk_14c23c0(void* a0, void* a1) {
     Unk_14d4080(p0, reinterpret_cast<u64>(&l0), l0.field_1a, v0);
     Unk_14d41f0(self->field_1e0, l0.field_38, l0.field_1b3 != 0);
     Unk_14d4380(self->field_1e0, l0.field_24);
-    Unk_14d4410(self->field_1e0, static_cast<u64>(l0.field_177));
+    Unk_14d4410(self->field_1e0, l0.field_177);
     Unk_14d44d0_set(static_cast<const Unk_14d44d0*>(self->field_1e0), l0.field_30);
     Unk_14d3f20_set(static_cast<const Unk_14d3f20*>(self->field_1e0), true);
     return 1;

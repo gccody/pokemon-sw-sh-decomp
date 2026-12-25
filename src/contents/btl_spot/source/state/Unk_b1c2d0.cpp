@@ -43,7 +43,7 @@ u32 Unk_ac1c60(const Unk_ac1b10_Table* table, u32 value);
 u32 Unk_ac1ce0(const Unk_ac1b10_Table* table, u32 value);
 
 // The values, capped at 9999999.
-u32 Unk_ac0c60(u32 value);
+u32 Unk_ac0c60(u64 value);
 u32 Unk_ac14f0(u32 value);
 u32 Unk_ac1510(u32 value);
 u32 Unk_ac1530(u32 value);
