@@ -13,8 +13,7 @@ public:
     }
 };
 
-struct Unk_b61090_Self;
-void Unk_b61090(Unk_b61090_Self* object, void** handle, u32 value);
+void Unk_b61090(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle, u32 kind);
 struct Unk_b60780_Self;
 void Unk_b60780(Unk_b60780_Self*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
 
@@ -83,13 +82,6 @@ void Unk_b3b830_call(Unk_b3b830* self) {
                         Unk_239a418_Ref<Unk_239a418_Handle>(self->field_f8.m_handle.Get()));
 }
 
-static inline void Unk_b3c860_Tell(Unk_23d08c0* object,
-                                   Unk_239a418_Ref<Unk_239a418_Handle> handle,
-                                   u32 value) {
-    Unk_b61090(reinterpret_cast<Unk_b61090_Self*>(object), reinterpret_cast<void**>(&handle),
-               value);
-}
-
 // Lets go of what's held, then forgets it.
 template <class T>
 static inline void Unk_b3c860_Clear(Unk_239a418_Ref<T>& ref) {
@@ -105,9 +97,8 @@ void Unk_b3c860(void* a0) {
     self->vf17();
     Unk_b3b830_call(self);
     if (self->field_d8.IsAlive()) {
-        Unk_b3c860_Tell(self->field_70.Lock().Get(),
-                        Unk_239a418_Ref<Unk_239a418_Handle>(self->field_d8.m_handle),
-                        self->field_78);
+        Unk_b61090(self->field_70.Lock().Get(),
+                   Unk_239a418_Ref<Unk_239a418_Handle>(self->field_d8.m_handle), self->field_78);
     } else {
         if (self->field_e8.IsAlive())
             Unk_b3b830_Tell(self->field_70.Lock().Get(),

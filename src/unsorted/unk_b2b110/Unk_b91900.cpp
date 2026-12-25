@@ -5,11 +5,6 @@
 void Unk_b90450(void*);
 void Unk_b91cd0(Unk_23d2148* self);
 
-struct Unk_599d40_Result {
-    bool field_0;
-    u32 field_4;
-};
-Unk_599d40_Result Unk_599d40(void* self, const u64* key);
 void Unk_59a7f0(void* self, void* name, void* from, f32, f32);
 
 class Unk_59b2d0;

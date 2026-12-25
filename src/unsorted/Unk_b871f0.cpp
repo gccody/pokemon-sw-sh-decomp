@@ -44,7 +44,7 @@ public:
     s32 field_90;
     u32 field_94;
     u8 _98[0x48];
-    Unk_239a418* field_e0;
+    Unk_239a418_Handle* field_e0;
     u8 _e8[0x58];
     Unk_b871f0_Part* field_140;
 };
@@ -53,7 +53,7 @@ PKMN_OFFSET_ASSERT(Unk_b871f0_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_b871f0_Self, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_b871f0_Self, field_140, 0x140);
 
-bool Unk_b659b0(u64, void*);
+bool Unk_b659b0(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 bool Unk_b87390(void*);
 
 // A step of the state in field_94.
@@ -68,8 +68,7 @@ void Unk_b871f0(void* a0) {
                                                          ? Unk_Lock<Unk_23d08c0>(self->field_70)
                                                          : Unk_239a418_Ref<Unk_23d08c0>();
                 Unk_23d08c0* target = owner.m_ptr;
-                Unk_239a418_Ref<Unk_239a418> object(self->field_e0);
-                done = Unk_b659b0(reinterpret_cast<u64>(target), &object);
+                done = Unk_b659b0(target, Unk_239a418_Ref<Unk_239a418_Handle>(self->field_e0));
             }
             if (!done) {
                 return;

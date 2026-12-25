@@ -152,7 +152,9 @@ struct Unk_b9cb50_Arg1_40 {
 };
 PKMN_OFFSET_ASSERT(Unk_b9cb50_Arg1_40, field_48, 0x48);
 bool Unk_b94160(void*);
-bool Unk_b659b0(u64, void*);
+struct Unk_23d08c0;
+class Unk_239a418_Handle;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 
 // 0x7100b9cb50
 void Unk_b9cb50(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
@@ -171,8 +173,9 @@ void Unk_b9cb50(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void
     } else {
         p2 = nullptr;
     }
-    bool r0 = Unk_b659b0(reinterpret_cast<u64>(p2),
-                         Unk_ByValue(Unk_239a418_Ref<Unk_b9cb50_Arg1_40>(*p5_)));
+    bool r0 = Unk_b659b0(
+        reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(p2)),
+        Unk_239a418_Ref<Unk_239a418_Handle>(reinterpret_cast<Unk_239a418_Handle*>(*p5_)));
     if (p2 != nullptr) {
         reinterpret_cast<Unk_b9cb50_S1*>(&p2->field_48)->vf3();
     }
@@ -188,8 +191,9 @@ void Unk_b9cb50(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void
             } else {
                 p6 = nullptr;
             }
-            bool r1 = Unk_b659b0(reinterpret_cast<u64>(p6),
-                                 Unk_ByValue(Unk_239a418_Ref<Unk_b9cb50_Arg1_48>(*p6_)));
+            bool r1 = Unk_b659b0(
+                reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(p6)),
+                Unk_239a418_Ref<Unk_239a418_Handle>(reinterpret_cast<Unk_239a418_Handle*>(*p6_)));
             Unk_b9cb50_Arg1_48* p7 = *p6_;
             if (p6 != nullptr) {
                 reinterpret_cast<Unk_b9cb50_S3*>(&p6->field_48)->vf3();

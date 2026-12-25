@@ -122,7 +122,9 @@ struct Unk_b92ab0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_b92ab0_S0, field_48, 0x48);
 bool Unk_b94160(void*);
-bool Unk_b659b0(u64, void*);
+struct Unk_23d08c0;
+class Unk_239a418_Handle;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 bool Unk_b947d0(void*);
 
 // 0x7100b92ab0
@@ -148,8 +150,9 @@ void Unk_b92ab0(void* a0) {
     }
     bool r0;
     {
-        Unk_239a418_Ref<Unk_b92ab0_Self_2c8> l0((self->field_2c8));
-        r0 = Unk_b659b0(reinterpret_cast<u64>(p3), &l0);
+        r0 = Unk_b659b0(reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(p3)),
+                        Unk_239a418_Ref<Unk_239a418_Handle>(
+                            reinterpret_cast<Unk_239a418_Handle*>(self->field_2c8)));
     }
     if (p3 != nullptr) {
         reinterpret_cast<Unk_b92ab0_S1*>(&p3->field_48)->vf3();

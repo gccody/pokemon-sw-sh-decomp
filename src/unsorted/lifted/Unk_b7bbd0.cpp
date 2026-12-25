@@ -155,7 +155,8 @@ extern u32 Unk_1f234c4;
 extern u8 Unk_1f234c8;
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-bool Unk_b659b0(u64, void*);
+class Unk_239a418_Handle;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 bool Unk_b67fd0(u64, void*);
 struct Unk_2771620_Scope {
     struct Stack {
@@ -235,8 +236,9 @@ bool Unk_b7ffa0(void* a0) {
                     self->field_80 != nullptr
                         ? Unk_Lock<Unk_23d08c0>(static_cast<Unk_239a418_Handle*>(self->field_80))
                         : Unk_239a418_Ref<Unk_23d08c0>();
-                r0 = Unk_b659b0(reinterpret_cast<u64>(l0.m_ptr),
-                                Unk_ByValue(Unk_239a418_Ref<Unk_b7ffa0_Self_a0>(self->field_a0)));
+                r0 = Unk_b659b0(reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(l0.m_ptr)),
+                                Unk_239a418_Ref<Unk_239a418_Handle>(
+                                    reinterpret_cast<Unk_239a418_Handle*>(self->field_a0)));
             }
             v0 = r0;
         } else {
@@ -263,9 +265,11 @@ bool Unk_b7ffa0(void* a0) {
                                 ? Unk_Lock<Unk_23d08c0>(
                                       static_cast<Unk_239a418_Handle*>(self->field_80))
                                 : Unk_239a418_Ref<Unk_23d08c0>();
-                        r1 = Unk_b659b0(reinterpret_cast<u64>(l1.m_ptr),
-                                        Unk_ByValue(Unk_239a418_Ref<void>(reinterpret_cast<void*>(
-                                            *reinterpret_cast<u64*>(self->field_a8 + v1)))));
+                        r1 = Unk_b659b0(
+                            reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(l1.m_ptr)),
+                            Unk_239a418_Ref<Unk_239a418_Handle>(
+                                reinterpret_cast<Unk_239a418_Handle*>(
+                                    *reinterpret_cast<u64*>(self->field_a8 + v1))));
                     }
                     v5 = r1;
                 } else {

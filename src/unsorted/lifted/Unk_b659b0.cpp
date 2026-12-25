@@ -460,8 +460,7 @@ struct Unk_b6f8c0 {
     u8 field_88[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_88, 0x88);
-Unk_b67390_Return Unk_b66520(void*, void*, u32);
-void Unk_b67420(u64, bool, void*, u64, u32);
+struct Unk_23d08c0;
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -518,43 +517,6 @@ inline void Unk_b6e770_Make(Unk_239a418* r1) {
     r1->field_c0 = 0;
 }
 
-// 0x7100b659b0
-bool Unk_b659b0(u64, void* a1) {
-    Unk_b659b0_Arg1_0** p1_ = static_cast<Unk_b659b0_Arg1_0**>(a1);
-    Unk_b659b0_Arg1_0* p0 = *p1_;
-    bool v0;
-    if (p0 != nullptr) {
-        if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
-            Unk_b659b0_Arg1_0* p1 = *p1_;
-            Unk_27d85b8* p2;
-            if (p1 != nullptr) {
-                Unk_27d85b8* r0 = Unk_LockAs<Unk_27d85b8>(p1).Release();
-                p2 = r0;
-            } else {
-                p2 = nullptr;
-            }
-            Unk_27d85b8* p3;
-            if (p2 == nullptr) {
-                p3 = nullptr;
-            } else {
-                p3 = p2;
-            }
-            bool r1 = p3->vf11();
-            if (p3 != nullptr) {
-                reinterpret_cast<Unk_27d85b8_Object_48*>(&p3->field_48)->vf3();
-                v0 = r1;
-            } else {
-                v0 = r1;
-            }
-        } else {
-            v0 = false;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
-}
-
 // 0x7100b663a0
 Unk_23cf628::Unk_23cf628(void* a0) : Unk_23cf5c8(a0) {
     Unk_b663a0_Arg1* p1_ = static_cast<Unk_b663a0_Arg1*>(a0);
@@ -606,17 +568,6 @@ Unk_23cf628::Unk_23cf628(void* a0) : Unk_23cf5c8(a0) {
         return;
     }
     reinterpret_cast<Unk_b663a0_Self_80_48*>(&p9->field_48)->vf2();
-}
-
-// 0x7100b67390
-Unk_b67390_Return Unk_b67390(void* a0, bool a1, void* a2, u32, u64 a4, u32 a5) {
-    Unk_b67390_Return result;
-    new (&result) Unk_b67390_Return(Unk_b66520(a0, a2, 0));
-    {
-        Unk_239a418_Ref<void> l0((result.field_0));
-        Unk_b67420(reinterpret_cast<u64>(a0), (a1 & 1) != 0, &l0, a4, a5);
-    }
-    return result;
 }
 
 // 0x7100b67fd0

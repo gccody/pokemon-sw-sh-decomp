@@ -38,10 +38,12 @@ struct Unk_b6f8c0 {
     void Unk_b6fad0(const Unk_67bdb0* source);
     void Unk_b6fb70(s32 index, u64 id);
     void Unk_b70d80();
+    void Unk_Fill(const u8& kind, const u64& seed);
 
     u8 field_0;
     char field_1[3];
-    u16 field_4;
+    u8 field_4;
+    u8 field_5;
     u16 field_6;
     u64 field_8[16];
     u64 field_88;
@@ -52,7 +54,7 @@ PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b6f8c0, field_88, 0x88);
 PKMN_SIZE_ASSERT(Unk_b6f8c0, 0x90);
 
-// 0x7100b6fbf0: the ID for an empty entry, from the seed.
+// The ID for an empty entry, from the seed (Unk_b6fbf0.cpp).
 u64 Unk_b6fbf0(u64* seed, Unk_b6f8c0* self, s32 index);
 
 // The type getters the lock inlines, under Unk_27d8528's (out of line).
@@ -157,6 +159,7 @@ void Unk_b6f7c0(void* storage) {
 Unk_b6f8c0::Unk_b6f8c0() : field_0(0), field_6(0) {
     u64 empty = Unk_b72950()->field_0;
     field_4 = 0;
+    field_5 = 0;
     for (u64& id : field_8)
         id = empty;
     field_88 = empty;
@@ -166,6 +169,19 @@ Unk_b6f8c0::Unk_b6f8c0() : field_0(0), field_6(0) {
 // the seed.
 void Unk_b70440(void*, void*, void*);
 
+// A name's hash: 64-bit FNV-1a, from Game Freak's basis.
+inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
+    for (; *name != '\0'; ++name)
+        hash = (hash ^ static_cast<u8>(*name)) * 0x100000001b3;
+    return hash;
+}
+
+inline void Unk_b6f8c0::Unk_Fill(const u8& kind, const u64& seed) {
+    field_0 = kind;
+    field_88 = seed;
+    Unk_b70440(this, const_cast<u64*>(&seed), const_cast<u8*>(&kind));
+}
+
 // 0x7100b70d80: the class's reset: a new one with a constant seed, its IDs
 // filled from it.
 void Unk_b6f8c0::Unk_b70d80() {
@@ -173,7 +189,7 @@ void Unk_b6f8c0::Unk_b70d80() {
     u64 seed;
     Unk_b6f8c0 result;
     flag = true;
-    seed = 0xeccce1e75b698c;
+    seed = Unk_Hash("default_heroine_0");
     result.field_0 = flag;
     result.field_88 = seed;
     Unk_b70440(&result, &seed, &flag);
@@ -233,4 +249,183 @@ void Unk_b6f8c0::Unk_b6fb70(s32 index, u64 id) {
         }
     }
     field_8[index] = id;
+}
+
+// What Unk_24ba5a8 holds at +0x78, which hands out what it holds at +0x3830 (0x7100b4c070) and
+// at another place (0x7100b4c080).
+class Unk_b4c070 : public Unk_239a418 {};
+class Unk_b751c0_Self : public Unk_239a418 {};
+struct Unk_b4c080;
+Unk_239a418_Ref<Unk_b751c0_Self> Unk_b4c070_call(const Unk_b4c070* self);
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b4c080_call(const Unk_b4c080* self);
+
+struct Unk_24ba5a8_Self {
+    u8 _0[0x78];
+    Unk_b4c070* field_78;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Self, field_78, 0x78);
+extern Unk_24ba5a8_Self* Unk_24ba5a8;
+
+struct Unk_b571e0;
+class Unk_23d08c0 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+
+    u8 _60[0x200 - sizeof(Unk_239a418)];
+    const Unk_b571e0* field_200;
+};
+PKMN_OFFSET_ASSERT(Unk_23d08c0, field_200, 0x200);
+extern template Unk_239a418_Ref<Unk_23d08c0> Unk_Lock<Unk_23d08c0>(Unk_239a418_Handle*);
+
+void* Unk_b571e0_getField268(const Unk_b571e0* self);
+
+// A record packed into 22 bytes: numbers from 1 of its IDs in the data's lists, 0 for none.
+struct Unk_b719f0_Packed {
+    u64 version : 2;
+    u64 kind : 1;
+    u64 field_4 : 5;
+    u64 code0 : 4;
+    u64 code1 : 4;
+    u64 code2 : 4;
+    u64 id0 : 10;
+    u64 : 2;
+    u64 id1 : 10;
+    u64 id2 : 10;
+    u64 id3 : 10;
+    u64 : 2;
+    u64 id4 : 10;
+    u64 id5 : 10;
+    u64 id6 : 10;
+    u64 : 2;
+    u64 id7 : 10;
+    u64 id8 : 10;
+    u64 id9 : 10;
+    u64 : 2;
+    u64 id10 : 10;
+    u64 id11 : 10;
+    u64 id12 : 10;
+    u64 : 2;
+    u64 id13 : 10;
+    u64 field_5 : 5;
+} __attribute__((packed));
+PKMN_SIZE_ASSERT(Unk_b719f0_Packed, 0x16);
+
+// What an ID's entry has (Unk_c213f0.cpp).
+struct Unk_b751c0_Out {
+    u8 field_0 = 0;
+    u32 field_4 = 0;
+    u32 field_8 = 0x3ff;
+    u64 field_10 = 0;
+    u64 field_18 = 0;
+    u64 field_20 = 0;
+    u64 field_28 = 0;
+    u64 field_30 = 0;
+    u32 field_38 = 0;
+    u8 _3c[0x104];
+};
+PKMN_SIZE_ASSERT(Unk_b751c0_Out, 0x140);
+bool Unk_b74f10(u64 self, u8 kind, u32 place, u32 number, void* out);
+u64 Unk_b746b0(void* table, u32 index);
+bool Unk_b72440(void* self);
+
+// The places the numbers are of.
+static const s32 Unk_1f233d0[14] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
+
+static inline char Unk_b719f0_Digit(u32 digit) {
+    return digit == 15 ? 0 : '0' + digit;
+}
+
+static inline bool Unk_b719f0_Get(Unk_b751c0_Self* lists, u8 kind, u32 place, u32 number, u64* id) {
+    Unk_b751c0_Out out;
+    if (!Unk_b74f10(reinterpret_cast<u64>(lists), kind, place, number, &out))
+        return false;
+    *id = out.field_10;
+    return true;
+}
+
+static inline bool Unk_b719f0_Set(Unk_b751c0_Self* lists,
+                                  u64* id,
+                                  u8 which,
+                                  s32 place,
+                                  u32 number,
+                                  u32 limit) {
+    u64 empty = Unk_b72950()->field_0;
+    if (number == 0) {
+        *id = empty;
+        return true;
+    }
+    --number;
+    if (number >= limit)
+        return false;
+    return Unk_b719f0_Get(lists, which, place, number, id);
+}
+
+// A record from its packed form: the default one of its kind when that isn't one that can be.
+// 0x7100b719f0
+void Unk_b719f0(Unk_b6f8c0* self, const Unk_b719f0_Packed* packed) {
+    const u32 limits0[14] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,
+                             0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff};
+    const u32 limits1[14] = {0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff,
+                             0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff, 0x3ff};
+    if (!self)
+        return;
+    Unk_b6f8c0 none;
+    none.field_0 = packed->kind;
+    none.field_88 = none.field_0 ? Unk_Hash("default_heroine_0") : Unk_Hash("default_hero_0");
+    none.Unk_Fill(packed->kind,
+                  packed->kind ? Unk_Hash("default_heroine_0") : Unk_Hash("default_hero_0"));
+    std::memcpy(none.field_1, "000", sizeof(none.field_1));
+    Unk_b70440(&none, &none.field_88, &none);
+    const u32* limits = none.field_0 == 0 ? limits0 : limits1;
+    *self = none;
+    if (packed->version != 0)
+        return;
+    u8 four = packed->field_4;
+    if (four == 31) {
+        *self = none;
+        return;
+    }
+    u8 five = packed->field_5;
+    self->field_4 = four;
+    if (five == 31) {
+        *self = none;
+        return;
+    }
+    self->field_5 = five;
+    const u32 numbers[14] = {static_cast<u32>(packed->id0),  static_cast<u32>(packed->id1),
+                             static_cast<u32>(packed->id2),  static_cast<u32>(packed->id3),
+                             static_cast<u32>(packed->id4),  static_cast<u32>(packed->id5),
+                             static_cast<u32>(packed->id6),  static_cast<u32>(packed->id7),
+                             static_cast<u32>(packed->id8),  static_cast<u32>(packed->id9),
+                             static_cast<u32>(packed->id10), static_cast<u32>(packed->id11),
+                             static_cast<u32>(packed->id12), static_cast<u32>(packed->id13)};
+    Unk_b751c0_Self* lists;
+    {
+        Unk_239a418_Ref<Unk_b4c070> owner(Unk_24ba5a8->field_78);
+        lists = Unk_b4c070_call(owner.m_ptr).m_ptr;
+    }
+    for (u64 i = 0; i < 14; ++i) {
+        s32 place = Unk_1f233d0[i];
+        if (!Unk_b719f0_Set(lists, &self->field_8[place], self->field_0, place, numbers[i],
+                            limits[i])) {
+            *self = none;
+            return;
+        }
+    }
+    {
+        Unk_239a418_Ref<Unk_b4c070> owner(Unk_24ba5a8->field_78);
+        self->field_8[0] = Unk_b746b0(
+            Unk_b571e0_getField268(
+                Unk_Lock<Unk_23d08c0>(
+                    Unk_b4c080_call(reinterpret_cast<const Unk_b4c080*>(owner.m_ptr)).m_ptr)
+                    .m_ptr->field_200),
+            self->field_4);
+    }
+    if (!Unk_b72440(self)) {
+        *self = none;
+        return;
+    }
+    self->field_1[0] = Unk_b719f0_Digit(packed->code0);
+    self->field_1[1] = Unk_b719f0_Digit(packed->code1);
+    self->field_1[2] = Unk_b719f0_Digit(packed->code2);
 }

@@ -10,7 +10,9 @@
 Unk_239a418_Type* Unk_b426b0();
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_b3b9f0(void*, bool, u64);
+class Unk_23cf3c0;
+class Unk_23cf2b8;
+void Unk_b3b9f0(Unk_23cf3c0* self, bool start, const Unk_23cf2b8* settings);
 
 // Lifted through their own placeholder structs (cast_member).
 struct Unk_b40d50 {
@@ -232,12 +234,12 @@ PKMN_OFFSET_ASSERT(Unk_23cf3c0, field_148, 0x148);
 
 // 0x7100b42000
 void Unk_23cf3c0::vf8(u64 value) {
-    Unk_b3b9f0(this, 1, value);
+    Unk_b3b9f0(this, true, reinterpret_cast<const Unk_23cf2b8*>(value));
 }
 
 // 0x7100b42010
 void Unk_23cf3c0::vf9(u64 value) {
-    Unk_b3b9f0(this, 0, value);
+    Unk_b3b9f0(this, false, reinterpret_cast<const Unk_23cf2b8*>(value));
 }
 
 // 0x7100b42020

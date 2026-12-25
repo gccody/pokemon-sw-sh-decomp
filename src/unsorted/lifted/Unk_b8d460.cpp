@@ -208,7 +208,9 @@ struct Unk_239a418 {
     Unk_239a418(const Unk_239a418&);
 };
 bool Unk_b94160(void*);
-bool Unk_b659b0(u64, void*);
+struct Unk_23d08c0;
+class Unk_239a418_Handle;
+bool Unk_b659b0(Unk_23d08c0* self, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 Unk_239a418_Ref<Unk_b96090_Local38_0> Unk_b33aa0(const Unk_b33500_Self*,
                                                  Unk_239a418_Ref<Unk_239a418>);
 void Unk_ee1ac0(void*, u64, bool);
@@ -238,8 +240,9 @@ void Unk_b8d460(void* a0) {
     }
     bool r0;
     {
-        Unk_239a418_Ref<Unk_b8d460_Self_608> l0((self->field_608));
-        r0 = Unk_b659b0(reinterpret_cast<u64>(p3), &l0);
+        r0 = Unk_b659b0(reinterpret_cast<Unk_23d08c0*>(reinterpret_cast<u64>(p3)),
+                        Unk_239a418_Ref<Unk_239a418_Handle>(
+                            reinterpret_cast<Unk_239a418_Handle*>(self->field_608)));
     }
     if (p3 != nullptr) {
         reinterpret_cast<Unk_b8d460_S1*>(&p3->field_48)->vf3();

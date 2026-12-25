@@ -1628,7 +1628,6 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_b6c990(void*);
 void Unk_b6cb10(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
-bool Unk_b659b0(u64, void*);
 class Unk_239a418_Handle;
 struct Unk_b60780_Self;
 void Unk_b60780(Unk_b60780_Self*, bool, const Unk_239a418_Ref<Unk_239a418_Handle>&, u32);
@@ -2191,73 +2190,6 @@ Unk_23d08c0::~Unk_23d08c0() {
     if (p106 != nullptr) {
         reinterpret_cast<Unk_b5eff0_Self_c0_48*>(&p106->field_48)->vf3();
         field_c0 = nullptr;
-    }
-}
-
-// 0x7100b63b30
-void Unk_b63b30(u64 a0, u64 a1, u32 a2) {
-    if (a2 == 0) {
-        return;
-    }
-    u64 v0 = 0;
-    for (;;) {
-        Unk_b63b30_S0* p0 = &static_cast<Unk_b63b30_S0*>(reinterpret_cast<void*>(a1))[v0];
-        if (p0->field_8 == 1) {
-            Unk_b63b30_Local68_0* p1 = p0->field_0;
-            if (p1 != nullptr) {
-                reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf2();
-                if (__atomic_load_n(&p1->field_54, __ATOMIC_ACQUIRE) != 0) {
-                    Unk_b63b30_Local68_0* l0;
-                    l0 = p1;
-                    bool r0 = Unk_b659b0(
-                        reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf2(), &l0);
-                    reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf3();
-                    l0 = nullptr;
-                    if (!r0) {
-                        reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf3();
-                        if (v0 + 1 == a2) {
-                            break;
-                        }
-                        v0 = v0 + 1;
-                        continue;
-                    }
-                    Unk_b63b30_Local68_0* p2 = p0->field_0;
-                    p0->field_0 = nullptr;
-                    if (p2 != nullptr) {
-                        reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p2->field_48)->vf3();
-                    }
-                    Unk_b63b30_Local68_0* l1;
-                    l1 = p1;
-                    reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf2();
-                    Unk_27d85b8* r1 = Unk_LockAs<Unk_27d85b8>(p1).Release();
-                    Unk_27d85b8* p3;
-                    if (r1 == nullptr) {
-                        p3 = nullptr;
-                    } else {
-                        p3 = r1;
-                    }
-                    Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(a0), false,
-                               *reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>*>(&l1),
-                               p3->field_70);
-                    if (p3 != nullptr) {
-                        reinterpret_cast<Unk_27d85b8_Object_48*>(&p3->field_48)->vf3();
-                    }
-                    Unk_b63b30_Local68_0* p4 = l1;
-                    if (p4 != nullptr) {
-                        reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p4->field_48)->vf3();
-                        l1 = nullptr;
-                    }
-                }
-                p0->field_8 = 0;
-                reinterpret_cast<Unk_b63b30_Local68_0_48*>(&p1->field_48)->vf3();
-            } else {
-                p0->field_8 = 0;
-            }
-        }
-        if (v0 + 1 == a2) {
-            break;
-        }
-        v0 = v0 + 1;
     }
 }
 

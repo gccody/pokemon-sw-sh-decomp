@@ -308,7 +308,6 @@ PKMN_OFFSET_ASSERT(Unk_b56650_Local18, field_0, 0x0);
 void Unk_b34150(void*);
 void Unk_b3c860(void*);
 u64 Unk_599a80(u64);
-void Unk_b3c680(void*);
 void Unk_b3f6c0(void*, void*);
 void Unk_6194a0(Unk_619060_0*, u32);
 void Unk_618d90(void*, u32, u32, u32);
@@ -439,12 +438,6 @@ u64 Unk_b40ea0(u64 a0, u32 a1) {
     u64 v0 = reinterpret_cast<Unk_b40ea0_S0*>(a0 + (static_cast<s64>(static_cast<s32>(a1)) << 3))
                  ->field_138;
     return v0;
-}
-
-// 0x7100b423b0
-void Unk_b423b0(void* a0) {
-    Unk_b3c680(a0);
-    operator delete(a0);
 }
 
 // 0x7100b443f0

@@ -30,11 +30,10 @@ struct Unk_b744d0_Self {
 };
 
 // 0x7100b744d0
-const Unk_b744d0_TB* Unk_b744d0(void* a0, void* a1) {
+const Unk_b744d0_TB* Unk_b744d0(void* a0, const u64& key) {
     auto* v =
         flatbuffers::GetRoot<Unk_b744d0_TA>(static_cast<Unk_b744d0_Self*>(a0)->field_68->field_190)
             ->field_4();
-    const u64& key = *static_cast<u64*>(a1);
     auto it = std::find_if(v->begin(), v->end(),
                            [&](const Unk_b744d0_TB* e) { return e->field_4() == key; });
     return it != v->end() ? *it : nullptr;
