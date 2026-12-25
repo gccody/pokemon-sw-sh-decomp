@@ -130,7 +130,7 @@ from lift.rows import with_rows  # noqa: E402
 from lift.sided import with_sided  # noqa: E402
 from lift.smallvars import groups as small_groups, small  # noqa: E402
 from lift.statics import objects  # noqa: E402
-from lift.numbered import numbered  # noqa: E402
+from lift.numbered import numbered as in_order  # noqa: E402
 from lift.optionals import HELPER as OPTIONAL  # noqa: E402
 from lift.reshaped import THREADLOCK  # noqa: E402
 from lift.sectionlocks import with_section_locks  # noqa: E402
@@ -699,9 +699,9 @@ def lift(addr: int, opts=None):
                 r = with_sided(*r) or r
             elif with_sided(*r) is not None:
                 e.more.append({"sided": True})
-            if (made := numbered(r[1])) != r[1]:
-                r = (r[0], made) if opts.get("numbered") else r
-                e.more += [] if "numbered" in opts else [{"numbered": True}]
+            if (made := in_order(r[1])) != r[1]:
+                r = (r[0], made) if opts.get("in_order") else r
+                e.more += [] if "in_order" in opts else [{"in_order": True}]
             for k in (1, 2):
                 if (made := apiece(r[1], k == 2)) != r[1]:
                     e.more += [] if "apiece" in opts else [{"apiece": k}]
