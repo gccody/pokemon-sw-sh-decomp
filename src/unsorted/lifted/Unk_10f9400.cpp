@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
+struct Unk_e4afa0_Item;
 struct Unk_f17920;
 template <typename>
 struct Unk_2771620_Allocator;
@@ -135,6 +136,10 @@ PKMN_OFFSET_ASSERT(Unk_10f9400_Self_80, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_10f9400_Self_80, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_10f9400_Self_80, field_28, 0x28);
 template <>
+struct std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>> {
+    void reserve(u64);
+};
+template <>
 struct std::__1::vector<Unk_f17920, Unk_2771620_Allocator<Unk_f17920>> {
     void reserve(u64);
 };
@@ -148,7 +153,6 @@ namespace os {
 void InitializeMutex(nn::os::MutexType*, bool, s32);
 }
 }  // namespace nn
-void Unk_e4afa0(void*, u64);
 extern u32 Unk_2771620;
 inline Unk_236d378::Unk_236d378() {
     field_38 = 0;
@@ -240,10 +244,14 @@ Unk_2417d60::Unk_2417d60(u64 a0) : Unk_236d378() {
     field_e0 = p11;
     field_e8 = 0;
     field_f0 = 0;
-    Unk_e4afa0(p12, v3);
+    reinterpret_cast<std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>>*>(
+        p12)
+        ->reserve(v3);
     Unk_10f9400_Self_80* p13 = field_80;
     u64 v4 = field_58;
-    Unk_e4afa0(p13, v4);
+    reinterpret_cast<std::__1::vector<Unk_e4afa0_Item, Unk_2771620_Allocator<Unk_e4afa0_Item>>*>(
+        p13)
+        ->reserve(v4);
     u64 v5 = field_58;
     p10->reserve(v5);
 }

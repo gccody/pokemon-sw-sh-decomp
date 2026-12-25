@@ -37,7 +37,7 @@ struct Unk_23a1510 : Unk_239a360 {
     virtual void vf8();
     virtual void vf9();
     ~Unk_23a1510();
-    Unk_23a1510(u64, u64);
+    Unk_23a1510(const Unk_5e5840_Key&, Unk_239a418_Allocator*);
     u64 field_190;
     u64 field_198;
 };
@@ -45,9 +45,8 @@ PKMN_OFFSET_ASSERT(Unk_23a1510, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_23a1510, field_198, 0x198);
 
 // 0x7100687cf0
-Unk_23a1510::Unk_23a1510(u64 a0, u64 a1)
-    : Unk_239a360(*reinterpret_cast<Unk_5e5840_Key*>(a0),
-                  reinterpret_cast<Unk_239a418_Allocator*>(a1)) {
+Unk_23a1510::Unk_23a1510(const Unk_5e5840_Key& a0, Unk_239a418_Allocator* a1)
+    : Unk_239a360(a0, a1) {
     field_190 = 0;
     field_198 = 0;
 }

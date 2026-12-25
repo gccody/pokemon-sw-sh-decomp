@@ -43,7 +43,7 @@ struct Unk_23d9f88 {
 };
 void Unk_c2e310_call(Unk_c2e310*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_c2e8d0(void*, void*);
+void Unk_c2e8d0(void*, const bool&);
 void Unk_c2d5e0(void*, void*);
 void Unk_c2d790(void*);
 void Unk_c2d8f0(void*);
@@ -71,10 +71,7 @@ void Unk_c2c250(void* a0) {
     }
     Unk_c2e310_call(static_cast<Unk_c2e310*>(self->field_78));
     Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_78), false);
-    void* p3 = self->field_78;
-    u8 l0;
-    l0 = 1;
-    Unk_c2e8d0(p3, &l0);
+    Unk_c2e8d0(self->field_78, true);
     void* p4 = self->field_78;
     u8 l1;
     l1 = 1;
