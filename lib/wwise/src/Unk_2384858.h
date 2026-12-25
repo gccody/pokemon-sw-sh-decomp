@@ -21,7 +21,7 @@ struct Unk_2384858_Prev {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual u32 vf4(u32& count);  // leaves samples out
     virtual void vf5(u32 arg1);
     virtual u32 vf6(u32 arg1, bool arg2);
     virtual u32 vf7();

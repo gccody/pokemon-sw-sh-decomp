@@ -390,7 +390,7 @@ void Unk_34a7c0_call(Unk_34a7c0*);
 void Unk_342d90(void*);
 void Unk_34dcb0_update(Unk_34dcb0*);
 void Unk_34dc90_set(Unk_34dc90*);
-u32 Unk_34e060(void*, u32, u32, u32, u64, u32);
+u32 Unk_34e060(void*, u32, u32, u32, u64, bool);
 u32 Unk_34e350(Unk_34e250_Reader*, void*, u32, u32*);
 void Unk_34e210_update(Unk_34e210*);
 void Unk_3b4040(void*, bool);
@@ -714,7 +714,8 @@ u32 Unk_343ec0(void* a0, void* a1, void* a2) {
     } else {
         v4 = true;
     }
-    u32 r0 = Unk_34e060(self->field_8, v1, 0, v2, 0, v4);
+    // The flag reaches the call as an integer.
+    u32 r0 = reinterpret_cast<u32 (*)(void*, u32, u32, u32, u64, u32)>(Unk_34e060)(self->field_8, v1, 0, v2, 0, v4);
     u32 l0;
     l0 = 0;
     u32 v7;
