@@ -32,7 +32,7 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual u64 vf17(const u32& id, u32 stations, u32 size, bool a, bool b, bool c, bool d);  // a message to write
+    virtual u64 vf17(const u32& id, u8 station, u32 size, bool a, bool b, bool c, bool d);  // a message to write
 
     Unk_165e060 Unk_173caa0();
 };
@@ -95,15 +95,46 @@ u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 void Unk_165c9b0_set(Unk_165c9b0*, u32);
 void Unk_173ef20(u64 message, void* data, u32 at, u32 size);
 
+// 0x71016adfd0
+bool Unk_16adfd0(void* a0, u8 station, u32 first, u32 second) {
+    Unk_16ae120_Self* self = static_cast<Unk_16ae120_Self*>(a0);
+    auto* to = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))
+                   ->vf9(Unk_16a7a50_get(static_cast<const Unk_16a7a50*>(Unk_27fb2d8)));
+    if (to == nullptr) {
+        return false;
+    }
+    auto* own = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))->field_98;
+    if (own == nullptr) {
+        return false;
+    }
+    const u8 toIndex = to->field_38;
+    const u8 index = own->field_38;
+    if (toIndex >= 0x20 || index >= 0x20 || toIndex == index || toIndex != station) {
+        return false;
+    }
+    nn::pia::transport::PacketWriter* writer = self->field_8;
+    u64 message = writer->vf17(self->vf3().m_Value, station, 10, false, false, false, true);
+    if (message == 0) {
+        return false;
+    }
+    u8 data[10];
+    data[0] = 0x25;
+    data[1] = index;
+    Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(&data[2]), first);
+    Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(&data[6]), second);
+    Unk_173ef20(message, data, 0, sizeof(data));
+    return writer->Unk_173caa0().m_Value == 0;
+}
+
 // 0x71016ae120
-bool Unk_16ae120(void* a0, u32 stations, u8 a2, u8 a3, u8 a4, u32 number) {
+bool Unk_16ae120(void* a0, u8 station, u8 a2, u8 a3, u8 a4, u32 number) {
     Unk_16ae120_Self* self = static_cast<Unk_16ae120_Self*>(a0);
     u8 index = Unk_16a7ea0_get(static_cast<const Unk_16a7ea0*>(Unk_27fb2d8));
     if (index >= 0x20) {
         return false;
     }
     nn::pia::transport::PacketWriter* writer = self->field_8;
-    u64 message = writer->vf17(self->vf3().m_Value, stations, 9, false, false, false, true);
+    u64 message = writer->vf17(self->vf3().m_Value, station, 9, false, false, false, true);
     if (message == 0) {
         return false;
     }

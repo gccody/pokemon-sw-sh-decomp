@@ -305,7 +305,7 @@ void Unk_16548a0_get(const Unk_16548a0*);
 u32 Unk_165c9d0_get(const Unk_165c9d0*);
 bool Unk_16a7b10_check(const Unk_16a7b10*);
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
-void Unk_16ae120(void*, u32, u8, u8, u8, u32);
+void Unk_16ae120(void*, u8, u8, u8, u8, u32);
 u8 Unk_16a7a50_get(const Unk_16a7a50*);
 void Unk_16bcc50(void*, u8, u8);
 s64* Unk_165c6b0();

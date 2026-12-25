@@ -57,7 +57,7 @@ struct Unk_1657da0_S0 {
 PKMN_OFFSET_ASSERT(Unk_1657da0_S0, field_10, 0x10);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_165c6b0();
-void Unk_1655ae0(void*, u32);
+void Unk_1655ae0(void*, bool);
 
 // 0x7101657da0
 void Unk_1657da0(void* a0, void* a1) {
