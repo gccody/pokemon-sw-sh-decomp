@@ -147,7 +147,7 @@ void Unk_173ef10(Unk_16a9e40_message*, const u8*);
 nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
 void Unk_173eb50_set(Unk_173eb50*, u64);
 void Unk_173eb60(void*, void*, u32, bool, bool);
-void Unk_16aa800(void*, u32, u32, u32, u32, u32, u32, u32);
+void Unk_16aa800(void*, u32, u32, u32, bool, bool, bool, bool);
 extern void* Unk_27fc2d8;
 
 // 0x710168de70
@@ -194,7 +194,7 @@ void Unk_1694530(Unk_169a460_arg1* a0, Unk_1697830* a1) {
 }
 
 // 0x71016aa6d0
-void* Unk_16aa6d0(void* a0, void* a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
+void* Unk_16aa6d0(void* a0, void* a1, u32 a2, bool a3, bool a4, bool a5, bool a6) {
     Unk_16aa6d0_Self* self = static_cast<Unk_16aa6d0_Self*>(a0);
     u32 v0 = a2 + 0x1b & -4;
     if (self->field_30 != 0 && self->field_fd8 == 0 && v0 <= self->field_10) {
@@ -205,9 +205,8 @@ void* Unk_16aa6d0(void* a0, void* a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6) {
             if (r0 != 0) {
                 u32 v2 = v1 - v0;
                 Unk_173eb50_set(reinterpret_cast<Unk_173eb50*>(self->field_38), self->field_8);
-                u32 v3 = a4 & 1;
-                Unk_173eb60(self->field_38, a1, a2, 0, v3);
-                Unk_16aa800(self, r0, v0, v2, a3 & 1, v3, a5 & 1, a6 & 1);
+                Unk_173eb60(self->field_38, a1, a2, 0, a4);
+                Unk_16aa800(self, r0, v0, v2, a3, a4, a5, a6);
                 return self->field_fd8 == 0 ? nullptr : static_cast<void*>(self->field_38);
             }
         }

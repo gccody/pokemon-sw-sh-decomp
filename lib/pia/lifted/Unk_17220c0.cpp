@@ -261,13 +261,6 @@ PKMN_OFFSET_ASSERT(Unk_2460698, field_1018, 0x1018);
 PKMN_OFFSET_ASSERT(Unk_2460698, field_1020, 0x1020);
 PKMN_OFFSET_ASSERT(Unk_2460698, field_1028, 0x1028);
 PKMN_OFFSET_ASSERT(Unk_2460698, field_1030, 0x1030);
-struct Unk_173c9c0_Local50 {
-    u64 field_0;
-    u32 field_8;
-    u8 _c[0x4];
-};
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Local50, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Local50, field_8, 0x8);
 struct nn::pia::Unk_1660390 {
     void Unk_1660440();
     void* Unk_1660540(u32);
@@ -282,11 +275,6 @@ PKMN_OFFSET_ASSERT(nn::pia::Unk_1660390, field_622, 0x622);
 struct nn::pia::Unk_165fb30 {
     void operator=(const nn::pia::Unk_165fb30&);
 };
-struct Unk_173c9c0_Self {
-    u64 _0[0x6];
-    u64* field_30;
-};
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Self, field_30, 0x30);
 struct Unk_2460778 {
     virtual ~Unk_2460778();
     virtual void vf2();
@@ -1185,25 +1173,6 @@ Unk_2460698::Unk_2460698() : nn::pia::transport::PacketHandler() {
     field_1020 = 0;
     field_1028 = 0;
     field_1030 = 0;
-}
-
-// 0x710173c9c0
-nn::pia::Unk_1660390* Unk_173c9c0(void* a0, u64 a1, u32 a2, u32 a3) {
-    Unk_173c9c0_Self* self = static_cast<Unk_173c9c0_Self*>(a0);
-    nn::pia::Unk_1660390* r0 = Unk_173bb80(reinterpret_cast<Unk_173bd40*>(self->field_30));
-    if (r0 != nullptr) {
-        r0->Unk_1660440();
-        reinterpret_cast<nn::pia::Unk_165fb30*>(r0->field_5f8)->operator=(*reinterpret_cast<nn::pia::Unk_165fb30*>(a1));
-        r0->field_621 = (a2 & 1) != 0;
-        r0->field_622 = (a3 & 1) != 0;
-        return r0;
-    }
-    u64* p0 = self->field_30;
-    Unk_173c9c0_Local50 l0;
-    l0.field_0 = 0x2000000000;
-    l0.field_8 = 0;
-    Unk_173bb30_update(*p0, &l0);
-    return r0;
 }
 
 // 0x710173ca60

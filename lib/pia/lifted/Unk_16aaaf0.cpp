@@ -30,34 +30,6 @@ struct Unk_174de50_Result {
 struct nn::pia::transport::SequenceIdController {
     u32 Unk_17490f0();
 };
-struct Unk_173c9c0_Result {
-    u8 _0[0xd];
-    u8 field_d;
-    u16 field_e;
-    u8 _10[0x5dc];
-    u8 field_5ec;
-    u8 _5ed[0x3];
-    u32 field_5f0;
-};
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Result, field_d, 0xd);
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Result, field_e, 0xe);
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Result, field_5ec, 0x5ec);
-PKMN_OFFSET_ASSERT(Unk_173c9c0_Result, field_5f0, 0x5f0);
-struct Unk_16aaaf0_Self {
-    u64 _0[0x207];
-    u8 field_1038;
-    u8 _1039[0x7];
-    u32 field_1040;
-};
-PKMN_OFFSET_ASSERT(Unk_16aaaf0_Self, field_1038, 0x1038);
-PKMN_OFFSET_ASSERT(Unk_16aaaf0_Self, field_1040, 0x1040);
-struct Unk_16aaaf0_Local70 {
-    u64 field_0;
-    u32 field_8;
-    u8 _c[0x4];
-};
-PKMN_OFFSET_ASSERT(Unk_16aaaf0_Local70, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_16aaaf0_Local70, field_8, 0x8);
 struct Unk_16aaaf0_Result1 {
     virtual void vf0();
     virtual void vf1();
@@ -213,7 +185,6 @@ struct Unk_174de60_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_174de60_Result, field_8, 0x8);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
-Unk_173c9c0_Result* Unk_173c9c0(void*, u64, u32, u32);
 extern void* Unk_27fc2d8;
 void Unk_165d9b0(Unk_165d9b0_arg0*, const char*);
 void* Unk_165d8e0(Unk_165d8e0_arg0*, s32);
@@ -223,61 +194,6 @@ void Unk_173ef30(u64, u8, u32);
 void Unk_173ef90(u64, u64, u32);
 void Unk_173ef60(u64, u32, u32);
 Unk_174de60_Result* Unk_174de60_get(const Unk_174de60*);
-
-// 0x71016aaaf0
-Unk_173c9c0_Result* Unk_16aaaf0(void* a0, u8 a1, u32 a2, u64 a3, bool a4, bool a5, bool a6) {
-    Unk_16aaaf0_Self* self = static_cast<Unk_16aaaf0_Self*>(a0);
-    Unk_16aaaf0_Result1* p0;
-    u32 v1;
-    if (self->field_1038 <= 0x1f) {
-        if (a1 <= 0x1f) {
-            Unk_174de50_Result* r0 = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8));
-            Unk_16aaaf0_Result1* r1 = r0->vf9(a1);
-            if (r1 != nullptr) {
-                if (a6 & 1) {
-                    u8 v0 = r1->field_78;
-                    if (v0 == 0) {
-                        Unk_16aaaf0_Local70 l0;
-                        l0.field_0 = 0x4000000000;
-                        l0.field_8 = 0;
-                        r1->vf3(&l0);
-                        return nullptr;
-                    }
-                    p0 = r1;
-                    v1 = v0;
-                } else {
-                    p0 = r1;
-                    v1 = 0;
-                }
-            } else {
-                p0 = nullptr;
-                v1 = 0;
-            }
-        } else {
-            p0 = nullptr;
-            v1 = 0;
-        }
-    } else {
-        p0 = nullptr;
-        v1 = 1;
-    }
-    Unk_173c9c0_Result* r2 = Unk_173c9c0(self, a3, a4 & 1, a5 & 1);
-    if (r2 == nullptr) {
-        return nullptr;
-    }
-    u32 v2;
-    if (p0 != nullptr) {
-        v2 = reinterpret_cast<nn::pia::transport::SequenceIdController*>(p0->field_58)->Unk_17490f0();
-    } else {
-        v2 = 0;
-    }
-    r2->field_5ec = a1;
-    r2->field_5f0 = a2;
-    r2->field_e = v2;
-    r2->field_d = v1;
-    self->field_1040 |= a2;
-    return r2;
-}
 
 // 0x71016aad90
 u64 Unk_16aad90(u64, u64 a1) {
