@@ -7,7 +7,7 @@
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_3044f0(void* self);
 void Unk_305c10(void* self);
-void Unk_32efa0(void* self);
+void Unk_32efa0();
 void Unk_32f750(void* self);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
@@ -244,7 +244,7 @@ Unk_23a0a88::~Unk_23a0a88() {}
 
 // 0x7100679d60
 void Unk_23a0a88::vf3() {
-    Unk_32efa0(this);
+    Unk_32efa0();
 }
 
 // 0x7100679d70

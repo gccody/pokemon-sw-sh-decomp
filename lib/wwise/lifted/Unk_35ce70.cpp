@@ -91,7 +91,7 @@ void* Unk_3045e0(s32, u64);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 void* Unk_35ead0(u32, u32, void* (*)(void*), void* (*)(void*));
 void* Unk_35ed20(u32, u32, u32, Unk_35f000_Obj* (*)(void*), void* (*)(void*));
-u64 Unk_32ee10(void*);
+u64 Unk_32ee10();
 extern u32 Unk_237e820;
 extern void* Unk_24bcb20;
 extern Unk_24bcb28_Data_0* Unk_24bcb28;
@@ -173,7 +173,7 @@ u32 Unk_35e990(void* a0) {
         if (static_cast<u32>(reinterpret_cast<u64>(p3)) == 1) {
             u64 v5 = p2->field_38;
             if (v5 != 0) {
-                reinterpret_cast<void (*)(u64, u32, u64)>(v5)(Unk_32ee10(p3), 1, p2->field_40);
+                reinterpret_cast<void (*)(u64, u32, u64)>(v5)(Unk_32ee10(), 1, p2->field_40);
                 Unk_24bcb28_Data_0* p4 = p2->field_0;
                 p2 = p4;
                 continue;
