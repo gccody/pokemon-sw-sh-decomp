@@ -38,36 +38,36 @@ void Unk_859470(void* a0, u32 a1, u32 a2) {
     bool v1;
     u32 v2;
     switch (a2) {
-    case 0x2e: {
-        if (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(r0)) == 0) {
-            v0 = 6;
+        case 0x2e: {
+            if (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(r0)) == 0) {
+                v0 = 6;
+                v1 = Unk_7ef4c0(static_cast<const Unk_7ee6b0*>(r0), v0);
+                break;
+            }
+            v1 = true;
+            break;
+        }
+        case 0x2d: {
+            v2 = Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(r0));
+            if (v2 == 0) {
+                return;
+            }
+            v1 = true;
+            break;
+        }
+        case 0x2f: {
+            v2 = Unk_7f7f90(static_cast<const Unk_7ee6b0*>(r0));
+            if (v2 == 0) {
+                return;
+            }
+            v1 = true;
+            break;
+        }
+        default: {
+            v0 = a2;
             v1 = Unk_7ef4c0(static_cast<const Unk_7ee6b0*>(r0), v0);
             break;
         }
-        v1 = true;
-        break;
-    }
-    case 0x2d: {
-        v2 = Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(r0));
-        if (v2 == 0) {
-            return;
-        }
-        v1 = true;
-        break;
-    }
-    case 0x2f: {
-        v2 = Unk_7f7f90(static_cast<const Unk_7ee6b0*>(r0));
-        if (v2 == 0) {
-            return;
-        }
-        v1 = true;
-        break;
-    }
-    default: {
-        v0 = a2;
-        v1 = Unk_7ef4c0(static_cast<const Unk_7ee6b0*>(r0), v0);
-        break;
-    }
     }
     if (!v1) {
         return;

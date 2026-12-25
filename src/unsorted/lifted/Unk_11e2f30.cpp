@@ -1,11 +1,19 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <string.h>
+#include <types.h>
 
-namespace nn { namespace os { enum EventClearMode : s32; } }
-namespace nn { namespace os { struct LightEventType; } }
+namespace nn {
+namespace os {
+enum EventClearMode : s32;
+}
+}  // namespace nn
+namespace nn {
+namespace os {
+struct LightEventType;
+}
+}  // namespace nn
 struct Unk_2399bf0_0 {
     virtual void vf0();
     virtual void vf1();
@@ -243,7 +251,8 @@ Unk_2421900::Unk_2421900(void* a0, void* a1) : Unk_2421900_Base() {
     void* p1 = field_3dc;
     field_368 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_11e4410_update));
     field_3d0 = 0;
-    Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p1), static_cast<nn::os::EventClearMode>(1), false);
+    Unk_5cf8c0(static_cast<nn::os::LightEventType*>(p1), static_cast<nn::os::EventClearMode>(1),
+               false);
     field_3e8 = 0;
 }
 

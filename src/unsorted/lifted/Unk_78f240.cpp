@@ -79,14 +79,16 @@ inline void Unk_78f240_Part(T0& self, T1& r0) {
         p1->vf0();
         self->field_c0->vf3(p1, self->field_c8, self->field_d0);
         Unk_78f240_Self_b8* p2 = l0.field_0;
-        reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xb8)->field_8 = reinterpret_cast<Unk_Owner*>(&l0)->field_8;
+        reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xb8)->field_8 =
+            reinterpret_cast<Unk_Owner*>(&l0)->field_8;
         l0.field_0 = nullptr;
         if (p2 != nullptr) {
             p2->vf0();
             l0.field_8->vf3(p2, l0.field_10, l0.field_18);
         }
     } else {
-        reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xb8)->field_8 = reinterpret_cast<Unk_Owner*>(&l0)->field_8;
+        reinterpret_cast<Unk_Owner*>(reinterpret_cast<u8*>(self) + 0xb8)->field_8 =
+            reinterpret_cast<Unk_Owner*>(&l0)->field_8;
         l0.field_0 = nullptr;
     }
 }

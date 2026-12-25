@@ -53,7 +53,8 @@ struct Unk_dcc5b0_S0 {
 };
 Unk_dcc5b0_Local40 Unk_dcaa80();
 Unk_c9f940_Result* Unk_c9f940(Unk_c9f940_Manager*, const Unk_c9f940_Tag&);
-template <class T0> bool Unk_61a530(Unk_239a498*);
+template <class T0>
+bool Unk_61a530(Unk_239a498*);
 bool Unk_c99c60_getField1d0(const Unk_c99c60*);
 extern void* Unk_27d6158;
 
@@ -78,14 +79,15 @@ bool Unk_dcc5b0() {
         return false;
     }
     if (p0->field_68->field_755 != 0) {
-        r0 = Unk_c9f940(static_cast<Unk_c9f940_Manager*>(Unk_27d6158), *reinterpret_cast<Unk_c9f940_Tag*>(&l1));
+        r0 = Unk_c9f940(static_cast<Unk_c9f940_Manager*>(Unk_27d6158),
+                        *reinterpret_cast<Unk_c9f940_Tag*>(&l1));
         if (r0->field_210 - r0->field_208 != 0) {
             p3 = *r0->field_208;
             p4 = p3;
             goto label0;
         }
         p4 = nullptr;
-        label0:;
+    label0:;
         if (!Unk_61a530<Unk_23f05a8>(reinterpret_cast<Unk_239a498*>(&p4->field_50))) {
             p5 = r0->field_208;
             p6 = r0->field_210;
@@ -95,7 +97,8 @@ bool Unk_dcc5b0() {
                     p8 = p7 + 1;
                     p9 = &(*p7)->field_50;
                     if (Unk_61a530<Unk_23e0778>(static_cast<Unk_239a498*>(p9))) {
-                        v0 = Unk_c99c60_getField1d0(reinterpret_cast<const Unk_c99c60*>(reinterpret_cast<u64>(p9) - 0x50));
+                        v0 = Unk_c99c60_getField1d0(
+                            reinterpret_cast<const Unk_c99c60*>(reinterpret_cast<u64>(p9) - 0x50));
                         goto label1;
                     }
                     v1 = false;
@@ -104,7 +107,7 @@ bool Unk_dcc5b0() {
             } else {
                 v1 = false;
             }
-            label2:;
+        label2:;
             if (v1) {
                 v2 = false;
             } else {
@@ -118,7 +121,7 @@ bool Unk_dcc5b0() {
     } else {
         v0 = true;
     }
-    label1:;
+label1:;
     v1 = v0;
     goto label2;
 }

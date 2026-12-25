@@ -78,7 +78,8 @@ u16 Unk_ac0e70(void*);
 u32 Unk_ac14f0(u32);
 template <class T0>
 inline Unk_b28460_Local28_0* Unk_b28460_Part(T0& p1) {
-    Unk_b28460_Local28 l1 = reinterpret_cast<Unk_23cd4a8*>(reinterpret_cast<u64>(p1) - 0x50)->Unk_afb660();
+    Unk_b28460_Local28 l1 =
+        reinterpret_cast<Unk_23cd4a8*>(reinterpret_cast<u64>(p1) - 0x50)->Unk_afb660();
     Unk_b28460_Local28_0* p2 = l1.field_0;
     return p2;
 }

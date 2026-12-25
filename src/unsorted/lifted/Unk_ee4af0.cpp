@@ -6,7 +6,8 @@
 struct Unk_14aaec0_Parts;
 struct Unk_23f4760;
 struct Unk_eef950_Set;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -111,7 +112,8 @@ Unk_ee4af0_Return Unk_ee4af0(void* a0, void* a1, void* a2, bool a3) {
         reinterpret_cast<Unk_ee4af0_Return_0_48*>(&r0->field_48)->vf2();
     }
     result.field_0 = r0;
-    Unk_e9fa00(p0, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(r0)));
+    Unk_e9fa00(p0, Unk_239a418_Ref<Unk_239a418>(
+                       reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(r0)));
     return result;
 }
 
@@ -120,46 +122,52 @@ void Unk_ef3e10(void* a0, u32 a1) {
     Unk_ef3e10_Self* self = static_cast<Unk_ef3e10_Self*>(a0);
     const char* p0;
     switch (a1) {
-    case 0: {
-        p0 = "anime_in";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
-    case 1: {
-        p0 = "anime_out";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
-    case 2: {
-        p0 = "anime_keep";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
-    case 3: {
-        p0 = "anime_f_in";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
-    case 4: {
-        p0 = "anime_f_out";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
-    case 5: {
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "anime_win_in");
-        Unk_e83870(reinterpret_cast<Unk_23f4760*>(self->field_100), "anime_ptn_win", static_cast<f32>(static_cast<u32>(static_cast<u8>(Unk_eef9d0(static_cast<const Unk_eef950_Set*>(self->field_5d0->field_60)) - self->field_690) - 1)));
-        u64 l0;
-        l0 = 0x26cacedb1bb27824;
-        Unk_14aad40_Result* r0 = Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(self->field_2b0), l0);
-        r0->field_58 |= 1;
-        return;
-    }
-    default:
-        return;
-    case 6: {
-        p0 = "anime_win_out";
-        Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
-        break;
-    }
+        case 0: {
+            p0 = "anime_in";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
+        case 1: {
+            p0 = "anime_out";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
+        case 2: {
+            p0 = "anime_keep";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
+        case 3: {
+            p0 = "anime_f_in";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
+        case 4: {
+            p0 = "anime_f_out";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
+        case 5: {
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), "anime_win_in");
+            Unk_e83870(reinterpret_cast<Unk_23f4760*>(self->field_100), "anime_ptn_win",
+                       static_cast<f32>(static_cast<u32>(
+                           static_cast<u8>(Unk_eef9d0(static_cast<const Unk_eef950_Set*>(
+                                               self->field_5d0->field_60)) -
+                                           self->field_690) -
+                           1)));
+            u64 l0;
+            l0 = 0x26cacedb1bb27824;
+            Unk_14aad40_Result* r0 =
+                Unk_14aad40(static_cast<const Unk_14aaec0_Parts*>(self->field_2b0), l0);
+            r0->field_58 |= 1;
+            return;
+        }
+        default:
+            return;
+        case 6: {
+            p0 = "anime_win_out";
+            Unk_e833a0(reinterpret_cast<Unk_23f4760*>(self->field_100), p0);
+            break;
+        }
     }
 }

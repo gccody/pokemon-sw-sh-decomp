@@ -64,7 +64,10 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 // 0x7101528430
 void Unk_1528430(void* a0) {
     Unk_1528430_Self* self = static_cast<Unk_1528430_Self*>(a0);
-    Unk_2432ae0* p0 = Unk_239a418_Ref<Unk_2432ae0>(reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8)).m_ptr;
+    Unk_2432ae0* p0 =
+        Unk_239a418_Ref<Unk_2432ae0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_2432ae0>&>(Unk_24ba4e0->field_1f8))
+            .m_ptr;
     void* p1 = self->field_100;
     if (p0->Unk_1379d60()) {
         Unk_e83930(static_cast<Unk_23f4760*>(p1), 0x221bee82891d2584, 1.0f);

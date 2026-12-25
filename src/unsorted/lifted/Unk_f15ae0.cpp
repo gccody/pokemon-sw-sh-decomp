@@ -49,11 +49,11 @@ void Unk_f15ae0(void* a0) {
             }
             goto label1;
         }
-        label0:;
+    label0:;
         v0 = self->field_1c8;
         if (v0 == 1) {
             if (Unk_eb8c60(reinterpret_cast<u64>(self->field_88))) {
-                label1:;
+            label1:;
                 self->field_1d0 = 0;
                 if (self->field_1c8 == 0) {
                     self->field_a5 = false;
@@ -62,16 +62,20 @@ void Unk_f15ae0(void* a0) {
                 if (self->field_130 != 0) {
                     v1 = self->field_1c8;
                     switch (v1) {
-                    case 0:
-                    case 1:
-                        Unk_Invoke<void>(&self->field_130, static_cast<u32>(0));
-                        break;
-                    case 2:
-                        Unk_Invoke<void>(&self->field_130, Unk_eb8ea0_get(static_cast<const Unk_eb8ea0*>(self->field_88)) != 0 ? 2 : 1);
-                        break;
+                        case 0:
+                        case 1:
+                            Unk_Invoke<void>(&self->field_130, static_cast<u32>(0));
+                            break;
+                        case 2:
+                            Unk_Invoke<void>(
+                                &self->field_130,
+                                Unk_eb8ea0_get(static_cast<const Unk_eb8ea0*>(self->field_88)) != 0
+                                    ? 2
+                                    : 1);
+                            break;
                     }
                 }
-                label2:;
+            label2:;
                 return;
             }
             v2 = self->field_1c8;

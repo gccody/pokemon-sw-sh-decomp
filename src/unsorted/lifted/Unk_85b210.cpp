@@ -18,7 +18,10 @@ void Unk_81a060(const Unk_819600_Self*, const Unk_8565c0_arg2*);
 // 0x710085b210
 bool Unk_85b210(void* a0, u32 a1, u8 a2, bool a3) {
     s32 r0 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 4);
-    if (r0 != static_cast<u8>(a1) || static_cast<u8>(Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x16)) != a2 || Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x4d) != 0 || (!a3 && Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x3d) < 8)) {
+    if (r0 != static_cast<u8>(a1) ||
+        static_cast<u8>(Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x16)) != a2 ||
+        Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x4d) != 0 ||
+        (!a3 && Unk_819600_call(static_cast<const Unk_819600*>(a0), 0x3d) < 8)) {
         return false;
     }
     if (Unk_8196a0_call(static_cast<const Unk_8196a0*>(a0), 0) != 0) {
@@ -33,6 +36,7 @@ bool Unk_85b210(void* a0, u32 a1, u8 a2, bool a3) {
     Unk_8565c0_arg2 l0;
     l0.field_0 = a1;
     l0.field_4 = 0x11;
-    Unk_81a060(static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<const Unk_8565c0_arg2*>(&l0));
+    Unk_81a060(static_cast<const Unk_819600_Self*>(a0),
+               reinterpret_cast<const Unk_8565c0_arg2*>(&l0));
     return true;
 }

@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_23f4660;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -60,7 +61,8 @@ inline R Unk_Build(R (C::*function)(Params...), C* object, const Args&... args) 
 }
 struct Unk_239a418;
 struct Unk_790260_Owner {
-    template <class T0> Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
+    template <class T0>
+    Unk_239a418_Ref<T0> Unk_790140(Unk_239a418_Ref<Unk_239a418>, Unk_23f4660*, const char*);
     u64 _0[0xb];
     Unk_239a418* field_58;
     u8 _60[0x60];
@@ -98,7 +100,13 @@ struct Unk_239a418 {
     Unk_239a418() {}
     Unk_239a418(const Unk_239a418&);
 };
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 
 // 0x7100e70e30
 u8 Unk_e70e30(void* a0) {
@@ -108,7 +116,8 @@ u8 Unk_e70e30(void* a0) {
         if (p0 == nullptr) {
             nn::diag::detail::AbortImpl("", "", "", 0);
         }
-        Unk_Assign(self->field_20, Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f3728>, p0, p0->field_58, nullptr, "LiveCommViewField"));
+        Unk_Assign(self->field_20, Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f3728>, p0,
+                                             p0->field_58, nullptr, "LiveCommViewField"));
         self->field_9 = false;
     }
     if (self->field_10->field_c0 != 0 && self->field_a == 0) {

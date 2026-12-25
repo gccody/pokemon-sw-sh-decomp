@@ -3,7 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_8da010_Self_2b0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -40,7 +43,9 @@ void Unk_8da010(void* a0, u32 a1, bool a2) {
         if (p0 != nullptr) {
             reinterpret_cast<Unk_8da010_Self_2b0_48*>(&p0->field_48)->vf2();
         }
-        Unk_14ab040(reinterpret_cast<u64>(p0), *reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f15ce0) + v2), a2);
+        Unk_14ab040(reinterpret_cast<u64>(p0),
+                    *reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f15ce0) + v2),
+                    a2);
         if (p0 != nullptr) {
             reinterpret_cast<Unk_8da010_Self_2b0_48*>(&p0->field_48)->vf3();
         }

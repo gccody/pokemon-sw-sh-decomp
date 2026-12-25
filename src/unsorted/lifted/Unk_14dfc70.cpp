@@ -6,7 +6,8 @@
 
 struct Unk_14dfe50_Object;
 struct Unk_e6e8b0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -104,7 +105,13 @@ struct Unk_23f3138 {
     static Unk_239a418_Type* Unk_GetType();
 };
 Unk_239a418_Ref<Unk_14dfc70_Local40_0> Unk_14df180(void*);
-namespace nn { namespace diag { namespace detail { [[noreturn]] void AbortImpl(const char*, const char*, const char*, s32); }}}
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 void Unk_e6e8b0_call(const Unk_e6e8b0*, u16);
 
 // 0x71014dfc70

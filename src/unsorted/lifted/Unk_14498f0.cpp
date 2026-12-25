@@ -15,7 +15,9 @@ inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -90,7 +92,8 @@ void Unk_14498f0(void* a0) {
         v3 = static_cast<u16>(static_cast<u64>(static_cast<u16>(v2 + 1) >= v0 ? 0 : v2 + 1));
         u64 v4 = static_cast<u16>(v2 + 1) >= v0 ? 0 : v2 + 1;
         p0->field_882 = v4;
-        if (reinterpret_cast<Unk_ItemsAt<Unk_14498f0_S0, 0x870>*>(p0)->Unk_At(v3).field_20 == 0xf575eae5d87fd9a5) {
+        if (reinterpret_cast<Unk_ItemsAt<Unk_14498f0_S0, 0x870>*>(p0)->Unk_At(v3).field_20 ==
+            0xf575eae5d87fd9a5) {
             Unk_14498f0_Local28_0* p1 = p0->field_2b0;
             void* p2 = p0->field_5d0;
             Unk_14498f0_Local28_0* l0;
@@ -103,7 +106,10 @@ void Unk_14498f0(void* a0) {
             } else {
                 v6 = v3;
             }
-            Unk_1443380(p2, &l0, reinterpret_cast<Unk_ItemsAt<Unk_14498f0_S1, 0x8e8>*>(p0)->Unk_At(v6).field_10, false);
+            Unk_1443380(
+                p2, &l0,
+                reinterpret_cast<Unk_ItemsAt<Unk_14498f0_S1, 0x8e8>*>(p0)->Unk_At(v6).field_10,
+                false);
             Unk_Release(l0);
             u64 v7 = p0->field_6c0;
             p0->field_840 = 0;

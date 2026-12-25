@@ -1,18 +1,21 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <new>
 #include <stdlib.h>
 #include <string.h>
 #include <types.h>
+#include <new>
 
 struct Unk_140b040_Self;
 struct Unk_17e9010_Result;
 struct Unk_239a418_Allocator;
-namespace nn { namespace os { struct TlsSlot {
+namespace nn {
+namespace os {
+struct TlsSlot {
     u32 _innerValue;
-}; } }
+};
+}  // namespace os
+}  // namespace nn
 struct Unk_236d378 {
     virtual void vf0();
     virtual void vf1();
@@ -72,7 +75,11 @@ struct Unk_236d618 {
 };
 extern u32 Unk_2771620;
 void Unk_140b040(Unk_140b040_Self*, Unk_239a418_Allocator*);
-namespace nn { namespace os { Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot); }}
+namespace nn {
+namespace os {
+Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
+}
+}  // namespace nn
 inline void* Unk_2771620_Top() {
     struct Stack {
         void* items[16];

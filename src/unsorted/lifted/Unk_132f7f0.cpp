@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418_Handle;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -81,7 +82,8 @@ struct Unk_2430af8 {
     Unk_2430af8(const Unk_2430af8&);
 };
 u64 Unk_1432fc0(void*);
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 bool Unk_1331e70(void*, void*);
 void Unk_1433520(void*);
 
@@ -96,39 +98,45 @@ void Unk_132f7f0(void* a0) {
     u32 v1;
     Unk_132f7f0_Self_a0* p3;
     switch (static_cast<u32>(v0 >> 0x20)) {
-    case 0: {
-        Unk_132f7f0_Local28 l0;
-        l0.field_0 = Unk_1432fc0(p0);
-        {
-            Unk_239a418_Ref<Unk_24307f8> l1 = self->field_88 != nullptr ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88)) : Unk_239a418_Ref<Unk_24307f8>();
-            Unk_24307f8* p1 = l1.m_ptr;
-            p1->field_7c = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4);
-            p1->field_78 = 1;
+        case 0: {
+            Unk_132f7f0_Local28 l0;
+            l0.field_0 = Unk_1432fc0(p0);
+            {
+                Unk_239a418_Ref<Unk_24307f8> l1 =
+                    self->field_88 != nullptr
+                        ? Unk_Lock<Unk_24307f8>(static_cast<Unk_239a418_Handle*>(self->field_88))
+                        : Unk_239a418_Ref<Unk_24307f8>();
+                Unk_24307f8* p1 = l1.m_ptr;
+                p1->field_7c = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4);
+                p1->field_78 = 1;
+            }
+            bool r0;
+            {
+                Unk_239a418_Ref<Unk_2430af8> l2 =
+                    self->field_90 != nullptr
+                        ? Unk_Lock<Unk_2430af8>(static_cast<Unk_239a418_Handle*>(self->field_90))
+                        : Unk_239a418_Ref<Unk_2430af8>();
+                r0 = Unk_1331e70(l2.m_ptr, &l0);
+            }
+            v1 = r0;
+            Unk_132f7f0_Self_a0* p2 = self->field_a0;
+            self->field_7c = v1;
+            self->field_78 = 1;
+            p3 = p2;
+            break;
         }
-        bool r0;
-        {
-            Unk_239a418_Ref<Unk_2430af8> l2 = self->field_90 != nullptr ? Unk_Lock<Unk_2430af8>(static_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_2430af8>();
-            r0 = Unk_1331e70(l2.m_ptr, &l0);
+        case 2: {
+            v1 = 5;
+            Unk_132f7f0_Self_a0* p4 = self->field_a0;
+            self->field_7c = v1;
+            self->field_78 = 1;
+            p3 = p4;
+            break;
         }
-        v1 = r0;
-        Unk_132f7f0_Self_a0* p2 = self->field_a0;
-        self->field_7c = v1;
-        self->field_78 = 1;
-        p3 = p2;
-        break;
-    }
-    case 2: {
-        v1 = 5;
-        Unk_132f7f0_Self_a0* p4 = self->field_a0;
-        self->field_7c = v1;
-        self->field_78 = 1;
-        p3 = p4;
-        break;
-    }
-    default: {
-        p3 = p0;
-        break;
-    }
+        default: {
+            p3 = p0;
+            break;
+        }
     }
     Unk_1433520(p3);
 }

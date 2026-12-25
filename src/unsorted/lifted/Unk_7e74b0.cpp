@@ -8,7 +8,9 @@ struct Unk_7fe1d0;
 template <class T, u64 Offset>
 struct Unk_ItemsAt {
     template <class Index>
-    T& Unk_At(Index at) { return items[at]; }
+    T& Unk_At(Index at) {
+        return items[at];
+    }
     u8 _0[Offset];
     T items[1];
 };
@@ -87,8 +89,12 @@ void Unk_7e74b0(void* a0, u64 a1, u32 a2) {
     u32 v4;
     if (reinterpret_cast<Unk_ItemsAt<Unk_7e74b0_S0, 0x90>*>(self)->Unk_At(a2).field_0 != 0) {
         u16 v0 = reinterpret_cast<Unk_ItemsAt<Unk_7e74b0_S1, 0x90>*>(self)->Unk_At(a2).field_2;
-        void* r0 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_68))), 4);
-        u64 r1 = Unk_7ed1c0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(static_cast<const Unk_7fe1d0*>(self->field_68))), static_cast<u8>(a2), 0);
+        void* r0 = Unk_7ed5e0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(
+                                  static_cast<const Unk_7fe1d0*>(self->field_68))),
+                              4);
+        u64 r1 = Unk_7ed1c0(static_cast<Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(
+                                static_cast<const Unk_7fe1d0*>(self->field_68))),
+                            static_cast<u8>(a2), 0);
         bool l0;
         l0 = false;
         u32 l1;

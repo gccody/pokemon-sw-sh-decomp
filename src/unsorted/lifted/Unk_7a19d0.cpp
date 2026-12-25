@@ -22,7 +22,8 @@ struct Unk_5cfaf0_Name {
         return hash;
     }
     template <u64 N>
-    constexpr Unk_5cfaf0_Name(const char (&str)[N]) : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    constexpr Unk_5cfaf0_Name(const char (&str)[N])
+        : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
     ~Unk_5cfaf0_Name() {
         if (field_18 != nullptr) {
             Unk_CountOf(field_18)->vf3();
@@ -122,7 +123,7 @@ bool Unk_7a19d0(void* a0, u32 a1) {
                     Unk_786410(reinterpret_cast<Unk_7863b0_Accessor*>(&l1));
                     if (r1 == 0) {
                         v3 = 0;
-                        label0:;
+                    label0:;
                         if (!(v3 & 0x40000000)) {
                             if (v0 + 1 >= static_cast<u64>(l0)) {
                                 v4 = false;

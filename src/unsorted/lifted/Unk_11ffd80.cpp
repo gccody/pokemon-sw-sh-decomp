@@ -76,7 +76,8 @@ void Unk_11397d0(Unk_1139f10_Self*, u32, u64);
 bool Unk_11ffd80(void* a0, void* a1) {
     Unk_11ffd80_Self* self = static_cast<Unk_11ffd80_Self*>(a0);
     Unk_1134fa0_Result_0** r0 = Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(a1));
-    Unk_239a418_Ref<Unk_1134fa0_Result_0> p0(reinterpret_cast<const Unk_239a418_Ref<Unk_1134fa0_Result_0>&>(*r0));
+    Unk_239a418_Ref<Unk_1134fa0_Result_0> p0(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_1134fa0_Result_0>&>(*r0));
     u32 r1 = Unk_110bec0(p0.m_ptr);
     Unk_11ffd80_Local58 l1;
     u32 v1;

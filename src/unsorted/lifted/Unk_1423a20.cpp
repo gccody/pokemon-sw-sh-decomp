@@ -7,7 +7,8 @@ struct Unk_1253b10_Manager;
 struct Unk_239a418_Allocator;
 struct Unk_239a418_Handle;
 struct Unk_24399b0;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_1423a20_Self_88 {
     u64 _0[0x9];
     u64 field_48;
@@ -22,7 +23,8 @@ struct Unk_1423a20_Arg1_60_48 {
     virtual void vf2();
     virtual void vf3();
 };
-template <> struct Unk_239a418_Ref<Unk_239a418_Handle> {
+template <>
+struct Unk_239a418_Ref<Unk_239a418_Handle> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     Unk_1423a20_Self_88* m_ptr;
@@ -71,7 +73,10 @@ struct Unk_1429350_Self {
 PKMN_OFFSET_ASSERT(Unk_1429350_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_1429350_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_1429350_Self, field_88, 0x88);
-template <class T0, class... T1> Unk_239a418_Ref<Unk_239a418_Handle> Unk_1253b10_Make(Unk_1253b10_Manager*, Unk_239a418_Allocator*, T1&&...);
+template <class T0, class... T1>
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_1253b10_Make(Unk_1253b10_Manager*,
+                                                     Unk_239a418_Allocator*,
+                                                     T1&&...);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 u64 Unk_660a00(void*, u32);
 f32 Unk_1427100(void*, u32);
@@ -90,7 +95,12 @@ bool Unk_1423a20(void* a0, void* a1) {
         if (p1 != nullptr) {
             reinterpret_cast<Unk_1423a20_Arg1_60_48*>(&p1->field_48)->vf2();
         }
-        Unk_239a418_Ref<Unk_239a418_Handle> l1 = Unk_1253b10_Make<Unk_24399b0, Unk_239a418_Allocator*&, void*&, bool&>(reinterpret_cast<Unk_1253b10_Manager*>(p1), static_cast<Unk_239a418_Allocator*>(p0), *reinterpret_cast<Unk_239a418_Allocator**>(&l0), *reinterpret_cast<void**>(self->field_90), *reinterpret_cast<bool*>(self->field_98));
+        Unk_239a418_Ref<Unk_239a418_Handle> l1 =
+            Unk_1253b10_Make<Unk_24399b0, Unk_239a418_Allocator*&, void*&, bool&>(
+                reinterpret_cast<Unk_1253b10_Manager*>(p1), static_cast<Unk_239a418_Allocator*>(p0),
+                *reinterpret_cast<Unk_239a418_Allocator**>(&l0),
+                *reinterpret_cast<void**>(self->field_90),
+                *reinterpret_cast<bool*>(self->field_98));
         Unk_1423a20_Self_88* p2 = self->field_88;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_1423a20_Self_88_48*>(&p2->field_48)->vf3();

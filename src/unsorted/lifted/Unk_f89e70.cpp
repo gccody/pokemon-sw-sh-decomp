@@ -4,7 +4,8 @@
 #include <types.h>
 
 struct Unk_239a418_Handle;
-template <typename> struct Unk_239a418_Ref;
+template <typename>
+struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -85,7 +86,8 @@ struct Unk_23ff1c0 {
     Unk_23ff1c0() {}
     Unk_23ff1c0(const Unk_23ff1c0&);
 };
-template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+template <class T0>
+Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_f663d0(void*);
 void Unk_eb77f0(u64);
 
@@ -93,13 +95,19 @@ void Unk_eb77f0(u64);
 void Unk_f89e70(void* a0, u32 a1) {
     Unk_f89e70_Self* self = static_cast<Unk_f89e70_Self*>(a0);
     {
-        Unk_239a418_Ref<Unk_23ff530> l0 = self->field_88 != nullptr ? Unk_Lock<Unk_23ff530>(static_cast<Unk_239a418_Handle*>(self->field_88)) : Unk_239a418_Ref<Unk_23ff530>();
+        Unk_239a418_Ref<Unk_23ff530> l0 =
+            self->field_88 != nullptr
+                ? Unk_Lock<Unk_23ff530>(static_cast<Unk_239a418_Handle*>(self->field_88))
+                : Unk_239a418_Ref<Unk_23ff530>();
         Unk_23ff530* p0 = l0.m_ptr;
         p0->field_74 = a1;
         p0->field_70 = 1;
     }
     {
-        Unk_239a418_Ref<Unk_23ff1c0> l1 = self->field_90 != nullptr ? Unk_Lock<Unk_23ff1c0>(static_cast<Unk_239a418_Handle*>(self->field_90)) : Unk_239a418_Ref<Unk_23ff1c0>();
+        Unk_239a418_Ref<Unk_23ff1c0> l1 =
+            self->field_90 != nullptr
+                ? Unk_Lock<Unk_23ff1c0>(static_cast<Unk_239a418_Handle*>(self->field_90))
+                : Unk_239a418_Ref<Unk_23ff1c0>();
         Unk_f663d0(l1.m_ptr);
     }
     Unk_eb77f0(self->field_1e8);

@@ -8,7 +8,10 @@ struct Unk_1796eb0;
 struct Unk_179cc10_List;
 struct Unk_687a00;
 struct Unk_687aa0;
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_686e90_Arg2;
 struct Unk_686e90_Self_18;
 struct Unk_686e90_Self {
@@ -71,10 +74,15 @@ void Unk_686e90(void* a0, void* a1, void* a2, void* a3, u64 a4, u64) {
         u64 v0 = static_cast<u16>(static_cast<u64>(r0));
         u32 v2 = 0;
         for (u32 v1 = 0; v1 < static_cast<u32>(v0); ++v1) {
-            void* r2 = Unk_179cc10(static_cast<Unk_179cc10_List*>(p1_->field_20), reinterpret_cast<const char*>(static_cast<Unk_Stride<0x24>*>(r1) + v1));
+            void* r2 =
+                Unk_179cc10(static_cast<Unk_179cc10_List*>(p1_->field_20),
+                            reinterpret_cast<const char*>(static_cast<Unk_Stride<0x24>*>(r1) + v1));
             u32 v3;
             if (r2 != nullptr) {
-                v3 = Unk_1796f10(self->field_10, r2, Unk_1796eb0_get(reinterpret_cast<const Unk_1796eb0*>(self->field_10))) + v2;
+                v3 = Unk_1796f10(
+                         self->field_10, r2,
+                         Unk_1796eb0_get(reinterpret_cast<const Unk_1796eb0*>(self->field_10))) +
+                     v2;
             } else {
                 v3 = v2;
             }
@@ -86,7 +94,8 @@ void Unk_686e90(void* a0, void* a1, void* a2, void* a3, u64 a4, u64) {
         v5 = v6;
     }
     Unk_686e90_Arg2* p0 = self->field_8;
-    p0->vf9(&Unk_2773708, Unk_687aa0_getField58(static_cast<const Unk_687aa0*>(a3)), self->field_18, v5);
+    p0->vf9(&Unk_2773708, Unk_687aa0_getField58(static_cast<const Unk_687aa0*>(a3)), self->field_18,
+            v5);
     self->field_0 = 1;
     self->field_30 = 0x3f800000;
 }
