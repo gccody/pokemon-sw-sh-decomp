@@ -1,20 +1,13 @@
 // Scope: common
-#include "battle/battle_scene/Unk_23c4ef0_Callable.h"
-#include "battle/battle_scene/Unk_23c4ef0_Seq.h"
+#include "battle/battle_scene/Unk_23c4ef0_Joint.h"
 
 struct Unk_239a418;
-struct Unk_971650_Matrix4;
-struct Unk_976120_Result;
 struct Unk_a692c0;
 struct Unk_a692c0_arg1;
 struct Unk_a692f0;
 struct Unk_a692f0_arg1;
 struct Unk_a69300;
 struct Unk_a69300_arg1;
-struct Unk_cfa610_Model;
-Unk_976120_Result* Unk_976120(void*, void*);
-void Unk_612f70(Unk_cfa610_Model*, s32);
-Unk_971650_Matrix4 Unk_971650(void*, float32x4_t);
 void Unk_a692c0_set(const Unk_a692c0*, const Unk_a692c0_arg1*)
     __attribute__((visibility("hidden")));
 void Unk_a692e0_update() __attribute__((visibility("hidden")));
@@ -35,63 +28,11 @@ struct Unk_23c4ef0_Unk_a65660 {
                           &ease);
     }
 };
-// A position's object: what the sequences move.
-struct Unk_23c4ef0_Placed {
-    u8 _0[0x3c0];
-    Unk_23c4ef0_Vec field_3c0;
-    u8 _3d0[0x3f0 - 0x3d0];
-    Unk_23c4ef0_Vec field_3f0;
-    u8 _400[0x440 - 0x400];
-    Unk_23c4ef0_Vec field_440;
-    Unk_23c4ef0_Vec field_450;
-};
-inline Unk_23c4ef0_Placed* Unk_23c4ef0_Of(Unk_23c4ef0_Poke* poke) {
-    return reinterpret_cast<Unk_23c4ef0_Placed*>(poke);
-}
-struct Unk_971650_Matrix4 {
-    float32x4_t field_0;
-    float32x4_t field_10;
-    float32x4_t field_20;
-    float32x4_t field_30;
-};
-struct Unk_976120_Result_120 {
-    u8 _0[0x1b8];
-    void* field_1b8;
-};
-struct Unk_976120_Result_128 {
-    u8 _0[0x40];
-    s32 field_40;
-};
-struct Unk_976120_Result {
-    u8 _0[0x120];
-    Unk_976120_Result_120* field_120;
-    Unk_976120_Result_128* field_128;
-};
-struct Unk_971650_Joint {
-    u8 _0[0xd0];
-    float32x4_t field_d0;
-    u8 _e0[0x50];
-};
 inline const float32x4_t* Unk_23c4ef0_Ptr(const float32x4_t& v) {
     return &v;
 }
-inline Unk_976120_Result* Unk_23c4ef0_Find(Unk_23c4ef0_Poke* poke, const Unk_5cfaf0_Name& name) {
-    return Unk_976120(poke, const_cast<Unk_5cfaf0_Name*>(&name));
-}
 inline void Unk_23c4ef0_Set440(Unk_23c4ef0_Poke* poke, const Unk_23c4ef0_Vec& v) {
     Unk_23c4ef0_Of(poke)->field_440 = v;
-}
-inline void Unk_23c4ef0_Set440b(Unk_23c4ef0_Poke* poke, Unk_23c4ef0_Poke* v) {
-    Unk_23c4ef0_Of(poke)->field_440 = Unk_23c4ef0_Of(v)->field_440;
-}
-// Where a joint is.
-inline float32x4_t Unk_23c4ef0_JointPos(const Unk_239a418_Ref<Unk_23c4ef0_Poke>& poke,
-                                        Unk_976120_Result* joint) {
-    Unk_976120_Result_120* model = joint->field_120;
-    s32 index = joint->field_128->field_40;
-    Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(model), index);
-    return Unk_971650(poke.m_ptr, static_cast<Unk_971650_Joint*>(model->field_1b8)[index].field_d0)
-        .field_30;
 }
 
 // 0x7100a50360
