@@ -5,6 +5,7 @@
 
 #include <types.h>
 #include <stddef.h>
+#include "pia/common/ISerializable.h"
 #include "pia/common/Unk_165e060.h"
 #include "pia/transport/Unk_1739e40_id.h"
 
@@ -24,21 +25,6 @@ extern s64 Unk_27fc088;        // the ticks in a second
 
 namespace nn {
 namespace pia {
-namespace common {
-
-// The base of what Pia writes into a buffer and reads back (RTTI
-// N2nn3pia6common13ISerializableE). Slots 2 to 4: write, read, size.
-class ISerializable {
-public:
-    virtual ~ISerializable() {}
-
-    virtual Unk_165e060 vf2(u8* buffer, u32* size, u32 bufferSize) const = 0;
-    virtual Unk_165e060 vf3(const u8* buffer, u32 bufferSize) = 0;
-    virtual u32 vf4() = 0;
-};
-
-}  // namespace common
-
 namespace transport {
 
 class Station;

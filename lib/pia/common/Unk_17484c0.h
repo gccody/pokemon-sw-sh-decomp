@@ -9,6 +9,7 @@
 // its base and fields, so a file includes one header or the other; the
 // StationManager, Station and PacketWriter here are views of the ones in
 // pia/common/Unk_174aea0.h and pia/common/Unk_16a90f0.h.
+#include "pia/common/ISerializable.h"
 #include "pia/common/Unk_165fb10.h"
 #include "pia/common/Unk_1748ae0.h"
 
@@ -26,21 +27,6 @@ void Unk_173ef10(Unk_16a9e40_message* message, const u8* payload);
 
 namespace nn {
 namespace pia {
-
-namespace common {
-
-// The base of what Pia writes into a buffer and reads back (RTTI
-// N2nn3pia6common13ISerializableE). Slots 2 to 4: write, read, size.
-class ISerializable {
-public:
-    virtual ~ISerializable() {}
-
-    virtual Unk_165e060 vf2(u8* buffer, u32* size, u32 bufferSize) const = 0;
-    virtual Unk_165e060 vf3(const u8* buffer, u32 bufferSize) = 0;
-    virtual u32 vf4() = 0;
-};
-
-}  // namespace common
 
 namespace transport {
 

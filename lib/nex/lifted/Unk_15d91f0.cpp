@@ -172,7 +172,7 @@ struct Unk_15eb050_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_69, 0x69);
-Unk_15d91f0_Return Unk_15d9130(u32, void*);
+Unk_15d91f0_Return Unk_15d9130(u32, const Unk_15bbc10&);
 void Unk_15b9390(u64);
 void* Unk_15c5e40(void*, u32);
 void Unk_15c95d0(nn::nex::CallContext*, u32, Unk_15bbc10, bool);
@@ -207,7 +207,7 @@ inline T* Unk_GetInstance() {
 // 0x71015d91f0
 Unk_15d91f0_Return Unk_15d91f0(u32 a0) {
     Unk_15bbc10 l0(0x800300d2);
-    return Unk_15d9130(a0, &l0);
+    return Unk_15d9130(a0, l0);
 }
 
 // 0x71015da690

@@ -118,7 +118,13 @@ struct Unk_1060da0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1060da0_Self, field_df0, 0xdf0);
 Unk_6ac2d0_Result* Unk_6ac2d0(u64, u8);
-Unk_1060da0_Local60 Unk_1741870(void*, void*);
+namespace nn { namespace pia { namespace transport {
+class ReliableBroadcastProtocol {
+public:
+    struct Header;
+    Unk_1060da0_Local60 Unk_1741870(Header* out);
+};
+}}}
 Unk_1060da0_Local70 Unk_17414c0(void*, u64, u32, void*);
 void* Unk_173f370_call(const Unk_173f370*);
 extern u64 Unk_24ba160;
@@ -197,7 +203,7 @@ void Unk_1060da0(void* a0) {
         if (r0 != nullptr && (r0->field_4c & 0xff0000) != 0x20000) {
             Unk_1060da0_Local50 l0;
             l0.field_c = Unk_1f456f0;
-            Unk_1060da0_Local60 l1 = Unk_1741870(r0, &l0);
+            Unk_1060da0_Local60 l1 = reinterpret_cast<nn::pia::transport::ReliableBroadcastProtocol*>(r0)->Unk_1741870(reinterpret_cast<nn::pia::transport::ReliableBroadcastProtocol::Header*>(&l0));
             if (l1.field_0 == 0) {
                 Unk_1060da0_Local70 l2 =
                     Unk_17414c0(r0, reinterpret_cast<u64>(p0), 0xd74,

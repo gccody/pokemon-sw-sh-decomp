@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_15b7a90.h"
 #include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <atomic>
@@ -2673,9 +2674,9 @@ u64 Unk_1603530(void* a0, u32 a1) {
 }
 
 // 0x7101605ca0
-bool Unk_1605ca0(void* a0, void* a1) {
+bool Unk_1605ca0(void* a0, Unk_15b7b20 a1) {
     Unk_1605ca0_Self* self = static_cast<Unk_1605ca0_Self*>(a0);
-    u64* p1_ = static_cast<u64*>(a1);
+    u64* p1_ = &a1.m_value;
     Unk_1605ca0_S0* p0 = Unk_GetInstance<Unk_1605ca0_S0, 0x28>();
     Unk_1605ca0_S2* p3;
     if (p0 != nullptr) {
