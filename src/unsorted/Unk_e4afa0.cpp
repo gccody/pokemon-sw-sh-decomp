@@ -12,6 +12,7 @@
 template <class T>
 class Unk_e4afa0_Optional {
 public:
+    Unk_e4afa0_Optional() : field_0(false) {}
     Unk_e4afa0_Optional(const Unk_e4afa0_Optional& other) : field_0(false) {
         if (other.field_0)
             Unk_Set(*other.Unk_Get());
@@ -46,6 +47,18 @@ struct Unk_e4afa0_D {
     u64 field_8[4];
 };
 struct Unk_e4afa0_Item {
+    Unk_e4afa0_Item(const Unk_e4afa0_Item&) = default;
+    Unk_e4afa0_Item(Unk_e4afa0_Item&& other) {
+        if (other.field_110.field_0)
+            field_110.Unk_Set(*other.field_110.Unk_Get());
+        if (other.field_100.field_0)
+            field_100.Unk_Set(*other.field_100.Unk_Get());
+        if (other.field_b0.field_0)
+            field_b0.Unk_Set(*other.field_b0.Unk_Get());
+        if (other.field_0.field_0)
+            field_0.Unk_Set(*other.field_0.Unk_Get());
+    }
+
     Unk_e4afa0_Optional<Unk_e4afa0_A> field_0;
     Unk_e4afa0_Optional<Unk_e4afa0_B> field_b0;
     Unk_e4afa0_Optional<Unk_e4afa0_C> field_100;
@@ -63,3 +76,5 @@ template void Unk_e4afa0_Vector::__swap_out_circular_buffer(
 // 0x7100e565f0
 template void Unk_e4afa0_Vector::__push_back_slow_path<const Unk_e4afa0_Item&>(
     const Unk_e4afa0_Item&);
+// 0x71010fa280
+template void Unk_e4afa0_Vector::__push_back_slow_path<Unk_e4afa0_Item>(Unk_e4afa0_Item&&);

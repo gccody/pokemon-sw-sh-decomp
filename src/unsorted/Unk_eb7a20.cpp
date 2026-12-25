@@ -137,10 +137,13 @@ void Unk_eb7ef0(Unk_23f6218_Mode* self,
 }
 
 // 0x7100eb7fb0
-// NON_MATCHING: the stack slots. The original puts the path (the reference
-// temporary) above the name, as slot 15 of the option bar does
-// (src/unsorted/Unk_eb7390.cpp, which matches); here it goes below it.
 void Unk_eb7fb0(Unk_23f6218*, Unk_23f4660_Name& layout, Unk_23f4660_Name& data) {
-    Unk_27e15e0_MoveName(layout, Unk_c46830("bin/appli/msg_sys/bin/msg_sys_00_lyt.bin"));
-    Unk_27e15e0_MoveName(data, Unk_c46830("bin/appli/msg_sys/bin/uikit_msg_sys_00.bin"));
+    {
+        const char* path = "bin/appli/msg_sys/bin/msg_sys_00_lyt.bin";
+        Unk_27e15e0_MoveName(layout, Unk_c46830(path));
+    }
+    {
+        const char* path = "bin/appli/msg_sys/bin/uikit_msg_sys_00.bin";
+        Unk_27e15e0_MoveName(data, Unk_c46830(path));
+    }
 }
