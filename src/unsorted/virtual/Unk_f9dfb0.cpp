@@ -5,7 +5,8 @@
 #include <types.h>
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_f9e040();
+struct Unk_6bb230;
+void Unk_f9e040(void*, Unk_6bb230*);
 
 class Unk_2401d00 {
 public:
@@ -19,7 +20,7 @@ public:
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
-    virtual void vf11();
+    virtual void vf11(Unk_6bb230* a1);
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
@@ -57,9 +58,9 @@ void Unk_2401d00::vf10() {
 }
 
 // 0x7100f9e030
-void Unk_2401d00::vf11() {
+void Unk_2401d00::vf11(Unk_6bb230* a1) {
     field_94 = 1;
-    Unk_f9e040();
+    Unk_f9e040(this, a1);
 }
 
 class Unk_2401df0 {

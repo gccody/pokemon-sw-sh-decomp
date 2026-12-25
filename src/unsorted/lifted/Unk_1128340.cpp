@@ -167,7 +167,7 @@ struct Unk_23a8158 {
     Unk_23a8158() {}
 };
 struct Unk_2419800 {
-    void vf21();
+    bool vf21(void*);
     u32 _0[0x125];
     f32 field_494;
 };
@@ -450,8 +450,8 @@ u64 Unk_112eb10(void* a0, u32 a1, void* a2, void* a3, void* a4) {
 }
 
 // 0x710112f460
-bool Unk_112f460(void* a0) {
-    static_cast<Unk_2419800*>(a0)->Unk_2419800::vf21();
+bool Unk_112f460(void* a0, void* a1) {
+    static_cast<Unk_2419800*>(a0)->Unk_2419800::vf21(a1);
     s32 v0 = static_cast<s32>(
         Unk_1130370_getField460(static_cast<const Unk_1130370*>(a0))->field_108->field_1c0 / 5.0f +
         0.5f);

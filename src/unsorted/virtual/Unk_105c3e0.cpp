@@ -10,7 +10,7 @@ void Unk_104c020(u64);
 void Unk_104c080(u64);
 void Unk_104c140(u64, const u32&);
 void Unk_104c220(u64);
-void Unk_104c330(u64);
+void Unk_104c330(u64, const u32&);
 
 // Globals other TUs define, named after their addresses.
 extern u64 Unk_24ba150;
@@ -87,7 +87,7 @@ void Unk_240c2d8::vf2() {
 class Unk_240c3e8 {
 public:
     virtual void vf0();
-    virtual void vf1();
+    virtual void vf1(const u32& a1);
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -99,8 +99,8 @@ void Unk_240c3e8::vf0() {
 }
 
 // 0x710105d9c0
-void Unk_240c3e8::vf1() {
-    Unk_104c330(Unk_24ba150);
+void Unk_240c3e8::vf1(const u32& a1) {
+    Unk_104c330(Unk_24ba150, a1);
 }
 
 class Unk_240c4e8 {
