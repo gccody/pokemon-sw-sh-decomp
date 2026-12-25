@@ -35,9 +35,11 @@ def unused_values(text: str, low: int | None = 1, last: bool = True) -> str | No
             continue
         values = {int(x, 0) for x in labels}
         first = min(values) if low is None else min(low, *values)
-        # a table with gaps this wide would be a search
+        # a table with gaps this wide would be a search. Asked before they're listed: a case can be an SDK result code
+        if max(values) > 64:
+            continue
         gaps = [k for k in range(first, max(values)) if k not in values]
-        if not gaps or max(values) > 64:
+        if not gaps:
             continue
         listed = "".join(f"{ind}case {k if k < 10 else hex(k)}:\n" for k in gaps)
         default = re.search(rf"(?m)^{ind}default:\n((?:{ind} +.*\n|\n)*)", body)
