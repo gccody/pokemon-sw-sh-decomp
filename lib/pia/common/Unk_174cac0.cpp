@@ -9,9 +9,6 @@ namespace pia {
 namespace transport {
 
 // 0x710174cac0
-// NON_MATCHING: clang unrolls the loop that clears the memory into 29 stores;
-// the original keeps it a loop over the byte offset (as in Unk_174bcc0). The
-// rest is the same.
 Unk_165e060 Unk_174c9f0::Unk_174cac0(const Unk_174cac0_arg0& setting) {
     if (!Unk_17363e0_get()) {
         return Unk_165e060Value<0x10c0c>();
@@ -27,8 +24,9 @@ Unk_165e060 Unk_174c9f0::Unk_174cac0(const Unk_174cac0_arg0& setting) {
     }
     u32* buffer = static_cast<u32*>(operator new(sizeof(Unk_174c9f0), Unk_1652bd0(), 8));
     if (buffer != nullptr) {
-        for (u32 i = 0; i < sizeof(Unk_174c9f0) / sizeof(u32); i++) {
-            buffer[i] = 0;
+        // clang unrolls this loop four bytes at a time.
+        for (u32 i = 0; i < sizeof(Unk_174c9f0); i++) {
+            reinterpret_cast<u8*>(buffer)[i] = 0;
         }
     }
     Unk_27fc2e0 = buffer;
@@ -44,8 +42,8 @@ Unk_165e060 Unk_174c9f0::Unk_174cac0(const Unk_174cac0_arg0& setting) {
         if (memory != nullptr) {
             Unk_17163e0(memory);
             Unk_1716390(memory);
-            Unk_27fc2e0 = nullptr;
         }
+        Unk_27fc2e0 = nullptr;
         return result;
     }
     return Unk_165e060Value<0>();

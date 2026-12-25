@@ -71,8 +71,8 @@ typedef Unk_2460d78_self::Entry StationEntry;
 static u32* NewEntries(u32 size) {
     u32* memory = static_cast<u32*>(operator new(size, Unk_1652bd0()));
     if (memory != nullptr) {
-        for (size_t i = 0; i < size / sizeof(u32); i++) {
-            memory[i] = 0;
+        for (u32 i = 0; i < size; i++) {
+            reinterpret_cast<u8*>(memory)[i] = 0;
         }
     }
     return memory;
@@ -154,9 +154,6 @@ Station* Unk_174a6b0(Unk_2460d78_self* self) {
 }
 
 // 0x710174a6f0
-// NON_MATCHING: the original clears each pool's memory one word at a time, a byte offset compared
-// with the size after testing the size and then the pointer; clang 7 unrolls this loop and tests
-// the pointer first (as in Unk_174bc30::Unk_174bcc0). The rest is the same code.
 Unk_165e060 Unk_174a6f0(Unk_2460d78_self* self, void* arg1, u32 capacity) {
     u32 size = capacity * sizeof(StationEntry);
     self->field_8 = NewEntries(size);

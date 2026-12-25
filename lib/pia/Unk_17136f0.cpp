@@ -38,6 +38,7 @@ struct Unk_17136f0_Self {
 PKMN_OFFSET_ASSERT(Unk_17136f0_Self, field_b3, 0xb3);
 PKMN_OFFSET_ASSERT(Unk_17136f0_Self, field_118, 0x118);
 
+// NON_MATCHING: the original stores the step in each branch and shares only the name's store.
 // 0x71017136f0
 Unk_JobResult Unk_17136f0(void* a0) {
     auto* self = static_cast<Unk_17136f0_Self*>(a0);
