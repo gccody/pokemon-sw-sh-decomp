@@ -48,6 +48,19 @@ Result Initialize() noexcept;
 Result Finalize() noexcept;
 PosixTime ToPosixTimeFromUtc(const CalendarTime& calendarTime) noexcept;
 
+// What ToCalendarTime gives besides the calendar time. 0x7100ebed20 reports the text at +0x8 as the
+// time zone.
+struct CalendarAdditionalInfo {
+    uint8_t field_0[0x8];
+    char field_8[0x8];  // the time zone's name
+    uint8_t field_10[0x8];
+};
+static_assert(sizeof(CalendarAdditionalInfo) == 0x18, "CalendarAdditionalInfo");
+
+Result ToCalendarTime(CalendarTime* outCalendar,
+                      CalendarAdditionalInfo* outInfo,
+                      const PosixTime& time) noexcept;
+
 class StandardUserSystemClock {
 public:
     static Result GetCurrentTime(PosixTime* outValue) noexcept;

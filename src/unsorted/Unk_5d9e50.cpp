@@ -178,19 +178,6 @@ void Unk_e89520_call(Unk_e89520_Bound* bound) {
     (bound->object->*bound->function)();
 }
 
-class Unk_ea3df0_Object;
-struct Unk_ea3df0_Bound {
-    Unk_ea3df0_Object* object;
-    void (Unk_ea3df0_Object::*function)(u32, u64);
-};
-PKMN_SIZE_ASSERT(Unk_ea3df0_Bound, 0x18);
-
-// 0x7100ea3df0
-void Unk_ea3df0_call(Unk_ea3df0_Bound* bound, const u32* arg1, u64 arg2) {
-    u32 value1 = *arg1;
-    (bound->object->*bound->function)(value1, arg2);
-}
-
 class Unk_ebb830_Object;
 struct Unk_ebb830_Bound {
     void (Unk_ebb830_Object::*function)(u32, u64, u64);
