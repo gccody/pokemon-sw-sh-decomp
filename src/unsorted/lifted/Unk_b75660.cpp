@@ -753,7 +753,9 @@ struct Unk_b7ecd0_Self;
 void Unk_b7ecd0(Unk_b7ecd0_Self*, Unk_b7ecd0_Arg1*);
 void Unk_b7fdf0(void*);
 bool Unk_b7ffa0(void*);
-void Unk_b80190(void*, void*);
+struct Unk_b80190_Self;
+struct Unk_b80190_Arg;
+void Unk_b80190(Unk_b80190_Self*, const Unk_b80190_Arg*);
 void Unk_7c2d90_set(Unk_7c2d90*, u64);
 void Unk_b81c50(void*, void*);
 void Unk_b819c0(void*);
@@ -1280,7 +1282,8 @@ void Unk_b80150(void* a0, void* a1) {
     if (self->field_78 != 0) {
         return;
     }
-    Unk_b80190(self, a1);
+    Unk_b80190(reinterpret_cast<Unk_b80190_Self*>(self),
+               reinterpret_cast<const Unk_b80190_Arg*>(a1));
     self->field_78 = 1;
 }
 

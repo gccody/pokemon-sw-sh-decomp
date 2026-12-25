@@ -7,7 +7,9 @@
 #include "unsorted/Unk_d0c0.h"
 
 #pragma GCC visibility push(hidden)
-void Unk_f06740(void* self, Unk_236d3d8* file);
+struct Unk_f06740_Self;
+struct Unk_eff990_File;
+void Unk_f06740(Unk_f06740_Self*, const Unk_eff990_File*);
 #pragma GCC visibility pop
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal& path);
 
@@ -24,6 +26,7 @@ void Unk_f05f70(Unk_f05f70_Self* self, void* heap) {
     if (self->field_80) {
         Unk_236d618 file;
         Unk_5dd790_Load(file, Unk_1306f20(Unk_23fa410), heap);
-        Unk_f06740(self->field_80, &file);
+        Unk_f06740(reinterpret_cast<Unk_f06740_Self*>(self->field_80),
+                   reinterpret_cast<const Unk_eff990_File*>(&file));
     }
 }
