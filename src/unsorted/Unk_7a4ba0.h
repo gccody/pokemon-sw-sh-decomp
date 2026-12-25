@@ -9,8 +9,6 @@
 #include "unsorted/Unk_6b8610.h"
 
 struct Unk_7a4ba0_Entry {
-    explicit Unk_7a4ba0_Entry(u32 number) : field_0(number), field_4(false) {}
-
     u32 field_0;
     bool field_4;
 };
@@ -41,7 +39,7 @@ PKMN_SIZE_ASSERT(Unk_7a4ba0_List, 0x100);
 
 // Adds an entry of that number.
 inline void Unk_7a4ba0_Append(Unk_7a4ba0_List* list, u32 number) {
-    Unk_7a4ba0_PushBack(list->field_a0, Unk_7a4ba0_Entry(number));
+    Unk_7a4ba0_PushBack(list->field_a0, {number, false});
 }
 
 // A list with room for `room` entries, by one of the makers.

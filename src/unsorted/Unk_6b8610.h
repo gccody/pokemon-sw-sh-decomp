@@ -18,6 +18,18 @@ template <class T>
 struct Unk_6b8610_Iter {
     explicit Unk_6b8610_Iter(T* p) : ptr(p) {}
     Unk_6b8610_Iter(const Unk_6b8610_Iter& other) : ptr(other.ptr) {}
+    Unk_6b8610_Iter& operator=(const Unk_6b8610_Iter& other) {
+        ptr = other.ptr;
+        return *this;
+    }
+    bool operator==(const Unk_6b8610_Iter& other) const { return ptr == other.ptr; }
+    bool operator!=(const Unk_6b8610_Iter& other) const { return ptr != other.ptr; }
+    T& operator*() const { return *ptr; }
+    T* operator->() const { return ptr; }
+    Unk_6b8610_Iter& operator++() {
+        ++ptr;
+        return *this;
+    }
 
     T* ptr;
 };
@@ -29,6 +41,8 @@ using Unk_6b8610_Reallocate =
 
 template <class T>
 struct Unk_6b8610_Table {
+    T& operator[](u64 index) { return m_data[index]; }
+
     // Moves [first, last) to `out`: the end of where they went.
     static T* Move(T* first, T* last, T* out) {
         if (ptrdiff_t n = last - first) {

@@ -118,8 +118,11 @@ struct Unk_a8fc90_S0 {
     u64 _0[0x8];
 };
 struct Unk_a94390_Self_600;
+struct Unk_239a418_Allocator;
+struct Unk_23c8390;
 struct Unk_New {
-    Unk_a94390_Self_600* Unk_aabfc0(void*);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_a94390_Self_600_48 {
     virtual void vf0();
@@ -347,7 +350,8 @@ void Unk_a8fc90(void* a0, u32 a1, u32 a2) {
 // 0x7100a94390
 void Unk_a94390(void* a0) {
     Unk_a94390_Self* self = static_cast<Unk_a94390_Self*>(a0);
-    Unk_a94390_Self_600* r0 = Unk_New().Unk_aabfc0(self->field_8);
+    Unk_a94390_Self_600* r0 = reinterpret_cast<Unk_a94390_Self_600*>(
+        Unk_New().Create<Unk_23c8390>(reinterpret_cast<Unk_239a418_Allocator*>(self->field_8)));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_a94390_Self_600_48*>(&r0->field_48)->vf2();
     }
