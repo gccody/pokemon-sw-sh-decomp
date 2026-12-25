@@ -85,6 +85,7 @@ PKMN_OFFSET_ASSERT(Unk_NodeArg71, field_18, 0x18);
 struct Unk_310160_T;
 struct Unk_NodeB_16;
 struct Unk_NodeKey;
+struct Unk_NodeRef57;
 class Unk_2382098;
 class Unk_2381d78;
 
@@ -167,8 +168,10 @@ struct Unk_NodeA {
     virtual void vf54();
     virtual u32 vf55(u32 a1, bool a2, s32 a3);
     virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
+    // The settings of the effect `index`, and a value that comes with them.
+    virtual void vf57(u32 index, Unk_NodeRef57* ref, void* a3);
+    // The value with a key among the settings of the effect `index`.
+    virtual void vf58(u32 index, u32 key, u32* result);
     virtual void vf59();
     virtual void vf60();
     virtual bool vf61(u32 a1);
@@ -407,12 +410,17 @@ typedef Unk_KeyArray<void*, Unk_2382098_50*> Unk_2382098_58;
 
 // What field_60 of a node points at.
 struct Unk_2382098_60_Item {
-    u32 field_0;
-    u32 field_4;
+    u32 field_0;  // key
+    u8 field_4;
+    bool field_5;  // which of two indices has it
 };
 struct Unk_2382098_60 {
-    Unk_2382098_60_Item field_0[4];
+    u8 field_0;
+    Unk_2382098_60_Item field_4[4];
 };
+PKMN_SIZE_ASSERT(Unk_2382098_60_Item, 8);
+PKMN_OFFSET_ASSERT(Unk_2382098_60_Item, field_5, 5);
+PKMN_OFFSET_ASSERT(Unk_2382098_60, field_4, 4);
 
 // What slot 16 of the base at 0x18 returns: a list of objects with a set of
 // values by parameter.
@@ -521,6 +529,8 @@ public:
     ~Unk_2381d78() override {}
     void Destroy() { Unk_37e0e0(this); }
 
+    void vf57(u32 index, Unk_NodeRef57* ref, void* a3) override;
+    void vf58(u32 index, u32 key, u32* result) override;
     bool vf61(u32 a1) override;  // 0x710034c040, inline
     bool vf62(u32 a1) override;  // 0x710034c0e0, inline
     virtual u32 vf71(Unk_NodeArg71* a1);

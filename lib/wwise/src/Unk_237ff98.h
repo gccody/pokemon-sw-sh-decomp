@@ -217,8 +217,8 @@ public:
     void vf48(bool a1) override;
     void vf52() override;
     u32 vf55(u32 a1, bool a2, s32 a3) override;
-    void vf57() override;
-    void vf58() override;
+    void vf57(u32 index, Unk_NodeRef57* ref, void* a3) override;
+    void vf58(u32 index, u32 key, u32* result) override;
     void vf59() override;
     void vf60() override;
     void vf64() override;

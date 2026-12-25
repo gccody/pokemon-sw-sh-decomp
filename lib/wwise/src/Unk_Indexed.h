@@ -19,6 +19,22 @@ struct Unk_Index {
     Unk_Array<Unk_Indexed*> field_20;  // buckets
     u32 field_30;  // number of objects
 
+    Unk_Indexed* GetAndAddRef(u32 key) {
+        nn::os::LockMutex(&field_0);
+        Unk_Indexed* p = nullptr;
+        if (field_20.Length() != 0) {
+            u32 bucket = key % field_20.Length();
+            for (p = field_20.field_0[bucket]; p != nullptr; p = p->field_8) {
+                if (p->field_10 == key)
+                    break;
+            }
+            if (p != nullptr)
+                p->field_14++;
+        }
+        nn::os::UnlockMutex(&field_0);
+        return p;
+    }
+
     void Remove(u32 key) {
         nn::os::LockMutex(&field_0);
         if (field_20.Length() != 0) {

@@ -261,7 +261,7 @@ f32 Unk_237ff98::Unk_353330(Unk_NodeKey key, u32 prop) {
 bool Unk_237ff98::Unk_3536a0() {
     if (field_60 != nullptr) {
         for (u32 i = 0; i < 4; i++) {
-            if (field_60->field_0[i].field_4 != 0)
+            if (field_60->field_4[i].field_0 != 0)
                 return true;
         }
     }
