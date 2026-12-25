@@ -102,7 +102,7 @@ struct Unk_1655080;
 void Unk_1655290(Unk_1655080*);
 void Unk_1655170_update(u64);
 void Unk_1716390(void*);
-void Unk_16bcb70(void*, u64);
+u8 Unk_16bcb70(void*, u64);
 
 // 0x71016a7f80
 void* Unk_16a7f80(void*, u64 a1) {
@@ -178,6 +178,6 @@ void Unk_16b47e0(void* a0) {
 }
 
 // 0x71016b7af0
-void Unk_16b7af0(u64, u64 a1) {
-    Unk_16bcb70(Unk_27fb2d8->field_20, a1);
+u8 Unk_16b7af0(u64, u64 a1) {
+    return Unk_16bcb70(Unk_27fb2d8->field_20, a1);
 }
