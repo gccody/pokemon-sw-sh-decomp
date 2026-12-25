@@ -29,8 +29,6 @@ void Unk_164da60_write(nn::nex::ByteStream* s, const Unk_164da60& v);
 void Unk_164dc90_read(nn::nex::ByteStream* s, Unk_164da60& v);
 
 // 0x710164e150
-// NON_MATCHING: the length's check is compiled as `>= 4` (cmp #4, b.hs; the original's
-// cmp #3, b.hi) and the read position's store is scheduled after the last byte's insert.
 void Unk_164e150_read(nn::nex::ByteStream* s, Unk_164e020& v) {
     Unk_16307d0(s, &v);
     if (s->m_error) return;
@@ -42,6 +40,7 @@ void Unk_164e150_read(nn::nex::ByteStream* s, Unk_164e020& v) {
         if (s->m_error) return;
         if (!ReadLength(s, length)) return;
     }
+    if (noHeader && s->m_error) return;
     size_t start = s->m_pos;
     if (!ReadField(s, v.field_10)) return;
     if (!ReadField(s, v.field_18)) return;

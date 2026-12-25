@@ -573,6 +573,106 @@ void Unk_164dc90_read(nn::nex::ByteStream* s, Unk_164da60& structure) {
     EndStructure(s, start, length);
 }
 
+struct Unk_164db50_F {
+    u8 _0[0x50];
+    u8 m_version;
+    bool field_51;
+};
+
+// 0x710164db50
+void Unk_164db50(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    Unk_164db50_F& v = *static_cast<Unk_164db50_F*>(a1);
+    Unk_164dc90_read(s, *static_cast<Unk_164da60*>(a1));
+    if (s->m_error) return;
+    v.m_version = 0;
+    bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        ReadField(s, v.m_version);
+        if (s->m_error) return;
+        if (!ReadLength(s, length)) return;
+    }
+    if (noHeader && s->m_error) return;
+    size_t start = s->m_pos;
+    Unk_15c8ce0_read(s, v.field_51);
+    bool err = s->m_error;
+    if (noHeader | err) return;
+    EndStructure(s, start, length);
+}
+
+struct Unk_1570a20_F {
+    u8 _0[0x9];
+    u8 m_version;
+    u8 _a[0x6];
+    nn::nex::String field_10;
+    u32 field_38;
+    u8 field_3c;
+    u32 field_40;
+};
+PKMN_OFFSET_ASSERT(Unk_1570a20_F, field_40, 0x40);
+
+// 0x7101570a20
+void Unk_1570a20(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    Unk_1570a20_F& v = *static_cast<Unk_1570a20_F*>(a1);
+    Unk_16307d0(s, &v);
+    if (s->m_error) return;
+    v.m_version = 0;
+    bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        ReadField(s, v.m_version);
+        if (s->m_error) return;
+        if (!ReadLength(s, length)) return;
+    }
+    if (noHeader && s->m_error) return;
+    size_t start = s->m_pos;
+    Unk_162d000_read(s, v.field_10);
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_38)) return;
+    ReadField(s, v.field_3c);
+    if (s->m_error) return;
+    bool err = !ReadField(s, v.field_40);
+    if (noHeader | err) return;
+    EndStructure(s, start, length);
+}
+
+struct Unk_158f340_F {
+    u8 _0[0x8];
+    u8 m_version;
+    bool field_9;
+    u8 _a[0x6];
+    u64 field_10;
+    u32 field_18;
+    Unk_DateTimeValue field_20;
+};
+PKMN_OFFSET_ASSERT(Unk_158f340_F, field_20, 0x20);
+
+// 0x710158f340
+void Unk_158f340(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    Unk_158f340_F& v = *static_cast<Unk_158f340_F*>(a1);
+    v.m_version = 0;
+    bool noHeader = s->m_noHeader;
+    u32 length = 0;
+    if (!noHeader) {
+        ReadField(s, v.m_version);
+        if (s->m_error) return;
+        if (!ReadLength(s, length)) return;
+    }
+    size_t start = s->m_pos;
+    if (s->m_error) return;
+    Unk_15c8ce0_read(s, v.field_9);
+    if (s->m_error) return;
+    if (!ReadField(s, v.field_10)) return;
+    if (!ReadField(s, v.field_18)) return;
+    Unk_ReadDate(s, v.field_20);
+    bool err = s->m_error;
+    if (noHeader | err) return;
+    EndStructure(s, start, length);
+}
+
 struct Unk_15a5ca0_F {
     u8 _0[0x60];
     u8 m_version;

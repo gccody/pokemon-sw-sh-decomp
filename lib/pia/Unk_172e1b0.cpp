@@ -115,7 +115,8 @@ const char* Unk_165be90_get(const Unk_165be90*);
 u8 Unk_165c180_get(const Unk_165c180*);
 void Unk_16672c0(void*);
 void* Unk_16a56c0_get(const Unk_16a56c0*);
-Unk_165e060 Unk_169d670(void*, u64, void*);
+struct Unk_169cfe0_Players;
+Unk_165e060 Unk_169d670(void*, u64, Unk_169cfe0_Players*);
 Unk_165e060 Unk_16a6090(void*, void*);
 void Unk_165c600_call(Unk_165c600*);
 s64* Unk_165c6b0();
@@ -127,7 +128,7 @@ Unk_165e060 Unk_172e1b0(void*, u64 id) {
     if (id == 0) return Unk_165e060Value<0x10c07>();
     Unk_172e1b0_Players players;
     Unk_16672c0(&players);
-    Unk_165e060 result = Unk_169d670(Unk_16a56c0_get(static_cast<const Unk_16a56c0*>(Unk_27fb2d8)), id, &players);
+    Unk_165e060 result = Unk_169d670(Unk_16a56c0_get(static_cast<const Unk_16a56c0*>(Unk_27fb2d8)), id, reinterpret_cast<Unk_169cfe0_Players*>(&players));
     if (result.m_Value == 0 && players.field_404 == 4) {
         for (u32 i = 0; i < players.field_405; ++i) {
             Unk_172e1b0_Pool* pool = &Unk_Session()->field_228;

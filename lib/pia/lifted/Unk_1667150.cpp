@@ -92,7 +92,8 @@ void Unk_16783a0(void*);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 void Unk_1733e70_set(Unk_1733e70*, u32);
 void Unk_16672c0(void*);
-nn::pia::Unk_165e060 Unk_169d670(void*, u64, void*);
+struct Unk_169cfe0_Players;
+nn::pia::Unk_165e060 Unk_169d670(void*, u64, Unk_169cfe0_Players*);
 void* Unk_16a56c0_get(const Unk_16a56c0*);
 void Unk_167b090(void*, void*);
 void Unk_167b070_set(Unk_167b070*, u64);
@@ -134,7 +135,7 @@ void Unk_1667150(void* a0) {
                 Unk_1733e70_set(reinterpret_cast<Unk_1733e70*>(&l0), 2);
             }
             Unk_16672c0(&l1);
-            nn::pia::Unk_165e060 l2 = Unk_169d670(Unk_16a56c0_get(static_cast<const Unk_16a56c0*>(Unk_27fb2d8)), reinterpret_cast<u64>(r1), &l1);
+            nn::pia::Unk_165e060 l2 = Unk_169d670(Unk_16a56c0_get(static_cast<const Unk_16a56c0*>(Unk_27fb2d8)), reinterpret_cast<u64>(r1), reinterpret_cast<Unk_169cfe0_Players*>(&l1));
             if (l2.m_Value != 0) {
                 Unk_167b070_set(reinterpret_cast<Unk_167b070*>(&l0), 0);
             } else {
