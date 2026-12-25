@@ -314,10 +314,12 @@ struct Unk_b3fc60_Self_88 {
 PKMN_OFFSET_ASSERT(Unk_b3fc60_Self_88, field_48, 0x48);
 void Unk_618ec0(void*, Unk_239bd80*, const u64&);
 
+class Unk_239a418_Handle;
+
 // 0x7100b3fc60
-void Unk_b3fc60(void* a0, void* a1) {
+void Unk_b3fc60(void* a0, Unk_239a418_Ref<Unk_239a418_Handle> a1) {
     Unk_b3fc60_Self* self = static_cast<Unk_b3fc60_Self*>(a0);
-    Unk_b3fc60_Self_88** p1_ = static_cast<Unk_b3fc60_Self_88**>(a1);
+    Unk_b3fc60_Self_88** p1_ = reinterpret_cast<Unk_b3fc60_Self_88**>(&a1);
     if (self->field_80 != 0) {
         return;
     }

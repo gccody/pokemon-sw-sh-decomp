@@ -624,7 +624,8 @@ void Unk_b3b430(void*);
 void Unk_b8d160(void*);
 u64 Unk_b8d460(void*);
 void Unk_59b2c0_set(Unk_59b2c0*);
-bool Unk_b8fa70(void*);
+class Unk_23d2148;
+bool Unk_b8fa70(Unk_23d2148* self);
 struct Unk_23d2390;
 template <class T>
 void Unk_b94360(void*, void*);
@@ -770,7 +771,7 @@ bool Unk_b8f8b0(void* a0) {
         v0 = true;
     } else {
         u32 v1 = self->field_94;
-        if (v1 == 5 && Unk_b8fa70(self)) {
+        if (v1 == 5 && Unk_b8fa70(reinterpret_cast<Unk_23d2148*>(self))) {
             Unk_b8f8b0_Self_110* p0 = self->field_110;
             if (p0 != nullptr) {
                 reinterpret_cast<Unk_b8f8b0_Self_110_48*>(&p0->field_48)->vf3();
