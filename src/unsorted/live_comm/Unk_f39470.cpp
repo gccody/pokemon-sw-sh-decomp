@@ -2,6 +2,7 @@
 // The battle's view of live communication ("LiveCommViewBattle", 0x7100f39c10):
 // its choices of a stamp's kind, each with its text and its picture.
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_New.h"
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_e84250_Node.h"
 #include "unsorted/live_comm/Unk_f38cc0.h"
@@ -26,20 +27,55 @@ struct Unk_f39470_Cell {
     s32 field_4;
 };
 
+// A buffer for a text.
+class Unk_67be60 : public Unk_239a418 {
+public:
+    explicit Unk_67be60(u32 length);
+
+    u8 _60[0x80 - 0x60];
+};
+PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+
+// A part, which is shown or not.
+struct Unk_14aad40_Result {
+    u8 _0[0x58];
+    u8 field_58_0 : 1;
+};
+struct Unk_14aaec0_Parts;
+Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts* parts, const u64& name);
+void* Unk_8f3180(void* parts, void* name);
+
 struct Unk_f39470_Self {
-    u8 _0[0x60];
+    Unk_14aad40_Result* Find(u64 name) {
+        return Unk_14aad40(reinterpret_cast<const Unk_14aaec0_Parts*>(field_2b0.m_ptr), name);
+    }
+    Unk_14aad40_Result* FindPane(u64 name) {
+        return static_cast<Unk_14aad40_Result*>(Unk_8f3180(field_2b0.m_ptr, &name));
+    }
+
+    u8 _0[0x8];
+    Unk_239a418_Allocator* field_8;
+    u8 _10[0x60 - 0x10];
     Unk_e83e60_Scene* field_60;
     u8 _68[0x100 - 0x68];
     u8 field_100[0x2b0 - 0x100];
     Unk_239a418_Ref<Unk_f38cc0_Parts> field_2b0;
-    u8 _2b8[0x5e0 - 0x2b8];
+    u8 _2b8[0x5d0 - 0x2b8];
+    Unk_239a418_Ref<Unk_67be60> field_5d0;
+    Unk_14aad40_Result* field_5d8;
     Unk_f39470_List* field_5e0;
-    u8 _5e8[0x620 - 0x5e8];
+    Unk_e83e60_Object* field_5e8;
+    Unk_e83e60_Object* field_5f0;
+    Unk_e83e60_Object* field_5f8;
+    Unk_e83e60_Object* field_600[3];
+    u8 _618[0x620 - 0x618];
     Unk_1106320_Node field_620;
     u8 field_630[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_5d0, 0x5d0);
 PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_5e0, 0x5e0);
+PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_600, 0x600);
 PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_620, 0x620);
 PKMN_OFFSET_ASSERT(Unk_f39470_Self, field_630, 0x630);
 
@@ -71,6 +107,59 @@ UNK_LOCAL void Unk_f39b80_set(const Unk_f39b80*, Unk_f39b80_arg1*);
 // Shows a picture's file, then calls `then`.
 inline void Unk_f39470_Load(void* image, Unk_11069b0_String file, Unk_add740_Callable then) {
     Unk_f1d9b0(image, &file, 0, &then);
+}
+
+void Unk_14ba7b0(void* picture, u64 allocator, u64 pane, u32);
+Unk_e83e60_Object* Unk_e83d70(Unk_23f4760* view, const char* name);
+extern const Unk_5cfad0_Literal Unk_23fd430 UNK_LOCAL;
+
+void Unk_f38cc0(void* self, u64 label, u64 pane, void* message, u32 index);
+void Unk_f38dd0(void* self);
+
+// The sound a button makes.
+inline void Unk_f39470_SetSound(Unk_e83e60_Object* button, const Unk_5cfad0_Literal& name) {
+    button->field_120 = name.Unk_5cfad0();
+}
+
+inline void Unk_f39470_SetText(Unk_f39470_Self* self,
+                               u64 label,
+                               u64 pane,
+                               Unk_239a418_Ref<Unk_239a418> message) {
+    Unk_f38cc0(self, label, pane, &message, 0);
+}
+
+// 0x7100f385f0
+void Unk_f385f0(void* a0) {
+    Unk_f39470_Self* self = static_cast<Unk_f39470_Self*>(a0);
+    self->field_5d0 =
+        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x400));
+    Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(self->field_100);
+    self->field_5d8 = self->Find(0x598d0e60e0a45d28);
+    self->Find(0x80a8e808288e407)->field_58_0 = false;
+    self->field_5d8->field_58_0 = false;
+    Unk_14aad40_Result* picture = self->FindPane(0x81057f4b62aa2f6b);
+    Unk_14ba7b0(self->field_630, reinterpret_cast<u64>(self->field_8),
+                reinterpret_cast<u64>(picture), 0);
+    picture->field_58_0 = false;
+    self->field_5e8 = Unk_e83d70(view, "back_button");
+    self->field_5e8->field_f8 = 0x2000000000000;
+    Unk_f39470_SetSound(self->field_5e8, Unk_23fd430);
+    self->field_5f0 = Unk_e83d70(view, "pass_button");
+    self->field_5f0->field_f8 = 0x8000000000;
+    self->field_5f8 = Unk_e83d70(view, "reset_button");
+    self->field_5f8->field_f8 = 0x400000000;
+    self->field_600[0] = Unk_e83d70(view, "battle_button_00");
+    self->field_600[1] = Unk_e83d70(view, "battle_button_01");
+    self->field_600[2] = Unk_e83d70(view, "battle_button_02");
+    const Unk_239a418_Ref<Unk_239a418> message = Unk_f38cc0_GetMessage(self->field_60);
+    Unk_f39470_SetText(self, 0x20e510c0d0bf00c1, 0xa8aa932117c691e2, message);
+    Unk_f39470_SetText(self, 0x20e50fc0d0beff0e, 0xde7e0b99f1f72e5b, message);
+    Unk_f39470_SetText(self, 0x20e512c0d0bf0427, 0xbf1d9e0744fe1aa8, message);
+    Unk_f39470_SetText(self, 0x20e511c0d0bf0274, 0x1e62d1ab07d68376, message);
+    Unk_f39470_SetText(self, 0x20e513c0d0bf05da, 0x27ea0c03437e64d5, message);
+    Unk_f39470_SetText(self, 0x20e505c0d0beee10, 0x726adea42ac6066d, message);
+    Unk_f39470_SetText(self, 0xc48cb4e89dcbaac0, 0x726adda42ac604ba, message);
+    Unk_f38dd0(self);
 }
 
 // Sets a message's text and lays its pane out again.
