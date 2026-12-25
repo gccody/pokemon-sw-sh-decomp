@@ -73,7 +73,10 @@ Unk_b077d0_Result Unk_b077d0(const void* arg);
 // bytes, the size of the one at +0x8f8 of Unk_b15ef0.cpp's state).
 struct Unk_23ce160_70 {
     u64 field_0;
-    u8 _8[0x44];
+    u8 _8[0x8];
+    u64 field_10;
+    u32 field_18;
+    u8 _1c[0x30];
     u32 field_4c;
     u32 field_50;
     u32 field_54;
