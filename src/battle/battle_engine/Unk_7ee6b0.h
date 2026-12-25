@@ -244,7 +244,7 @@ bool Unk_7ee6c0_getField298(const Unk_7ee6c0* self);
 extern u64 Unk_27cecf0;
 u32 Unk_785c80(u64 self, u16 arg1, u32 arg2);
 
-void Unk_76bc60(u32 species, u32 form);
+void Unk_76bc60(u32 species, u16 form);
 u32 Unk_76bc80(u32 param);
 void Unk_76bd60(u32 species, u32 form);
 u32 Unk_76bdf0(u8 param);

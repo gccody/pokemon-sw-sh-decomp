@@ -26,7 +26,7 @@ struct Unk_765f10_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_765f10_Arg1, field_98, 0x98);
 u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
-void Unk_76c4a0(void*, u32, u32);
+void Unk_76c4a0(void*, u32, u16);
 u32 Unk_76c5e0(void*, u32);
 void Unk_7829a0(void*, u32, u16);
 u32 Unk_773210(void*, u8);

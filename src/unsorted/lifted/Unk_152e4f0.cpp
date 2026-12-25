@@ -129,7 +129,8 @@ struct Unk_24ba4e0_Data_0_1f8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1f8, field_48, 0x48);
-u32 Unk_137a340(void*);
+struct Unk_137a340_Self;
+u32 Unk_137a340(const Unk_137a340_Self* self);
 u32 Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -160,10 +161,11 @@ u32 Unk_152e4f0(u64) {
     l0.field_a8 = 0x9dcbb703391e8d70;
     l0.field_b0 = "Play_me_or_st_rating_lv3";
     l0.field_b8 = 0x18;
-    u32 r0 = Unk_137a340(Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>(
-                             reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>&>(
-                                 Unk_24ba4e0->field_1f8))
-                             .m_ptr);
+    u32 r0 = Unk_137a340(reinterpret_cast<const Unk_137a340_Self*>(
+        Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_24ba4e0_Data_0_1f8>&>(
+                Unk_24ba4e0->field_1f8))
+            .m_ptr));
     u32 r1 = Unk_1502120(reinterpret_cast<Unk_5cfad0_Literal*>(
                              reinterpret_cast<Unk_Stride<0x18>*>(&l0) + (r0 < 8 ? r0 : 0))
                              ->Unk_5cfad0());

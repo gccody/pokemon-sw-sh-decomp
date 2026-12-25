@@ -103,7 +103,7 @@ u8 GetVersion();
 }
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762940*);
-void Unk_76c4a0(void*, u32, u32);
+void Unk_76c4a0(void*, u32, u16);
 void Unk_76ca40(void*, void*, u32);
 extern void* Unk_24ba5a8;
 

@@ -2580,7 +2580,8 @@ void Unk_8eb030(void*);
 Unk_98adb0_Result* Unk_98adb0(u64);
 struct Unk_9390c0_Self;
 void Unk_9390c0(Unk_9390c0_Self*);
-void Unk_939230(void*);
+struct Unk_939230_Self;
+bool Unk_939230(Unk_939230_Self* self);
 void Unk_9392d0(u64);
 void Unk_9b67e0(void*, u32);
 void Unk_98a0c0(Unk_23c4ef0_Scene*, u8, u8, u8, u8, u8);
@@ -3259,7 +3260,7 @@ void Unk_9b64a0(void* a0) {
     if (Unk_27d6000.field_bc0 != 0x952) {
         Unk_27d6000.field_bc0 = 0x952;
     }
-    Unk_939230(Unk_98adb0(self->field_5c8->field_58)->field_58);
+    Unk_939230(reinterpret_cast<Unk_939230_Self*>(Unk_98adb0(self->field_5c8->field_58)->field_58));
 }
 
 // 0x71009b64e0

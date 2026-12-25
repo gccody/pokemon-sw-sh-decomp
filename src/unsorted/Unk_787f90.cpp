@@ -19,7 +19,7 @@ struct Unk_787f90_Arg2 {
 PKMN_OFFSET_ASSERT(Unk_787f90_Arg2, field_20, 0x20);
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762940*);
-void Unk_76c4a0(void*, u32, u32);
+void Unk_76c4a0(void*, u32, u16);
 u32 Unk_76c5e0(void*, u32);
 
 // 0x7100787f90

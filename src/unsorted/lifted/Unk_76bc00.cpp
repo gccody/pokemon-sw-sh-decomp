@@ -19,7 +19,7 @@ struct Unk_2779bc8_Data {
 PKMN_OFFSET_ASSERT(Unk_2779bc8_Data, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_2779bc8_Data, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_2779bc8_Data, field_40, 0x40);
-void Unk_76c4a0(void*, u32, u32);
+void Unk_76c4a0(void*, u32, u16);
 bool Unk_76c490_get(const Unk_76c490*);
 extern void* Unk_2779ba8 __attribute__((visibility("hidden")));
 u32 Unk_76c5e0(void*, u32);
@@ -38,7 +38,7 @@ bool Unk_76bc00(u32 a0, u32 a1) {
 }
 
 // 0x710076bc60
-void Unk_76bc60(u32 a0, u32 a1) {
+void Unk_76bc60(u32 a0, u16 a1) {
     Unk_76c4a0(Unk_2779ba8, a0, a1);
 }
 

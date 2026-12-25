@@ -138,7 +138,7 @@ struct Unk_24ba4e0_Data_0_220 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_220, field_48, 0x48);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_135a2d0(void*, u64);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_134fcb0(u64, void*, void*, u64, void*);

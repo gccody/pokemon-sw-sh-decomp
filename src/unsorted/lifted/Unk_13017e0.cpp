@@ -67,9 +67,9 @@ s32 Unk_7847d0_getField88(const Unk_7847d0*);
 void Unk_1301880(u64, void*);
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_1301930(void*, u16);
-void Unk_13019b0(void*, u32);
+void Unk_13019b0(void* pokemon, u16 form);
 
 // 0x71013017e0
 void Unk_13017e0(void* a0) {

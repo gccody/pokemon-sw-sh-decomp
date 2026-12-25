@@ -111,7 +111,8 @@ void Unk_ef60c0(void*);
 void Unk_ef3c90(void*);
 void Unk_ef61c0(void*, u32);
 u64 Unk_1500c40(u64);
-u64 Unk_ef04d0(u32, void*);
+struct Unk_ef04d0_Names;
+u64 Unk_ef04d0(u32, const Unk_ef04d0_Names*);
 
 // 0x7100ef5e60
 u64 Unk_ef5e60(void* a0, u32 a1) {
@@ -181,21 +182,21 @@ bool Unk_ef7bc0(void* a0, void* a1) {
     u32 v1 = p0->field_4;
     if (v1 == v0) {
         Unk_ef7bc0_Self_8* p2 = self->field_8;
-        u64 r0 = Unk_ef04d0(0, p0);
+        u64 r0 = Unk_ef04d0(0, reinterpret_cast<const Unk_ef04d0_Names*>(p0));
         Unk_ef7bc0_Self_8_5d0* p3 = p2->field_5d0;
         Unk_ef7bc0_Self_8_5d0_1f8* p4 = p3->field_1f8;
         u8 v2 = p4->field_58;
         u64 v3 = reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(p2)->Unk_At(Unk_eefa60(0, v2));
         if (r0 == v3) {
-            u64 r1 = Unk_ef04d0(2, p0);
+            u64 r1 = Unk_ef04d0(2, reinterpret_cast<const Unk_ef04d0_Names*>(p0));
             Unk_ef7bc0_Self_8_5d0* p5 = p2->field_5d0;
             Unk_ef7bc0_Self_8_5d0_1f8* p6 = p5->field_1f8;
             u8 v4 = p6->field_58;
             u64 v5 = reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(p2)->Unk_At(Unk_eefa60(2, v4));
             if (r1 == v5) {
-                u64 r2 = Unk_ef04d0(1, p0);
+                u64 r2 = Unk_ef04d0(1, reinterpret_cast<const Unk_ef04d0_Names*>(p0));
                 if (r2 == 0xd009f2ab0d98b2d7 || p2->field_5d0->field_1f8->field_58 != 1 ||
-                    Unk_ef04d0(1, p0) == p2->field_698) {
+                    Unk_ef04d0(1, reinterpret_cast<const Unk_ef04d0_Names*>(p0)) == p2->field_698) {
                     return true;
                 }
             }

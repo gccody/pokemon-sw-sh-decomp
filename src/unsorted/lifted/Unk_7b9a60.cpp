@@ -70,7 +70,7 @@ struct Unk_7b9a60_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_7b9a60_Self, field_68, 0x68);
 u32 Unk_762930_call(const Unk_762930*);
-void Unk_76bc60(u32, u32);
+void Unk_76bc60(u32, u16);
 u32 Unk_762940_call(const Unk_762940*);
 u32 Unk_76bcf0();
 u8 Unk_767170(void*);

@@ -116,7 +116,7 @@ struct Unk_762d70;
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
 u16 Unk_762d70_call(const Unk_762d70*);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_7cd140(Unk_239a418_Ref<Unk_7c9ca0_Local48_0> a0);
 struct Unk_7c9ca0_Self {
     Unk_239a418_Ref<Unk_7c9ca0_S0>& A(u8 i) {

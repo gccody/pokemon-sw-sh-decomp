@@ -51,7 +51,7 @@ PKMN_OFFSET_ASSERT(Unk_7f2380_Self, field_298, 0x298);
 PKMN_OFFSET_ASSERT(Unk_7f2380_Self, field_338, 0x338);
 PKMN_OFFSET_ASSERT(Unk_7f2380_Self, field_33d, 0x33d);
 bool Unk_7692e0(void*);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_7ee6d0(void*, bool, bool, bool);
 void Unk_7f1d20(void*);
 u16 Unk_7f7b60(u32, u32, u32);

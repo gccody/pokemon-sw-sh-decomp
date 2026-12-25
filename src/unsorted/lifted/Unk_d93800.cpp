@@ -131,7 +131,8 @@ void Unk_1502120(const Unk_5cfaf0_Name&);
 void Unk_144a090(void*, u64);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_151a7d0(void*, u64, bool);
-Unk_239a418_Ref<void> Unk_1460c50(void*);
+struct Unk_1460c50_Self;
+Unk_239a418_Ref<void> Unk_1460c50(Unk_1460c50_Self*);
 void Unk_140c790(void*);
 void Unk_150f460(void*);
 extern Unk_27e0708_Data_0* Unk_27e0708;
@@ -213,7 +214,7 @@ void Unk_d93800(void* a0, void* a1) {
             break;
         }
         case 0xb: {
-            Unk_1460c50(a1);
+            Unk_1460c50(reinterpret_cast<Unk_1460c50_Self*>(a1));
             v0 = 0xb;
             self->field_9c = v0;
             break;

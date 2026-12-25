@@ -10,19 +10,19 @@ struct Unk_768270_Self {
 PKMN_OFFSET_ASSERT(Unk_768270_Self, field_98, 0x98);
 u32 Unk_771ff0(void*);
 u16 Unk_774690(void*);
-void Unk_7683f0(void*, u32, void*);
+void Unk_7683f0(void*, u16, void*);
 void Unk_77b2f0(void*, u16);
 bool Unk_774b90(void*);
-u32 Unk_780620(u32, u32, u8);
+u32 Unk_780620(u32, u16, u8);
 bool Unk_774cd0(void*);
 void Unk_7791e0(void*, u16);
-u32 Unk_780520(u32, u32, u32);
+u32 Unk_780520(u32, u16, u32);
 u32 Unk_774550(void*);
 void Unk_77b1a0(void*, u32);
 void Unk_763a60(void*, bool);
 
 // 0x7100768270
-void Unk_768270(void* a0, u32 a1, void* a2) {
+void Unk_768270(void* a0, u16 a1, void* a2) {
     Unk_768270_Self* self = static_cast<Unk_768270_Self*>(a0);
     void* p0 = self->field_98;
     u32 r0 = Unk_771ff0(p0);
