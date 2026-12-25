@@ -393,7 +393,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 bool Unk_786cf0(u16);
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_1314fd0(void*, u32, u32);
-u16 Unk_786c10_call(u32);
+u16 Unk_786c10_call(u16);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 void Unk_ec0370(void*, u32);
 Unk_1424ce0_Self_2c8_8* Unk_e7c160(void*);

@@ -156,7 +156,7 @@ extern u64 Unk_27cecf0;
 void Unk_785ee0(u64, u16);
 
 // 0x7100786c10
-void Unk_786c10_call(u32 self) {
+void Unk_786c10_call(u16 self) {
     Unk_785ee0(Unk_27cecf0, self);
 }
 

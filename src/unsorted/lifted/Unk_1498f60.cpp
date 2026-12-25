@@ -63,7 +63,7 @@ void Unk_687a40(void*, void*, void*);
 void Unk_687770(void*);
 
 // 0x7101498f60
-void Unk_1498f60(void* a0, u64 a1, u32 a2, void* a3, u8 a4) {
+void Unk_1498f60(void* a0, u32 a1, u32 a2, void* a3, u8 a4) {
     Unk_1498f60_Self* self = static_cast<Unk_1498f60_Self*>(a0);
     Unk_1498f60_Arg3* p3_ = static_cast<Unk_1498f60_Arg3*>(a3);
     Unk_1498f60_Self_58* p0 = self->field_58;
