@@ -5076,6 +5076,14 @@ References and what's made to be held by one:
   behind its last member it leaves room in the frame for what's between them, as a register that's saved or a local that nothing reads.
 - **Objects that end before the function does** (`tools/lift/ended.py`, `{"spelled": "ended"}`). A destructor's call in front of the last
   stores is the end of a block, or of an inline function, that the object was in. Each is tried in a block that ends with its last use.
+- **Values between the halves of a condition** (`tools/lift/inside.py`, `{"spelled": "inside"}`). `tbnz` on a flag, then a value worked
+  out, then a branch on that value: the source has the value between two nested `if`s, not in front of `if (flag && value >= 2)`. What the
+  `else` does is written in front of the first `if` where it's one plain assignment, and in both places otherwise.
+- **Searches with iterator classes** (`tools/lift/walkfinds.py`, `{"spelled": "walkfinds"}`). The first element is tested in front of the
+  loop, which counts the bytes left (`lsl x10, x8, #4 ; sub x10, x10, #0x10 ; cbz x10`): a find over iterators that are classes with a copy
+  constructor, from `begin()` to `end()` of a vector that's read in place, and compared with its `end()` again. Pointers in their place,
+  or a place and length read before the call, give a plain loop. `rooms` marks a vector's test for room as likely (`__builtin_expect`):
+  its growth is then behind the function's `ret`.
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
