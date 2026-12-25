@@ -18,7 +18,7 @@
 
 // A position's object's steps (0x710097b180 ...).
 void Unk_97b180(Unk_23c4ef0_Poke* poke, u32 pos, u64 arg2);
-void Unk_97b480(Unk_23c4ef0_Poke* poke, u32 pos, u32 arg2, u32 arg3);
+void Unk_97b480(Unk_23c4ef0_Poke* poke, u32 pos, bool arg2, bool arg3);
 void Unk_97b8c0(Unk_23c4ef0_Poke* poke, const Unk_23c4088_Arg* arg);
 void Unk_97ba90(Unk_23c4ef0_Poke* poke);
 void Unk_97e340(Unk_23c4ef0_Poke* poke);

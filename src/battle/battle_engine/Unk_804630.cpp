@@ -1311,11 +1311,7 @@ void Unk_80b590(Unk_804630_Flow* self, const Unk_7ee6b0* attacker, const Unk_7ee
 }
 
 // 0x710080b610
-bool Unk_80b610(Unk_804630_Flow* self,
-                const Unk_7ee6b0* poke,
-                const Unk_7ee6b0*,
-                u32 move,
-                Unk_803c70* out) {
+bool Unk_80b610(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32, u32 move, Unk_803c70* out) {
     Unk_803c70_set(out);
     Unk_7e94d0(self->field_10);
     Unk_7e9610(self->field_10, 2, Unk_7ee6b0_getField7d(poke));
