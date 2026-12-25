@@ -85,6 +85,18 @@ public:
         return Unk_23d3240_Hash(str);
     }
 
+    // The same, "all" without a prefix.
+    u64 PaneOrAll() const {
+        if (field_0.field_0[0] != '\0') {
+            char str[100] = {};
+            snprintf(str, sizeof(str), "pane_%s", field_0.field_0);
+            return Unk_23d3240_Hash(str);
+        }
+        char str[100] = {};
+        snprintf(str, sizeof(str), "pane_%s", "all");
+        return Unk_23d3240_Hash(str);
+    }
+
     Unk_23d3240_Name field_0;
 };
 
@@ -121,5 +133,27 @@ inline Unk_23d3240_Parts Unk_23d3240_Sub(const Unk_23d3240_Parts& parent,
         snprintf(str, sizeof(str), "%s", name.field_0);
     }
     parts.field_0 = str;
+    return parts;
+}
+
+// The same, with the prefix made as a name of its own and copied, not assigned from the string:
+// the original has both, and their frames differ (the string's array comes before the name).
+inline Unk_23d3240_Parts Unk_23d3240_SubCopied(const Unk_23d3240_Parts& parent,
+                                               const Unk_23d3240_Name& name) {
+    Unk_23d3240_Parts parts;
+    char str[100] = {};
+    if (parent.field_0.field_0[0] != '\0') {
+        if (name.field_0[0] != '\0')
+            snprintf(str, sizeof(str), "%s_%s", parent.field_0.field_0, name.field_0);
+        else
+            snprintf(str, sizeof(str), "%s", parent.field_0.field_0);
+    } else {
+        if (name.field_0[0] == '\0') {
+            parts = Unk_23d3240_Parts{};
+            return parts;
+        }
+        snprintf(str, sizeof(str), "%s", name.field_0);
+    }
+    parts.field_0 = Unk_23d3240_Name(str);
     return parts;
 }

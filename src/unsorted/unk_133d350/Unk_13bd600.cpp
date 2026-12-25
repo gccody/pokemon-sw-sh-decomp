@@ -25,14 +25,12 @@ s64 Unk_13bd610_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
 // The first object with the id that isn't gone.
 static Unk_13f1360_Object* FindObject(s64 id) {
     for (Unk_13f1360_Object* object : Unk_27d6158->field_b0) {
-        if (object != nullptr && object->field_1a0 == id && !object->vf17())
+        if (object->field_1a0 == id && object != nullptr && !object->vf17())
             return object;
     }
     return nullptr;
 }
 
-// NON_MATCHING: the original loads the object's id before testing it for null
-// (a ccmp); the natural test branches on null first.
 // 0x71013bd690: whether there's an object with the id.
 s64 Unk_13bd690_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
     s64 id = args[1].i;
