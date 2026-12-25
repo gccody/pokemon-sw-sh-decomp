@@ -53,7 +53,7 @@ struct Unk_76f6c0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_76f6c0_Self, field_98, 0x98);
 struct Unk_23a7938 {
-    void vf5();
+    void vf5(u64);
     u8 _0[0x98];
     void* field_98;
 };
@@ -696,8 +696,8 @@ void Unk_76f6c0(void* a0, void* a1) {
 }
 
 // 0x710076f800
-void Unk_76f800(void* a0) {
-    static_cast<Unk_23a7938*>(a0)->vf5();
+void Unk_76f800(void* a0, u64 a1) {
+    static_cast<Unk_23a7938*>(a0)->vf5(a1);
     bool r0 = Unk_7692e0(a0);
     Unk_770da0(static_cast<Unk_23a7938*>(a0)->field_98);
     Unk_763a60(a0, 1);
