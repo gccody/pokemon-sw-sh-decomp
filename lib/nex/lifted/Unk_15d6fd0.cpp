@@ -444,17 +444,17 @@ Unk_24508c0::~Unk_24508c0() {
 }
 
 // 0x71015d9130
-Unk_15bbc10 Unk_15d9130(u32 a0, void* a1) {
+Unk_15bbc10 Unk_15d9130(u32 a0, const Unk_15bbc10& a1) {
     Unk_15bbc10 result;
     switch (a0) {
     case 8:
         new (&result) Unk_15bbc10(0x8068000b);
         return result;
     case 9:
-        *reinterpret_cast<Unk_Block<0x18>*>(&result) = *static_cast<Unk_Block<0x18>*>(a1);
+        *reinterpret_cast<Unk_Block<0x18>*>(&result) = *reinterpret_cast<const Unk_Block<0x18>*>(&a1);
         return result;
     default:
-        *reinterpret_cast<Unk_Block<0x18>*>(&result) = *static_cast<Unk_Block<0x18>*>(a1);
+        *reinterpret_cast<Unk_Block<0x18>*>(&result) = *reinterpret_cast<const Unk_Block<0x18>*>(&a1);
         return result;
     case 0xa:
         new (&result) Unk_15bbc10(0x80680011);

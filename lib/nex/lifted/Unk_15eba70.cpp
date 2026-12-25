@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_15b7a90.h"
 #include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <new>
@@ -743,7 +744,7 @@ void Unk_1607710(u64, u64, u32, u64, u32, u64, void*);
 void Unk_1609350(void*, u64, u32, u32, void*, void*);
 void Unk_1611dc0(void*, Unk_1611dc0_Node*);
 void Unk_1611e10(void*, Unk_1611e10_Node*);
-void Unk_1612240(void*, void*, void*);
+void Unk_1612240(void*, void*, Unk_15b7b20);
 bool Unk_161e190(void*, void*, void*);
 bool Unk_160c500(void*, void*, void*);
 void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);
@@ -1201,9 +1202,7 @@ void Unk_160c470(void* a0, void* a1, void* a2) {
     } else {
         v2 = v0;
     }
-    u64 l0;
-    l0 = v2;
-    Unk_1612240(self, p1_, &l0);
+    Unk_1612240(self, p1_, Unk_15b7b20(v2));
     u32 v3 = self->field_20->field_18;
     if (v3 == static_cast<u32>(-1)) {
         return;

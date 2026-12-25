@@ -79,6 +79,8 @@ void Unk_15bbee0_unlock(Unk_15bbda0* self) {
 
 // A condition variable, with how many threads wait on it.
 struct Unk_15bbdb0 {
+    ~Unk_15bbdb0();
+
     nn::os::ConditionVariableType* m_cv;
     std::atomic<s32> m_waiters;
     bool m_broadcast;
@@ -144,6 +146,31 @@ inline void Unk_Free(void* p) {
         block->m_free(block);
     } else {
         free(block);
+    }
+}
+
+// Wakes the threads that still wait, a millisecond apart, until none is left.
+// 0x71015c02a0
+Unk_15bbdb0::~Unk_15bbdb0() {
+    nn::os::BroadcastConditionVariable(m_cv);
+    if (m_waiters.load() > 0) {
+        nn::TimeSpan time = {1000000};
+        nn::os::SleepThread(time);
+    }
+    s32 waiters = m_waiters.load();
+    while (waiters >= 1) {
+        for (s32 i = 0; i < waiters; ++i) {
+            Unk_15bbef0_signal(this);
+        }
+        if (m_waiters.load() > 0) {
+            nn::TimeSpan time = {1000000};
+            nn::os::SleepThread(time);
+        }
+        waiters = m_waiters.load();
+    }
+    nn::os::FinalizeConditionVariable(m_cv);
+    if (m_cv != nullptr) {
+        Unk_Free(m_cv);
     }
 }
 

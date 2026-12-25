@@ -51,13 +51,15 @@ public:
         u8 field_0;
     };
     // A block: its sender, size and parts.
-    struct Info {
-        Info() : field_c(0x1a) { field_0 = Unk_Id{0xfd}; }
+    struct Header {
+        Header() : field_c(0x1a) { field_0 = Unk_Id{0xfd}; }
 
         Unk_Id field_0;  // the sender
-        u32 field_4;  // the block's size
+        u32 field_4;     // the block's size
         u32 field_8;
-        u16 field_c;   // flags
+        u16 field_c;  // flags
+    };
+    struct Info : Header {
         u16 field_e;   // the block's number
         u16 field_10;  // a part's size
         u32 field_14;  // the parts
@@ -105,6 +107,7 @@ public:
 
     ~ReliableBroadcastProtocol() override;
     Unk_165e060 Unk_173f500();
+    Unk_165e060 Unk_1741870(Header* out);
     Unk_165e060 Unk_173f6c0(u64 address);
     Unk_165e060 vf10(const Unk_173d270_arg1* event) override;
 
@@ -380,6 +383,38 @@ inline bool Unk_None(const ReliableBroadcastProtocol::Parts& parts) {
     }
     return true;
 }
+inline bool Unk_HasFlag4(u16 flags) {
+    return (flags & 0x10) != 0;
+}
+
+// The block to receive next: one without flag 4 if there is one, then the
+// station with the lowest index.
+// 0x7101741870
+Unk_165e060 ReliableBroadcastProtocol::Unk_1741870(Header* out) {
+    if (out == nullptr)
+        return Unk_165e060Value<0x10c07>();
+    const Header* best = nullptr;
+    for (u32 i = 0, count = field_48 - 1; i < count; ++i) {
+        if (field_b8[i].field_8.field_0.field_0 == 0xfd || field_b8[i].field_20 != 1) {
+            continue;
+        }
+        if (best != nullptr) {
+            if (Unk_HasFlag4(field_b8[i].field_8.field_c) == Unk_HasFlag4(best->field_c)) {
+                if (field_b8[i].field_8.field_0.field_0 >= best->field_0.field_0) {
+                    continue;
+                }
+            } else if (Unk_HasFlag4(field_b8[i].field_8.field_c)) {
+                continue;
+            }
+        }
+        best = &field_b8[i].field_8;
+    }
+    if (best == nullptr)
+        return Unk_165e060Value<0x2c09>();
+    *out = *best;
+    return Unk_165e060Value<0>();
+}
+
 // The part to send to the station next (0xffffffff: none).
 // 0x7101741c20
 u32 Unk_1741c20(void* a0, bool a1, u32 a2) {

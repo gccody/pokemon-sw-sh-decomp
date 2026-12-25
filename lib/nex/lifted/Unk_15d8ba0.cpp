@@ -173,7 +173,7 @@ PKMN_OFFSET_ASSERT(Unk_15c42a0_Result, field_10, 0x10);
 bool Unk_16182b0(void*, void*);
 void Unk_1618510(void*, void*, u64);
 void Unk_15bcba0(void*, void*);
-void Unk_15dd760(void*, u32, void*);
+void Unk_15dd760(void*, u32, Unk_15bbc10);
 void Unk_15ce0f0(u64, u32);
 void Unk_15ddd60(void*, void*);
 Unk_15e70a0_Self_50* Unk_15b9340(u64);
@@ -212,8 +212,7 @@ void Unk_15dad40(void* a0) {
         p0->field_8->vf16(p0);
         static_cast<nn::nex::Job*>(a0)->field_c0 = nullptr;
     }
-    Unk_15bbc10 l0(0x80010004);
-    Unk_15dd760(a0, 4, &l0);
+    Unk_15dd760(a0, 4, Unk_15bbc10(0x80010004));
     static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
 }
 

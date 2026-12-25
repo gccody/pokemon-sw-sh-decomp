@@ -779,13 +779,13 @@ bool Unk_15daf80(void*, u64 a1, void* a2) {
 }
 
 // 0x71015dd760
-void Unk_15dd760(void* a0, u32 a1, void* a2) {
+void Unk_15dd760(void* a0, u32 a1, Unk_15bbc10 a2) {
     Unk_15dd760_Self* self = static_cast<Unk_15dd760_Self*>(a0);
     void* r0 = Unk_15c5e40(Unk_GetInstance<Unk_15dd760_S1, 0x28>()->field_10->field_18, self->field_238);
     if (r0 == nullptr) {
         return;
     }
-    Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), a1, *static_cast<Unk_15bbc10*>(a2), true);
+    Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(r0), a1, a2, true);
 }
 
 // 0x71015ddd60
