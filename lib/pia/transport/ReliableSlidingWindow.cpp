@@ -412,6 +412,31 @@ static u8* Unk_17473b0_put(u8* to, u64 value) {
     return to;
 }
 
+// 0x7101739780
+Unk_165e060 ReliableSlidingWindow::MessageHeader::vf2(u8* to, u32* size, u32 room) const {
+    if (to == nullptr) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (size == nullptr) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (room < const_cast<MessageHeader*>(this)->vf4()) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    to[0] = field_8;
+    to[1] = field_9;
+    Unk_17473b0_put(&to[2], field_a);
+    Unk_17473b0_put(&to[4], field_c);
+    Unk_17473b0_put(&to[6], field_e);
+    to[8] = field_10;
+    u8* at = to + 9;
+    for (u32 i = 0; i < field_10; ++i) {
+        at = Unk_17473b0_put(at, reinterpret_cast<u64>(field_18[i]));
+    }
+    *size = at - to;
+    return Unk_165e060Value<0>();
+}
+
 // 0x71017473b0
 Unk_165e060 ReliableSlidingWindow::AckData::vf2(u8* to, u32* size, u32 room) const {
     if (to == nullptr) {

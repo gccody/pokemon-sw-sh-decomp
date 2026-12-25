@@ -216,6 +216,7 @@ public:
     class Buffer;
 
     // What goes before a message (placeholder names).
+    // Its deleting destructor and vf4 (0x7101739770, 0x71017399c0) come with its vtable (0x7102460318).
     class MessageHeader : public common::ISerializable {
     public:
         MessageHeader() : field_8(0), field_9(0), field_a(0), field_c(0), field_e(0), field_10(0) {}
