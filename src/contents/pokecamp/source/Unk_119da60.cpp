@@ -38,7 +38,7 @@ public:
     virtual void vf19();
     virtual void vf20();
     // Whether it's ready: the tent's goes on only if its base's is.
-    virtual bool vf21();
+    virtual bool vf21(void* a1);
     virtual u32 vf22();
     virtual void vf23();
 };
@@ -57,7 +57,7 @@ public:
     // 0x7101130b50
     void vf15(const Unk_23c1b18_Context& context) override;
     // 0x71011300b0
-    bool vf21() override;
+    bool vf21(void* a1) override;
 
     u8 _80[0x460 - 0x80];
     // Scalars, not bytes: the destructor thunks of the classes on it address
@@ -230,7 +230,7 @@ public:
     }
 
     // The key function.
-    bool vf21() override;
+    bool vf21(void* a1) override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     Unk_241b710_Self* Unk_119dbd0();
@@ -277,8 +277,8 @@ inline Unk_241b710_Callable Unk_119da60_Test() {
 
 // 0x710119da60: once its base is ready, a shape named "tent" at the tent,
 // selected, with no limit and a test.
-bool Unk_241e1f8::vf21() {
-    if (!Unk_2419800::vf21())
+bool Unk_241e1f8::vf21(void* a1) {
+    if (!Unk_2419800::vf21(a1))
         return false;
     Unk_241b710_Self* shape = Unk_119dbd0();
     f32 size =

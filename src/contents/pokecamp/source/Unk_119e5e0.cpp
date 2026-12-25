@@ -24,7 +24,7 @@ public:
 
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual bool vf21(void* a1);
     virtual u32 vf22();
     virtual void vf23();
 };
@@ -41,7 +41,7 @@ public:
     // 0x7101130b50
     void vf15(const Unk_23c1b18_Context& context) override;
     // 0x71011300b0
-    void vf21() override;
+    bool vf21(void* a1) override;
 
     u8 _80[0x460 - 0x80];
     // Scalars, not bytes: the destructor thunks of the classes on it address
