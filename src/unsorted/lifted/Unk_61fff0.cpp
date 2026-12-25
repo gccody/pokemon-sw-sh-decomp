@@ -1593,85 +1593,6 @@ struct Unk_64f000_Self_8;
 struct Unk_64f000_Self_18;
 struct Unk_64f000_Self_138;
 struct Unk_64f000_Self_148;
-struct Unk_64f000_Self {
-    u8 _0[0x8];
-    Unk_64f000_Self_8* field_8;
-    u8 field_10[0x8];
-    Unk_64f000_Self_18* field_18;
-    u64 field_20;
-    u64 field_28;
-    u64 field_30;
-    u64 field_38;
-    u8 field_40[0x60];
-    u64 field_a0;
-    u64 field_a8;
-    u64 field_b0;
-    u64 field_b8;
-    u8 field_c0[0x78];
-    Unk_64f000_Self_138* field_138;
-    u8 field_140[0x8];
-    Unk_64f000_Self_148* field_148;
-    u64 field_150;
-    u64 field_158;
-    u64 field_160;
-    u64 field_168;
-    u8 field_170[0x60];
-    u64 field_1d0;
-    u64 field_1d8;
-    u64 field_1e0;
-    u64 field_1e8;
-    u8 field_1f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_138, 0x138);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_140, 0x140);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_148, 0x148);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_158, 0x158);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_160, 0x160);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_168, 0x168);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_170, 0x170);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_1d0, 0x1d0);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_1d8, 0x1d8);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_1e0, 0x1e0);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_1e8, 0x1e8);
-PKMN_OFFSET_ASSERT(Unk_64f000_Self, field_1f0, 0x1f0);
-struct Unk_64f000_Self_148_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_64f000_Self_138_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_64f000_Self_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_64f000_Self_8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual u64 vf3();
-};
 struct Unk_64f000_Self_148 {
     u8 _0[0x48];
     u64 field_48;
@@ -1692,11 +1613,6 @@ struct Unk_64f000_Self_8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_64f000_Self_8, field_48, 0x48);
-struct Unk_236d3d8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_236d3d8() {}
-};
 struct Unk_64fac0_Self_8;
 struct Unk_64fac0_Self_20_0;
 struct Unk_64fac0_Self_8 {};
@@ -2999,89 +2915,6 @@ Unk_239eab0::Unk_239eab0(void* a0, void* a1) : Unk_2399bf0(4) {
         field_78 = nullptr;
     }
     field_78 = r0;
-}
-
-// 0x710064f000
-Unk_64f000_Self_8* Unk_64f000(void* a0) {
-    Unk_64f000_Self* self = static_cast<Unk_64f000_Self*>(a0);
-    new (reinterpret_cast<u8*>(self) + 0x140) Unk_236d3d8;
-    Unk_64f000_Self_148* p0 = self->field_148;
-    if (p0 != nullptr) {
-        Unk_5e2bc0(reinterpret_cast<Unk_239a418*>(p0), self->field_140);
-        Unk_64f000_Self_148* p1 = self->field_148;
-        self->field_148 = nullptr;
-        if (p1 != nullptr) {
-            reinterpret_cast<Unk_64f000_Self_148_48*>(&p1->field_48)->vf3();
-        }
-    } else {
-        self->field_148 = nullptr;
-    }
-    u64 v0 = self->field_1d8;
-    if (v0 != 0) {
-        self->field_1e0 = 0;
-        self->field_1e8 = 0;
-        self->field_1d0 = 0;
-        self->field_1d8 = 0;
-        reinterpret_cast<void (*)(void*)>(v0)(self->field_1f0);
-    }
-    u64 v1 = self->field_158;
-    if (v1 != 0) {
-        self->field_160 = 0;
-        self->field_168 = 0;
-        self->field_150 = 0;
-        self->field_158 = 0;
-        reinterpret_cast<void (*)(void*)>(v1)(self->field_170);
-    }
-    Unk_64f000_Self_148* p2 = self->field_148;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_64f000_Self_148_48*>(&p2->field_48)->vf3();
-        self->field_148 = nullptr;
-    }
-    Unk_64f000_Self_138* p3 = self->field_138;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_64f000_Self_138_48*>(&p3->field_48)->vf3();
-        self->field_138 = nullptr;
-    }
-    new (reinterpret_cast<u8*>(self) + 0x10) Unk_236d3d8;
-    Unk_64f000_Self_18* p4 = self->field_18;
-    if (p4 != nullptr) {
-        Unk_5e2bc0(reinterpret_cast<Unk_239a418*>(p4), self->field_10);
-        Unk_64f000_Self_18* p5 = self->field_18;
-        self->field_18 = nullptr;
-        if (p5 != nullptr) {
-            reinterpret_cast<Unk_64f000_Self_18_48*>(&p5->field_48)->vf3();
-        }
-    } else {
-        self->field_18 = nullptr;
-    }
-    u64 v2 = self->field_a8;
-    if (v2 != 0) {
-        self->field_b0 = 0;
-        self->field_b8 = 0;
-        self->field_a0 = 0;
-        self->field_a8 = 0;
-        reinterpret_cast<void (*)(void*)>(v2)(self->field_c0);
-    }
-    u64 v3 = self->field_28;
-    if (v3 != 0) {
-        self->field_30 = 0;
-        self->field_38 = 0;
-        self->field_20 = 0;
-        self->field_28 = 0;
-        reinterpret_cast<void (*)(void*)>(v3)(self->field_40);
-    }
-    Unk_64f000_Self_18* p6 = self->field_18;
-    if (p6 != nullptr) {
-        reinterpret_cast<Unk_64f000_Self_18_48*>(&p6->field_48)->vf3();
-        self->field_18 = nullptr;
-    }
-    Unk_64f000_Self_8* p7 = self->field_8;
-    if (p7 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_64f000_Self_8_48*>(&p7->field_48)->vf3();
-        self->field_8 = nullptr;
-        return reinterpret_cast<Unk_64f000_Self_8*>(r0);
-    }
-    return p7;
 }
 
 // 0x7100653b00

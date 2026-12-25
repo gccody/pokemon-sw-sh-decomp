@@ -522,36 +522,7 @@ void Unk_64e500_set(Unk_64e500* self, f32 fvalue) {
 
 void Unk_64fe20(void*, u64, u64, u64, u32);
 
-// 0x7100650240
-void Unk_650240_call(void* self, u64 value, u64 arg2, u64 arg3) {
-    Unk_64fe20(self, value, arg2, arg3, 0);
-}
-
 void Unk_64fe20(void*, u64, u64, u64, u32);
-
-// 0x7100650250
-void Unk_650250_call(void* self, u64 value, u64 arg2) {
-    Unk_64fe20(self, value, arg2, 0, 1);
-}
-
-struct Unk_650800_arg1_108 {
-    u8 _0[0x60];
-    u8 field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_650800_arg1_108, field_60, 0x60);
-
-struct Unk_650800_arg1 {
-    u8 _0[0x108];
-    Unk_650800_arg1_108* field_108;
-};
-PKMN_OFFSET_ASSERT(Unk_650800_arg1, field_108, 0x108);
-
-void Unk_650270(void*, void*, u64, void*, bool, u64);
-
-// 0x7100650800
-void Unk_650800_call(void* self, Unk_650800_arg1* value, u64 arg2, u64 arg3) {
-    Unk_650270(self, value, arg2, &value->field_108->field_60, 1, arg3);
-}
 
 struct Unk_6580c0_arg1 {
     u64 field_0;

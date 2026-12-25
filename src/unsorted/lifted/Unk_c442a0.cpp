@@ -219,7 +219,8 @@ void Unk_c45d80(void*, u32, u64, void*, u32, bool, bool);
 void Unk_6855a0(void*, u32, const char*, bool);
 bool Unk_c46710(void*);
 bool Unk_c49220(void*);
-void Unk_c4bb90(void*, u32, u32);
+class Unk_c4b970_Self;
+void Unk_c4bb90(Unk_c4b970_Self*, u32, u32);
 bool Unk_c4bd90(void*);
 void Unk_c4c660(void*, u64);
 void Unk_c4c7e0(void*);
@@ -342,10 +343,10 @@ void Unk_c4bb70(void* a0, u32 a1) {
     Unk_c4bb70_Self* self = static_cast<Unk_c4bb70_Self*>(a0);
     u32 v0 = self->field_360;
     if ((v0 | 2) == 2) {
-        Unk_c4bb90(self, v0, a1);
+        Unk_c4bb90(reinterpret_cast<Unk_c4b970_Self*>(self), v0, a1);
         return;
     }
-    Unk_c4bb90(self, v0, self->field_368);
+    Unk_c4bb90(reinterpret_cast<Unk_c4b970_Self*>(self), v0, self->field_368);
 }
 
 // 0x7100c4c320
