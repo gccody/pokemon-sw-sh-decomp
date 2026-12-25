@@ -619,7 +619,7 @@ u64 Unk_384e20(void* a0, u32 a1) {
 }
 
 // 0x7100386400
-void Unk_386400(u64 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u64 a7, u32 a8) {
+void Unk_386400(u64 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u64 a7, u32 a8, bool) {
     Unk_3a4760(reinterpret_cast<Unk_386400_Self*>(a0)->field_30, a1, a2, a3, a4, a5, a6, a7, a8);
 }
 
