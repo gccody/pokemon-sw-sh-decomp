@@ -220,7 +220,7 @@ struct Unk_NodeB {
 struct Unk_NodeC {
     virtual void c_vf0(u32 a1, Unk_NodeKey* a2, void* a3, f32 a4, f32 a5);  // 0x71003a4ca0
     virtual void c_vf1(bool a1, u32 a2);  // 0x71003a53a0
-    virtual void c_vf2(bool a1, u32 a2);  // 0x71003a5410
+    virtual void c_vf2(bool a1, void* a2);  // 0x71003a5410
 };
 
 // A node's children, sorted by ID.

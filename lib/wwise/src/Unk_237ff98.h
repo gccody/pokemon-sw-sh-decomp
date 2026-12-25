@@ -235,7 +235,7 @@ public:
     // Slots 78 to 80 are those of the base at 0x30.
     void c_vf0(u32 a1, Unk_NodeKey* a2, void* a3, f32 a4, f32 a5) override;
     void c_vf1(bool a1, u32 a2) override;
-    void c_vf2(bool a1, u32 a2) override;
+    void c_vf2(bool a1, void* a2) override;
 
     void Unk_351b20();
 

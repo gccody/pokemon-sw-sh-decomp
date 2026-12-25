@@ -2,7 +2,9 @@
 // The manager of the parameters that change over time (the object at
 // 0x71024bbbf8): the parameters by their ID, and what follows them.
 // Placeholder names.
+#include <string.h>
 #include "Unk_3babc0.h"
+#include "Unk_KeyArray.h"
 
 f32 Unk_32e6c0(void*, u32, void*, f32);
 
@@ -25,6 +27,19 @@ struct Unk_39d1b0_Curve {
             return Unk_32e6c0(this, 0, &index, x);
         }
 
+        u32 Set(const void* points, u32 count, u32 scaling) {
+            Term();
+            field_0 = static_cast<Point*>(Unk_3045e0(Unk_237e820, sizeof(Point) * count));
+            if (field_0 == nullptr) {
+                field_8 = 0;
+                return 0x34;
+            }
+            memcpy(field_0, points, static_cast<u32>(sizeof(Point) * count));
+            field_8 = count;
+            field_c = scaling;
+            return 1;
+        }
+
         void Term() {
             if (field_0 != nullptr) {
                 Unk_PoolDefault::Free(field_0);
@@ -42,7 +57,7 @@ struct Unk_39d1b0_Curve {
 PKMN_SIZE_ASSERT(Unk_39d1b0_Curve, 0x18);
 
 // What follows parameters: one property of an object.
-struct Unk_39d1b0_Entry {
+struct Unk_3a3d40_Item {
     struct Key {
         void* field_0;  // the object
         u32 field_8;  // the property
@@ -51,30 +66,30 @@ struct Unk_39d1b0_Entry {
     };
 
     Key key;
-    Unk_39d1b0_Entry* next;
+    Unk_3a3d40_Item* next;
     Unk_3babc0_Key field_18;
     s32 field_48;
     u32 field_4c;
-    Unk_Array<Unk_39d1b0_Curve> field_50;
+    Unk_Empty<Unk_GrowArray<Unk_39d1b0_Curve>> field_50;
 };
-PKMN_OFFSET_ASSERT(Unk_39d1b0_Entry, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_39d1b0_Entry, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_39d1b0_Entry, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_3a3d40_Item, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_3a3d40_Item, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_3a3d40_Item, field_50, 0x50);
 
-struct Unk_39d1b0_EntryPolicy {
-    typedef Unk_39d1b0_Entry::Key K;
-    static u32 Hash(const K& key) { return static_cast<u32>(reinterpret_cast<u64>(key.field_0)) + key.field_8; }
-    static u32 Key(Unk_39d1b0_Entry* item) { return Hash(item->key); }
-    static const K& Id(Unk_39d1b0_Entry* item) { return item->key; }
-    static Unk_39d1b0_Entry*& Next(Unk_39d1b0_Entry* item) { return item->next; }
+struct Unk_3a3d40_Policy {
+    typedef Unk_3a3d40_Item::Key K;
+    static u32 Hash(K key) { return static_cast<u32>(reinterpret_cast<u64>(key.field_0)) + key.field_8; }
+    static u32 Key(Unk_3a3d40_Item* item) { return Hash(item->key); }
+    static const K& Id(Unk_3a3d40_Item* item) { return item->key; }
+    static Unk_3a3d40_Item*& Next(Unk_3a3d40_Item* item) { return item->next; }
 };
 
 // The entries of a parameter, by their order and address.
 struct Unk_39d1b0_EntryRef {
-    Unk_39d1b0_Entry* field_0;
+    Unk_3a3d40_Item* field_0;
 
     Unk_39d1b0_EntryRef() : field_0(nullptr) {}
-    Unk_39d1b0_EntryRef(Unk_39d1b0_Entry* entry) : field_0(entry) {}
+    Unk_39d1b0_EntryRef(Unk_3a3d40_Item* entry) : field_0(entry) {}
 
     bool operator<(const Unk_39d1b0_EntryRef& other) const {
         return field_0->field_48 < other.field_0->field_48 || (field_0->field_48 == other.field_0->field_48 && field_0 < other.field_0);
@@ -88,8 +103,8 @@ struct Unk_39d1b0_EntryRef {
 void* Unk_378ac0(void*, void*);
 
 struct Unk_39d1b0_Entries : Unk_SortedKeyArray<Unk_39d1b0_EntryRef, Unk_39d1b0_EntryRef, Unk_KeyIsItem<Unk_39d1b0_EntryRef>, Unk_PoolDefault, 2> {
-    void Add(Unk_39d1b0_Entry* entry) {
-        Unk_39d1b0_Entry** item = static_cast<Unk_39d1b0_Entry**>(Unk_378ac0(this, entry));
+    void Add(Unk_3a3d40_Item* entry) {
+        Unk_3a3d40_Item** item = static_cast<Unk_3a3d40_Item**>(Unk_378ac0(this, entry));
         if (item != nullptr)
             *item = entry;
     }
@@ -137,6 +152,16 @@ struct Unk_2382c48 {
 };
 PKMN_SIZE_ASSERT(Unk_2382c48, 0x58);
 
+// Whether `key` (a member left out is any) names `other`.
+inline bool Unk_Matches(const Unk_3babc0_Key& key, const Unk_3babc0_Key& other) {
+    return (key.field_0 == nullptr || other.field_0 == key.field_0) &&
+           (key.field_8 == 0 || other.field_8 == key.field_8) &&
+           (key.field_10 == 0 || other.field_10 == key.field_10) &&
+           (key.field_18 == 0xff || other.field_18 == key.field_18) &&
+           (key.field_20 == 0xff || other.field_20 == key.field_20) &&
+           (key.field_28 == nullptr || other.field_28 == key.field_28);
+}
+
 inline bool operator==(const Unk_3babc0_Key& a, const Unk_3babc0_Key& b) {
     return a.field_0 == b.field_0 && a.field_8 == b.field_8 && a.field_10 == b.field_10 &&
            a.field_18 == b.field_18 && a.field_20 == b.field_20 && a.field_28 == b.field_28;
@@ -162,6 +187,22 @@ struct Unk_39d1b0_Changes {
         IteratorEx it = {field_0, nullptr};
         while (it.item != nullptr) {
             if (it.item->field_20 == key)
+                break;
+            ++it;
+        }
+        return it;
+    }
+
+    IteratorEx BeginEx() const {
+        IteratorEx it = {field_0, nullptr};
+        return it;
+    }
+
+    // The first change of a key that `key` names.
+    __attribute__((always_inline)) IteratorEx FindAny(const Unk_3babc0_Key& key) {
+        IteratorEx it = {field_0, nullptr};
+        while (it.item != nullptr) {
+            if (Unk_Matches(key, it.item->field_20))
                 break;
             ++it;
         }
@@ -225,7 +266,7 @@ extern void* Unk_24bbc18;
 
 struct Unk_39d1b0_Manager {
     Unk_HashListBareEx<u32, Unk_3a1490_Item, Unk_3a1490_Policy> field_0;
-    Unk_HashListBareEx<Unk_39d1b0_Entry::Key, Unk_39d1b0_Entry, Unk_39d1b0_EntryPolicy> field_18;
+    Unk_HashListBareEx<Unk_3a3d40_Item::Key, Unk_3a3d40_Item, Unk_3a3d40_Policy> field_18;
 
     // The value of a parameter for `key`: `isDefault` is true when the entry
     // is to be left as it is.

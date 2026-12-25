@@ -12,6 +12,8 @@ u32 Unk_39bb60(void*, void*, void*, void*, void*, bool, bool, f32);
 bool Unk_39c350(void*, void*);
 void Unk_39c5e0(void*, void*);
 void Unk_377de0(void*, void*, u32);
+void Unk_399e00(void*);
+void Unk_39af70(void*, void*);
 
 struct Unk_3bdd90_Params {
     Unk_2382c48* field_0;
@@ -45,10 +47,42 @@ inline void Unk_2382c48::Change(Unk_39d1b0_Ramp& ramp, f32 to, bool unset) {
     field_50 = unset;
 }
 
+// The manager with the arrays after its tables.
+struct Unk_39ac30_Self : Unk_39d1b0_Manager {
+    Unk_Array<u32> field_30;
+    Unk_Array<u32> field_40[8];
+};
+
+// 0x710039ac30
+u32 Unk_39ac30(void* a0) {
+    Unk_39ac30_Self* self = static_cast<Unk_39ac30_Self*>(a0);
+    for (auto it = self->field_0.BeginEx(); it != self->field_0.End();) {
+        Unk_3a1490_Item* param = *it;
+        it = self->field_0.Erase(it);
+        u32 pool = Unk_237e820;
+        Unk_399e00(param);
+        Unk_3047c0(pool, param);
+    }
+    for (auto it = self->field_18.BeginEx(); it != self->field_18.End();) {
+        Unk_3a3d40_Item* entry = *it;
+        it = self->field_18.Erase(it);
+        Unk_39af70(self, entry);
+        u32 pool = Unk_237e820;
+        entry->field_50.Term();
+        Unk_3047c0(pool, entry);
+    }
+    self->field_0.field_0.Term();
+    self->field_18.field_0.Term();
+    self->field_30.Term();
+    for (u32 i = 0; i < 8; ++i)
+        self->field_40[i].Term();
+    return 1;
+}
+
 // 0x710039af70
 void Unk_39af70(void* a0, void* a1) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry* entry = static_cast<Unk_39d1b0_Entry*>(a1);
+    Unk_3a3d40_Item* entry = static_cast<Unk_3a3d40_Item*>(a1);
     bool found = false;
     for (auto it = entry->field_50.Begin(); it != entry->field_50.End(); ++it) {
         Unk_3a1490_Item* param = self->field_0.Exists((*it).field_4);
@@ -128,7 +162,7 @@ bool Unk_39be50(void* a0, void* a1, void* a2, bool unset, f32 from, f32 to) {
 // 0x710039d1b0
 f32 Unk_39d1b0(void* a0, void* a1, void* a2) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry* entry = static_cast<Unk_39d1b0_Entry*>(a1);
+    Unk_3a3d40_Item* entry = static_cast<Unk_3a3d40_Item*>(a1);
     f32 result = 1.0f;
     for (auto it = entry->field_50.Begin(); it != entry->field_50.End(); ++it) {
         f32 value;
@@ -146,7 +180,7 @@ f32 Unk_39d1b0(void* a0, void* a1, void* a2) {
 // 0x710039d380
 f32 Unk_39d380(void* a0, void* a1, void* a2) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry* entry = static_cast<Unk_39d1b0_Entry*>(a1);
+    Unk_3a3d40_Item* entry = static_cast<Unk_3a3d40_Item*>(a1);
     f32 result = 0.0f;
     for (auto it = entry->field_50.Begin(); it != entry->field_50.End(); ++it) {
         f32 value;
@@ -164,8 +198,8 @@ f32 Unk_39d380(void* a0, void* a1, void* a2) {
 // 0x710039d550
 f32 Unk_39d550(void* a0, Unk_3babc0_Group* group, const Unk_3babc0_Key* a2) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry::Key id = {group, 0x39};
-    Unk_39d1b0_Entry* entry = self->field_18.Exists(id);
+    Unk_3a3d40_Item::Key id = {group, 0x39};
+    Unk_3a3d40_Item* entry = self->field_18.Exists(id);
     if (entry != nullptr && !entry->field_50.IsEmpty()) {
         f32 value;
         Unk_3babc0_Key key = *a2;
@@ -183,8 +217,8 @@ f32 Unk_39d550(void* a0, Unk_3babc0_Group* group, const Unk_3babc0_Key* a2) {
 void Unk_39dab0(u64 a0, void* object, u32 property, u32 a3, void* a4) {
     Unk_39d1b0_Manager* self = reinterpret_cast<Unk_39d1b0_Manager*>(a0);
     bool* more = static_cast<bool*>(a4);
-    Unk_39d1b0_Entry::Key id = {object, property};
-    Unk_39d1b0_Entry* entry = self->field_18.Exists(id);
+    Unk_3a3d40_Item::Key id = {object, property};
+    Unk_3a3d40_Item* entry = self->field_18.Exists(id);
     if (entry == nullptr) {
         if (more != nullptr)
             *more = false;
@@ -220,8 +254,8 @@ void Unk_39dd10(void* a0, void* object, u64 properties) {
     for (u32 i = 0; properties != 0; ++i) {
         u64 bit = 1ull << i;
         if (properties & bit) {
-            Unk_39d1b0_Entry::Key id = {object, i};
-            Unk_39d1b0_Entry* entry = self->field_18.Exists(id);
+            Unk_3a3d40_Item::Key id = {object, i};
+            Unk_3a3d40_Item* entry = self->field_18.Exists(id);
             if (entry != nullptr) {
                 for (auto it = entry->field_50.Begin(); it != entry->field_50.End(); ++it) {
                     Unk_3a1490_Item* param = self->field_0.Exists((*it).field_4);
@@ -243,8 +277,8 @@ void Unk_39dfc0(void* a0, void* object, u64 properties) {
     for (u32 i = 0; properties != 0; ++i) {
         u64 bit = 1ull << i;
         if (properties & bit) {
-            Unk_39d1b0_Entry::Key id = {object, i};
-            Unk_39d1b0_Entry* entry = self->field_18.Exists(id);
+            Unk_3a3d40_Item::Key id = {object, i};
+            Unk_3a3d40_Item* entry = self->field_18.Exists(id);
             if (entry != nullptr) {
                 for (auto it = entry->field_50.Begin(); it != entry->field_50.End(); ++it) {
                     Unk_3a1490_Item* param = self->field_0.Exists((*it).field_4);
@@ -263,7 +297,7 @@ void Unk_39dfc0(void* a0, void* object, u64 properties) {
 // 0x710039e660
 f32 Unk_39e660(void* a0, void* a1, void* a2, u32 a3) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry* entry = static_cast<Unk_39d1b0_Entry*>(a1);
+    Unk_3a3d40_Item* entry = static_cast<Unk_3a3d40_Item*>(a1);
     f32 result = 1.0f;
     Unk_3babc0_Key key = *static_cast<const Unk_3babc0_Key*>(a2);
     f32 value;
@@ -283,7 +317,7 @@ f32 Unk_39e660(void* a0, void* a1, void* a2, u32 a3) {
 // 0x710039e820
 f32 Unk_39e820(void* a0, void* a1, void* a2, u32 a3) {
     Unk_39d1b0_Manager* self = static_cast<Unk_39d1b0_Manager*>(a0);
-    Unk_39d1b0_Entry* entry = static_cast<Unk_39d1b0_Entry*>(a1);
+    Unk_3a3d40_Item* entry = static_cast<Unk_3a3d40_Item*>(a1);
     f32 result = 0.0f;
     Unk_3babc0_Key key = *static_cast<const Unk_3babc0_Key*>(a2);
     f32 value;
