@@ -1,12 +1,14 @@
 // Scope: common
-#include <types.h>
 #include <arm_neon.h>
 #include <nn/util.h>
+#include <types.h>
 template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-struct Unk_Vector { float32x4_t value; };
+struct Unk_Vector {
+    float32x4_t value;
+};
 struct Unk_efb240_Self_100_58_60 {
     virtual u64 vf0();
 };
@@ -121,7 +123,8 @@ void Unk_efb240(void* a0) {
         __atomic_fetch_add(&p6->field_54, 1, __ATOMIC_ACQ_REL);
     }
     Unk_efb240_Self_160* p7 = self->field_160;
-    reinterpret_cast<Unk_Vector&>(Unk_Get(p5->field_1a8->field_a0)->field_f0) = reinterpret_cast<Unk_Vector&>(*Unk_ef0470(*p7->field_60, p7->field_1f8->field_58));
+    reinterpret_cast<Unk_Vector&>(Unk_Get(p5->field_1a8->field_a0)->field_f0) =
+        reinterpret_cast<Unk_Vector&>(*Unk_ef0470(*p7->field_60, p7->field_1f8->field_58));
     if (p5 != nullptr) {
         Unk_efb240_Self_100_58* p8 = p5->field_58;
         if (__atomic_fetch_sub(&p8->field_54, 1, __ATOMIC_ACQ_REL) == 1) {
@@ -137,7 +140,8 @@ void Unk_efb240(void* a0) {
         }
         __atomic_fetch_add(&p10->field_54, 1, __ATOMIC_ACQ_REL);
     }
-    p9->field_1a8->field_110 = Unk_972c70(0.0f, nn::util::detail::FloatPi / nn::util::detail::FloatDegree180 * -5.0f, 0.0f);
+    p9->field_1a8->field_110 = Unk_972c70(
+        0.0f, nn::util::detail::FloatPi / nn::util::detail::FloatDegree180 * -5.0f, 0.0f);
     Unk_efb240_Self_100_58* p11 = p9->field_58;
     if (p9 != nullptr) {
         if (1 == __atomic_fetch_sub(&p11->field_54, 1, __ATOMIC_ACQ_REL)) {

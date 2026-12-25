@@ -1,6 +1,6 @@
 // Scope: common
-#include <types.h>
 #include <arm_neon.h>
+#include <types.h>
 struct Unk_b4c060;
 struct Unk_13c3860_Local68_0;
 struct Unk_13c3860_Local68 {
@@ -179,7 +179,8 @@ u64 Unk_13c3860(void* a0, void* a1) {
                         reinterpret_cast<Unk_13c3860_Local68_0_48*>(&p7->field_48)->vf3();
                         l5 = nullptr;
                     }
-                    Unk_13c3860_Self_84* p10 = *reinterpret_cast<Unk_13c3860_Self_84**>(reinterpret_cast<u8*>(self) + 0x84);
+                    Unk_13c3860_Self_84* p10 = *reinterpret_cast<Unk_13c3860_Self_84**>(
+                        reinterpret_cast<u8*>(self) + 0x84);
                     if (p10->field_284 == 1) {
                         l6.field_0 = reinterpret_cast<Unk_13c3860_Localb0_0*>(0x4c1d933cee18a4ea);
                         l6.field_8 = "LookAtWait";
