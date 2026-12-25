@@ -201,3 +201,56 @@ void Unk_fdda60(void* a0) {
     }
     self->field_98 = nullptr;
 }
+
+struct Unk_fe1ad0_Page {
+    u64 _0[0x10];
+    u64 field_80;
+    u32 field_88;
+    s32 field_8c;
+    bool field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_fe1ad0_Page, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_fe1ad0_Page, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_fe1ad0_Page, field_90, 0x90);
+struct Unk_fd80b0;
+struct Unk_fffca0;
+u64 Unk_fd80b0_getField78(const Unk_fd80b0*);
+void Unk_fffca0_set(Unk_fffca0*);
+void Unk_fe1cb0(void*);
+inline void* Unk_PageOf(Unk_fdda60_Self_68* object) {
+    if (object != nullptr) {
+        Unk_fdda60_Self_68_60* base = object->field_60;
+        if (base != nullptr && Unk_IsKind(base->vf0(), Unk_2404b58::Unk_GetType()))
+            return reinterpret_cast<void*>(reinterpret_cast<u64>(base) - 0x50);
+    }
+    return nullptr;
+}
+
+// 0x7100fe1ad0
+void Unk_fe1ad0(void* a0) {
+    Unk_fdda60_Self* self = static_cast<Unk_fdda60_Self*>(a0);
+    Unk_Titled<Unk_d0c0_String>(self->field_70, "DeterminePlayerPosMulti");
+    self->field_98 = Unk_PageOf(self->field_68);
+    self->field_88 = Unk_fd7fd0_getRef(static_cast<const Unk_fd7eb0*>(self->field_98));
+    self->field_90 = Unk_fd7fb0_getRef(static_cast<const Unk_fd7eb0*>(self->field_98));
+    if (Unk_24067f8* target = Unk_60cb50<Unk_24067f8>(self->field_88)) {
+        Unk_Send(target, Unk_Make(self));
+    }
+    Unk_fe1ad0_Page* page = static_cast<Unk_fe1ad0_Page*>(self->field_98);
+    u64 name = page->field_80;
+    u8 chosen = page->field_88;
+    bool changed = page->field_90;
+    page->field_80 = 0;
+    page->field_88 = 0;
+    page->field_8c = -1;
+    if (changed) {
+        page->field_90 = false;
+    }
+    self->field_80 =
+        name == Unk_fd80b0_getField78(reinterpret_cast<const Unk_fd80b0*>(page)) ? chosen : 0;
+    Unk_24067f8* target = Unk_60cb50<Unk_24067f8>(self->field_88);
+    if (target != nullptr && self->field_80 == 0) {
+        Unk_fffca0_set(reinterpret_cast<Unk_fffca0*>(target));
+        Unk_fe1cb0(self);
+    }
+}
