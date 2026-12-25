@@ -135,27 +135,7 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_680840_Self_0_m30_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-struct Unk_680840_Self_0_m10_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
 struct Unk_680840_Self_0;
-struct Unk_680840_Self {
-    Unk_680840_Self_0* field_0;
-    Unk_680840_Self_0* field_8;
-    Unk_680840_Self_0* field_10;
-    Unk_680840_Self_0* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_680840_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_680840_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_680840_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_680840_Self, field_18, 0x18);
 struct Unk_680840_Self_0_m30;
 struct Unk_680840_Self_0_m10;
 struct Unk_680840_Self_0 {
@@ -945,77 +925,6 @@ f32 Unk_680790(void* a0, void* a1) {
         return v2;
     }
     return -1.0f;
-}
-
-// 0x7100680840
-void Unk_680840(void* a0, void* a1) {
-    Unk_680840_Self* self = static_cast<Unk_680840_Self*>(a0);
-    Unk_680840_Self* p1_ = static_cast<Unk_680840_Self*>(a1);
-    Unk_680840_Self_0* p0 = self->field_0;
-    Unk_680840_Self_0* p1 = self->field_8;
-    if (p1 != p0) {
-        Unk_680840_Self_0* p2 = p1;
-        do {
-            Unk_680840_Self_0* p3 = p1_->field_8;
-            u32 v0 = Unk_2771620;
-            Unk_680840_Self_0* p4 = self->field_18;
-            Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{v0});
-            u64 v1 = r0->field_80;
-            Unk_680840_Self_0* p5 =
-                reinterpret_cast<Unk_680840_Self_0*>(reinterpret_cast<u8*>(p2) - 0x50);
-            if (v1 >= 0x10) {
-                abort();
-            }
-            reinterpret_cast<u64*>(r0)[v1] = reinterpret_cast<u64>(p4);
-            u64 v2 = r0->field_80;
-            r0->field_80 = v2 + 1;
-            u64 v3 = p5->field_0;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x50) = v3;
-            u64 v4 = p5->field_8;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x48) = v4;
-            u64 v5 = p5->field_10;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x40) = v5;
-            u64 v6 = p5->field_18;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x38) = v6;
-            Unk_680840_Self_0_m30* p6 = p5->field_20;
-            *reinterpret_cast<Unk_680840_Self_0_m30**>(reinterpret_cast<u8*>(p3) - 0x30) = p6;
-            if (p6 != nullptr) {
-                reinterpret_cast<Unk_680840_Self_0_m30_48*>(&p6->field_48)->vf2();
-            }
-            u64 v7 = p5->field_28;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x28) = v7;
-            u64 v8 = p5->field_30;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x20) = v8;
-            u64 v9 = p5->field_38;
-            *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p3) - 0x18) = v9;
-            Unk_680840_Self_0_m10* p7 = p5->field_40;
-            *reinterpret_cast<Unk_680840_Self_0_m10**>(reinterpret_cast<u8*>(p3) - 0x10) = p7;
-            if (p7 != nullptr) {
-                reinterpret_cast<Unk_680840_Self_0_m10_48*>(&p7->field_48)->vf2();
-            }
-            u32 v10 = p5->field_48;
-            *reinterpret_cast<u32*>(reinterpret_cast<u8*>(p3) - 0x8) = v10;
-            u64 v11 = r0->field_80;
-            r0->field_80 = v11 - 1;
-            Unk_680840_Self_0* p8 = p1_->field_8;
-            p1_->field_8 = reinterpret_cast<Unk_680840_Self_0*>(reinterpret_cast<u8*>(p8) - 0x50);
-            p2 = p5;
-        } while (p0 != p2);
-    }
-    Unk_680840_Self_0* p9 = self->field_0;
-    Unk_680840_Self_0* p10 = p1_->field_8;
-    self->field_0 = p10;
-    p1_->field_8 = p9;
-    Unk_680840_Self_0* p11 = self->field_8;
-    self->field_8 = p1_->field_10;
-    p1_->field_10 = p11;
-    Unk_680840_Self_0* p12 = p1_->field_10;
-    Unk_680840_Self_0* p13 = self->field_10;
-    Unk_680840_Self_0* p14 = p1_->field_18;
-    self->field_10 = p14;
-    p1_->field_18 = p13;
-    Unk_680840_Self_0* p15 = p1_->field_8;
-    p1_->field_0 = p15;
 }
 
 // 0x7100681060

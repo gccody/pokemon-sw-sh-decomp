@@ -878,7 +878,9 @@ extern u8 Unk_1aaa02b __attribute__((visibility("hidden")));
 void Unk_5cf8d0(nn::os::LightEventType*);
 void* Unk_68ca30(void*, void*, void*, void*);
 void Unk_5e2bc0(Unk_239a418*, void*);
-void Unk_690740(void*);
+struct Unk_6903b0_Refs {
+    ~Unk_6903b0_Refs();
+};
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -1121,7 +1123,8 @@ Unk_23a1be8::~Unk_23a1be8() {
             Unk_68ffb0_Self_70* p4 = p3;
             Unk_68ffb0_Self_70* p5 = p3;
             do {
-                Unk_690740(reinterpret_cast<u8*>(p4) - 0x58);
+                reinterpret_cast<Unk_6903b0_Refs*>(reinterpret_cast<u8*>(p4) - 0x58)
+                    ->~Unk_6903b0_Refs();
                 Unk_68ffb0_Self_70_m60* p6 =
                     *reinterpret_cast<Unk_68ffb0_Self_70_m60**>(reinterpret_cast<u8*>(p5) - 0x60);
                 if (p6 != nullptr) {

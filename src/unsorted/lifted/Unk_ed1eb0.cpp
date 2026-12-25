@@ -9,6 +9,7 @@ struct Unk_17876c0_Info;
 struct Unk_1787d90_CommandBuffer;
 struct Unk_17887f0_Region;
 struct Unk_17887f0_Texture;
+struct Unk_5f8bc0_Self;
 template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
@@ -67,8 +68,8 @@ struct Unk_ed1eb0_Self_60 {
 PKMN_OFFSET_ASSERT(Unk_ed1eb0_Self_60, field_58, 0x58);
 bool Unk_691f10(void*, u32);
 void Unk_17876c0(Unk_17876c0_Info*);
-s32 Unk_5f8bc0(void*);
-s32 Unk_5f8c40(void*);
+s32 Unk_5f8bc0(const Unk_5f8bc0_Self*);
+s32 Unk_5f8c40(const Unk_5f8bc0_Self*);
 void Unk_17876b0_set(Unk_17876b0*);
 void* Unk_5f3260(u64);
 void Unk_1788d40(Unk_1787d90_CommandBuffer*,
@@ -95,8 +96,8 @@ void Unk_ed1eb0(void* a0) {
         memset(&l0, 0, 0x24);
         void* p3 = &l0.field_18;
         Unk_17876c0(reinterpret_cast<Unk_17876c0_Info*>(&l0));
-        l0.field_c = Unk_5f8bc0(p2);
-        l0.field_10 = Unk_5f8c40(p2);
+        l0.field_c = Unk_5f8bc0(static_cast<const Unk_5f8bc0_Self*>(p2));
+        l0.field_10 = Unk_5f8c40(static_cast<const Unk_5f8bc0_Self*>(p2));
         Unk_17876b0_set(static_cast<Unk_17876b0*>(p3));
         l0.field_18 = 0;
         l0.field_1c = 0;
@@ -105,16 +106,16 @@ void Unk_ed1eb0(void* a0) {
         memset(&l1, 0, 0x24);
         Unk_17876c0(reinterpret_cast<Unk_17876c0_Info*>(&l1));
         u8 v1 = self->field_270;
-        s32 r0 = Unk_5f8bc0(p4);
+        s32 r0 = Unk_5f8bc0(static_cast<const Unk_5f8bc0_Self*>(p4));
         u32 v3;
         if (v0 != 1.0f && v1 != 0) {
             f32 v2 = v0 * static_cast<f32>(r0);
-            s32 r1 = Unk_5f8c40(p4);
+            s32 r1 = Unk_5f8c40(static_cast<const Unk_5f8bc0_Self*>(p4));
             l1.field_c = static_cast<s32>(__builtin_floorf(v2));
             v3 = static_cast<s32>(__builtin_floorf(v0 * static_cast<f32>(r1)));
         } else {
             l1.field_c = r0;
-            v3 = Unk_5f8c40(p4);
+            v3 = Unk_5f8c40(static_cast<const Unk_5f8bc0_Self*>(p4));
         }
         l1.field_10 = v3;
         Unk_17876b0_set(reinterpret_cast<Unk_17876b0*>(&l1.field_18));

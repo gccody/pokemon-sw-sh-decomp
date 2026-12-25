@@ -305,41 +305,6 @@ struct Unk_60ed20_Self_b8_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_60ed20_Self_b8_0, field_48, 0x48);
 struct Unk_60fa90_Self_20;
-struct Unk_60fa90_Self {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    Unk_60fa90_Self_20* field_20;
-    u64 field_28;
-    u64 field_30;
-    u32 field_38;
-    u32 field_3c;
-};
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Self, field_3c, 0x3c);
-struct Unk_60fa90_Self_20_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_60fa90_Self_20* vf2();
-};
-struct Unk_60fa90_Arg1 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    Unk_60fa90_Self_20* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_60fa90_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_60fa90_Arg1, field_18, 0x18);
 struct Unk_60fa90_Self_20 {
     u8 _0[0x48];
     u64 field_48;
@@ -875,30 +840,6 @@ void Unk_60ed20(void* a0) {
         } while (p5 != p6);
     }
     Unk_5f71c0(self);
-}
-
-// 0x710060fa90
-Unk_60fa90_Self_20* Unk_60fa90(void* a0, void* a1, u32 a2, u32 a3) {
-    Unk_60fa90_Self* self = static_cast<Unk_60fa90_Self*>(a0);
-    Unk_60fa90_Arg1* p1_ = static_cast<Unk_60fa90_Arg1*>(a1);
-    self->field_0 = 0;
-    self->field_8 = p1_->field_0;
-    self->field_10 = p1_->field_8;
-    self->field_18 = p1_->field_10;
-    Unk_60fa90_Self_20* p0 = p1_->field_18;
-    self->field_20 = p0;
-    Unk_60fa90_Self_20* p1;
-    if (p0 != nullptr) {
-        Unk_60fa90_Self_20* r0 = reinterpret_cast<Unk_60fa90_Self_20_48*>(&p0->field_48)->vf2();
-        p1 = r0;
-    } else {
-        p1 = p0;
-    }
-    self->field_28 = static_cast<u64>(-1);
-    self->field_30 = static_cast<u64>(-1);
-    self->field_38 = a2;
-    self->field_3c = a3;
-    return p1;
 }
 
 // 0x710060fb00
