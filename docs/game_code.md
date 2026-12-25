@@ -5308,6 +5308,10 @@ References and what's made to be held by one:
   `Unk_Assign(slot, Ref<X>(...))`. A result's slot that's dropped without being cleared
   gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`. A member that's tested before it's counted is asked
   through its reference first and copied after that: `const Ref<X>& w0 = ...; if (w0.Get() == nullptr) return; Ref<X> p0(w0);`.
+- **Values between two bounds by reference** (`tools/lift/bounded.py`, off with `{"bounded": False}`). A value and two
+  constants stored on the stack, two `csel`s of their addresses and a load are `Unk_Bounded(value, low, high)`, which
+  takes and returns `const T&`; written in place, clang picks among the values instead. Assigned back to the value, the result
+  is loaded as an integer where it's only stored; read more than once, it's a `const f32&`.
 - **Numbers compared with a hash** (off with `{"numbered": False}`). What's compared with a constant above 2^40 is a `u64`,
   even where a `void*` parameter takes it. clang takes two pointers to be different more often than not, so with
   pointers the block for the equal case moves to the function's end.

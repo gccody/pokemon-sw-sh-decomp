@@ -19,6 +19,7 @@ from lift.equals import equals
 from lift.fors import dos, fors, ranges
 from lift.handles import rejoined
 from lift.oneexit import oneexit
+from lift.bounded import bounded
 from lift.locks import alive
 from lift.owned import owned
 from lift.fulls import fulls
@@ -10062,3 +10063,27 @@ BOUNDS = """void Unk_1(Unk_1_Self* self, f32 a1) {
     self->field_8 = v0;
 }
 """
+
+
+def test_value_between_bounds_by_reference():
+    # stored back where it was: clang loads the word, `ldr w8, [x8]; str w8, [x0, #8]`
+    func, decls = bounded(BOUNDS)
+    assert func == """void Unk_1(Unk_1_Self* self, f32 a1) {
+    a1 = Unk_Bounded(a1, 0.0f, 1.0f);
+    self->field_8 = a1;
+}
+"""
+    assert list(decls) == ["Unk_Bounded"]
+    # the upper bound first
+    func, decls = bounded(BOUNDS.replace("a1 < 0.0f ? &l2 : a1 > 1.0f ? &l1", "a1 > 1.0f ? &l1 : a1 < 0.0f ? &l2"))
+    assert "a1 = Unk_BoundedAbove(a1, 0.0f, 1.0f);" in func and list(decls) == ["Unk_BoundedAbove"]
+
+
+def test_bounded_value_read_twice_is_a_reference():
+    func, _ = bounded(BOUNDS.replace("l0 = v0;", "self->field_c = v0;"))
+    assert "const f32& v0 = Unk_Bounded(a1, 0.0f, 1.0f);" in func
+
+
+def test_choice_of_something_else_than_its_bounds():
+    text = BOUNDS.replace("l1 = 1.0f", "l1 = 2.0f")
+    assert bounded(text) == (text, {})
