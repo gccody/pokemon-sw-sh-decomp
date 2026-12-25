@@ -1564,6 +1564,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         if v.op == "const":
             if signed is False and e[0].startswith("-"):
                 return self.const(v.imm, w, UT[w])
+            if signed is True and t in UT.values() and v.imm >> 8 * w - 1 & 1:
+                return self.cast(e, ST[w])
             return e
         if signed is True and t in ("u32", "u64"):
             return self.cast(e, ST[SIZE[t]])
