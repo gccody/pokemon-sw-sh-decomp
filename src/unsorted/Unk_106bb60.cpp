@@ -1,5 +1,10 @@
 // Scope: common
 #include <types.h>
+
+#include <algorithm>
+
+#include "unsorted/Unk_10783c0.h"
+
 template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
@@ -17,7 +22,6 @@ PKMN_OFFSET_ASSERT(Unk_106bc90_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_106bc90_Self, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_106bc90_Self, field_b0, 0xb0);
 void Unk_106e050(void*, u64);
-bool Unk_106dfe0(void*, void*);
 void Unk_106c100(void*, void*);
 template <class T>
 struct Unk_It {
@@ -48,21 +52,21 @@ struct Unk_V {
     u64 n;
     Unk_It<T> Begin() { return Unk_It<T>(b); }
     Unk_It<T> End() { return Unk_It<T>(b + n); }
+    // Takes one out: the ones after it move up.
+    void Erase(T* at) {
+        std::move(at + 1, b + n, at);
+        --n;
+    }
 };
 
-struct Unk_106bc90_R {
-    u8 _0[0x28];
-};
-inline bool operator==(const Unk_106bc90_R& a, const Unk_106bc90_R& b) {
-    return Unk_106dfe0(const_cast<Unk_106bc90_R*>(&b), const_cast<Unk_106bc90_R*>(&a));
-}
 // 0x710106bc90
 void Unk_106bc90(void* a0, void* a1) {
     Unk_106bc90_Self* self = static_cast<Unk_106bc90_Self*>(a0);
     Unk_106e050(const_cast<char*>("add created record"), reinterpret_cast<u64>(a1));
-    Unk_V<Unk_106bc90_R>& v = *reinterpret_cast<Unk_V<Unk_106bc90_R>*>(&self->field_a0);
-    const Unk_106bc90_R& r = *static_cast<Unk_106bc90_R*>(a1);
-    auto it = Unk_FindIf(v.Begin(), v.End(), [&](const Unk_106bc90_R& x) { return x == r; });
+    Unk_V<Unk_106dcb0_Return>& v = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_a0);
+    const Unk_106dcb0_Return& r = *static_cast<Unk_106dcb0_Return*>(a1);
+    auto it = Unk_FindIf(v.Begin(), v.End(),
+                         [&](const Unk_106dcb0_Return& x) { return Unk_106dfe0(r, x); });
     if (it != v.End()) {
         return;
     }
@@ -87,10 +91,11 @@ PKMN_OFFSET_ASSERT(Unk_106bf40_Self, field_170, 0x170);
 // 0x710106bf40
 void Unk_106bf40(void* a0, void* a1) {
     Unk_106bf40_Self* self = static_cast<Unk_106bf40_Self*>(a0);
+    const Unk_106dcb0_Return& key = *static_cast<const Unk_106dcb0_Return*>(a1);
     Unk_106e050(const_cast<char*>("add online record"), reinterpret_cast<u64>(a1));
-    Unk_V<Unk_106bc90_R>& v = *reinterpret_cast<Unk_V<Unk_106bc90_R>*>(&self->field_160);
-    auto it =
-        Unk_FindIf(v.Begin(), v.End(), [a1](Unk_106bc90_R& x) { return Unk_106dfe0(a1, &x); });
+    Unk_V<Unk_106dcb0_Return>& v = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_160);
+    auto it = Unk_FindIf(v.Begin(), v.End(),
+                         [&key](const Unk_106dcb0_Return& x) { return Unk_106dfe0(key, x); });
     if (it != v.End()) {
         return;
     }
@@ -115,10 +120,11 @@ PKMN_OFFSET_ASSERT(Unk_106c010_Self, field_1d0, 0x1d0);
 // 0x710106c010
 void Unk_106c010(void* a0, void* a1) {
     Unk_106c010_Self* self = static_cast<Unk_106c010_Self*>(a0);
+    const Unk_106dcb0_Return& key = *static_cast<const Unk_106dcb0_Return*>(a1);
     Unk_106e050(const_cast<char*>("add offline record"), reinterpret_cast<u64>(a1));
-    Unk_V<Unk_106bc90_R>& v = *reinterpret_cast<Unk_V<Unk_106bc90_R>*>(&self->field_1c0);
-    auto it =
-        Unk_FindIf(v.Begin(), v.End(), [a1](Unk_106bc90_R& x) { return Unk_106dfe0(a1, &x); });
+    Unk_V<Unk_106dcb0_Return>& v = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_1c0);
+    auto it = Unk_FindIf(v.Begin(), v.End(),
+                         [&key](const Unk_106dcb0_Return& x) { return Unk_106dfe0(key, x); });
     if (it != v.End()) {
         return;
     }
@@ -136,6 +142,11 @@ struct Unk_106bb60_Self {
     u8 _58[0x48];
     void* field_a0;
     u64 field_a8;
+    u8 _b0[0x10];
+    u8 field_c0[0x40];
+    void* field_100;
+    u64 field_108;
+    u64 field_110;
 };
 
 PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_40, 0x40);
@@ -143,19 +154,23 @@ PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_100, 0x100);
+PKMN_OFFSET_ASSERT(Unk_106bb60_Self, field_110, 0x110);
 // 0x710106bb60
 void Unk_106bb60(void* a0, void* a1) {
     Unk_106bb60_Self* self = static_cast<Unk_106bb60_Self*>(a0);
-    Unk_V<Unk_106bc90_R>& v = *reinterpret_cast<Unk_V<Unk_106bc90_R>*>(&self->field_a0);
-    auto it =
-        Unk_FindIf(v.Begin(), v.End(), [a1](Unk_106bc90_R& x) { return Unk_106dfe0(a1, &x); });
+    const Unk_106dcb0_Return& key = *static_cast<const Unk_106dcb0_Return*>(a1);
+    Unk_V<Unk_106dcb0_Return>& v = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_a0);
+    auto it = Unk_FindIf(v.Begin(), v.End(),
+                         [&key](const Unk_106dcb0_Return& x) { return Unk_106dfe0(key, x); });
     if (it != v.End()) {
         return;
     }
     Unk_106e050(const_cast<char*>("add updated record"), reinterpret_cast<u64>(a1));
-    Unk_V<Unk_106bc90_R>& v2 = *reinterpret_cast<Unk_V<Unk_106bc90_R>*>(&self->field_40);
-    auto it2 =
-        Unk_FindIf(v2.Begin(), v2.End(), [a1](Unk_106bc90_R& x) { return Unk_106dfe0(a1, &x); });
+    Unk_V<Unk_106dcb0_Return>& v2 = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_40);
+    auto it2 = Unk_FindIf(v2.Begin(), v2.End(),
+                          [&key](const Unk_106dcb0_Return& x) { return Unk_106dfe0(key, x); });
     if (it2 != v2.End()) {
         return;
     }
@@ -163,4 +178,28 @@ void Unk_106bb60(void* a0, void* a1) {
         return;
     }
     Unk_106c100(self, a1);
+}
+
+template <class T>
+inline void Unk_106bd60_Remove(Unk_V<T>& v, const T& value) {
+    T* it = std::find(v.b, v.b + v.n, value);
+    if (it != v.b + v.n)
+        v.Erase(it);
+}
+
+// 0x710106bd60
+void Unk_106bd60(void* a0, void* a1) {
+    Unk_106bb60_Self* self = static_cast<Unk_106bb60_Self*>(a0);
+    const Unk_106dcb0_Return& key = *static_cast<const Unk_106dcb0_Return*>(a1);
+    Unk_106bd60_Remove(*reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_40), key);
+    Unk_106bd60_Remove(*reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_a0), key);
+    Unk_106e050(const_cast<char*>("add deleted record"), reinterpret_cast<u64>(a1));
+    Unk_V<Unk_106dcb0_Return>& v = *reinterpret_cast<Unk_V<Unk_106dcb0_Return>*>(&self->field_100);
+    auto it = Unk_FindIf(v.Begin(), v.End(),
+                         [&key](const Unk_106dcb0_Return& x) { return Unk_106dfe0(key, x); });
+    if (it != v.End())
+        return;
+    if (v.n >= self->field_110)
+        return;
+    Unk_106c100(self->field_c0, a1);
 }

@@ -224,6 +224,7 @@ public:
         return &type;
     }
 
+    using Unk_23f43c8::Unk_23f43c8;
     ~Unk_23fda38() override;
     const Unk_239a418_Type* vf_type() override;
     virtual void vf11();
@@ -238,16 +239,24 @@ public:
 
     Unk_239a418_Ref<Unk_239a418> field_98;
     Unk_239a418_Ref<Unk_239a418> field_a0;
-    u8 _a8[0x2c];
-    u32 field_d4;
-    u8 field_d8;
-    u8 _d9[0x7];
-    u32 field_e0;
+    u32 field_a8 = 0;
+    u64 field_b0 = 0;
+    u64 field_b8 = 0;
+    u64 field_c0 = 0;
+    u64 field_c8 = 0;
+    u32 field_d0 = 0;
+    u32 field_d4 = 0;
+    u8 field_d8 = 0;
+    u32 field_dc = 0;
+    u32 field_e0 = 0;
     Unk_239a418_Ref<Unk_23fda38_e8> field_e8;
     Unk_239a418_Ref<Unk_239a418> field_f0;
-    u8 field_f8;
+    u8 field_f8 = 0;
+    u32 field_fc = 0;
     Unk_239a418_Ref<Unk_239a418> field_100;
-    u64 field_108;
+    u8 field_108 = 0;
+    u8 field_109 = 0;
+    u8 field_10a = 0;
     Unk_239a418_Ref<Unk_239a418> field_110;
 };
 static_assert(sizeof(Unk_23fda38) == 0x118, "Unk_23fda38");

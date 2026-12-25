@@ -114,9 +114,9 @@ bool Unk_106de30(void* a0) {
 }
 
 // 0x710106dfe0
-bool Unk_106dfe0(void* a0, void* a1) {
-    Unk_106dfe0_Self* self = static_cast<Unk_106dfe0_Self*>(a0);
-    Unk_106dfe0_Arg1* p1_ = static_cast<Unk_106dfe0_Arg1*>(a1);
+bool Unk_106dfe0(const Unk_106dcb0_Return& a0, const Unk_106dcb0_Return& a1) {
+    const Unk_106dfe0_Self* self = reinterpret_cast<const Unk_106dfe0_Self*>(&a0);
+    const Unk_106dfe0_Arg1* p1_ = reinterpret_cast<const Unk_106dfe0_Arg1*>(&a1);
     if (memcmp(reinterpret_cast<const void*>(self), reinterpret_cast<const void*>(p1_), 0x10) !=
         0) {
         return false;

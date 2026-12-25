@@ -2,6 +2,7 @@
 #include <types.h>
 struct Unk_239a418_Allocator;
 struct Unk_23fd850;
+class Unk_23fda38;
 struct Unk_23fe370;
 struct Unk_23fe440;
 struct Unk_23fe540;
@@ -60,7 +61,6 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
-    void* Unk_f411d0(void*, void*, void*);
     void* Unk_f41350(void*, void*, void*);
     void* Unk_f41730(void*, void*, void*);
 };
@@ -102,21 +102,6 @@ inline Unk_239a418_Ref<T> Unk_e7c160_New(void* self) {
 template <typename T>
 inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_Next(void* self) {
     return Unk_e7c160_New<T>(self);
-}
-inline Unk_239a418_Ref<void> Unk_f411d0_Make(void* allocator,
-                                             Unk_239a418_Ref<Unk_239a418> a,
-                                             Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<void>(static_cast<void*>(Unk_New().Unk_f411d0(allocator, &a, &b)));
-}
-inline Unk_239a418_Ref<void> Unk_f411d0_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<void> made = Unk_f411d0_Make(allocator, self->vf2(), Unk_e7c160_New_Get(self));
-    return static_cast<Unk_239a418_Ref<void>&&>(made);
-}
-inline Unk_239a418_Ref<void> Unk_f411d0_New(void* self) {
-    return Unk_f411d0_From(Unk_e7c160(self), static_cast<Unk_e7c160_New_Self*>(self));
-}
-inline Unk_239a418_Ref<Unk_239a418> Unk_f411d0_Next(void* self) {
-    return Unk_f411d0_New(self);
 }
 inline Unk_239a418_Ref<void> Unk_f41350_Make(void* allocator,
                                              Unk_239a418_Ref<Unk_239a418> a,
@@ -261,7 +246,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_f3e690(void* a0) {
         case 11:
             return Unk_e7c160_Next<Unk_23fd850>(self);
         case 4:
-            return Unk_f411d0_Next(self);
+            return Unk_e7c160_Next<Unk_23fda38>(self);
     }
     return Unk_239a418_Ref<Unk_239a418>();
 }
