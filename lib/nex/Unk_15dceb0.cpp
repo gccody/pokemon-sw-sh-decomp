@@ -1,11 +1,18 @@
 // Scope: common
-#include <types.h>
-#include <new>
 #include <nn/nex/RootObject.h>
 #include <types.h>
+#include <new>
 struct Unk_1618410;
-namespace nn { namespace nex { struct InetAddress; } }
-namespace nn { namespace nex { struct StepSequenceJob; } }
+namespace nn {
+namespace nex {
+struct InetAddress;
+}
+}  // namespace nn
+namespace nn {
+namespace nex {
+struct StepSequenceJob;
+}
+}  // namespace nn
 struct Unk_15dceb0_Self_c0_8;
 struct Unk_15dceb0_Self_c0 {
     virtual void vf0();
@@ -40,7 +47,8 @@ PKMN_OFFSET_ASSERT(Unk_15dceb0_Self_c0, field_8, 0x8);
 struct Unk_15dceb0_Self_318;
 struct nn::nex::StepSequenceJob {
     struct Step : nn::nex::RootObject {
-        Step(void (*function)(void*), const char* name) : m_function(reinterpret_cast<u64>(function)), field_10(0), m_name(name) {}
+        Step(void (*function)(void*), const char* name)
+            : m_function(reinterpret_cast<u64>(function)), field_10(0), m_name(name) {}
         template <class T>
         Step(void (T::*function)(), const char* name) : m_name(name) {
             *reinterpret_cast<void (T::**)()>(&m_function) = function;
@@ -152,9 +160,11 @@ inline T* Unk_GetInstance() {
                 u8** begin;
                 u8** end;
             };
-            Threads* threads = *reinterpret_cast<Threads**>(reinterpret_cast<u8*>(&Unk_27f3770) + 0xa0);
+            Threads* threads =
+                *reinterpret_cast<Threads**>(reinterpret_cast<u8*>(&Unk_27f3770) + 0xa0);
             if (index >= static_cast<size_t>(threads->end - threads->begin)) {
-                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 71, 0xe0000003, 0);
+                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 71,
+                            0xe0000003, 0);
                 return nullptr;
             }
             slot = threads->begin[index] + (N - 8);
@@ -173,11 +183,13 @@ void Unk_15dceb0(void* a0) {
     Unk_15dceb0_S0* p1 = Unk_GetInstance<Unk_15dceb0_S0, 0x18>();
     if (p1 != nullptr && p1->field_10 != 0) {
         if (Unk_GetInstance<Unk_15dceb0_S2, 0x18>()->field_10->field_198 != 0) {
-            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15dd0c0, ""));
+            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(
+                nn::nex::StepSequenceJob::Step(&Unk_15dd0c0, ""));
         } else {
             if (static_cast<nn::nex::StepSequenceJob*>(a0)->field_310 != 0) {
                 Unk_15dceb0_Self_318* p2 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_318;
-                nn::nex::InetAddress* p3 = reinterpret_cast<nn::nex::InetAddress*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_280);
+                nn::nex::InetAddress* p3 = reinterpret_cast<nn::nex::InetAddress*>(
+                    static_cast<nn::nex::StepSequenceJob*>(a0)->field_280);
                 if (p2->field_78 == 0) {
                     Unk_15e9b40(p2->field_10);
                 }
@@ -193,10 +205,62 @@ void Unk_15dceb0(void* a0) {
                 p3->Unk_1618170();
                 static_cast<nn::nex::StepSequenceJob*>(a0)->field_310 = 0;
             }
-            static_cast<nn::nex::StepSequenceJob*>(a0)->field_318 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_318->field_8;
-            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15db1b0, ""));
+            static_cast<nn::nex::StepSequenceJob*>(a0)->field_318 =
+                static_cast<nn::nex::StepSequenceJob*>(a0)->field_318->field_8;
+            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(
+                nn::nex::StepSequenceJob::Step(&Unk_15db1b0, ""));
         }
     } else {
-        static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15da450, ""));
+        static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(
+            nn::nex::StepSequenceJob::Step(&Unk_15da450, ""));
     }
+}
+
+struct Unk_15dc8d0_Job {
+    u8 _0[0x44];
+    u32 field_44;
+    u8 _48[0x160];
+    u8 field_1a8[0x14];
+    u32 field_1bc;
+};
+PKMN_OFFSET_ASSERT(Unk_15dc8d0_Job, field_1bc, 0x1bc);
+void Unk_15ce0f0(u64 job, u32 state);
+void Unk_15c9c60(void* self);
+void Unk_15dc9f0(void* self);
+
+// 0x71015dc8d0
+void Unk_15dc8d0(void* a0) {
+    auto* job = static_cast<Unk_15dc8d0_Job*>(a0);
+    auto* self = static_cast<nn::nex::StepSequenceJob*>(a0);
+    void* call = job->field_1a8;
+    if (job->field_1bc == 2) {
+        self->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15dc9f0, ""));
+    } else if (job->field_1bc == 1) {
+        Unk_15ce0f0(reinterpret_cast<u64>(a0), 1);
+        job->field_44 = 100;
+        return;
+    } else {
+        if (self->field_310 != 0) {
+            Unk_15dceb0_Self_318* station = self->field_318;
+            nn::nex::InetAddress* address =
+                reinterpret_cast<nn::nex::InetAddress*>(self->field_280);
+            if (station->field_78 == 0) {
+                Unk_15e9b40(station->field_10);
+            }
+            Unk_1618200(station->field_18, address);
+            station->field_79 = false;
+            Unk_15dceb0_Self_318* current = self->field_318;
+            u16 port = self->field_310;
+            if (current->field_78 == 0) {
+                Unk_15e9b40(current->field_10);
+            }
+            Unk_1618410_call(static_cast<Unk_1618410*>(current->field_18), port);
+            current->field_79 = false;
+            address->Unk_1618170();
+            self->field_310 = 0;
+        }
+        self->field_318 = self->field_318->field_8;
+        self->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15db1b0, ""));
+    }
+    Unk_15c9c60(call);
 }

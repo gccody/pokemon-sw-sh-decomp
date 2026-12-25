@@ -29,6 +29,18 @@ struct Unk_Chain {
         m_count++;
     }
 
+    void PushFront(T* element) {
+        if (m_first != m_end) {
+            Next(element) = m_first;
+            Prev(m_first) = element;
+            m_first = element;
+        } else {
+            m_first = element;
+            m_last = element;
+        }
+        m_count++;
+    }
+
     void Remove(T* element) {
         T* next = Next(element);
         T* prev = Prev(element);
