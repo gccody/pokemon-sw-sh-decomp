@@ -10,6 +10,7 @@
 #include <functional>
 #include <new>
 
+#include <nn/time.h>
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -24,10 +25,29 @@
 // storage takes all 0x1c.
 struct Unk_23d3490_Entry {
     Unk_23d3490_Entry() = default;
+    Unk_23d3490_Entry(u32 kind,
+                      const nn::time::CalendarTime& time,
+                      u32 number,
+                      u32 hour,
+                      u32 minute)
+        : field_0(kind),
+          field_4(time),
+          field_c(number),
+          field_10(hour),
+          field_14(minute),
+          field_18(false) {}
+
+    // Without a time.
+    Unk_23d3490_Entry(u32 kind, u32 number, u32 hour, u32 minute)
+        : field_0(kind),
+          field_4{0, 0, 0, 0, 0, 0},
+          field_c(number),
+          field_10(hour),
+          field_14(minute),
+          field_18(false) {}
 
     u32 field_0;
-    u32 field_4;
-    u32 field_8;
+    nn::time::CalendarTime field_4;
     u32 field_c;
     u32 field_10;
     u32 field_14;
