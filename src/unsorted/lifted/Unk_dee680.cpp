@@ -112,11 +112,15 @@ void Unk_dee920_update() __attribute__((visibility("hidden")));
 void Unk_df20e0_set(const Unk_df20e0*, Unk_df20e0_arg1*) __attribute__((visibility("hidden")));
 void Unk_df20f0_set(const Unk_df20f0*, Unk_df20f0_arg1*) __attribute__((visibility("hidden")));
 u64 Unk_c95250(void*, void*);
-void Unk_df2100(void*, void*) __attribute__((visibility("hidden")));
+void Unk_df2100(Unk_dee870_Owner** const*,
+                sol::basic_table_core<false, sol::basic_reference<false>>* const*)
+    __attribute__((visibility("hidden")));
 void Unk_df21b0_update() __attribute__((visibility("hidden")));
 void Unk_df21c0_set(const Unk_df21c0*, Unk_df21c0_arg1*) __attribute__((visibility("hidden")));
 void Unk_df21d0_set(const Unk_df21d0*, Unk_df21d0_arg1*) __attribute__((visibility("hidden")));
-void Unk_df21e0(void*, void*) __attribute__((visibility("hidden")));
+void Unk_df21e0(Unk_dee870_Owner** const*,
+                sol::basic_table_core<false, sol::basic_reference<false>>* const*)
+    __attribute__((visibility("hidden")));
 void Unk_df2290_update() __attribute__((visibility("hidden")));
 void Unk_df22a0_set(const Unk_df22a0*, Unk_df22a0_arg1*) __attribute__((visibility("hidden")));
 void Unk_df22b0_set(const Unk_df22b0*, Unk_df22b0_arg1*) __attribute__((visibility("hidden")));

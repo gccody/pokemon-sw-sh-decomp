@@ -1557,20 +1557,17 @@ python tools/check.py   # builds both games with the pkmn_library_settings entry
 ### What's left open
 
 - **The registration, `0x7100df22f0` (`Unk_df22f0`, `M`).** Every call it
-  makes matches, but the original creates `fromcpp` through `0x7100df4370`, a
-  separate 208-byte function. That function takes the address of an
-  8-byte object on the caller's stack (which holds the registration's
-  argument, a pointer to an object whose `+8` is a `state_view`, i.e. a
-  `sol::state`), and returns a copy of the new table: the stack frame (`0xd10`
-  against `0xc90` bytes) and the stores that build the argument lists differ.
-  It looks like a lambda that captures the state by reference, but a
-  lambda called once would be inlined. Not found yet.
-- **The callables (`0x7100dee870`, `0x7100df2100`, `0x7100df21e0`).** They
-  differ only in the script function they call (`SLNoy2O`, `SLW05E4` and
-  `SelxSXW` in table `CLwixWp`, obfuscated Haxe names). Each sits with
-  12-byte and 4-byte functions that look like a type-erased callable's
-  (clone, destroy, ...). `Unk_dee870` is written as a plain function only to
-  instantiate the two sol2 functions it calls, and it is `M`.
+  makes matches, and it creates `fromcpp` through `0x7100df4370`: a function
+  that takes an object with a reference to the `sol::state` and returns a
+  copy of the new table (`auto&& table = ...; return table;`). The stack
+  frame (`0xd10` against `0xc90` bytes) and the stores that build the argument
+  lists still differ.
+- **The callables (`0x7100dee870`, `0x7100df2100`, `0x7100df21e0`)** match.
+  They differ only in the script function they call (`SLNoy2O`, `SLW05E4`
+  and `SelxSXW` in table `CLwixWp`, obfuscated Haxe names), straight through
+  sol2's proxy: a `sol::function` in a local gives another stack frame. Each sits
+  with 12-byte and 4-byte functions that look like a type-erased callable's
+  (clone, destroy, ...).
 - **The rest of the TU's own functions** (`0x7100dedfa0`-`0x7100dee830`, the
   class around the loader, and the small functions next to the callables) are
   still `U`. They're plain game code and don't involve sol2 beyond what is
