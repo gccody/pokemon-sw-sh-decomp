@@ -28,11 +28,93 @@ inline void WriteU64(u8* p, u64 value) {
     p[7] = value;
 }
 
+// A time, 0 until it is taken.
+struct Unk_1748260_time {
+    Unk_1748260_time() : field_0(0) {}
+
+    s64 field_0;
+};
+
+// Whether an entry measures (its first byte).
+inline bool Unk_IsMeasuring(const void* entry) {
+    return *static_cast<const bool*>(entry);
+}
+
 }  // namespace
+
+struct Unk_165c600;
+struct Unk_1748e60;
+struct Unk_1748e60_arg1;
+void Unk_165c600_call(Unk_165c600* self);
+s64* Unk_165c6b0();
+void Unk_1748e60_set(Unk_1748e60* self, const Unk_1748e60_arg1* arg1);
 
 namespace nn {
 namespace pia {
 namespace transport {
+
+// 0x7101748260
+void RttProtocol::Unk_1748260(const Message* message) {
+    Data data;
+    Unk_165e060 result = data.vf3(message->field_8 + message->Unk_HeaderSize(), message->field_0);
+    Station* station = Unk_174de50_get(Unk_27fc2d8)->vf15(message->field_48);
+    if (station == nullptr) {
+        return;
+    }
+    const u32 index = station->Unk_Index();
+    if (index == 0xfd) {
+        return;
+    }
+    switch (data.field_8) {
+    case 0: {
+        Data answer;
+        answer.field_8 = 1;
+        answer.field_c = 0;
+        answer.field_10 = data.field_10;
+        Unk_1748690(index, &answer);
+        break;
+    }
+    case 1: {
+        const s64 sent = data.field_10;
+        Unk_1748260_time now;
+        Unk_165c600_call(reinterpret_cast<Unk_165c600*>(&now));
+        const s64 time = (now.field_0 - sent) / *Unk_165c6b0();
+        if (index < Unk_Count()) {
+            field_58[index].Unk_1748e80(time);
+        }
+        break;
+    }
+    }
+}
+
+// 0x71017483b0
+void RttProtocol::Unk_17483b0(u8 index) {
+    if (index >= static_cast<u8>(field_60)) {
+        return;
+    }
+    field_58[index].Unk_1748d60();
+    Unk_165e060 result = Unk_1748160(index);
+    if (result.m_Value != 0) {
+        return;
+    }
+    if (field_62) {
+        for (u32 i = 0; i < field_60; ++i) {
+            Unk_1748e60* entry = reinterpret_cast<Unk_1748e60*>(&field_58[i]);
+            if (Unk_IsMeasuring(entry)) {
+                Unk_1748e60_set(entry, reinterpret_cast<const Unk_1748e60_arg1*>(Unk_27fc2d8));
+            }
+        }
+    } else {
+        Unk_1748e60_set(reinterpret_cast<Unk_1748e60*>(&field_58[index]), reinterpret_cast<const Unk_1748e60_arg1*>(Unk_27fc2d8));
+    }
+}
+
+// 0x7101748490
+void RttProtocol::Unk_1748490(u8 index) {
+    if (index < static_cast<u8>(field_60)) {
+        field_58[index].Unk_1748da0();
+    }
+}
 
 // 0x71017484c0
 Unk_165e060 RttProtocol::vf10(const Unk_173d270_arg1* event) {
@@ -49,7 +131,7 @@ Unk_165e060 RttProtocol::vf10(const Unk_173d270_arg1* event) {
         Unk_17483b0(station->field_38);
         break;
     case 1:
-        if (station->field_38 < field_60) {
+        if (station->field_38 < static_cast<u8>(field_60)) {
             field_58[station->field_38].Unk_1748da0();
         }
         break;
@@ -99,24 +181,16 @@ Unk_165e060 RttProtocol::Unk_1748690(u8 index, const common::ISerializable* data
 }
 
 // 0x7101748810
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 s32 RttProtocol::Unk_1748810(u8 index) {
-    if (field_38 == 0xfd || field_38 == index || index >= field_60) {
+    if (field_38 == 0xfd || field_38 == index || index >= static_cast<u8>(field_60)) {
         return -1;
     }
     return field_58[index].Unk_1748af0();
 }
 
 // 0x7101748850
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 s32 RttProtocol::Unk_1748850(u8 index, u32 count) {
-    if (field_38 == 0xfd || field_38 == index || index >= field_60) {
+    if (field_38 == 0xfd || field_38 == index || index >= static_cast<u8>(field_60)) {
         return -1;
     }
     return field_58[index].Unk_1748c00(count);
@@ -127,13 +201,9 @@ s32 RttProtocol::Unk_1748850(u8 index, u32 count) {
 }  // namespace nn
 
 // 0x71017488a0
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 s32 Unk_17488a0(void* self, u8 index) {
     nn::pia::transport::RttProtocol* rtt = static_cast<nn::pia::transport::RttProtocol*>(self);
-    if (index >= rtt->field_60) {
+    if (index >= static_cast<u8>(rtt->field_60)) {
         return 0;
     }
     return rtt->field_58[index].field_1c.count;
@@ -144,35 +214,23 @@ namespace pia {
 namespace transport {
 
 // 0x71017488d0
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 void RttProtocol::Unk_17488d0(u8 index) {
-    if (index < field_60) {
+    if (index < static_cast<u8>(field_60)) {
         Unk_1748d10_set(reinterpret_cast<Unk_1748d10*>(&field_58[index]));
     }
 }
 
 // 0x7101748900
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 s32 RttProtocol::Unk_1748900(u8 index) {
-    if (index >= field_60) {
+    if (index >= static_cast<u8>(field_60)) {
         return -1;
     }
     return Unk_1748d20_get(reinterpret_cast<const Unk_1748d20*>(&field_58[index]));
 }
 
 // 0x7101748930
-// NON_MATCHING: the original compares a zero-extended copy of the index with
-// the count (and w8, w1, #0xff; cmp w8, w9), which a u64 parameter narrowed
-// to u8 gives; with the u8 parameter its name has, clang folds the extension
-// into the compare (cmp w8, w1, uxtb).
 s32 RttProtocol::Unk_1748930(u8 index) {
-    if (index >= field_60) {
+    if (index >= static_cast<u8>(field_60)) {
         return -1;
     }
     return Unk_1748d40_get(reinterpret_cast<const Unk_1748d40*>(&field_58[index]));
