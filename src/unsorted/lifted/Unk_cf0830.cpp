@@ -387,8 +387,11 @@ struct Unk_cf4cb0_Self {
 PKMN_OFFSET_ASSERT(Unk_cf4cb0_Self, field_78, 0x78);
 struct Unk_cf5170_Return_0;
 struct Unk_cf5210_Self_78;
+class Unk_239a418_Allocator;
+struct Unk_23e51b0;
 struct Unk_New {
-    Unk_cf5170_Return_0* Unk_cfbf50(void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator*, Args&&...);
     Unk_cf5210_Self_78* Unk_cfd140(void*, u64);
 };
 struct Unk_cf5170_Return_0_48 {
@@ -819,7 +822,8 @@ f32 Unk_cf4cb0(void* a0, u64 a1, u32 a2) {
 // 0x7100cf5170
 Unk_cf5170_Return Unk_cf5170(void* a0) {
     Unk_cf5170_Return result;
-    Unk_cf5170_Return_0* r0 = Unk_New().Unk_cfbf50(a0);
+    Unk_cf5170_Return_0* r0 = reinterpret_cast<Unk_cf5170_Return_0*>(
+        Unk_New().Create<Unk_23e51b0>(static_cast<Unk_239a418_Allocator*>(a0)));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_cf5170_Return_0_48*>(&r0->field_48)->vf2();
     }

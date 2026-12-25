@@ -25,24 +25,14 @@ public:
 };
 static_assert(sizeof(Unk_2399590) == 0x290, "Unk_2399590");
 
-// What the constructor takes the node's reference from: its slot 4.
-class Unk_2399708_Arg {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Unk_239a418_Ref<Unk_239a418_Handle> vf4();
-};
-
 // The registry of the nodes (0x7102773640).
 void* Unk_5d42e0_get();
 
 class Unk_2399708 : public Unk_2399590 {
 public:
     explicit Unk_2399708(void* registry);
-    Unk_2399708(Unk_2399708_Arg* arg, bool flag);
-    Unk_2399708(void* registry, Unk_2399708_Arg* arg, bool flag);
+    Unk_2399708(Unk_239a458* arg, bool flag);
+    Unk_2399708(void* registry, Unk_239a458* arg, bool flag);
 
     void vf7(Unk_2399590_Arg* arg) override;
     const Unk_239a418_Type* vf_type() override;
@@ -61,11 +51,10 @@ static_assert(__builtin_offsetof(Unk_2399708, field_29c) == 0x29c, "Unk_2399708:
 Unk_2399708::Unk_2399708(void* registry) : Unk_2399590(registry), field_29c(false) {}
 
 // 0x71005d54c0: on the registry of the nodes.
-Unk_2399708::Unk_2399708(Unk_2399708_Arg* arg, bool flag)
-    : Unk_2399708(Unk_5d42e0_get(), arg, flag) {}
+Unk_2399708::Unk_2399708(Unk_239a458* arg, bool flag) : Unk_2399708(Unk_5d42e0_get(), arg, flag) {}
 
 // 0x71005d5560
-Unk_2399708::Unk_2399708(void* registry, Unk_2399708_Arg* arg, bool flag)
+Unk_2399708::Unk_2399708(void* registry, Unk_239a458* arg, bool flag)
     : Unk_2399590(registry), field_29c(flag) {
-    field_290 = arg->vf4();
+    field_290 = arg->vf2();
 }

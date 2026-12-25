@@ -491,7 +491,6 @@ void Unk_140bca0(void*, void*, bool);
 void Unk_140b690(u64, void*, u32);
 extern void* Unk_24ba100;
 void Unk_be4540(void*);
-void Unk_be8250(void*);
 void Unk_14a8b80(void*, void*);
 void Unk_14a8fd0(void*);
 inline Unk_239a418::~Unk_239a418() {
@@ -708,12 +707,6 @@ void Unk_be44a0(void* a0) {
     p0->field_358 = p1->field_158;
     p0->field_350 = p1->field_150;
     Unk_be4540(p0);
-}
-
-// 0x7100be7e40
-Unk_23d6678::~Unk_23d6678() {
-    Unk_be8250(field_90);
-    Unk_be8250(field_60);
 }
 
 // 0x7100be88f0

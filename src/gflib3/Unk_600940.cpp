@@ -54,7 +54,7 @@ public:
         return &type;
     }
 
-    Unk_239ba98(Unk_2399708_Arg* arg, bool flag);
+    Unk_239ba98(Unk_239a458* arg, bool flag);
 
     const Unk_239a418_Type* vf_type() override;
     void vf8(Unk_2399590_Arg* arg) override;
@@ -62,7 +62,7 @@ public:
 static_assert(sizeof(Unk_239ba98) == 0x2a0, "Unk_239ba98");
 
 // 0x7100600900
-Unk_239ba98::Unk_239ba98(Unk_2399708_Arg* arg, bool flag) : Unk_2399708(arg, flag) {}
+Unk_239ba98::Unk_239ba98(Unk_239a458* arg, bool flag) : Unk_2399708(arg, flag) {}
 
 // 0x7100601210, thunks 0x7100601340 (+0x48) and 0x71006013b0 (+0x50); with
 // the vtable, the D0 0x71006011b0 and the destructor thunks 0x7100601280,

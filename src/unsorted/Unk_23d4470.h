@@ -69,11 +69,25 @@ public:
     virtual void vf7(u64 stream, const Unk_23d4470_Desc& desc);
     virtual u32 vf8();
 
-    u8 _60[0x20];
+    s32 field_60;  // a key into maps of the object its handle locks to
+    u64 field_68;
+    u32 field_70;
+    u32 field_74;
+    s32 field_78;
+    s32 field_7c = 2;
     Unk_239a418_Ref<Unk_239a418> field_80;
     Unk_239a418_Ref<Unk_239a418> field_88;
-    Unk_239a418_Ref<Unk_239a418> field_90;
-    u8 _98[0x28];
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_90;
+    u32 field_98 = 0;
+    u32 field_9c = 0;
+    u32 field_a0 = 0;
+    bool field_a4 = false;
+    s64 field_a8 = -1;
+    s32 field_b0 = -1;
+    bool field_b4 = false;
+    bool field_b5 = false;
+    bool field_b6 = false;
+    bool field_b7 = false;
     Unk_23d4470_Callable field_c0;
     Unk_23d4470_Callable field_140;
     Unk_23d4470_Callable field_1c0;

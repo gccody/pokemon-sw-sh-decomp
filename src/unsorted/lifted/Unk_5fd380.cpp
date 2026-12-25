@@ -11,7 +11,7 @@ struct Unk_1788500_Shader;
 struct Unk_1789330_Pool;
 struct Unk_1789940_Pool;
 struct Unk_2399590;
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_239b2b0_Self;
 struct Unk_23c1b18_Context;
 struct Unk_5d1b50;
@@ -283,7 +283,7 @@ struct Unk_5fd380_Self_98 {
 PKMN_OFFSET_ASSERT(Unk_5fd380_Self_98, field_48, 0x48);
 struct Unk_6039f0_Self_8;
 struct Unk_239ba98 {
-    Unk_239ba98(Unk_2399708_Arg*, bool);
+    Unk_239ba98(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_6039f0_Self_8* field_8;
 };
@@ -316,7 +316,7 @@ struct Unk_6039f0_Self_8 {
     virtual void vf23();
 };
 struct Unk_2399928 {
-    Unk_2399928(Unk_2399708_Arg*, bool);
+    Unk_2399928(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_6039f0_Self_8* field_8;
     Unk_2399928* field_10;
@@ -987,7 +987,7 @@ Unk_239b598::~Unk_239b598() {
 u64 Unk_6039f0(void* a0, u64 a1) {
     void* p0 =
         a1 == 0 ? nullptr : static_cast<void*>(reinterpret_cast<Unk_6039f0_Arg1*>(a1)->field_48);
-    new (a0) Unk_239ba98(static_cast<Unk_2399708_Arg*>(p0), true);
+    new (a0) Unk_239ba98(static_cast<Unk_239a458*>(p0), true);
     new (a0) Unk_239be78;
     Unk_6039f0_Self_8* p1 = static_cast<Unk_239ba98*>(a0)->field_8;
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
@@ -1001,7 +1001,7 @@ u64 Unk_6039f0(void* a0, u64 a1) {
     if (r1 == nullptr) {
         p1->vf23();
     }
-    new (r1) Unk_2399928(static_cast<Unk_2399708_Arg*>(p0), true);
+    new (r1) Unk_2399928(static_cast<Unk_239a458*>(p0), true);
     r1->field_8 = p1;
     r1->field_10 = r1;
     r1->field_18 = 0x320;

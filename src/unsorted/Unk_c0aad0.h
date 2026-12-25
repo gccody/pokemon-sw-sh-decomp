@@ -22,8 +22,7 @@ public:
     // The item its index picks: a reference taken from the object its handle
     // (+0x90) locks to, the lock dropped as it returns.
     Unk_239a418_Ref<Unk_239a418> Unk_Item() const {
-        return Unk_Lock<Unk_23d9690>(reinterpret_cast<Unk_239a418_Handle*>(field_90.m_ptr))
-            .m_ptr->field_598[field_380];
+        return Unk_Lock<Unk_23d9690>(field_90.m_ptr).m_ptr->field_598[field_380];
     }
 
     // An index into the locked object's +0x598 (Unk_23d9690), set by vf7.

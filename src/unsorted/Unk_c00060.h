@@ -68,10 +68,9 @@ static_assert(sizeof(Unk_23d7ad8) == 0x390, "Unk_23d7ad8");
 PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_380, 0x380);
 PKMN_OFFSET_ASSERT(Unk_23d7ad8, field_388, 0x388);
 
-// What a demo command's state is (+0x7c): Unk_23d4470's constructor sets 2.
-// Unk_23d4470.h leaves those bytes (+0x60 to +0x80) unnamed.
+// What a demo command's state is: Unk_23d4470's constructor sets 2.
 inline s32& Unk_23d4470_State(Unk_23d4470* command) {
-    return *reinterpret_cast<s32*>(&command->_60[0x7c - 0x60]);
+    return command->field_7c;
 }
 
 // The mapped type of the map at Unk_23d9690's +0xa0 (its __rehash is

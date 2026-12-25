@@ -1,7 +1,7 @@
 // Scope: common
 #include <string.h>
 #include <types.h>
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -35,7 +35,7 @@ struct Unk_2399708_50 {
 };
 struct Unk_2399708 : Unk_2399708_0, Unk_2399708_48, Unk_2399708_50 {
     ~Unk_2399708();
-    Unk_2399708(Unk_2399708_Arg*, bool);
+    Unk_2399708(Unk_239a458*, bool);
     u8 _58[0x248];
 };
 struct Unk_239c310 : Unk_2399708 {
@@ -77,8 +77,7 @@ inline T Unk_Current() {
 }
 
 // 0x710060bb40
-Unk_239c310::Unk_239c310(u64 a0, bool a1)
-    : Unk_2399708(reinterpret_cast<Unk_2399708_Arg*>(a0), a1) {
+Unk_239c310::Unk_239c310(u64 a0, bool a1) : Unk_2399708(reinterpret_cast<Unk_239a458*>(a0), a1) {
     memset(field_2a0, 0, 0x30);
     u64 v2 = Unk_Current<u64>();
     field_2d0 = v2;

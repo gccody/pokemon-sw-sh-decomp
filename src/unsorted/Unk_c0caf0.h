@@ -23,13 +23,12 @@ public:
 
     // What its handle (+0x90) locks to, or null without one.
     Unk_239a418_Ref<Unk_23d9690> Unk_Object() const {
-        Unk_239a418_Handle* handle = reinterpret_cast<Unk_239a418_Handle*>(field_90.m_ptr);
+        Unk_239a418_Handle* handle = field_90.m_ptr;
         return handle != nullptr ? Unk_Lock<Unk_23d9690>(handle) : Unk_239a418_Ref<Unk_23d9690>();
     }
 
-    // Its key into the locked object's maps (+0x60, which Unk_23d4470.h
-    // leaves unnamed).
-    const s32& Unk_Key() const { return *reinterpret_cast<const s32*>(&_60[0]); }
+    // Its key into the locked object's maps.
+    const s32& Unk_Key() const { return field_60; }
 
     // Its item: a reference taken from what its handle locks to, by its key
     // (+0x60), the lock dropped as it returns. A Ref2: its copy tests the
@@ -127,13 +126,12 @@ public:
 
     // What its handle (+0x90) locks to, or null without one.
     Unk_239a418_Ref<Unk_23d9690> Unk_Object() const {
-        Unk_239a418_Handle* handle = reinterpret_cast<Unk_239a418_Handle*>(field_90.m_ptr);
+        Unk_239a418_Handle* handle = field_90.m_ptr;
         return handle != nullptr ? Unk_Lock<Unk_23d9690>(handle) : Unk_239a418_Ref<Unk_23d9690>();
     }
 
-    // Its key into the locked object's maps (+0x60, which Unk_23d4470.h
-    // leaves unnamed).
-    const s32& Unk_Key() const { return *reinterpret_cast<const s32*>(&_60[0]); }
+    // Its key into the locked object's maps.
+    const s32& Unk_Key() const { return field_60; }
 
     // Its item, as Unk_23d8db0's.
     Unk_239a418_Ref2<Unk_bc6eb0> Unk_Item() const {

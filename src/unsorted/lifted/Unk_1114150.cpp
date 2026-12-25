@@ -13,7 +13,7 @@ struct Unk_11168f0_arg1;
 struct Unk_1116ae0_Bound;
 struct Unk_1116b10;
 struct Unk_1116b30;
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_5d1b50;
 namespace nn {
 namespace os {
@@ -113,7 +113,7 @@ struct Unk_1114250_Self_8 {
     virtual void vf23();
 };
 struct Unk_2399928 {
-    Unk_2399928(Unk_2399708_Arg*, bool);
+    Unk_2399928(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_1114250_Self_8* field_8;
     Unk_2399928* field_10;
@@ -408,7 +408,7 @@ Unk_2399928* Unk_1114250(void* a0, void* a1) {
     if (r1 == nullptr) {
         p0->vf23();
     }
-    new (r1) Unk_2399928(reinterpret_cast<Unk_2399708_Arg*>(self->field_48), true);
+    new (r1) Unk_2399928(reinterpret_cast<Unk_239a458*>(self->field_48), true);
     r1->field_8 = p0;
     r1->field_10 = r1;
     r1->field_18 = 0x320;

@@ -9,7 +9,7 @@
 
 struct Unk_17e9010_Result;
 struct Unk_2399590;
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_5d1b50;
 struct Unk_5edec0;
 struct Unk_69a4a0;
@@ -192,7 +192,7 @@ struct Unk_699740_Self_8 {
     virtual void vf23();
 };
 struct Unk_2399928 {
-    Unk_2399928(Unk_2399708_Arg*, bool);
+    Unk_2399928(Unk_239a458*, bool);
     u64 _0[0x1];
     Unk_699740_Self_8* field_8;
     Unk_2399928* field_10;
@@ -400,7 +400,7 @@ void Unk_699740(void* a0, void* a1) {
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_2399928(reinterpret_cast<Unk_2399708_Arg*>(self->field_48), true);
+        new (r0) Unk_2399928(reinterpret_cast<Unk_239a458*>(self->field_48), true);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x320;

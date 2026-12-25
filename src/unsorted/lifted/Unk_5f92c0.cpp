@@ -8,7 +8,7 @@
 struct Unk_1787340;
 struct Unk_1787490_Info;
 struct Unk_17874c0_Info;
-struct Unk_2399708_Arg;
+struct Unk_239a458;
 struct Unk_5cfaf0_Name;
 struct Unk_5d1b50;
 namespace nn {
@@ -230,7 +230,7 @@ struct Unk_601610_Arg1 {
     virtual void vf23();
 };
 struct Unk_2399708 {
-    Unk_2399708(Unk_2399708_Arg*, bool);
+    Unk_2399708(Unk_239a458*, bool);
     u8 _0[0x8];
     Unk_601610_Arg1* field_8;
     Unk_2399708* field_10;
@@ -1386,7 +1386,7 @@ Unk_2399708* Unk_601610(void*, void* a1, void* a2) {
     }
     Unk_601610_Arg2_0* p0 = *p2_;
     new (r1) Unk_2399708(
-        static_cast<Unk_2399708_Arg*>(p0 == nullptr ? nullptr : static_cast<void*>(p0->field_48)),
+        static_cast<Unk_239a458*>(p0 == nullptr ? nullptr : static_cast<void*>(p0->field_48)),
         true);
     new (r1) Unk_239ba98;
     r1->field_8 = p1_;
