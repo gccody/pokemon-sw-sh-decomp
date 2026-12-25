@@ -1,8 +1,9 @@
 // Scope: common
-// Seconds since 2000 and since 1970 of a date and time packed into 64 bits:
+// Seconds since 2000 and since 1970 of a date and time packed into 64 bits, and back:
 // seconds and minutes in six bits each, then the hour (5), the day (5), the
 // month (4) and the year.
 #include <types.h>
+#include "Unk_15b7a90.h"
 
 struct Unk_b077d0_Time {
     u64 field_0;
@@ -40,4 +41,41 @@ u64 Unk_15b8140(const Unk_b077d0_Time* date) {
     if (date->field_0 == invalid)
         return 0;
     return Unk_Seconds(date->field_0, 946684800);
+}
+
+// The date of a number of seconds since a day, which is given by its Julian day number.
+inline u64 Unk_Date(u64 seconds, s32 epoch) {
+    const s32 days = static_cast<s64>(seconds) / 86400;
+    const u64 minutes = seconds / 60;
+    const u64 hours = seconds / 3600;
+    s32 l = days + 68569 + epoch;
+    const s32 n = 4 * l / 146097;
+    l -= (146097 * n + 3) / 4;
+    const s32 i = 4000 * (l + 1) / 1461001;
+    l = l - 1461 * i / 4 + 31;
+    const s32 j = 80 * l / 2447;
+    const s32 day = l - 2447 * j / 80;
+    l = j / 11;
+    const s32 month = j + 2 - 12 * l;
+    const s32 year = 100 * (n - 49) + i + l;
+    return ((static_cast<u64>(year) << 26) & 0xfffc000000) | ((month << 22) & 0x3c00000) | ((day << 17) & 0x3e0000) |
+           ((hours % 24) << 12) | ((minutes % 60) << 6) | ((seconds % 60) & 0x3f);
+}
+
+// The date of a number of seconds since 1970.
+// 0x71015b7b30
+void Unk_15b7b30(void* date, void* seconds) {
+    static_cast<Unk_15b7b20*>(date)->m_value = Unk_Date(*static_cast<const u64*>(seconds), 2440588);
+}
+
+// The date of a number of seconds since 2000.
+// 0x71015b85e0
+Unk_15b7b20 Unk_15b85e0(u64 seconds) {
+    return Unk_15b7b20(Unk_Date(seconds, 2451545));
+}
+
+// The milliseconds between two dates.
+// 0x71015b7d90
+s64 Unk_15b7d90(const Unk_b077d0_Time* a, const Unk_b077d0_Time* b) {
+    return (Unk_Seconds(a->field_0, 0) - Unk_Seconds(b->field_0, 0)) * 1000;
 }
