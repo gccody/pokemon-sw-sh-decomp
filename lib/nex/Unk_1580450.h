@@ -37,13 +37,6 @@
 
 #include "Unk_15d48b0.h"
 
-// What the Job constructor takes by value after the job's type (as
-// lib/nex/Unk_1630ba0.cpp declares it): an empty object, passed by address
-// because it isn't trivially destroyed.
-struct Unk_15c5880_arg {
-    ~Unk_15c5880_arg() {}
-};
-
 // 0x71015ba6a0: a copy of the string's characters, allocated (freed by
 // 0x71015ba780).
 void Unk_15ba6a0(const nn::nex::String& string, char** out);
@@ -104,6 +97,7 @@ public:
     public:
         typedef void (StepSequenceJob::*Func)();
 
+        Step() : m_func(nullptr), m_name(nullptr) {}
         template <class T>
         Step(void (T::*func)(), const char* name) : m_func(static_cast<Func>(func)), m_name(name) {}
         ~Step() override {}

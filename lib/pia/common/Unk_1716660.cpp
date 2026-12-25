@@ -74,8 +74,6 @@ static inline const void* Unk_addOffset(const void* pointer, long offset) {
     return static_cast<const u8*>(pointer) + offset;
 }
 
-// NON_MATCHING: the original drops the moved node's previous link's reset
-// (only `str xzr, [node, #8]` before it's relinked); this keeps both (`stp`).
 // 0x7101716700: an insertion sort. `offset` is where the node is in the
 // objects `compare` is given.
 void Unk_1716700(Unk_17166d0_arg0* self, int offset, int (*compare)(const void*, const void*)) {

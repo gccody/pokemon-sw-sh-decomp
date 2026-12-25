@@ -13,6 +13,13 @@ struct Unk_15d4ca0_Scheduler {
 };
 PKMN_OFFSET_ASSERT(Unk_15d4ca0_Scheduler, m_instanceIndex, 0x1b0);
 
+// What the Job constructor takes by value after the job's type (as
+// lib/nex/Unk_1630ba0.cpp declares it): an empty object, passed by address
+// because it isn't trivially destroyed.
+struct Unk_15c5880_arg {
+    ~Unk_15c5880_arg() {}
+};
+
 namespace nn {
 namespace nex {
 
@@ -20,6 +27,8 @@ namespace nex {
 // 0x62: a derived class's begin in its tail padding.
 class Job : public RefCountedObject {
 public:
+    // 0x71015c5880
+    Job(u32 type, Unk_15c5880_arg arg);
     ~Job() override;
     virtual void vf2();
     virtual void vf3() = 0;

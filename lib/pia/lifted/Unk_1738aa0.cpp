@@ -375,14 +375,6 @@ PKMN_OFFSET_ASSERT(nn::pia::transport::ProtocolManager, field_28, 0x28);
 struct nn::pia::common::Unk_16580b0 {
     u64 Unk_16581f0();
 };
-struct Unk_173d4d0_S0 {
-    virtual void vf0();
-};
-struct Unk_2460808 {
-    virtual ~Unk_2460808();
-    virtual void vf2();
-    Unk_2460808() {}
-};
 struct Unk_1746bd0_Self {
     virtual void vf0();
     virtual void vf1();
@@ -725,30 +717,6 @@ nn::pia::Unk_165e060 nn::pia::transport::Protocol::vf10(const nn::pia::transport
     Unk_173d270_Arg1* p1_ = reinterpret_cast<Unk_173d270_Arg1*>(const_cast<nn::pia::transport::Unk_173d270_arg1*>(a0));
     field_40 = p1_->field_30;
     return nn::pia::Unk_165e060Value<0>();
-}
-
-// 0x710173d4d0
-nn::pia::transport::ProtocolManager::~ProtocolManager() {
-    new (this) Unk_2460808;
-    field_28 = false;
-    field_8 = 0;
-    if (field_20 == 0) {
-        return;
-    }
-    do {
-        u64 r0 = reinterpret_cast<nn::pia::common::Unk_16580b0*>(field_10)->Unk_16581f0();
-        Unk_173d4d0_S0* p0;
-        if (r0 != 0) {
-            p0 = reinterpret_cast<Unk_173d4d0_S0*>(r0 - field_24);
-        } else {
-            p0 = nullptr;
-        }
-        p0->vf0();
-        if (p0 != nullptr) {
-            Unk_17163e0(p0);
-            Unk_1716390(p0);
-        }
-    } while (field_20 != 0);
 }
 
 // 0x7101746bd0

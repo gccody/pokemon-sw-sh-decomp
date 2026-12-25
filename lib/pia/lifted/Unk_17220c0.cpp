@@ -418,51 +418,6 @@ PKMN_OFFSET_ASSERT(nn::pia::lan::LanProtocol, field_62, 0x62);
 struct Unk_1748ab0 {
     void Unk_1748da0();
 };
-struct Unk_174a5f0_Self {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u8 _28[0x8];
-    u64 field_30;
-    u64 field_38;
-    u8 _40[0x4];
-    u32 field_44;
-    u64 field_48;
-    u32 field_50;
-    u8 _54[0x4];
-    u64 field_58;
-    u64 field_60;
-    u8 _68[0x8];
-    u64 field_70;
-    u64 field_78;
-    u8 _80[0x4];
-    u32 field_84;
-    u64 field_88;
-    u32 field_90;
-    u8 _94[0x4];
-    u64 field_98;
-    u8 field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_44, 0x44);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_84, 0x84);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_174a5f0_Self, field_a0, 0xa0);
 struct Unk_174f190_Self_30;
 struct nn::pia::common::Unk_16580b0 {
     void Unk_16580b0_init();
@@ -486,29 +441,6 @@ PKMN_OFFSET_ASSERT(nn::pia::common::Unk_16580b0, field_2c, 0x2c);
 PKMN_OFFSET_ASSERT(nn::pia::common::Unk_16580b0, field_30, 0x30);
 PKMN_OFFSET_ASSERT(nn::pia::common::Unk_16580b0, field_38, 0x38);
 PKMN_OFFSET_ASSERT(nn::pia::common::Unk_16580b0, field_3c, 0x3c);
-struct Unk_2460d78 {
-    virtual ~Unk_2460d78();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    Unk_2460d78() {}
-};
 struct Unk_174e810_Self {
     u32 field_0;
     u8 _4[0x14];
@@ -1027,8 +959,6 @@ extern u32 Unk_1f452f4;
 void Unk_1739ef0(void*);
 void Unk_173e970(void*);
 void Unk_1739a90_set(Unk_1739a90*);
-nn::pia::Unk_1660390* Unk_173bb80(Unk_173bd40*);
-void Unk_173bb30_update(u64, void*);
 u8 Unk_174fd20(const Unk_174fd20_arg0*);
 bool Unk_1740fe0(void*, void*);
 void* Unk_1746c70(void*, u32);
@@ -1300,38 +1230,6 @@ void Unk_1747ef0(void* a0) {
         }
     }
     static_cast<nn::pia::lan::LanProtocol*>(a0)->vf8();
-}
-
-// 0x710174a5f0
-void Unk_174a5f0(void* a0) {
-    Unk_174a5f0_Self* self = static_cast<Unk_174a5f0_Self*>(a0);
-    self->field_8 = 0;
-    self->field_10 = 0;
-    new (self) Unk_2460d78;
-    nn::pia::common::Unk_16580b0* p0 = reinterpret_cast<nn::pia::common::Unk_16580b0*>(&self->field_18);
-    self->field_18 = 0;
-    self->field_20 = 0;
-    p0->Unk_16580b0_init();
-    nn::pia::common::Unk_16580b0* p1 = reinterpret_cast<nn::pia::common::Unk_16580b0*>(&self->field_30);
-    self->field_30 = 0;
-    self->field_38 = 0;
-    p1->Unk_16580b0_init();
-    self->field_48 = 0;
-    self->field_50 = 0;
-    self->field_44 = 0;
-    nn::pia::common::Unk_16580b0* p2 = reinterpret_cast<nn::pia::common::Unk_16580b0*>(&self->field_58);
-    self->field_58 = 0;
-    self->field_60 = 0;
-    p2->Unk_16580b0_init();
-    nn::pia::common::Unk_16580b0* p3 = reinterpret_cast<nn::pia::common::Unk_16580b0*>(&self->field_70);
-    self->field_70 = 0;
-    self->field_78 = 0;
-    p3->Unk_16580b0_init();
-    self->field_88 = 0;
-    self->field_90 = 0;
-    self->field_84 = 0;
-    self->field_98 = 0;
-    self->field_a0 = -3;
 }
 
 // 0x710174e360

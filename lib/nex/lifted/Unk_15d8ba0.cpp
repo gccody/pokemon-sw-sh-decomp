@@ -286,3 +286,31 @@ void Unk_15e7d20(void*, void* a1, u64 a2, u64 a3, void* a4) {
     memcpy(Unk_15c42a0_get(static_cast<const Unk_15c42a0*>(a4)), reinterpret_cast<const void*>(l0.field_60), 0x10);
     memcpy(Unk_15c42a0_get(static_cast<const Unk_15c42a0*>(a4))->field_10, reinterpret_cast<const void*>(l1.field_60), 0x10);
 }
+
+extern const u8 Unk_1f3c0c0[8] __attribute__((visibility("hidden")));
+extern const u8 Unk_1f3c0c8[8] __attribute__((visibility("hidden")));
+extern const u8 Unk_1f3c0d0[8] __attribute__((visibility("hidden")));
+extern const u8 Unk_1f3c0d8[8] __attribute__((visibility("hidden")));
+namespace nn { namespace nex {
+class Key {
+public:
+    Key& operator=(const Key& other);
+};
+}}
+struct Unk_15e7ea0_Self {
+    u8 _0[0x40];
+    nn::nex::Key field_40;
+    u8 _41[0x27];
+    u8 field_68[0x28];
+    u8 field_90[0x28];
+};
+PKMN_OFFSET_ASSERT(Unk_15e7ea0_Self, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_15e7ea0_Self, field_90, 0x90);
+
+// 0x71015e7ea0
+void Unk_15e7ea0(void* a0, const nn::nex::Key& key) {
+    Unk_15e7ea0_Self* self = static_cast<Unk_15e7ea0_Self*>(a0);
+    self->field_40 = key;
+    Unk_15e7d20(self, &self->field_40, reinterpret_cast<u64>(Unk_1f3c0c0), reinterpret_cast<u64>(Unk_1f3c0c8), self->field_68);
+    Unk_15e7d20(self, &self->field_40, reinterpret_cast<u64>(Unk_1f3c0d0), reinterpret_cast<u64>(Unk_1f3c0d8), self->field_90);
+}
