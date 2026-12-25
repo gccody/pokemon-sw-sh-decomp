@@ -46,11 +46,15 @@ namespace transport {
 
 class ReliableBroadcastProtocol : public Protocol {
 public:
+    // A station's index (0xfd: none).
+    struct Unk_Id {
+        u8 field_0;
+    };
     // A block: its sender, size and parts.
     struct Info {
-        Info() : field_c(0x1a) { field_0 = 0xfd; }
+        Info() : field_c(0x1a) { field_0 = Unk_Id{0xfd}; }
 
-        u8 field_0;   // the sender's index (0xfd: none)
+        Unk_Id field_0;  // the sender
         u32 field_4;  // the block's size
         u32 field_8;
         u16 field_c;   // flags
@@ -169,7 +173,7 @@ Unk_165e060 ReliableBroadcastProtocol::Unk_173f6c0(u64 address) {
         return Unk_165e060Value<0x10c07>();
     const u32 others = field_48 - 1;
     for (u32 i = 0; i < others; ++i)
-        field_b8[i].field_8.field_0 = 0xfd;
+        field_b8[i].field_8.field_0 = Unk_Id{0xfd};
     field_4c = 0x1010000;
     field_a4 = 0xffff;
     field_90 = 0;
@@ -197,7 +201,7 @@ Unk_165e060 ReliableBroadcastProtocol::vf10(const Unk_173d270_arg1* event) {
     Peer* peer = Unk_Peer(index);
     switch (event->field_0) {
         case 0:
-            peer->field_8.field_0 = index;
+            peer->field_8.field_0 = Unk_Id{index};
             peer->field_20 = 0;
             peer->field_24 = 0;
             peer->field_144 = 0;
@@ -208,7 +212,7 @@ Unk_165e060 ReliableBroadcastProtocol::vf10(const Unk_173d270_arg1* event) {
                 peer->Unk_Start(field_50.field_e, field_50.field_14);
             break;
         case 1:
-            peer->field_8.field_0 = 0xfd;
+            peer->field_8.field_0 = Unk_Id{0xfd};
             break;
     }
     return Unk_165e060Value<0>();
@@ -248,7 +252,7 @@ bool Unk_1740830(void* a0) {
     for (u32 i = 0; i < others; ++i) {
         const u32 index = (i + self->field_94) % others;
         ReliableBroadcastProtocol::Peer* peer = &self->field_b8[index];
-        if (peer->field_8.field_0 == 0xfd)
+        if (peer->field_8.field_0.field_0 == 0xfd)
             continue;
         if (peer->field_144 == 0 || peer->field_144 == 3 || peer->field_144 == 4)
             continue;
@@ -307,7 +311,7 @@ Unk_165e060 Unk_1741560(void* a0, u64 a1, u32 a2, u8 a3) {
         return Unk_165e060Value<0x10c07>();
     }
     const ReliableBroadcastProtocol::Peer* peer = self->Unk_Peer(a3);
-    if (peer->field_8.field_0 == 0xfd) {
+    if (peer->field_8.field_0.field_0 == 0xfd) {
         self->field_68 = nullptr;
         self->field_50.field_4 = 0;
         self->field_70.Unk_Reset(0);
@@ -319,7 +323,7 @@ Unk_165e060 Unk_1741560(void* a0, u64 a1, u32 a2, u8 a3) {
             case 3:
                 self->field_68 = reinterpret_cast<u8*>(a1);
                 self->field_50.field_4 = a2;
-                self->field_50.field_0 = a3;
+                self->field_50.field_0.field_0 = a3;
                 self->field_70.Unk_Reset(0);
                 self->field_4c = 0x3020001;
                 break;

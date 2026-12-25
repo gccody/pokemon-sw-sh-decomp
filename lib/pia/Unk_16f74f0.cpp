@@ -23,6 +23,9 @@ PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_15d, 0x15d);
 PKMN_OFFSET_ASSERT(Unk_27fc0a8_Data_0, field_162, 0x162);
 struct Unk_1655080;
+struct Unk_16f74f0_Time {
+    u64 field_0;
+};
 struct Unk_16f74f0_Self {
     u64 _0[0x6];
     u64 field_30;
@@ -37,9 +40,9 @@ struct Unk_16f74f0_Self {
     u8 field_100[0x30];
     u8 field_130;
     u8 _131[0x97];
-    u64 field_1c8;
+    Unk_16f74f0_Time field_1c8;
     u8 _1d0[0x8];
-    u64 field_1d8;
+    Unk_16f74f0_Time field_1d8;
     u8 _1e0[0x40];
     u8 field_220[0x44];
     u8 field_264;
@@ -69,7 +72,7 @@ struct Unk_1655080 {
 };
 struct Unk_27fa890_Data_0 {
     u64 _0[0x6];
-    u64 field_30;
+    Unk_16f74f0_Time field_30;
 };
 PKMN_OFFSET_ASSERT(Unk_27fa890_Data_0, field_30, 0x30);
 nn::pia::Unk_165e060 Unk_16a77c0(Unk_16a8390*);
@@ -153,10 +156,8 @@ u64 Unk_16f74f0(void* a0) {
     void* p11 = Unk_27fb2d8;
     Unk_16a7cc0_set(static_cast<Unk_16a7cc0*>(p11), true);
     Unk_27fa890_Data_0* p12 = Unk_27fa890;
-    u64 v1 = p12->field_30;
-    self->field_1c8 = v1;
-    u64 v2 = p12->field_30;
-    self->field_1d8 = v2;
+    self->field_1c8 = p12->field_30;
+    self->field_1d8 = p12->field_30;
     Unk_27fc0a8_Data_0* p13 = Unk_27fc0a8;
     switch (Unk_172be20(p13)) {
     case 5: {

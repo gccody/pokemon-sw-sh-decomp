@@ -79,7 +79,8 @@ void Unk_1716e80(void* a0) {
     p3->field_8 = 0;
     p3->field_10 = 0;
     p3->field_18 = 0;
-    p3->field_18 = static_cast<pead::ExpHeap*>(a0)->field_38 - 0x128;
+    const u64& size = static_cast<pead::ExpHeap*>(a0)->field_38;
+    p3->field_18 = size - 0x128;
     static_cast<pead::ExpHeap*>(a0)->Unk_1716c20(reinterpret_cast<pead::Unk_1716c20_block*>(p3));
     if (p2 != nullptr) {
         p2->Unk_1721600();

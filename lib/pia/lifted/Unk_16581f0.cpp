@@ -14,19 +14,9 @@ namespace nn { namespace pia { struct Unk_1652c70; } }
 namespace nn { namespace pia { namespace common { struct SocketStreamBase; } } }
 namespace nn { namespace pia { namespace common { struct Unk_16580b0; } } }
 namespace nn { namespace pia { namespace session { struct CreateSessionSetting; } } }
-struct Unk_16581f0_Self_0_8;
-struct Unk_16581f0_Self_0_0 {
-    u64 _0[0x1];
-    Unk_16581f0_Self_0_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_16581f0_Self_0_0, field_8, 0x8);
-struct Unk_16581f0_Self_0_8 {
-    Unk_16581f0_Self_0_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_16581f0_Self_0_8, field_0, 0x0);
 struct Unk_16581f0_Self_0 {
-    Unk_16581f0_Self_0_0* field_0;
-    Unk_16581f0_Self_0_8* field_8;
+    Unk_16581f0_Self_0* field_0;
+    Unk_16581f0_Self_0* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_16581f0_Self_0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_16581f0_Self_0, field_8, 0x8);
@@ -271,9 +261,8 @@ Unk_16581f0_Self_0* nn::pia::common::Unk_16580b0::Unk_16581f0() {
         return nullptr;
     }
     Unk_16581f0_Self_0* p0 = field_0;
-    Unk_16581f0_Self_0_0* p1 = p0->field_0;
-    p1->field_8 = p0->field_8;
-    p0->field_8->field_0 = p1;
+    p0->field_0->field_8 = p0->field_8;
+    p0->field_8->field_0 = p0->field_0;
     p0->field_0 = nullptr;
     p0->field_8 = nullptr;
     field_10 = v0 - 1;

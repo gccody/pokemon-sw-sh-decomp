@@ -78,11 +78,13 @@ public:
         }
     }
     void Reset(u32 index) {
+        Unk_17440f0_set result = *this;
         if (index < 64) {
-            field_0 &= ~(1ull << index);
+            result.field_0 &= ~(1ull << index);
         } else {
-            field_8 &= ~(1ull << (index - 64));
+            result.field_8 &= ~(1ull << (index - 64));
         }
+        *this = result;
     }
 
     u64 field_0;

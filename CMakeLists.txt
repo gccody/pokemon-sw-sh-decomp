@@ -298,10 +298,11 @@ pkmn_library_settings(lib/protobuf
 # and global flags, with -fno-builtin. 237 of Pia's 548 memcpy/memset/memmove
 # calls pass a constant size of 64 bytes or less (InetAddress's setters call
 # memset(..., 16) and memcpy(..., 4)), which clang expands inline when they're
-# builtins; Game Freak's code has 5 such calls in 2,430, YEBIS none.
+# builtins; Game Freak's code has 5 such calls in 2,430, YEBIS none. And with
+# -fstrict-aliasing, as NEX: some of its functions only match with it.
 pkmn_library_settings(lib/pia
   EVIDENCE "docs/compiler.md, section Pia 5.18.0"
-  OPTIONS -fno-builtin)
+  OPTIONS -fstrict-aliasing -fno-builtin)
 
 # YEBIS's PPFX code (lib/yebis/YEBIS_draft): the game's compiler and global
 # flags (the zlib YEBIS embeds settles that), and libc++ containers on an
