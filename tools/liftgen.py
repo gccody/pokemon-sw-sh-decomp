@@ -44,6 +44,7 @@ from lift import arms, arranged, callmembers, edits, fitted, inlineds, inserts, 
 from lift.bytefields import with_setters  # noqa: E402
 from lift.emit import Decls, Emitter  # noqa: E402
 from lift.byforward import by_forward  # noqa: E402
+from lift.blockcopies import constructed  # noqa: E402
 from lift.bounded import bounded  # noqa: E402
 from lift.beside import flat, merged, parted, path, picks, shows, units  # noqa: E402
 from lift.assigned import HELPERS as ASSIGNERS, assigned  # noqa: E402
@@ -586,6 +587,12 @@ def lift(addr: int, opts=None):
                 r = with_handles(*r)
             if opts.get("bounded", True):
                 r = with_bounds(*r)
+            if (made := constructed(r[1])) != r[1]:
+                if opts.get("blockcopies"):
+                    r[0].includes.add("<new>")
+                    r = r[0], made
+                else:
+                    e.more.append({"blockcopies": "made"})
             r = with_lambdas(*r)
             if opts.get("views", True):
                 r = with_lookups(*r)
