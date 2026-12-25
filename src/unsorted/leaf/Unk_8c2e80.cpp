@@ -70,13 +70,12 @@ struct Unk_8c32f0_arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_8c32f0_arg1, field_0, 0x0);
 
-u64 Unk_7ef630();
+u64 Unk_7ef630(void* self);
 const Unk_7ee6b0* Unk_8c20a0(void*, u32);
 
 // 0x71008c32f0
 u64 Unk_8c32f0_call(void* self, const Unk_8c32f0_arg1* value) {
-    Unk_8c20a0(self, value->field_0);
-    u64 r1 = Unk_7ef630();
+    u64 r1 = Unk_7ef630(const_cast<Unk_7ee6b0*>(Unk_8c20a0(self, value->field_0)));
     return r1 & 1;
 }
 

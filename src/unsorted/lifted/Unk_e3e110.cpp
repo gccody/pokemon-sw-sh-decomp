@@ -58,7 +58,8 @@ struct Unk_e3ee80_Self {
     u32 field_1a0;
 };
 PKMN_OFFSET_ASSERT(Unk_e3ee80_Self, field_1a0, 0x1a0);
-void Unk_e3e160(void*);
+struct Unk_e3e160_Self;
+void Unk_e3e160(Unk_e3e160_Self*);
 void Unk_14a8fd0(void*);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 void Unk_1500e30(void*, void*);
@@ -74,7 +75,7 @@ extern u8 Unk_1f25c80 __attribute__((visibility("hidden")));
 // 0x7100e3e110
 void Unk_e3e110(void* a0) {
     Unk_e3e110_Self* self = static_cast<Unk_e3e110_Self*>(a0);
-    Unk_e3e160(self);
+    Unk_e3e160(reinterpret_cast<Unk_e3e160_Self*>(self));
     void* p0 = self->field_68;
     Unk_14a8fd0(p0);
     void* p1 = Unk_24ba608;

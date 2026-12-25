@@ -1157,7 +1157,8 @@ u64 ConvertToTimeSpan(Tick);
 }  // namespace os
 }  // namespace nn
 void Unk_e4d480(void*);
-void Unk_e4d630(void*);
+struct Unk_e4d630_Self;
+void Unk_e4d630(Unk_e4d630_Self*);
 void Unk_e4c670(void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -1790,7 +1791,7 @@ void Unk_e4c290(void* a0) {
         self->field_260 =
             nn::os::ConvertToTimeSpan(nn::os::Tick{static_cast<s64>(nn::os::GetSystemTick())});
         Unk_e4d480(self);
-        Unk_e4d630(self);
+        Unk_e4d630(reinterpret_cast<Unk_e4d630_Self*>(self));
         Unk_e4c670(self);
     }
     if (p0 == nullptr) {
@@ -1812,7 +1813,7 @@ void Unk_e4c350(void* a0) {
     self->field_260 =
         nn::os::ConvertToTimeSpan(nn::os::Tick{static_cast<s64>(nn::os::GetSystemTick())});
     Unk_e4d480(self);
-    Unk_e4d630(self);
+    Unk_e4d630(reinterpret_cast<Unk_e4d630_Self*>(self));
     Unk_e4c670(self);
 }
 

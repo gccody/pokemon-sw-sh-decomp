@@ -768,7 +768,7 @@ void Unk_7eb460_call(u32 self) {
 }
 
 // 0x71007eb5c0
-bool Unk_7eb5c0_check(u32 self) {
+bool Unk_7eb5c0_check(u16 self) {
     return (self) == 0xf1;
 }
 

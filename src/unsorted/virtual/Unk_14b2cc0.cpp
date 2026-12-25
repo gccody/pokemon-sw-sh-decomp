@@ -9,7 +9,7 @@ struct Unk_239a418;
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
 void Unk_14b70f0(void* self, u32 state);
-void Unk_14b8030(void* self);
+void Unk_14b8030(void* self, u32 state);
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_685c60(u64, u32);
@@ -468,7 +468,7 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(u32 state);
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
@@ -489,8 +489,8 @@ public:
 PKMN_OFFSET_ASSERT(Unk_2442cf0, field_c0, 0xc0);
 
 // 0x71014b87d0
-void Unk_2442cf0::vf8() {
-    Unk_14b8030(this);
+void Unk_2442cf0::vf8(u32 state) {
+    Unk_14b8030(this, state);
 }
 
 // 0x71014b81e0
