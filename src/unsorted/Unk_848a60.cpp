@@ -81,3 +81,39 @@ bool Unk_848a60(u64 a0, void* a1) {
     }
     return false;
 }
+
+// What 0x7100848a60 counts of a party's Pokemon.
+struct Unk_848c50_Entry {
+    u32 field_0;
+    u8 field_4;
+    u8 field_5;
+    u8 field_6;
+    u8 field_7;
+    u8 field_8;
+    u8 field_9;
+    u8 field_a;
+    u8 field_b;
+    u8 field_c;
+    u8 field_d;
+};
+
+// 0x7100848c50
+// Adds the second list's six entries to the first's.
+void Unk_848c50(u64 a0, u64 a1) {
+    Unk_848c50_Entry* to = reinterpret_cast<Unk_848c50_Entry*>(a0);
+    const Unk_848c50_Entry* from = reinterpret_cast<const Unk_848c50_Entry*>(a1);
+    for (u32 i = 0; i < 6; ++i) {
+        to[i].field_0 += from[i].field_0;
+        to[i].field_4 += from[i].field_4;
+        to[i].field_5 += from[i].field_5;
+        to[i].field_6 += from[i].field_6;
+        to[i].field_7 += from[i].field_7;
+        to[i].field_8 += from[i].field_8;
+        to[i].field_9 += from[i].field_9;
+        to[i].field_a += from[i].field_a;
+        if (to[i].field_b == 0)
+            to[i].field_b = from[i].field_b;
+        if (from[i].field_c == 0)
+            to[i].field_d = 0;
+    }
+}

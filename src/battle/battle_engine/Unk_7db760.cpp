@@ -18,7 +18,7 @@ void Unk_817c80(const Unk_8139c0_Self* self, u16 value);
 void Unk_817cb0(const Unk_8139c0_Self* self, u16 value);
 void Unk_817ce0(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_817d10(const Unk_8139c0_Self* self, u32 arg1, u32 arg2);
-void Unk_817d40(const Unk_8139c0_Self* self, u32 arg1, u32 arg2);
+void Unk_817d40(const Unk_8139c0_Self* self, u8 arg1, u8 arg2);
 
 // 0x71007db7d0
 bool Unk_7db7d0(Unk_7cdac0_Self* self, u32*, const u32* args) {

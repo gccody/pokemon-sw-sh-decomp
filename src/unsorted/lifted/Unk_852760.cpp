@@ -26,7 +26,7 @@ void Unk_811bd0(const Unk_811d90_Self*, u8);
 void Unk_8529f0(void*);
 
 // 0x7100852760
-void Unk_852760(void* a0) {
+void Unk_852760(void* a0, void*, void*) {
     if (Unk_7fc8d0_check(static_cast<const Unk_7fc8d0*>(Unk_7f36f0_getField0(
             static_cast<const Unk_7f36f0*>(Unk_7ee810_getField278(static_cast<const Unk_7ee810*>(
                 Unk_82aae0(static_cast<const Unk_23acc98*>(a0), 4)))))))) {
