@@ -184,7 +184,7 @@ PKMN_OFFSET_ASSERT(Unk_b7d290_S3, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_b7d290_S3, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_b7d290_S3, field_18, 0x18);
 struct Unk_23d09b0 {
-    Unk_23d09b0(void*, u32, u32, void*);
+    Unk_23d09b0(class Unk_239a418_Allocator*, u32, u32, void*);
 };
 struct Unk_b7e1b0_Arg2 {
     virtual void vf0();
@@ -550,7 +550,7 @@ u64 Unk_b7e1b0(void* a0, u32 a1, void* a2, u32 a3, u32 a4, void* a5) {
             ++r1->field_80;
             {
                 Unk_239a418_Ref<void> l0((*p5_));
-                new (r0) Unk_23d09b0(p2_, a3, a4, &l0);
+                new (r0) Unk_23d09b0(reinterpret_cast<Unk_239a418_Allocator*>(p2_), a3, a4, &l0);
             }
             --r1->field_80;
             Unk_b7e1b0_Self_38* p1 = self->field_38;
