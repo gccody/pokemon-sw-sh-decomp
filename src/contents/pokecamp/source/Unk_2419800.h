@@ -36,6 +36,9 @@ public:
         return &type;
     }
 
+    // 0x710112f880: from its model's and its configuration's names, an allocator, and the file
+    // they're in.
+    Unk_2419800(void* model, void* config, u64 allocator, void* file);
     // 0x710112ee50
     ~Unk_2419800() override;
     // 0x71011304a0
@@ -45,7 +48,8 @@ public:
     // 0x71011300b0
     bool vf21(void* a1) override;
 
-    u8 _80[0x460 - 0x80];
+    // Vectors among it: an object of the classes on it is asked for with an alignment of 16.
+    alignas(16) u8 _80[0x460 - 0x80];
     // Scalars, not bytes: the destructor thunks of the classes on it address
     // their members from the adjusted `this` (src/gflib3/Unk_239a418.h,
     // Unk_236d378).
