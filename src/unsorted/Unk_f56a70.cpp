@@ -118,7 +118,7 @@ PKMN_OFFSET_ASSERT(Unk_f56a70_Local29b8, field_b, 0xb);
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_138c900(u64);
-void Unk_8e0080(void*, void*);
+void Unk_8e0080(Unk_8e0670_Owner*, void*);
 u32 Unk_8dfba0(u64, u32);
 Unk_f56a70_Return Unk_8e0960(Unk_8e0670_Owner*, u8, u8);
 namespace nn {
@@ -168,7 +168,7 @@ Unk_f56a70_Return Unk_f56a70(void* a0, u8 a1, void* a2) {
     }
     Unk_239a418_Ref<Unk_23bc550> ref(r0);
     if (ref.m_ptr != nullptr) {
-        Unk_8e0080(ref.m_ptr, l0.field_b);
+        Unk_8e0080(reinterpret_cast<Unk_8e0670_Owner*>(ref.m_ptr), l0.field_b);
         u32 r1 = Unk_8dfba0(reinterpret_cast<u64>(ref.m_ptr), 0x1b);
         *p2_ = r1;
         if (static_cast<bool>(a1))

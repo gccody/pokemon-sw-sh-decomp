@@ -146,7 +146,8 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_8e0080(void*, void*);
+struct Unk_8e0670_Owner;
+void Unk_8e0080(Unk_8e0670_Owner*, void*);
 namespace nn {
 namespace time {
 void ToCalendarTime(nn::time::CalendarTime*,
@@ -186,7 +187,7 @@ Unk_f55350_Return Unk_f55350(void* a0) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_f55350_Result1_48*>(&r1->field_48)->vf2();
     }
-    Unk_8e0080(r1, l0.field_b);
+    Unk_8e0080(reinterpret_cast<Unk_8e0670_Owner*>(r1), l0.field_b);
     nn::time::StandardUserSystemClock::GetCurrentTime(reinterpret_cast<nn::time::PosixTime*>(&l1));
     Unk_f55350_Local29c0 l2;
     Unk_f55350_S1 l3;
