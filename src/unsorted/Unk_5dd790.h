@@ -6,6 +6,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 #include "unsorted/Unk_23f4660.h"
 
@@ -37,22 +38,33 @@ void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 
-// Loads the data `name` names into the holder and registers the holder with
+// Loads the data `name` names into the holder, whether there is any, and registers the holder with
 // it when either callable is set. The reference is to a class of its own:
 // with the type the callees take, clang makes the conversion once and picks
 // other registers (src/unsorted/Unk_ead240.cpp).
 template <class T = Unk_2399fa8, class Holder>
-inline void Unk_5dd790_Load(Holder& holder,
+inline bool Unk_5dd790_Load(Holder& holder,
                             const Unk_23f4660_Name& name,
+                            u32 priority,
                             void* heap,
-                            void* arg = nullptr) {
-    holder.field_8 = Unk_239a528_LoadNamed<T>(Unk_24ba738, 0, name, 0, heap, arg);
+                            void* arg) {
+    holder.field_8 = Unk_239a528_LoadNamed<T>(Unk_24ba738, 0, name, priority, heap, arg);
     Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
     if (file.m_ptr) {
         if (holder.field_10.field_0 || holder.field_90.field_0)
             Unk_5e2930(file.m_ptr, &holder, true);
         Unk_5e26a0(file.m_ptr);
+        return true;
     }
+    return false;
+}
+
+template <class T = Unk_2399fa8, class Holder>
+inline bool Unk_5dd790_Load(Holder& holder,
+                            const Unk_23f4660_Name& name,
+                            void* heap,
+                            void* arg = nullptr) {
+    return Unk_5dd790_Load<T>(holder, name, 0, heap, arg);
 }
 
 // The same without waiting: the callables hear of it once it's loaded. T is the kind of file.
@@ -68,6 +80,14 @@ inline void Unk_5dd790_Request(Holder& holder,
         if (holder.field_10.field_0 || holder.field_90.field_0)
             Unk_5e2930(file.m_ptr, &holder, true);
     }
+}
+
+// Lets go of the holder's file.
+template <class Holder>
+inline void Unk_5dd790_Drop(Holder& holder) {
+    if (holder.field_8.m_ptr)
+        Unk_5e2bc0(holder.field_8.m_ptr, &holder);
+    holder.field_8.Reset();
 }
 
 // The holder's file.

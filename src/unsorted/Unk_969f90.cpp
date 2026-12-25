@@ -2,7 +2,6 @@
 //
 // Loads the models of a move's effect from its archive, then lets go of the archive
 // (0x7100969f90). Placeholder names: rename once the classes are known.
-#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_5dd790_Holder.h"
 
 struct Unk_96a5a0_File;
@@ -86,7 +85,5 @@ void Unk_969f90(Unk_969f90_Self* self) {
     Unk_5dd790_Load<Unk_96a5a0_File>(owner->field_6f0, name, self->field_8, &list);
     Unk_Assign(name, Unk_96a3a0("bin/battle/waza/model/digda_rock/digda_rock.gfbmdl"));
     Unk_5dd790_Load<Unk_96a5a0_File>(owner->field_810, name, self->field_8, &list);
-    if (owner->field_14d0.field_8.m_ptr)
-        Unk_5e2bc0(owner->field_14d0.field_8.m_ptr, &owner->field_14d0);
-    owner->field_14d0.field_8.Reset();
+    Unk_5dd790_Drop(owner->field_14d0);
 }
