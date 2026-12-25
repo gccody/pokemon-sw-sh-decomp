@@ -360,54 +360,6 @@ bool Unk_1183840(void* a0) {
     return Unk_13083a0_check(static_cast<const Unk_13083a0*>(self->field_170));
 }
 
-// 0x71011847d0
-Unk_11847d0_Return Unk_11847d0(void* a0, u64 a1) {
-    Unk_11847d0_Self* self = static_cast<Unk_11847d0_Self*>(a0);
-    Unk_11847d0_Return result;
-    Unk_11847d0_Self_170* p0 = self->field_170;
-    Unk_11847d0_Self_170_60* p1 = p0->field_60;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_11847d0_Self_170_60_48*>(&p1->field_48)->vf2();
-        reinterpret_cast<Unk_11847d0_Self_170_60_48*>(&p1->field_48)->vf3();
-    } else {
-        Unk_1308200(p0);
-    }
-    Unk_11847d0_Self_58* p2 = self->field_58;
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p2);
-    ++r0->field_80;
-    Unk_67be60* r1 = p2->vf2(0x80, 8);
-    if (r1 == nullptr) {
-        p2->vf23();
-    }
-    new (r1) Unk_67be60(0x40);
-    r1->field_8 = p2;
-    r1->field_10 = r1;
-    r1->field_18 = 0x80;
-    r1->field_20 = 8;
-    --r0->field_80;
-    result.field_0 = r1;
-    if (r1 != nullptr) {
-        reinterpret_cast<Unk_11847d0_Return_0_48*>(&r1->field_48)->vf2();
-    }
-    Unk_11847d0_Self_170_60* p3 = self->field_170->field_60;
-    u64 l0;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_11847d0_Self_170_60_48*>(&p3->field_48)->vf2();
-        l0 = a1;
-        Unk_67d450(reinterpret_cast<Unk_239a418*>(p3), &l0, reinterpret_cast<Unk_239a418*>(r1));
-        reinterpret_cast<Unk_11847d0_Self_170_60_48*>(&p3->field_48)->vf3();
-        return result;
-    }
-    l0 = a1;
-    Unk_67d450(nullptr, &l0, reinterpret_cast<Unk_239a418*>(r1));
-    return result;
-}
-
 // 0x710118a4a0
 Unk_118a4a0_Self_0* Unk_118a4a0(void* a0) {
     Unk_118a4a0_Self* self = static_cast<Unk_118a4a0_Self*>(a0);
