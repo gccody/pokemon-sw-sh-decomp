@@ -19,7 +19,7 @@ void Unk_7e9a10(u64, u8, u32);
 extern u8 Unk_23acaf8 __attribute__((visibility("hidden")));
 
 // 0x7100818a60
-void Unk_818a60(void* a0, u32 a1, u32 a2, u8 a3, void* a4, u8 a5) {
+void Unk_818a60(void* a0, u32 a1, u8 a2, u8 a3, void* a4, u8 a5) {
     if (a1 > 4) {
         return;
     }

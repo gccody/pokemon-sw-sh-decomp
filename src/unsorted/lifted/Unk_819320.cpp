@@ -50,7 +50,7 @@ bool Unk_81be40(const Unk_819600_Self*);
 u8 Unk_8198f0(const Unk_819600_Self*);
 u32 Unk_8196a0_call(const Unk_8196a0*, u32);
 u16 Unk_819690_call(const Unk_819690*);
-void* Unk_7fe230_call(const Unk_7fe230*, u32, u32);
+void* Unk_7fe230_call(const Unk_7fe230*, u8, u32);
 u32* Unk_8017e0_getField14Ptr(Unk_8017e0*);
 void Unk_81a470(const Unk_819600_Self*, const Unk_864790_Arg&);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);

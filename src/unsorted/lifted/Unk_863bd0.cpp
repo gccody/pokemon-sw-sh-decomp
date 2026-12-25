@@ -21,7 +21,7 @@ PKMN_OFFSET_ASSERT(Unk_863bd0_Arg2, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_863bd0_Arg2, field_4, 0x4);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 void Unk_8017d0_clearField10(Unk_8017d0*);
-void* Unk_7fe230_call(const Unk_7fe230*, u32, u32);
+void* Unk_7fe230_call(const Unk_7fe230*, u8, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_8127d0(const Unk_811d90_Self*, u32, u32);
 u64 Unk_82a9d0_getField18(const Unk_82a9d0*);

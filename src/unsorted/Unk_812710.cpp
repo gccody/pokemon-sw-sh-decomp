@@ -18,7 +18,9 @@ void Unk_818650(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_818690(const Unk_8139c0_Self* self, u8 pokeId);
 void Unk_8186d0(const Unk_8139c0_Self* self, u8 pokeId, u32 arg2);
 void Unk_818720(const Unk_8139c0_Self* self, u8 pokeId, u32 arg2);
-void Unk_8185d0_call(const Unk_8185d0* self, u32 value, u32 arg2, u32 arg3, void* arg4, u32 arg5);
+// A client's id (5: none), as src/unsorted/Unk_80f100.cpp has it
+enum class Unk_80f3e0_Client : u8 {};
+void Unk_8185d0_call(const Unk_8185d0* self, u32 value, u8 arg2, u8 arg3, void* arg4, u32 arg5);
 void Unk_8185e0_call(const Unk_8185e0* self, u32 value, u32 arg2);
 void Unk_8185f0_call(const Unk_8185f0* self, u32 value, u32 arg2, void* arg3);
 void Unk_818600_call(const Unk_818600* self, u32 value, u32 arg2);
@@ -38,11 +40,16 @@ void Unk_812710(const Unk_811d90_Self* self, u8 pokeId) {
 }
 
 // 0x7100812750
-void Unk_812750(const Unk_811d90_Self* self, u32 arg1, u32 arg2, u32 arg3, u32* values, u32 arg5) {
-    Unk_8185d0_call(reinterpret_cast<const Unk_8185d0*>(self->field_20), arg1, arg2, arg3, values,
-                    arg5);
-    Unk_8150c0(self->field_18, 0x76, arg1, arg2, static_cast<u8>(arg3), static_cast<u8>(arg5),
-               values[0], values[1], values[2], values[3]);
+void Unk_812750(const Unk_811d90_Self* self,
+                u32 arg1,
+                Unk_80f3e0_Client arg2,
+                u8 arg3,
+                u32* values,
+                u32 arg5) {
+    Unk_8185d0_call(reinterpret_cast<const Unk_8185d0*>(self->field_20), arg1,
+                    static_cast<u8>(arg2), arg3, values, arg5);
+    Unk_8150c0(self->field_18, 0x76, arg1, arg2, arg3, static_cast<u8>(arg5), values[0], values[1],
+               values[2], values[3]);
 }
 
 // 0x71008127d0

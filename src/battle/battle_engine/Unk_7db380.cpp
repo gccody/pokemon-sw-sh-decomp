@@ -24,7 +24,7 @@ void Unk_8184f0(const Unk_8139c0_Self* self, u8 arg1, u8 arg2);
 void Unk_818550(const Unk_8139c0_Self* self, u8 arg1);
 void Unk_818590(const Unk_8139c0_Self* self, u8 arg1);
 struct Unk_8185d0;
-void Unk_8185d0_call(const Unk_8185d0* self, u32 arg1, u32 arg2, u32 arg3, void* values, u32 arg5);
+void Unk_8185d0_call(const Unk_8185d0* self, u32 arg1, u8 arg2, u8 arg3, void* values, u32 arg5);
 struct Unk_8185e0;
 void Unk_8185e0_call(const Unk_8185e0* self, u32 arg1, u32 arg2);
 struct Unk_818600;

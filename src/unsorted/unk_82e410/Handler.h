@@ -133,7 +133,7 @@ void Unk_82ee70(Unk_23aced8* self, Unk_23acc98_Result& result, const Unk_82ee70_
 // --- Unk_23acef8 (Unk_7e0080::field_1720), 0x710082efc0
 struct Unk_82efc0_Arg {
     void* field_0;
-    u8 field_8;
+    bool field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_82efc0_Arg, field_8, 0x8);
 void Unk_82efc0(Unk_23acef8* self, Unk_23acc98_Result& result, const Unk_82efc0_Arg& arg);
