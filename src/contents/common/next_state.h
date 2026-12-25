@@ -10,6 +10,9 @@
 struct Unk_New {
     template <class T, class... Args>
     T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
+    // Two of the Poke Camp's (the handles by address).
+    void* Unk_1125f00(void* allocator, void* a, void* b);
+    void* Unk_1126410(void* allocator, void* a, void* b, void* c);
 };
 
 // A reference taken over as one to the base.
