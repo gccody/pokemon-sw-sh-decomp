@@ -390,3 +390,159 @@ void Unk_b92c00(Unk_23d2148* self) {
         Unk_b92c00_Make(self, i, entry, setup);
     }
 }
+
+class Unk_23d1660 : public Unk_239a418 {
+public:
+    u8 _60[0x28];
+    struct Unk_b7bdc0_Self* field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_23d1660, field_88, 0x88);
+
+struct Unk_b7bdc0_Self;
+void Unk_b7bdc0(Unk_b7bdc0_Self* self, void* out);
+bool Unk_b659b0(u64 owner, void* handle);
+void Unk_b92ab0(void*);
+void Unk_b92d40(void*);
+bool Unk_b8ee70(Unk_23d2148* self);
+class Unk_b7c4a0_Object {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual u32 vf13();
+};
+Unk_b7c4a0_Object* Unk_b7c4a0(void* entry);
+
+static inline bool Unk_b92ec0_Ask(Unk_23d08c0* owner, Unk_23d2148_Handle handle) {
+    return Unk_b659b0(reinterpret_cast<u64>(owner), &handle);
+}
+// Whether what the ones to be made use has nothing left in it.
+static inline bool Unk_b92ec0_AreFree(Unk_23d2148* self) {
+    bool all = true;
+    for (u32 i = 0; i < 16; ++i) {
+        switch (self->field_5b0[i]) {
+            case 0:
+            case 2:
+                break;
+            default: {
+                const bool isFree =
+                    Unk_b7c4a0(Unk_b7d410(self->field_270, self->field_2dc[i].id))->vf13() == 0;
+                all &= isFree;
+                if (!isFree)
+                    return all;
+            }
+        }
+    }
+    return all;
+}
+
+// 0x7100b92ec0
+void Unk_b92ec0(Unk_23d2148* self, bool start) {
+    if (self->field_270 == nullptr) {
+        bool found;
+        {
+            Unk_239a418_Ref<Unk_23d08c0> owner = Unk_23d2148_OwnerOf(self->field_70);
+            found = Unk_b92ec0_Ask(owner.Get(), self->field_2d0);
+        }
+        if (!found) {
+            if (start)
+                self->field_3a4.state = 1;
+            return;
+        }
+        Unk_b7bdc0(Unk_Lock<Unk_23d1660>(self->field_2d0.Get()).Get()->field_88, &self->field_2a8);
+        self->field_270 = reinterpret_cast<Unk_23d2148_270*>(self->field_2a8.get());
+        self->field_270->field_50 = true;
+    }
+    if (!self->field_2d8)
+        return;
+    Unk_b92d40(self);
+    if (!Unk_b93250(self))
+        return;
+    Unk_b92ab0(self);
+    bool ready = true;
+    if (Unk_23d2148_IsAlive(self->field_2c8))
+        ready = self->field_268 != nullptr;
+    else if (!self->field_2a8)
+        ready = Unk_b92ec0_AreFree(self);
+    if (!ready && start) {
+        self->field_3a4.state = 1;
+        return;
+    }
+    Unk_b92c00(self);
+    for (u32 i = 0; i < 16; ++i) {
+        if (!self->field_3b0[i])
+            continue;
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object =
+            Unk_b7c540(Unk_b7d410(self->field_270, self->field_2dc[i].id));
+        if (start)
+            object.Get()->vf8(self->field_3b0[i].get());
+        else
+            object.Get()->vf9(self->field_3b0[i].get());
+    }
+    for (u32 i = 1; i < 16; ++i)
+        self->field_3b0[i].reset();
+    if (start) {
+        self->field_3a4.state = 2;
+    } else {
+        self->field_3a4.state = 3;
+        self->field_600 = false;
+        if (self->field_39c)
+            Unk_b8ee70(self);
+    }
+}
+
+template <class T>
+struct Unk_59bee0_Tag {};
+class Unk_27771c8;
+template <class T>
+T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>&);
+void Unk_598de0(u64 a0, u64 a1, u64 a2, u8 a3);
+static inline Unk_23982a8* Unk_b93db0_Find(Unk_23c1a68* object) {
+    return Unk_59bee0<Unk_23982a8>(reinterpret_cast<Unk_27771c8*>(object), {});
+}
+
+// The match's end for its objects: the model the owner's object has is told of
+// field_610 and of what field_608's object has for it, then so are the ones of
+// objects 1 to 15 (all of them first with nothing to be told).
+// 0x7100b93db0
+void Unk_b93db0(Unk_23d2148* self) {
+    if (!Unk_23d2148_IsAlive(self->field_608))
+        return;
+    if (self->field_98 != 3)
+        return;
+    Unk_b40db0(self);
+    Unk_23d2148_Handle own = self->vf19();
+    if (Unk_23d2148_IsAlive(own)) {
+        Unk_23982a8* model = Unk_b93db0_Find(Unk_23d2148_LockIn<Unk_23c1a68>(own).Get());
+        if (model != nullptr)
+            Unk_598de0(
+                reinterpret_cast<u64>(model), self->field_610,
+                reinterpret_cast<u64>(Unk_Lock<Unk_23d0eb0>(self->field_608.Get()).Get()->vf19()),
+                1);
+    }
+    for (int i = 0; i < 15; ++i) {
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_23d2148_ObjectOf(self, i + 1);
+        if (object.Get() != nullptr)
+            object.Get()->vf36();
+    }
+    for (u64 i = 0; i < 16; ++i) {
+        if (!Unk_b93880_IsOne(i))
+            continue;
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_23d2148_ObjectOf(self, i);
+        if (object.Get() == nullptr)
+            continue;
+        Unk_239a418_Ref<Unk_23d2728> view(Unk_23d2148_As<Unk_23d2728>(*object.Get()));
+        view.Get()->vf31(self->field_610,
+                         Unk_Lock<Unk_23d0eb0>(self->field_608.Get()).Get()->vf19());
+    }
+}

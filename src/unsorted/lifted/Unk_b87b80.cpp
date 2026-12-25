@@ -396,7 +396,8 @@ void Unk_b40070(void*, bool);
 void Unk_b90450(void*);
 void Unk_b406e0(void*, bool);
 void Unk_b917a0(void*, void*);
-void Unk_b92ec0(void*, bool);
+class Unk_23d2148;
+void Unk_b92ec0(Unk_23d2148*, bool);
 void Unk_59b280(u64);
 void Unk_59a7b0_call(const Unk_59a7b0*);
 void Unk_b9d7a0(void*);
@@ -547,7 +548,7 @@ void Unk_b91750(void* a0, void* a1) {
     }
     Unk_b917a0(self, a1);
     self->field_39c = 1;
-    Unk_b92ec0(self, 1);
+    Unk_b92ec0(reinterpret_cast<Unk_23d2148*>(self), 1);
 }
 
 // 0x7100b99140

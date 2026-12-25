@@ -96,7 +96,7 @@ public:
     virtual void vf31(u64 value, void* object);
     virtual void vf32();
     virtual void vf33(u64 value);
-    virtual void vf34();
+    virtual void vf34(bool start, u64 arg2, u64 arg3, u64 arg4, bool flag);
     virtual void vf35();
     virtual void vf36();
     virtual void vf37();
@@ -209,6 +209,9 @@ public:
 struct Unk_23d2148_Id {
     u64 field_0;
 };
+static inline bool operator==(const Unk_23d2148_Id& a, const Unk_23d2148_Id& b) {
+    return a.field_0 == b.field_0;
+}
 struct Unk_23d2148_Pair {
     u64 field_0;
     u64 field_8;
@@ -319,15 +322,21 @@ public:
     u32 field_78;
     u8 _7c[0x88 - 0x7c];
     Unk_239a418_Ref<Unk_239a418> field_88;
-    u8 _90[8];
+    u8 _90[4];
+    u32 field_94;
     u32 field_98;
     u8 _9c[4];
     void* field_a0;
-    u8 _a8[0x20];
+    u8 _a8[8];
+    Unk_23d2148_Id field_b0;
+    u8 _b8[0x10];
     Unk_23d2148_Id field_c8;
     u8 _d0[0x18];
     Unk_23d2148_Handle field_e8;
-    u8 _f0[0xf0];
+    u8 _f0[0x18];
+    Unk_23d2148_Handle field_108;
+    Unk_239a418_Ref<Unk_239a418> field_110;
+    u8 _118[0xc8];
     void* field_1e0[16];
     u8 _260[8];
     Unk_23d2148_268* field_268;
@@ -353,7 +362,10 @@ public:
     bool field_600;
     u8 _601[7];
     Unk_23d2148_Handle field_608;
+    u64 field_610;
+    bool field_618;
 };
+PKMN_OFFSET_ASSERT(Unk_23d2148, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_268, 0x268);
