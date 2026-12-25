@@ -19,19 +19,19 @@
 struct Unk_ce9be0_Value {
     Unk_ce9be0_Value() {}
 
-    float32x4_t field_0;
-    float32x4_t field_10;
-    f32 field_20[3];  // the angles
-    f32 field_2c;
-    f32 field_30;
+    float32x4_t field_0 = {};
+    float32x4_t field_10 = {};
+    f32 field_20[3] = {};  // the angles
+    f32 field_2c = 0.0f;
+    f32 field_30 = 0.0f;
 };
 static_assert(sizeof(Unk_ce9be0_Value) == 0x40, "Unk_ce9be0_Value");
 
 // A state to go to, and how.
 struct Unk_d39c60_Target : Unk_ce9be0_Value {
-    u32 field_34;
-    u32 field_38;  // the easing (-1: none)
-    f32 field_3c;  // the step
+    u32 field_34 = 0;
+    u32 field_38 = -1;    // the easing (-1: none)
+    f32 field_3c = 0.0f;  // the step
 };
 PKMN_OFFSET_ASSERT(Unk_d39c60_Target, field_34, 0x34);
 static_assert(sizeof(Unk_d39c60_Target) == 0x40, "Unk_d39c60_Target");
@@ -87,15 +87,74 @@ public:
     virtual void vf13();
     virtual bool vf14();
 
-    u8 _54[0x4];
+    u32 field_54;  // which of the classes on it this is
     Unk_239a418_Ref<Unk_239a418> field_58;
     Unk_ce9be0_Value field_60;   // where it starts
     Unk_d39c60_Target field_a0;  // where it goes
-    f32 field_e0;                // the progress, 0 to 1
-    u32 field_e4;
-    f32 field_e8;
+    f32 field_e0 = 0.0f;         // the progress, 0 to 1
+    u32 field_e4 = -1;
+    f32 field_e8 = 0.0f;
 };
 PKMN_OFFSET_ASSERT(Unk_23e99f0, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_23e99f0, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_23e99f0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_23e99f0, field_e8, 0xe8);
+
+// Four classes on it (their Create in src/unsorted/Unk_d36f80.cpp).
+class Unk_23e9938 : public Unk_23e99f0 {
+public:
+    Unk_23e9938() { field_54 = 0; }
+    ~Unk_23e9938() override;
+
+    bool field_ec = false;
+    u32 field_f0 = 0;
+    Unk_239a418_Ref<Unk_239a418> field_f8;
+    f32 field_100[5] = {};
+    bool field_114 = false;
+    f32 field_118 = 0.5f;
+    bool field_11c = false;
+    Unk_ce9be0_Value field_120;
+    Unk_ce9be0_Value field_160;
+    Unk_ce9be0_Value field_1a0;
+    u8 _1e0[0x20];
+};
+PKMN_OFFSET_ASSERT(Unk_23e9938, field_ec, 0xec);
+PKMN_OFFSET_ASSERT(Unk_23e9938, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_23e9938, field_11c, 0x11c);
+PKMN_OFFSET_ASSERT(Unk_23e9938, field_1a0, 0x1a0);
+static_assert(sizeof(Unk_23e9938) == 0x200, "Unk_23e9938");
+
+class Unk_23e9b60 : public Unk_23e99f0 {
+public:
+    Unk_23e9b60() { field_54 = 1; }
+    ~Unk_23e9b60() override;
+    void vf5(Unk_d39c60_Desc& desc) override;
+};
+static_assert(sizeof(Unk_23e9b60) == 0xf0, "Unk_23e9b60");
+
+class Unk_23e9c18 : public Unk_23e99f0 {
+public:
+    Unk_23e9c18() { field_54 = 2; }
+    ~Unk_23e9c18() override;
+    void vf5(Unk_d39c60_Desc& desc) override;
+    void vf10() override;
+
+    Unk_ce9be0_Value field_f0;
+    Unk_ce9be0_Value field_130;
+    f32 field_170 = 0.0f;
+    f32 field_174 = 0.0f;
+};
+PKMN_OFFSET_ASSERT(Unk_23e9c18, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_23e9c18, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_23e9c18, field_174, 0x174);
+static_assert(sizeof(Unk_23e9c18) == 0x180, "Unk_23e9c18");
+
+class Unk_23e9aa8 : public Unk_23e99f0 {
+public:
+    Unk_23e9aa8() { field_54 = 3; }
+    ~Unk_23e9aa8() override;
+
+    bool field_ec = false;
+};
+PKMN_OFFSET_ASSERT(Unk_23e9aa8, field_ec, 0xec);
+static_assert(sizeof(Unk_23e9aa8) == 0xf0, "Unk_23e9aa8");

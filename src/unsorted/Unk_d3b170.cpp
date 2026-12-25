@@ -40,27 +40,6 @@ public:
 PKMN_OFFSET_ASSERT(Unk_d3b3a0_Desc, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_d3b3a0_Desc, field_d0, 0xd0);
 
-class Unk_23e9b60 : public Unk_23e99f0 {
-public:
-    ~Unk_23e9b60() override;
-    void vf5(Unk_d39c60_Desc& desc) override;
-};
-
-class Unk_23e9c18 : public Unk_23e99f0 {
-public:
-    ~Unk_23e9c18() override;
-    void vf5(Unk_d39c60_Desc& desc) override;
-    void vf10() override;
-
-    Unk_ce9be0_Value field_f0;
-    Unk_ce9be0_Value field_130;
-    f32 field_170;
-    f32 field_174;
-};
-PKMN_OFFSET_ASSERT(Unk_23e9c18, field_f0, 0xf0);
-PKMN_OFFSET_ASSERT(Unk_23e9c18, field_130, 0x130);
-PKMN_OFFSET_ASSERT(Unk_23e9c18, field_174, 0x174);
-
 // 0x7100d3b170
 void Unk_23e9b60::vf5(Unk_d39c60_Desc& desc) {
     // Only a debug build checks it.
