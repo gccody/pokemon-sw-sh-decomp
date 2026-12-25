@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 
+from .ended import ended
 from .looped import LOOPS
 from .optionals import optional
 from .reshaped import RESHAPES
@@ -427,7 +428,8 @@ def limits(text: str) -> str:
 
 
 SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped,
-             "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once, "oneof": oneof, "limits": limits}
+             "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once, "oneof": oneof, "limits": limits, "ended": ended}
+APART = {"ended"}       # not in the first try of all of them: a guess, wrong more often than not
 
 
 def spelled(text: str, names: str) -> str:
@@ -440,4 +442,5 @@ def spellings(text: str) -> list[str]:
     """The passes that change the text, all of them together first."""
     made = {k: t for k, f in SPELLINGS.items() if (t := f(text)) != text}
     found = [k for k, t in made.items() if t not in [made[x] for x in [*made][:[*made].index(k)]]]
-    return ["+".join(found), *found] if len(found) > 1 else found
+    joined = [k for k in found if k not in APART]
+    return ["+".join(joined), *found] if len(joined) > 1 else found

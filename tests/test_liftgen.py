@@ -10177,3 +10177,36 @@ def test_first_parameter_a_number(monkeypatch):
     assert liftgen.fitting(ADDR, (*best[:3], "", {})) is None
     env.own = lambda a: Sig("Unk_1000", ["u64"])
     assert liftgen.numbered(ADDR, best) is None
+
+
+def test_objects_that_end_with_their_last_use():
+    # the destructor is called before what follows
+    head = "struct Unk_1 {\n    ~Unk_1();\n};\n\n// 0x7100000010\n"
+    text = head + """void f(Unk_2* self) {
+    Unk_1 l0;
+    g(&l0);
+    Unk_3 l1;
+    u32 r0 = h(&l0, &l1);
+    self->field_8 = l1.field_0;
+    self->field_c = r0;
+    return;
+}
+"""
+    out = head + """void f(Unk_2* self) {
+    u32 r0;
+    {
+        Unk_1 l0;
+        g(&l0);
+        Unk_3 l1;
+        r0 = h(&l0, &l1);
+        self->field_8 = l1.field_0;
+    }
+    self->field_c = r0;
+    return;
+}
+"""
+    assert spelled(text, "ended") == out
+    assert "ended" in spellings(text)
+    assert spelled(out, "ended") == out         # there's one already
+    assert spelled(text.replace("    self->field_c = r0;\n", ""), "ended") == text.replace("    self->field_c = r0;\n", "")
+    assert spelled(text.replace("~Unk_1();", ""), "ended") == text.replace("~Unk_1();", "")
