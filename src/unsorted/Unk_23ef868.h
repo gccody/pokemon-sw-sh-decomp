@@ -46,6 +46,8 @@ public:
     void vf16() override;
 
     void Unk_Push();
+    void Unk_Bounce(float32x4_t velocity, float32x4_t direction, f32 speed);
+    void Unk_Steer(float32x4_t velocity, const f32& distance);
 
     f32 field_78 = 0.4f;
     f32 field_7c = 2.5f;
@@ -72,8 +74,8 @@ public:
     f32 field_100 = 0.0f;
     f32 field_104 = 0.0f;
     f32 field_108 = -1.0f;
-    float32x4_t field_110 = {0.0f, 0.0f, 0.0f, 0.0f};
-    float32x4_t field_120 = {0.0f, 0.0f, 0.0f, 0.0f};  // the velocity
+    Unk_23ef868_Vec field_110 = {{0.0f, 0.0f, 0.0f, 0.0f}};  // the velocity to come
+    Unk_23ef868_Vec field_120 = {{0.0f, 0.0f, 0.0f, 0.0f}};  // the velocity
     f32 field_130 = 1.0f;
     f32 field_134 = 0.0f;
     f32 field_138 = 100.0f;
