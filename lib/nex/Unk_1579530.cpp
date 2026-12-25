@@ -44,6 +44,8 @@ template void std::vector<u8, nn::nex::MemAllocator<u8>>::__append(size_t);
 // A byte buffer: a reference-counted object with the vtable 0x710244fb18.
 class Unk_244fb08 : public nn::nex::RefCountedObject {
 public:
+    // `size` zero bytes.
+    explicit Unk_244fb08(size_t size);
     // From its bytes in hexadecimal.
     explicit Unk_244fb08(const nn::nex::String& hex);
     virtual ~Unk_244fb08();
@@ -54,6 +56,11 @@ public:
 };
 
 u64 Unk_15bca70(const nn::nex::String* self);
+
+// 0x71015ce2b0
+Unk_244fb08::Unk_244fb08(size_t size) : field_10(size) {
+    memset(field_10.data(), 0, size);
+}
 
 // 0x71015ce460
 Unk_244fb08::Unk_244fb08(const nn::nex::String& hex) {

@@ -86,6 +86,7 @@ PKMN_OFFSET_ASSERT(Unk_244e758, field_60, 0x60);
 // before the buffer is read and a Buffer.
 class Unk_244e598 : public Unk_244e308 {
 public:
+    Unk_244e598() : field_60(0) {}
     nn::nex::String vf3() const override;
     ~Unk_244e598() override;
 
@@ -94,5 +95,15 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_244e598, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_244e598, field_68, 0x68);
+
+// Vtable 0x710244e6f8 (9 slots), derived from "DynamicGathering": its type
+// name is a String member.
+class Unk_244e6e8 : public Unk_244e598 {
+public:
+    explicit Unk_244e6e8(const char* name) : field_a0(name) {}
+
+    nn::nex::String field_a0;
+};
+PKMN_OFFSET_ASSERT(Unk_244e6e8, field_a0, 0xa0);
 
 void Unk_15b2f20_read(nn::nex::ByteStream* s, Unk_15b2f20& v);
