@@ -7,6 +7,11 @@
 void Unk_171e250_update() {
 }
 
+namespace pead {
+template <typename T>
+class SafeStringBase;
+}  // namespace pead
+
 struct Unk_171e260_8 {
     virtual void vf0();
     virtual void vf1();
@@ -32,7 +37,7 @@ struct Unk_171e260_8 {
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24(u64, u64);
+    virtual void vf24(u64, const pead::SafeStringBase<char>&);
 };
 
 struct Unk_171e260 {
@@ -44,6 +49,6 @@ PKMN_OFFSET_ASSERT(Unk_171e260, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_171e260, field_10, 0x10);
 
 // 0x710171e260
-void Unk_171e260_call(const Unk_171e260* self, u64 value) {
-    self->field_8->vf24(self->field_10, value);
+void Unk_171e260_call(const Unk_171e260* self, const pead::SafeStringBase<char>& string) {
+    self->field_8->vf24(self->field_10, string);
 }

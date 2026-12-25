@@ -51,6 +51,22 @@ public:
         }
     }
 
+    // So many of a character.
+    void append(char c, s32 count) {
+        if (count < 1) {
+            return;
+        }
+        s32 length = calcLength();
+        char* to = buffer();
+        if (count >= m_size - length) {
+            count = m_size - (length + 1);
+        }
+        for (s32 i = 0; i < count; ++i) {
+            to[length + i] = c;
+        }
+        to[length + count] = Unk_1f44105;
+    }
+
     s32 Unk_171b360(const char* format, ...);  // formats
     s32 Unk_171b440(const char* format, ...);  // formats after what's there
 
