@@ -60,7 +60,7 @@ PKMN_OFFSET_ASSERT(Unk_ba75f0, field_5d0, 0x5d0);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 
 // 0x7100ba75f0
-void Unk_ba75f0_call(const Unk_ba75f0* self, u32 value, u64 arg2) {
+void Unk_ba75f0_call(const Unk_ba75f0* self, u32 value, u32 arg2) {
     Unk_1315b90(self->field_5d0, value, arg2, 2, 0, 1);
 }
 
@@ -73,7 +73,7 @@ PKMN_OFFSET_ASSERT(Unk_ba7610, field_5d0, 0x5d0);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 
 // 0x7100ba7610
-void Unk_ba7610_call(const Unk_ba7610* self, u32 value, u64 arg2) {
+void Unk_ba7610_call(const Unk_ba7610* self, u32 value, u32 arg2) {
     Unk_1315b90(self->field_5d0, value, arg2, 2, 0, 1);
 }
 
