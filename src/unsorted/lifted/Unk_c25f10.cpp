@@ -68,7 +68,7 @@ struct Unk_c25f10_Self_0_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_c25f10_Self_0_0, field_280, 0x280);
 bool Unk_c21ad0_get(const Unk_c21ad0*);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -139,7 +139,7 @@ void Unk_c25f10(void* a0, void* a1) {
             break;
         }
     }
-    u64 v1 = Unk_c20c10(&l0);
+    u64 v1 = Unk_c20c10(l0);
     Unk_c25f10_S0* p2 = &reinterpret_cast<Unk_c25f10_S0*>(p1)[v1];
     void* p3 = p2->field_10;
     if (p3 != p2->field_18) {

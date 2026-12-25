@@ -253,11 +253,10 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x7100b96c70
-void Unk_b96c70(void* a0, void* a1, f32 a2) {
-    void** self = static_cast<void**>(a0);
-    Unk_239a418** p1_ = static_cast<Unk_239a418**>(a1);
-    Unk_239a418_Ref<Unk_b96c70_Local38_0> l0 =
-        Unk_b33aa0(static_cast<const Unk_b33500_Self*>(*self), Unk_239a418_Ref<Unk_239a418>(*p1_));
+void Unk_b96c70(Unk_239a418_Ref<Unk_b33500_Self> self,
+                Unk_239a418_Ref<Unk_239a418> object,
+                f32 a2) {
+    Unk_239a418_Ref<Unk_b96c70_Local38_0> l0 = Unk_b33aa0(self.m_ptr, object);
     Unk_b96c70_Local38_0* p0 = l0.m_ptr;
     if (p0 != nullptr) {
         if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
@@ -277,8 +276,7 @@ void Unk_b96c70(void* a0, void* a1, f32 a2) {
             return;
         }
     }
-    Unk_239a418_Ref<Unk_b96c70_Local48_0> l1 =
-        Unk_b33a30(static_cast<const Unk_b33500_Self*>(*self), Unk_239a418_Ref<Unk_239a418>(*p1_));
+    Unk_239a418_Ref<Unk_b96c70_Local48_0> l1 = Unk_b33a30(self.m_ptr, object);
     Unk_b96c70_Local48_0* p3 = l1.m_ptr;
     if (p3 != nullptr) {
         if (__atomic_load_n(&p3->field_54, __ATOMIC_ACQUIRE) != 0) {

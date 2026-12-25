@@ -10,7 +10,7 @@ PKMN_OFFSET_ASSERT(Unk_c20ea0_Result, field_10, 0x10);
 
 struct Unk_e83430;
 class Unk_23f4760;
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 Unk_c20ea0_Result* Unk_c20ea0(const u8&);
 void Unk_e83430_call(const Unk_e83430* self, void* key);
 f32 Unk_e83a20(void* self, void* key);
@@ -40,7 +40,7 @@ void Unk_c2eb30(void* a0, void* a1) {
     Unk_c2eb30_Self* self = static_cast<Unk_c2eb30_Self*>(a0);
     Unk_23f4760* parts = reinterpret_cast<Unk_23f4760*>(self->field_100);
     for (u8 i = 0; i < 11; ++i) {
-        if (Unk_c20c10(a1) == i) {
+        if (Unk_c20c10(*static_cast<const u32*>(a1)) == i) {
             Unk_Start(parts, Unk_StartKey(i));
             Unk_e83930(parts, Unk_StartKey(i), Unk_LastFrame(parts, Unk_StartKey(i)));
         } else {

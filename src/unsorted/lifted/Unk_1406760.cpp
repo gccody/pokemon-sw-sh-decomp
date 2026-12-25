@@ -89,7 +89,7 @@ Unk_239a418_Ref<void> Unk_13f9120(void*);
 void Unk_e3ef30(void*);
 void Unk_e3ece0(void*, u32);
 void Unk_e3eea0(void*);
-void Unk_e3ed90(void*, u64, u64);
+void Unk_e3ed90(void*, s32, u32);
 void Unk_e3e110(void*);
 bool Unk_e3e3b0_check(const Unk_e3e3b0*);
 u32 Unk_e3ee80(void*);
@@ -126,7 +126,7 @@ bool Unk_1406760(void* a0) {
                 void* p4 = l0.m_ptr;
                 u32 v5 = self->field_70;
                 u32 v6 = self->field_74;
-                Unk_e3ed90(p4, static_cast<u64>(v5), static_cast<u64>(v6));
+                Unk_e3ed90(p4, v5, v6);
                 self->field_84 = 1;
                 v1 = false;
             }

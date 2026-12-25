@@ -30,6 +30,12 @@ Unk_b33500_Ref Unk_b38b80(void* object, Unk_b33500_Ref ref);
 Unk_b33500_Ref Unk_b38da0(void* object, Unk_b33500_Ref ref);
 Unk_b33500_Ref Unk_b39060(void* object, Unk_b33500_Ref ref);
 
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b35f80(void* object, void* ref, u32 arg);
+
+inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_Find(void* object, Unk_b33500_Ref ref) {
+    return Unk_b35f80(object, &ref, 0);
+}
+
 // 0x7100b33510
 bool Unk_b33510(const Unk_b33500_Self* self, Unk_b33500_Ref ref) {
     return Unk_b378c0(self->field_58, ref);
@@ -103,4 +109,12 @@ Unk_b33500_Ref Unk_b33aa0(const Unk_b33500_Self* self, Unk_b33500_Ref ref) {
 // 0x7100b33b10
 Unk_b33500_Ref Unk_b33b10(const Unk_b33500_Self* self, Unk_b33500_Ref ref) {
     return Unk_b39060(self->field_58, ref);
+}
+
+// 0x7100b33cd0
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b33cd0(const Unk_b33500_Self* self, Unk_b33500_Ref ref) {
+    void* list = self->field_58;
+    Unk_239a418* object = ref.Get();
+    Unk_b33500_Ref held(object);
+    return Unk_Find(list, Unk_b33500_Ref(object));
 }

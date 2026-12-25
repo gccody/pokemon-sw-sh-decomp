@@ -244,7 +244,7 @@ void Unk_d3def0(void*, u32);
 void Unk_d40770(void*, bool, f32);
 void Unk_d409c0(void*, void*, u32, f32);
 void Unk_c73370(void*, void*, f32);
-void Unk_c73490(void*, u32);
+void Unk_c73490(void*, bool);
 bool Unk_d44bc0(void*);
 void Unk_c6ccb0(Unk_23dcdd0*, const u64&, bool, bool, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -327,8 +327,8 @@ void Unk_d45de0(void* a0) {
     Unk_d40770(self, true, v3);
     Unk_d409c0(self, &Unk_1f07b10, 0x2d03fe, 6e+01f);
     Unk_c73370(self->field_5f0, &Unk_1f07ae0, v3);
-    Unk_c73490(self->field_5f0, 0);
-    Unk_c73490(self->field_610, 1);
+    Unk_c73490(self->field_5f0, false);
+    Unk_c73490(self->field_610, true);
     Unk_d45de0_Self_2b8* p10 = self->field_2b8;
     Unk_d45de0_Self_2b8_80* p12;
     if (p10 != nullptr) {

@@ -679,7 +679,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 u64 Unk_65d700();
 extern u32 Unk_2771620;
 u32 Unk_c21ad0_get(const Unk_c21ad0*);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_c26510(void*, u32, u64);
 
@@ -1207,7 +1207,7 @@ void Unk_c25d10(void* a0, void* a1) {
             break;
         }
     }
-    u64 v5 = Unk_c20c10(&l0);
+    u64 v5 = Unk_c20c10(l0);
     Unk_c25d10_S0* p2 = &static_cast<Unk_c25d10_S0*>(reinterpret_cast<void*>(v1))[v5];
     void* p3 = p2->field_10;
     void* p4 = p2->field_18;

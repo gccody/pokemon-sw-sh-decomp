@@ -18,12 +18,6 @@ using Unk_2771620_OrderedMap =
 struct Unk_dd1d70 {
     u64 _0[4];
 };
-struct Unk_dd1f00 {
-    u64 _0[4];
-};
-struct Unk_dd2090 {
-    u64 _0[4];
-};
 struct Unk_dd2330 {
     u64 _0[4];
 };
@@ -37,26 +31,6 @@ Unk_2771620_OrderedMap<u64, Unk_dd1d70>::__base::__emplace_unique_key_args<
     std::tuple<>>(const u64&,
                   const std::piecewise_construct_t&,
                   std::tuple<const u64&>&&,
-                  std::tuple<>&&);
-// 0x7100dd1f00
-template std::pair<Unk_2771620_OrderedMap<u64, Unk_dd1f00>::__base::iterator, bool>
-Unk_2771620_OrderedMap<u64, Unk_dd1f00>::__base::__emplace_unique_key_args<
-    u64,
-    const std::piecewise_construct_t&,
-    std::tuple<const u64&>,
-    std::tuple<>>(const u64&,
-                  const std::piecewise_construct_t&,
-                  std::tuple<const u64&>&&,
-                  std::tuple<>&&);
-// 0x7100dd2090
-template std::pair<Unk_2771620_OrderedMap<u32, Unk_dd2090>::__base::iterator, bool>
-Unk_2771620_OrderedMap<u32, Unk_dd2090>::__base::__emplace_unique_key_args<
-    u32,
-    const std::piecewise_construct_t&,
-    std::tuple<const u32&>,
-    std::tuple<>>(const u32&,
-                  const std::piecewise_construct_t&,
-                  std::tuple<const u32&>&&,
                   std::tuple<>&&);
 // 0x7100dd2330
 template std::pair<Unk_2771620_OrderedMap<u64, Unk_dd2330>::__base::iterator, bool>

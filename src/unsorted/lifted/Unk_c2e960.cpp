@@ -255,7 +255,7 @@ struct Unk_c35c50_Self {
     Unk_c35c50_Self_f8* field_f8;
 };
 PKMN_OFFSET_ASSERT(Unk_c35c50_Self, field_f8, 0xf8);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 Unk_c20ea0_Result* Unk_c20ea0(const u8&);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 u32 Unk_c25c90(u64, void*);
@@ -285,7 +285,7 @@ void Unk_c2e960(void* a0) {
     u32 v1 = v0 == 1;
     Unk_c2e960_Local28 l0;
     l0.field_0 = 4;
-    u8 r0 = Unk_c20c10(&l0);
+    u8 r0 = Unk_c20c10(*reinterpret_cast<const u32*>(&l0));
     u8 l1;
     l1 = r0;
     Unk_c20ea0_Result* r1 = Unk_c20ea0(*&l1);
@@ -301,7 +301,7 @@ void Unk_c2e960(void* a0) {
     u32 r3 = Unk_c25c90(reinterpret_cast<u64>(p3->field_60), &l0);
     u32 v4 = r3 != 0;
     l0.field_0 = 0xb;
-    u8 r4 = Unk_c20c10(&l0);
+    u8 r4 = Unk_c20c10(*reinterpret_cast<const u32*>(&l0));
     l1 = r4;
     Unk_c20ea0_Result* r5 = Unk_c20ea0(*&l1);
     void* p4 = self->field_2b0;

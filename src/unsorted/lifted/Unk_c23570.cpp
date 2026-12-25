@@ -300,7 +300,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
 u32 Unk_c20c90(void*);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 
 // 0x7100c23570
 u64 Unk_c23570(void* a0) {
@@ -425,7 +425,8 @@ Unk_23f4660* Unk_New::Unk_c24d50(void* a0, void* a1, void* a2, void* a3) {
 // 0x7100c25c20
 void* Unk_c25c20(u64 a0, void* a1, void* a2) {
     u32* p2_ = static_cast<u32*>(a2);
-    Unk_c25c20_S0* p0 = &static_cast<Unk_c25c20_S0*>(reinterpret_cast<void*>(a0))[Unk_c20c10(a1)];
+    Unk_c25c20_S0* p0 = &static_cast<Unk_c25c20_S0*>(
+        reinterpret_cast<void*>(a0))[Unk_c20c10(*static_cast<const u32*>(a1))];
     u64 v0 = static_cast<u64>(*p2_);
     return static_cast<Unk_Stride<0x140>*>(p0->field_8) + v0;
 }

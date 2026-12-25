@@ -124,8 +124,8 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1b8, field_48, 0x48);
 u64 Unk_d1df20(void*);
 void Unk_135a2d0(void*, u64);
 void Unk_c627e0_call(Unk_c627e0*, bool);
-void Unk_c73490(void*, u32);
-void Unk_d2b100(void*, u32);
+void Unk_c73490(void*, bool);
+void Unk_d2b100(void*, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_27d6158_Data_0* Unk_27d6158;
@@ -153,13 +153,13 @@ bool Unk_d1ef70(void* a0) {
         p6->vf16();
         Unk_c627e0_call(reinterpret_cast<Unk_c627e0*>(p6), false);
         if (p6->field_2b8 != nullptr)
-            Unk_c73490(p6->field_2b8, 0);
+            Unk_c73490(p6->field_2b8, false);
         if (p6->field_2b0 != nullptr)
-            Unk_d2b100(p6->field_2b0, 0);
+            Unk_d2b100(p6->field_2b0, false);
         if (p6->field_358 != nullptr)
-            Unk_c73490(p6->field_358, 0);
+            Unk_c73490(p6->field_358, false);
         if (p6->field_350 != nullptr)
-            Unk_d2b100(p6->field_350, 0);
+            Unk_d2b100(p6->field_350, false);
         u64 v1 = p6->field_1a8;
         if (v1 != 0xcbf29ce484222645)
             Unk_135a2d0(p1.m_ptr, v1);

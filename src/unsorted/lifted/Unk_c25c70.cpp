@@ -22,7 +22,7 @@ struct Unk_c25ce0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_c25ce0_S0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_c25ce0_S0, field_10, 0x10);
-u8 Unk_c20c10(void*);
+u8 Unk_c20c10(const u32&);
 u32 Unk_c21900(const u32&);
 bool Unk_c218d0(const u32&);
 u64* Unk_b72950();
@@ -41,8 +41,8 @@ u64 Unk_c25c70(u64 a0, void* a1, void* a2) {
 
 // 0x7100c25c90
 u32 Unk_c25c90(u64 a0, void* a1) {
-    Unk_c25c90_S0* p0 =
-        reinterpret_cast<Unk_c25c90_S0*>(a0 + static_cast<u64>(Unk_c20c10(a1)) * 0x30);
+    Unk_c25c90_S0* p0 = reinterpret_cast<Unk_c25c90_S0*>(
+        a0 + static_cast<u64>(Unk_c20c10(*static_cast<const u32*>(a1))) * 0x30);
     return static_cast<u32>(p0->field_10 - p0->field_8 >> 6) * 0xcccccccd;
 }
 
