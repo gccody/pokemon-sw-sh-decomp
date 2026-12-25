@@ -1,7 +1,8 @@
 // Scope: common
 //
 // What the trainer license's classes are built on (vtable 0x7102441f08): a holder,
-// a name, a callable. The constructor ends with what sets it back to the start.
+// a name, a callable. The constructor ends with what sets it back to the start;
+// vf16 is the step of its opening.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -23,13 +24,14 @@ class Unk_2441f08 : public Unk_239a418, public Unk_14a7eb0_Interface {
 public:
     Unk_2441f08(void* a1);
 
+    const Unk_239a418_Type* vf_type() override;
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual bool vf13();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
@@ -37,14 +39,14 @@ public:
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual bool vf21();
     virtual void vf22();
-    virtual void vf23();
 
     // Back to the start: no object, nothing to call.
     void Unk_14a7eb0_Reset() {
         field_a8.Reset();
-        field_d8 = 0;
+        field_d8 = false;
+        field_d9 = false;
         field_dc = 1;
         field_b0 = 0;
         if (void (*manager)(void*) = field_220.field_8) {
@@ -69,7 +71,8 @@ public:
     void* field_c0 = nullptr;
     void* field_c8 = nullptr;
     u64 field_d0;
-    u16 field_d8;
+    bool field_d8;
+    bool field_d9;
     u32 field_dc;
     u32 field_e0 = 0;
     Unk_236d4b8 field_f0;
@@ -86,4 +89,41 @@ PKMN_OFFSET_ASSERT(Unk_2441f08, field_380, 0x380);
 Unk_2441f08::Unk_2441f08(void* a1) {
     field_70 = field_68 = a1;
     Unk_14a7eb0_Reset();
+}
+
+// 0x71014a9370 (Shield 0x71014a9400)
+void Unk_2441f08::vf16() {
+    switch (field_78) {
+        case 1:
+        case 4:
+            switch (field_b0) {
+                case 0:
+                case 4:
+                    if (field_e0 == field_b0)
+                        field_78 = 6;
+                    break;
+                case 1:
+                    field_78 = 4;
+                    break;
+                case 2:
+                    field_78 = 1;
+                    break;
+                case 3:
+                    break;
+            }
+            break;
+        case 2:
+            vf18();
+            field_78 = 3;
+        case 3:
+            if (vf21())
+                field_78 = 4;
+            break;
+        case 5:
+            if (vf13()) {
+                field_d8 = false;
+                field_78 = 7;
+            }
+            break;
+    }
 }

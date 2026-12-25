@@ -3,8 +3,12 @@
 // from Unk_2771620's allocator, like Unk_23c4ef0_Map (src/unsorted/Unk_23c4ef0.h).
 // Their code doesn't depend on the mapped type, which isn't known: each map gets
 // a placeholder, named after its __rehash. Their users aren't decompiled yet.
+#include <tuple>
+
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_112dd40.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
 
@@ -315,13 +319,31 @@ template void Unk_2771620_Map<u64, Unk_ef8ea0>::__table::__rehash(size_t);
 // The maps of Unk_112dd40 and Unk_112e110 (0x710112dc30-0x710112e110) are
 // instantiated by their users, in src/contents/pokecamp/source/Unk_112a570.cpp.
 
+// A name and its text.
+struct Unk_12f8ff0_String : Unk_112dd40 {
+    Unk_12f8ff0_String() : Unk_112dd40("") {}
+
+    Unk_239a418_Ref<Unk_239a418> field_18;
+};
+PKMN_SIZE_ASSERT(Unk_12f8ff0_String, 0x20);
+
 // The mapped type of the map whose __rehash is 0x71012f8ff0.
-struct Unk_12f8ff0 {};  // its layout isn't known (nothing here reads it)
+struct Unk_12f8ff0 {
+    Unk_12f8ff0_String field_0[7];
+};
 
 // 0x71012f8ee0
 template void Unk_2771620_Map<u64, Unk_12f8ff0>::__table::rehash(size_t);
 // 0x71012f8ff0
 template void Unk_2771620_Map<u64, Unk_12f8ff0>::__table::__rehash(size_t);
+// 0x71012f92b0 (Shield 0x71012f92e0)
+template Unk_2771620_Map<u64, Unk_12f8ff0>::__table::__node_holder
+Unk_2771620_Map<u64, Unk_12f8ff0>::__table::
+    __construct_node_hash<const std::piecewise_construct_t&, std::tuple<const u64&>, std::tuple<>>(
+        size_t,
+        const std::piecewise_construct_t&,
+        std::tuple<const u64&>&&,
+        std::tuple<>&&);
 
 // The mapped type of the map whose __rehash is 0x710135cce0.
 struct Unk_135cce0 {};  // its layout isn't known (nothing here reads it)
