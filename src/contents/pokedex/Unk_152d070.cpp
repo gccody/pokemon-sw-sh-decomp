@@ -58,7 +58,7 @@ void Unk_14ab040(u64 parts, const u64& key, bool visible);
 void Unk_14ba7b0(void* icon, u64 loader, u64 picture, u32 arg3);
 void Unk_14bc060(void* picture, void* pokemon, u32, void* callable);
 void Unk_14e1a30(u64 pane, bool active);
-void Unk_14e6d90(u64 list, const Unk_14e62c0_Cell& cell, u32 arg2);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 u64 Unk_14e6510(void* list, void* cell);
 void Unk_15288e0(void* self, u64 label, u64 pane);
 void Unk_1528ca0(void* self, void* pokemon, u32 index, bool registered);

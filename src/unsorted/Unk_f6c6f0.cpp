@@ -18,7 +18,7 @@ Unk_14e6d50_Pair Unk_14e6d50_split(const Unk_14e6d50* self);
 void Unk_14e6550(u64 handle, void* arg, bool arg2, bool arg3);
 // Where the button with the pane `hash` is in the grid, and its size, in cells.
 void Unk_14e62c0(u64 handle, const u64& hash, Unk_14e62c0_Cell* cell, Unk_14e62c0_Cell* size);
-void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, u32 value);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 
 // Its panes.
 void Unk_14e1a00(void* pane, bool value);
@@ -87,27 +87,28 @@ void Unk_f6c850(void* self, s32 index, bool value) {
         Unk_14e1a00(pane, value);
 }
 
+// Shows or hides the cells of a grid's part.
+static inline void Unk_f6c6f0_Fill(u64 grid, const u64& key, bool visible) {
+    Unk_14e62c0_Cell cell = {0, 0};
+    Unk_14e62c0_Cell size = {0, 0};
+    Unk_14e62c0(grid, key, &cell, &size);
+    for (s32 row = cell.field_4; row < cell.field_4 + size.field_4; row++) {
+        for (s32 column = cell.field_0; column < cell.field_0 + size.field_0; column++) {
+            Unk_14e62c0_Cell at = {column, row};
+            Unk_14e6d90(grid, at, visible);
+        }
+    }
+}
+
 // 0x7100f6c870
 // Hides the button's pane and clears its cells.
-// NON_MATCHING: the outer loop's bound adds the two loaded values the other
-// way round (add w11, w10, w9 for add w11, w9, w10); writing the sum the
-// other way reallocates the loop's registers.
 void Unk_f6c870(Unk_27e15d0* self, s32 index) {
     Unk_27e15d0_Button& button = self->field_5f8[index];
     if (button.field_8)
         Unk_14e1a00(button.field_8, false);
     if (button.field_8)
         Unk_14e1a30(reinterpret_cast<u64>(button.field_8), 0);
-    u64 grid = self->field_5e8();
-    Unk_14e62c0_Cell cell = {0, 0};
-    Unk_14e62c0_Cell size = {0, 0};
-    Unk_14e62c0(grid, self->field_5f8[index].field_0, &cell, &size);
-    for (s32 row = cell.field_4; row < cell.field_4 + size.field_4; row++) {
-        for (s32 column = cell.field_0; column < cell.field_0 + size.field_0; column++) {
-            Unk_14e62c0_Cell at = {column, row};
-            Unk_14e6d90(grid, at, false);
-        }
-    }
+    Unk_f6c6f0_Fill(self->field_5e8(), self->field_5f8[index].field_0, false);
 }
 
 // What Unk_e7eb10 finds by index: what it holds at +0x60.

@@ -24,7 +24,7 @@ void* Unk_12d2130(void*);
 u8 Unk_765de0(void*);
 void Unk_12e9a10(void*, u32, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 extern u8 Unk_1f32400 __attribute__((visibility("hidden")));
 extern u8 Unk_1f324c0 __attribute__((visibility("hidden")));
 extern u8 Unk_1f32580 __attribute__((visibility("hidden")));

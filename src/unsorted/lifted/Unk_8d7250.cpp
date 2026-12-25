@@ -212,7 +212,7 @@ struct Unk_23f41d0 {
     }
 };
 void Unk_14ab040(u64, const u64&, bool);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 Unk_23bbe68* Unk_8d3e00(void*, void*);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);

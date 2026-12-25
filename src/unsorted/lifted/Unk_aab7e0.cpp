@@ -30,7 +30,7 @@ struct Unk_aab7e0_Self {
 PKMN_OFFSET_ASSERT(Unk_aab7e0_Self, field_100, 0x100);
 u64 Unk_e840a0(Unk_23f4760*, const char*);
 f64 Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
-f64 Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
+f64 Unk_14e6d90(u64, const Unk_14e62c0_Cell&, bool);
 
 // 0x7100aab7e0
 f64 Unk_aab7e0(u64 a0) {

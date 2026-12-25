@@ -187,7 +187,7 @@ void* Unk_14e6510(void*, void*);
 void* Unk_a96210(void*, u64);
 bool Unk_a96330(void*, u64);
 void Unk_14e62c0(u64, const u64&, Unk_14e62c0_Cell*, Unk_14e62c0_Cell*);
-void Unk_14e6d90(u64, const Unk_14e62c0_Cell&, u32);
+void Unk_14e6d90(u64 handle, const Unk_14e62c0_Cell& cell, bool value);
 
 // 0x7100a8be70
 void Unk_a8be70(void* a0) {

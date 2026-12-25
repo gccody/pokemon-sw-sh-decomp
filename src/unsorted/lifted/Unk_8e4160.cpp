@@ -347,7 +347,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_14d9c40(Unk_2443e50*);
 void Unk_8fabd0(void*, u32);
 void Unk_905c90(u64, u32);
-bool Unk_900780(u64, u32);
+bool Unk_900780(u64 a0, bool a1);
 void Unk_8f4880(void*, u32);
 
 // 0x71008e4160
@@ -414,10 +414,10 @@ void Unk_8ea6b0(void* a0, u32 a1) {
 // 0x71008eb030
 bool Unk_8eb030(void* a0) {
     Unk_8eb030_Self* self = static_cast<Unk_8eb030_Self*>(a0);
-    if (!Unk_900780(self->field_20, 1)) {
+    if (!Unk_900780(self->field_20, true)) {
         return false;
     }
-    return Unk_900780(self->field_20, 0);
+    return Unk_900780(self->field_20, false);
 }
 
 // 0x71008eb1c0
