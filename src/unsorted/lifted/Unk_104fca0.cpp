@@ -61,7 +61,8 @@ struct Unk_104fca0_Self_68 {
     virtual void vf1();
     virtual u64 vf2();
 };
-void Unk_1076e30(void*);
+struct Unk_1076f70_Self;
+void Unk_1076e30(Unk_1076f70_Self*);
 u64 Unk_105a420(void*, void*);
 Unk_104fca0_Local18_ Unk_105fdc0(u64);
 Unk_104fca0_Local18____ Unk_105fbf0(void*);
@@ -69,7 +70,7 @@ Unk_104fca0_Local18____ Unk_105fbf0(void*);
 // 0x710104fca0
 u64 Unk_104fca0(void* a0) {
     Unk_104fca0_Self* self = static_cast<Unk_104fca0_Self*>(a0);
-    Unk_1076e30(self->field_368);
+    Unk_1076e30(reinterpret_cast<Unk_1076f70_Self*>(self->field_368));
     u32 v0;
     u32 v1;
     if (self->field_2f8 != 0) {
