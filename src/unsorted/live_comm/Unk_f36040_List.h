@@ -15,7 +15,9 @@ struct Unk_14f1840 : Unk_239a418 {
     virtual void vf9();
     virtual void vf10();
 
-    u8 _60[0xc0 - 0x60];
+    u8 _60[0x82 - 0x60];
+    bool field_82;
+    u8 _83[0xc0 - 0x83];
     Unk_add740_Callable field_c0;
     u8 _140[0x80];
     Unk_add740_Callable field_1c0;
@@ -23,6 +25,7 @@ struct Unk_14f1840 : Unk_239a418 {
     u8 _2c0[0x4e2];
     bool field_7a2;
 };
+PKMN_OFFSET_ASSERT(Unk_14f1840, field_82, 0x82);
 PKMN_OFFSET_ASSERT(Unk_14f1840, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_14f1840, field_1c0, 0x1c0);
 PKMN_OFFSET_ASSERT(Unk_14f1840, field_240, 0x240);
