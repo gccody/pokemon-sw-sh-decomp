@@ -306,7 +306,6 @@ struct Unk_b56650_Local18 {
 };
 PKMN_OFFSET_ASSERT(Unk_b56650_Local18, field_0, 0x0);
 void Unk_b34150(void*);
-void Unk_b35490(void*);
 void Unk_b3c860(void*);
 u64 Unk_599a80(u64);
 void Unk_b3c680(void*);
@@ -346,18 +345,6 @@ void Unk_b327e0(void* a0) {
 // 0x7100b34450
 void Unk_b34450(void* a0) {
     Unk_b34150(a0);
-    operator delete(a0);
-}
-
-// 0x7100b39ae0
-void Unk_b39ae0(void* a0) {
-    Unk_b35490(a0);
-    operator delete(a0);
-}
-
-// 0x7100b39ba0
-void Unk_b39ba0(void* a0) {
-    Unk_b35490(a0);
     operator delete(a0);
 }
 
