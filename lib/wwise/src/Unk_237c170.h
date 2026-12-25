@@ -514,7 +514,9 @@ public:
     u32 field_98_30 : 1;
     u32 field_98_31 : 1;
     u32 : 0;
-    u32 field_9c_0 : 17;
+    u32 field_9c_0 : 12;
+    u32 field_9c_12 : 1;
+    u32 field_9c_13 : 4;
     u32 field_9c_17 : 1;
     u32 field_9c_18 : 1;
     u32 field_9c_19 : 1;
