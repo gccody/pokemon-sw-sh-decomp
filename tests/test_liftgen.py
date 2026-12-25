@@ -10312,6 +10312,8 @@ def test_searches_with_iterator_classes():
 """
     out = spelled(text, "walkfinds")
     assert "walkfinds" in spellings(text)
+    assert "Unk_WalkOver(const Unk_WalkOver& other) : m_at(other.m_at) {}" in out
+    assert spelled(text, "plainfinds") == "".join(x for x in out.splitlines(True) if "    Unk_WalkOver(" not in x)
     assert out[out.rindex("// 0x71"):] == """// 0x7100000010
 bool f(Unk_1* self, u64 a1) {
     Unk_2* p2;

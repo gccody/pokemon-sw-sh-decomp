@@ -23,7 +23,7 @@ from .inside import inside
 from .looped import LOOPS
 from .optionals import optional
 from .reshaped import RESHAPES
-from .walkfinds import rooms, walkfinds
+from .walkfinds import plainfinds, rooms, walkfinds
 
 END = re.compile(r"static_cast<void\*>\(reinterpret_cast<\w+\*>\(&(\w+)->field_([0-9a-f]+)\)\) (>|<|<=|>=) (\w+)")
 
@@ -431,8 +431,8 @@ def limits(text: str) -> str:
 
 SPELLINGS = {"numbers": numbers, "stores": stores, "strides": strides, "sizes": sizes, "cases": cases, "flags": flags, "after": after, "converted": converted, "lanes": lanes, "states": states, "taken": taken, "optional": optional, "firsts": firsts, "shorts": shorts, "unscoped": unscoped,
              "elements": elements, "literal": literal, **RESHAPES, **LOOPS, "at_once": at_once, "oneof": oneof, "limits": limits, "ended": ended, "inside": inside, "walkfinds": walkfinds,
-             "rooms": rooms}
-APART = {"ended", "inside", "walkfinds", "rooms"}       # not in the first try of all of them: guesses, wrong more often than not
+             "plainfinds": plainfinds, "rooms": rooms}
+APART = {"ended", "inside", "walkfinds", "plainfinds", "rooms"}       # not in the first try of all of them: guesses, wrong more often than not
 
 
 def spelled(text: str, names: str) -> str:
