@@ -43,7 +43,7 @@ void Unk_2432ae0::Unk_1379f10(u8 value) {
 }
 
 // 0x7101379f20
-u8 Unk_2432ae0::Unk_1379f20() {
+u32 Unk_2432ae0::Unk_1379f20() {
     return field_60.field_4b03;
 }
 

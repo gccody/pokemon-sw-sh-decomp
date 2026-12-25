@@ -17,6 +17,34 @@ void Unk_152a790_call(void* self);
 void Unk_152c2a0_call(void* self);
 void Unk_15248c0_call(void* self);
 
+// What the details view keeps of each form: its number, and four flags.
+struct Unk_2447cf0_Form {
+    u32 Unk_Kind() const {
+        if (field_0_31)
+            return 1;
+        if (field_0_30)
+            return 0;
+        return 2;
+    }
+    u32 Unk_Sex() const { return field_0_30 | field_0_31 << 1; }
+
+    u32 field_0_0 : 28;
+    u32 field_0_28 : 1;
+    u32 field_0_29 : 1;
+    u32 field_0_30 : 1;
+    u32 field_0_31 : 1;
+};
+PKMN_SIZE_ASSERT(Unk_2447cf0_Form, 0x4);
+
+// The parts of its layout, as its functions read them.
+class Unk_2447cf0_Parts : public Unk_239a418 {
+public:
+    u8 _60[0x280];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_2447cf0_Parts, field_2e0, 0x2e0);
+
 // The Pokedex's details view (vtable 0x7102447cf0: "ViewDetails").
 class Unk_2447cf0 : public Unk_23f4660 {
 public:
@@ -27,8 +55,60 @@ public:
 
     void Unk_1525470(Unk_23f6118* bar);
     void Unk_1525710(Unk_23f6118* bar);
-    void Unk_1527a40(bool value);
+    void Unk_1527a40(u32 value);
+
+    const Unk_239a418_Ref<Unk_2447cf0_Parts>& Unk_Parts() const {
+        return reinterpret_cast<const Unk_239a418_Ref<Unk_2447cf0_Parts>&>(
+            field_100._8[0x1b0 - 0x8]);
+    }
+    const Unk_239a418_Ref2<Unk_2447cf0_Parts>& Unk_Parts2() const {
+        return reinterpret_cast<const Unk_239a418_Ref2<Unk_2447cf0_Parts>&>(
+            field_100._8[0x1b0 - 0x8]);
+    }
+    void Unk_SetLanguage(u32 index, u32 language) { field_9e4[index] = language; }
+    void* Unk_Picture() const {
+        return *reinterpret_cast<void* const*>(&field_100._8[0x3c8 - 0x8]);
+    }
+    // The next species of the list that's registered, `step` at a time (0 when there's none).
+    u32 Unk_Next(s32 step) const {
+        if (field_5d8 == nullptr || field_5d4 == 0)
+            return 0;
+        for (s32 i = 0; i < 400; ++i) {
+            if (field_5d8[i] != field_5d4)
+                continue;
+            s32 at = i;
+            for (u32 j = 0; j < 400; ++j) {
+                at += step;
+                if (at > 399)
+                    at = 0;
+                else if (at < 0)
+                    at = 399;
+                if (Unk_IsRegistered(at))
+                    return field_5d8[at];
+            }
+            break;
+        }
+        return field_5d4;
+    }
+    bool Unk_IsRegistered(s32 index) const;
+
+    u8 _5cb[0x5d4 - 0x5cb];
+    // The species shown, and the list of the Pokedex's 400.
+    u32 field_5d4;
+    const u32* field_5d8;
+    // The species' forms, how many, and the one shown.
+    Unk_2447cf0_Form field_5e0[256];
+    s16 field_9e0;
+    s16 field_9e2;
+    // The languages it's registered in (-1 after the last).
+    u32 field_9e4[9];
+    u32 field_a08;
 };
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5d4, 0x5d4);
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5e0, 0x5e0);
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_9e2, 0x9e2);
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_9e4, 0x9e4);
+PKMN_OFFSET_ASSERT(Unk_2447cf0, field_a08, 0xa08);
 
 // The list's background view (vtable 0x7102448020: "ViewBg").
 class Unk_2448020 : public Unk_23f4660 {
