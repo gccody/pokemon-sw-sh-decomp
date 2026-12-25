@@ -20,15 +20,6 @@ struct nn::nex::StepSequenceJob {
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_190, 0x190);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_198, 0x198);
-struct Unk_27f9af8_Data_8 {
-    virtual void vf0();
-    virtual void vf1();
-};
-struct Unk_27f9af8_Data {
-    u64 _0[0x1];
-    Unk_27f9af8_Data_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_27f9af8_Data, field_8, 0x8);
 struct nn::nex::String {
     void Unk_15bc310();
 };
@@ -38,27 +29,6 @@ struct Unk_159b760_Self_190 {
 };
 struct nn::nex::ProtocolCallContext {
     ~ProtocolCallContext();
-};
-struct Unk_244d198 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    Unk_244d198() {}
-};
-struct Unk_23a2630 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_23a2630() {}
 };
 struct Unk_15a79f0_Arg1 {
     u64 _0[0x3];
@@ -92,30 +62,9 @@ struct Unk_244d740 {
     virtual void vf23();
     Unk_244d740() {}
 };
-void Unk_15b6e10(void*);
-extern Unk_27f9af8_Data Unk_27f9af8;
 void Unk_15bc5d0(const char*, const char*);
 Unk_15b6dc0_Result* Unk_15b6dc0(u64);
 void Unk_162eed0(nn::nex::ClientProtocol*, u32);
-
-// 0x710159b760
-void Unk_159b760(void* a0) {
-    new (a0) Unk_244d198;
-    Unk_27f9af8_Data_8* p0 = Unk_27f9af8.field_8;
-    if (p0 != nullptr) {
-        p0->vf1();
-    }
-    Unk_27f9af8.field_8 = nullptr;
-    new (static_cast<u8*>(a0) + 0x198) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_198)->Unk_15bc310();
-    Unk_159b760_Self_190* p1 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_190;
-    if (p1 != nullptr) {
-        p1->vf1();
-    }
-    reinterpret_cast<nn::nex::ProtocolCallContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_a0)->~ProtocolCallContext();
-    static_cast<nn::nex::StepSequenceJob*>(a0)->~StepSequenceJob();
-    Unk_15b6e10(a0);
-}
 
 // 0x71015a79f0
 void Unk_15a79f0(void*, void* a1) {

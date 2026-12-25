@@ -199,16 +199,34 @@ struct Unk_1583130_Traits<1> {
     }
     static void Complete(void* job, Unk_15bbc10* result) { Unk_1584610(job, result); }
 };
+// The parameter of the call that prepares the update of an object's data (vtable
+// 0x710244ca18).
+class Unk_244ca18_Base : public nn::nex::RootObject {
+public:
+    Unk_244ca18_Base& operator=(const Unk_244ca18_Base& other) {
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        m_size = other.m_size;
+        field_20 = other.field_20;
+        field_28 = other.field_28;
+        return *this;
+    }
+
+    u8 field_8;
+    u64 field_10;
+    u32 m_size;
+    u64 field_20;
+    nn::nex::qVector<nn::nex::String> field_28;
+};
+class Unk_244ca18 : public Unk_244ca18_Base {};
+PKMN_OFFSET_ASSERT(Unk_244ca18, field_28, 0x28);
+PKMN_SIZE_ASSERT(Unk_244ca18, 0x40);
+
 // The job that updates an object's data: the same steps with other calls.
 template <>
 struct Unk_1583130_Traits<2> {
+    typedef Unk_244ca18 Param;
     typedef u32 DataId;
-    struct Param {
-        u8 _0[0x10];
-        u64 field_10;
-        u32 m_size;
-        u8 _1c[0x24];
-    };
     struct Members {
         Param m_param;
         Unk_1583130_Info<u32> m_info;
@@ -234,6 +252,11 @@ public:
                                   const Unk_1583130_Param& param, u32 a4, bool a5, u64 a6, u64 a7,
                                   u64 a8, u32 a9, u32 a10, typename Traits::DataId* a11, u64 a12,
                                   u64 a13, const void* data, bool copy);
+
+    // the call's arguments, for the update of an object
+    Unk_15bbc10 Unk_1589200(u32 callId, Unk_1583130_Client* client,
+                            const typename Traits::Param& param, u32 a4, bool a5, u64 a6, u64 a7,
+                            u64 a8, u32 a9, u32 a10, u64 a11, u64 a12, const void* data, bool copy);
 
     // the steps
     void Unk_15833e0();
@@ -300,6 +323,40 @@ Unk_15bbc10 Unk_1583130<Version>::Unk_1583130_Start(
     field_e0 = a10;
     field_f0 = a13;
     m.m_dataIdOut = a11;
+    if (data != nullptr) {
+        if (copy) {
+            m.m_copy = Unk_15b9340(param.m_size);
+            memcpy(m.m_copy, data, param.m_size);
+        } else {
+            m.m_data = data;
+        }
+    }
+    nn::nex::ProtocolCallContext* context = Unk_Context();
+    m_context.Unk_1633d10(context->field_b8);
+    this->Unk_15cc060(Step(&Unk_1583130::Unk_15833e0, ""));
+    return Unk_MakeResult(true);
+}
+
+// 0x7101589200
+template <>
+Unk_15bbc10 Unk_1583130<2>::Unk_1589200(u32 callId, Unk_1583130_Client* client,
+                                        const Unk_244ca18& param, u32 a4, bool a5, u64 a6, u64 a7,
+                                        u64 a8, u32 a9, u32 a10, u64 a11, u64 a12, const void* data,
+                                        bool copy) {
+    Unk_ScopedCoreLock lock;
+    m_callId = callId;
+    m_client = client;
+    field_b0 = new Unk_2455720;
+    field_e8 = a11;
+    m.m_param = param;
+    field_b8 = a5;
+    field_c0 = a6;
+    field_c8 = a7;
+    field_d0 = a8;
+    field_d8 = a4;
+    field_dc = a9;
+    field_e0 = a10;
+    field_f0 = a12;
     if (data != nullptr) {
         if (copy) {
             m.m_copy = Unk_15b9340(param.m_size);

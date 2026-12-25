@@ -59,9 +59,12 @@ struct Unk_159c9e0_Self_108 {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_159c9e0_Self_108, field_8, 0x8);
-struct Unk_244f9f0 {
-    Unk_244f9f0();
+namespace nn { namespace nex {
+class Chrono {
+public:
+    ~Chrono();
 };
+}}
 namespace nn { namespace os { void WaitSystemEvent(nn::os::SystemEventType*); }}
 namespace nn { namespace os { void DestroySystemEvent(nn::os::SystemEventType*); }}
 
@@ -90,5 +93,5 @@ Unk_244d608::~Unk_244d608() {
     if (p3 != nullptr) {
         p3->vf1();
     }
-    new (reinterpret_cast<Unk_244f9f0*>(field_b0)) Unk_244f9f0();
+    reinterpret_cast<nn::nex::Chrono*>(field_b0)->~Chrono();
 }
