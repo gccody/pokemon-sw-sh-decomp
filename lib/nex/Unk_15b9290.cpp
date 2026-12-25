@@ -263,6 +263,11 @@ public:
     PseudoSingleton(u32 id);
 };
 
+// What a pool's elements keep at 0x28.
+struct Unk_15b99c0_Record {
+    u64 field_0[8];
+};
+
 // An element of a packet buffer pool (0x68 bytes).
 struct Unk_15b9490_Element {
     static void operator delete[](void* p) { Unk_Free(p); }
@@ -270,11 +275,14 @@ struct Unk_15b9490_Element {
 
     u8 _0[0x20];
     u64 field_20;
-    u8 _28[0x40];
+    Unk_15b99c0_Record field_28;
 };
 PKMN_SIZE_ASSERT(Unk_15b9490_Element, 0x68);
 
-// A packet buffer pool: its elements and the buffer they're in.
+// Set: the mutexes aren't used.
+extern bool Unk_27f2ad0;
+
+// A packet buffer pool: its elements and their mutex.
 struct Unk_15b9490_Pool {
     static void operator delete(void* p) {
         if (p != nullptr) {
@@ -290,10 +298,24 @@ struct Unk_15b9490_Pool {
             }
             delete[] m_elements;
             m_elements = nullptr;
-            if (m_buffer != nullptr) {
-                delete m_buffer;
-                m_buffer = nullptr;
+            if (m_mutex != nullptr) {
+                delete m_mutex;
+                m_mutex = nullptr;
             }
+        }
+    }
+
+    // Copies the elements' records.
+    void Unk_Collect(qVector<Unk_15b99c0_Record>* records) {
+        if (m_mutex != nullptr && !Unk_27f2ad0) {
+            nn::os::LockMutex(&m_mutex->m_mutex);
+        }
+        for (u32 i = 0; i < m_count; i++) {
+            Unk_15b99c0_Record record = m_elements[i].field_28;
+            records->push_back(record);
+        }
+        if (m_mutex != nullptr && !Unk_27f2ad0) {
+            nn::os::UnlockMutex(&m_mutex->m_mutex);
         }
     }
 
@@ -301,10 +323,10 @@ struct Unk_15b9490_Pool {
     u64 m_count;
     u8 _10[0x8];
     bool m_allocated;
-    RootObject* m_buffer;
+    MutexPrimitive* m_mutex;
 };
 PKMN_OFFSET_ASSERT(Unk_15b9490_Pool, m_allocated, 0x18);
-PKMN_OFFSET_ASSERT(Unk_15b9490_Pool, m_buffer, 0x20);
+PKMN_OFFSET_ASSERT(Unk_15b9490_Pool, m_mutex, 0x20);
 
 // N2nn3nex19PacketBufferManagerE (its ID is 14)
 class PacketBufferManager : public PseudoSingleton {
@@ -463,3 +485,17 @@ void nn::nex::PacketBufferManager::Unk_15b9490() {
     field_20 = 0;
     field_5c = false;
 }
+
+// 0x71015b99c0 (Nothing is done with the records: the original must have logged them.)
+void nn::nex::PacketBufferManager::Unk_15b99c0() {
+    if (field_60 != nullptr) {
+        qVector<Unk_15b99c0_Record> records;
+        field_60->Unk_Collect(&records);
+    }
+    if (field_68 != nullptr) {
+        qVector<Unk_15b99c0_Record> records;
+        field_68->Unk_Collect(&records);
+    }
+}
+
+// 0x71015c06f0: std::vector<Unk_15b99c0_Record, MemAllocator<Unk_15b99c0_Record>>::__push_back_slow_path
