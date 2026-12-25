@@ -53,7 +53,7 @@ struct alignas(16) Unk_23dcdd0_448 {
     u64 field_158;
     u64 field_160;
     u64 field_168;
-    u64 field_170;
+    s32 field_170;
     u64 field_178;
 };
 static_assert(sizeof(Unk_23dcdd0_448) == 0x180, "Unk_23dcdd0_448");
@@ -64,6 +64,11 @@ static_assert(__builtin_offsetof(Unk_23dcdd0_448, field_140) == 0x140,
 class Unk_23dcdd0_390 {
 public:
     virtual ~Unk_23dcdd0_390();
+    virtual void vf2(u64 name, void* arg);
+    virtual void vf3(u64 name, void* arg);
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6(Unk_239a418* object);
 };
 
 class Unk_23dcdd0_3c0 {
@@ -115,7 +120,7 @@ public:
     virtual void vf65();
     virtual void vf66();
     virtual void vf67();
-    virtual u32 vf68() { return 8; }
+    virtual u64 vf68() { return 8; }
 
     std::vector<std::unique_ptr<Unk_23dcdd0_390, Unk_23f4660_Deleter>,
                 Unk_23c1a68_Allocator<std::unique_ptr<Unk_23dcdd0_390, Unk_23f4660_Deleter>>>

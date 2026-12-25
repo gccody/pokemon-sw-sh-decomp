@@ -11,10 +11,10 @@ struct Unk_23dc940 {
     ~Unk_23dc940();
 };
 struct Unk_23dcdd0 {
+    bool vf10(void*, bool);
     void vf12();
     void vf19();
 };
-void Unk_c697c0(void*, void*, bool);
 void Unk_c6a2d0(void*);
 void Unk_c63170(void*);
 
@@ -40,7 +40,7 @@ void Unk_c88f00(void* a0) {
 
 // 0x7100c89ee0
 void Unk_c89ee0(void* a0, void* a1, bool a2) {
-    Unk_c697c0(a0, a1, a2 & 1);
+    static_cast<Unk_23dcdd0*>(a0)->Unk_23dcdd0::vf10(a1, a2 & 1);
 }
 
 // 0x7100c89ef0

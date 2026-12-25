@@ -4,6 +4,8 @@
 #include <arm_neon.h>
 #include <types.h>
 
+struct Unk_239a418;
+
 struct Unk_239a498;
 struct Unk_239ca40;
 struct Unk_23dc940;
@@ -164,7 +166,14 @@ struct Unk_24ba5a8_Data_0_88 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_88, field_48, 0x48);
-bool Unk_c69f10(void*, void*, void*, void*, void*, u64, u64);
+struct Unk_23dcdd0 {
+    bool vf13(void*,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              u64,
+              u64);
+};
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 void Unk_c83150(void*, void*, u32, f32);
@@ -225,13 +234,10 @@ bool Unk_c91320(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
     void** p2_ = static_cast<void**>(a2);
     void** p3_ = static_cast<void**>(a3);
     void** p4_ = static_cast<void**>(a4);
-    bool r0;
-    {
-        Unk_239a418_Ref<void> l0((*p2_));
-        Unk_239a418_Ref<void> l1((*p3_));
-        Unk_239a418_Ref<void> l2((*p4_));
-        r0 = Unk_c69f10(self, a1, &l0, &l1, &l2, a5, a6);
-    }
+    bool r0 = static_cast<Unk_23dcdd0*>(a0)->Unk_23dcdd0::vf13(
+        a1, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p2_)),
+        Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p3_)),
+        Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p4_)), a5, a6);
     if (!r0) {
         return false;
     }
@@ -254,13 +260,10 @@ bool Unk_c94090(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
     void** p2_ = static_cast<void**>(a2);
     void** p3_ = static_cast<void**>(a3);
     void** p4_ = static_cast<void**>(a4);
-    bool r0;
-    {
-        Unk_239a418_Ref<void> l0((*p2_));
-        Unk_239a418_Ref<void> l1((*p3_));
-        Unk_239a418_Ref<void> l2((*p4_));
-        r0 = Unk_c69f10(self, a1, &l0, &l1, &l2, a5, a6);
-    }
+    bool r0 = static_cast<Unk_23dcdd0*>(a0)->Unk_23dcdd0::vf13(
+        a1, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p2_)),
+        Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p3_)),
+        Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p4_)), a5, a6);
     if (!r0) {
         return false;
     }
