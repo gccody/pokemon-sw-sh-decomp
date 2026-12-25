@@ -7,36 +7,6 @@
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
 namespace nn { namespace pia { struct Unk_1652c70; } }
-namespace pead { struct Thread; }
-struct pead_Thread_0 {
-    virtual ~pead_Thread_0() {}
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-};
-struct pead::Thread : pead_Thread_0 {
-    ~Thread();
-    u8 _8[0xc0];
-};
-struct Unk_245efe8 : pead::Thread {
-    ~Unk_245efe8();
-    u8 _c8[0x4];
-    u32 field_cc;
-};
-PKMN_OFFSET_ASSERT(Unk_245efe8, field_cc, 0xcc);
 struct Unk_2460778_0 {
     virtual ~Unk_2460778_0() {}
     virtual void vf2();
@@ -132,11 +102,6 @@ struct Unk_2460a58 : Unk_2460a58_0 {
     ~Unk_2460a58();
 };
 void Unk_1716390(void*);
-
-// 0x7101722280
-Unk_245efe8::~Unk_245efe8() {
-    field_cc = 3;
-}
 
 // 0x7101736600
 Unk_24600a8::~Unk_24600a8() {

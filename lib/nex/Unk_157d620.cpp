@@ -5,36 +5,9 @@
 #include <algorithm>
 #include <cstring>
 
+#include <nn/nex/StringStream.h>
+
 #include "DataStorePostHttpEventListener.h"
-
-namespace nn {
-namespace nex {
-// N2nn3nex12StringStreamE
-class StringStream : public RootObject {
-public:
-    // 0x71015bd810
-    StringStream();
-    // 0x71015bd850
-    ~StringStream() override;
-    // 0x71015bd4f0: appends the string.
-    StringStream& Unk_15bd4f0(const String& string);
-
-    char* m_data;
-    u8 _10[0x118];
-};
-PKMN_SIZE_ASSERT(StringStream, 0x128);
-}  // namespace nex
-}  // namespace nn
-
-// 0x71015b82d0: appends the text (its other callers pass it as a number).
-nn::nex::StringStream& Unk_15b82d0(void* self, u64 text);
-inline nn::nex::StringStream& operator<<(nn::nex::StringStream& stream, const char* text) {
-    return Unk_15b82d0(&stream, reinterpret_cast<u64>(text));
-}
-inline nn::nex::StringStream& operator<<(nn::nex::StringStream& stream,
-                                         const nn::nex::String& string) {
-    return stream.Unk_15bd4f0(string);
-}
 
 // 0x71015ba6a0, 0x71015ba780: a copy of the string's text, and its end.
 void Unk_15ba6a0(const nn::nex::String& string, char** text);

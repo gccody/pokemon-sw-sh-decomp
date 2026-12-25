@@ -9,36 +9,6 @@ namespace nn { namespace os { struct TlsSlot {
     u32 _innerValue;
 }; } }
 namespace pead { struct CriticalSection; }
-namespace pead { struct Heap; }
-namespace pead { template <typename> struct SafeStringBase; }
-namespace pead { struct Thread; }
-struct pead::Thread {
-    virtual ~Thread();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    Thread(const pead::SafeStringBase<char>&, pead::Heap*, s32, s32, u64, s32, s32);
-    u8 _8[0xe8];
-};
-struct Unk_245ed18 : pead::Thread {
-    ~Unk_245ed18();
-    Unk_245ed18(void*, u64, void*, u32, u32, u64, u32, u32);
-    u64 field_f0;
-};
-PKMN_OFFSET_ASSERT(Unk_245ed18, field_f0, 0xf0);
 struct Unk_1721270_Self {
     u64 _0[0x6];
     u8 field_30[0x90];
@@ -75,11 +45,6 @@ struct pead::CriticalSection {
     CriticalSection();
 };
 namespace nn { namespace os { void SdkAllocateTlsSlot(nn::os::TlsSlot*, void (*)(u64)); }}
-
-// 0x7101721090
-Unk_245ed18::Unk_245ed18(void* a0, u64 a1, void* a2, u32 a3, u32 a4, u64 a5, u32 a6, u32 a7) : pead::Thread(*static_cast<pead::SafeStringBase<char>*>(a0), static_cast<pead::Heap*>(a2), a3, a4, a5, a6, a7) {
-    field_f0 = a1;
-}
 
 // 0x7101721270
 void Unk_1721270(void* a0, bool a1) {
