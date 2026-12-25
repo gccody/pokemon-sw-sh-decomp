@@ -5,12 +5,6 @@
 // vtable is another TU's).
 #include <types.h>
 
-class Unk_2385eb8 {
-public:
-    Unk_2385eb8();
-    virtual ~Unk_2385eb8();
-};
-
 class Unk_2385ed8 {
 public:
     Unk_2385ed8();
@@ -44,9 +38,6 @@ PKMN_OFFSET_ASSERT(Unk_23862c0, field_628, 0x628);
 PKMN_OFFSET_ASSERT(Unk_23862c0, field_630, 0x630);
 PKMN_OFFSET_ASSERT(Unk_23862c0, field_638, 0x638);
 PKMN_OFFSET_ASSERT(Unk_23862c0, field_640, 0x640);
-
-// 0x71003fe230
-Unk_2385eb8::Unk_2385eb8() {}
 
 // 0x71003ff8e0
 Unk_2385ed8::Unk_2385ed8() {}
