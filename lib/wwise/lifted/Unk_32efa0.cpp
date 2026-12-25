@@ -35,7 +35,7 @@ extern Unk_24bbbc0_Data_0* Unk_24bbbc0;
 void Unk_35ead0(u32, u32, void* (*)(void*), void* (*)(void*));
 
 // 0x710032efa0
-u8 Unk_32efa0(void*) {
+u8 Unk_32efa0() {
     return Unk_24bbd70;
 }
 

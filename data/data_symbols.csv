@@ -7815,6 +7815,7 @@ Sword,Shield,Size,Name
 0x71024bcc28,0x71024bcc28,,Unk_24bcc28
 0x71024bcc68,0x71024bcc68,,Unk_24bcc68
 0x71024bcc70,0x71024bcc70,,Unk_24bcc70
+0x71024bcc74,0x71024bcc74,,Unk_24bcc74
 0x71024bcc75,0x71024bcc75,,Unk_24bcc75
 0x71024bcc78,0x71024bcc78,,Unk_24bcc78
 0x71024bce48,0x71024bce48,,Unk_24bce48
@@ -7822,6 +7823,8 @@ Sword,Shield,Size,Name
 0x71024bce78,0x71024bce78,,Unk_24bce78
 0x71024bce7c,0x71024bce7c,,Unk_24bce7c
 0x71024bce80,0x71024bce80,,Unk_24bce80
+0x71024bce98,0x71024bce98,,Unk_24bce98
+0x71024bceb0,0x71024bceb0,,Unk_24bceb0
 0x71024bceb8,0x71024bceb8,,Unk_24bceb8
 0x71024bcfd0,0x71024bcfd0,,Unk_24bcfd0
 0x71024bcfe0,0x71024bcfe0,,_ZN14Unk_RegisteredI11Unk_2382bd0E6s_listE
