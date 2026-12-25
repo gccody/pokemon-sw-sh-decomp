@@ -29,6 +29,16 @@ void Unk_14522a0(Unk_14522a0_Result* out, Unk_239a418_Allocator* heap, s32 id) {
     memcpy(out, Unk_5dd790_FileOf(holder)->field_190, 0x14);
 }
 
+// 0x71014524b0
+Unk_236d618 Unk_14524b0(void* heap, u32 id) {
+    char path[0x100];
+    snprintf(path, sizeof(path), "bin/trainer/trainer_data/trainer_data_%03d.bin", Unk_1453960(id));
+    Unk_23f4660_Name name = Unk_76d0d0(path);
+    Unk_236d618 holder;
+    Unk_5dd790_Request(holder, name, heap);
+    return holder;
+}
+
 // 0x71014532b0
 void Unk_14532b0(void* out, void* heap, u32 id) {
     char path[0x100];

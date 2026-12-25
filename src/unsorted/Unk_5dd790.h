@@ -52,6 +52,17 @@ inline void Unk_5dd790_Load(Holder& holder,
     }
 }
 
+// The same without waiting: the callables hear of it once it's loaded.
+template <class Holder>
+inline void Unk_5dd790_Request(Holder& holder, const Unk_23f4660_Name& name, void* heap) {
+    holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, name, 0, heap, nullptr);
+    Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(holder.field_8.m_ptr));
+    if (file.m_ptr) {
+        if (holder.field_10.field_0 || holder.field_90.field_0)
+            Unk_5e2930(file.m_ptr, &holder, true);
+    }
+}
+
 // The holder's file.
 template <class Holder>
 inline const Unk_5dd790_File* Unk_5dd790_FileOf(const Holder& holder) {

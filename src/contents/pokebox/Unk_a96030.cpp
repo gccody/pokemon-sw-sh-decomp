@@ -139,6 +139,11 @@ PKMN_OFFSET_ASSERT(Unk_e7eb10_Object, field_60, 0x60);
 Unk_239a418_Ref<Unk_e7eb10_Object> Unk_e7eb10(u64 owner, u32 id);
 void Unk_e833a0(Unk_23f4760* self, const char* name);
 Unk_d0c0_String Unk_a993f0(void* prefix, void* suffix);
+struct Unk_e83430;
+void Unk_e83430_call(const Unk_e83430* self, void* key);
+s32 Unk_762db0(void* pokemon, u32 mark);
+void Unk_14ab040(u64 parts, const u64& key, bool shown);
+void Unk_a9bc60(void*);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 
 // The guide's keys for what the view is doing.
@@ -257,6 +262,11 @@ struct Unk_View {
         ToSlot(cell, &slot->kind, &slot->box, &slot->index);
     }
 
+    // Shows the window the marks are changed in.
+    void ShowMarks() {
+        Unk_14ab040(reinterpret_cast<u64>(Unk_239a418_Ref<Unk_View_2b0>(field_2b0).Get()),
+                    0x4ac0bf5e6ff6c542, true);
+    }
     // Shows a pokemon's summary.
     void ShowSummary(Unk_762d70* pokemon) {
         Unk_239a418_Ref<Unk_View_2b0> window = field_2b0;
@@ -334,6 +344,32 @@ void Unk_a96030(void* a0, u32 mark) {
     char prefix[0x40];
     snprintf(prefix, sizeof(prefix), "anime_L_window_marking_00_L_icon_marking_%02d", mark);
     Unk_e833a0(self->GetLayout(), Unk_5e20_Chars(Unk_a993f0(prefix, &Unk_23c81d0[colour])));
+}
+
+// 0x7100aa6070
+// Shows the marks of the Pokemon under the cursor, to be changed.
+bool Unk_aa6070(void* a0) {
+    Unk_View* self = static_cast<Unk_View*>(a0);
+    const Unk_14e6d50_Pair cell = self->GetCell();
+    Unk_Slot slot;
+    self->ToSlot(cell, &slot);
+    Unk_762d70* pokemon = Unk_aac6b0_call(self->field_5e8, slot.kind, slot.box, slot.index);
+    if (pokemon == nullptr)
+        return false;
+    Unk_239a418_Ref<Unk_View_2b0> parts = self->field_2b0;
+    for (u32 i = 0; i < 6; ++i) {
+        const s32 colour = Unk_762db0(pokemon, i);
+        char prefix[0x40];
+        snprintf(prefix, sizeof(prefix), "anime_L_window_marking_00_L_icon_marking_%02d", i);
+        Unk_e833a0(self->GetLayout(), Unk_5e20_Chars(Unk_a993f0(prefix, &Unk_23c81d0[colour])));
+    }
+    self->ShowMarks();
+    u64 key = 0xb8ab7826169fdbd4;
+    Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(self->GetLayout()), &key);
+    Unk_14e1a00(self->GetPanel(), false);
+    Unk_a9bc60(self);
+    self->field_68c = 1;
+    return true;
 }
 
 // 0x7100aa1040
