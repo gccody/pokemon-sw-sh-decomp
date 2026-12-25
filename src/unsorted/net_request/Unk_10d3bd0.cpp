@@ -3,6 +3,7 @@
 // src/unsorted/net_request/Unk_6ce3d0.h), one for each: SearchRegulation,
 // DownloadRegulation. Placeholder names: rename once the classes are known.
 #include "unsorted/net_request/Unk_6ce3d0.h"
+#include "unsorted/net_request/Unk_b1c660_Callable.h"
 
 class Unk_2414ba0 : public Unk_239a418 {
 public:
@@ -63,8 +64,6 @@ Unk_2415038* Unk_New::Create<Unk_2415038, Unk_239a418_Allocator*&, const char*&>
     Unk_239a418_Allocator*& arg1,
     const char*& name);
 
-template <class Signature>
-class Unk_b1c660_Callable;
 struct Unk_10d4570_Arg;
 
 // The request.
@@ -142,14 +141,16 @@ void Unk_10d9a40_set(Unk_10d9a40*, Unk_10d9a40_arg1*);
 
 // 0x71010d3bd0
 bool Unk_10d3bd0(const Unk_10d3bd0_Data& data,
-                 const Unk_6ce3d0_Callable& done,
-                 const Unk_6ce3d0_Callable& failed) {
+                 const Unk_b1c660_Callable<void(const void*)>& done,
+                 const Unk_b1c660_Callable<void()>& failed) {
     Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
     if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_60.m_ptr != nullptr)
         return false;
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_c8;
-    Unk_239a418_Ref<Unk_2414ba0> onDone = Unk_Make<Unk_2414ba0>(allocator, done);
-    Unk_239a418_Ref<Unk_240da18> onFailed = Unk_Make<Unk_240da18>(allocator, failed);
+    Unk_239a418_Ref<Unk_2414ba0> onDone =
+        Unk_Make<Unk_2414ba0>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(done));
+    Unk_239a418_Ref<Unk_240da18> onFailed =
+        Unk_Make<Unk_240da18>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(failed));
     Unk_239a418_Ref<Unk_2414c50> request(Unk_New().Create<Unk_2414c50>(allocator));
     request.m_ptr->field_60 = allocator;
     request.m_ptr->field_68 = data;

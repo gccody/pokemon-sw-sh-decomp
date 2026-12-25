@@ -60,6 +60,23 @@ public:
         words[2] = reinterpret_cast<u64>(copy);
         words[3] = reinterpret_cast<u64>(move);
     }
+    // The same, with the pointer made in the storage (0x710132f140: the storage's address is
+    // computed from the callable's when it's disposed of).
+    template <class T, class A, class B, class C, class D>
+    static Unk_add740_Callable Unk_Of(T* captured, A invoke, B dispose, C copy, D move) {
+        Unk_add740_Callable callable(nullptr);
+        callable.Unk_Hold(callable.field_20, captured, invoke, dispose, copy, move);
+        return callable;
+    }
+    // Holds a callable that captures nothing.
+    template <class A, class B, class C, class D>
+    Unk_add740_Callable(A invoke, B dispose, C copy, D move) : field_0() {
+        u64* words = reinterpret_cast<Words*>(this)->field_0;
+        words[0] = reinterpret_cast<u64>(invoke);
+        words[1] = reinterpret_cast<u64>(dispose);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+    }
     ~Unk_add740_Callable() { Unk_Drop(field_0.field_8); }
 
     // Lets go of what it holds, then holds a callable that captures one pointer.

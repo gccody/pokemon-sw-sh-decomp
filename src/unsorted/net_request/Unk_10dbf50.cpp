@@ -4,6 +4,7 @@
 // DownloadRentalTeam, DeleteRentalTeam, DownloadMyTeam. Placeholder names:
 // rename once the classes are known.
 #include "unsorted/net_request/Unk_6ce3d0.h"
+#include "unsorted/net_request/Unk_b1c660_Callable.h"
 
 class Unk_2415708 : public Unk_239a418 {
 public:
@@ -218,14 +219,16 @@ bool Unk_10dbf50(const Unk_10dbf50_Data& data,
 // 0x71010dc980
 bool Unk_10dc980(u64 arg0,
                  u32 arg1,
-                 const Unk_6ce3d0_Callable& done,
-                 const Unk_6ce3d0_Callable& failed) {
+                 const Unk_b1c660_Callable<void(const void*)>& done,
+                 const Unk_b1c660_Callable<void(u32)>& failed) {
     Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
     if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_60.m_ptr != nullptr)
         return false;
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_c8;
-    Unk_239a418_Ref<Unk_2415708> onDone = Unk_Make<Unk_2415708>(allocator, done);
-    Unk_239a418_Ref<Unk_240d318> onFailed = Unk_Make<Unk_240d318>(allocator, failed);
+    Unk_239a418_Ref<Unk_2415708> onDone =
+        Unk_Make<Unk_2415708>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(done));
+    Unk_239a418_Ref<Unk_240d318> onFailed =
+        Unk_Make<Unk_240d318>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(failed));
     Unk_239a418_Ref<Unk_2415990> request(Unk_CreateWith<Unk_2415990>(Unk_10dfb30, allocator));
     request.m_ptr->field_60 = arg0;
     request.m_ptr->field_68 = arg1;
@@ -248,13 +251,17 @@ bool Unk_10dc980(u64 arg0,
 }
 
 // 0x71010dd320
-bool Unk_10dd320(u64 value, const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_Callable& failed) {
+bool Unk_10dd320(u64 value,
+                 const Unk_b1c660_Callable<void()>& done,
+                 const Unk_b1c660_Callable<void(u32)>& failed) {
     Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
     if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_60.m_ptr != nullptr)
         return false;
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_c8;
-    Unk_239a418_Ref<Unk_240da18> onDone = Unk_Make<Unk_240da18>(allocator, done);
-    Unk_239a418_Ref<Unk_240d318> onFailed = Unk_Make<Unk_240d318>(allocator, failed);
+    Unk_239a418_Ref<Unk_240da18> onDone =
+        Unk_Make<Unk_240da18>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(done));
+    Unk_239a418_Ref<Unk_240d318> onFailed =
+        Unk_Make<Unk_240d318>(allocator, reinterpret_cast<const Unk_6ce3d0_Callable&>(failed));
     Unk_239a418_Ref<Unk_6ce3d0_Base> task =
         Unk_OwnerOf(
             Unk_OwnerOf(Unk_MakeOwner<Unk_240d478>(allocator, "RequestDeleteRentalTeam")
