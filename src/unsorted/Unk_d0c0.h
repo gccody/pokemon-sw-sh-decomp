@@ -63,11 +63,22 @@ public:
         if (field_18)
             static_cast<Unk_239a4f8*>(field_18)->vf3();
     }
+    Unk_5cfaf0_Name(Unk_5cfaf0_Name&& other)
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(other.Unk_Release()) {}
     ~Unk_5cfaf0_Name() {
         if (field_18) {
             static_cast<Unk_239a4f8*>(field_18)->vf4();
             field_18 = nullptr;
         }
+    }
+
+    Unk_2399470* Unk_Release() {
+        Unk_2399470* string = field_18;
+        field_18 = nullptr;
+        return string;
     }
 
     // The other's name, and its string object too: that reference added,
