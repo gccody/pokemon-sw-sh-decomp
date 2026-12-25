@@ -6,6 +6,7 @@
 // classes are known.
 #include <algorithm>
 
+#include <flatbuffers/flatbuffers.h>
 #include <types.h>
 
 #include "battle/battle_engine/Unk_b573d0.h"
@@ -92,28 +93,34 @@ u8* Unk_23d07e0::vf5() {
     return reinterpret_cast<u8*>(&Unk_27d86d8);
 }
 
-// Whether a vector of u64s of the root table holds `key`.
-// NON_MATCHING (Unk_b58180, Unk_b58260): the original keeps the path where
-// the vector field isn't stored, reading its size from a null pointer, and
-// peels the search's first element. Here clang drops that path as undefined
-// (a load from null), and the loop is shaped differently.
-static bool Unk_b57be0_Contains(void* self, u16 field, const u64& key) {
-    const Unk_Table* root = Unk_e3b230_Root(Unk_ead710(self));
-    if (root == nullptr) {
-        return false;
+// Two lists of keys (hashes).
+struct Unk_b58180_Table : flatbuffers::Table {
+    const flatbuffers::Vector<u64>* field_4() const {
+        return GetPointer<const flatbuffers::Vector<u64>*>(4);
     }
-    const Unk_b573d0_Vector<u64>* values = root->GetPointer<Unk_b573d0_Vector<u64>>(field);
-    return std::find(values->begin(), values->end(), key) != values->end();
+    const flatbuffers::Vector<u64>* field_6() const {
+        return GetPointer<const flatbuffers::Vector<u64>*>(6);
+    }
+};
+
+inline bool Unk_b58180_Has(const flatbuffers::Vector<u64>* keys, const u64& key) {
+    return std::find(keys->begin(), keys->end(), key) != keys->end();
 }
 
 // 0x7100b58180
 bool Unk_b58180(void* self, const u64& key) {
-    return Unk_b57be0_Contains(self, 4, key);
+    const Unk_b58180_Table* table = flatbuffers::GetRoot<Unk_b58180_Table>(Unk_ead710(self));
+    if (table != nullptr && Unk_b58180_Has(table->field_4(), key))
+        return true;
+    return false;
 }
 
 // 0x7100b58260
 bool Unk_b58260(void* self, const u64& key) {
-    return Unk_b57be0_Contains(self, 6, key);
+    const Unk_b58180_Table* table = flatbuffers::GetRoot<Unk_b58180_Table>(Unk_ead710(self));
+    if (table != nullptr && Unk_b58180_Has(table->field_6(), key))
+        return true;
+    return false;
 }
 
 // 0x7100b58340
