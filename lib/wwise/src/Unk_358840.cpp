@@ -33,6 +33,61 @@ extern template u64* Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>, 1>::Set(u6
 struct Unk_358840_Ids : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>, 1> {
     // Adds the items of another set.
     void Unk_35aef0(const Unk_358840_Ids& other);
+
+    struct Iterator {
+        u64* item;
+
+        Iterator& operator++() {
+            ++item;
+            return *this;
+        }
+    };
+    Iterator Erase(Iterator& it) {
+        u64* last = field_0 + Length() - 1;
+        for (Iterator p = it; p.item < last; ++p)
+            p.item[0] = p.item[1];
+        field_8--;
+        return it;
+    }
+    void Unset(u64 key) {
+        bool found;
+        u64* item = BinarySearch(key, found);
+        if (found) {
+            Iterator it;
+            it.item = item;
+            Erase(it);
+        }
+    }
+};
+
+// A sorted array of IDs from outside.
+struct Unk_35ab50_Ids {
+    u64 field_0;
+    u64* field_8;
+    u32 field_10;
+
+    u64* BinarySearch(u64 key, bool& found) const {
+        s32 top = 0;
+        s32 bottom = field_10 - 1;
+        while (top <= bottom) {
+            s32 mid = (bottom - top) / 2 + top;
+            if (key < field_8[mid]) {
+                bottom = mid - 1;
+            } else if (key > field_8[mid]) {
+                top = mid + 1;
+            } else {
+                found = true;
+                return field_8 + mid;
+            }
+        }
+        found = false;
+        return field_8 != nullptr ? field_8 + top : nullptr;
+    }
+    u64* Exists(u64 key) const {
+        bool found;
+        u64* item = BinarySearch(key, found);
+        return found ? item : nullptr;
+    }
 };
 
 struct Unk_358840_Self {
@@ -79,6 +134,45 @@ struct Unk_358840_Self {
         return nullptr;
     }
 
+    struct Iterator {
+        Unk_358840_Item* item;
+
+        Iterator& operator++() {
+            ++item;
+            return *this;
+        }
+        bool operator!=(const Iterator& other) const { return item != other.item; }
+    };
+    Iterator Begin() const {
+        Iterator it;
+        it.item = field_0.field_0;
+        return it;
+    }
+    Iterator End() const {
+        Iterator it;
+        it.item = field_0.field_0 + field_0.Length();
+        return it;
+    }
+
+    // Removes an item, and its object's ID if it's the last item of that object.
+    Iterator Erase(Iterator& it) {
+        Unk_358840_Item* item = it.item;
+        u64 id = item->field_0.field_0;
+        if (id != ~0ull) {
+            Unk_358840_Item* prev = item - 1;
+            if (prev < field_0.field_0 || prev->field_0.field_0 != id) {
+                Unk_358840_Item* next = item + 1;
+                if (next > field_0.field_0 + field_0.Length() - 1 || next->field_0.field_0 != id)
+                    field_28.Unset(id);
+            }
+        }
+        Unk_358840_Item* last = field_0.field_0 + field_0.Length() - 1;
+        for (Iterator p = it; p.item < last; ++p)
+            p.item[0] = p.item[1];
+        field_0.field_8--;
+        return it;
+    }
+
     // Set, with the object's ID in the list of IDs if it's the first item of that object.
     Unk_358840_Item* Add(Unk_358840_Key key) {
         Unk_358840_Item* item = Set(key);
@@ -109,6 +203,23 @@ u32 Unk_358840_Self::Copy(const Unk_358840_Self& other) {
         for (u32 i = 0; i < other.field_28.Length(); i++)
             field_28.field_0[i] = other.field_28.field_0[i];
         return 1;
+}
+
+// 0x7100359930: leaves the objects of a list, each with an item for device 0, and the items of
+// other devices
+bool Unk_359930(void* a0, const void* list) {
+    Unk_358840_Self* self = static_cast<Unk_358840_Self*>(a0);
+    const Unk_35ab50_Ids& ids = *static_cast<const Unk_35ab50_Ids*>(list);
+    for (Unk_358840_Self::Iterator it = self->Begin(); it.item != &self->field_0.field_0[self->field_0.Length()];) {
+        if (it.item->field_0.field_8 != 0 || ids.Exists(it.item->field_0.field_0) != nullptr)
+            ++it;
+        else
+            it = self->Erase(it);
+    }
+    bool ok = true;
+    for (u64* id = ids.field_8; id != ids.field_8 + ids.field_10; ++id)
+        ok &= self->Add(Unk_358840_Key(*id, 0)) != nullptr;
+    return ok;
 }
 
 // 0x7100358b00
@@ -290,11 +401,6 @@ struct Unk_35a8f0_Item {
     u64 field_0;
     u32 field_8;
     f32 field_c;
-};
-struct Unk_35ab50_Ids {
-    u64 field_0;
-    u64* field_8;
-    u32 field_10;
 };
 struct Unk_35b0d0_Object {
     virtual ~Unk_35b0d0_Object();

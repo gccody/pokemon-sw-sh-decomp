@@ -449,7 +449,7 @@ namespace nn { namespace os { void InitializeMutex(nn::os::MutexType*, bool, s32
 void Unk_304740(s32, void*);
 extern u32 Unk_237e820;
 extern Unk_35a060_Self* Unk_24bcaf8;
-bool Unk_359930(void*, u64);
+bool Unk_359930(void*, const void*);
 void Unk_35a2f0(void*);
 u32 Unk_3936b0_call(const Unk_3936b0*);
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
@@ -559,7 +559,7 @@ void Unk_35a060(void* a0) {
 bool Unk_35ab00(void* a0, u64 a1) {
     Unk_35ab00_Self* self = static_cast<Unk_35ab00_Self*>(a0);
     self->field_b8 = 1;
-    if (!Unk_359930(self->field_20, a1)) {
+    if (!Unk_359930(self->field_20, reinterpret_cast<const void*>(a1))) {
         return false;
     }
     Unk_35a2f0(self);
