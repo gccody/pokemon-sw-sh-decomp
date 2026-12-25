@@ -33,27 +33,6 @@ inline T* Unk_NewArray(pead::Heap* heap, N n) {
     return reinterpret_cast<T*>(p);
 }
 struct Unk_1731760_Self_50;
-struct Unk_1731760_Self {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual u8 vf4();
-    u8 _8[0x40];
-    u16 field_48;
-    u8 _4a[0x6];
-    Unk_1731760_Self_50* field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_1731760_Self, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_1731760_Self, field_50, 0x50);
-struct Unk_2460a58 {
-    Unk_2460a58();
-};
-struct Unk_1731760_S0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual nn::pia::Unk_165e060 vf2(u32, u32, u32, u64);
-};
 struct Unk_1731760_Self_50 {
     virtual void vf0();
     u8 _8[0x4d0];
@@ -88,62 +67,6 @@ struct Unk_1739c80_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1739c80_Self, field_30, 0x30);
 void* operator new(u64, pead::Heap*);
-void* Unk_1652bd0();
-u64 Unk_17163e0(void*);
-void Unk_1716390(void*);
-
-// 0x7101731760
-nn::pia::Unk_165e060 Unk_1731760(void* a0, u32 a1) {
-    Unk_1731760_Self* self = static_cast<Unk_1731760_Self*>(a0);
-    u32 v0 = a1 - 1;
-    u32 v1 = a1;
-    self->field_48 = v0;
-    Unk_2460a58* r0 = Unk_NewArray<Unk_2460a58, 0x4d8>(static_cast<pead::Heap*>(Unk_1652bd0()), static_cast<u16>(static_cast<u64>(v0)));
-    self->field_50 = reinterpret_cast<Unk_1731760_Self_50*>(r0);
-    if (self->field_48 != 0) {
-        u64 v4 = 1;
-        u64 v5 = 0;
-        for (;;) {
-            Unk_1731760_S0* p0 = reinterpret_cast<Unk_1731760_S0*>(reinterpret_cast<u8*>(self->field_50) + v5);
-            {
-                nn::pia::Unk_165e060 r_0(p0->vf2(2, 2, v1, 1 | static_cast<u64>(self->vf4()) << 0x18));
-                if (r_0.m_Value != 0) {
-                    Unk_1731760_Self_50* p1 = self->field_50;
-                    if (p1 != nullptr) {
-                        u64 r1 = Unk_17163e0(p1);
-                        if (r1 >= 0x4d8) {
-                            Unk_1731760_Self_50* p2 = p1;
-                            u64 v7 = 0;
-                            do {
-                                p2->vf0();
-                                p2 = p2 + 1;
-                                v7 = v7 + 1;
-                            } while (v7 < r1 / 1240);
-                            Unk_1716390(p1);
-                            self->field_50 = nullptr;
-                            self->field_48 = 0;
-                            return r_0;
-                        }
-                        Unk_1716390(p1);
-                        self->field_50 = nullptr;
-                        self->field_48 = 0;
-                        return r_0;
-                    }
-                    self->field_48 = 0;
-                    return r_0;
-                }
-            }
-            if (v4 >= static_cast<u64>(self->field_48)) {
-                return nn::pia::Unk_165e060Value<0>();
-            }
-            u64 v6 = v5 + 0x4d8;
-            v4 = v4 + 1;
-            v5 = v6;
-        }
-    }
-    return nn::pia::Unk_165e060Value<0>();
-}
-
 
 // 0x7101734e60
 void Unk_1734e60(void* a0) {

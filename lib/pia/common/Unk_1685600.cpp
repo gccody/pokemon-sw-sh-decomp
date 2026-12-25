@@ -49,13 +49,16 @@ bool LdnConnectionStatus::vf3(LdnProtocol* protocol) {
 }
 
 // 0x7101685790
-// NON_MATCHING: the address local sits at x29-8 in the original, x29-4 here (the
-// original object is 8 bytes or 8-aligned: its type is unknown)
 bool LdnConnectionStatus::vf6(const Unk_1652c70* address) {
-    u32 value = 0;
-    address->Unk_1652de0(&value);
+    // The IPv4 address with what follows it in the original's local (its type is unknown).
+    struct {
+        u32 address;
+        u8 _4[4];
+    } host;
+    host.address = 0;
+    address->Unk_1652de0(&host.address);
     for (s32 i = 0; i < 8; i++) {
-        if (value == field_40.field_68[i].field_0.field_0) {
+        if (host.address == field_40.field_68[i].field_0.field_0) {
             return true;
         }
     }

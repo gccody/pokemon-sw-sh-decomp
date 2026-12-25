@@ -458,6 +458,27 @@ Unk_165e060 ReliableSlidingWindow::AckData::vf2(u8* to, u32* size, u32 room) con
     return Unk_165e060Value<0>();
 }
 
+// 0x71017479b0
+Unk_165e060 ReliableSlidingWindow::AckData::vf3(const u8* from, u32 size) {
+    if (from == nullptr) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (size < 0x260) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    const u8* at = from;
+    for (u32 i = 0; i < 32; ++i) {
+        field_8[i] = *at++;
+        field_28[i] = Unk_17398e0_get16(at);
+        at += sizeof(u16);
+        field_68[i].field_0 = Unk_17398e0_get64(at);
+        at += sizeof(u64);
+        field_68[i].field_8 = Unk_17398e0_get64(at);
+        at += sizeof(u64);
+    }
+    return Unk_165e060Value<0>();
+}
+
 template <typename T>
 void Unk_1747510<T>::Flush() {
     Drop();

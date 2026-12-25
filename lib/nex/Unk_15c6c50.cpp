@@ -56,9 +56,6 @@ void RC4Encryption::vf7() {
 }
 
 // 0x71015c70f0
-// NON_MATCHING: the original keeps the addresses of m_i and m_j in two more
-// callee-saved registers (computed in both branches of the m_reset check, and
-// the loads after it duplicated into both); the rest is the same.
 u32 RC4Encryption::vf3(Buffer* buffer) {
     u8* data = buffer->m_data + buffer->m_offset;
     size_t size = buffer->m_size;
@@ -91,9 +88,6 @@ u32 RC4Encryption::vf2(const Buffer& in, Buffer* out) {
 }
 
 // 0x71015c7250
-// NON_MATCHING: the original keeps the addresses of m_i and m_j in two more
-// callee-saved registers (computed in both branches of the m_reset check, and
-// the loads after it duplicated into both); the rest is the same.
 u32 RC4Encryption::vf5(Buffer* buffer) {
     u8* data = buffer->m_data + buffer->m_offset;
     size_t size = buffer->m_size;

@@ -314,17 +314,16 @@ Unk_244f0b0::Unk_244f0b0(u32 arg, u32 timeout) {
 // 0x71015bc130 (the D0 at 0x71015bc140 frees it)
 Unk_244f0b0::~Unk_244f0b0() {}
 
-// NON_MATCHING: register allocation: the original loads the time it read
-// before the last-time global's address (the constructor's order is the other
-// way round, as here).
 // 0x71015bc160: the time left (-1: no limit).
 u32 Unk_15bc160(Unk_244f0b0* self) {
-    if (self->m_timeout == static_cast<u32>(-1)) {
-        return static_cast<u32>(-1);
+    if (self->m_timeout != static_cast<u32>(-1)) {
+        self->m_elapsed = static_cast<u32>(Unk_GetTime().m_value - self->m_start.m_value);
+        if (self->m_timeout > self->m_elapsed) {
+            return self->m_timeout - self->m_elapsed;
+        }
+        return 0;
     }
-    Unk_244f0b0_Time now = Unk_GetTime();
-    self->m_elapsed = static_cast<u32>(now.m_value - self->m_start.m_value);
-    return self->m_timeout > self->m_elapsed ? self->m_timeout - self->m_elapsed : 0;
+    return static_cast<u32>(-1);
 }
 
 // A string's buffer: a block (see Unk_Allocate) with its size before the

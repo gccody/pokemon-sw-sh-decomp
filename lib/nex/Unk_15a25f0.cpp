@@ -8,27 +8,6 @@
 struct Unk_15a25f0_Map : std::map<u8, u32, std::less<u8>, nn::nex::MemAllocator<std::pair<const u8, u32>>> {};
 struct Unk_1650e70_Map : std::map<u16, u32, std::less<u16>, nn::nex::MemAllocator<std::pair<const u16, u32>>> {};
 
-// The executable has one copy of the functions that free a tree, for all the maps
-// whose nodes are freed the same way.
-void Unk_6a8ff0(void* tree, void* node);
-void Unk_6a6020(void* tree, void* node);
-
-template <class Key>
-using Unk_TreeOf = std::__tree<std::__value_type<Key, u32>,
-                               std::__map_value_compare<Key, std::__value_type<Key, u32>, std::less<Key>>,
-                               nn::nex::MemAllocator<std::__value_type<Key, u32>>>;
-
-namespace std {
-template <>
-inline void Unk_TreeOf<u8>::destroy(__node_pointer node) noexcept {
-    Unk_6a8ff0(this, node);
-}
-template <>
-inline void Unk_TreeOf<u16>::destroy(__node_pointer node) noexcept {
-    Unk_6a6020(this, node);
-}
-}  // namespace std
-
 // Reads two bytes, the low one first.
 static inline void Unk_ReadKey(nn::nex::ByteStream* s, u16& key) {
     const nn::nex::Buffer* b = s->m_buffer;
