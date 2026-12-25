@@ -254,6 +254,21 @@ public:
 struct Unk_1723380;
 u16 Unk_1723380_get(const Unk_1723380* self);
 
+// What a JoinSessionJob has been through (placeholder).
+struct Unk_245f3e8_Flags {
+    Unk_245f3e8_Flags()
+        : field_0(false), field_1(false), field_2(false), field_3(false), field_4(false), field_5(false),
+          field_6(false) {}
+
+    bool field_0;
+    bool field_1;
+    bool field_2;
+    bool field_3;
+    bool field_4;
+    bool field_5;
+    bool field_6;
+};
+
 // session::JoinSessionJob (RTTI N2nn3pia7session14JoinSessionJobE, vtable 0x710245f3f8).
 class Unk_245f3e8 : public nn::pia::common::StepSequenceJob {
 public:
@@ -290,13 +305,7 @@ public:
     nn::pia::transport::StationLocation field_90;  // the host's
     u32 field_110;  // the state
     u32 field_114;
-    bool field_118;
-    bool field_119;
-    bool field_11a;
-    bool field_11b;
-    bool field_11c;
-    bool field_11d;
-    bool field_11e;
+    Unk_245f3e8_Flags m_Flags;
     nn::pia::Unk_165e060 field_120;  // why it failed
     u64 field_130;  // when it started (a tick)
 };
@@ -305,7 +314,7 @@ PKMN_OFFSET_ASSERT(Unk_245f3e8, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_114, 0x114);
-PKMN_OFFSET_ASSERT(Unk_245f3e8, field_11a, 0x11a);
+PKMN_OFFSET_ASSERT(Unk_245f3e8, m_Flags, 0x118);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_245f3e8, field_130, 0x130);
 PKMN_SIZE_ASSERT(Unk_245f3e8, 0x138);

@@ -6,12 +6,13 @@
 // (lib/pia/README.md).
 #include <string.h>
 
+
 #include "pia/common/Unk_165e060.h"
 
 namespace pead {
 struct Heap;
 }
-void* operator new(size_t size, pead::Heap* heap);
+void* operator new(size_t size, pead::Heap* heap) noexcept;
 pead::Heap* Unk_1652bd0();  // Pia's heap
 
 using nn::pia::Unk_165e060;
@@ -57,7 +58,7 @@ private:
         for (u32 i = 0; i < m_Count; ++i) {
             for (u32 j = 0; j < m_Count; ++j) {
                 u8 through = m_Routes[i * m_Count + j];
-                if (through < m_Count && through != j && through != i) {
+                if (i != through && j != through && through < m_Count) {
                     ++m_Relayed[through];
                 }
             }
@@ -81,16 +82,18 @@ private:
     }
     template <typename T>
     static T* Unk_NewArray(u32 count) {
-        T* array = static_cast<T*>(operator new(sizeof(T) * count, Unk_1652bd0()));
-        if (array != nullptr) {
-            for (u32 i = 0; i < count; ++i) {
-                array[i] = 0;
-            }
+        pead::Heap* heap = Unk_1652bd0();
+        T* array = static_cast<T*>(operator new(sizeof(T) * count, heap));
+        if (array == nullptr) {
+            return nullptr;
+        }
+        for (u32 i = 0; i < count; ++i) {
+            array[i] = 0;
         }
         return array;
     }
     u32 Unk_GetRoutesSize() const {
-        u32 bits = m_Count * m_Bits * m_Count;
+        u32 bits = m_Bits * m_Count * m_Count;
         u32 rest = bits % 8 == 0 ? 0 : 8 - bits % 8;
         return (bits + rest) / 8;
     }
@@ -183,16 +186,18 @@ void Unk_16bd550::Unk_16bdb30(u32 stations, u32* removed) {
             if (i == j || (stations & (1 << j)) == 0) {
                 continue;
             }
-            u32 route = m_Count * i + j;
-            if (m_Costs[route] != 0) {
+            if (m_Costs[m_Count * i + j] != 0) {
                 continue;
             }
+            u32 route = m_Count * i + j;
             u8 through = m_Routes[route];
             if (through == i) {
                 continue;
             }
-            if (through == j || (through < m_Count && (m_Costs[m_Count * i + through] == 0 ||
-                                                       m_Costs[m_Count * through + j] == 0))) {
+            if (through == j) {
+                m_Routes[route] = m_None;
+            } else if (through < m_Count && (m_Costs[m_Count * i + through] == 0 ||
+                                             m_Costs[m_Count * through + j] == 0)) {
                 m_Routes[route] = m_None;
             }
         }
@@ -203,6 +208,7 @@ void Unk_16bd550::Unk_16bdb30(u32 stations, u32* removed) {
 }
 
 // 0x71016bdc90: whether all have one. If not, a station was removed.
+// NON_MATCHING: the sorts, as in 0x71016be900: here they're unrolled.
 bool Unk_16bd550::Unk_16bdc90(u32 stations, u32* removed) {
     Station order[MaxStations];
     Station relays[MaxStations];
@@ -221,7 +227,8 @@ bool Unk_16bd550::Unk_16bdc90(u32 stations, u32* removed) {
     }
     Unk_Sort(order, m_Count);
     for (u32 i = 0; i < m_Count; ++i) {
-        relays[i] = order[i];
+        relays[i].m_Index = order[i].m_Index;
+        relays[i].m_Value = order[i].m_Value;
     }
     for (u32 i = 1; i < m_Count; ++i) {
         for (u32 j = 0; j < i; ++j) {
@@ -297,12 +304,12 @@ bool Unk_16bd550::Unk_16bdc90(u32 stations, u32* removed) {
             m_Reasons[station] = reason;
             for (u32 k = 0; k < m_Count; ++k) {
                 u8 through = m_Routes[m_Count * station + k];
-                if (through < m_Count && through != k && through != station) {
+                if (through != station && through != k && through < m_Count) {
                     --m_Relayed[through];
                 }
                 m_Routes[m_Count * station + k] = station;
                 through = m_Routes[m_Count * k + station];
-                if (through < m_Count && through != station && through != k) {
+                if (through != k && through != station && through < m_Count) {
                     --m_Relayed[through];
                 }
                 m_Routes[m_Count * k + station] = k;
@@ -310,7 +317,7 @@ bool Unk_16bd550::Unk_16bdc90(u32 stations, u32* removed) {
             for (u32 k = 0; k < m_Count; ++k) {
                 for (u32 l = 0; l < m_Count; ++l) {
                     u8 through = m_Routes[k * m_Count + l];
-                    if (through == station && through != l && through != k) {
+                    if (through != k && through != l && through == station) {
                         m_Routes[k * m_Count + l] = m_None;
                     }
                 }
@@ -356,7 +363,10 @@ void Unk_16bd550::Unk_16be640(u32 from, u32 stations) {
             continue;
         }
         for (u32 j = 0; j < m_Count; ++j) {
-            if (i == j || ((from | stations) & (1 << j)) == 0) {
+            if (((from | stations) & (1 << j)) == 0) {
+                continue;
+            }
+            if (i == j) {
                 continue;
             }
             if (m_Costs[m_Count * i + j] != 0) {
@@ -365,16 +375,17 @@ void Unk_16bd550::Unk_16be640(u32 from, u32 stations) {
                 continue;
             }
             bool found = false;
+            u16 first;
             for (u32 k = 0; k < m_Count; ++k) {
                 if ((stations & (1 << k)) == 0) {
                     continue;
                 }
-                u16 first = m_Costs[m_Count * i + k];
+                first = m_Costs[m_Count * i + k];
                 if (first == 0) {
                     continue;
                 }
-                u16 second = m_Costs[m_Count * k + j];
-                if (second != 0 && first + second <= m_MaxCost && m_Relayed[k] + 2 <= m_MaxRelayed) {
+                if (m_Costs[m_Count * k + j] != 0 && first + m_Costs[m_Count * k + j] <= m_MaxCost &&
+                    m_Relayed[k] + 2 <= m_MaxRelayed) {
                     Unk_SetRoute(i, j, k);
                     found = true;
                     break;
@@ -443,6 +454,8 @@ bool Unk_16bd550::Unk_16be7b0(u32 through, u32 stations, u16 maxCost, u16 maxRel
 }
 
 // 0x71016be900: a cheaper route for the two stations whose route costs the most.
+// NON_MATCHING: in the sort, the original reads the value again after the index is swapped, and
+// counts its outer loop down differently.
 bool Unk_16bd550::Unk_16be900(u32 stations) {
     u32 maxCost = 0;
     u32 from;
@@ -566,13 +579,16 @@ Unk_165e060 Unk_16bd550::Unk_16bf6f0(u8* out, u32 size, u32* written) const {
     }
     memset(out, 0, size);
     u32 byte = 0;
+    u32 i;
+    u32 j;
     u8 bit = 0;
-    for (u32 i = 0; i < m_Count; ++i) {
-        for (u32 j = 0; j < m_Count; ++j) {
+    for (i = 0; i < m_Count; ++i) {
+        for (j = 0; j < m_Count; ++j) {
             u8 through = m_Routes[i * m_Count + j];
             s8 shift = 8 - bit - m_Bits;
             if (shift < 0) {
-                out[byte++] += (through >> -shift) & ~(-1 << (shift + m_Bits));
+                out[byte] += (through >> -shift) & ~(-1 << (shift + m_Bits));
+                ++byte;
                 shift += 8;
             }
             out[byte] += through << shift;
@@ -585,24 +601,27 @@ Unk_165e060 Unk_16bd550::Unk_16bf6f0(u8* out, u32 size, u32* written) const {
     }
     for (u32 i = 0; i < m_Count; ++i) {
         u32 value = field_18[i];
-        out[position] = value >> 24;
-        value -= value >> 24 << 24;
-        out[position + 1] = value >> 16;
-        value -= value >> 16 << 16;
-        out[position + 2] = value >> 8;
-        value -= value >> 8 << 8;
-        out[position + 3] = value;
-        position += 4;
+        for (u32 j = 0; j < 4; ++j) {
+            u32 shift = 24 - j * 8;
+            out[position] = value >> shift;
+            value -= value >> shift << shift;
+            ++position;
+        }
     }
     memcpy(out + position, &field_48, sizeof(field_48));
-    *written = position + 4;
+    position += sizeof(field_48);
+    *written = position;
     return Unk_165e060Value<0>();
 }
 
 // 0x71016bf900: reads them.
+// NON_MATCHING: the operands of the orr that sets m_Relaying are the other way round.
 Unk_165e060 Unk_16bd550::Unk_16bf900(const u8* data, u32 size) {
     u32 position = Unk_GetRoutesSize();
-    if (position + m_Count * 4 + 4 > size || data == nullptr) {
+    if (position + m_Count * 4 + 4 > size) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (data == nullptr) {
         return Unk_165e060Value<0x10c07>();
     }
     u32 byte = 0;
@@ -612,7 +631,8 @@ Unk_165e060 Unk_16bd550::Unk_16bf900(const u8* data, u32 size) {
             s8 shift = 8 - bit - m_Bits;
             u8 through = 0;
             if (shift < 0) {
-                through = (data[byte++] & ~(-1 << (shift + m_Bits))) << -shift;
+                through = (data[byte] & ~(-1 << (shift + m_Bits))) << -shift;
+                ++byte;
                 shift += 8;
                 bit = 0;
             }
@@ -626,15 +646,19 @@ Unk_165e060 Unk_16bd550::Unk_16bf900(const u8* data, u32 size) {
         }
     }
     for (u32 i = 0; i < m_Count; ++i) {
-        field_18[i] = data[position] << 24 | data[position + 1] << 16 | data[position + 2] << 8 |
-                      data[position + 3];
-        position += 4;
+        u32 value = 0;
+        for (u32 j = 0; j < 4; ++j) {
+            value |= data[position] << (24 - j * 8);
+            ++position;
+        }
+        field_18[i] = value;
     }
     memcpy(&field_48, data + position, sizeof(field_48));
+    u32 count = m_Count;
     m_Relaying = 0;
-    for (u32 i = 0; i < m_Count; ++i) {
-        for (u32 j = 0; j < m_Count; ++j) {
-            if (m_Routes[i * m_Count + j] != i) {
+    for (u32 i = 0; i < count; ++i) {
+        for (u32 j = 0; j < count; ++j) {
+            if (m_Routes[i * count + j] != i) {
                 m_Relaying |= 1 << i;
                 break;
             }
@@ -662,7 +686,7 @@ Unk_165e060 Unk_16bd550::Unk_16bff90(u8 station) {
             u32 through = m_Count;
             u32 relayed = m_Count * m_Count;
             for (u32 k = 0; k < m_Count; ++k) {
-                if (k == station || k == i || k == j) {
+                if (k == i || k == j || k == station) {
                     continue;
                 }
                 if (m_Routes[m_Count * i + k] == k && m_Routes[m_Count * k + j] == j &&
