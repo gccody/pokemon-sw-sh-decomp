@@ -146,11 +146,11 @@ void Unk_793630_call(const Unk_793630* self, void* value, bool arg2, u64 arg3, u
 void Unk_793920_update() {}
 
 extern void* Unk_27ce848;
-void Unk_793c10(void*, void*, void*);
+bool Unk_793c10(void*, void*, void*);
 
 // 0x7100794490
-void Unk_794490_call(void* /*unused*/, void* value, void* arg2) {
-    Unk_793c10(Unk_27ce848, value, arg2);
+bool Unk_794490_call(void* /*unused*/, void* value, void* arg2) {
+    return Unk_793c10(Unk_27ce848, value, arg2);
 }
 
 struct Unk_27ce9dc_Data {

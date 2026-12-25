@@ -183,27 +183,6 @@ PKMN_OFFSET_ASSERT(Unk_13708c0_Self, field_6830, 0x6830);
 struct Unk_13708c0_S0 {
     u64 _0[0x3];
 };
-struct Unk_236d888_Data_0 {
-    u8 field_0;
-    u8 field_1[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_236d888_Data_0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_236d888_Data_0, field_1, 0x1);
-struct Unk_1370f00_Arg1 {
-    u64 _0[0x1];
-    u8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1370f00_Arg1, field_8, 0x8);
-struct Unk_1370f00_Self {
-    u64 _0[0xd0d];
-    u8 field_6868[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1370f00_Self, field_6868, 0x6868);
-struct Unk_1370f00_Local28_0 {
-    u64 _0[0xc];
-    u8 field_60[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1370f00_Local28_0, field_60, 0x60);
 struct Unk_13471e0_Store {
     template <class T0>
     bool Unk_13456e0(const u32&, T0* const&, const u64&);
@@ -364,9 +343,7 @@ void UnlockMutex(nn::os::MutexType*);
 bool Unk_136e270(void*, u64, u64);
 extern "C" int memcmp(const void*, const void*, unsigned long);
 void Unk_eaed70(void*);
-Unk_239a418_Ref<Unk_1370f00_Local28_0> Unk_13710d0(void*, void*);
 extern "C" void* memset(void*, int, unsigned long);
-extern Unk_236d888_Data_0* Unk_236d888;
 Unk_13471e0_Store* Unk_137e480(Unk_24ba4e0_Type*, const s32&);
 extern void* Unk_24ba4e0;
 extern u8 Unk_1f3418c;
@@ -439,81 +416,6 @@ Unk_13708c0_S0 Unk_13708c0(void* a0) {
     Unk_eaed70(&l0);
     *reinterpret_cast<Unk_Block<0x38>*>(&result) = *reinterpret_cast<Unk_Block<0x38>*>(&l0);
     return result;
-}
-
-// 0x7101370f00
-void Unk_1370f00(void* a0, void* a1) {
-    Unk_1370f00_Self* self = static_cast<Unk_1370f00_Self*>(a0);
-    Unk_1370f00_Arg1* p1_ = static_cast<Unk_1370f00_Arg1*>(a1);
-    if (*p1_->field_8 != 0) {
-        u32 v5;
-        {
-            Unk_239a418_Ref<Unk_1370f00_Local28_0> l0 =
-                Unk_13710d0(const_cast<char*>("PokeCampSave_NPCKey_"), p1_);
-            Unk_1370f00_Local28_0* p0 = l0.m_ptr;
-            Unk_236d888_Data_0* p1 =
-                *(p0 == nullptr ? &Unk_236d888
-                                : reinterpret_cast<Unk_236d888_Data_0**>(p0->field_60));
-            u8 v0 = p1->field_0;
-            if (v0 != 0) {
-                u8* p2 = p1->field_1;
-                u32 v1 = 0x811c9dc5;
-                u32 v2 = v0;
-                do {
-                    u32 v3 = (v1 ^ static_cast<u8>(v2)) * 0x1000193;
-                    u8 v4 = *p2;
-                    p2 = p2 + 1;
-                    v1 = v3;
-                    v2 = v4;
-                } while (v2 != 0);
-                v5 = v1;
-            } else {
-                v5 = 0x811c9dc5;
-            }
-        }
-        u64 v6;
-        switch (v5) {
-            case 0x944481dd: {
-                v6 = 7;
-                break;
-            }
-            case 0x20fa6183: {
-                v6 = 3;
-                break;
-            }
-            case 0xc87219f6: {
-                v6 = 0;
-                break;
-            }
-            case 0x718621a5: {
-                v6 = 6;
-                break;
-            }
-            case 0x84fd4f59: {
-                v6 = 5;
-                break;
-            }
-            case 0xd105027a: {
-                v6 = 4;
-                break;
-            }
-            case 0x9ce5cdb5: {
-                v6 = 1;
-                break;
-            }
-            case 0x6a09346c: {
-                v6 = 2;
-                break;
-            }
-            default:
-                return;
-        }
-        memset(reinterpret_cast<void*>(
-                   reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x132>*>(self) + v6) + 0x6868),
-               0, 0x132);
-        return;
-    }
-    memset(self->field_6868, 0, 0x990);
 }
 
 // 0x71013764c0

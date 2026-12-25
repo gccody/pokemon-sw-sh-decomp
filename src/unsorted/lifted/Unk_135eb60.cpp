@@ -80,18 +80,6 @@ struct Unk_1362010_S0 {
 struct Unk_1362010_S1 {
     u64 _0[0x1a];
 };
-struct Unk_d0c0_String {
-    Unk_d0c0_String(const Unk_d0c0_String&);
-    Unk_d0c0_String(const char*);
-    Unk_d0c0_String() {}
-};
-struct Unk_13710d0_Arg1 {
-    u64 _0[0x1];
-    void* field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_13710d0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_13710d0_Arg1, field_10, 0x10);
 struct Unk_1377ce0_Self {
     u64 _0[0x63];
     u32 field_318;
@@ -313,19 +301,6 @@ bool Unk_1362010(u64 a0) {
     memcpy(&l2, reinterpret_cast<const void*>(&l0), 0xd0);
     return !Unk_5c6490(*reinterpret_cast<nn::time::ClockSnapshot*>(&l1),
                        *reinterpret_cast<nn::time::ClockSnapshot*>(&l2));
-}
-
-// 0x71013710d0
-Unk_d0c0_String Unk_13710d0(void* a0, void* a1) {
-    Unk_13710d0_Arg1* p1_ = static_cast<Unk_13710d0_Arg1*>(a1);
-    Unk_d0c0_String result;
-    bool* p0 = static_cast<bool*>(
-        __builtin_alloca(strlen(static_cast<const char*>(a0)) + p1_->field_10 + 1));
-    *p0 = false;
-    strcat(reinterpret_cast<char*>(p0), static_cast<const char*>(a0));
-    strcat(reinterpret_cast<char*>(p0), static_cast<const char*>(p1_->field_8));
-    new (&result) Unk_d0c0_String(reinterpret_cast<const char*>(p0));
-    return result;
 }
 
 // 0x7101377ce0
