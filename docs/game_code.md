@@ -5336,6 +5336,9 @@ References and what's made to be held by one:
 - **Blocks constructed where they go** (`tools/lift/blockcopies.py`, tried as `{"blockcopies": "made"}`). An assigned
   `Unk_Block<N>` has the address that it's read from worked out first, `new (to) Unk_Block<N>(*from)` the one that it's
   written to: `add x9, x20, #0x184; add x8, x19, #0x194` is the value of an optional, copied when that's made.
+- **Objects found from one of their bases** (`tools/lift/pointed.py`, tried as `{"pointed": True}`). `reinterpret_cast<u8*>(p) - 0x50`,
+  not `reinterpret_cast<u64>(p) - 0x50`: clang adds up offsets of pointers (`ldr x8, [x20, #-8]!`), and works out an integer
+  first (`sub x21, x21, #0x50`).
 - **Numbers compared with a hash** (off with `{"numbered": False}`). What's compared with a constant above 2^40 is a `u64`,
   even where a `void*` parameter takes it. clang takes two pointers to be different more often than not, so with
   pointers the block for the equal case moves to the function's end.

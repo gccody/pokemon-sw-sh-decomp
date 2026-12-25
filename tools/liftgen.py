@@ -110,6 +110,7 @@ from lift.gaps import with_gaps  # noqa: E402
 from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.readagain import tables_reread  # noqa: E402
+from lift.pointed import pointed  # noqa: E402
 from lift.refs import CLASS, COUNT, YIELDING, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
 from lift.unusedvalues import unused_values, ways as unused_ways  # noqa: E402
@@ -611,6 +612,11 @@ def lift(addr: int, opts=None):
                     r = r[0], made
                 else:
                     e.more.append({"blockcopies": "made"})
+            if (made := pointed(r[1])) != r[1]:
+                if opts.get("pointed"):
+                    r = r[0], made
+                else:
+                    e.more.append({"pointed": True})
             r = with_lambdas(*r)
             if opts.get("views", True):
                 r = with_lookups(*r)
