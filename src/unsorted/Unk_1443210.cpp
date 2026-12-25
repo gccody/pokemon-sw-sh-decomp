@@ -135,17 +135,19 @@ static inline u64 Unk_HashOf(const Unk_1106320_Node& node) {
     return Unk_1106cd0(node, none);
 }
 
-// NON_MATCHING: the index is kept as 16 bits and extended where it's used in
-// the original; here the extended one is carried round the loop.
+static inline Unk_1106320_Node Unk_RowOf(const Unk_1106320_Node& list, s32 index) {
+    return list.Unk_1106320(index);
+}
+
 // 0x71014434a0
 // The hash of a work's message in the table of destinations, the empty name's
 // if it has none.
 u64 Unk_14434a0(void* table, u32 work) {
     const Unk_1106320_Node list =
         static_cast<const Unk_1106320_Node*>(table)->Unk_11063e0("DestinationDataList");
-    for (u16 i = 0; i < Unk_1106280(list); ++i) {
-        if (list.Unk_1106320(i).Unk_11063e0("workId").Unk_11065b0(0) == static_cast<s32>(work))
-            return Unk_HashOf(list.Unk_1106320(i).Unk_11063e0("msgHash"));
+    for (u16 i = 0; Unk_1106280(list) > i; ++i) {
+        if (Unk_RowOf(list, i).Unk_11063e0("workId").Unk_11065b0(0) == static_cast<s32>(work))
+            return Unk_HashOf(Unk_RowOf(list, i).Unk_11063e0("msgHash"));
     }
     return 0xcbf29ce484222645;
 }
