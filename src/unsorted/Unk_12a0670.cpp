@@ -1,6 +1,8 @@
 // Scope: common
 #include <types.h>
 struct Unk_239a418_Allocator;
+struct Unk_242bbc8;  // src/unsorted/Unk_12a3300.cpp
+struct Unk_242bd10;  // src/unsorted/Unk_12a3300.cpp
 struct Unk_2449788;
 struct Unk_2449a70;
 struct Unk_2449c40;
@@ -59,11 +61,11 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 }
 struct Unk_New {
     void* Unk_12a34f0(void*, void*, void*);
-    void* Unk_12a3300(void*, void*, void*);
+    template <typename T, typename... Args>
+    T* Create(Unk_239a418_Allocator*, Args&&...);  // src/gflib3/Unk_New.h
     void* Unk_12a3190(void*, void*, void*);
     void* Unk_12a3650(void*, void*, void*);
     void* Unk_12a37c0(void*, void*, void*);
-    void* Unk_12a3930(void*, void*, void*);
 };
 struct Unk_239a418 {
     Unk_239a418() {}
@@ -103,7 +105,10 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_12a34f0_Next(void* self) {
 inline Unk_239a418_Ref<void> Unk_12a3300_Make(void* allocator,
                                               Unk_239a418_Ref<Unk_239a418> a,
                                               Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<void>(Unk_New().Unk_12a3300(allocator, &a, &b));
+    return Unk_239a418_Ref<void>(
+        Unk_New().Create<Unk_242bd10>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                      static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                      static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 inline Unk_239a418_Ref<void> Unk_12a3300_From(void* allocator, Unk_e7c160_New_Self* self) {
     Unk_239a418_Ref<void> made = Unk_12a3300_Make(allocator, self->vf2(), Unk_e7c160_New_Get(self));
@@ -163,7 +168,10 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_12a37c0_Next(void* self) {
 inline Unk_239a418_Ref<void> Unk_12a3930_Make(void* allocator,
                                               Unk_239a418_Ref<Unk_239a418> a,
                                               Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<void>(Unk_New().Unk_12a3930(allocator, &a, &b));
+    return Unk_239a418_Ref<void>(
+        Unk_New().Create<Unk_242bbc8>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                      static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                      static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
 }
 inline Unk_239a418_Ref<void> Unk_12a3930_From(void* allocator, Unk_e7c160_New_Self* self) {
     Unk_239a418_Ref<void> made = Unk_12a3930_Make(allocator, self->vf2(), Unk_e7c160_New_Get(self));

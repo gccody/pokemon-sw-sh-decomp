@@ -57,8 +57,11 @@ inline T* Unk_Temporary(T&& value) {
     return &value;
 }
 struct Unk_131a0c0_Self_2c8;
+struct Unk_239a418_Allocator;
+struct Unk_242f8c8;
 struct Unk_New {
-    Unk_131a0c0_Self_2c8* Unk_131b520(void*, void*);
+    template <class T0, class... T1>
+    T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
 struct Unk_131a0c0_Self_2c8_48 {
     virtual void vf0();
@@ -141,8 +144,9 @@ void Unk_131f7c0(Unk_239a418*, void*, bool);
 // 0x710131a0c0
 u64 Unk_131a0c0(void* a0) {
     Unk_131a0c0_Self* self = static_cast<Unk_131a0c0_Self*>(a0);
-    Unk_131a0c0_Self_2c8* r0 = Unk_New().Unk_131b520(
-        Unk_e7c160(self), Unk_Temporary(static_cast<Unk_131a0c0_Self*>(self)));
+    Unk_131a0c0_Self_2c8* r0 =
+        reinterpret_cast<Unk_131a0c0_Self_2c8*>(Unk_New().Create<Unk_242f8c8>(
+            reinterpret_cast<Unk_239a418_Allocator*>(Unk_e7c160(self)), static_cast<void*>(self)));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_131a0c0_Self_2c8_48*>(&r0->field_48)->vf2();
     }

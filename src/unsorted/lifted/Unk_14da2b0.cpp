@@ -118,8 +118,8 @@ PKMN_OFFSET_ASSERT(Unk_2443f30, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_2443f30, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_2443f30, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_2443f30, field_150, 0x150);
+struct Unk_23be270;
 struct Unk_New {
-    Unk_14da2b0_Self_150* Unk_9197f0(void*);
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
@@ -287,7 +287,8 @@ Unk_2443f30::Unk_2443f30(void* a0) : Unk_236d378() {
     field_70 = 0;
     field_58 = 0;
     field_60 = 0;
-    Unk_14da2b0_Self_150* r1 = Unk_New().Unk_9197f0(p1_);
+    Unk_14da2b0_Self_150* r1 = reinterpret_cast<Unk_14da2b0_Self_150*>(
+        Unk_New().Create<Unk_23be270>(reinterpret_cast<Unk_239a418_Allocator*>(p1_)));
     if (r1 != nullptr) {
         reinterpret_cast<Unk_14da2b0_Self_150_48*>(&r1->field_48)->vf2();
     }
