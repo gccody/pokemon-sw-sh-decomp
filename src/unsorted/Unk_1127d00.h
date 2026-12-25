@@ -119,7 +119,7 @@ inline u64 Unk_1127d00_Hash(const char* name) {
 namespace {
 
 // What an object does with a message's name: its hash is kept with a callable
-// that does nothing, or taken out. `target` is what the object's owner gives
+// that does nothing. `target` is what the object's owner gives
 // (Unk_24284d0::Unk_126aca0, Unk_2423ec8::Unk_12164a0), read after the hash is
 // computed. N is the size of the name: the original has an instance per size
 // (0x7101286ed0 gets the names of 14 characters of its TU, 0x7101287c80 the
@@ -134,12 +134,6 @@ template <u64 N, class Target>
 void Unk_1127d00_Send(Target* target, const char* name, const bool& flag, bool arg) {
     u64 hash = Unk_1127d00_Hash(name);
     target->field_60->Unk_Register(hash, flag, arg);
-}
-
-template <u64 N, class Target>
-bool Unk_1127d00_Take(Target* target, const char* name) {
-    u64 hash = Unk_1127d00_Hash(name);
-    return target->field_60->Unk_Take(hash);
 }
 
 }  // namespace

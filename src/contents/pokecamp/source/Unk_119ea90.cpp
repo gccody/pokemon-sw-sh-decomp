@@ -86,17 +86,18 @@ Unk_1f2da68_Value Unk_119f120(Unk_241e4c8_Bound* bound, u64 arg) {
 }
 
 // A callable of vf7's: the bound function in its storage, and the four
-// functions that call it, dispose of it and copy it.
-class Unk_241e4c8_Callable : public Unk_23d4470_Callable {
-public:
-    explicit Unk_241e4c8_Callable(const Unk_241e4c8_Bound& bound) {
-        ::new (field_20) Unk_241e4c8_Bound(bound);
-        field_0 = reinterpret_cast<u64>(&Unk_119f120);
-        field_8 = reinterpret_cast<void (*)(void*)>(&Unk_119f140_update);
-        field_10 = reinterpret_cast<u64>(&Unk_119f150_set);
-        field_18 = reinterpret_cast<u64>(&Unk_119f170_set);
-    }
-};
+// functions that call it, dispose of it and copy it (made as
+// Unk_11631c0_Bind's, src/unsorted/Unk_11631c0.h).
+inline Unk_23d4470_Callable Unk_241e4c8_Bind(
+    Unk_241e4c8* object, Unk_1f2da68_Value (Unk_241e4c8::*function)(u64 arg)) {
+    Unk_23d4470_Callable callable;
+    ::new (callable.field_20) Unk_241e4c8_Bound{object, function};
+    callable.field_0 = reinterpret_cast<u64>(&Unk_119f120);
+    callable.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_119f140_update);
+    callable.field_10 = reinterpret_cast<u64>(&Unk_119f150_set);
+    callable.field_18 = reinterpret_cast<u64>(&Unk_119f170_set);
+    return callable;
+}
 
 // 0x710119ea90
 Unk_241e4c8::Unk_241e4c8(u8 arg) : Unk_241b640(arg) {}
@@ -107,22 +108,10 @@ inline void Unk_241e4c8_Add(Unk_241b640* self, u64 hash, Unk_23d4470_Callable&& 
     Unk_11631c0(self, key, std::move(callable));
 }
 
-// 0x710119ead0: an entry under each of two hashes. One callable for both: the
-// original computes its storage's address once, for both entries.
-// NON_MATCHING: register allocation: the original keeps the storage's address
-// in x19 and `this` in x20, the other way round here.
+// 0x710119ead0: an entry under each of two hashes.
 void Unk_241e4c8::vf7() {
-    struct Entry {
-        u64 hash;
-        Unk_1f2da68_Value (Unk_241e4c8::*function)(u64 arg);
-    };
-    const Entry entries[] = {
-        {0x275dbcecced052c0, &Unk_241e4c8::Unk_119ebe0},
-        {0xca675092715c1c83, &Unk_241e4c8::Unk_119ec60},
-    };
-    for (const Entry& entry : entries)
-        Unk_241e4c8_Add(this, entry.hash,
-                        Unk_241e4c8_Callable(Unk_241e4c8_Bound{this, entry.function}));
+    Unk_241e4c8_Add(this, 0x275dbcecced052c0, Unk_241e4c8_Bind(this, &Unk_241e4c8::Unk_119ebe0));
+    Unk_241e4c8_Add(this, 0xca675092715c1c83, Unk_241e4c8_Bind(this, &Unk_241e4c8::Unk_119ec60));
 }
 
 // Whether an object is a T (its +0x50 interface asked).
