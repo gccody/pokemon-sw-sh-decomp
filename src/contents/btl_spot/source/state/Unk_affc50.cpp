@@ -1,8 +1,10 @@
 // Scope: common
-// Two functions of the battle spot's states: whether the app's object has a value of a kind, and
+// Three functions of the battle spot's states: one gives the item for a finished run and clears
+// the saved block's flag of it, one says whether the app's object has a value of a kind, and one is
 // what the first state does when it starts. Placeholder names: rename once the classes are known.
 #include <types.h>
 
+#include "contents/btl_spot/source/state/Unk_b1ca10.h"
 #include "contents/btl_spot/source/state/Unk_b2a070_Callable.h"
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_d0c0.h"
@@ -29,6 +31,53 @@ static inline T* Unk_affc50_As(const Unk_239a418_Ref<Unk_239a418_Handle>& ref) {
     if (!Unk_affc50_IsKind(object->vf_type(), T::Unk_GetType()))
         return nullptr;
     return static_cast<T*>(object);
+}
+
+// The player's items: adds some of one.
+class Unk_2432458 : public Unk_239a418 {};
+bool Unk_1367100(Unk_2432458* items, u16 item, u16 count, bool arg3);
+struct Unk_24ba4e0_Type {
+    u8 _0[0x1d8];
+    Unk_239a418_Ref<Unk_2432458> field_1d8;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_1d8, 0x1d8);
+extern Unk_24ba4e0_Type* Unk_24ba4e0;
+
+// The object's second result.
+Unk_23ce160_70 Unk_abade0(void* self);
+
+// The state: the item, and whether the block was written.
+struct Unk_afeed0_State : Unk_23f43c8 {
+    u8 _78[0xc0 - sizeof(Unk_23f43c8)];
+    u32 field_c0;
+    u8 _c4[0x24];
+    bool field_e8;
+};
+PKMN_OFFSET_ASSERT(Unk_afeed0_State, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_afeed0_State, field_e8, 0xe8);
+
+// 0x7100afeed0
+void Unk_afeed0(void* a0) {
+    Unk_afeed0_State* self = static_cast<Unk_afeed0_State*>(a0);
+    Unk_b00b20_Object* object =
+        Unk_affc50_As<Unk_b00b20_Object>(Unk_b2a070_App(self)->Unk_afb880());
+    if (object == nullptr)
+        return;
+    Unk_b077d0_Result result = Unk_ab97d0_get(reinterpret_cast<const Unk_ab97c0*>(object));
+    Unk_23ce160_70 value = Unk_abade0(object);
+    if (value.field_10 == 0)
+        return;
+    if (result.field_0 == 0 || result.field_0 != value.field_18)
+        return;
+    Unk_1386a80_Data data;
+    Unk_1386a80(&data);
+    Unk_1386a80_Slot& slot = result.field_10 == 0 ? data.field_0[0] : data.field_0[1];
+    if (slot.field_1 < 3)
+        return;
+    slot.field_1 = 0;
+    Unk_239a418_Ref<Unk_2432458> items(Unk_24ba4e0->field_1d8.Get());
+    Unk_1367100(items.Get(), self->field_c0, 1, true);
+    self->field_e8 = Unk_13868e0(&data);
 }
 
 // What the object keeps at +0x1778, if it has it: 0x118 bytes.
