@@ -275,15 +275,22 @@ bool Unk_23b9048::vf237(u8 pokeId) {
     return static_cast<Unk_2432ae0*>(Unk_7cb050(field_58).m_ptr)->Unk_1379b90(species);
 }
 
-// NON_MATCHING: register allocation (the parameters' callee-saved registers).
 // 0x71008aa880
 bool Unk_23b9048::vf238(u8 client, u8 pokeId, u32 move, bool* out) {
-    if (!vf237(pokeId) || Unk_780d70(move) == 0 || Unk_7ebe00(move)) {
+    if (!vf237(pokeId)) {
         *out = false;
         return true;
     }
-    *out = true;
-    return Unk_7f7fe0_call(Unk_8a8770(field_78, client, pokeId, move, 1));
+    if (Unk_780d70(move) == 0) {
+        *out = false;
+        return true;
+    }
+    if (!Unk_7ebe00(move)) {
+        *out = true;
+        return Unk_7f7fe0_call(Unk_8a8770(field_78, client, pokeId, move, 1));
+    }
+    *out = false;
+    return true;
 }
 
 // 0x71008aa930
