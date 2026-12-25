@@ -1,0 +1,94 @@
+#pragma once
+// NEX 4.6.8's web socket client over libcurl: its options, its connection and
+// itself (no RTTI: placeholder names).
+#include <string.h>
+
+#include <types.h>
+
+#include <nn/nex/CriticalSection.h>
+#include <nn/nex/ObjectThread.h>
+#include <nn/nex/String.h>
+#include <nn/nex/qVector.h>
+
+// How to connect: 0x7101628e50 gives each to libcurl.
+struct Unk_1628a10_Options {
+    Unk_1628a10_Options()
+        : field_0(true), field_1(true), field_2(false), field_3(false), field_e8(1) {}
+
+    bool field_0;             // CURLOPT_SSL_VERIFYPEER
+    bool field_1;             // CURLOPT_SSL_VERIFYHOST
+    bool field_2;             // CURLOPT_VERBOSE
+    bool field_3;             // CURLOPT_CERTINFO
+    nn::nex::String field_8;   // CURLOPT_SSLCERT
+    nn::nex::String field_30;  // CURLOPT_SSLKEY
+    nn::nex::String field_58;  // CURLOPT_KEYPASSWD
+    nn::nex::String field_80;  // CURLOPT_CAINFO
+    nn::nex::String field_a8;  // CURLOPT_CAPATH
+    nn::nex::qVector<u8> field_d0;
+    u32 field_e8;
+};
+PKMN_OFFSET_ASSERT(Unk_1628a10_Options, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_1628a10_Options, field_e8, 0xe8);
+PKMN_SIZE_ASSERT(Unk_1628a10_Options, 0xf0);
+
+// libcurl's handle, and what is received.
+class Unk_1628e50_Self {
+public:
+    Unk_1628e50_Self()
+        : m_curl(nullptr), field_8(-1), field_18(0x1000), field_30(0), field_38(0), field_40(0),
+          field_48(0x1000) {}
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+
+    // 0x7101628e50: makes the handle; false without memory for it.
+    bool Unk_1628e50(const Unk_1628a10_Options* options);
+
+    void* m_curl;
+    s32 field_8;
+    u64 field_10;
+    nn::nex::qVector<u8> field_18;
+    u64 field_30;
+    u64 field_38;
+    u64 field_40;
+    u64 field_48;
+    Unk_1628a10_Options field_50;
+};
+PKMN_OFFSET_ASSERT(Unk_1628e50_Self, field_50, 0x50);
+PKMN_SIZE_ASSERT(Unk_1628e50_Self, 0x140);
+
+// The protocol asked for, and where the server sends the client instead.
+struct Unk_1628a10_Request {
+    explicit Unk_1628a10_Request(const nn::nex::String& protocol)
+        : field_8(protocol), field_30(0) {
+        memset(field_34, 0, sizeof(field_34));
+    }
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+
+    u64 field_0;
+    nn::nex::String field_8;
+    u32 field_30;
+    char field_34[0x400];
+};
+PKMN_SIZE_ASSERT(Unk_1628a10_Request, 0x438);
+
+class Unk_1628a10_Self {
+public:
+    // 0x7101628a10: starts to connect; whether it could.
+    bool Unk_1628a10(const nn::nex::String& url, const nn::nex::String& protocol, u32 a3,
+                     const Unk_1628a10_Options& options);
+    // 0x7101629090: the thread that connects.
+    void Unk_1629090(void*);
+
+    s32 field_0;  // 3: closed
+    nn::nex::String field_8;  // the URL
+    nn::nex::String field_30;
+    Unk_1628e50_Self* field_58;
+    Unk_1628a10_Request* field_60;
+    u8 field_68[0x20];
+    u32 field_88;
+    u8 _8c[0x54];
+    nn::nex::ObjectThread<Unk_1628a10_Self, void*>* field_e0;
+    nn::nex::CriticalSection field_e8;
+};
+PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_1628a10_Self, field_e8, 0xe8);
