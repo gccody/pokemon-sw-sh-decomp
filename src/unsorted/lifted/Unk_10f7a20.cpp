@@ -5,7 +5,6 @@
 #include <types.h>
 
 struct Unk_17e9010_Result;
-struct Unk_6bb230;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -60,7 +59,7 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 template <>
-struct std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>> {
+struct std::__1::vector<u64, Unk_2771620_Allocator<u64>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -124,11 +123,9 @@ void Unk_10f7a20(void* a0, u64 a1) {
                     ++self->field_320;
                     return;
                 }
-                reinterpret_cast<
-                    std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
+                reinterpret_cast<std::__1::vector<u64, Unk_2771620_Allocator<u64>>*>(
                     reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))
-                    ->__push_back_slow_path<Unk_6bb230* const&>(
-                        *reinterpret_cast<Unk_6bb230**>(&l0));
+                    ->__push_back_slow_path<u64 const&>(*reinterpret_cast<u64*>(&l0));
                 return;
             }
             if (*p2 == a1) {
@@ -151,7 +148,7 @@ void Unk_10f7a20(void* a0, u64 a1) {
         ++self->field_320;
         return;
     }
-    reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
+    reinterpret_cast<std::__1::vector<u64, Unk_2771620_Allocator<u64>>*>(
         reinterpret_cast<void*>(reinterpret_cast<u64>(self) + 0x318))
-        ->__push_back_slow_path<Unk_6bb230* const&>(*reinterpret_cast<Unk_6bb230**>(&l0));
+        ->__push_back_slow_path<u64 const&>(*reinterpret_cast<u64*>(&l0));
 }

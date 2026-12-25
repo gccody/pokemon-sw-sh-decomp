@@ -7,7 +7,6 @@
 
 struct Unk_239a418_Allocator;
 struct Unk_6bab40;
-struct Unk_6bb230;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace gflnet {
@@ -104,7 +103,7 @@ struct Unk_6b9030_Arg1 {
     virtual void* vf2(u64, u64);
 };
 template <>
-struct std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>> {
+struct std::__1::vector<u64, Unk_2771620_Allocator<u64>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -238,7 +237,7 @@ void Unk_6b9da0(void* a0, void* a1) {
     Unk_6b9da0_Self* self = static_cast<Unk_6b9da0_Self*>(a0);
     u64* p1_ = static_cast<u64*>(a1);
     Unk_6b9da0_Local40 l0;
-    std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>* p0;
+    std::__1::vector<u64, Unk_2771620_Allocator<u64>>* p0;
     u64* p1;
     u64* p2;
     u64 v0;
@@ -260,8 +259,7 @@ void Unk_6b9da0(void* a0, void* a1) {
     Unk_6b9da0_Self_50* p9;
     Unk_6b9da0_Self_50* p10;
     u64* p11;
-    p0 = reinterpret_cast<std::__1::vector<Unk_6bb230*, Unk_2771620_Allocator<Unk_6bb230*>>*>(
-        &self->field_20);
+    p0 = reinterpret_cast<std::__1::vector<u64, Unk_2771620_Allocator<u64>>*>(&self->field_20);
     p1 = self->field_20;
     p2 = self->field_28;
     if (p1 != p2) {
@@ -285,8 +283,7 @@ void Unk_6b9da0(void* a0, void* a1) {
                         p4 = self->field_28 + 1;
                         self->field_28 = p4;
                     } else {
-                        p0->__push_back_slow_path<Unk_6bb230* const&>(
-                            *reinterpret_cast<Unk_6bb230* const*>(p1_));
+                        p0->__push_back_slow_path<u64 const&>(*reinterpret_cast<u64 const*>(p1_));
                     }
                 label1:;
                     p5 = self->field_50;
