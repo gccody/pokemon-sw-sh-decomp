@@ -5074,6 +5074,8 @@ References and what's made to be held by one:
   bytes, and picks between offsets or steps through them where the original picks addresses. The best spelling is tried again with a `u64`.
 - **Locals without their padding** (`tools/lift/snug.py`, `{"snug": True}`). A local's class reaches up to the next local that the code uses. Cut off
   behind its last member it leaves room in the frame for what's between them, as a register that's saved or a local that nothing reads.
+- **Objects that end before the function does** (`tools/lift/ended.py`, `{"spelled": "ended"}`). A destructor's call in front of the last
+  stores is the end of a block, or of an inline function, that the object was in. Each is tried in a block that ends with its last use.
 - **Vector math** (`tools/lift/rotations.py`, `{"math": True}`). Sums of lanes, lengths, normalisation and products of
   quaternions are inline functions in `src/gflib3/Unk_VectorMath.h`: written out, their operations come in the order that
   clang scheduled them in. A normalised vector is computed before the branch that MachineSink moved it past.
