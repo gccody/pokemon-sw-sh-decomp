@@ -57,6 +57,21 @@ static inline void MoveEntry(Unk_2432458* self, s32 kind, u32 from, u32 to) {
     table[to] = entry;
 }
 
+// 0x7101367de0: moves the entries of `kind` with an id and their flag at bit 30
+// to the front, in their order.
+void Unk_1367de0(Unk_2432458* self, s32 kind) {
+    u32 count;
+    const Unk_13682d0_Entry* table =
+        reinterpret_cast<const Unk_13682d0_Entry*>(Unk_13682d0_GetTable(self, kind, &count));
+    u32 moved = 0;
+    for (u32 i = 0; i < count; i++) {
+        if (table[i].field_0 != 0 && table[i].field_0_30) {
+            MoveEntry(self, kind, i, moved);
+            moved++;
+        }
+    }
+}
+
 // 0x71013682d0: moves the flagged entries of `kind` with an id to the front,
 // in their order.
 void Unk_13682d0(Unk_2432458* self, s32 kind) {
