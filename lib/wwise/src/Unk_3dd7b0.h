@@ -140,7 +140,7 @@ struct Unk_3dd7b0_T {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual u32 vf10();
+    virtual u32 vf10(const void* data, u32 size);
     virtual void vf11();
     virtual void vf12(Unk_3dd7b0_Buffer* buffer);
     virtual void vf13();

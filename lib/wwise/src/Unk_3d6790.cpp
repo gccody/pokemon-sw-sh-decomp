@@ -97,7 +97,7 @@ struct Unk_3d6790_Self_e0_78 {
     Unk_3d6790_Self_e8* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_3d6790_Self_e0_78, field_18, 0x18);
-u32 Unk_3ddce0(Unk_3dd7b0_T*);
+u32 Unk_3ddce0(Unk_3dd7b0_T* self, const void* data, u32 size);
 void Unk_3db8c0(Unk_2384a98_T*);
 void Unk_3d6dd0(void*, f32, void*, void*, u32);
 
@@ -113,7 +113,7 @@ u32 Unk_3d6790(void* a0) {
         p1->field_288 = v0 - (v0 > v2 ? v2 : v0);
         return 0x11;
     }
-    u32 r0 = reinterpret_cast<u32 (*)(Unk_3dd7b0_T*, void*, u32)>(Unk_3ddce0)(reinterpret_cast<Unk_3dd7b0_T*>(p0), p1->field_290, p1->field_298);
+    u32 r0 = Unk_3ddce0(reinterpret_cast<Unk_3dd7b0_T*>(p0), p1->field_290, p1->field_298);
     if (r0 == 0x3f) {
         return 0x11;
     }

@@ -235,7 +235,7 @@ void Unk_3ddb80(void* self);
 void Unk_3ddb90(Unk_3dd7b0_T* self);
 void Unk_3ddbd0(Unk_3dd7b0_T* self, f32 arg1);
 void Unk_3dda40(void* self);
-u32 Unk_3ddce0(Unk_3dd7b0_T* self);
+u32 Unk_3ddce0(Unk_3dd7b0_T* self, const void* data, u32 size);
 void Unk_3cd470(void* self);
 void Unk_390a10(void* self, u32 arg1, void* arg2, void* arg3);
 bool Unk_38e7a0(Unk_3dd7b0_Ctx* self);
@@ -412,7 +412,7 @@ void Unk_3db7e0(Unk_2384a98_T* self, Unk_3dd7b0_Buffer* buffer) {
     }
     if (self->field_70[1] != nullptr) {
         Unk_3dd7b0_Ctx* next = self->field_70[1]->field_18;
-        if (reinterpret_cast<u32 (*)(Unk_3dd7b0_T*, u8*, u32)>(Unk_3ddce0)(
+        if (Unk_3ddce0(
                 self->field_70[1], next->field_290, next->field_298) == 2)
             buffer->field_30 = 2;
     }

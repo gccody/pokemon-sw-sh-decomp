@@ -73,10 +73,10 @@ u32 Unk_3ddc60(Unk_3dd7b0_T* self, u32* count) {
 }
 
 // 0x71003ddce0
-u32 Unk_3ddce0(Unk_3dd7b0_T* self) {
+u32 Unk_3ddce0(Unk_3dd7b0_T* self, const void* data, u32 size) {
     if (self->field_20_0)
         return 1;
-    u32 result = self->vf10();
+    u32 result = self->vf10(data, size);
     if (result == 1)
         self->field_20_0 = 1;
     return result;
