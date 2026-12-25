@@ -3,6 +3,7 @@
 // types are read off their nodes.
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/String.h>
+#include <nn/nex/Unk_Map.h>
 #include <map>
 
 // 0x71015bc650: the strings' order.
@@ -78,14 +79,6 @@ public:
     u32 m_type;
 };
 PKMN_SIZE_ASSERT(Unk_15beca0_Value, 0x10);
-
-template <class K, class T>
-using Unk_Map = std::map<K, T, std::less<K>, nn::nex::MemAllocator<std::pair<const K, T>>>;
-template <class K, class T>
-using Unk_Tree =
-    std::__tree<std::__value_type<K, T>,
-                std::__map_value_compare<K, std::__value_type<K, T>, std::less<K>, true>,
-                nn::nex::MemAllocator<std::__value_type<K, T>>>;
 
 // Named after their trees' destroy().
 typedef Unk_Map<nn::nex::String, u64> Unk_1610dd0;

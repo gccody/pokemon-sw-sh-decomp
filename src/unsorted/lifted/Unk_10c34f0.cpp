@@ -2,7 +2,9 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+
 #include <new>
+#include "unsorted/net_request/Unk_15b9340.h"
 
 struct Unk_239a418_Handle;
 struct Unk_2412e60;
@@ -49,7 +51,6 @@ PKMN_OFFSET_ASSERT(Unk_10c34f0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_10c34f0_Arg1, field_8, 0x8);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_10c4360(void*, void*, void*);
 void Unk_10c4210(void*, void*);
 
 // 0x71010c34f0
@@ -65,10 +66,8 @@ void Unk_10c34f0(void* a0, void* a1) {
         if (p1 != nullptr) {
             void* p2 = &p1->field_70;
             if (p1->field_70 != 0) {
-                if (static_cast<void*>(reinterpret_cast<Unk_10c34f0_Arg1*>(p1->field_78)) != p1_) {
-                    Unk_10c4360(reinterpret_cast<Unk_10c34f0_Arg1*>(p1->field_78), p1_->field_0,
-                                p1_->field_8);
-                }
+                *reinterpret_cast<Unk_NexMap<u16, u32>*>(p1->field_78) =
+                    *reinterpret_cast<const Unk_NexMap<u16, u32>*>(p1_);
             } else {
                 Unk_10c4210(p2, p1_);
             }

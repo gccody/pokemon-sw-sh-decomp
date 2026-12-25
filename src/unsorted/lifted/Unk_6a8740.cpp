@@ -2,7 +2,9 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+
 #include <new>
+#include "unsorted/net_request/Unk_15b9340.h"
 
 namespace nn {
 namespace nex {
@@ -82,7 +84,6 @@ struct Unk_23a2920 : Unk_23a2920_0 {
 PKMN_OFFSET_ASSERT(Unk_23a2920, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_23a2920, field_18, 0x18);
 struct Unk_6a90b0_Self_10 {};
-void Unk_6a8ff0(void*, void*);
 void Unk_15b6e10(void*);
 void Unk_15b9390(void*);
 
@@ -102,7 +103,7 @@ void Unk_6a8f30(void* a0) {
     Unk_6a8f30_Self* self = static_cast<Unk_6a8f30_Self*>(a0);
     new (self) Unk_23a28e0;
     reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
+    reinterpret_cast<Unk_NexMap<u8, u32>*>(self->field_20)->~Unk_NexMap();
 }
 
 // 0x71006a8f70
@@ -110,7 +111,7 @@ void Unk_6a8f70(void* a0) {
     Unk_6a8f70_Self* self = static_cast<Unk_6a8f70_Self*>(a0);
     new (self) Unk_23a28e0;
     reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
+    reinterpret_cast<Unk_NexMap<u8, u32>*>(self->field_20)->~Unk_NexMap();
     Unk_15b6e10(self);
 }
 
@@ -119,7 +120,7 @@ void Unk_6a8fb0(void* a0) {
     Unk_6a8fb0_Self* self = static_cast<Unk_6a8fb0_Self*>(a0);
     new (self) Unk_23a28e0;
     reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
+    reinterpret_cast<Unk_NexMap<u8, u32>*>(self->field_20)->~Unk_NexMap();
     Unk_15b6e10(self);
 }
 

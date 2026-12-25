@@ -2,7 +2,9 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+
 #include <new>
+#include "unsorted/net_request/Unk_15b9340.h"
 
 namespace nn {
 namespace nex {
@@ -70,7 +72,6 @@ struct Unk_23a29b0 {
     virtual void vf1();
     Unk_23a29b0() {}
 };
-void Unk_6a8ff0(void*, void*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_108b150_Self_58* p0 = static_cast<Unk_240df18*>(this)->field_58;
     if (p0 == nullptr) {
@@ -84,5 +85,5 @@ inline Unk_239a418::~Unk_239a418() {
 Unk_240df18::~Unk_240df18() {
     new (reinterpret_cast<u8*>(this) + 0xa0) Unk_23a29b0;
     reinterpret_cast<nn::nex::qBuffer*>(field_f8)->~qBuffer();
-    Unk_6a8ff0(field_e0, field_e8);
+    reinterpret_cast<Unk_NexMap<u8, u32>*>(field_e0)->~Unk_NexMap();
 }

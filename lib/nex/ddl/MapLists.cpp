@@ -1,9 +1,11 @@
 // Scope: common
 //
 // NEX's lists of structures with times, a map and a buffer: like
-// lib/nex/ddl/Lists.cpp. The map's functions that aren't inline are the
-// executable's copy for another map (0x71006a8ff0: __tree::destroy).
+// lib/nex/ddl/Lists.cpp. The map's functions that aren't inline are in
+// src/unsorted/net_request/Unk_10a5230.cpp.
 #include "ListReader.h"
+
+#include <nn/nex/Unk_Map.h>
 
 struct Unk_15b7a70;
 struct Unk_15b7b20;
@@ -13,53 +15,35 @@ void Unk_15b7a70_set(Unk_15b7a70* self);
 void Unk_15b7b20_set(Unk_15b7b20* self, const Unk_15b7b20_arg1* value);
 void Unk_15cf190(nn::nex::qBuffer* self, u64 capacity, u64 flags);
 void Unk_15cf460(nn::nex::qBuffer* self);
-void Unk_6a8ff0(void* tree, void* node);
+void Unk_15cf360(nn::nex::qBuffer* self, const nn::nex::qBuffer& other);
+void Unk_15b6e10(void* p);
 
 // nn::nex::DateTime
 class Unk_DateTime {
 public:
     Unk_DateTime() { Unk_15b7a70_set(reinterpret_cast<Unk_15b7a70*>(this)); }
+    Unk_DateTime(const Unk_DateTime& other);
+    Unk_DateTime& operator=(const Unk_DateTime& other) {
+        Set(reinterpret_cast<const Unk_15b7b20_arg1*>(&other));
+        return *this;
+    }
     void Set(const Unk_15b7b20_arg1* value) { Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(this), value); }
 
     u64 field_0;
 };
 
-// std::__tree
-struct Unk_EndNode {
-    Unk_EndNode() : m_Left(nullptr) {}
-
-    void* m_Left;
-};
-class Unk_Tree {
-public:
-    Unk_Tree() : m_Size(0) { m_Begin = &m_End; }
-    ~Unk_Tree() { Unk_6a8ff0(this, m_End.m_Left); }
-    void clear() {
-        Unk_6a8ff0(this, m_End.m_Left);
-        m_Size = 0;
-        m_Begin = &m_End;
-        m_End.m_Left = nullptr;
-    }
-
-    Unk_EndNode* m_Begin;
-    Unk_EndNode m_End;
-    u64 m_Size;
-};
-
-// std::map
-class Unk_Map {
-public:
-    void clear() { m_Tree.clear(); }
-
-    Unk_Tree m_Tree;
-};
-
 class Unk_Buffer {
 public:
     Unk_Buffer() { Unk_15cf190(get(), 0, 0); }
+    Unk_Buffer(const Unk_Buffer& other);
+    Unk_Buffer& operator=(const Unk_Buffer& other) {
+        Unk_15cf360(get(), *other.get());
+        return *this;
+    }
     ~Unk_Buffer() { get()->nn::nex::qBuffer::~qBuffer(); }
     void clear() { Unk_15cf460(get()); }
     nn::nex::qBuffer* get() { return reinterpret_cast<nn::nex::qBuffer*>(field_0); }
+    const nn::nex::qBuffer* get() const { return reinterpret_cast<const nn::nex::qBuffer*>(field_0); }
 
     alignas(8) u8 field_0[0x38];  // nn::nex::qBuffer
 };
@@ -79,7 +63,7 @@ public:
     u8 field_30;
     u32 field_34;
     u32 field_38;
-    Unk_Map field_40;
+    Unk_Map<u8, u32> field_40;
     Unk_Buffer field_58;
     u32 field_90;
 };
@@ -108,7 +92,7 @@ public:
     u32 field_c;
     Unk_DateTime field_10;
     Unk_DateTime field_18;
-    Unk_Map field_20;
+    Unk_Map<u8, u32> field_20;
     Unk_Buffer field_38;
 };
 PKMN_OFFSET_ASSERT(Unk_244ddc8, field_38, 0x38);
@@ -140,7 +124,7 @@ public:
     u32 field_c;
     Unk_DateTime field_10;
     Unk_DateTime field_18;
-    Unk_Map field_20;
+    Unk_Map<u8, u32> field_20;
     Unk_Buffer field_38;
     u32 field_70;
 };
@@ -224,4 +208,43 @@ void Unk_15a2fc0_read(nn::nex::ByteStream* s, Unk_15a2fc0& v) {
         }
         list.push_back(value);
     }
+}
+
+struct Unk_240e528_Value;
+struct Unk_15a2120_Self;
+
+// 0x71015a2120
+Unk_15a2120_Self* Unk_15a2120(Unk_240e528_Value* self, const Unk_240e528_Value* other) {
+    Unk_23a29b0* object = reinterpret_cast<Unk_23a29b0*>(self);
+    const Unk_23a29b0* source = reinterpret_cast<const Unk_23a29b0*>(other);
+    object->field_8 = source->field_8;
+    object->field_c = source->field_c;
+    object->field_10 = source->field_10;
+    object->field_18 = source->field_18;
+    object->field_20 = source->field_20;
+    object->field_28 = source->field_28;
+    object->field_30 = source->field_30;
+    object->field_34 = source->field_34;
+    object->field_38 = source->field_38;
+    object->field_40 = source->field_40;
+    object->field_58 = source->field_58;
+    object->field_90 = source->field_90;
+    return reinterpret_cast<Unk_15a2120_Self*>(object);
+}
+
+// 0x71015ab430
+void Unk_15ab430(void* self) {
+    static_cast<Unk_244ddc8*>(self)->Unk_244ddc8::~Unk_244ddc8();
+}
+
+// 0x71015ab470
+void Unk_15ab470(void* self) {
+    static_cast<Unk_244ddc8*>(self)->Unk_244ddc8::~Unk_244ddc8();
+    Unk_15b6e10(self);
+}
+
+// 0x71015ab4b0
+void Unk_15ab4b0(void* self) {
+    static_cast<Unk_244ddc8*>(self)->Unk_244ddc8::~Unk_244ddc8();
+    Unk_15b6e10(self);
 }

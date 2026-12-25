@@ -332,34 +332,9 @@ struct Unk_244d958 {
 struct Unk_244dc48 {
     ~Unk_244dc48();
 };
-struct Unk_15ab470_Self {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-    void* field_28;
-    u8 _30[0x8];
-    u8 field_38[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ab470_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_15ab470_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_15ab470_Self, field_38, 0x38);
 struct nn::nex::qBuffer {
     ~qBuffer();
 };
-struct Unk_244ddc8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244ddc8() {}
-};
-struct Unk_15ab4b0_Self {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-    void* field_28;
-    u8 _30[0x8];
-    u8 field_38[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ab4b0_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_15ab4b0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_15ab4b0_Self, field_38, 0x38);
 struct Unk_244df48 {
     ~Unk_244df48();
 };
@@ -397,7 +372,6 @@ void Unk_15a7420_write(nn::nex::ByteStream*, const Unk_15a7420&);
 void Unk_15a75f0(void*, void*);
 void Unk_15acad0(void*, void*, u64);
 extern "C" int strcmp(const char*, const char*);
-void Unk_6a8ff0(void*, void*);
 
 // 0x710159a660
 void Unk_159a660(void* a0) {
@@ -817,24 +791,6 @@ void Unk_15a9560(void* a0) {
     reinterpret_cast<nn::nex::String*>(static_cast<Unk_244e308*>(a0)->field_68)->Unk_15bc310();
     static_cast<Unk_244e308*>(a0)->~Unk_244e308();
     Unk_15b6e10(a0);
-}
-
-// 0x71015ab470
-void Unk_15ab470(void* a0) {
-    Unk_15ab470_Self* self = static_cast<Unk_15ab470_Self*>(a0);
-    new (self) Unk_244ddc8;
-    reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
-    Unk_15b6e10(self);
-}
-
-// 0x71015ab4b0
-void Unk_15ab4b0(void* a0) {
-    Unk_15ab4b0_Self* self = static_cast<Unk_15ab4b0_Self*>(a0);
-    new (self) Unk_244ddc8;
-    reinterpret_cast<nn::nex::qBuffer*>(self->field_38)->~qBuffer();
-    Unk_6a8ff0(self->field_20, self->field_28);
-    Unk_15b6e10(self);
 }
 
 // 0x71015abdb0

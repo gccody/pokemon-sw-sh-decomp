@@ -61,6 +61,10 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_240f5d8, 0x60);
 
+// 0x71010a1760
+template void std::vector<Unk_240f5d8, nn::nex::MemAllocator<Unk_240f5d8>>::assign<Unk_240f5d8*>(
+    Unk_240f5d8*,
+    Unk_240f5d8*);
 // 0x71010a1b50
 template void std::vector<Unk_240f5d8, nn::nex::MemAllocator<Unk_240f5d8>>::__push_back_slow_path(
     const Unk_240f5d8&);

@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/net_request/Unk_10a5010.h"
+
 struct Unk_239a418_Handle;
 template <typename>
 struct Unk_239a418_Ref;
@@ -64,7 +66,6 @@ struct Unk_240e2a0 {
 PKMN_OFFSET_ASSERT(Unk_240e2a0, field_a8, 0xa8);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_10a4e30(void*, void*, u64);
 
 // 0x71010a40c0
 void Unk_10a40c0(void* a0, void* a1) {
@@ -79,7 +80,9 @@ void Unk_10a40c0(void* a0, void* a1) {
             Unk_240e2a0* p0 = l0.m_ptr;
             void* p1 = &p1_->field_10;
             if (p0->field_a8 != p1) {
-                Unk_10a4e30(p0->field_a8, p1_->field_10, p1_->field_18);
+                reinterpret_cast<Unk_NexVector<Unk_23a2990>*>(p0->field_a8)
+                    ->assign(static_cast<Unk_23a2990*>(p1_->field_10),
+                             reinterpret_cast<Unk_23a2990*>(p1_->field_18));
             }
             self->field_8 = 0x101;
         }

@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/net_request/Unk_15b9340.h"
+
 struct Unk_10be270_Self_58;
 struct Unk_239a418_0 {
     virtual ~Unk_239a418_0() {}
@@ -60,7 +62,6 @@ struct Unk_10be270_Self_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_10be270_Self_58, field_48, 0x48);
-void Unk_6a6020(void*, void*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_10be270_Self_58* p0 = static_cast<Unk_2412e60*>(this)->field_58;
     if (p0 == nullptr) {
@@ -73,7 +74,7 @@ inline Unk_239a418::~Unk_239a418() {
 // 0x71010be270
 Unk_2412e60::~Unk_2412e60() {
     if (field_70 != 0) {
-        Unk_6a6020(field_78, field_80);
+        reinterpret_cast<Unk_NexMap<u16, u32>*>(field_78)->~Unk_NexMap();
         field_70 = 0;
     }
 }

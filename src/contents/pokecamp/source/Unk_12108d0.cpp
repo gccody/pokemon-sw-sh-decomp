@@ -1,5 +1,4 @@
 // Scope: common
-#include <algorithm>
 #include <functional>
 
 #include <types.h>
@@ -8,6 +7,31 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/net_request/Unk_10786c0.h"
+
+// Walks the peers.
+class Unk_1061830_Iterator {
+public:
+    explicit Unk_1061830_Iterator(u64* peer) : m_peer(peer) {}
+
+    u64& operator*() const { return *m_peer; }
+    Unk_1061830_Iterator& operator++() {
+        ++m_peer;
+        return *this;
+    }
+    bool operator==(const Unk_1061830_Iterator& other) const { return m_peer == other.m_peer; }
+    bool operator!=(const Unk_1061830_Iterator& other) const { return m_peer != other.m_peer; }
+
+    u64* m_peer;
+};
+
+template <class It, class Pred>
+inline It Unk_FindIf(It first, It last, Pred pred) {
+    for (It it = first; it != last; ++it) {
+        if (pred(*it))
+            return it;
+    }
+    return last;
+}
 
 // The peers (an array, copied out of line by 0x71006ba6a0).
 class Unk_1061830_Peers {
@@ -18,8 +42,8 @@ public:
             m_allocator.deallocate(m_data, m_capacity);
     }
 
-    u64* begin() const { return m_data; }
-    u64* end() const { return m_data + m_size; }
+    Unk_1061830_Iterator begin() const { return Unk_1061830_Iterator(m_data); }
+    Unk_1061830_Iterator end() const { return Unk_1061830_Iterator(m_data + m_size); }
 
     Unk_239a418_StdAllocator<u64> m_allocator;
     u64 field_8;
@@ -75,7 +99,8 @@ public:
     Unk_1210560_Listener* field_70;
     u8 _78[0x88];
     contents::pokecamp::pb::CookingMatchingData field_100;
-    u8 _130[0x10];
+    u8 _130[0x8];
+    u64 field_138;
     u32 field_140;
     Unk_2423640_Member field_148[4];
     u8 _1a8[0x8];
@@ -83,6 +108,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_2423640, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2423640, field_100, 0x100);
+PKMN_OFFSET_ASSERT(Unk_2423640, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_2423640, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_2423640, field_1b0, 0x1b0);
 
@@ -97,6 +123,18 @@ inline u32 Unk_12108d0_State(contents::pokecamp::pb::CookingMatchingData_Status 
     if (status == contents::pokecamp::pb::CookingMatchingData_Status_NO)
         state = 7;
     return state;
+}
+
+// 0x7101210040: the peer it's told of, or the session's first (index 0).
+u64 Unk_1210040(void* object) {
+    Unk_2423640* self = static_cast<Unk_2423640*>(object);
+    if (self->field_138 != 0)
+        return self->field_138;
+    Unk_1061830_Peers peers = Unk_1061830(Unk_27d1048).m_value;
+    Unk_1061830_Iterator it = Unk_FindIf(peers.begin(), peers.end(), [](u64 peer) {
+        return Unk_1061800_call(Unk_27d1048, peer) == 0;
+    });
+    return it == peers.end() ? 0 : *it;
 }
 
 // 0x71012108d0
