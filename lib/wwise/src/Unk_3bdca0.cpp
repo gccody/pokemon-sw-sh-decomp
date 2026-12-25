@@ -3,6 +3,9 @@
 // another over a time, and the objects it is given to): two arrays of them.
 // Written from the executable. Placeholder names.
 #include "containers.h"
+#include "Unk_FastMath.h"
+
+#include <math.h>
 
 // What is given the transition's value.
 struct Unk_3bdca0_User {
@@ -24,7 +27,8 @@ struct Unk_3bd6b0 {
     Unk_Array<Unk_3bdca0_User*, Unk_PoolDefault, 4> field_28;
     u32 field_38;  // curve
     u32 field_3c;  // state: 1 and 2 paused, 3 and 4 to resume, 6 to remove
-    u8 field_40;
+    u8 field_40_0 : 1;  // the levels are in decibels
+    u8 field_40_1 : 1;
     f32 field_44;
 };
 PKMN_SIZE_ASSERT(Unk_3bd6b0, 0x48);
@@ -42,7 +46,16 @@ struct Unk_3bdd90_Params {
     void* field_8;
     f32 field_10;
     f32 field_14;  // the level to reach
+    u32 field_18;  // how long to take, in milliseconds
+    u32 field_1c;  // curve
+    bool field_20;  // the levels are in decibels
+    bool field_21;  // the curve is the other way round when the level goes down
+    bool field_22;
 };
+PKMN_OFFSET_ASSERT(Unk_3bdd90_Params, field_22, 0x22);
+
+extern s32 Unk_2382e6c;  // milliseconds of a buffer
+extern u16 Unk_2382e78;  // samples of a buffer
 
 // The engine: the time is at 0x78.
 struct Unk_3bdca0_Engine {
@@ -102,6 +115,40 @@ void Unk_3bdcd0(Unk_3bdca0* /*self*/, Unk_3bdca0_List* list) {
         }
     }
     list->Term();
+}
+
+// 0x71003bd940: starts a transition: 1, or 2 without memory for its user
+u32 Unk_3bd940(Unk_3bd6b0* self, Unk_3bdd90_Params* params, u32 time) {
+    self->field_0 = params->field_8;
+    self->field_40_0 = params->field_20;
+    self->field_40_1 = params->field_22;
+    self->field_14 = params->field_14;
+    self->field_10 = params->field_10;
+    f32 from = params->field_10;
+    f32 to = params->field_14;
+    if (params->field_20) {
+        from = Unk_FromDecibels(from);
+        to = Unk_FromDecibels(to);
+    }
+    self->field_8 = from;
+    self->field_c = to;
+    u32 curve = params->field_1c;
+    if (from >= to && params->field_21) {
+        if (curve != 3 && curve != 5)
+            curve = 8 - curve;
+    }
+    self->field_38 = curve;
+    self->field_18 = time;
+    self->field_1c = (static_cast<s32>(params->field_18) + Unk_2382e6c - 1) / Unk_2382e6c;
+    self->field_20 = 0.0f;
+    if (self->field_40_1 && params->field_18 != 0)
+        self->field_44 = expf(-static_cast<s32>(Unk_2382e78) / (static_cast<s32>(params->field_18) * 9.6f));
+    Unk_3bdca0_User* user = params->field_0;
+    if (self->field_28.Exists(user) == nullptr) {
+        if (self->field_28.AddLastGrow(user) == nullptr)
+            return 2;
+    }
+    return 1;
 }
 
 // 0x71003bdd90: a new transition, or the user is given the level at once
