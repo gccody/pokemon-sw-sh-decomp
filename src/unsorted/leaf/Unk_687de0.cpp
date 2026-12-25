@@ -338,11 +338,11 @@ struct Unk_691bf0 {
 };
 PKMN_OFFSET_ASSERT(Unk_691bf0, field_238, 0x238);
 
-void Unk_6953f0(void*, u32);
+void Unk_6953f0(void*, u32, f32);
 
 // 0x7100691bf0
-void Unk_691bf0_call(const Unk_691bf0* self, u32 value) {
-    Unk_6953f0(self->field_238, value);
+void Unk_691bf0_call(const Unk_691bf0* self, u32 value, f32 amount) {
+    Unk_6953f0(self->field_238, value, amount);
 }
 
 struct Unk_691c00 {

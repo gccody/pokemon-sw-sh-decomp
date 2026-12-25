@@ -6,12 +6,12 @@
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_7caf10(u64);
-void Unk_7cafe0(u64);
+bool Unk_7cafe0(u64, u64);
 void Unk_7cb860(u64);
 void Unk_7cb8c0(u64, u32);
 void Unk_7cc170(u64);
-void Unk_7ccfa0(u64);
-void Unk_7ccfc0(u64);
+u64 Unk_7ccfa0(u64, u8);
+u64 Unk_7ccfc0(u64, u8);
 void Unk_7d7cd0(u64);
 
 class Unk_23b9048 {
@@ -303,8 +303,8 @@ public:
     virtual void vf284();
     virtual void vf285();
     virtual void vf286();
-    virtual void vf287();
-    virtual void vf288();
+    virtual u64 vf287(u8);
+    virtual u64 vf288(u8);
     virtual void vf289();
     virtual void vf290();
     virtual void vf291(u8 index);
@@ -317,7 +317,7 @@ public:
     virtual void vf298();
     virtual void vf299();
     virtual void vf300();
-    virtual void vf301();
+    virtual bool vf301(u64);
     virtual void vf302();
     virtual void vf303();
     virtual void vf304();
@@ -1227,17 +1227,13 @@ void Unk_23b9048::vf278(u32 a1) {
 }
 
 // 0x71008a9750
-void Unk_23b9048::vf287() {
-    if (field_58 != 0) {
-        Unk_7ccfa0(field_58);
-    }
+u64 Unk_23b9048::vf287(u8 a1) {
+    return field_58 != 0 ? Unk_7ccfa0(field_58, a1) : 0;
 }
 
 // 0x71008a9760
-void Unk_23b9048::vf288() {
-    if (field_58 != 0) {
-        Unk_7ccfc0(field_58);
-    }
+u64 Unk_23b9048::vf288(u8 a1) {
+    return field_58 != 0 ? Unk_7ccfc0(field_58, a1) : 0;
 }
 
 // 0x71008abb50
@@ -1251,10 +1247,8 @@ u32 Unk_23b9048::vf295() {
 }
 
 // 0x71008a9a20
-void Unk_23b9048::vf301() {
-    if (field_58 != 0) {
-        Unk_7cafe0(field_58);
-    }
+bool Unk_23b9048::vf301(u64 a1) {
+    return field_58 != 0 && Unk_7cafe0(field_58, a1);
 }
 
 // 0x71008a9a40

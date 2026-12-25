@@ -87,6 +87,28 @@ void RttProtocol::Unk_1748260(const Message* message) {
     }
 }
 
+// NON_MATCHING: the original compares the extended index twice; clang extends it again for the second one here
+// 0x7101748160
+Unk_165e060 RttProtocol::Unk_1748160(u8 index) {
+    const u32 target = index;
+    if (target == 0xfe || target >= Unk_Count()) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (field_38 == 0xfd) {
+        return Unk_165e060Value<0x10c08>();
+    }
+    Data request;
+    Unk_1748260_time now;
+    request.field_8 = 0;
+    request.field_c = 0;
+    Unk_165c600_call(reinterpret_cast<Unk_165c600*>(&now));
+    request.field_10 = now.field_0;
+    if (field_62) {
+        return Unk_1748690(0xff, &request);
+    }
+    return Unk_1748690(index, &request);
+}
+
 // 0x71017483b0
 void RttProtocol::Unk_17483b0(u8 index) {
     if (index >= static_cast<u8>(field_60)) {
