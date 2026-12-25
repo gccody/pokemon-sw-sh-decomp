@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_158c660;
+struct Unk_240d0d8;
 struct Unk_158ec60;
 struct Unk_158f560;
 struct Unk_16305b0;
@@ -14,7 +14,7 @@ namespace nn { namespace nex { struct String; } }
 namespace nn { namespace nex { template <typename> struct qVector; } }
 namespace std { inline namespace __1 { template <typename, typename> struct vector; } }
 struct Unk_1572790_Local50_0;
-template <> struct std::__1::vector<Unk_158c660, nn::nex::MemAllocator<Unk_158c660>> {
+template <> struct std::__1::vector<Unk_240d0d8, nn::nex::MemAllocator<Unk_240d0d8>> {
     template <class T0> void __push_back_slow_path(T0&&);
     Unk_1572790_Local50_0* field_0;
     Unk_1572790_Local50_0* field_8;
@@ -67,7 +67,7 @@ struct Unk_158a7e0_S0 {
 struct Unk_158a830_S0 {
     u64 _0[0x3];
 };
-bool Unk_1576640(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const nn::nex::qVector<Unk_158c660>&, const bool&, void*);
+bool Unk_1576640(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, const nn::nex::qVector<Unk_240d0d8>&, const bool&, void*);
 void Unk_15b9390(void*);
 void Unk_1572cf0(void*, void*, u64, u64, u64, u64, u32, u64, u64, u64, bool);
 bool Unk_1579280(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const Unk_158ec60&, const bool&, void*);
@@ -84,12 +84,12 @@ bool Unk_1572790(void* a0, void* a1, void* a2, void* a3, bool a4, void* a5) {
     Unk_1572790_Self* self = static_cast<Unk_1572790_Self*>(a0);
     bool l0;
     l0 = (a4 & 1) != 0;
-    std::__1::vector<Unk_158c660, nn::nex::MemAllocator<Unk_158c660>> l1;
+    std::__1::vector<Unk_240d0d8, nn::nex::MemAllocator<Unk_240d0d8>> l1;
     l1.field_0 = nullptr;
     l1.field_10 = 0;
     l1.field_8 = nullptr;
-    (&l1)->__push_back_slow_path<const Unk_158c660&>(*static_cast<Unk_158c660*>(a3));
-    bool r0 = Unk_1576640(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<u64>*>(a2), *reinterpret_cast<nn::nex::qVector<Unk_158c660>*>(&l1), *&l0, a5);
+    (&l1)->__push_back_slow_path<const Unk_240d0d8&>(*static_cast<Unk_240d0d8*>(a3));
+    bool r0 = Unk_1576640(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<nn::nex::qVector<u64>*>(a2), *reinterpret_cast<nn::nex::qVector<Unk_240d0d8>*>(&l1), *&l0, a5);
     Unk_1572790_Local50_0* p0 = l1.field_0;
     if (p0 != nullptr) {
         Unk_1572790_Local50_0* p1 = l1.field_8;

@@ -12,13 +12,13 @@ struct Unk_158c980;
 
 // The call's input (0x130 bytes, as in lib/nex/ddl/Calls.cpp); 0x7101574e80
 // resizes the list at 0x118 before it's sent.
-struct Unk_158c660 {
+struct Unk_240d0d8 {
     u8 _0[0x118];
     u8 field_118[0x18];
 };
-PKMN_SIZE_ASSERT(Unk_158c660, 0x130);
+PKMN_SIZE_ASSERT(Unk_240d0d8, 0x130);
 
-bool Unk_1575780(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158c660& arg2, void* arg3);
+bool Unk_1575780(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_240d0d8& arg2, void* arg3);
 bool Unk_15759d0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158c980& arg2, void* arg3);
 bool Unk_1575be0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a460& arg2);
 bool Unk_1575de0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a540& arg2);
@@ -30,7 +30,7 @@ static nn::nex::ClientProtocol* Unk_Protocol(void* self, u32 offset) {
 }
 
 // 0x7101575970
-bool Unk_1575970(void* self, nn::nex::ProtocolCallContext* ctx, Unk_158c660& arg2, void* arg3) {
+bool Unk_1575970(void* self, nn::nex::ProtocolCallContext* ctx, Unk_240d0d8& arg2, void* arg3) {
     Unk_1574e80(self, arg2.field_118);
     return Unk_1575780(Unk_Protocol(self, 8), ctx, arg2, arg3);
 }

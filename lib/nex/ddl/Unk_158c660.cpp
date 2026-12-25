@@ -43,7 +43,7 @@ inline void Unk_WriteMap(nn::nex::ByteStream* s, const Unk_Map<K, T>& v, F write
         write(s, *it);
 }
 
-struct Unk_158c660 {
+struct Unk_240d0d8 {
     u8 _0[0x8];
     u8 m_version;
     u8 _9[0x3];
@@ -65,11 +65,11 @@ struct Unk_158c660 {
 
     u8 GetVersion() const { return m_version; }
 };
-PKMN_OFFSET_ASSERT(Unk_158c660, field_108, 0x108);
-PKMN_OFFSET_ASSERT(Unk_158c660, field_118, 0x118);
+PKMN_OFFSET_ASSERT(Unk_240d0d8, field_108, 0x108);
+PKMN_OFFSET_ASSERT(Unk_240d0d8, field_118, 0x118);
 
 // 0x710158c660
-void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_158c660& v) {
+void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_240d0d8& v) {
     const bool noHeader = s->m_noHeader;
     size_t start = 0;
     if (!noHeader) {

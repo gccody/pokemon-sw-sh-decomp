@@ -5,7 +5,7 @@
 
 struct Unk_158aa70;
 struct Unk_158ac40;
-struct Unk_158c660;
+struct Unk_240d0d8;
 struct Unk_1591910;
 namespace nn { namespace nex { struct ClientProtocol; } }
 namespace nn { namespace nex { struct ProtocolCallContext; } }
@@ -49,7 +49,7 @@ struct Unk_157d320_Self {
     u8 field_28[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_157d320_Self, field_28, 0x28);
-void Unk_1576200(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c660&, void*);
+void Unk_1576200(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_240d0d8&, void*);
 void Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, bool, void*);
 Unk_15730d0_Return Unk_15730e0(void*, void*, u64, u64, u64);
 void Unk_1574230(void*, void*, u64, u64, u64);
@@ -64,18 +64,18 @@ void Unk_15b6e10(void*);
 // 0x71015723f0
 void Unk_15723f0(void* a0, void* a1, void* a2, void* a3) {
     Unk_15723f0_Self* self = static_cast<Unk_15723f0_Self*>(a0);
-    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_158c660*>(a2), a3);
+    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_240d0d8*>(a2), a3);
 }
 
 // 0x7101572400
 void Unk_1572400(void* a0, void* a1, void* a2, void* a3) {
     Unk_1572400_Self* self = static_cast<Unk_1572400_Self*>(a0);
-    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_158c660*>(a2), a3);
+    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_240d0d8*>(a2), a3);
 }
 
 // 0x7101572410
 void Unk_1572410(u64 a0, void* a1, void* a2, void* a3) {
-    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(a0 - 0x90), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_158c660*>(a2), a3);
+    Unk_1576200(reinterpret_cast<nn::nex::ClientProtocol*>(a0 - 0x90), static_cast<nn::nex::ProtocolCallContext*>(a1), *static_cast<Unk_240d0d8*>(a2), a3);
 }
 
 // 0x71015724b0

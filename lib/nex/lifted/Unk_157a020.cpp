@@ -4,7 +4,7 @@
 #include <types.h>
 #include <nn/nex/InstanceTable.h>
 
-struct Unk_158c660;
+struct Unk_240d0d8;
 struct Unk_158ec60;
 struct Unk_158f560;
 namespace nn { namespace nex { struct ClientProtocol; } }
@@ -41,7 +41,7 @@ bool Unk_1630a20(nn::nex::Message*, nn::nex::ProtocolCallContext*);
 void Unk_158f560_write(nn::nex::ByteStream*, const Unk_158f560&);
 void Unk_15c9360(nn::nex::ProtocolCallContext*, Unk_15bbc10);
 void Unk_158ec60_write(nn::nex::ByteStream*, const Unk_158ec60&);
-void Unk_158c660_write(nn::nex::ByteStream*, const Unk_158c660&);
+void Unk_158c660_write(nn::nex::ByteStream*, const Unk_240d0d8&);
 void Unk_15c8ca0_write(nn::nex::ByteStream*, const bool&);
 void Unk_1630ac0(nn::nex::ProtocolCallContext*, void*);
 void Unk_158e690(void*, void*);
@@ -70,7 +70,7 @@ bool Unk_157a020(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, voi
             Unk_15c9360(static_cast<nn::nex::ProtocolCallContext*>(a1), Unk_15bbc10(0x8001000a));
             return true;
         }
-        Unk_158c660_write(reinterpret_cast<nn::nex::ByteStream*>(&l0), *static_cast<Unk_158c660*>(a4));
+        Unk_158c660_write(reinterpret_cast<nn::nex::ByteStream*>(&l0), *static_cast<Unk_240d0d8*>(a4));
         if (l0.field_8 != 0) {
             Unk_15c9360(static_cast<nn::nex::ProtocolCallContext*>(a1), Unk_15bbc10(0x8001000a));
             return true;

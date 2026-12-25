@@ -7,6 +7,10 @@
 #include <nn/nex/qVector.h>
 #include "ddl/Streams.h"
 
+// lib/nex/ddl/Vectors.cpp has it.
+extern template void std::vector<Unk_158a0f0, nn::nex::MemAllocator<Unk_158a0f0>>::__push_back_slow_path(const Unk_158a0f0&);
+extern template void std::vector<Unk_158a2d0, nn::nex::MemAllocator<Unk_158a2d0>>::__push_back_slow_path(const Unk_158a2d0&);
+
 bool Unk_15780c0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158a970& arg2,
                  void* arg3);
 bool Unk_15782d0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx,

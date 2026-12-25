@@ -8,12 +8,12 @@
 
 struct Unk_158ab60;
 void Unk_158ab60_write(nn::nex::ByteStream* s, const Unk_158ab60& v);
-struct Unk_158c660 {
+struct Unk_240d0d8 {
     u8 _0[0x130];
 };
-void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_158c660& v);
-struct Unk_158c660;
-void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_158c660& v);
+void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_240d0d8& v);
+struct Unk_240d0d8;
+void Unk_158c660_write(nn::nex::ByteStream* s, const Unk_240d0d8& v);
 struct Unk_1590930;
 void Unk_1590930_write(nn::nex::ByteStream* s, const Unk_1590930& v);
 struct Unk_15a2c60;
@@ -212,7 +212,7 @@ bool Unk_1575430(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
 }
 
 // 0x7101575780
-bool Unk_1575780(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158c660& arg2, void* arg3) {
+bool Unk_1575780(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_240d0d8& arg2, void* arg3) {
     nn::nex::Message msg;
     {
         Unk_ScopedCoreLock lock;
@@ -333,7 +333,7 @@ bool Unk_1575fe0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
 }
 
 // 0x7101576200
-bool Unk_1576200(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_158c660& arg2, void* arg3) {
+bool Unk_1576200(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const Unk_240d0d8& arg2, void* arg3) {
     nn::nex::Message msg;
     {
         Unk_ScopedCoreLock lock;
@@ -359,7 +359,7 @@ bool Unk_1576200(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
 }
 
 // 0x7101576400
-bool Unk_1576400(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const u64& arg2, const Unk_158c660& arg3) {
+bool Unk_1576400(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const u64& arg2, const Unk_240d0d8& arg3) {
     nn::nex::Message msg;
     {
         Unk_ScopedCoreLock lock;
@@ -387,7 +387,7 @@ bool Unk_1576400(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
 }
 
 // 0x7101576640
-bool Unk_1576640(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_158c660>& arg3, const bool& arg4, void* arg5) {
+bool Unk_1576640(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<u64>& arg2, const nn::nex::qVector<Unk_240d0d8>& arg3, const bool& arg4, void* arg5) {
     nn::nex::Message msg;
     {
         Unk_ScopedCoreLock lock;

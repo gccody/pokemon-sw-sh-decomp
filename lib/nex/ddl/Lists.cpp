@@ -348,6 +348,36 @@ void Unk_158b530(void* a0, void* a1) {
     ReadList<Unk_244cb18>(a0, a1);
 }
 
+inline void Read(nn::nex::ByteStream* s, nn::nex::qVector<Unk_244cb18>& v) {
+    Unk_158b530(s, &v);
+}
+
+// 0x7101593a50: a list of lists. (Its loop is ReadList's, but it breaks where
+// that returns.)
+void Unk_1593a50(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    typedef nn::nex::qVector<Unk_244cb18> Element;
+    List<Element>& list = *static_cast<List<Element>*>(a1);
+    list.clear();
+    u32 size;
+    if (!nn::nex::ReadLength(s, size)) {
+        return;
+    }
+    list.reserve(size);
+    for (u32 i = 0; i < size; ++i) {
+        if (s->m_error) {
+            break;
+        }
+        Element value;
+        Read(s, value);
+        if (s->m_error) {
+            list.clear();
+            break;
+        }
+        list.push_back(value);
+    }
+}
+
 // 0x7101596390
 void Unk_1596390(void* a0, void* a1) {
     ReadList<Unk_23a2720>(a0, a1);
@@ -371,7 +401,7 @@ template void std::vector<Unk_244cd38, nn::nex::MemAllocator<Unk_244cd38>>::__pu
 // 0x71015999a0
 template void std::vector<Unk_244cb18, nn::nex::MemAllocator<Unk_244cb18>>::__push_back_slow_path(const Unk_244cb18&);
 
-// A list of lists of them (0x7101593a50 reads one).
+// A list of lists of them.
 // 0x7101594030
 template void std::vector<nn::nex::qVector<Unk_244cb18>, nn::nex::MemAllocator<nn::nex::qVector<Unk_244cb18>>>::__push_back_slow_path(const nn::nex::qVector<Unk_244cb18>&);
 

@@ -6,7 +6,7 @@
 #include <types.h>
 
 struct Unk_158c300;
-struct Unk_158c660;
+struct Unk_240d0d8;
 struct Unk_158ed50;
 struct Unk_158f560;
 namespace nn { namespace nex { struct ByteStream; } }
@@ -426,7 +426,7 @@ void Unk_1571560(void*, void*, u64, u64, u64, u64, bool, u64);
 void Unk_15719b0(void*, void*, u64, u64, u64, u64, bool, u64);
 void Unk_1571db0(void*, void*, u64, u64, u64, u64, bool);
 void Unk_1572050(void*, void*, u64, u64, u64, u64, bool);
-bool Unk_1576400(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const u64&, const Unk_158c660&);
+bool Unk_1576400(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const u64&, const Unk_240d0d8&);
 void Unk_15724c0(void*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, bool, void*);
 void Unk_1572920(void*, void*, u64, u64, u64, bool);
 bool Unk_157a2c0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, void*, const u64&);
@@ -434,7 +434,7 @@ bool Unk_157a520(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const 
 bool Unk_157b450(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, void*, void*, const u64&);
 void Unk_1574e80(void*, void*);
 void Unk_1575430(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c300&, void*, void*);
-void Unk_1575780(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158c660&, void*);
+void Unk_1575780(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_240d0d8&, void*);
 bool Unk_157a800(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const u64&);
 void Unk_15b9390(void*);
 void* Unk_16340b0(nn::nex::ProtocolCallContext*, u32);
@@ -568,7 +568,7 @@ bool Unk_1572420(void* a0, void* a1, u64 a2, void* a3) {
     Unk_1572420_Self* self = static_cast<Unk_1572420_Self*>(a0);
     u64 l0;
     l0 = a2;
-    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_158c660*>(a3));
+    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_240d0d8*>(a3));
 }
 
 // 0x7101572450
@@ -576,14 +576,14 @@ bool Unk_1572450(void* a0, void* a1, u64 a2, void* a3) {
     Unk_1572450_Self* self = static_cast<Unk_1572450_Self*>(a0);
     u64 l0;
     l0 = a2;
-    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_158c660*>(a3));
+    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_240d0d8*>(a3));
 }
 
 // 0x7101572480
 bool Unk_1572480(u64 a0, void* a1, u64 a2, void* a3) {
     u64 l0;
     l0 = a2;
-    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(a0 - 0x90), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_158c660*>(a3));
+    return Unk_1576400(reinterpret_cast<nn::nex::ClientProtocol*>(a0 - 0x90), static_cast<nn::nex::ProtocolCallContext*>(a1), *&l0, *static_cast<Unk_240d0d8*>(a3));
 }
 
 // 0x7101572780
@@ -702,7 +702,7 @@ void Unk_1575730(void* a0, void* a1, void* a2, u64 a3) {
     Unk_1575730_Self* self = static_cast<Unk_1575730_Self*>(a0);
     Unk_1575730_Arg2* p2_ = static_cast<Unk_1575730_Arg2*>(a2);
     Unk_1574e80(self, p2_->field_118);
-    Unk_1575780(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *reinterpret_cast<Unk_158c660*>(p2_), reinterpret_cast<void*>(a3));
+    Unk_1575780(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), static_cast<nn::nex::ProtocolCallContext*>(a1), *reinterpret_cast<Unk_240d0d8*>(p2_), reinterpret_cast<void*>(a3));
 }
 
 // 0x710157a4f0
