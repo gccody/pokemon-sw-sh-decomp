@@ -4,9 +4,6 @@
 
 #include <string.h>
 
-inline void* operator new(decltype(sizeof(0)), void* place) noexcept {
-    return place;
-}
 struct Unk_346460_Obj;
 namespace nn { namespace os { struct MutexType; } }
 struct Unk_346650_S3 {
@@ -30,9 +27,7 @@ struct Unk_346650_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_346650_Arg1, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_346650_Arg1, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_346650_Arg1, field_10, 0x10);
-struct Unk_237f4b0 {
-    Unk_237f4b0(u32);
-};
+struct Unk_237f4b0;
 struct Unk_346650_S4 {
     virtual void vf0();
     virtual void vf1();
@@ -102,6 +97,7 @@ u32 Unk_382d00(u32);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 u32 Unk_346650(void*, void*, Unk_346460_Obj*);
+void Unk_342590(void*, bool);
 void Unk_382d80(u32);
 // The table's key: an ID and an object. Only the signature matters here (Unk_349f00.cpp).
 struct Unk_34aa50_Key {
@@ -264,7 +260,7 @@ u32 Unk_346650(void* a0, void* a1, Unk_346460_Obj* a2) {
                     Unk_34aa50_Key key = {p13->field_38, 0};
                     r4 = Unk_34a900(reinterpret_cast<Unk_34aa50_Table*>(self->field_88), key);
                     if (r4 != nullptr) {
-                        new (r4) Unk_237f4b0(0);
+                        Unk_342590(r4, false);
                     }
                 }
             } else {
@@ -304,7 +300,7 @@ u32 Unk_346650(void* a0, void* a1, Unk_346460_Obj* a2) {
     Unk_34aa50_Key key = {p1->field_38, 0};
     r5 = Unk_34a900(reinterpret_cast<Unk_34aa50_Table*>(self->field_88), key);
     if (r5 != nullptr) {
-        new (r5) Unk_237f4b0(0);
+        Unk_342590(r5, false);
         v4 = r2;
     } else {
         v4 = r2;

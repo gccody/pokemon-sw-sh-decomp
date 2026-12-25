@@ -3,70 +3,9 @@
 // is asked on a thread of its own ("AK::BankManager"). Written from the
 // executable. Placeholder names.
 #include <string.h>
+#include "Unk_2383b58.h"
 #include "Unk_Indexed.h"
 #include "Unk_Thread.h"
-#include "list2.h"
-
-// A buffer the item owns or not.
-struct Unk_341f80 {
-    u64 field_0;
-    u8 field_8;
-};
-void Unk_341f80_set(Unk_341f80* self);  // frees it (lib/wwise/leaf)
-
-// What the thread is asked to do: 0x48 bytes.
-struct Unk_2383b58_Item {
-    u32 field_0;
-    u32 field_4;
-    Unk_341f80 field_8;
-    void* field_18;  // who is told when it is done
-    void* field_20;  // and with what
-    u8 _28[0x20];
-
-    Unk_2383b58_Item() : field_0(0xffffffff), field_4(0), field_18(nullptr), field_20(nullptr) {
-        field_8.field_0 = 0;
-        field_8.field_8 = 0;
-    }
-    ~Unk_2383b58_Item() { Unk_341f80_set(&field_8); }
-};
-PKMN_SIZE_ASSERT(Unk_2383b58_Item, 0x48);
-
-// An nn::os::EventType: 0x28 bytes aligned like a pointer, the state in the
-// byte 0x13.
-struct Unk_2383b58_Event {
-    alignas(8) u8 field_0[0x28];
-
-    nn::os::EventType* Get() { return reinterpret_cast<nn::os::EventType*>(field_0); }
-    void Create() { nn::os::InitializeEvent(Get(), false, static_cast<nn::os::EventClearMode>(1)); }
-    void Destroy() {
-        if (field_0[0x13] == 1)
-            nn::os::FinalizeEvent(Get());
-    }
-};
-
-struct Unk_2383b58 {
-    u8 _0[0xd8];
-    u8 field_d8[0x58];  // the users to tell
-    Unk_2383b58_Event field_130;
-    bool field_158;  // the thread stops
-    u8 _159[7];
-    nn::os::MutexType field_160;
-    Unk_List2Ex<Unk_2383b58_Item> field_180;  // what is asked
-};
-PKMN_OFFSET_ASSERT(Unk_2383b58, field_130, 0x130);
-PKMN_OFFSET_ASSERT(Unk_2383b58, field_160, 0x160);
-PKMN_OFFSET_ASSERT(Unk_2383b58, field_180, 0x180);
-PKMN_SIZE_ASSERT(Unk_2383b58, 0x1a8);
-
-// A lock for a scope.
-struct Unk_2383b58_Lock {
-    nn::os::MutexType* field_0;
-
-    explicit Unk_2383b58_Lock(nn::os::MutexType* mutex) : field_0(mutex) {
-        nn::os::LockMutex(field_0);
-    }
-    ~Unk_2383b58_Lock() { nn::os::UnlockMutex(field_0); }
-};
 
 extern Unk_Thread Unk_24deed0;
 extern nn::os::ThreadType* Unk_24df0a0;
@@ -74,7 +13,6 @@ extern nn::os::ThreadType* Unk_24df0a0;
 // Functions of the base class.
 u32 Unk_342ab0(Unk_2383b58* self);
 void Unk_342af0(Unk_2383b58* self);
-void Unk_342ea0(Unk_2383b58* self, Unk_2383b58_Item* item);
 u32 Unk_34d0c0(void* self, void* arg1);
 void Unk_34d280(void* self, void* arg1);
 // 0x7100343eb0 has a generated name (lib/wwise/leaf).
@@ -169,8 +107,8 @@ u32 Unk_3bd3a0(Unk_2383b58* self) {
 u32 Unk_3bd4c0(Unk_2383b58* self, Unk_2383b58_Item* item) {
     Unk_2383b58_Lock lock(&self->field_160);
     u32 result = 1;
-    if (item->field_18 != nullptr)
-        result = Unk_34d0c0(self->field_d8, item->field_20);
+    if (item->field_18 != 0)
+        result = Unk_34d0c0(self->field_d8, reinterpret_cast<void*>(item->field_20));
     if (result == 1) {
         Unk_2383b58_Item* added = self->field_180.AddLast();
         if (added != nullptr) {
@@ -178,8 +116,8 @@ u32 Unk_3bd4c0(Unk_2383b58* self, Unk_2383b58_Item* item) {
             Unk_343eb0_update(reinterpret_cast<u64>(self), reinterpret_cast<u64>(item));
             nn::os::SignalEvent(self->field_130.Get());
         } else {
-            if (item->field_18 != nullptr)
-                Unk_34d280(self->field_d8, item->field_20);
+            if (item->field_18 != 0)
+                Unk_34d280(self->field_d8, reinterpret_cast<void*>(item->field_20));
             result = 2;
         }
     }

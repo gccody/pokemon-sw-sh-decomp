@@ -2,8 +2,6 @@
 // First written by tools/liftgen.py: placeholder types and names.
 #include <types.h>
 
-inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
-
 struct Unk_346460_Obj;
 namespace nn { namespace os { struct MutexType; } }
 struct Unk_346b00_S0 {
@@ -18,9 +16,7 @@ struct Unk_346b00_S0 {
 PKMN_OFFSET_ASSERT(Unk_346b00_S0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_346b00_S0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_346b00_S0, field_14, 0x14);
-struct Unk_237f4b0 {
-    Unk_237f4b0(u32);
-};
+struct Unk_237f4b0;
 struct Unk_346b00_Arg1_18;
 struct Unk_346b00_Arg1 {
     u64 _0[0x3];
@@ -54,6 +50,7 @@ struct Unk_346b00_Self {
     u8 field_88[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_346b00_Self, field_88, 0x88);
+void Unk_342590(void*, bool);
 void Unk_382d80(u32);
 // The table's key: an ID and an object. Only the signature matters here (Unk_349f00.cpp).
 struct Unk_34aa50_Key {
@@ -88,7 +85,7 @@ void Unk_346b00(void* a0, Unk_346460_Obj* a1) {
                 Unk_34aa50_Key key = {p1->field_38, 0};
                 Unk_237f4b0* r0 = Unk_34a900(reinterpret_cast<Unk_34aa50_Table*>(self->field_88), key);
                 if (r0 != nullptr) {
-                    new (r0) Unk_237f4b0(0);
+                    Unk_342590(r0, false);
                 }
             }
         } else {
