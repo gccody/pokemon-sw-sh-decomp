@@ -3484,6 +3484,24 @@ expands it into four `ldp`/`stp` pairs. `pkmn_library_settings(lib/pia
 NEX has the same pattern (111 of 289); it isn't decided here, it's in
 another directory.
 
+### `-fstrict-aliasing`
+
+Pia keeps values in registers across stores of another type, as NEX and the
+nn SDK do, and Game Freak's code doesn't. Compiling the same source both
+ways:
+
+- Of the 3,443 functions of `lib/pia` that matched with
+  `-fno-strict-aliasing`, 3,428 match with `-fstrict-aliasing` unchanged.
+  The other 15 had wrong types, and match with both or only with strict
+  aliasing once corrected: a list's node written as two structs, a
+  128-bit set changed one word at a time instead of assigned
+  (`0x7101747620`), a station's index as a bare `u8` instead of a
+  one-member struct (`0x710173f840`: the array's pointer is loaded again
+  after each store, the count isn't).
+- `0x7101743470`, `0x7101716700`, `0x710173dbc0` and `0x710173dc90` only
+  match with it. In `0x7101743470` the pointer to the stations and their
+  count stay in registers while the loop stores a `u32` next to them.
+
 ### What's left open
 
 - **RTTI.** Pia's classes have typeinfos, so it was built with `-frtti`

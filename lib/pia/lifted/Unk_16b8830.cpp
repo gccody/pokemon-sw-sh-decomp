@@ -172,7 +172,7 @@ Unk_245c228::Unk_245c228() : Unk_245c228_Base() {
     }
     field_d8 = static_cast<bool*>(r5);
     if (field_a0 != 0) {
-        *static_cast<bool*>(r5) = false;
+        *static_cast<u8*>(r5) = 0;
         if (field_a0 >= 2) {
             u64 v15 = 1;
             do {

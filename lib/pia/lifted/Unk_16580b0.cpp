@@ -44,41 +44,13 @@ struct Unk_16580f0_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_16580f0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_16580f0_Arg1, field_8, 0x8);
-struct Unk_1658120_Arg1_8;
-struct Unk_1658120_Arg1_0 {
-    u64 _0[0x1];
-    Unk_1658120_Arg1_8* field_8;
+struct nn::pia::common::Unk_16580b0_node {
+    nn::pia::common::Unk_16580b0_node* field_0;
+    nn::pia::common::Unk_16580b0_node* field_8;
 };
-PKMN_OFFSET_ASSERT(Unk_1658120_Arg1_0, field_8, 0x8);
-struct Unk_1658120_Arg1_8 {
-    Unk_1658120_Arg1_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1658120_Arg1_8, field_0, 0x0);
-struct Unk_1658120_Arg1 {
-    Unk_1658120_Arg1_0* field_0;
-    Unk_1658120_Arg1_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_1658120_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1658120_Arg1, field_8, 0x8);
-struct Unk_16581b0_Self_8_8;
-struct Unk_16581b0_Self_8_0 {
-    u64 _0[0x1];
-    Unk_16581b0_Self_8_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_16581b0_Self_8_0, field_8, 0x8);
-struct Unk_16581b0_Self_8_8 {
-    Unk_16581b0_Self_8_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_16581b0_Self_8_8, field_0, 0x0);
-struct Unk_16581b0_Self_8 {
-    Unk_16581b0_Self_8_0* field_0;
-    Unk_16581b0_Self_8_8* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_16581b0_Self_8, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_16581b0_Self_8, field_8, 0x8);
 struct Unk_16581b0_Self {
     u64 _0[0x1];
-    Unk_16581b0_Self_8* field_8;
+    nn::pia::common::Unk_16580b0_node* field_8;
     u32 field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_16581b0_Self, field_8, 0x8);
@@ -946,26 +918,23 @@ void nn::pia::common::Unk_16580b0::Unk_16580f0(nn::pia::common::Unk_16580b0_node
 
 // 0x7101658120
 void nn::pia::common::Unk_16580b0::Unk_1658120(nn::pia::common::Unk_16580b0_node* a0) {
-    Unk_1658120_Arg1* p1_ = reinterpret_cast<Unk_1658120_Arg1*>(a0);
-    Unk_1658120_Arg1_0* p0 = p1_->field_0;
-    p0->field_8 = p1_->field_8;
-    p1_->field_8->field_0 = p0;
-    p1_->field_0 = nullptr;
-    p1_->field_8 = nullptr;
+    a0->field_0->field_8 = a0->field_8;
+    a0->field_8->field_0 = a0->field_0;
+    a0->field_0 = nullptr;
+    a0->field_8 = nullptr;
     --field_10;
 }
 
 // 0x71016581b0
-Unk_16581b0_Self_8* Unk_16581b0(void* a0) {
+nn::pia::common::Unk_16580b0_node* Unk_16581b0(void* a0) {
     Unk_16581b0_Self* self = static_cast<Unk_16581b0_Self*>(a0);
     u32 v0 = self->field_10;
     if (v0 == 0) {
         return nullptr;
     }
-    Unk_16581b0_Self_8* p0 = self->field_8;
-    Unk_16581b0_Self_8_0* p1 = p0->field_0;
-    p1->field_8 = p0->field_8;
-    p0->field_8->field_0 = p1;
+    nn::pia::common::Unk_16580b0_node* p0 = self->field_8;
+    p0->field_0->field_8 = p0->field_8;
+    p0->field_8->field_0 = p0->field_0;
     p0->field_0 = nullptr;
     p0->field_8 = nullptr;
     self->field_10 = v0 - 1;
