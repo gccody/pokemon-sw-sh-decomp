@@ -74,6 +74,27 @@ struct Unk_12b1550_Parts {
         return Of(Unk_12b1550_Name(str));
     }
 
+    // As Sub2, with the name made a call deeper.
+    Unk_12b1550_Parts Sub3(const Unk_12b1550_Name& name) const {
+        char str[100] = {};
+        if (!field_0.Empty()) {
+            if (!name.Empty())
+                snprintf(str, sizeof(str), "%s_%s", field_0.field_0, name.field_0);
+            else
+                snprintf(str, sizeof(str), "%s", field_0.field_0);
+        } else if (!name.Empty()) {
+            snprintf(str, sizeof(str), "%s", name.field_0);
+        } else {
+            return Unk_12b1550_Parts{};
+        }
+        return OfString(str);
+    }
+    static Unk_12b1550_Parts OfString(const char* str) {
+        Unk_12b1550_Parts parts;
+        parts.field_0 = str;
+        return parts;
+    }
+
     // The prefix that is this name.
     static Unk_12b1550_Parts Of(const Unk_12b1550_Name& name) {
         Unk_12b1550_Parts parts;
