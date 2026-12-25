@@ -4206,6 +4206,7 @@ Sword,Shield,Size,Name
 0x71023cd7c8,0x71023cd7c8,,_ZTV11Unk_23cd7c8
 0x71023cd878,0x71023cd878,,_ZTV11Unk_23cd878
 0x71023cd948,0x71023cd948,,_ZTV11Unk_23cd948
+0x71023cdab8,0x71023cdab8,,_ZTV11Unk_23cdab8
 0x71023cdb78,0x71023cdb78,216,_ZTVN8contents8btl_spot16protocol_buffers16BtlSpotMathingOKE
 0x71023cdc50,0x71023cdc50,,_ZTVN8contents8btl_spot16protocol_buffers17BtlSpotDataHolderE
 0x71023cdd28,0x71023cdd28,,_ZTV11Unk_23cdd28
@@ -4390,6 +4391,7 @@ Sword,Shield,Size,Name
 0x71023d3750,0x71023d3750,,_ZTV11Unk_23d3750
 0x71023d3860,0x71023d3860,,_ZTV11Unk_23b8128I10Unk_bb5e90E
 0x71023d39b8,0x71023d39b8,,_ZTV11Unk_23d39b8
+0x71023d3a80,0x71023d3a80,,_ZTV11Unk_23d3a80
 0x71023d3b40,0x71023d3b40,,_ZTV11Unk_23d3b40
 0x71023d3c00,0x71023d3c00,216,_ZTVN7ontents13comp_organize16protocol_buffers22CompOrganizeDataHolderE
 0x71023d3cd8,0x71023d3cd8,216,_ZTVN8contents13comp_organize16protocol_buffers10RegulationE

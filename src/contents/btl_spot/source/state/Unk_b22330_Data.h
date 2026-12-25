@@ -19,6 +19,17 @@ void Unk_1386d20(Unk_1388b10_T* data);
 // 0x7101386da0: writes it.
 bool Unk_1386da0(Unk_1386be0_T* data);
 
+// A party as it's saved: each member clears its bytes, then how many there are.
+struct Unk_b22330_Party {
+    struct Member {
+        u32 _0[0x158 / 4] = {};
+    };
+
+    Member field_0[6];
+    u32 field_810 = 0;
+};
+static_assert(sizeof(Unk_b22330_Party) == 0x814, "Unk_b22330_Party");
+
 // Those blocks: values, bytes and an entry, then more bytes and values, all
 // cleared but +0x4 and two values of 1.
 struct Unk_b22330_Data {
@@ -35,7 +46,7 @@ struct Unk_b22330_Data {
     u8 field_38[0x820] = {};
     Unk_1386a80_Entry field_858 = {};
     u8 _2b60[0x40];
-    u8 field_2ba0[0x814] = {};
+    Unk_b22330_Party field_2ba0;
     u32 field_33b4 = 0;
     u8 field_33b8 = 0;
     u64 field_33c0 = 0;
