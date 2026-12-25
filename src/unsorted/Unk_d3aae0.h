@@ -153,6 +153,7 @@ class Unk_23e9aa8 : public Unk_23e99f0 {
 public:
     Unk_23e9aa8() { field_54 = 3; }
     ~Unk_23e9aa8() override;
+    void vf11() override;
 
     bool field_ec = false;
 };
