@@ -949,7 +949,7 @@ void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 void Unk_682dd0(void*);
 void Unk_5e2bc0(Unk_239a418*, void*);
 u32 Unk_786b60_call(u32);
-void Unk_14bb830(void*, u32, u32, void*);
+void Unk_14bb830(void*, u16, u32, void*);
 void Unk_14bbbe0(void*, void*, void*, u32);
 void Unk_14bbd10(void*, void*);
 void Unk_14bc060(void*, void*, u32, void*);

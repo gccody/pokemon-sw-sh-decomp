@@ -664,7 +664,7 @@ extern u32 Unk_2771620;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_14ab040(u64, const u64&, bool);
-void Unk_14bb830(void*, u32, u32, void*);
+void Unk_14bb830(void*, u16, u32, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_14e0350(void*, u32, u32);
 void Unk_794330(Unk_23a8100_Self*, const void*);

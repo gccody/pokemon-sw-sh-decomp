@@ -62,11 +62,11 @@ struct Unk_14bb830_Local80_20 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14bb830_Local80_20, field_48, 0x48);
-void Unk_14bb6b0(void*, void*, u32);
+void Unk_14bb6b0(void*, void*, u16);
 void Unk_14ba820(void*, void*, u32, u32, u32, void*);
 
 // 0x71014bb830
-u64 Unk_14bb830(void* a0, u32 a1, u32 a2, void* a3) {
+u64 Unk_14bb830(void* a0, u16 a1, u32 a2, void* a3) {
     Unk_14bb830_Arg3* p3_ = static_cast<Unk_14bb830_Arg3*>(a3);
     u32 l1;
     Unk_14bb830_Local80 l0;
