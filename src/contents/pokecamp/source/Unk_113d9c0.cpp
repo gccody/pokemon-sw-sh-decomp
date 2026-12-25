@@ -14,7 +14,8 @@
 class Unk_241c218 : public Unk_239a418 {};
 
 // 0x710113daf0
-template Unk_241c218* Unk_113d860<Unk_241c218>(Unk_27771c8* self);
+template Unk_241c218* Unk_113d860<Unk_241c218>(Unk_27771c8* self,
+                                               const Unk_59bee0_Tag<Unk_241c218>&);
 
 u32 Unk_113b060(u64 arg1, u64 arg2);
 

@@ -62,4 +62,5 @@ public:
 };
 
 // 0x710113d860
-template Unk_241c508* Unk_113d860<Unk_241c508>(Unk_27771c8* self);
+template Unk_241c508* Unk_113d860<Unk_241c508>(Unk_27771c8* self,
+                                               const Unk_59bee0_Tag<Unk_241c508>&);

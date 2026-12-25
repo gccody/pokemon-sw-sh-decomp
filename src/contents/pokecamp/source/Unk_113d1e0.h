@@ -38,9 +38,13 @@ PKMN_OFFSET_ASSERT(Unk_27771c8, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_27771c8, field_140, 0x140);
 PKMN_SIZE_ASSERT(Unk_27771c8, 0x170);
 
+// The type to look for, as an empty argument (src/unsorted/Unk_59bee0.h).
+template <class T>
+struct Unk_59bee0_Tag;
+
 // The owner's first object that is a T, or null (0x710113d860, 0x710113daf0).
 template <class T>
-T* Unk_113d860(Unk_27771c8* self) {
+T* Unk_113d860(Unk_27771c8* self, const Unk_59bee0_Tag<T>&) {
     auto isA = [](Unk_239a458* object) {
         Unk_239a498& interface = static_cast<Unk_239a418&>(*object);
         return Unk_61a530<T>(&interface);
