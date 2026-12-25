@@ -1247,8 +1247,15 @@ Unk_13c74e0_Return Unk_13c74e0(void* a0, void* a1, void* a2, u64 a3, void* a4) {
     return result;
 }
 
+// What a motion is started with (src/unsorted/unk_133d350/Unk_13c13b0.cpp).
+struct Unk_13c13b0_Motion {
+    Unk_13c13b0_Motion(const Unk_13c13b0_Motion& other);
+    ~Unk_13c13b0_Motion();
+    u64 _0[0x7];
+};
+
 // 0x71013c7730
-Unk_13c7730_Return Unk_13c7730(void* a0, void* a1, void* a2, u64 a3, void* a4) {
+Unk_13c7730_Return Unk_13c7730(void* a0, void* a1, void* a2, u64 a3, Unk_13c13b0_Motion a4) {
     Unk_13c7730_Self* self = static_cast<Unk_13c7730_Self*>(a0);
     Unk_13c7730_Arg1* p1_ = static_cast<Unk_13c7730_Arg1*>(a1);
     Unk_13c7730_Return result;
@@ -1267,7 +1274,7 @@ Unk_13c7730_Return Unk_13c7730(void* a0, void* a1, void* a2, u64 a3, void* a4) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    new (r1) Unk_2435a30(reinterpret_cast<u64>(p1_), a2, &l0, a4);
+    new (r1) Unk_2435a30(reinterpret_cast<u64>(p1_), a2, &l0, &a4);
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x150;
