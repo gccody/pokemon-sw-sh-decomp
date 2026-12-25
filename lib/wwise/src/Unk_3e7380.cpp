@@ -1,6 +1,6 @@
 // Scope: common
 #include <types.h>
-#include "wwise/src/Unk_KeyArray.h"
+#include "wwise/src/Unk_SortedArray.h"
 template <class T, class A = Unk_PoolDefault>
 struct Unk_3e7380_Array : Unk_GrowArray<T, A> {
     Unk_3e7380_Array() {
@@ -22,14 +22,61 @@ struct Unk_3e7380_S {
     }
 };
 struct Unk_3e7380_Item {
-    u32 field_0;
+    u32 key;
     Unk_3e7380_Array<Unk_3e7380_S, Unk_Pool2385820> field_8;
     Unk_3e7380_Item& operator=(Unk_3e7380_Item& other) {
-        field_0 = other.field_0;
+        key = other.key;
         field_8.Transfer(other.field_8);
         return *this;
     }
 };
+
+bool Unk_3e7380(void*, u32);
+Unk_3e7380_Item* Unk_3e7210(void*, u32);
+
+// 0x71003e5be0
+void* Unk_3e5be0(void* a0, u32 key) {
+    auto* self = static_cast<Unk_SortedKeyArray<u32, Unk_3e7380_Item, Unk_Pool2385820>*>(a0);
+    bool found;
+    Unk_3e7380_Item* item = self->BinarySearch(key, found);
+    if (found)
+        return item;
+    if (item != nullptr) {
+        item = Unk_3e7210(self, static_cast<u32>(item - self->field_0));
+    } else {
+        size_t length = self->Length();
+        if (length >= self->field_c) {
+            if (!Unk_3e7380(self, 1))
+                return nullptr;
+        }
+        if (length >= self->field_c)
+            return nullptr;
+        item = Unk_PlacementNew(self->field_0 + self->field_8++) Unk_3e7380_Item;
+    }
+    if (item != nullptr)
+        item->key = key;
+    return item;
+}
+
+// 0x71003e7210
+Unk_3e7380_Item* Unk_3e7210(void* a0, u32 index) {
+    auto* self = static_cast<Unk_GrowArray<Unk_3e7380_Item, Unk_Pool2385820>*>(a0);
+    size_t length = self->Length();
+    if (length >= self->field_c) {
+        if (!Unk_3e7380(self, 1))
+            return nullptr;
+    }
+    if (length < self->field_c) {
+        Unk_3e7380_Item* last = self->field_0 + self->field_8++;
+        Unk_PlacementNew(last) Unk_3e7380_Item;
+        for (Unk_3e7380_Item* item = last; item > self->field_0 + index; --item)
+            item[0] = item[-1];
+        (self->field_0 + index)->~Unk_3e7380_Item();
+        Unk_PlacementNew(self->field_0 + index) Unk_3e7380_Item;
+        return self->field_0 + index;
+    }
+    return nullptr;
+}
 
 // 0x71003e7380
 bool Unk_3e7380(void* a0, u32 a1) {

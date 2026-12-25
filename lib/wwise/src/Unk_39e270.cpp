@@ -67,7 +67,7 @@ struct Unk_39e270_Self {
 PKMN_OFFSET_ASSERT(Unk_39e270_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_39e270_Self, field_28, 0x28);
 void Unk_39a240(void*, void*);
-void Unk_377de0(void*, void*, bool);
+void Unk_377de0(void*, void*, u32);
 extern void* Unk_24bbc18;
 
 static void Unk_39e270_Move(Unk_Array<Unk_39e270_Item*, Unk_PoolDefault>& items, const Unk_362d20_Key& key, Unk_39e270_Item*& first) {
@@ -102,7 +102,7 @@ void Unk_39e270(void* a0, u32 a1, const Unk_362d20_Key* a2) {
             Unk_39e270_Item* item = first;
             first = item->field_10;
             self->Unset(item->field_0, item->field_8);
-            Unk_377de0(Unk_24bbc18, item, false);
+            Unk_377de0(Unk_24bbc18, item, 0);
             int pool = Unk_237e820;
             if (item->field_50.field_0 != nullptr) {
                 item->field_50.field_8 = 0;
