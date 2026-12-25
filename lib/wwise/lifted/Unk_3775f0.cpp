@@ -682,13 +682,16 @@ struct Unk_381160_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_381160_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_381160_Self, field_28, 0x28);
+struct Unk_3811e0_Key {
+    u32 field_0;
+    u32 field_4;
+    u32 field_8;
+};
 struct Unk_381160_Arg1 {
     u8 _0[0x270];
-    u64 field_270;
-    u32 field_278;
+    Unk_3811e0_Key field_270;
 };
 PKMN_OFFSET_ASSERT(Unk_381160_Arg1, field_270, 0x270);
-PKMN_OFFSET_ASSERT(Unk_381160_Arg1, field_278, 0x278);
 struct Unk_382370_Self_78;
 struct Unk_382370_Self_80;
 struct Unk_382370_Self {
@@ -981,7 +984,7 @@ void Unk_3624a0(Unk_3624a0_T*);
 extern u32 Unk_2381488;
 extern Unk_24bce80_Data Unk_24bce80;
 void Unk_383410(Unk_2382098*, void*, u32, u32, f32);
-Unk_381160_Arg1** Unk_3811e0(void*, u64, u64);
+void* Unk_3811e0(void*, Unk_3811e0_Key);
 void Unk_3c0010(Unk_3c0010_T*);
 void Unk_381f40(void*);
 struct Unk_383850_Self;
@@ -1362,10 +1365,9 @@ void Unk_37f020(void* a0, u32 a1, u32 a2) {
 u32 Unk_381160(void* a0, void* a1) {
     Unk_381160_Self* self = static_cast<Unk_381160_Self*>(a0);
     Unk_381160_Arg1* p1_ = static_cast<Unk_381160_Arg1*>(a1);
-    u64 v0 = p1_->field_270;
-    u32 v1 = p1_->field_278;
+    Unk_3811e0_Key key = p1_->field_270;
     u32 v2 = self->field_8;
-    Unk_381160_Arg1** r0 = Unk_3811e0(self, v0, v1);
+    Unk_381160_Arg1** r0 = static_cast<Unk_381160_Arg1**>(Unk_3811e0(self, key));
     if (r0 == nullptr) {
         return 2;
     }
