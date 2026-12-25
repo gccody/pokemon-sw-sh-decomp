@@ -1,0 +1,109 @@
+// Scope: common
+// NEX's PacketQueue (RTTI: N2nn3nex11PacketQueueE names the class of its slot
+// 6; the class itself is a placeholder named after its vtable): a chain of
+// reference-counted packets.
+#include <nn/nex/RefCountedObject.h>
+#include <nn/nex/Unk_Chain.h>
+
+struct Unk_2453168_Element : public nn::nex::RefCountedObject {
+    Unk_2453168_Element* m_chainNext;
+    Unk_2453168_Element* m_chainPrev;
+    u8 _20[0x1b8];
+    u64 field_1d8;  // when it was put in the queue
+};
+PKMN_OFFSET_ASSERT(Unk_2453168_Element, field_1d8, 0x1d8);
+
+class Unk_2453168 : public nn::nex::Unk_15b6dc0_Object {
+public:
+    // 0x710160dbb0, 0x7101616870
+    virtual ~Unk_2453168() { m_chain.Clear(); }
+
+    Unk_Chain<Unk_2453168_Element> m_chain;
+};
+PKMN_SIZE_ASSERT(Unk_2453168, 0x28);
+
+struct Unk_244f0b0_Time {
+    Unk_244f0b0_Time() : m_value(0) {}
+    Unk_244f0b0_Time(const Unk_244f0b0_Time& other) : m_value(other.m_value) {}
+
+    u64 m_value;
+};
+// 0x71015bde80, 0x71015be030: the time.
+Unk_244f0b0_Time Unk_15bde80(u32 arg);
+Unk_244f0b0_Time Unk_15be030();
+extern bool Unk_244f0f0;
+extern u64 Unk_27f3570;  // the last time read
+
+inline u64 Unk_GetTime() {
+    Unk_244f0b0_Time time = Unk_244f0f0 ? Unk_15bde80(0) : Unk_15be030();
+    Unk_27f3570 = time.m_value;
+    return time.m_value;
+}
+
+// A place in the queue.
+struct Unk_2451a80_Iterator {
+    explicit Unk_2451a80_Iterator(Unk_2453168_Element* element) : m_element(element) {}
+    Unk_2451a80_Iterator(const Unk_2451a80_Iterator& other) : m_element(other.m_element) {}
+
+    Unk_2453168_Element* m_element;
+};
+
+class Unk_2451a80 : public nn::nex::Unk_15b6dc0_Object {
+public:
+    // 0x710160da60, 0x710160dc50
+    virtual ~Unk_2451a80();
+    // 0x71015f1450
+    virtual void vf2();
+    // 0x710160dd90
+    virtual void vf3(Unk_2453168_Element* packet, bool stamp);
+    virtual void vf4(Unk_2453168_Element* packet, bool stamp);
+    virtual Unk_2451a80_Iterator vf5(Unk_2451a80_Iterator at);
+    // 0x7101610110
+    virtual u64 vf6();
+
+    Unk_2453168 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_2451a80, 0x30);
+
+// 0x710160da60
+// 0x710160dc50
+Unk_2451a80::~Unk_2451a80() {
+    for (Unk_2451a80_Iterator it(field_8.m_chain.m_first); field_8.m_chain.m_end != it.m_element;) {
+        it = vf5(it);
+    }
+}
+
+// The queue's first packet as 0x710160de70 reads it.
+struct Unk_160de70_Queue {
+    u8 _0[0x10];
+    const void* field_10;
+};
+inline bool Unk_IsFirst(const void* queue, const void* packet) {
+    return static_cast<const Unk_160de70_Queue*>(queue)->field_10 == packet;
+}
+
+// Puts a packet first, unless it is in a queue.
+// 0x710160de70
+void Unk_2451a80::vf4(Unk_2453168_Element* packet, bool stamp) {
+    if (packet->m_chainPrev != nullptr || packet->m_chainNext != nullptr ||
+        Unk_IsFirst(this, packet)) {
+        return;
+    }
+    packet->AddRef();
+    field_8.m_chain.PushFront(packet);
+    if (stamp) {
+        packet->field_1d8 = Unk_GetTime();
+    }
+}
+
+// Takes a packet out: the next one's place.
+// 0x71015f4410
+Unk_2451a80_Iterator Unk_2451a80::vf5(Unk_2451a80_Iterator at) {
+    Unk_2453168_Element* packet = at.m_element;
+    Unk_2453168_Element* next = packet->m_chainNext;
+    field_8.m_chain.Remove(packet);
+    at.m_element = next;
+    packet->field_1d8 = 0;
+    packet->Release();
+    return at;
+}

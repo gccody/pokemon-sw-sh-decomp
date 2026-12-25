@@ -75,21 +75,3 @@ PKMN_SIZE_ASSERT(Unk_244f578, 0x28);
 Unk_244f578::~Unk_244f578() {
     m_chain.Clear();
 }
-
-struct Unk_2453168_Element {
-    u8 _0[0x10];
-    Unk_2453168_Element* m_chainNext;
-    Unk_2453168_Element* m_chainPrev;
-};
-class Unk_2453168 : public nn::nex::Unk_15b6dc0_Object {
-public:
-    virtual ~Unk_2453168();
-
-    Unk_Chain<Unk_2453168_Element> m_chain;
-};
-PKMN_SIZE_ASSERT(Unk_2453168, 0x28);
-
-// 0x710160dbb0, 0x7101616870
-Unk_2453168::~Unk_2453168() {
-    m_chain.Clear();
-}

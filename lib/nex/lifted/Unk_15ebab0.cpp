@@ -370,38 +370,6 @@ struct Unk_15f3ad0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_15f3ad0_Self, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_15f3ad0_Self, field_2f8, 0x2f8);
-struct Unk_15f4410_Self_10 {
-    virtual void vf0();
-    virtual void vf1();
-    u32 field_8;
-    u8 field_c;
-    u8 _d[0x3];
-    Unk_15f4410_Self_10* field_10;
-    Unk_15f4410_Self_10* field_18;
-    u8 _20[0x1b8];
-    u64 field_1d8;
-};
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self_10, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self_10, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self_10, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self_10, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self_10, field_1d8, 0x1d8);
-struct Unk_15f4410_Self {
-    u64 _0[0x2];
-    Unk_15f4410_Self_10* field_10;
-    Unk_15f4410_Self_10* field_18;
-    u8 _20[0x8];
-    u64 field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_15f4410_Self, field_28, 0x28);
-struct Unk_15f4410_Return {
-    Unk_15f4410_Return() {}
-    Unk_15f4410_Return(const Unk_15f4410_Return&);
-    Unk_15f4410_Self_10* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_15f4410_Return, field_0, 0x0);
 struct Unk_15f6fe0_Self_8 {
     u64 _0[0x5];
     u16 field_28;
@@ -2090,40 +2058,6 @@ bool Unk_15f3ad0(void* a0, void* a1, void* a2, void* a3) {
         v5 = true;
     }
     return v5;
-}
-
-// 0x71015f4410
-Unk_15f4410_Return Unk_15f4410(void* a0, void* a1) {
-    Unk_15f4410_Self* self = static_cast<Unk_15f4410_Self*>(a0);
-    Unk_15f4410_Self_10** p1_ = static_cast<Unk_15f4410_Self_10**>(a1);
-    Unk_15f4410_Return result;
-    Unk_15f4410_Self_10* p0 = *p1_;
-    Unk_15f4410_Self_10* p1 = p0->field_10;
-    Unk_15f4410_Self_10* p2 = p0->field_18;
-    if (p2 != nullptr) {
-        p2->field_10 = p1;
-    }
-    p0->field_18 = nullptr;
-    if (p1 != nullptr) {
-        p1->field_18 = p2;
-    }
-    p0->field_10 = nullptr;
-    if (self->field_10 == p0) {
-        self->field_10 = p1;
-    }
-    if (self->field_18 == p0) {
-        self->field_18 = p2;
-    }
-    --self->field_28;
-    *p1_ = p1;
-    p0->field_1d8 = 0;
-    u32 v0 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p0->field_8), -1);
-    if (v0 == 0 && p0->field_c == 0) {
-        p0->field_c = 1;
-        p0->vf1();
-    }
-    result.field_0 = *p1_;
-    return result;
 }
 
 // 0x71015f6fe0
