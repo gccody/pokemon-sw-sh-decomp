@@ -39,6 +39,8 @@ inline void Read(nn::nex::ByteStream* s, Unk_244c358& v) {
 class Unk_244c538 {
 public:
     Unk_244c538() : field_8(0) {}
+    // 0x7101595fd0
+    Unk_244c538(const Unk_244c538& other);
     virtual ~Unk_244c538() {}
 
     u8 field_8;
@@ -52,6 +54,7 @@ public:
 class Unk_244c4d8 : public Unk_244c538 {
 public:
     Unk_244c4d8() { field_70 = 0; }
+    Unk_244c4d8(const Unk_244c4d8& other) : Unk_244c538(other) {}
 };
 PKMN_SIZE_ASSERT(Unk_244c4d8, 0x78);
 struct Unk_158f850;
@@ -239,4 +242,32 @@ void Unk_1650b70(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) 
 // 0x7101650c90
 void Unk_1650c90(void* a0, void* a1) {
     ReadResult<u64>(static_cast<nn::nex::ByteStream*>(a0), static_cast<nn::nex::ProtocolCallContext*>(a1));
+}
+
+// 0x7101596200 (lib/nex/ddl/Vectors.cpp)
+extern template void std::vector<Unk_244c4d8, nn::nex::MemAllocator<Unk_244c4d8>>::__push_back_slow_path(const Unk_244c4d8&);
+
+// 0x7101595c40: a list of them. (Its loop is ReadList's, but it breaks where
+// that returns, as 0x7101593a50's does.)
+void Unk_1595c40(void* a0, void* a1) {
+    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(a0);
+    List<Unk_244c4d8>& list = *static_cast<List<Unk_244c4d8>*>(a1);
+    list.clear();
+    u32 size;
+    if (!nn::nex::ReadLength(s, size)) {
+        return;
+    }
+    list.reserve(size);
+    for (u32 i = 0; i < size; ++i) {
+        if (s->m_error) {
+            break;
+        }
+        Unk_244c4d8 value;
+        Read(s, value);
+        if (s->m_error) {
+            list.clear();
+            break;
+        }
+        list.push_back(value);
+    }
 }
