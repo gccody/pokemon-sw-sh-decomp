@@ -35,6 +35,9 @@ public:
 
     Iterator Begin() { return Iterator(m_first); }
     Iterator End() { return Iterator(m_end); }
+    T Unk_End() { return m_end; }
+    // Whether it's at an element.
+    bool Unk_IsElement(Iterator it) { return *it != m_end; }
 
     // The object is compared as what it's given as, a base of the elements' class.
     template <class Base>
@@ -43,6 +46,18 @@ public:
             ++first;
         }
         return first;
+    }
+
+    // Puts an element last.
+    void Add(T element) {
+        if (m_first == m_end) {
+            m_first = element;
+        } else {
+            Policy::Next(m_last) = element;
+            Policy::Prev(element) = m_last;
+        }
+        m_last = element;
+        m_count++;
     }
 
     void Remove(T element) {
@@ -63,6 +78,14 @@ public:
             m_last = prev;
         }
         m_count--;
+    }
+
+    // Takes an element out: the one after it.
+    Iterator Erase(Iterator it) {
+        T element = *it;
+        ++it;
+        Remove(element);
+        return it;
     }
 
     T m_first;

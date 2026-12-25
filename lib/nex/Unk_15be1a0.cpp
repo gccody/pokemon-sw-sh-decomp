@@ -3,6 +3,7 @@
 // behind a lock: their constructors and assignments.
 #include <map>
 #include <nn/nex/RootObject.h>
+#include <nn/nex/qChain.h>
 #include <nn/os.h>
 
 extern "C" void* malloc(size_t size);
@@ -69,6 +70,12 @@ class ObjectThreadRoot;
 // N2nn3nex14MutexPrimitiveE
 class MutexPrimitive {
 public:
+    static void operator delete(void* p) {
+        if (p != nullptr) {
+            Unk_Free(p);
+        }
+    }
+
     MutexPrimitive() { nn::os::InitializeMutex(&m_mutex, true, 0); }
     virtual ~MutexPrimitive() { nn::os::FinalizeMutex(&m_mutex); }
 
@@ -113,40 +120,6 @@ public:
     u32 vf6() override;
 };
 
-// N2nn3nex18DefaultChainPolicyIPNS0_3JobEEE (as in lib/nex/Unk_15d4cf0.cpp):
-// an element's links.
-template <class T>
-class DefaultChainPolicy {
-public:
-    static T& Next(T element) { return element->m_chainNext; }
-    static T& Prev(T element) { return element->m_chainPrev; }
-};
-
-// N2nn3nex6qChainIPNS0_3JobENS0_18DefaultChainPolicyIS3_EEEE (as there): an
-// intrusive list, linked through its elements.
-template <class T, class Policy>
-class qChain : public RootObject {
-public:
-    ~qChain() override;
-
-    // Puts an element last.
-    void Add(T element) {
-        if (m_first == m_end) {
-            m_first = element;
-        } else {
-            Policy::Next(m_last) = element;
-            Policy::Prev(element) = m_last;
-        }
-        m_last = element;
-        m_count++;
-    }
-
-    T m_first;
-    T m_last;
-    T m_end;
-    size_t m_count;
-};
-
 class ThreadVariableRoot;
 
 }  // namespace nex
@@ -181,18 +154,16 @@ namespace nex {
 // N2nn3nex18ThreadVariableRootE (lib/nex/Unk_15be770.cpp)
 class ThreadVariableRoot : public RootObject {
 public:
-    ThreadVariableRoot() : m_chainNext(nullptr), m_chainPrev(nullptr) {
-        Unk_27f3628_t* variables = Unk_27f3628;
-        if (D_27f35d0) {
-            Unk_ScopedLock lock(variables->field_30);
-            variables->field_8.Add(this);
+    ThreadVariableRoot();
+    ~ThreadVariableRoot() override;
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(u64 threadId);
+    static void operator delete(void* p) {
+        if (p != nullptr) {
+            Unk_Free(p);
         }
     }
-    // 0x71015be820
-    ~ThreadVariableRoot() override;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4(u64 threadId) = 0;
 
     ThreadVariableRoot* m_chainNext;
     ThreadVariableRoot* m_chainPrev;
@@ -201,6 +172,33 @@ PKMN_SIZE_ASSERT(ThreadVariableRoot, 0x18);
 
 }  // namespace nex
 }  // namespace nn
+
+// 0x71015be770
+ThreadVariableRoot::ThreadVariableRoot() : m_chainNext(nullptr), m_chainPrev(nullptr) {
+    Unk_27f3628_t* variables = Unk_27f3628;
+    if (D_27f35d0) {
+        Unk_ScopedLock lock(variables->field_30);
+        variables->field_8.Add(this);
+    }
+}
+
+// 0x71015be820 (D2), 0x71015be950 (D0)
+ThreadVariableRoot::~ThreadVariableRoot() {
+    typedef nn::nex::qChain<ThreadVariableRoot*, nn::nex::DefaultChainPolicy<ThreadVariableRoot*>> Chain;
+    Unk_27f3628_t* variables = Unk_27f3628;
+    if (D_27f35d0) {
+        Unk_ScopedLock lock(variables->field_30);
+        Chain& chain = variables->field_8;
+        Chain::Iterator it = chain.Begin();
+        while (chain.Unk_IsElement(it)) {
+            it = chain.Find(it, chain.Unk_End(), this);
+            if (!chain.Unk_IsElement(it)) {
+                break;
+            }
+            it = chain.Erase(it);
+        }
+    }
+}
 
 // A variable with a value per thread.
 template <class T>
@@ -225,6 +223,20 @@ Unk_ThreadVariable<T>::Unk_ThreadVariable(const T& value) : field_18(value) {
 }
 
 template <class T>
+Unk_ThreadVariable<T>::~Unk_ThreadVariable() {
+    vf2();
+}
+
+// Forgets every thread's value.
+template <class T>
+void Unk_ThreadVariable<T>::vf2() {
+    Unk_ScopedLock lock(field_20);
+    while (field_68.size() != 0) {
+        field_68.erase(field_68.begin());
+    }
+}
+
+template <class T>
 Unk_ThreadVariable<T>& Unk_ThreadVariable<T>::operator=(const T& value) {
     Unk_ScopedLock lock(field_20);
     field_68[nn::os::GetThreadId(nn::os::GetCurrentThread())] = value;
@@ -245,3 +257,15 @@ template Unk_ThreadVariable<u32>& Unk_ThreadVariable<u32>::operator=(const u32& 
 
 // 0x71015ba200
 template Unk_ThreadVariable<nn::nex::ObjectThreadRoot*>& Unk_ThreadVariable<nn::nex::ObjectThreadRoot*>::operator=(nn::nex::ObjectThreadRoot* const& value);
+
+// 0x71015bfbe0 (D2), 0x71015c34a0 (D0)
+template Unk_ThreadVariable<u32>::~Unk_ThreadVariable();
+
+// 0x71015bfa60 (D2), 0x71015c3610 (D0)
+template Unk_ThreadVariable<nn::nex::ObjectThreadRoot*>::~Unk_ThreadVariable();
+
+// 0x71015be430
+template void Unk_ThreadVariable<u32>::vf2();
+
+// 0x71015c3660
+template void Unk_ThreadVariable<nn::nex::ObjectThreadRoot*>::vf2();

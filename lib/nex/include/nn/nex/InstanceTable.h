@@ -22,6 +22,8 @@ public:
     // 0x71015b79f0: copies nothing (the copy keeps its own mutex): the implicit
     // copy assignments of the classes with one call it.
     CriticalSection& operator=(const CriticalSection& other);
+    // 0x71015b9300
+    ~CriticalSection() override;
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();

@@ -18,19 +18,12 @@ struct Unk_15c03a0_Self {
     u8 field_10[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_15c03a0_Self, field_10, 0x10);
-struct Unk_15c39e0_Arg1 {
-    void* field_0;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_15c39e0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_15c39e0_Arg1, field_8, 0x8);
 namespace nn { namespace os { void GetThreadId(const nn::os::ThreadType*); }}
 namespace nn { namespace os { void* GetCurrentThread(); }}
 void Unk_15bf8c0(void*);
 extern "C" void free(void*);
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 extern u8 Unk_27f2ad0;
-void Unk_15c39e0(u64, void*);
 
 // 0x71015beab0
 void Unk_15beab0() {
@@ -66,20 +59,4 @@ void Unk_15c03a0(void* a0) {
         return;
     }
     nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_10));
-}
-
-// 0x71015c39e0
-void Unk_15c39e0(u64 a0, void* a1) {
-    Unk_15c39e0_Arg1* p1_ = static_cast<Unk_15c39e0_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_15c39e0(a0, p1_->field_0);
-    Unk_15c39e0(a0, p1_->field_8);
-    u64 v0 = *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) - 0x10);
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(void*)>(v0)(reinterpret_cast<u8*>(p1_) - 0x10);
-        return;
-    }
-    free(reinterpret_cast<u8*>(p1_) - 0x10);
 }

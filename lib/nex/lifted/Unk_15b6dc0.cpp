@@ -166,12 +166,14 @@ PKMN_OFFSET_ASSERT(Unk_27f2ac8_Data_0, field_8, 0x8);
 struct nn::mem::StandardAllocator {
     void Finalize();
 };
-struct Unk_244f608 {
-    ~Unk_244f608();
+namespace nn { namespace nex { class ObjectThreadRoot; } }
+template <class T>
+class Unk_ThreadVariable {
+public:
+    ~Unk_ThreadVariable();
 };
-struct Unk_244f5b8 {
-    ~Unk_244f5b8();
-};
+typedef Unk_ThreadVariable<nn::nex::ObjectThreadRoot*> Unk_244f608;
+typedef Unk_ThreadVariable<u32> Unk_244f5b8;
 struct Unk_27f2ac8_Data_0_0;
 struct Unk_15bf8c0_Self_220;
 struct Unk_15bf8c0_Self_28;

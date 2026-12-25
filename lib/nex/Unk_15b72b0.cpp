@@ -4,6 +4,7 @@
 #include <map>
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/String.h>
+#include <nn/nex/qChain.h>
 
 extern "C" void* malloc(size_t size);
 extern "C" void free(void* p);
@@ -61,46 +62,6 @@ public:
     }
 };
 
-namespace nn {
-namespace nex {
-
-// N2nn3nex18DefaultChainPolicyIPNS0_3JobEEE (as in lib/nex/Unk_15d4cf0.cpp):
-// an element's links.
-template <class T>
-class DefaultChainPolicy {
-public:
-    static T& Next(T element) { return element->m_chainNext; }
-    static T& Prev(T element) { return element->m_chainPrev; }
-};
-
-// N2nn3nex6qChainIPNS0_3JobENS0_18DefaultChainPolicyIS3_EEEE (as there): an
-// intrusive list, linked through its elements.
-template <class T, class Policy>
-class qChain : public RootObject {
-public:
-    ~qChain() override;
-
-    // Puts an element last.
-    void Add(T element) {
-        if (m_first == m_end) {
-            m_first = element;
-        } else {
-            Policy::Next(m_last) = element;
-            Policy::Prev(element) = m_last;
-        }
-        m_last = element;
-        m_count++;
-    }
-
-    T m_first;
-    T m_last;
-    T m_end;
-    size_t m_count;
-};
-
-}  // namespace nex
-}  // namespace nn
-
 // As 0x71015bc310, inline here: the block's header is 0x14 bytes before the text.
 inline void nn::nex::String::Unk_15bc310() {
     if (m_ptr != nullptr && m_ptr != m_buf) {
@@ -123,8 +84,12 @@ void Unk_15b74e0(nn::nex::String* out, const char* format, ...);
 class Unk_244edc8 {
 public:
     explicit Unk_244edc8(const nn::nex::String& name);
-    // 0x71015b6ed0: takes it out of the chain.
     virtual ~Unk_244edc8();
+    static void operator delete(void* p) {
+        if (p != nullptr) {
+            Unk_Free(p);
+        }
+    }
 
     Unk_244edc8* m_chainNext;
     Unk_244edc8* m_chainPrev;
@@ -143,6 +108,16 @@ inline Unk_244edc8::Unk_244edc8(const nn::nex::String& name)
     : m_chainNext(nullptr), m_chainPrev(nullptr), field_18(name), field_40(0xffffffff), field_48(0), field_50(0), field_58(0) {
     Unk_ScopedLock lock(Unk_27f29d0);
     Unk_27f29a8.Add(this);
+}
+
+// 0x71015b6ed0 (D2), 0x71015b7000 (D0)
+Unk_244edc8::~Unk_244edc8() {
+    typedef nn::nex::qChain<Unk_244edc8*, nn::nex::DefaultChainPolicy<Unk_244edc8*>> Chain;
+    Unk_ScopedLock lock(Unk_27f29d0);
+    Chain::Iterator it = Unk_27f29a8.Find(Unk_27f29a8.Begin(), Unk_27f29a8.End(), this);
+    if (Unk_27f29a8.End() != it) {
+        Unk_27f29a8.Remove(*it);
+    }
 }
 
 struct Unk_15b75b0_t {
