@@ -1,0 +1,102 @@
+// Scope: common
+#include <types.h>
+struct Unk_239a418_Handle;
+struct Unk_bc7280;
+template <typename> struct Unk_239a418_Ref;
+template <typename> struct Unk_2771620_Allocator;
+namespace std { inline namespace __1 { template <typename> struct equal_to; } }
+namespace std { inline namespace __1 { template <typename> struct hash; } }
+namespace std { inline namespace __1 { template <typename, typename> struct pair; } }
+namespace std { inline namespace __1 { template <typename, typename, typename, typename, typename> struct unordered_map; } }
+struct Unk_239a418_Count {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
+    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
+}
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref() : m_ptr(nullptr) {}
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+    }
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
+    template <typename U>
+    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
+    T* Release() {
+        T* ptr = m_ptr;
+        m_ptr = nullptr;
+        return ptr;
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
+struct Unk_bc2530_Result_0;
+template <> struct std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc7280>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>> {
+    Unk_bc2530_Result_0** operator[](const s32&);
+};
+struct Unk_bc2530_Result_0 {
+    u64 _0[0x35];
+    s32 field_1a8;
+};
+PKMN_OFFSET_ASSERT(Unk_bc2530_Result_0, field_1a8, 0x1a8);
+struct Unk_bf5990_Local38_0 {
+    u64 _0[0x6f];
+    u8 field_378;
+};
+PKMN_OFFSET_ASSERT(Unk_bf5990_Local38_0, field_378, 0x378);
+struct Unk_bf5990_Self_0 {
+    u64 _0[0xc];
+    u8 field_60[0x30];
+    void* field_90;
+    u8 _98[0x2f0];
+    void* field_388;
+    u8 _390[0x110];
+    s32 field_4a0;
+};
+PKMN_OFFSET_ASSERT(Unk_bf5990_Self_0, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_bf5990_Self_0, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_bf5990_Self_0, field_388, 0x388);
+PKMN_OFFSET_ASSERT(Unk_bf5990_Self_0, field_4a0, 0x4a0);
+struct Unk_23d9690 {
+    u64 _0[0x1f];
+    u8 field_f8[0x8];
+};
+PKMN_OFFSET_ASSERT(Unk_23d9690, field_f8, 0xf8);
+template <class T0> Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
+Unk_239a418_Ref<Unk_bf5990_Local38_0> Unk_bf5ad0(void*);
+void Unk_68d950(void*, bool);
+
+inline Unk_bc2530_Result_0* Unk_Entry(Unk_bf5990_Self_0* p0) {
+ Unk_239a418_Ref<Unk_23d9690> l = p0->field_90 != nullptr ? Unk_Lock<Unk_23d9690>(static_cast<Unk_239a418_Handle*>(p0->field_90)) : Unk_239a418_Ref<Unk_23d9690>();
+ return *reinterpret_cast<std::__1::unordered_map<s32, Unk_239a418_Ref<Unk_bc7280>, std::__1::hash<s32>, std::__1::equal_to<s32>, Unk_2771620_Allocator<std::__1::pair<const s32, Unk_239a418_Ref<Unk_bc7280>>>>*>(l.m_ptr->field_f8)->operator[](*reinterpret_cast<s32*>(p0->field_60)); }
+// 0x7100bf5990
+void Unk_bf5990(void* a0) {
+    Unk_bf5990_Self_0** self = static_cast<Unk_bf5990_Self_0**>(a0);
+    Unk_bf5990_Self_0* p0 = *self;
+    Unk_bc2530_Result_0* p1;
+    Unk_239a418_Ref<Unk_bf5990_Local38_0> l1 = Unk_bf5ad0(Unk_Entry(p0));
+    Unk_bf5990_Local38_0* p2 = l1.m_ptr;
+    if (p2 != nullptr && p2->field_378 != 0) {
+        Unk_68d950(p0->field_388, false);
+    } else {
+        Unk_68d950(p0->field_388, true);
+    }
+    if (!(p0->field_4a0 < 1)) {
+        Unk_bc2530_Result_0* p3 = Unk_Entry(p0);
+        p3->field_1a8 = p0->field_4a0;
+    }
+}
