@@ -10,7 +10,10 @@
 // An entry of the table: its state and a flag.
 struct Unk_13736e0_Entry {
     u8 field_0;
-    u8 _1[0x18];
+    u8 _1[0x7];
+    u32 field_8;
+    u8 _c[0xc];
+    u8 field_18;
     bool field_19;
     u8 _1a[0x16];
 };
