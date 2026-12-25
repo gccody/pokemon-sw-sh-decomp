@@ -90,7 +90,7 @@ public:
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13();
+    virtual u32 vf13();
     virtual void vf14();
     virtual void vf15();
     virtual void vf16(void* block);
@@ -99,7 +99,7 @@ public:
     virtual void vf19();
     virtual void vf20();
     virtual void vf21();
-    virtual void vf22();
+    virtual void vf22(u64 name);
     virtual void vf23();
     virtual void vf24();
 };
