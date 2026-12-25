@@ -260,7 +260,7 @@ struct Unk_3514e0_Self {
 PKMN_OFFSET_ASSERT(Unk_3514e0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_3514e0_Self, field_155, 0x155);
 Unk_3045e0_Result* Unk_3045e0(s32, u64);
-void Unk_363510(Unk_Indexed*, u32);
+void Unk_363510(Unk_Indexed*, u32) __asm__("_ZN11Unk_2380db0C2Ej");
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_34c690(void*);
 extern u32 Unk_237e820;

@@ -139,6 +139,8 @@ bool Unk_35d150(void* a0, u32 a1, u32 a2) {
     return true;
 }
 
+void Unk_363510(Unk_Indexed* a0, u32 a1) __asm__("_ZN11Unk_2380db0C2Ej");
+
 // 0x7100363510
 void Unk_363510(Unk_Indexed* a0, u32 a1) {
     Unk_363510_Self* self = reinterpret_cast<Unk_363510_Self*>(a0);
