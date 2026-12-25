@@ -25,6 +25,8 @@ namespace detail {
 // The math constants and the sin/cos sample table of the SDK's inline math
 // functions, imports of `main` (_ZN2nn4util6detail7FloatPiE, ...).
 extern const float FloatPi;
+extern const float FloatPiDivided2;
+extern const float Float2Pi;
 extern const float FloatDegree180;
 extern const float Float1Divided2Pi;
 extern const float Float2Pi;
@@ -35,6 +37,9 @@ extern const float FloatQuaternionEpsilon;
 extern const float FloatUlp;
 extern const uint32_t AngleIndexHalfRound;
 extern const uint32_t AngleIndexQuarterRound;
+// The coefficients of the polynomials for a sine and a cosine.
+extern const float SinCoefficients[5];
+extern const float CosCoefficients[5];
 // 256 samples of a full turn: cos, sin and the differences to the next.
 struct Unk_SinCosSample {
     float field_0;

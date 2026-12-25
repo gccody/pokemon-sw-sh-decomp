@@ -99,9 +99,13 @@ PKMN_OFFSET_ASSERT(Unk_27effd0_Owner, field_7c1, 0x7c1);
 
 class Unk_27effd0 : public Unk_239a418 {
 public:
-    // field_6a and field_70 are the derived classes' to zero: the original
-    // clears +0x60..+0x6a in one go before it.
-    Unk_27effd0() : field_60(0), field_64(0), field_68(false), field_69(false) {}
+    Unk_27effd0()
+        : field_60(0),
+          field_64(0),
+          field_68(false),
+          field_69(false),
+          field_6a(false),
+          field_70(nullptr) {}
 
     static const Unk_239a418_Type* Unk_GetType();
 
@@ -117,6 +121,11 @@ public:
     virtual void vf15();
     virtual void vf16();
 
+    void Unk_SetState(u32 state) {
+        field_60 = state;
+        field_6a = false;
+    }
+
     u32 field_60;
     u32 field_64;
     bool field_68;
@@ -131,8 +140,11 @@ PKMN_OFFSET_ASSERT(Unk_27effd0, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_27effd0, field_6a, 0x6a);
 PKMN_OFFSET_ASSERT(Unk_27effd0, field_70, 0x70);
 
-// The type between Unk_27effd0's and Unk_23dcb30's (its class isn't known yet).
-struct Unk_27f0240 {
+// The type between Unk_27effd0's and Unk_23dcb30's (0x71027f0240).
+class Unk_27f0240 : public Unk_27effd0 {
+public:
+    Unk_27f0240() { field_70 = nullptr; }
+
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_27effd0::Unk_GetType());
         return &type;
@@ -141,13 +153,9 @@ struct Unk_27f0240 {
 
 // The class of the type 0x71027d9b90 (declared here with only what the
 // controllers on it need).
-class Unk_23dcb30 : public Unk_27effd0 {
+class Unk_23dcb30 : public Unk_27f0240 {
 public:
-    Unk_23dcb30() {
-        field_6a = false;
-        field_70 = nullptr;
-        field_60 = 0;
-    }
+    Unk_23dcb30() { Unk_SetState(0); }
 
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_27f0240::Unk_GetType());
