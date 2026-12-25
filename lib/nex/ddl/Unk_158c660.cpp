@@ -861,3 +861,71 @@ void Unk_158aff0_read(nn::nex::ByteStream* s, Unk_158aff0& structure) {
     if (noHeader) return;
     EndStructure(s, start, length);
 }
+
+struct Unk_1590930 {
+    u8 GetVersion() const { return m_version; }
+
+    u8 _0[0x8];
+    u8 m_version;
+    u8 field_9;
+    nn::nex::qVector<u64> field_10;
+    u8 field_28;
+    nn::nex::qVector<u64> field_30;
+    u16 field_48;
+    Unk_DateTimeValue field_50;
+    Unk_DateTimeValue field_58;
+    Unk_DateTimeValue field_60;
+    Unk_DateTimeValue field_68;
+    u32 field_70;
+    nn::nex::qVector<nn::nex::String> field_78;
+    u8 field_90;
+    u8 field_91;
+    u8 _92[0x6];
+    Unk_16345b0 field_98;
+    u8 field_b0;
+    u32 field_b4;
+    bool field_b8;
+    bool field_b9;
+    nn::nex::qVector<u16> field_c0;
+};
+PKMN_OFFSET_ASSERT(Unk_1590930, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_1590930, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_1590930, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_1590930, field_b4, 0xb4);
+PKMN_OFFSET_ASSERT(Unk_1590930, field_c0, 0xc0);
+
+// 0x7101590930
+void Unk_1590930_write(nn::nex::ByteStream* s, const Unk_1590930& v) {
+    const bool noHeader = s->m_noHeader;
+    size_t start = 0;
+    if (!noHeader) {
+        s->Write(std::min(v.GetVersion(), (u8)0));
+        start = s->m_buffer->m_size;
+        s->Write((u32)0);
+    }
+    s->Write(v.field_9);
+    WriteContainer(s, v.field_10);
+    s->Write(v.field_28);
+    WriteContainer(s, v.field_30);
+    s->Write(v.field_48);
+    Unk_Write(s, v.field_50);
+    Unk_Write(s, v.field_58);
+    Unk_Write(s, v.field_60);
+    Unk_Write(s, v.field_68);
+    s->Write(v.field_70);
+    WriteContainer(s, v.field_78, Unk_162cec0_write);
+    s->Write(v.field_90);
+    s->Write(v.field_91);
+    Unk_16345b0_write(s, v.field_98);
+    s->Write(v.field_b0);
+    s->Write(v.field_b4);
+    Unk_15c8ca0_write(s, v.field_b8);
+    Unk_15c8ca0_write(s, v.field_b9);
+    WriteContainer(s, v.field_c0);
+    if (!noHeader) {
+        size_t end = s->m_buffer->m_size;
+        s->Unk_15c8aa0(start);
+        s->Write((u32)(end - start - 4));
+        s->Unk_15c8aa0(end);
+    }
+}
