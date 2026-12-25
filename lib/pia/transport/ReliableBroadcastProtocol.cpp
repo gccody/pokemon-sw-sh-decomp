@@ -2,8 +2,8 @@
 // nn::pia::transport::ReliableBroadcastProtocol (RTTI
 // N2nn3pia9transport25ReliableBroadcastProtocolE, vtable 0x71024608a8): sends a
 // large block of data to every station in parts, and receives one. What it does
-// when it starts, when a station comes or goes, and when it's given the memory
-// for a block. Its vtable isn't emitted here: its destructor (0x710173f3e0) is in
+// when it starts, when a station comes or goes, when it's given the memory for a
+// block, and the messages of a step. Its vtable isn't emitted here: its destructor (0x710173f3e0) is in
 // lib/pia/lifted. Member names are placeholders.
 #include "pia/common/Unk_17484c0.h"
 
@@ -13,6 +13,7 @@ using nn::pia::Unk_165e060;
 using nn::pia::Unk_165e060Value;
 
 Unk_165e060 Unk_1741420(void*);
+bool Unk_1741a90(void* self, void* message, void* peer);  // sends a message
 class Unk_2460778 {
 public:
     Unk_165e060 vf7(u64 address);
@@ -89,9 +90,9 @@ public:
     Parts field_70;
     u64 field_88;
     u16 field_90;
-    u8 _92[6];
+    u32 field_94;  // the station to send to next
     u32 field_98;  // the stations to wait for
-    u32 _9c;
+    u8 _9c[4];
     u32 field_a0;
     u16 field_a4;  // the last message's number
     u32 field_a8;
@@ -161,6 +162,72 @@ Unk_165e060 ReliableBroadcastProtocol::vf10(const Unk_173d270_arg1* event) {
 }  // namespace nn
 
 using nn::pia::transport::ReliableBroadcastProtocol;
+
+// What's sent to a station: field_0 is its kind.
+struct Unk_1740830_Message {
+    Unk_1740830_Message() : field_0(0), field_38(false) {}
+
+    u32 field_0;
+    u16 field_4;
+    u32 field_8;
+    u16 field_c;
+    u32 field_10;
+    u16 field_14;
+    u8 _16[0x22];
+    bool field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_1740830_Message, field_38, 0x38);
+
+// 0x7101740830
+bool Unk_1740830(void* a0) {
+    auto* self = static_cast<ReliableBroadcastProtocol*>(a0);
+    const u32 others = self->field_48 - 1;
+    Unk_1740830_Message message;
+    message.field_4 = self->field_50.field_e;
+    message.field_c = self->field_50.field_10;
+    message.field_8 = self->field_50.field_4;
+    message.field_10 = self->field_50.field_8;
+    message.field_14 = self->field_50.field_c;
+    for (u32 i = 0; i < others; ++i) {
+        const u32 index = (i + self->field_94) % others;
+        ReliableBroadcastProtocol::Peer* peer = &self->field_b8[index];
+        if (peer->field_8.field_0 == 0xfd) continue;
+        if (peer->field_144 == 0 || peer->field_144 == 3 || peer->field_144 == 4) continue;
+        switch (self->field_4c) {
+        case 0x2020000:
+            if (peer->field_144 == 1) {
+                if (peer->field_14c) {
+                    message.field_0 = 0x11;
+                } else {
+                    if (self->field_50.field_c & 2) continue;
+                    if (peer->field_28.field_4 < peer->field_28.field_0) continue;
+                    message.field_0 = 0x19;
+                }
+            } else if (peer->field_144 == 2) {
+                if (self->field_50.field_c & 2) continue;
+                message.field_0 = 0x18;
+            } else {
+                continue;
+            }
+            break;
+        case 0x2020001:
+        case 0x2020002:
+        case 0x2020003:
+            message.field_0 = 0x18;
+            break;
+        case 0x2020004:
+            message.field_0 = 0x19;
+            break;
+        default:
+            continue;
+        }
+        if (!Unk_1741a90(self, &message, peer)) {
+            self->field_94 = index;
+            return false;
+        }
+    }
+    return true;
+}
 
 // 0x7101741560
 Unk_165e060 Unk_1741560(void* a0, u64 a1, u32 a2, u8 a3) {
