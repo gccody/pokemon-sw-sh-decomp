@@ -633,6 +633,7 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 continue
             if self.node(x).ptr or self.node(y).ptr:
                 self.union(self.node(x), self.node(y))
+        self.plain_numbers(vals)
         self.find_owners()
         for v in self.vals:
             if v.n in self.shape.null_pointers and not (ft := self.find(self.struct(v.a[0]).fields[v.imm[0], 8])).fp:
@@ -891,6 +892,20 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
         s = self.sfind(t.st) if t.st is not None and self.opts.get("arrays", True) else None
         return s is not None and s.stride == k and s.fields and not (s.scalar or s.named or s.ref or s.virt or s.vt or s.extent) \
             and all(0 <= o and o + n <= k and not k % n for o, n in s.fields)
+
+    def plain_numbers(self, vals):
+        """What's compared with a large constant, a hash, is a number, even where a `void*` parameter takes it:
+        clang takes two pointers to be different more often than not, which moves the other case to the end."""
+        for v in vals if self.opts.get("numbered", "pointers" not in self.opts) else ():
+            if v.op != "cond" or v.imm not in (("eq", "sub"), ("ne", "sub")) or v.a[0].w != 8:
+                continue
+            x, c = v.a if v.a[1].op == "const" else v.a[::-1]
+            if c.op != "const" or not 1 << 40 < c.imm < (1 << 64) - (1 << 16) or x.op in ("const", "addr", "got", "local"):
+                continue
+            t = self.node(x)
+            s = self.sfind(t.st) if t.st is not None else None
+            if t.ptr and (s is None or not (s.fields or s.virt or s.sub or s.named or s.ref)):
+                t.ptr = False
 
     def pointerish(self, v):
         return v.op in ("got", "addr", "local") or self.node(v).ptr
@@ -2256,6 +2271,8 @@ class Emitter(Built, Creators, Ctors, Bases, Blocks, Results, Placed, Owners, Co
                 raise LiftError("fmov between banks")
             self.helpers.add("Unk_FromBits" if v.fp else "Unk_Bits")
             if v.fp:
+                if (e := ex(to, FT[w]))[2] == FT[w]:
+                    return e        # the integer is a float's own word: clang loads one that it stores again as that
                 e = self.num(to, w, False)
                 return f"Unk_FromBits({e[0] if e[2] == UT[w] else self.cast(e, UT[w])[0]})", 16, FT[w]
             return f"Unk_Bits({ex(to, FT[w])[0]})", 16, UT[w]

@@ -10027,3 +10027,38 @@ def test_member_asked_before_its_reference_is_copied():
     # a count behind a test of its own is the copy's
     lines[5:6] = ["if (p0 != nullptr) {", "    " + lines[5], "}"]
     assert "w0" not in owned(owned_text(*lines))[0]
+
+
+HASH = [0xD284C8A8, 0xF2B08448, 0xF2D39C88, 0xF2F97E48]       # x8 = 0xcbf29ce484222645
+
+
+def test_member_compared_with_a_hash_is_a_number():
+    # ldr x0, [x0, #8]; cmp x0, x8; b.eq end; b f: f takes a void*, but clang takes two pointers to be different
+    words = [ldr_x(0, 0, 8), *HASH, 0xEB08001F, 0x54000040, 0x14000000 | (CALLEE - ADDR - 28) // 4, RET]
+    callees = {CALLEE: Sig("Unk_2000", ["void*"], ret="void")}
+    _, func = lift(words, ["void*"], {"ret": "void"}, callees=callees)
+    assert "u64 v0 = self->field_8;" in func and "if (v0 == 0xcbf29ce484222645) {" in func
+    assert "Unk_2000(reinterpret_cast<void*>(v0));" in func
+    for o in ({"numbered": False}, {"pointers": True}):
+        assert "void* p0 = self->field_8;" in lift(words, ["void*"], {"ret": "void", **o}, callees=callees)[1]
+
+
+def test_float_loaded_as_its_word():
+    # ldr w8, [x0, #8]; fmov s0, w8; ldr s1, [x0, #8]; fadd s0, s0, s1; str s0, [x1, #4]; str w8, [x1]
+    words = [0xB9400808, 0x1E270100, 0xBD400801, 0x1E212800, 0xBD000420, 0xB9000028, RET]
+    _, func = lift(words, ["void*", "void*"], {"ret": "void"})
+    assert "f32 v0 = self->field_8;" in func and "p1_->field_4 = v0 + self->field_8;" in func and "Unk_FromBits" not in func
+
+
+BOUNDS = """void Unk_1(Unk_1_Self* self, f32 a1) {
+    f32 l0;
+    f32 l1;
+    f32 l2;
+    l0 = a1;
+    l2 = 0.0f;
+    l1 = 1.0f;
+    f32 v0 = *(a1 < 0.0f ? &l2 : a1 > 1.0f ? &l1 : &l0);
+    l0 = v0;
+    self->field_8 = v0;
+}
+"""

@@ -5308,6 +5308,9 @@ References and what's made to be held by one:
   `Unk_Assign(slot, Ref<X>(...))`. A result's slot that's dropped without being cleared
   gave its reference away: `Ref<X> r0(static_cast<Ref<X>&&>(f()))`. A member that's tested before it's counted is asked
   through its reference first and copied after that: `const Ref<X>& w0 = ...; if (w0.Get() == nullptr) return; Ref<X> p0(w0);`.
+- **Numbers compared with a hash** (off with `{"numbered": False}`). What's compared with a constant above 2^40 is a `u64`,
+  even where a `void*` parameter takes it. clang takes two pointers to be different more often than not, so with
+  pointers the block for the equal case moves to the function's end.
 - **Counts at another place** (`tools/lift/behind.py`). In a class with a base before gflib3's object the count isn't
   at +0x48. The lock of a handle says where: it subtracts the interface's place from the interface's address, and the
   count is 8 bytes before that. What such an `Unk_Lock<T>` returned is counted through an overload of `Unk_CountOf` for T.
