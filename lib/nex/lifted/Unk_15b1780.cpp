@@ -117,7 +117,7 @@ struct Unk_244e6e8 {
 };
 void Unk_15b19c0(u64, void*);
 extern u8 Unk_27f2650;
-void Unk_15b17e0();
+s32 Unk_15b17e0();
 void Unk_1638220(nn::nex::ClientProtocol*);
 void Unk_163a360(void*);
 void Unk_15b6e10(void*);

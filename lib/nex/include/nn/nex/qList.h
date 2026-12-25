@@ -1,5 +1,6 @@
 #pragma once
 #include <list>
+#include <nn/nex/RootObject.h>
 #include <nn/nex/qVector.h>
 
 namespace nn {
@@ -10,6 +11,9 @@ namespace nex {
 template <class T>
 class qList : public std::list<T, MemAllocator<T>> {
 public:
+    // 0x71015b17e0 frees one through NEX's allocator.
+    static void operator delete(void* p) { Unk_15b6e10(p); }
+
     qList() {}
     // Assigning a temporary copies its elements (0x71015ab920): no move of its own.
     qList(const qList&) = default;
