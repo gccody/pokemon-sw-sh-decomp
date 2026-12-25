@@ -5460,6 +5460,11 @@ References and what's made to be held by one:
   whose `operator()` destroys the object and frees it. A constructor's own zeros for such a member are left out, since the code
   would share their addresses: they're the pointer's default constructor. 0x710082b0f0, 0x71010dacc0 and 9 more. `"cast"` leaves
   the class as it is.
+- **Values that a switch lists without using them** (`tools/lift/unusedvalues.py`, `{"unused_values": (low, last)}`). A state
+  machine's `switch` names all states, and those in which nothing is made return an empty reference of their own. The compiler
+  merges that block with the default's after it has given both a frequency, so the merged block comes second instead of late in
+  the function. The values from `low` up to the largest that have no case get one with the default's code; `last` puts the
+  `default` behind the cases. Functions that call `Unk_e7c160_Next` for each state need `(1, True)`.
 - **Arguments that an inline function forwards** (`tools/lift/byforward.py`, `{"by_forward": True}`). A member function of `Unk_New`
   takes what the constructor gets by reference. Where a parameter is stored as the function begins (`sturh w1 ; strb w8`, before the
   allocator is loaded), it isn't copied into a temporary: an inline function, a template with `A&&...`, passes the parameters' own

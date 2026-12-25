@@ -107,6 +107,7 @@ from lift.nested import ADDRESS, HOWS, nested  # noqa: E402
 from lift.placed import raw_memory  # noqa: E402
 from lift.refs import CLASS, COUNT, YIELDING, null_copies  # noqa: E402
 from lift.twice import twice  # noqa: E402
+from lift.unusedvalues import unused_values, ways as unused_ways  # noqa: E402
 from lift.bundles import with_defaults  # noqa: E402
 from lift.tallied import tallied  # noqa: E402
 from lift.throughrefs import through  # noqa: E402
@@ -816,6 +817,10 @@ def lift(addr: int, opts=None):
             if (made := by_forward(*r, addr)) is not None:
                 r = made if opts.get("by_forward") else r
                 e.more += [] if "by_forward" in opts else [{"by_forward": True}]
+            if "unused_values" in opts:
+                r = r[0], unused_values(r[1], *opts["unused_values"]) or r[1]
+            else:
+                e.more += [{"unused_values": w} for w in unused_ways(r[1])]
             if (made := {k: x for k, t in r[0].bodies.items() if (x := ascending(t)) != t}) or ascending(r[1]) != r[1]:
                 e.more += [] if "ascending" in opts else [{"ascending": True}, *([{"ascending": "own"}] if made and ascending(r[1]) != r[1] else [])]
                 if opts.get("ascending"):
