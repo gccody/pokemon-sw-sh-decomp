@@ -1,8 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
-#include <types.h>
+#include "pia/common/SafeStringBase.h"
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
@@ -69,15 +68,17 @@ struct Unk_171ede0_Local40 {
 };
 PKMN_OFFSET_ASSERT(Unk_171ede0_Local40, field_8, 0x8);
 void Unk_171e480(void*, void*);
-void Unk_171d600_call(void*, void*, u32);
 extern pead::Mutex Unk_27fbc30 __attribute__((visibility("hidden")));
-void Unk_171cb70_call(void*, void*, u32);
-void Unk_171c0f0_call(void*, void*, u32);
-void Unk_171b630_call(void*, void*, u32);
-void Unk_171db30_call(void*, void*, u32);
-void Unk_171d0a0_call(void*, void*, u32);
-void Unk_171c600_call(void*, void*, u32);
-void Unk_171bb60_call(void*, void*, u32);
+namespace pead {
+bool Unk_171b630(u64*, const SafeStringBase<char>&, s32);
+bool Unk_171bb60(s64*, const SafeStringBase<char>&, s32);
+bool Unk_171c0f0(u32*, const SafeStringBase<char>&, s32);
+bool Unk_171c600(s32*, const SafeStringBase<char>&, s32);
+bool Unk_171cb70(u16*, const SafeStringBase<char>&, s32);
+bool Unk_171d0a0(s16*, const SafeStringBase<char>&, s32);
+bool Unk_171d600(u8*, const SafeStringBase<char>&, s32);
+bool Unk_171db30(s8*, const SafeStringBase<char>&, s32);
+}  // namespace pead
 
 // 0x710171e3e0
 u8 Unk_171e3e0(void* a0, void* a1) {
@@ -90,7 +91,7 @@ u8 Unk_171e3e0(void* a0, void* a1) {
     Unk_171e3e0_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171d600_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171d600(reinterpret_cast<u8*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u8 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -107,7 +108,7 @@ u16 Unk_171ea20(void* a0, void* a1) {
     Unk_171ea20_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171cb70_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171cb70(reinterpret_cast<u16*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u16 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -124,7 +125,7 @@ u32 Unk_171eac0(void* a0, void* a1) {
     Unk_171eac0_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171c0f0_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171c0f0(reinterpret_cast<u32*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u32 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -141,7 +142,7 @@ u64 Unk_171eb60(void* a0, void* a1) {
     Unk_171eb60_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171b630_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171b630(reinterpret_cast<u64*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u64 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -158,7 +159,7 @@ u8 Unk_171ec00(void* a0, void* a1) {
     Unk_171ec00_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171db30_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171db30(reinterpret_cast<s8*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u8 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -175,7 +176,7 @@ u16 Unk_171eca0(void* a0, void* a1) {
     Unk_171eca0_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171d0a0_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171d0a0(reinterpret_cast<s16*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u16 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -192,7 +193,7 @@ u32 Unk_171ed40(void* a0, void* a1) {
     Unk_171ed40_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171c600_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171c600(reinterpret_cast<s32*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u32 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
@@ -209,7 +210,7 @@ u64 Unk_171ede0(void* a0, void* a1) {
     Unk_171ede0_Local40 l1;
     new (&l1) Unk_2456b78;
     l1.field_8 = v0;
-    Unk_171bb60_call(&l0, &l1, static_cast<u32>(-1));
+    pead::Unk_171bb60(reinterpret_cast<s64*>(&l0), reinterpret_cast<const pead::SafeStringBase<char>&>(l1), -1);
     u64 v1 = l0;
     (&Unk_27fbc30)->Unk_17219b0();
     return v1;
