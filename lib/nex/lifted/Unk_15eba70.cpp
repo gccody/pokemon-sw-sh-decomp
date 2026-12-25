@@ -744,7 +744,7 @@ void Unk_1607710(u64, u64, u32, u64, u32, u64, void*);
 void Unk_1609350(void*, u64, u32, u32, void*, void*);
 void Unk_1611dc0(void*, Unk_1611dc0_Node*);
 void Unk_1611e10(void*, Unk_1611e10_Node*);
-void Unk_1612240(void*, void*, Unk_15b7b20);
+void Unk_1612240(void*, void*, const Unk_15b7b20&);
 bool Unk_161e190(void*, void*, void*);
 bool Unk_160c500(void*, void*, void*);
 void Unk_15c4e00(nn::nex::Buffer*, const nn::nex::Buffer&);

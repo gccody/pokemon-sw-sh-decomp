@@ -39,7 +39,7 @@ struct Unk_1612240_Self {
 PKMN_OFFSET_ASSERT(Unk_1612240_Self, m_entries, 0x8);
 
 // 0x7101612240
-void Unk_1612240(void* a0, void* a1, Unk_15b7b20 time) {
+void Unk_1612240(void* a0, void* a1, const Unk_15b7b20& time) {
     auto* self = static_cast<Unk_1612240_Self*>(a0);
     auto* packet = static_cast<const Unk_1612240_Packet*>(a1);
     auto it = self->m_entries.rbegin();
