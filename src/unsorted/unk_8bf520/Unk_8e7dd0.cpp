@@ -166,14 +166,13 @@ struct Unk_8e83d0_Args {
 void Unk_14d9790(u64 self, u32 arg1, u32 arg2, u32 arg3, bool arg4);
 
 // 0x71008e83d0
-// NON_MATCHING: the two comparisons' results are and-ed in the other order
-// (and w9, w10, w9 in the original).
 void Unk_8e83d0(Unk_23bcc08** closure, const Unk_8e83d0_Args* args) {
     Unk_23bcc08* self = *closure;
     if (self->field_6e0.field_0 == nullptr)
         return;
-    Unk_8e83d0_Args a = *args;
-    self->field_6a8 = a.field_0 == 0 && a.field_4 == 1;
+    const u32 field_4 = args->field_4;
+    const u32 field_0 = args->field_0;
+    self->field_6a8 = field_0 == 0 && field_4 == 1;
     self->field_6e0(self->field_6a8);
     if (self->field_698 == nullptr)
         return;

@@ -45,7 +45,6 @@ void Unk_16560f0(void* self) {
 }
 
 // Starts with an initialization vector: the first counter.
-// NON_MATCHING: one address of the counter's last byte is made from another register.
 // 0x7101656100
 void Unk_1656100(Unk_1656100_Self* self, const u8* iv, u32 size) {
     self->field_28.longs[0] = 0;
@@ -69,7 +68,7 @@ void Unk_1656100(Unk_1656100_Self* self, const u8* iv, u32 size) {
             size -= 16;
         }
         if (size != 0) {
-            for (u32 i = 0; i < size; ++i) self->field_28.bytes[i] ^= iv[i];
+            for (u64 i = 0; i < size; ++i) self->field_28.bytes[i] ^= iv[i];
             self->Unk_Multiply(&self->field_28);
         }
         self->field_28.longs[1] ^= bits;
