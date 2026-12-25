@@ -252,8 +252,8 @@ public:
 
     // the state back to the key schedule's
     void Reset() {
-        m_i = 0;
         m_j = 0;
+        m_i = 0;
         memcpy(m_state, m_initialState, sizeof(m_state));
     }
 

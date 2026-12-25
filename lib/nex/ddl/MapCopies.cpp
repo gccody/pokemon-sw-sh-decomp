@@ -15,25 +15,10 @@ struct Unk_15b7a80;
 struct Unk_15b7a80_arg1;
 void Unk_15b7a80_set(Unk_15b7a80* self, const Unk_15b7a80_arg1* value);
 void Unk_15cf230(nn::nex::qBuffer* self, const nn::nex::qBuffer& other);
-void* Unk_10a5230(void* tree, void* hint, void* parent, void* dummy, void* key);
 
 // NEX's own map class over std::map: its copy constructor isn't forced inline, so
 // the compiler puts it into the structures' copies last.
 class Unk_CodeMap : public std::map<u8, u32, std::less<u8>, nn::nex::MemAllocator<std::pair<const u8, u32>>> {};
-using Unk_CodeTree = std::__tree<std::__value_type<u8, u32>,
-                                 std::__map_value_compare<u8, std::__value_type<u8, u32>, std::less<u8>>,
-                                 nn::nex::MemAllocator<std::__value_type<u8, u32>>>;
-
-namespace std {
-// The executable's copy of the search, for another map.
-template <>
-template <>
-inline Unk_CodeTree::__node_base_pointer& Unk_CodeTree::__find_equal<u8>(const_iterator hint, __parent_pointer& parent,
-                                                                         __node_base_pointer& dummy, const u8& key) {
-    return *static_cast<__node_base_pointer*>(
-        Unk_10a5230(this, hint.__ptr_, &parent, &dummy, const_cast<u8*>(&key)));
-}
-}  // namespace std
 
 // nn::nex::DateTime
 class Unk_DateTime {

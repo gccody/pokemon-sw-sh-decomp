@@ -32,17 +32,28 @@ PKMN_OFFSET_ASSERT(Unk_168bd20_Packet, field_d, 0xd);
 PKMN_OFFSET_ASSERT(Unk_168bd20_Packet, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_168bd20_Packet, field_630, 0x630);
 
-static inline u32 Unk_Address(const Unk_168bd20_Self* self, const nn::pia::Unk_1652c70& value, u32& address) {
-    if (self->field_8 == nullptr)
-        return 0;
-    value.Unk_1652de0(&address);
-    return address;
-}
+// An address's IPv4 host, 0 without a network. It has a copy constructor: handed on
+// by value it has a stack slot of its own, as in the original.
+struct Unk_168bd20_Host {
+    Unk_168bd20_Host(const Unk_168bd20_Self* self, const nn::pia::Unk_1652c70& address) : field_0(0) {
+        if (self->field_8 != nullptr)
+            address.Unk_1652de0(&field_0);
+    }
+    explicit Unk_168bd20_Host(const Unk_168bd20_Self* self) : field_0(0) {
+        if (self->field_8 != nullptr)
+            self->field_8->field_2a0.Unk_1652de0(&field_0);
+    }
+    Unk_168bd20_Host(const Unk_168bd20_Host& other) : field_0(other.field_0) {}
+
+    u32 field_0;
+};
 inline void Unk_Write(u8* out, u32 value) {
     Unk_165c9b0_set(reinterpret_cast<Unk_165c9b0*>(out), value);
 }
+inline void Unk_Write(u8* out, Unk_168bd20_Host host) {
+    Unk_Write(out, host.field_0);
+}
 
-// NON_MATCHING: the address's stack slot is 4 bytes lower in the original.
 // 0x710168bd20
 nn::pia::Unk_165e060 Unk_168bd20(Unk_168bd20_Self* self, u8* out, u32 size, const Unk_168bd20_Packet* packet) {
     if (size < 0xc)
@@ -50,15 +61,13 @@ nn::pia::Unk_165e060 Unk_168bd20(Unk_168bd20_Self* self, u8* out, u32 size, cons
     Unk_Write(out, self->field_8 != nullptr ? self->field_8->field_378 : 0);
     u8* id = out + 4;
     u8 bytes[4];
-    u32 address = 0;
-    Unk_Write(bytes, Unk_Address(self, packet->field_630, address));
+    Unk_Write(bytes, Unk_168bd20_Host(self, packet->field_630));
     out[2] = bytes[3];
     out[3] = packet->field_d;
     memcpy(id, packet->field_10, sizeof(packet->field_10));
     return nn::pia::Unk_165e060Value<0>();
 }
 
-// NON_MATCHING: the address's stack slot is 4 bytes lower in the original.
 // 0x7101690d20
 nn::pia::Unk_165e060 Unk_1690d20(Unk_168bd20_Self* self, u8* out, u32 size, const Unk_168bd20_Packet* packet) {
     if (size < 0xc)
@@ -66,8 +75,7 @@ nn::pia::Unk_165e060 Unk_1690d20(Unk_168bd20_Self* self, u8* out, u32 size, cons
     Unk_Write(out, self->field_8 != nullptr ? self->field_8->field_378 : 0);
     u8* id = out + 4;
     u8 bytes[4];
-    u32 address = 0;
-    Unk_Write(bytes, Unk_Address(self, self->field_8->field_2a0, address));
+    Unk_Write(bytes, Unk_168bd20_Host(self));
     out[2] = bytes[3];
     out[3] = packet->field_d;
     memcpy(id, packet->field_10, sizeof(packet->field_10));
