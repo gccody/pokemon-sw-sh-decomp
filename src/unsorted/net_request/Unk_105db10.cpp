@@ -66,12 +66,19 @@ static_assert(sizeof(Unk_240c4e8) == 0x68, "Unk_240c4e8");
 // (+0x48) and 0x710105e110/0x710105e160 (+0x50)
 Unk_240c4e8::~Unk_240c4e8() {}
 
+// The id Unk_104c140 takes: 8 bytes, by its place in the frame (its first word
+// is what's set and read).
+struct Unk_105e010_Id {
+    u32 field_0;
+    u32 field_4;
+};
+
 // 0x710105e010
-// NON_MATCHING: the id's temporary is at sp+0xc, the original's at sp+8: the
-// object Unk_104c140 takes is likely bigger or more aligned than a u32 (only
-// its first word is read). Unk_104c140's name lacks its second parameter.
 void Unk_240c4e8::vf8(const s32* value) {
-    Unk_104c140(Unk_24ba150, Unk_15bbd30(reinterpret_cast<const Unk_15bbc10*>(value)));
+    u64 manager = Unk_24ba150;
+    Unk_105e010_Id id;
+    id.field_0 = Unk_15bbd30(reinterpret_cast<const Unk_15bbc10*>(value));
+    Unk_104c140(manager, id.field_0);
 }
 
 // What 0x710105bf40 makes its Unk_240c4e8 with: it passes a stack object

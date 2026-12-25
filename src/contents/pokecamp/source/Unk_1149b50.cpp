@@ -13,10 +13,6 @@ namespace pb = contents::pokecamp::pb;
 // 0x7101149bf0
 // D0 0x7101149b50, thunks 0x7101149e60/0x7101149f00 (+0x48) and
 // 0x7101149fa0/0x710114a040 (+0x50)
-// NON_MATCHING: the paths for CookingMatchingData and CookingToolsSyncParam
-// are placed in the other order (they load the listener's slots in another
-// order); no order of the cases changes it (as Unk_23a3660::vf8,
-// src/gflnet3/src/p2p/sync/ping).
 void Unk_241a398::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

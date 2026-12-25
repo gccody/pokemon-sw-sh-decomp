@@ -21,9 +21,6 @@ void Unk_23b9f40::vf8(const void* data, int size, u64 peer) {
 }
 
 // 0x71008b3460
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_23ba000::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

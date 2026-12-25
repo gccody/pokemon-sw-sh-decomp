@@ -47,9 +47,6 @@ bool Unk_23a3660::Unk_6ba3c0(const pb::PingReply& pingReply, u64 peer) {
 }
 
 // 0x71006bada0
-// NON_MATCHING: the paths that call the three default_instance()s are placed
-// PingReply, Ping, PingSynced; the original places Ping last (one load of the
-// listener's slot differs). Case order, if chains and a default don't move it.
 void Unk_23a3660::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

@@ -33,8 +33,6 @@ void Unk_780bd0() {
 }
 
 // 0x7100780c30
-// NON_MATCHING: matches, but functions.csv names it _Z10Unk_780c30m: the move
-// is a u32 (mov w1, w0). Rename it _Z10Unk_780c30j.
 bool Unk_780c30(u32 move) {
     Unk_277a178->Unk_7816f0(move);
     return Unk_277a178->Unk_781700();
@@ -47,9 +45,6 @@ bool Unk_780c60(u32 move, u32 kind) {
 }
 
 // 0x7100780ca0
-// NON_MATCHING: matches once functions.csv names it _Z10Unk_780ca0jh (the
-// count of PP ups is a u8: and w9, w1, #0xff) and Unk_23a7b38::Unk_7819a0
-// returns a u32 (src/unsorted/unk_761f70/Unk_7814e0.h; it still matches so).
 u8 Unk_780ca0(u32 move, u8 ups) {
     if (ups > 3)
         ups = 3;
@@ -59,8 +54,6 @@ u8 Unk_780ca0(u32 move, u8 ups) {
 }
 
 // 0x7100780d10
-// NON_MATCHING: matches once Unk_23a7b38::Unk_781880 returns a u32 (it still
-// matches so): the original calls it and doesn't tail call it.
 u8 Unk_780d10(u32 move) {
     Unk_277a178->Unk_7816f0(move);
     return Unk_277a178->Unk_781880();
@@ -115,16 +108,12 @@ u8 Unk_780e90(u32 move) {
 }
 
 // 0x7100780ec0
-// NON_MATCHING: matches once Unk_23a7b38::Unk_781880 returns a u32 (it still
-// matches so): the original compares all of w0 with 0.
 bool Unk_780ec0(u32 move) {
     Unk_277a178->Unk_7816f0(move);
     return Unk_277a178->Unk_781880() != 0;
 }
 
 // 0x7100780f00
-// NON_MATCHING: matches once Unk_23a7b38::Unk_781a60 returns a u32 (it still
-// matches so): the original calls it and doesn't tail call it.
 u8 Unk_780f00(u32 move) {
     Unk_277a178->Unk_7816f0(move);
     return Unk_277a178->Unk_781a60();

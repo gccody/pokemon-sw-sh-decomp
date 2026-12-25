@@ -65,9 +65,6 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23b84d0, field_168, 0x168);
 
 // 0x710089bca0
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_23b8410::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;
@@ -89,9 +86,6 @@ void Unk_23b8410::vf8(const void* data, int size, u64 peer) {
 }
 
 // 0x710089c1d0
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_23b84d0::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

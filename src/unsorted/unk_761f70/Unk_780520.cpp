@@ -44,9 +44,6 @@ u32 Unk_780520(u32 species, u32 form, u32 gender) {
 }
 
 // 0x7100780580
-// NON_MATCHING: matches, but functions.csv names it _Z10Unk_780580v (its caller,
-// src/unsorted/leaf/Unk_7626f0.cpp, passes the value on in w0): rename it
-// _Z10Unk_780580j.
 bool Unk_780580(u32 value) {
     switch (value) {
         case 0:
@@ -68,8 +65,6 @@ bool Unk_780580(u32 value) {
 }
 
 // 0x71007805b0
-// NON_MATCHING: matches, but functions.csv names it _Z10Unk_7805b0v (see
-// Unk_780580): rename it _Z10Unk_7805b0j.
 bool Unk_7805b0(u32 value) {
     switch (value) {
         case 1:

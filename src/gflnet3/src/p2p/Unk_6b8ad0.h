@@ -65,6 +65,7 @@ class Unk_6b89b0_Callable;
 template <class R, class... Args>
 class Unk_6b89b0_Callable<R(Args...)> {
 public:
+    Unk_6b89b0_Callable() : field_0(nullptr), field_8(nullptr), field_10(0), field_18(0) {}
     // The manager, if there is one, disposes of the storage once the four
     // words are cleared (Unk_23a3578's inline destructor, 0x71006b7de0).
     ~Unk_6b89b0_Callable() {
@@ -84,5 +85,5 @@ public:
     void (*field_8)(void*);
     u64 field_10;
     u64 field_18;
-    u8 field_20[0x60];
+    alignas(16) u8 field_20[0x60];
 };

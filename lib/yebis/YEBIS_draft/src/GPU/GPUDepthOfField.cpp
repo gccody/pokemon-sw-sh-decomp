@@ -2488,8 +2488,6 @@ inline s32 Unk_BlurTechnique(CTextureUtil* util, s32 mode, bool flag, bool secon
 }
 
 // 0x71004b0650
-// NON_MATCHING: only the generator's guard: the TU's merged statics aren't all
-// here yet, so the guard isn't at the generator plus 0xe4 as in the original.
 s32 CDepthOfField::Unk_4b0650(s32 count, s32 mode, CRenderTexture* source, CRenderTexture* target,
                               CRenderTexture* second, const Unk_Float4* color, bool flag, bool arg9, s32 arg10, f32 a,
                               f32 b) {

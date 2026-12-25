@@ -4076,8 +4076,6 @@ static inline u32 Unk_GlareDefinition(s32 kind) {
 }  // namespace PPFX
 
 // 0x7100427900: the settings of glare definition `index` (0 to 13)
-// NON_MATCHING: only the merged statics: it matches once 0x710041afb0's
-// statics exist (checked with a stand-in Initialize in a scratch copy)
 PPFX::Unk_4278c0_Data* Unk_427900(u64 self_, void* data, u32 index) {
     if (data == nullptr || index > 13) {
         return nullptr;
@@ -8221,9 +8219,6 @@ s32 CPostEffect::Unk_428220() {
 }
 
 // 0x710042b9f0: the depth of field's numbers handed to the glare
-// NON_MATCHING: only the TU's statics block (its table at 0x71024e0d38): it
-// matches once 0x710041afb0's statics exist (checked with a stand-in
-// Initialize in a scratch copy)
 s32 CPostEffect::Unk_42b9f0() {
     if (field_198 != nullptr) {
         field_198->field_248 = 0.0f;

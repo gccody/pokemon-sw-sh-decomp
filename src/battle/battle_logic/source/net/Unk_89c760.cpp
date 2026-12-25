@@ -24,9 +24,6 @@ Unk_23b8590::Message Unk_23b8590::Unk_89a920(const pb::CancelAccepted& cancelAcc
 }
 
 // 0x710089c760
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_23b8590::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

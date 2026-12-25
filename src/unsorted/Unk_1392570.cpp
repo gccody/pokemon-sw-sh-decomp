@@ -62,8 +62,6 @@ PKMN_SIZE_ASSERT(Unk_1392430_T, 0x3208);
 PKMN_OFFSET_ASSERT(Unk_1392430_T, field_3200, 0x3200);
 
 // 0x7101392570
-// NON_MATCHING: the original tests the result's flag as a byte (tst #0xff),
-// as if Unk_1346860_Result::field_0 were a u8, not the header's bool.
 void Unk_1392570(Unk_1392b10_T* data) {
     Unk_24ba4e0_Type* owner = Unk_24ba4e0;
     int which = 0;

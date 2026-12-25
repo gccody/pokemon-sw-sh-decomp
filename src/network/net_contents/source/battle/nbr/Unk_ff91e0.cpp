@@ -7,9 +7,6 @@
 #include "network/net_contents/source/battle/nbr/Unk_ff91e0.h"
 
 // 0x71010086a0
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_24071f8::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;
@@ -64,9 +61,6 @@ void Unk_24071f8::vf8(const void* data, int size, u64 peer) {
 }
 
 // 0x7101008dc0
-// NON_MATCHING: the paths for the kinds are placed in another order (they
-// load the listener's slots in another order); the original's comes from no
-// order of the cases (see Unk_23a3660::vf8, src/gflnet3/src/p2p/sync/ping).
 void Unk_24072b8::vf8(const void* data, int size, u64 peer) {
     if (field_168 == nullptr)
         return;

@@ -7211,10 +7211,6 @@ s32 CTextureUtil::Unk_490570(CRenderTexture* target, CRenderTexture* a, CRenderT
 // 0x7100481bc0
 // The sizes in locals, the source's first, the coordinates last (as
 // 0x7100481540); arg18 reaches Unk_478890 because that one "uses" it.
-// NON_MATCHING: the source's coordinates are loaded after the target's size
-// here (before it in the original), and the products and conversions after
-// the call come in another order (v1's first in the original). GetCoords or
-// the target's size moved, and v's coordinates first, are further off.
 s32 CTextureUtil::Unk_481bc0(f32 arg0, f32 ratio, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7,
                              f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, CRenderTexture* source,
                              CRenderTexture* target, u32 arg14, bool arg15, bool arg16, bool arg17, s32 arg18,

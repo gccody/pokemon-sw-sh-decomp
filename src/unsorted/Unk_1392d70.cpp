@@ -30,8 +30,6 @@ void Unk_24331b0::vf7() {
 }
 
 // 0x7101392f90
-// NON_MATCHING: the original tests the result's flag as a byte (tst #0xff),
-// as if Unk_1346860_Result::field_0 were a u8, not the header's bool.
 void Unk_24331b0::vf8() {
     Unk_24ba4e0_Type* owner = Unk_24ba4e0;
     int which = 0;

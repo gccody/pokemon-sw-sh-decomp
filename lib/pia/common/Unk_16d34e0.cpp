@@ -131,9 +131,6 @@ PKMN_OFFSET_ASSERT(NexJoinSessionSetting, field_122, 0x122);
 PKMN_SIZE_ASSERT(NexJoinSessionSetting, 0x128);
 
 // 0x71016d34e0
-// NON_MATCHING: same instructions; the base constructor it calls, 0x7101724e40,
-// is named _ZN11Unk_245f4a8C2Ev, not session::JoinSessionSetting's (the RTTI of
-// the vtable it stores, 0x710245f4b8), so the call's symbol differs.
 NexJoinSessionSetting::NexJoinSessionSetting()
     : field_118(0), field_11c(0), field_120(false), field_121(true), field_122(true) {
     field_18.vf3();

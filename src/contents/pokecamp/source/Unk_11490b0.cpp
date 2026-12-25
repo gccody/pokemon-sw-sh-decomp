@@ -106,12 +106,8 @@ Unk_241a2a8::Unk_241a2a8() : field_70(nullptr), field_78(0) {}
 Unk_241a2a8::~Unk_241a2a8() {}
 
 // 0x7101149100: makes the channel, listens to it and registers it.
-// NON_MATCHING: the original inlines Unk_New::Create<Unk_241a398>, with the
-// channel's constructor (Unk_23a3578's: its callables cleared, field_160 =
-// 1000, which src/gflnet3/src/p2p/Unk_23a3578.h doesn't declare yet) and a
-// 16-byte alignment; here Create is called. What follows the creation matches.
 void Unk_241a2a8::Unk_1149100() {
-    field_68 = Unk_239a418_Ref<Unk_241a398>(Unk_New().Create<Unk_241a398>(field_8));
+    field_68 = Unk_239a418_Ref<Unk_241a398>(Unk_New().Create<Unk_241a398>(field_8, 1000));
     field_68.Get()->field_168 = this;
     Unk_6be8b0(Unk_2778c08, field_68.Get()->vf2(), false);
 }
