@@ -768,8 +768,8 @@ void Unk_7eb460_call(u32 self) {
 }
 
 // 0x71007eb5c0
-bool Unk_7eb5c0_check(u16 self) {
-    return (self) == 0xf1;
+bool Unk_7eb5c0_check(u32 self) {
+    return static_cast<u16>(self) == 0xf1;
 }
 
 extern const u8 Unk_1f10c68[] __attribute__((visibility("hidden")));

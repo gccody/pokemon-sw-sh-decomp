@@ -57,9 +57,9 @@ PKMN_OFFSET_ASSERT(Unk_667cd0_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_667cd0_Self, field_a8, 0xa8);
 
 // 0x7100667cd0
-void Unk_667cd0(Unk_667cd0_Self* self, u32 a1, u64 a2, u32 a3) {
+void Unk_667cd0(Unk_667cd0_Self* self, u32 a1, void* a2, u32 a3) {
     Unk_666490_Lock lock(self->field_38);
-    Unk_666490_Item item = {a1, a2, a3};
+    Unk_666490_Item item = {a1, reinterpret_cast<u64>(a2), a3};
     self->field_20.push_back(item);
     ++self->field_a8;
 }

@@ -179,8 +179,8 @@ bool Unk_7eb540(u16 value) {
 }
 
 // 0x71007eb590
-bool Unk_7eb590(u16 value) {
-    switch (value) {
+bool Unk_7eb590(u32 value) {
+    switch (static_cast<u16>(value)) {
         case 0xd1:
         case 0xf1:
         case 0xf8:
