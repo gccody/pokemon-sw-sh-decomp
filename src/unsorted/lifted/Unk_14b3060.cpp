@@ -950,7 +950,8 @@ void Unk_14bbbe0(void*, void*, void*, u32);
 void Unk_14bbd10(void*, void*);
 void Unk_14bc060(void*, void*, u32, void*);
 void Unk_14bc7a0(void*, void*, void*);
-void Unk_14ba820(void*, void*, u32, u32, u32, void*);
+class Unk_add740_Callable;
+void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 void Unk_14bcb60(void*, void*, void*);
 void Unk_14ba4c0(void*);
 void Unk_14bd130(void*, void*, void*);
@@ -1389,7 +1390,7 @@ Unk_14bc910_Local80_20* Unk_14bc910(void* a0, void* a1, u32 a2, void* a3) {
         l3.field_0 = v3;
         l3.field_8 = v4;
     }
-    Unk_14ba820(a0, &l0, v1, 1, a2, &l3);
+    Unk_14ba820(a0, &l0, v1, 1, a2, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v7 = l3.field_8;
     if (v7 != 0) {
         l3.field_10 = 0;
@@ -1464,7 +1465,7 @@ Unk_14bccd0_Local80_20* Unk_14bccd0(void* a0, void* a1, u32 a2, void* a3) {
         l3.field_0 = v3;
         l3.field_8 = v4;
     }
-    Unk_14ba820(a0, &l0, v1, 1, a2, &l3);
+    Unk_14ba820(a0, &l0, v1, 1, a2, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v7 = l3.field_8;
     if (v7 != 0) {
         l3.field_10 = 0;
@@ -1553,7 +1554,7 @@ Unk_14bcfd0_Local70_20* Unk_14bcfd0(void* a0, Unk_11069b0_String a1) {
     l3.field_18 = 0;
     l3.field_0 = 0;
     l3.field_8 = 0;
-    Unk_14ba820(a0, &l0, v1, 0, 2, &l3);
+    Unk_14ba820(a0, &l0, v1, 0, 2, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v2 = l3.field_8;
     if (v2 != 0) {
         l3.field_10 = 0;
@@ -1628,7 +1629,7 @@ Unk_14bd2a0_Local80_20* Unk_14bd2a0(void* a0, void* a1, u32 a2, void* a3) {
         l3.field_0 = v3;
         l3.field_8 = v4;
     }
-    Unk_14ba820(a0, &l0, v1, 1, a2, &l3);
+    Unk_14ba820(a0, &l0, v1, 1, a2, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v7 = l3.field_8;
     if (v7 != 0) {
         l3.field_10 = 0;

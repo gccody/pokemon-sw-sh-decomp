@@ -85,7 +85,8 @@ PKMN_OFFSET_ASSERT(Unk_1449f30_Local1a8_20, field_48, 0x48);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 Unk_1449f30_Local1a8 Unk_f1db30(const char*);
-void Unk_14ba820(void*, void*, u32, u32, u32, void*);
+class Unk_add740_Callable;
+void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 
 // 0x7101449f30
 u64 Unk_1449f30(void* a0, u16 a1, void* a2) {
@@ -116,7 +117,7 @@ u64 Unk_1449f30(void* a0, u16 a1, void* a2) {
         reinterpret_cast<void (*)(void*, void*)>(v3)(p2_->field_20, l3.field_20);
         *reinterpret_cast<Unk_Block<0x20>*>(&l3) = *reinterpret_cast<Unk_Block<0x20>*>(p2_);
     }
-    Unk_14ba820(a0, &l2, 0, 1, 0, &l3);
+    Unk_14ba820(a0, &l2, 0, 1, 0, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v4 = l3.field_8;
     if (v4 != 0) {
         void* p3 = l3.field_20;

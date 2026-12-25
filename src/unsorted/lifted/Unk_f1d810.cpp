@@ -283,7 +283,8 @@ struct Unk_f1f030_Self_10 {
 PKMN_OFFSET_ASSERT(Unk_f1f030_Self_10, field_48, 0x48);
 void Unk_14ba4c0(void*);
 void Unk_f1d840(void*, void*, void*);
-void Unk_14ba820(void*, void*, u32, u32, u32, void*);
+class Unk_add740_Callable;
+void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -346,7 +347,7 @@ Unk_f1d9b0_Local80_20* Unk_f1d9b0(void* a0, void* a1, u32 a2, void* a3) {
         l3.field_0 = v3;
         l3.field_8 = v4;
     }
-    Unk_14ba820(a0, &l0, v1, 1, a2, &l3);
+    Unk_14ba820(a0, &l0, v1, 1, a2, reinterpret_cast<Unk_add740_Callable&>(l3));
     u64 v7 = l3.field_8;
     if (v7 != 0) {
         l3.field_10 = 0;

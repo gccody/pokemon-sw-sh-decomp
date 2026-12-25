@@ -146,6 +146,12 @@ public:
         words[3] = reinterpret_cast<u64>(move);
     }
 
+    // Lets go of what it holds, then holds a callable whose captures are copied whole.
+    template <class T, class A, class B, class C, class D>
+    void Unk_TakeAll(const T& captures, A invoke, B dispose, C copy, D move) {
+        Unk_HoldAll(Unk_Vacate(field_0.field_8), captures, invoke, dispose, copy, move);
+    }
+
     // Holds a copy of the other's instead of its own, which `dispose` disposes of.
     void Assign(Dispose dispose, const Unk_add740_Callable& other) {
         Unk_Drop(dispose);
