@@ -85,7 +85,7 @@ void Unk_7f8d00_set(Unk_7f8d00* self, const Unk_7f8d00_arg1* value) {
 }
 
 // 0x71007fc160
-bool Unk_7fc160_check(void* /*unused*/, u32 value) {
+bool Unk_7fc160_check(u32 /*unused*/, u32 value) {
     return (value | 1) == 3;
 }
 

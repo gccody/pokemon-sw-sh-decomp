@@ -2184,19 +2184,20 @@ u8 Unk_804820(u32 index, u8 offset) {
 }
 
 // 0x71008048c0
-// NON_MATCHING: the range checks stay branches in the original where this folds them into selects
+// NON_MATCHING: the second check compares with 0xb (b.hi) in the original, with 0xc (b.hs) here
 u8 Unk_8048c0(u8 value) {
-    if (value < 6)
-        return 0;
-    if (value <= 0xb)
-        return 2;
-    if (value < 0x12)
-        return 1;
-    if (value < 0x18)
-        return 3;
-    if (value <= 0x1d)
-        return 4;
-    return 0;
+    u8 kind = 0;
+    if (value >= 6) {
+        if (value <= 0xb)
+            kind = 2;
+        else if (!(value >= 0x12))
+            kind = 1;
+        else if (!(value >= 0x18))
+            kind = 3;
+        else if (!(value > 0x1d))
+            kind = 4;
+    }
+    return kind;
 }
 
 // 0x7100804840

@@ -33,11 +33,14 @@ PKMN_OFFSET_ASSERT(Unk_15a4e30_Self, field_10, 0x10);
 bool Unk_15a4e30(Unk_15a4e30_Self* self, const nn::nex::String& code) {
     if (Unk_15bca70(&code) == 2) {
         const char* text = code.m_ptr;
-        if (text[0] >= 'A' && text[0] <= 'Z' && text[1] >= 'A' && text[1] <= 'Z') {
-            nn::nex::String key(Unk_244d710);
-            self->field_10[key] = Unk_15beca0_Value(code);
-            return true;
+        for (int i = 0; i < 2; ++i) {
+            if (!(text[i] >= 'A' && text[i] <= 'Z')) {
+                return false;
+            }
         }
+        nn::nex::String key(Unk_244d710);
+        self->field_10[key] = Unk_15beca0_Value(code);
+        return true;
     }
     return false;
 }
