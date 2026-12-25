@@ -13,9 +13,14 @@ struct Unk_JointSessionJobList {
         Node* field_8;
         u64 field_10;
     };
+    Node* Unk_First() const { return field_8; }
+    const Node* Unk_End() const { return reinterpret_cast<const Node*>(this); }
+
     Node* field_0;
     Node* field_8;
+    u32 field_10;  // how many
 };
+PKMN_OFFSET_ASSERT(Unk_JointSessionJobList, field_10, 0x10);
 
 namespace nn {
 namespace pia {
@@ -43,7 +48,7 @@ public:
     u8 _9c[0x4];
     u64 field_a0;
     Unk_JointSessionJobList field_a8;
-    u8 _b8[0x38];
+    u8 _c0[0x30];
     u32 field_f0;
     bool field_f4;
     bool field_f5;
@@ -56,7 +61,8 @@ public:
     bool field_fc;
     u8 _fd[0x3];
     nn::pia::Unk_165e060 field_100;
-    u8 _110[0x20];
+    u8 _110[0x18];
+    u64 field_128;
 };
 }  // namespace session
 }  // namespace pia
@@ -65,6 +71,7 @@ PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_30, 0x30);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_58, 0x58);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_fa, 0xfa);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_100, 0x100);
+PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_128, 0x128);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(nn::pia::session::JointSessionJob, field_90, 0x90);
 PKMN_SIZE_ASSERT(nn::pia::session::JointSessionJob, 0x130);

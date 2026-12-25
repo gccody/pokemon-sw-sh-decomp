@@ -57,6 +57,9 @@ namespace nn { namespace pia { namespace common {
 struct Unk_1734ed0 {
     void Unk_1735110(u64, bool);
     u32 Unk_1735150(const u64*, u16) const;
+    bool Unk_1735ab0(u64, u8*) const;
+    bool Unk_17353f0(u64) const;
+    bool Unk_1735a20(u64, u32*) const;
     u32 Unk_1735220(u64) const;
     bool Unk_1735350(u64) const;
     void Unk_17353a0(u64, bool);
@@ -347,6 +350,14 @@ inline bool Unk_IsCancelled(JointSessionJob* self) {
     self->field_58 = nullptr;
     return true;
 }
+// Ends the step where the user has cancelled the job.
+#define UNK_CHECK_CANCELLED(job)                                               \
+    if (Unk_IsCancelled(job)) {                                                \
+        Unk_StopMesh();                                                        \
+        job->Unk_1725e40();                                                    \
+        return Unk_JobResult(1);                                               \
+    }
+
 // Ends the job with a result, once the mesh is left.
 template <u32 Value>
 inline void Unk_Abort(NexMatchJointSessionJob* self, u8 state) {

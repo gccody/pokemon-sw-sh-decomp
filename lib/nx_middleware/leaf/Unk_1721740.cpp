@@ -567,32 +567,26 @@ u32 Unk_17315e0_get(const Unk_17315e0* self) {
     return self->field_10;
 }
 
-void Unk_1733880(void*, u32, u32, void*, u32, u64, u64, u32);
+nn::pia::Unk_165e060 Unk_1733880(void*, u32, u32, const u64*, u16, u64, const u64*, u16);
 
 // 0x7101732ec0
-void Unk_1732ec0_call(void* self, u32 value, void* arg2, u32 arg3, u64 arg4, u64 arg5, u32 arg6) {
-    Unk_1733880(self, 0x14, value, arg2, arg3, arg4, arg5, arg6);
+nn::pia::Unk_165e060 Unk_1732ec0_call(void* self, u32 value, const u64* ids, u16 count, u64 id, const u64* others, u16 otherCount) {
+    return Unk_1733880(self, 0x14, value, ids, count, id, others, otherCount);
 }
-
-void Unk_1733880(void*, u32, u32, void*, u32, u64, u64, u32);
 
 // 0x7101733c70
-void Unk_1733c70_call(void* self, u32 value, void* arg2, u32 arg3, u64 arg4, u64 arg5, u32 arg6) {
-    Unk_1733880(self, 6, value, arg2, arg3, arg4, arg5, arg6);
+nn::pia::Unk_165e060 Unk_1733c70_call(void* self, u32 value, const u64* ids, u16 count, u64 id, const u64* others, u16 otherCount) {
+    return Unk_1733880(self, 6, value, ids, count, id, others, otherCount);
 }
-
-void Unk_1733880(void*, u32, u32, void*, u32, u64, u64, u32);
 
 // 0x7101733c90
-void Unk_1733c90_call(void* self, u32 value, void* arg2, u32 arg3, u64 arg4, u64 arg5, u32 arg6) {
-    Unk_1733880(self, 8, value, arg2, arg3, arg4, arg5, arg6);
+nn::pia::Unk_165e060 Unk_1733c90_call(void* self, u32 value, const u64* ids, u16 count, u64 id, const u64* others, u16 otherCount) {
+    return Unk_1733880(self, 8, value, ids, count, id, others, otherCount);
 }
 
-void Unk_1733880(void*, u32, u32, void*, u32, u64, u64, u32);
-
 // 0x7101733cb0
-void Unk_1733cb0_call(void* self, u32 value, void* arg2, u32 arg3, u64 arg4, u64 arg5, u32 arg6) {
-    Unk_1733880(self, 0xa, value, arg2, arg3, arg4, arg5, arg6);
+nn::pia::Unk_165e060 Unk_1733cb0_call(void* self, u32 value, const u64* ids, u16 count, u64 id, const u64* others, u16 otherCount) {
+    return Unk_1733880(self, 0xa, value, ids, count, id, others, otherCount);
 }
 
 struct Unk_1733d50_arg1 {
