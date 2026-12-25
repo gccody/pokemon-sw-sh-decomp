@@ -65,12 +65,17 @@ public:
     Unk_1655080* m_Context;
     u8 _60[0x90 - 0x60];
     u32 field_90;  // what kind of session is joined
-    u8 _94[0xf4 - 0x94];
+    u8 _94[0xa8 - 0x94];
+    u8 field_a8[0x30];  // the list of companions
+    u8 _d8[0xf0 - 0xd8];
+    u32 field_f0;
     bool field_f4;  // picks SendInvitationAsCompanion over SendAnswerToInvitation
     bool field_f5;  // picks StartCreateNextMesh over StartGetNextMeshHostStationLocation
 };
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, m_Context, 0x58);
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_90, 0x90);
+PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_f4, 0xf4);
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_f5, 0xf5);
 

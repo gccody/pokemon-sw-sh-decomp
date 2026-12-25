@@ -3,7 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
-#include <types.h>
 
 struct Unk_15d7280;
 struct Unk_15d7310;
@@ -213,7 +212,14 @@ void Unk_15bc5d0(const char*, const char*);
 void Unk_16336e0(void*, void*);
 void Unk_16337a0_read(nn::nex::ByteStream*, Unk_16337a0&);
 void Unk_15c8ce0_read(nn::nex::ByteStream*, bool&);
-void Unk_16388b0(void*, void*);
+namespace nn {
+namespace nex {
+class ConnectionData;
+template <class T>
+class qList;
+}
+}  // namespace nn
+void Unk_16388b0_read(nn::nex::ByteStream*, nn::nex::qList<nn::nex::ConnectionData>&);
 void Unk_15b9390(void*);
 extern u8 Unk_24549b8;
 bool Unk_1636380(void*, u32, u32, u32);
@@ -293,13 +299,13 @@ void Unk_1634950(void* a0, void* a1) {
     }
     void* p1 = p1_->field_90->field_8;
     if (p1 != nullptr) {
-        Unk_16388b0(self, p1);
+        Unk_16388b0_read(reinterpret_cast<nn::nex::ByteStream*>(self), *static_cast<nn::nex::qList<nn::nex::ConnectionData>*>(p1));
         return;
     }
     *reinterpret_cast<Unk_1634950_Local48**>(&l0) = &l0;
     l0.field_8 = &l0;
     l0.field_10 = 0;
-    Unk_16388b0(self, &l0);
+    Unk_16388b0_read(reinterpret_cast<nn::nex::ByteStream*>(self), *reinterpret_cast<nn::nex::qList<nn::nex::ConnectionData>*>(&l0));
     if (l0.field_10 == 0) {
         return;
     }
