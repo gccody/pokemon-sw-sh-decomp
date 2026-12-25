@@ -7,21 +7,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
-
-// Its base (vtable 0x71024a8668's group), as in src/unsorted/Unk_23f43c8.h,
-// with its constructor.
-class Unk_23f4318 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-
-    Unk_23f4318(void*);  // 0x7100e7c210
-    ~Unk_23f4318() override;
-    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
-};
-static_assert(sizeof(Unk_23f4318) == 0x60, "Unk_23f4318");
+#include "unsorted/Unk_23f43c8.h"
 
 // Six references, copied as one: each new one is added before the old one is
 // dropped.
@@ -63,6 +49,8 @@ static_assert(sizeof(Unk_2402180_Refs) == 0x30, "Unk_2402180_Refs");
 
 class Unk_2402180 : public Unk_23f4318 {
 public:
+    static const Unk_239a418_Type* Unk_GetType();  // 0x7100fa1210
+
     Unk_2402180(void* a1);
     ~Unk_2402180() override;
     // Out of line here: src/unsorted/types/Unk_fa24e0.cpp has it.
