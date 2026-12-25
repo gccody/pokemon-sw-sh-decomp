@@ -15,6 +15,7 @@
 // src/unsorted/Unk_24284d0_Make.h). What the callables run is lambdas of the
 // vf7s in the original; here they're functions, most of them in
 // src/unsorted/lifted and src/unsorted/leaf.
+#include "unsorted/Unk_24283e8.h"
 #include "unsorted/Unk_24284d0_Make.h"
 
 namespace {
@@ -437,6 +438,25 @@ void Unk_242a0a0::vf10() {
     } else {
         vf7(Unk_GetArg(this));
     }
+}
+
+// vtable 0x7102429a18 (its vf_type is in src/unsorted/types/Unk_127e050.cpp): what holds the first
+// of the objects.
+class Unk_2429a08 : public Unk_24283e8 {
+public:
+    ~Unk_2429a08() override;
+    const Unk_239a418_Type* vf_type() override;
+    void vf7() override;
+};
+
+// 0x710127dd90
+void Unk_2429a08::vf7() {
+    Unk_24283e8::vf7();
+    if (Unk_1269810())
+        Unk_Assign(field_3c0, Unk_Made<&Unk_127de10>(field_8).ref);
+    else
+        Unk_Assign(field_3c0, Unk_Made<&Unk_127df30>(field_8).ref);
+    static_cast<Unk_24284d0*>(field_3c0.m_ptr)->vf7(reinterpret_cast<u64>(this));
 }
 
 // The functions that make the classes, in the classes' order rather than
