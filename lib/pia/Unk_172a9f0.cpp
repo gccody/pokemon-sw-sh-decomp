@@ -41,6 +41,12 @@ struct Unk_172a9f0_Job {
     virtual void vf2();
     virtual void vf3();
 };
+class Unk_172a9f0_Observer : public nn::pia::common::Unk_1655760 {
+public:
+#define P(n) virtual void vf##n();
+    P(0) P(1) P(2) P(3) P(4) P(5) P(6) P(7) P(8) P(9) P(10) P(11) P(12) P(13) P(14) P(15) P(16) P(17) P(18) P(19) P(20)
+    virtual void vf21(u32 state, u64 id);
+};
 struct Unk_172a9f0_Event {
     explicit Unk_172a9f0_Event(u64 event) {
         field_0 = event;
@@ -55,6 +61,7 @@ struct Unk_172a9f0_Member {
 };
 struct Unk_172a9f0_Self {
     void Unk_Forget();
+    u32 Unk_State(u32 index) const { return field_180[index]; }
     void Unk_Erase(Unk_16580b0_node* i) {
         field_198.Unk_1658120(i);
         field_1b0.Unk_16580f0(&field_1b0.m_Root, reinterpret_cast<Unk_16580b0_node*>(reinterpret_cast<u8*>(i) + field_1b0.m_Offset));
@@ -69,7 +76,7 @@ struct Unk_172a9f0_Self {
 
     u8 _0[0x68];
     Unk_172a9f0_Job* field_68;
-    u8 _70[8];
+    Unk_172a9f0_Observer* field_70;
     Unk_2460028* field_78;
     u8 _80[0x20];
     void (*field_a0)(u32, u64, void*);
@@ -135,6 +142,33 @@ inline void Unk_172a9f0_Self::Unk_Forget() {
     Unk_Ids()->Unk_16c1530();
     Unk_1734e60(field_b8);
 }
+
+
+struct Unk_172d190_Station {
+    virtual void vf0(); virtual void vf1(); virtual void vf2();
+    virtual void vf3(const Unk_172a9f0_Event& event);
+    u8 _8[0x40];
+    u32 field_48;
+    u8 _4c[0x44];
+    bool field_90;
+};
+struct Unk_172d190_Node {
+    Unk_16580b0_node node;
+    Unk_172d190_Station* field_10;
+};
+struct Unk_174de50_Result {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9();
+    virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+    virtual void vf15(); virtual void vf16(); virtual void vf17(); virtual void vf18();
+    virtual void vf19(const Unk_172a9f0_Event& event);
+    u8 _8[0x10];
+    Unk_16580b0_node field_18;
+};
+struct Unk_174de50;
+Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
+Unk_165e060 Unk_16b00e0(void*, void*);
+static inline Unk_174de50_Result* Unk_Stations() { return Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8)); }
 
 // 0x710172a9f0
 void Unk_172a9f0(Unk_27fc0a8_type* a0, u32 keep) {
@@ -308,4 +342,42 @@ bool Unk_172cf50(void* a0, u8 index) {
 void Unk_172cfd0(void*, bool a1) {
     if (a1) Unk_174e1a0(Unk_27fc2d8, Unk_165e060Value<0>());
     else Unk_174e1a0(Unk_27fc2d8, Unk_165e060Value<0x4c11>());
+}
+
+// 0x710172d190
+Unk_165e060 Unk_172d190(void* a0, u32 state, u64 id) {
+    auto* self = static_cast<Unk_172a9f0_Self*>(a0);
+    switch (self->field_d8) {
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        return Unk_165e060Value<0x2c18>();
+    case 2:
+        return Unk_165e060Value<0x2c18>();
+    default:
+        break;
+    }
+    if (self->field_70 != nullptr && self->field_70->Unk_16559c0()) self->field_70->vf21(state, id);
+    if ((self->Unk_State(self->field_162 == 0) == state || self->Unk_State(self->field_162) == state) && (self->field_d4 != 0 || self->field_f0 == id)) {
+        bool found = false;
+        Unk_16580b0_node* root = &Unk_Stations()->field_18;
+        for (Unk_16580b0_node* i = root->next; i != root; i = i->next) {
+            auto* node = reinterpret_cast<Unk_172d190_Node*>(i);
+            u64 other;
+            Unk_165e060 result = Unk_16b00e0(node->field_10, &other);
+            if (result.m_Value == 0 && other == id) {
+                node->field_10->vf3(Unk_172a9f0_Event(0x800000000000));
+                found = true;
+                if (node->field_10->field_48 == 5) node->field_10->field_90 = true;
+                else node->field_10->field_48 = 6;
+            }
+        }
+        if (!found) {
+            Unk_Stations()->vf19(Unk_172a9f0_Event(0x800000000000));
+            return Unk_165e060Value<0x2c0a>();
+        }
+    }
+    return Unk_165e060Value<0>();
 }
