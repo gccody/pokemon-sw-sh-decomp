@@ -7,9 +7,13 @@
 // are emitted with its vtable. Member names are placeholders (vf<slot>,
 // lib/pia/README.md).
 // RTTI: N2nn3pia6common15StepSequenceJobE
+#include <nn/os.h>
 #include <types.h>
 
 struct Unk_165bb20_result;
+bool Unk_1655a20(void* job);        // whether it waits or runs its steps
+void Unk_1721d90(nn::os::Tick);     // sleeps
+extern s64 Unk_27fc088;             // the ticks in a second
 
 namespace nn {
 namespace pia {
@@ -22,6 +26,9 @@ public:
 
     virtual void vf2(bool arg);
     virtual void vf3() = 0;
+
+    u32 Unk_1655950();
+    bool Unk_1655a80();  // whether it's running
 
     u8 _8[0x28 - 0x8];
 };
@@ -39,6 +46,8 @@ public:
     void vf3() override;
     virtual void vf4();
     virtual void vf5();
+
+    void Unk_165bba0(u32 interval);  // waits until it has stopped
 
     class Step {
     public:
@@ -63,7 +72,9 @@ PKMN_SIZE_ASSERT(StepSequenceJob, 0x58);
 
 // 0x710165ba50
 // NON_MATCHING: scheduling. The original stores field_48 to field_54 after
-// both vptrs; here they fill the wait for the vtables' GOT loads.
+// both vptrs; here they fill the wait for the vtables' GOT loads. The original
+// moves nothing across field_48's store, here and in 0x710165bba0, as if the
+// member were volatile or atomic (another thread sets it).
 StepSequenceJob::StepSequenceJob()
     : m_Step(), field_48(false), field_4c(0), field_50(0), field_54(0) {}
 
@@ -74,6 +85,27 @@ StepSequenceJob::~StepSequenceJob() {}
 void StepSequenceJob::vf2(bool arg) {
     Unk_1655760::vf2(arg);
     field_48 = false;
+}
+
+// 0x710165bba0
+// NON_MATCHING: the original stores field_48 before it loads the vptr for vf2
+// (see the constructor).
+void StepSequenceJob::Unk_165bba0(u32 interval) {
+    if (!Unk_1655a20(this)) {
+        nn::os::Tick tick = {interval * Unk_27fc088 / 1000};
+        do {
+            if (!Unk_1655a80()) {
+                if (Unk_1655950() != 2) {
+                    return;
+                }
+                break;
+            }
+            Unk_1721d90(tick);
+        } while (!Unk_1655a20(this));
+    }
+    vf4();
+    field_48 = false;
+    vf2(false);
 }
 
 // 0x710165bc80; Step's D2 (0x710165bab0) and D0 (0x710165bc70) come with its

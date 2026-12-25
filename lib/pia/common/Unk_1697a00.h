@@ -159,14 +159,25 @@ public:
     virtual void vf7() = 0;
     virtual Unk_165e060 vf8(Unk_1655080* context, const void* arg) = 0;
     virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
+    virtual common::Unk_165bb20_result vf10() = 0;
+    virtual common::Unk_165bb20_result vf11() = 0;
+    virtual common::Unk_165bb20_result vf12() = 0;
+    virtual common::Unk_165bb20_result vf13() = 0;
 
     Unk_165e060 Unk_1687580();
-    Unk_165e060 Unk_1687630(Unk_1655080* context);
+    Unk_165e060 Unk_1687630(Unk_1655080* context);  // starts vf11
+    Unk_165e060 Unk_1687880(Unk_1655080* context);  // starts vf13
+    Unk_165e060 Unk_1687cf0(Unk_1655080* context);  // starts vf12
+
+    Unk_1655080* field_58;
+    u32 field_60;
+    bool field_64;
+    bool field_65;
+    u64 field_68;  // when it gives up
 };
+PKMN_OFFSET_ASSERT(LocalBackgroundProcessJob, field_58, 0x58);
+PKMN_OFFSET_ASSERT(LocalBackgroundProcessJob, field_64, 0x64);
+PKMN_OFFSET_ASSERT(LocalBackgroundProcessJob, field_68, 0x68);
 
 // local::LocalEventCheckBackgroundJob: the job a LocalEventJob runs (its
 // Unk_1688b10 stores the step "LocalEventCheckBackgroundJob::UpdateConnectionStatus").

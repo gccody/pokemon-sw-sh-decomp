@@ -91,6 +91,8 @@ public:
     virtual ~Unk_1652c70();
 
     Unk_1652c70& operator=(const Unk_1652c70& other);  // copies both fields
+    Unk_165e060 Unk_1652de0(u32* out) const;             // its IPv4 host
+    bool Unk_1652f60() const;                            // whether its host is set
     void Unk_1652fe0(Unk_23a2c98* out) const;            // writes itself as text
     u32 Unk_16532e0() const;                             // its serialized size
     Unk_165e060 Unk_1653370(u8* buffer, u32* size, u32 capacity) const;

@@ -967,20 +967,6 @@ u32 Unk_167b960_get(const Unk_167b960* self) {
     return self->field_10;
 }
 
-extern u8 Unk_27fb0a0 __attribute__((visibility("hidden")));
-
-// 0x710167bd20
-u8 Unk_167bd20_get() {
-    return Unk_27fb0a0;
-}
-
-extern u8 Unk_27fb0a1 __attribute__((visibility("hidden")));
-
-// 0x710167bde0
-u8 Unk_167bde0_get() {
-    return Unk_27fb0a1;
-}
-
 struct Unk_27fb0a8_Data {
     u32 field_0;
     u32 field_4;
