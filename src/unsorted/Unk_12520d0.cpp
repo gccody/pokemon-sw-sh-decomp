@@ -1,6 +1,6 @@
 // Scope: common
-// Three callables' functions of one class: each clears what the object shows
-// and gives it three new callables, the last its own. The object's own
+// Five callables' functions of one class: each clears what the object shows
+// and gives it three new callables, the last one or two its own. The object's own
 // functions are in src/unsorted/lifted/Unk_124ea20.cpp and its neighbours.
 // Placeholder names: rename once the class is known.
 #include <string.h>
@@ -23,6 +23,15 @@ struct Unk_1252920;
 struct Unk_1252920_arg1;
 struct Unk_1252930;
 struct Unk_1252930_arg1;
+struct Unk_1250410;
+struct Unk_1252030;
+struct Unk_1252030_arg1;
+struct Unk_1252040;
+struct Unk_1252040_arg1;
+struct Unk_1252090;
+struct Unk_1252090_arg1;
+struct Unk_12520a0;
+struct Unk_12520a0_arg1;
 struct Unk_1251600;
 struct Unk_1251620;
 struct Unk_12515d0_Bound;
@@ -36,6 +45,8 @@ void Unk_e807f0_call(Unk_e807f0* view, bool arg1);
 void Unk_7a3810_call(const Unk_7a3810* view, bool arg1);
 void Unk_124f0c0(void* self);
 void Unk_124fa30(void* self);
+void Unk_1250300(void* self);
+void Unk_1250410_call(Unk_1250410* capture);
 void Unk_12515d0_call(Unk_12515d0_Bound* bound);
 void Unk_12515f0_update();
 void Unk_1251600_set(const Unk_1251600* src, Unk_1251600* dst);
@@ -45,6 +56,14 @@ void Unk_1253190(void* storage);
 void Unk_1253200_update();
 void Unk_1253210_set(const Unk_1253210* src, Unk_1253210_arg1* dst);
 void Unk_1253220_set(const Unk_1253220* src, Unk_1253220_arg1* dst);
+void Unk_1251f30(void* storage);
+void Unk_1252020_update();
+void Unk_1252030_set(const Unk_1252030* src, Unk_1252030_arg1* dst);
+void Unk_1252040_set(const Unk_1252040* src, Unk_1252040_arg1* dst);
+void Unk_1252050(void* storage);
+void Unk_1252080_update();
+void Unk_1252090_set(const Unk_1252090* src, Unk_1252090_arg1* dst);
+void Unk_12520a0_set(const Unk_12520a0* src, Unk_12520a0_arg1* dst);
 void Unk_12522a0(void* storage);
 void Unk_12522d0_update();
 void Unk_12522e0_set(const Unk_12522e0* src, Unk_12522e0_arg1* dst);
@@ -120,15 +139,8 @@ struct Unk_12520d0_Bound {
 };
 PKMN_SIZE_ASSERT(Unk_12520d0_Bound, 0x18);
 
-// What the three share; the function that the second is bound to and
-// the last callable are each one's own.
-template <class Call, class Manager, class Copy, class Move>
-static void Unk_12520d0_Start(Unk_12520d0_Self* self,
-                              void (*function)(void*),
-                              Call* call,
-                              Manager* manager,
-                              Copy* copy,
-                              Move* move) {
+// What all of them share: the last two callables are each one's own.
+static inline void Unk_12520d0_Clear(Unk_12520d0_Self* self) {
     // two names' hashes; the others are empty names
     u64 names[7] = {0xa881990bfc200dea, 0xa881980bfc200c37, 0xcbf29ce484222645, 0xcbf29ce484222645,
                     0xcbf29ce484222645, 0xcbf29ce484222645, 0xcbf29ce484222645};
@@ -141,9 +153,42 @@ static void Unk_12520d0_Start(Unk_12520d0_Self* self,
     self->field_d0.Unk_Set(self, &Unk_1253190, &Unk_1253200_update, &Unk_1253210_set,
                            &Unk_1253220_set);
     self->field_570 = 7;
+}
+
+// What the last three share; the function that the second is bound to and
+// the last callable are each one's own.
+template <class Call, class Manager, class Copy, class Move>
+static void Unk_12520d0_Start(Unk_12520d0_Self* self,
+                              void (*function)(void*),
+                              Call* call,
+                              Manager* manager,
+                              Copy* copy,
+                              Move* move) {
+    Unk_12520d0_Clear(self);
     self->field_350.Unk_Set(Unk_12520d0_Bound{self, function, 0}, &Unk_12515d0_call,
                             &Unk_12515f0_update, &Unk_1251600_set, &Unk_1251620_set);
     self->field_3d0.Unk_Set(self, call, manager, copy, move);
+}
+
+// 0x7101251ac0
+void Unk_1251ac0(void* storage) {
+    Unk_12520d0_Self* self = *static_cast<Unk_12520d0_Self**>(storage);
+    Unk_12520d0_Clear(self);
+    self->field_350.Unk_Set(Unk_12520d0_Bound{self, &Unk_1250300, 0}, &Unk_12515d0_call,
+                            &Unk_12515f0_update, &Unk_1251600_set, &Unk_1251620_set);
+    self->field_3d0.Unk_Set(
+        Unk_12520d0_Bound{self, reinterpret_cast<void (*)(void*)>(&Unk_1250410_call), 0},
+        &Unk_12515d0_call, &Unk_12515f0_update, &Unk_1251600_set, &Unk_1251620_set);
+}
+
+// 0x7101251d70
+void Unk_1251d70(void* storage) {
+    Unk_12520d0_Self* self = *static_cast<Unk_12520d0_Self**>(storage);
+    Unk_12520d0_Clear(self);
+    self->field_350.Unk_Set(self, &Unk_1251f30, &Unk_1252020_update, &Unk_1252030_set,
+                            &Unk_1252040_set);
+    self->field_3d0.Unk_Set(self, &Unk_1252050, &Unk_1252080_update, &Unk_1252090_set,
+                            &Unk_12520a0_set);
 }
 
 // 0x71012520d0

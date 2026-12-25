@@ -1,5 +1,5 @@
 // Scope: common
-// Two pokebox views give a node of their panes, found by its name's hash, the
+// Four pokebox views give a node of their panes, found by its name's hash, the
 // callable that runs when it's chosen: a member function on the view.
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_24450e8.h"
@@ -69,6 +69,81 @@ void Unk_152fdd0_call(Unk_152fdd0_Bound*, const u32*);
 void Unk_152fdf0_update();
 void Unk_152fe00_set(const Unk_152fe00*, Unk_152fe00*);
 void Unk_152fe20_set(const Unk_152fe20*, Unk_152fe20*);
+
+struct Unk_f4ac50;
+struct Unk_f4bbc0_Bound;
+struct Unk_f4bbf0;
+struct Unk_f4bc10;
+struct Unk_f4c140;
+struct Unk_f4cf80_Bound;
+struct Unk_f4cfb0;
+struct Unk_f4cfd0;
+void Unk_f4ac50_setMode(Unk_f4ac50*, s32);
+void Unk_f4bbc0_call(Unk_f4bbc0_Bound*, const u32*);
+void Unk_f4bbe0_update();
+void Unk_f4bbf0_set(const Unk_f4bbf0*, Unk_f4bbf0*);
+void Unk_f4bc10_set(const Unk_f4bc10*, Unk_f4bc10*);
+void Unk_f4c140_set(Unk_f4c140*, u32);
+void Unk_f4cf80_call(Unk_f4cf80_Bound*, const u32*);
+void Unk_f4cfa0_update();
+void Unk_f4cfb0_set(const Unk_f4cfb0*, Unk_f4cfb0*);
+void Unk_f4cfd0_set(const Unk_f4cfd0*, Unk_f4cfd0*);
+void Unk_f4ac90(void*);
+void Unk_f4ae60(void*, void*);
+void Unk_f4c180(void*);
+void Unk_f4c3d0(void*, void*);
+
+// What two of the views show first.
+struct Unk_f4ae60_Page {
+    u64 field_0 = 0;
+    u64 field_8 = 0;
+    bool field_10 = false;
+    u32 field_14;
+    bool field_18 = false;
+    u64 field_20 = 0;
+};
+struct Unk_f4c3d0_Page {
+    u32 field_0 = 0;
+    u32 field_4 = 0;
+    u64 field_8 = 0;
+    u64 field_10 = 0;
+    u64 field_18 = 0;
+    bool field_20 = false;
+    bool field_21 = false;
+    bool field_22 = false;
+};
+
+// 0x7100f4aab0
+void Unk_f4aab0(void* a0) {
+    Unk_a953d0_View* self = static_cast<Unk_a953d0_View*>(a0);
+    {
+        Unk_a953d0_Node* node = self->Unk_Node<Unk_152bde0_Find>(0x18cd1891cbc1757a);
+        Unk_add740_Callable& slot = node->field_160;
+        Unk_add740_Callable::Dispose old = slot.field_0.field_8;
+        Unk_add740_Callable callback(self, &Unk_f4ac50_setMode, &Unk_f4bbc0_call,
+                                     &Unk_f4bbe0_update, &Unk_f4bbf0_set, &Unk_f4bc10_set);
+        slot.Assign(old, callback);
+    }
+    Unk_f4ac90(self);
+    Unk_f4ae60_Page page;
+    Unk_f4ae60(self, &page);
+}
+
+// 0x7100f4bfa0
+void Unk_f4bfa0(void* a0) {
+    Unk_a953d0_View* self = static_cast<Unk_a953d0_View*>(a0);
+    {
+        Unk_a953d0_Node* node = self->Unk_Node<Unk_152bde0_Find>(0x18cd1891cbc1757a);
+        Unk_add740_Callable& slot = node->field_160;
+        Unk_add740_Callable::Dispose old = slot.field_0.field_8;
+        Unk_add740_Callable callback(self, &Unk_f4c140_set, &Unk_f4cf80_call, &Unk_f4cfa0_update,
+                                     &Unk_f4cfb0_set, &Unk_f4cfd0_set);
+        slot.Assign(old, callback);
+    }
+    Unk_f4c180(self);
+    Unk_f4c3d0_Page page;
+    Unk_f4c3d0(self, &page);
+}
 
 // 0x7100a953d0
 void Unk_a953d0(void* a0) {
