@@ -106,7 +106,7 @@ extern Unk_23a3db8* Unk_27790f0;
 extern Unk_6c2450_Id Unk_27790e8;
 
 // The checksum of the data after it.
-u16 Unk_65c700(u64 data, u64 size);
+u16 Unk_65c700(const void* data, s64 size);
 
 void Unk_6c1ce0(const Unk_6c2450_Id& id, Unk_6c2450_Context* context);
 Unk_6c2450_Flags Unk_6c1f00_call();
@@ -114,7 +114,7 @@ void Unk_6c1f40(void* flags, void* context);
 
 template <class Base>
 static inline u16 Unk_10fb420_Checksum(Base& packet, u64 size) {
-    return Unk_65c700(reinterpret_cast<u64>(packet.vf2() + 2), size - 2);
+    return Unk_65c700(packet.vf2() + 2, size - 2);
 }
 
 static inline bool Unk_10fb420_Copy(u8* payload, u64 room, const void* data, u64 size) {

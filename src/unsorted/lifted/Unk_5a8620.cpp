@@ -115,7 +115,7 @@ f32 Unk_5a0870(const Unk_5a0610_Object*);
 u32 Unk_5a07a0_getField0(const Unk_5a07a0*);
 bool Unk_5a08f0_getField18(const Unk_5a08f0*);
 f32 Unk_5a0810_getField14(const Unk_5a0810*);
-void Unk_5a2280(void*, void*, void*, f32);
+void Unk_5a2280(void*, void*, const void*, f32);
 
 // 0x71005a8620
 void Unk_5a8620(void* a0, f32 a1, void* a2, void* a3) {
@@ -146,8 +146,8 @@ void Unk_5a8620(void* a0, f32 a1, void* a2, void* a3) {
     const void* p1 = p0->field_4()->Get(self->field_a);
     u64 l0;
     l0 = 0;
-    Unk_5a2280(self->field_40, &l0, const_cast<void*>(p1), v1);
-    Unk_5a2280(self->field_10, &l0, const_cast<void*>(p1), v2);
+    Unk_5a2280(self->field_40, &l0, p1, v1);
+    Unk_5a2280(self->field_10, &l0, p1, v2);
 }
 
 // 0x71005c5b60

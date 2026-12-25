@@ -10,7 +10,7 @@ struct Unk_6c2920 {
 };
 extern Unk_6c2920 Unk_27790f0;
 extern Unk_6c2450_Id Unk_27790e8;
-u16 Unk_65c700(u64, u64);
+u16 Unk_65c700(const void*, s64);
 struct Unk_6c2090_Header {
     u16 field_0;
     u8 field_2;
@@ -34,7 +34,7 @@ bool Unk_6c2090(const Unk_23a3d58_Base* self) {
         return false;
     }
     if (Unk_6c2090_Sum(reinterpret_cast<const Unk_6c2090_Header*>(self->vf2())) !=
-        Unk_65c700(reinterpret_cast<u64>(self->vf2()) + 2, 0x166)) {
+        Unk_65c700(reinterpret_cast<const void*>(reinterpret_cast<u64>(self->vf2()) + 2), 0x166)) {
         return false;
     }
     if (Unk_6c2090_Same(Unk_27790e8,

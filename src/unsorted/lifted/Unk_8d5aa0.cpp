@@ -95,7 +95,7 @@ struct Unk_8e0250_Self {
 PKMN_OFFSET_ASSERT(Unk_8e0250_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_8e0250_Self, field_188, 0x188);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-u16 Unk_65c7c0(void*, u64);
+u16 Unk_65c7c0(const void*, s64);
 
 // 0x71008d5aa0
 Unk_239a418_Type* Unk_8d5aa0(void* a0) {

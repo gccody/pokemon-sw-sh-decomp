@@ -73,3 +73,9 @@ bool Unk_623bc0(void* a0) {
     return !Unk_IsSet(self, self->field_4b0, 0x958c7285be9e0f19) &&
            !Unk_IsSet(self, self->field_4ac, 0xcd49b0ecb1873739);
 }
+
+// 0x7100624b70
+bool Unk_624b70(void* a0) {
+    Unk_623bc0_Self* self = static_cast<Unk_623bc0_Self*>(a0);
+    return Unk_IsSet(self, self->field_4ac, 0xcd49b0ecb1873739);
+}

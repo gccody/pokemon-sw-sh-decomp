@@ -45,11 +45,11 @@ struct Unk_104a300 {
 PKMN_OFFSET_ASSERT(Unk_104a300, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_104a300, field_10, 0x10);
 
-void Unk_65c700(u64, u64);
+u16 Unk_65c700(const void*, s64);
 
 // 0x710104a300
 void Unk_104a300_call(const Unk_104a300* self) {
-    Unk_65c700(self->field_8, self->field_10 - self->field_8);
+    Unk_65c700(reinterpret_cast<const void*>(self->field_8), self->field_10 - self->field_8);
 }
 
 struct Unk_27e37a4_Data {
