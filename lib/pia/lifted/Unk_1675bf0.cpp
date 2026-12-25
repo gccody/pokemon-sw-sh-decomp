@@ -434,7 +434,9 @@ void Unk_1655290(Unk_1655080*);
 Unk_16767e0_S0 Unk_165b040(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_1733d50_set(Unk_1733d50*, const Unk_1733d50_arg1*);
-void Unk_1733e60(void*);
+struct Unk_245fef0 {
+    void vf0();
+};
 
 // 0x7101675bf0
 nn::pia::Unk_165e060 Unk_1675bf0(void* a0, void* a1, u32 a2) {
@@ -594,7 +596,7 @@ void Unk_167ad20(void* a0, void* a1) {
 // 0x710167b020
 void Unk_167b020(void* a0) {
     Unk_167b020_Self* self = static_cast<Unk_167b020_Self*>(a0);
-    Unk_1733e60(self);
+    reinterpret_cast<Unk_245fef0*>(self)->vf0();
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x34) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x3c) = 0;
     self->field_44 = 0;

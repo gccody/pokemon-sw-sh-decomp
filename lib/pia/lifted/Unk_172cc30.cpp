@@ -157,14 +157,6 @@ PKMN_OFFSET_ASSERT(Unk_245fe08, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_245fe08, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_245fe08, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_245fe08, field_58, 0x58);
-struct Unk_245fef0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    Unk_245fef0();
-    u32 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_245fef0, field_8, 0x8);
 struct Unk_245ff28 : nn::pia::common::StepSequenceJob {
     ~Unk_245ff28();
     Unk_245ff28();
@@ -571,11 +563,6 @@ Unk_245fe08::Unk_245fe08() : Unk_2460778() {
     field_50 = 0;
     field_58 = 0;
     field_30 = 0;
-}
-
-// 0x7101733e20
-Unk_245fef0::Unk_245fef0() {
-    field_8 = 0;
 }
 
 // 0x7101733e90
