@@ -163,8 +163,8 @@ void Unk_309250(Unk_305720_Obj* self, void* a1, int a2);
 void Unk_309390(Unk_305720_Obj* self, void* a1);
 void Unk_309480(Unk_305720_Obj* self, void* a1, bool a2);
 void Unk_316000();
-s64 Unk_30cae0(Unk_305720_Ctx* self, u32 id, bool* found, u32* a3, u64* a4);
-u32 Unk_30cdd0(Unk_305720_Ctx* self, Unk_305720_Entry* entry, u32 a2, u64 a3);
+s64 Unk_30cae0(void* self, u32 id, void* found, void* a3, void* a4);
+u32 Unk_30cdd0(void* self, u64 entry, u32 a2, u64 a3);
 void Unk_330840(u32 id, u32 a1, u32 a2, u32 a3);
 void Unk_3e1c80(Unk_3e1c80_T* self, void* a1, bool a2);
 void Unk_30bc20(Unk_305720_Ctx* self, Unk_305720_Obj* obj, void* a2, void* a3, bool a4);
@@ -223,6 +223,46 @@ static inline void Unk_305720_Purge() {
 using Unk_305720_Iterator = Unk_List2<Unk_305720_Entry>::Iterator;
 using Unk_305720_IteratorEx = Unk_List2<Unk_305720_Entry>::IteratorEx;
 
+void Unk_306fb0(u32 id, Unk_305720_Iterator& it);
+
+// 0x7100306dc0
+// NON_MATCHING: the two moves that set `best` and `bestTime` in the loop come
+// in the other order.
+void Unk_306dc0(u64, u64 a1) {
+    u64 b;
+    u32 a;
+    bool found;
+
+    Unk_305720_IteratorEx it = Unk_24bb9d0.BeginEx();
+    while (it.item != nullptr && reinterpret_cast<u64>(&it.item->item) != a1)
+        ++it;
+    if (it.item->item.field_8_0) {
+        it.item->item.field_8_1 = false;
+        Unk_305720_Purge();
+        return;
+    }
+    u32 id = it.item->item.field_0;
+    s64 bestTime = 0;
+    Unk_305720_Obj* best = nullptr;
+    u32 bestA;
+    u64 bestB;
+    for (Unk_305720_Obj* o = Unk_24bb990.field_8; o != nullptr; o = o->next) {
+        if (o->field_5a_0 && !o->field_5a_4) {
+            found = false;
+            s64 time = Unk_30cae0(o->field_60, id, &found, &a, &b);
+            if (found && (best == nullptr || time < bestTime)) {
+                best = o;
+                bestTime = time;
+                bestB = b;
+                bestA = a;
+            }
+        }
+    }
+    if (bestTime > Unk_2382e78 && Unk_30cdd0(best->field_60, a1, bestA, bestB) == 1)
+        return;
+    Unk_306fb0(id, it);
+}
+
 // 0x7100306fb0
 void Unk_306fb0(u32 id, Unk_305720_Iterator& it) {
     Unk_330840(id, it.item->item.field_4, 0, 1);
@@ -238,6 +278,32 @@ void Unk_306fb0(u32 id, Unk_305720_Iterator& it) {
 
 struct Unk_31b540;
 void Unk_31b540_call(Unk_31b540* self);
+
+// 0x7100305830
+void Unk_305830() {
+    if (Unk_24bb9fc) {
+        for (Unk_305720_Obj* o = Unk_24bb990.field_8; o != nullptr; o = o->next) {
+            Unk_305720_Ctx* ctx = o->field_60;
+            ctx->field_50 = false;
+            ctx->field_51 = Unk_24bb9fd;
+        }
+        Unk_24bb9fc = false;
+        Unk_24bb9fd = false;
+    }
+    // The second walk goes over another pointer type than the first.
+    void* next = Unk_24bb990.field_8;
+    while (next != nullptr) {
+        Unk_305720_Obj* o = static_cast<Unk_305720_Obj*>(next);
+        next = o->next;
+        Unk_305720_Ctx* ctx = o->field_60;
+        if (o->field_22_5) {
+            u8 data[0x28];
+            if (o->vf28(data) == 1)
+                Unk_31b7b0(&Unk_24bb9a0, ctx->field_2c, data);
+        }
+        Unk_30be30(ctx, Unk_2382e78);
+    }
+}
 
 // 0x7100305920
 void Unk_305920() {
