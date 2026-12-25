@@ -51,9 +51,9 @@ struct Unk_AllocArray : A {
         T* items = static_cast<T*>(this->Alloc(sizeof(T) * reserved));
         if (items == nullptr)
             return false;
-        u32 length = Length();
+        size_t length = Length();
         if (field_0 != nullptr && field_0 != items) {
-            for (u32 i = 0; i < length; i++) {
+            for (size_t i = 0; i < length; i++) {
                 new (items + i, Unk_Placement()) T;
                 items[i] = field_0[i];
             }

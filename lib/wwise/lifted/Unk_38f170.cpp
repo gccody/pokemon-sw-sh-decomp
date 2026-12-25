@@ -88,7 +88,9 @@ namespace nn { namespace os { void ClearEvent(nn::os::EventType*); }}
 namespace nn { namespace os { void SignalEvent(nn::os::EventType*); }}
 Unk_391ac0_Self_e0* Unk_3045e0(s32, u64);
 void Unk_394c80(Unk_23829f8*);
-void* Unk_385c60(void*);
+struct Unk_35b0d0_Owner;
+struct Unk_2382b58;
+Unk_2382b58* Unk_385c60(Unk_35b0d0_Owner*);
 u32 Unk_395ed0(void*, void*);
 Unk_391c10_Result* Unk_391c10(void*, u64);
 extern u32 Unk_237e820;
@@ -188,7 +190,7 @@ Unk_391ac0_Self_e0* Unk_391ac0(void* a0, void* a1) {
             return nullptr;
         }
         Unk_394c80(reinterpret_cast<Unk_23829f8*>(r0));
-        r1 = Unk_385c60(a1);
+        r1 = Unk_385c60(reinterpret_cast<Unk_35b0d0_Owner*>(a1));
         if (r1 != nullptr && Unk_395ed0(r1, self) == 1) {
             r2 = Unk_391c10(p0, reinterpret_cast<u64>(a1));
             p3 = r2;

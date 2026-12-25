@@ -76,7 +76,9 @@ struct Unk_398980_S1 {
 PKMN_OFFSET_ASSERT(Unk_398980_S1, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_398980_S1, field_40, 0x40);
 Unk_398280_Result* Unk_398280(void*);
-void Unk_35b0d0(void*);
+struct Unk_35b0d0_Owner;
+struct Unk_237e7d0;
+Unk_237e7d0* Unk_35b0d0(Unk_35b0d0_Owner*);
 void Unk_35a8f0(Unk_2385828*, const Unk_35a8f0_Item*, const u32&);
 Unk_3e9e60_Result* Unk_3e9e60(void*);
 void Unk_3983c0(void*, void*);
@@ -121,7 +123,7 @@ void Unk_398880(void* a0, void* a1, void* a2, u32 a3) {
                         p2 = p1->field_0;
                         p1 = p2;
                     }
-                    Unk_35b0d0(p1->field_10);
+                    Unk_35b0d0(reinterpret_cast<Unk_35b0d0_Owner*>(p1->field_10));
                     if (v0 + 1 >= a3) {
                         break;
                     }
@@ -191,7 +193,7 @@ void Unk_398980(void* a0, u64 a1, u64 a2, f32 a3) {
             p7 = nullptr;
         }
         if (p7 != nullptr) {
-            Unk_35b0d0(p7->field_10);
+            Unk_35b0d0(reinterpret_cast<Unk_35b0d0_Owner*>(p7->field_10));
         }
         Unk_35a190(reinterpret_cast<Unk_2385828*>(r0), a2, a3);
     } else {

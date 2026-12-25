@@ -238,8 +238,8 @@ Unk_358840_Item* Unk_358840_Self::Set(Unk_358840_Key key) {
 }
 
 // 0x710035aef0
-// NON_MATCHING: the original reads *b again before it stores *a, and loads this array's items before
-// the other's.
+// NON_MATCHING: the original reads *b once more before it stores *a, and loads this array's items
+// before the other's.
 void Unk_358840_Ids::Unk_35aef0(const Unk_358840_Ids& other) {
     u32 count = Length() + other.Length();
     u32 common = 0;
@@ -267,24 +267,20 @@ void Unk_358840_Ids::Unk_35aef0(const Unk_358840_Ids& other) {
     u64* out = merged.field_0;
     const u64* b = other.field_0;
     const u64* a = field_0;
-    for (;; ++out) {
-        if (b != other.field_0 + other.Length()) {
-            if (a != field_0 + Length() ) {
- if (*b < *a) {
-                *out = *b;
-                ++b;
-            } else {
-                if (!(*a < *b))
-                    ++b;
-                *out = *a;
-                ++a;
-            }
-            } else { *out = *b; ++b; }
-        } else if (a != field_0 + Length()) {
-            *out = *a++;
+    while (b != other.field_0 + other.Length() || a != field_0 + Length()) {
+        if (b == other.field_0 + other.Length()) {
+            *out = *a;
+            ++a;
+        } else if (a == field_0 + Length() || *b < *a) {
+            *out = *b;
+            ++b;
         } else {
-            break;
+            *out = *a;
+            if (!(*a < *b))
+                ++b;
+            ++a;
         }
+        ++out;
     }
     Transfer(merged);
 }
@@ -413,14 +409,16 @@ struct Unk_35b0d0_Object {
     }
 };
 Unk_35b0d0_Object* Unk_397bc0(void* registry, u64 id);
-void Unk_35b0d0(void* object);
+struct Unk_35b0d0_Owner;
+struct Unk_237e7d0;
+Unk_237e7d0* Unk_35b0d0(Unk_35b0d0_Owner* object);
 extern void* Unk_24bbbd8;
 
 inline void Unk_2385828::Notify() {
     for (u64* id = field_a0.field_0; id != field_a0.field_0 + field_a0.Length(); ++id) {
         Unk_35b0d0_Object* object = Unk_397bc0(Unk_24bbbd8, *id);
         if (object != nullptr) {
-            Unk_35b0d0(object);
+            Unk_35b0d0(reinterpret_cast<Unk_35b0d0_Owner*>(object));
             object->Release();
         }
     }

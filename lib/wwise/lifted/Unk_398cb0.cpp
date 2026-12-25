@@ -69,7 +69,9 @@ PKMN_OFFSET_ASSERT(Unk_3a4610_Self_8, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_3a4610_Self_8, field_1c, 0x1c);
 void* Unk_3e9e60(void*);
 u32 Unk_396d50(Unk_396b60_T*, u64, const Unk_396ba0_Pair*, u32);
-void Unk_35b0d0(void*);
+struct Unk_35b0d0_Owner;
+struct Unk_237e7d0;
+Unk_237e7d0* Unk_35b0d0(Unk_35b0d0_Owner*);
 void Unk_39b740(void*, u64, u32);
 void Unk_3047c0(s32, void*);
 extern void* Unk_24bbbf8;
@@ -112,7 +114,7 @@ u32 Unk_398cb0(void* a0, u64 a1, u64 a2, void* a3, u32 a4) {
         Unk_398cb0_S1* p6 = p5->field_0;
         p5 = p6;
     }
-    Unk_35b0d0(p5->field_10);
+    Unk_35b0d0(reinterpret_cast<Unk_35b0d0_Owner*>(p5->field_10));
     void* r1 = Unk_3e9e60(p3);
     if (r1 == nullptr) {
         return 2;
@@ -142,7 +144,7 @@ u32 Unk_398d80(void* a0, void* a1, u64 a2, void* a3, u32 a4) {
             Unk_398d80_S0* p2 = p1->field_0;
             p1 = p2;
         }
-        Unk_35b0d0(p1->field_10);
+        Unk_35b0d0(reinterpret_cast<Unk_35b0d0_Owner*>(p1->field_10));
     }
     void* r1 = Unk_3e9e60(a1);
     if (r1 == nullptr) {
