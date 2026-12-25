@@ -81,7 +81,7 @@ void Unk_17cd230(Unk_17cd230_Calculator, Unk_17cd230_Vec3* out, const Unk_17cd23
     if (table->looped) {
         f32 length = static_cast<f32>(table->length);
         f32 rate = static_cast<f32>(table->randomRate);
-        at = fmodf(particles->random[index].x * rate * length + time, length) / static_cast<f32>(table->length);
+        at = fmodf(particles->state.random[index].x * rate * length + time, length) / static_cast<f32>(table->length);
     } else {
         at = time / static_cast<f32>(particles->settings->life);
     }
