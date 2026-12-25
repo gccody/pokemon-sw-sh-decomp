@@ -139,7 +139,8 @@ struct Unk_33f630_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_33f630_Arg1, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_33f630_Arg1, field_40, 0x40);
 Unk_33e810_Result* Unk_33e810(Unk_35f4e0_Item*);
-void Unk_352440(u64);
+struct Unk_NodeArg19;
+void Unk_352440(Unk_NodeArg19*);
 extern u64 Unk_24bbc28;
 
 // 0x710033f630
@@ -208,7 +209,7 @@ u32 Unk_33f630(void* a0, void* a1) {
         l1.field_3c = v13 | static_cast<u8>(self->field_55 << 1);
         l1.field_0 = 4;
         l1.field_30 = self->field_38;
-        Unk_352440(reinterpret_cast<u64>(&l1));
+        Unk_352440(reinterpret_cast<Unk_NodeArg19*>(&l1));
         break;
     }
     }
