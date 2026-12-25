@@ -57,7 +57,7 @@ struct Unk_23a8358 {
 };
 u32 Unk_7a21c0(void*);
 u32 Unk_762930_call(const Unk_762930*);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 
 // 0x71007ae6e0
 void Unk_7ae6e0(void* a0) {

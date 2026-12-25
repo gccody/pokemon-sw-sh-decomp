@@ -212,7 +212,8 @@ void Unk_ef7d00_update() __attribute__((visibility("hidden")));
 void Unk_ef7d10_set(const Unk_ef7d10*, Unk_ef7d10*) __attribute__((visibility("hidden")));
 void Unk_ef7d20_set(const Unk_ef7d20*, Unk_ef7d20*) __attribute__((visibility("hidden")));
 bool Unk_eef950(const Unk_eef950_Set*, s32);
-u64 Unk_ef04d0(u32, void*);
+struct Unk_ef04d0_Names;
+u64 Unk_ef04d0(u32, const Unk_ef04d0_Names*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100ef61c0
@@ -288,10 +289,11 @@ void Unk_ef61c0(void* a0, u32 a1) {
         if (r2) {
             Unk_c338b0(self->field_5d0->field_1f8, l2, l4.field_10);
             if (Unk_eef950(static_cast<const Unk_eef950_Set*>(self->field_5d0->field_60), 1)) {
-                self->field_690 = Unk_ef04d0(1, &l4) == 0xd009f2ab0d98b2d7;
+                self->field_690 = Unk_ef04d0(1, reinterpret_cast<const Unk_ef04d0_Names*>(&l4)) ==
+                                  0xd009f2ab0d98b2d7;
             }
             if (self->field_5d0->field_1f8->field_58 == 1 && l0 == 0) {
-                u64 r3 = Unk_ef04d0(1, &l4);
+                u64 r3 = Unk_ef04d0(1, reinterpret_cast<const Unk_ef04d0_Names*>(&l4));
                 reinterpret_cast<Unk_ItemsAt<u64, 0x660>*>(self)->Unk_At(
                     Unk_eefa60(1, self->field_5d0->field_1f8->field_58)) = r3;
             }

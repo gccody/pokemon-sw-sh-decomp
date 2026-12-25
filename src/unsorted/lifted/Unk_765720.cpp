@@ -26,7 +26,7 @@ void Unk_778eb0(void*, u32);
 void Unk_763a60(void*, bool);
 bool Unk_774b90(void*);
 bool Unk_774cd0(void*);
-u32 Unk_780620(u32, u32, u8);
+u32 Unk_780620(u32, u16, u8);
 void Unk_77b6e0(void*, bool);
 void Unk_77b830(void*, bool);
 void Unk_77b980(void*, bool);

@@ -74,7 +74,8 @@ PKMN_OFFSET_ASSERT(Unk_239a418_Type, field_0, 0x0);
 struct Unk_23f8f98 {
     static Unk_239a418_Type* Unk_GetType();
 };
-u64 Unk_ef04d0(u32, void*);
+struct Unk_ef04d0_Names;
+u64 Unk_ef04d0(u32, const Unk_ef04d0_Names*);
 u8 Unk_eefa60(s32, u8);
 u8 Unk_eefa10(s32, u8);
 u32 Unk_eefba0(u8, s32, u8);
@@ -94,7 +95,7 @@ bool Unk_ef7d30(void* a0, void* a1) {
         return false;
     }
     Unk_ef7d30_Self_8* p2 = self->field_8;
-    u64 r0 = Unk_ef04d0(3, p0);
+    u64 r0 = Unk_ef04d0(3, reinterpret_cast<const Unk_ef04d0_Names*>(p0));
     Unk_ef7d30_Self_8_5d0* p3 = p2->field_5d0;
     Unk_ef7d30_Self_8_5d0_1f8* p4 = p3->field_1f8;
     u8 v2 = p4->field_58;
@@ -102,7 +103,7 @@ bool Unk_ef7d30(void* a0, void* a1) {
     if (r0 != v3) {
         return false;
     }
-    u64 r1 = Unk_ef04d0(4, p0);
+    u64 r1 = Unk_ef04d0(4, reinterpret_cast<const Unk_ef04d0_Names*>(p0));
     Unk_ef7d30_Self_8_5d0* p5 = p2->field_5d0;
     Unk_ef7d30_Self_8_5d0_1f8* p6 = p5->field_1f8;
     u8 v4 = p6->field_58;

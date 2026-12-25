@@ -28,7 +28,7 @@ void Unk_1379600(u32 species, u32* value, u32* form);
 u32 Unk_7c2b60(void* language);
 u32 Unk_7c2af0(u8 language, bool);
 u8 Unk_7c2280();
-void Unk_76bc60(u32 species, u32 form);
+void Unk_76bc60(u32 species, u16 form);
 void Unk_12fa420(void* str, u32 size, u32 species, u16 form, u32 kind);
 struct Unk_67bdc0;
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);

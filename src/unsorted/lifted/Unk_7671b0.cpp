@@ -13,7 +13,7 @@ bool Unk_774b90(void*);
 bool Unk_774cd0(void*);
 u32 Unk_7726d0(void*);
 u32 Unk_771ff0(void*);
-void Unk_76bc60(u32, u32);
+void Unk_76bc60(u32, u16);
 u32 Unk_774690(void*);
 u32 Unk_76bc80(u32);
 

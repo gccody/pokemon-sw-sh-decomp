@@ -18,7 +18,7 @@ bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
 bool Unk_765e60(void*, u32);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_767430(void*, void*);
 void Unk_13037f0(void*);
 void Unk_767940_call(const Unk_767940*, u32);

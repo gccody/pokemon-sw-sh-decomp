@@ -1044,7 +1044,9 @@ struct Unk_14e9b80_S0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14e9b80_S0, field_48, 0x48);
-void Unk_14e1b70(void*, void*);
+struct Unk_14e1b70_Link;
+struct Unk_14e1b70_Node;
+void Unk_14e1b70(Unk_14e1b70_Node* self, Unk_14e1b70_Link* child);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 void Unk_14e3a80(void*);
 struct Unk_14e3e60_Self;
@@ -1066,7 +1068,7 @@ Unk_14e2d80_Arg1_0* Unk_14e2d80(void* a0, void* a1) {
     *p1_ = nullptr;
     Unk_14e2d80_Arg1_0* l0;
     l0 = p0;
-    Unk_14e1b70(a0, &l0);
+    Unk_14e1b70(reinterpret_cast<Unk_14e1b70_Node*>(a0), reinterpret_cast<Unk_14e1b70_Link*>(&l0));
     Unk_14e2d80_Arg1_0* p1 = l0;
     if (p1 != nullptr) {
         u64 r0 = reinterpret_cast<Unk_14e2d80_Arg1_0_48*>(&p1->field_48)->vf3();

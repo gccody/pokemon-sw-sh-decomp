@@ -5,7 +5,7 @@ class Unk_762930;
 class Unk_762940;
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762940*);
-void Unk_768270(void*, u32, void*);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 bool Unk_763d50(void*);
 void Unk_763d00(void*, u32);
 

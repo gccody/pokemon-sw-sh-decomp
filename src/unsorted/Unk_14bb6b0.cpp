@@ -19,7 +19,7 @@ void Unk_14ba820(void* icon, void* path, u32 frame, u32, u32, void* callable);
 u32 Unk_786050(u64 data, u16 item);
 extern u64 Unk_27cecf0;
 bool Unk_76bc00(u32 species, u32 form);
-void Unk_76bc60(u32 species, u32 form);
+void Unk_76bc60(u32 species, u16 form);
 u32 Unk_76bc80(u32 field);
 
 // A picture of a Pokemon's: its species and form, which sexes it's for, and whether it's the

@@ -18,7 +18,7 @@ u32 Unk_771ff0(void*);
 u32 Unk_774690(void*);
 u8 Unk_77fd10(u32, u32, u32);
 u32 Unk_7723b0(void*);
-void Unk_76bc60(u32, u32);
+void Unk_76bc60(u32, u16);
 u32 Unk_76bc80(u32);
 u32 Unk_77fb20(Unk_77f5f0_Self*);
 u32 Unk_773790(void*);

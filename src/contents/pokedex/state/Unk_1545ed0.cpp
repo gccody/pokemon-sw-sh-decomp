@@ -15,7 +15,7 @@ u16 Unk_762d70_call(const Unk_762d70* self);
 void Unk_762d90_call(const Unk_762d90* self, u16 item);
 u32 Unk_765520(void* pokemon);
 bool Unk_767950(void* pokemon, u32 arg1);
-void Unk_768270(void* pokemon, u32 form, void* arg2);
+void Unk_768270(void* pokemon, u16 form, void* arg2);
 u32 Unk_768a10(void* pokemon, u16 item);
 
 inline u16 Unk_Item(void* pokemon) {

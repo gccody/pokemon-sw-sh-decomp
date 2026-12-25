@@ -62,7 +62,7 @@ struct Unk_cdfda0_Self {
     u8 field_2a4;
 };
 PKMN_OFFSET_ASSERT(Unk_cdfda0_Self, field_2a4, 0x2a4);
-void Unk_76bc60(u32, u32);
+void Unk_76bc60(u32, u16);
 void* Unk_76bc80(u32);
 u32 Unk_cdffd0(void*, u32, u32, void*);
 u8 Unk_12fa460();

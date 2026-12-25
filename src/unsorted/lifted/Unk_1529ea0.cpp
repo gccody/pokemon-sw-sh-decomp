@@ -319,7 +319,8 @@ void Unk_152a740(void*);
 void Unk_1528890_call(void*);
 void Unk_152ad30(void*);
 Unk_239a418_Ref<Unk_152e2d0_Local48_0> Unk_e7eb10(u64, u32);
-u32 Unk_137a340(void*);
+struct Unk_137a340_Self;
+u32 Unk_137a340(const Unk_137a340_Self* self);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_13149a0(void*, u32, void*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
@@ -492,7 +493,7 @@ Unk_152e2d0_Return Unk_152e2d0(void* a0) {
     if (p2 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p2->field_48)->vf2();
     }
-    u32 r0 = Unk_137a340(p2);
+    u32 r0 = Unk_137a340(reinterpret_cast<const Unk_137a340_Self*>(p2));
     if (p2 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p2->field_48)->vf3();
     }
