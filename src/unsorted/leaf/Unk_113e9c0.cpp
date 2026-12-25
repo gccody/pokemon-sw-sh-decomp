@@ -79,7 +79,8 @@ PKMN_OFFSET_ASSERT(Unk_113f310, field_94, 0x94);
 void Unk_113f370(void*);
 void Unk_113f6c0(void*);
 void Unk_113fa30(void*);
-void Unk_1140600(void*);
+class Unk_241a068;
+void Unk_1140600(Unk_241a068*);
 
 // 0x710113f310
 void Unk_113f310_call(Unk_113f310* self, u32 value) {
@@ -92,10 +93,10 @@ void Unk_113f310_call(Unk_113f310* self, u32 value) {
             if (value == 2) {
                 return;
             }
-            Unk_1140600(self);
+            Unk_1140600(reinterpret_cast<Unk_241a068*>(self));
             return;
         }
-        Unk_1140600(self);
+        Unk_1140600(reinterpret_cast<Unk_241a068*>(self));
         return;
     }
 }
