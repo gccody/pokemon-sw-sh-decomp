@@ -12,7 +12,7 @@ bool Unk_6a2c90(void*);
 void Unk_6a3260(void*, u32);
 void Unk_6a2a40(void*, void*);
 void Unk_6a3c90(void*, u32);
-void Unk_6ac3f0(void*, u32);
+void Unk_6ac3f0(void*, u8);
 void Unk_6ad930(void*, u64, void*, u32);
 extern u8 Unk_23a24ec __attribute__((visibility("hidden")));
 extern void* Unk_2778be8;
@@ -62,14 +62,14 @@ bool Unk_6a0b80(u32 a0, void* a1) {
                 }
             }
         }
-        Unk_6ac3f0(Unk_24ba160, a0);
+        reinterpret_cast<void (*)(void*, u32)>(Unk_6ac3f0)(Unk_24ba160, a0);
         Unk_6ad930(Unk_24ba170, reinterpret_cast<u64>(&Unk_2778c98), a1, 0);
         return true;
     }
     v1 = false;
     Unk_6a3260(p0, v1);
     Unk_6a2a40(p0, &Unk_2778cb0);
-    Unk_6ac3f0(Unk_24ba160, a0);
+    reinterpret_cast<void (*)(void*, u32)>(Unk_6ac3f0)(Unk_24ba160, a0);
     Unk_6ad930(Unk_24ba170, reinterpret_cast<u64>(&Unk_2778c98), a1, 0);
     return true;
 }
