@@ -292,7 +292,7 @@ def lines_changed(lines, start: int):
                 new = [re.sub(r"= (true|false);", lambda v: f"= {int(v[1] == 'true')};", y) if k in at else y for k, y in enumerate(lines[i:max(at) + 1], i)]
                 new[0] = f"{m[1]}s32 {m[2]};"
                 put(i, max(at) + 1, new)
-    for put_ in (results, groups, summed, grouped, entries, tails, starts, pushed, exits, valued, operands):
+    for put_ in (results, groups, summed, grouped, entries, tails, starts, pushed, exits, valued, operands, shortened, cases):
         out += put_(lines, start)
     return arranged(lines, start) + [("lines", *x) for x in out if x[1] != x[2]]
 
@@ -611,6 +611,71 @@ def valued(lines, start: int):
         if at:
             to = [re.sub(r"\breturn (.+);", r"result = \1;", x) if j in at else x for j, x in enumerate(lines[i:k], i)]
             out.append((i, tuple(lines[i:us[-1][1]]), (f"{s}{m[1]} result = {lines[us[-1][0]].split()[1]}", *to, f"{s}return result;")))
+    return out
+
+
+def conditional(s: str, bools: set[str]) -> bool:
+    """Whether s is a condition: a comparison, a negated one, a bool, or some of them joined."""
+    if s.startswith("(") and side(s, 1, 1) == len(s) - 1:
+        return conditional(s[1:-1], bools)
+    for op in (" || ", " && ", " | ", " & "):
+        ps = parts(s, op)
+        if len(ps) > 1:
+            return all(conditional(x, bools) for x in ps)
+    if s.startswith("!") or s.startswith("static_cast<bool>(") and side(s, 18, 1) == len(s) - 1:
+        return True
+    return s in bools or any(len(parts(s, f" {op} ")) == 2 for op in SWAPPED)
+
+
+def shortened(lines, start: int):
+    """`a == 1 && b` for `a == 1 & b`, and `||` for `|`: clang computes both operands where the second one is cheap."""
+    out, bools = [], {m[1] for x in lines for m in re.finditer(r"\bbool (\w+)", x)}
+    for i, x in enumerate(lines):
+        if i < start:
+            continue
+        found = []
+        for m in re.finditer(r" ([&|]) ", x):
+            a, depth = m.start(), 0
+            while a > 0:
+                c = x[a - 1]
+                depth += (c in CLOSE) - (c in OPEN)
+                if depth < 0 or not depth and (c in ",;" or x[:a].endswith((" && ", " || ", " ? ", " : ", " = ", " & ", " | ", " ^ ", "return "))):
+                    break
+                a -= 1
+            b, depth = m.end(), 0
+            while b < len(x):
+                c = x[b]
+                depth += (c in OPEN) - (c in CLOSE)
+                if depth < 0 or not depth and (c in ",;" or x.startswith((" && ", " || ", " ? ", " : ", " & ", " | ", " ^ "), b)):
+                    break
+                b += 1
+            if conditional(x[a:m.start()].strip(), bools) and conditional(x[m.end():b].strip(), bools):
+                found.append(m.start(1))
+        for at in [found] * (len(found) > 1) + [[k] for k in found]:
+            out.append((i, (x,), ("".join(c * 2 if k in at else c for k, c in enumerate(x)),)))
+    return out
+
+
+MASK = re.compile(r"( *)if \((?:[^&|]* <=? \w+ && )?\((?:1|static_cast<u64>\(1\)) << (.+) & (0x[0-9a-f]+)\) (==|!=) 0\) \{")
+
+
+def cases(lines, start: int):
+    """`switch (a) { case 1: case 4: .. }` for a test of a bit of a constant, which is what clang makes of one."""
+    out = []
+    for i, x in enumerate(lines):
+        m = MASK.fullmatch(x) if i >= start else None
+        k = m and next((k for k in range(i + 1, len(lines)) if lines[k].startswith(m[1] + "}")), None)
+        if not k or lines[k] != m[1] + "}" or k == i + 1:
+            continue
+        s, v, y = m[1], m[2], lines[i + 1:k]
+        while (n := re.match(r"static_cast<[us](?:32|64)>\(", v)) and side(v, n.end(), 1) == len(v) - 1:
+            v = v[n.end():-1]
+        less = re.fullmatch(r"(.+) - (0x[0-9a-f]+|\d+)", v)
+        low, v = (int(less[2], 0), less[1]) if less else (0, v)
+        labels = [f"{s}    case {b + low}:" for b in range(64) if int(m[3], 16) >> b & 1]
+        y = ["    " + z for z in y] + ([] if LEAVES.match(y[-1]) else [f"{s}        break;"])
+        arms = [*labels, *y] if m[4] == "!=" else [*labels, f"{s}        break;", f"{s}    default:", *y]
+        out.append((i, tuple(lines[i:k + 1]), (f"{s}switch ({v}) {{", *arms, f"{s}}}")))
     return out
 
 

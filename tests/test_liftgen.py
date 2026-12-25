@@ -6044,6 +6044,24 @@ def test_small_changes_of_a_conditions_order():
     assert not edits.operands(["    if (a == 1) {"], 0)
 
 
+def test_conditions_that_are_both_computed_can_be_short_circuited():
+    def got(line):
+        return [x[2][0] for x in edits.shortened(["void Unk_1(bool v3) {", line, "}"], 1)]
+    assert got("    return (v2 + v1 <= a2 & a3 > 0) != 0;") == ["    return (v2 + v1 <= a2 && a3 > 0) != 0;"]
+    assert got("    u32 v4 = v1 == 0x12 | v1 == 2 & v3;")[0] == "    u32 v4 = v1 == 0x12 || v1 == 2 && v3;"
+    assert not got("    if ((1 << v0 & 0xc7) == 0) {") and not got("    self->field_4 = v4 >> 3 & 1 | v3;")
+
+
+def test_a_bit_test_of_a_constant_can_be_a_switch():
+    lines = ["void Unk_1(u32 a0) {", "    if (a0 <= 5 && (1 << a0 & 0x31) != 0) {", "        f();", "    }", "}"]
+    ((_, old, new),) = edits.cases(lines, 1)
+    assert old == tuple(lines[1:4])
+    assert new == ("    switch (a0) {", "        case 0:", "        case 4:", "        case 5:", "            f();", "            break;", "    }")
+    lines[1:4] = ["    if ((1 << a0 - 2 & 0x6) == 0) {", "        return;", "    }"]
+    ((_, _, new),) = edits.cases(lines, 1)
+    assert new[:5] == ("    switch (a0) {", "        case 3:", "        case 4:", "            break;", "        default:")
+
+
 def null_handle(cleared):
     """`(h ? h->Lock() : Ref()).m_ptr->field_60 = w9`, the null way with its copy of the store."""
     head, here, gone, end = (Block(x) for x in (0x1000, 0x1010, 0x1030, 0x1040))
