@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+#include "unsorted/Unk_13ca950.h"
 struct Unk_239a418_Allocator;
 struct Unk_239a498;
 template <typename>
@@ -95,7 +96,6 @@ struct Unk_d44630_Self {
 PKMN_OFFSET_ASSERT(Unk_d44630_Self_208_0, field_50, 0x50);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
-void Unk_13ca950(void*, void*, void*);
 
 // 0x7100d44630
 void Unk_d44630(Unk_d44630_Self* self) {
@@ -113,7 +113,7 @@ void Unk_d44630(Unk_d44630_Self* self) {
     Unk_d44630_Self_208_0** p5 = self->field_208.begin;
     {
         Unk_239a418_Ref<Unk_23ea598> l0((r0));
-        Unk_13ca950(&self->field_208, p5, &l0);
+        Unk_13ca950_Insert(&self->field_208, p5, &l0);
     }
     Unk_CountOf(r0)->vf3();
 }

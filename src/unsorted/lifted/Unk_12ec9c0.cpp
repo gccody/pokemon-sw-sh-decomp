@@ -249,7 +249,7 @@ struct Unk_23f41d0 {
 };
 void Unk_12ef5d0_call(const Unk_12ef5d0*);
 void Unk_12d7e50(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_12eded0(void*);
 void Unk_eb6230(void*, u32);

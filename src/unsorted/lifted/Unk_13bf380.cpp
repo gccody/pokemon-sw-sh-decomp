@@ -4,6 +4,7 @@
 #include <arm_neon.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_ca07d0;
@@ -130,7 +131,6 @@ PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b8, 0xb8);
 bool Unk_d29470(const s64&);
 void Unk_d29850(const s64&);
-void Unk_13ca950(void*, void*, void*);
 void Unk_ca07d0_set(Unk_ca07d0*, const Unk_ca07d0_arg1*, u32);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
@@ -196,7 +196,7 @@ u64 Unk_13bf380(void*, void* a1) {
                         if (r0.m_ptr != nullptr) {
                             reinterpret_cast<Unk_13bf380_Local48_0_48*>(&r0.m_ptr->field_48)->vf2();
                         }
-                        Unk_13ca950(p11, p12, &l2);
+                        Unk_13ca950_Insert(p11, p12, &l2);
                         Unk_23e0a50* p13 = l2;
                         if (p13 != nullptr) {
                             reinterpret_cast<Unk_13bf380_Local48_0_48*>(&p13->field_48)->vf3();

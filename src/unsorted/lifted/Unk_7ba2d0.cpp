@@ -145,7 +145,7 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_7aaa60(void*);
 void Unk_786410(Unk_7863b0_Accessor*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x71007ba2d0

@@ -466,7 +466,7 @@ void Unk_f7e550(void*, u64, void*) __attribute__((visibility("hidden")));
 void Unk_f7e590_update() __attribute__((visibility("hidden")));
 void Unk_f7e5a0_set(const Unk_f7e5a0*, Unk_f7e5a0_arg1*) __attribute__((visibility("hidden")));
 void Unk_f7e5b0_set(const Unk_f7e5b0*, Unk_f7e5b0_arg1*) __attribute__((visibility("hidden")));
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_f7d0f0(void*);
 void Unk_f5cd10_call(const Unk_f5cd10*);

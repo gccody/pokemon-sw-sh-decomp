@@ -98,7 +98,7 @@ struct Unk_242ea28 {
 bool Unk_eb6530(void*);
 void Unk_14e1a00(void*, bool);
 bool Unk_12d3d90(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x71012e7850
 bool Unk_12e7850(void* a0) {

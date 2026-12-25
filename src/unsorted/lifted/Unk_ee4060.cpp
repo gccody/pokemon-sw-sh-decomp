@@ -1370,7 +1370,7 @@ void Unk_14e1a00(void*, bool);
 void* Unk_e83f20(void*, void*);
 void* Unk_ef0150(u8);
 u8 Unk_eef9d0(const Unk_eef950_Set*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 u8 Unk_eefa60(s32, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);

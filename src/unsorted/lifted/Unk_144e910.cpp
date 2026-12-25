@@ -16,7 +16,7 @@ void Unk_1446ab0(void*, bool);
 void Unk_1449180(void*);
 void Unk_14490b0(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710144e910
 bool Unk_144e910(u64 a0, u32 a1) {

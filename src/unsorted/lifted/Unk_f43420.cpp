@@ -139,7 +139,7 @@ bool Unk_ea4760(const void*, u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_23fda20 __attribute__((visibility("hidden")));
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern const u32 Unk_1f276f0[] __attribute__((visibility("hidden")));
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_138c900(u64);

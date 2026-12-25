@@ -111,7 +111,7 @@ struct Unk_2446950 {
 };
 bool Unk_eb6530(void*);
 bool Unk_eb7790(void*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_1509aa0_set(const Unk_1509aa0*);
 u32 Unk_765dd0_call(const Unk_765dd0*, u8);
 void Unk_1314fd0(void*, u32, u32);

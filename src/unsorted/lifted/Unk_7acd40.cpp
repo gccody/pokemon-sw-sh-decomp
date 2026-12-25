@@ -306,7 +306,7 @@ u16 Unk_762940_call(const Unk_762940*);
 u32 Unk_7a21c0(void*);
 bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a00(void*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_79eb80(void*, u32);

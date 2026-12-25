@@ -4,7 +4,7 @@
 // each callee is declared as its name spells it.
 #include <types.h>
 
-void Unk_e80580(unsigned long, unsigned int, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710145ec30
 void Unk_145ec30(u64 p0) {

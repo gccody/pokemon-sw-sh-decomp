@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_New {
@@ -413,7 +414,6 @@ struct Unk_23e4dd8 : Unk_23e4dd8_0, Unk_23e4dd8_48, Unk_23e4dd8_50 {
     Unk_23e4dd8() {}
 };
 u64 Unk_cf3680(void*);
-void Unk_13ca950(void*, void*, void*);
 
 // 0x7100cf0280
 void Unk_cf0280(void* a0) {
@@ -436,7 +436,7 @@ void Unk_cf0280(void* a0) {
         if (r0 != nullptr) {
             reinterpret_cast<Unk_cf0280_Local40_0_48*>(&r0->field_48)->vf2();
         }
-        Unk_13ca950(&self->field_208, p1, &l1);
+        Unk_13ca950_Insert(&self->field_208, p1, &l1);
         Unk_23e54c0* p2 = l1;
         if (p2 != nullptr) {
             reinterpret_cast<Unk_cf0280_Local40_0_48*>(&p2->field_48)->vf3();

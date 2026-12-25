@@ -102,7 +102,7 @@ void Unk_f766a0(void*, u64, void*) __attribute__((visibility("hidden")));
 void Unk_f76730_update() __attribute__((visibility("hidden")));
 void Unk_f76740_set(const Unk_f76740*, Unk_f76740_arg1*) __attribute__((visibility("hidden")));
 void Unk_f76750_set(const Unk_f76750*, Unk_f76750_arg1*) __attribute__((visibility("hidden")));
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x7100f75480

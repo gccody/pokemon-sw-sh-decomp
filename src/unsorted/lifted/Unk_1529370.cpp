@@ -56,7 +56,7 @@ void Unk_e83930(Unk_23f4760*, const u64&, f32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 bool Unk_1532790_getField5f8(const Unk_1532790*);
 void Unk_1448ae0(void*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_1531a40(void*, void*, bool);
 
 // 0x7101529370

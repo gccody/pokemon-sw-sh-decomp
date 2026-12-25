@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_13ca950.h"
 
 namespace nn {
 namespace os {
@@ -148,7 +149,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_13ca950(void*, void*, void*);
 extern u32 Unk_2771620;
 
 // 0x7100d18220
@@ -183,7 +183,7 @@ Unk_23e8c40* Unk_d18220(void* a0, void* a1, u64 a2, void* a3) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_d18220_Local48_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_13ca950(&self->field_8, p0, &l0);
+    Unk_13ca950_Insert(&self->field_8, p0, &l0);
     Unk_23e8c40* p1 = l0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_d18220_Local48_0_48*>(&p1->field_48)->vf3();
@@ -225,7 +225,7 @@ Unk_23e0920* Unk_d18370(void* a0, void* a1, u64 a2, void* a3) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_d18370_Local48_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_13ca950(&self->field_8, p0, &l0);
+    Unk_13ca950_Insert(&self->field_8, p0, &l0);
     Unk_23e0920* p1 = l0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_d18370_Local48_0_48*>(&p1->field_48)->vf3();

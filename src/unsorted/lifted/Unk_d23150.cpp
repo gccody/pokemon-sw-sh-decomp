@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_ccb8c0_Arg;
@@ -366,7 +367,6 @@ void* Unk_d2a620(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 extern Unk_ccb8c0_Owner* Unk_27d6158;
-void Unk_13ca950(void*, void*, void*);
 
 // 0x7100d23150
 bool Unk_d23150(void* a0) {
@@ -532,7 +532,7 @@ Unk_23e9280* Unk_d2d770(void* a0, void* a1, u64 a2, void* a3, void* a4) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_d2d770_Local48_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_13ca950(&self->field_8, p0, &l0);
+    Unk_13ca950_Insert(&self->field_8, p0, &l0);
     Unk_23e9280* p1 = l0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_d2d770_Local48_0_48*>(&p1->field_48)->vf3();
@@ -574,7 +574,7 @@ Unk_23e8d60* Unk_d2d8d0(void* a0, void* a1, u64 a2, void* a3) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_d2d8d0_Local48_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_13ca950(&self->field_8, p0, &l0);
+    Unk_13ca950_Insert(&self->field_8, p0, &l0);
     Unk_23e8d60* p1 = l0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_d2d8d0_Local48_0_48*>(&p1->field_48)->vf3();

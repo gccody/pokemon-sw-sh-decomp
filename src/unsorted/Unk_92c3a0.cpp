@@ -92,7 +92,7 @@ struct Unk_23bf658 {
     virtual void vf7();
     Unk_23bf658() {}
 };
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_925490_clearField5cc(Unk_925490*);
 void Unk_9254a0(void*, u32, bool);
 void Unk_ec28f0(void*, void*, u32, u32, void*, u64);

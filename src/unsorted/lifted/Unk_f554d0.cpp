@@ -146,7 +146,7 @@ void Unk_f3dac0_call(Unk_f3dac0*);
 void Unk_f52fd0(void*, bool);
 void Unk_f3d800_setField6c(Unk_f3d800*, u32);
 Unk_f3d7e0_Result* Unk_f3d7e0_getField60(const Unk_f3d7e0*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 extern Unk_27e1230_Data_0* Unk_27e1230;
 
 // 0x7100f554d0

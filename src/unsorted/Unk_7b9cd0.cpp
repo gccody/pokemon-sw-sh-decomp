@@ -209,7 +209,7 @@ struct Unk_23f41d0 {
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_7bad80(u64, u64, u64) __attribute__((visibility("hidden")));
 void Unk_7bada0_update() __attribute__((visibility("hidden")));
 void Unk_7badb0_set(const Unk_7badb0*, Unk_7badb0_arg1*) __attribute__((visibility("hidden")));

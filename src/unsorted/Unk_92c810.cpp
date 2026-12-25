@@ -33,7 +33,7 @@ PKMN_OFFSET_ASSERT(Unk_92c810_Self_0, field_4a0, 0x4a0);
 PKMN_OFFSET_ASSERT(Unk_92c810_Self_0, field_520, 0x520);
 PKMN_OFFSET_ASSERT(Unk_92c810_Self_0, field_5a0, 0x5a0);
 PKMN_OFFSET_ASSERT(Unk_92c810_Self_0, field_620, 0x620);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_925490_clearField5cc(Unk_925490*);
 void Unk_9254a0(void*, u32, bool);
 void Unk_ec2fb0_call(void*);

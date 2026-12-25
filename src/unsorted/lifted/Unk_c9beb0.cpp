@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_c9f940_Manager;
@@ -263,7 +264,6 @@ struct Unk_23ea168 {
         return &type;
     }
 };
-void Unk_13ca950(void*, void*, void*);
 void Unk_ca2440(void*, void*, void*, void*, u32, bool, bool, bool, bool);
 extern Unk_5cfad0_Literal Unk_23e0a38 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_23e0a20 __attribute__((visibility("hidden")));
@@ -299,7 +299,7 @@ void Unk_c9c520(void*, void* a1, void* a2) {
         void* p2 = p0->field_208;
         {
             Unk_239a418_Ref<Unk_23e0cb0> l0((r0));
-            Unk_13ca950(&p0->field_208, p2, &l0);
+            Unk_13ca950_Insert(&p0->field_208, p2, &l0);
         }
         reinterpret_cast<Unk_c9c520_Local48_0_48*>(&r0->field_48)->vf3();
         p3 = r0;

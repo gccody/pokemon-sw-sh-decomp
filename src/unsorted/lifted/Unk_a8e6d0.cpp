@@ -173,7 +173,7 @@ void Unk_e833a0(Unk_23f4760*, const char*);
 void Unk_a8cb10(void*);
 Unk_e84250_Result* Unk_e84250(void*, void*);
 void Unk_14e1a00(void*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_1500c40(u64);
 void Unk_a8de80(void*);
 void Unk_aa8050(void*, u32, bool);

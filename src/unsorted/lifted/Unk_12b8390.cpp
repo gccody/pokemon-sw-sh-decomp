@@ -828,7 +828,7 @@ void Unk_eb8a30(void*, u32);
 void Unk_12bda50_call(const Unk_12bda50*, bool);
 void Unk_12bd120(void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a00(void*, bool);
 
 // 0x71012b8390

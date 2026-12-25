@@ -27,7 +27,7 @@ struct Unk_91b530_Self {
     u32 field_5d0;
 };
 PKMN_OFFSET_ASSERT(Unk_91b530_Self, field_5d0, 0x5d0);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x710091b530
 bool Unk_91b530(void* a0) {

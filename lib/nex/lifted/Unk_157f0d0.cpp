@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "../Unk_10fb680.h"
 
 namespace nn { namespace nex { struct String; } }
 struct Unk_244b758_0 {
@@ -298,7 +299,6 @@ u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 u64 Unk_15c5e40(void*, u32);
 void Unk_15c90e0(void*);
-void Unk_10fb680(void*, void*, void*, void*);
 void Unk_157e5f0(void*, void*);
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
@@ -342,7 +342,7 @@ bool Unk_244b758::vf16(void* a0, u64 a1) {
             field_29c = 1;
             return false;
         }
-        Unk_10fb680(&field_280, p8, a0, static_cast<u8*>(a0) + a1);
+        Unk_10fb680_Insert(&field_280, p8, a0, static_cast<u8*>(a0) + a1);
         return true;
     }
     Unk_15bbc10 l0(0x80010004);

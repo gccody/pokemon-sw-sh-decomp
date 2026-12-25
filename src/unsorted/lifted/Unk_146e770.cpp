@@ -152,7 +152,7 @@ u32 Unk_1047680(u32);
 Unk_146e770_Local48 Unk_e7eb10(u64, u32);
 u64 Unk_146ea30(u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x710146e770

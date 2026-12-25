@@ -128,7 +128,7 @@ Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void** Unk_1331d50_getField1c0(const Unk_1331d50*);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_1433520(void*);
 extern Unk_5cfad0_Literal Unk_2430df8 __attribute__((visibility("hidden")));

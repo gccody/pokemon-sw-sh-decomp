@@ -671,7 +671,7 @@ extern "C" void* memset(void*, int, unsigned long);
 void Unk_138cb20(u64);
 void Unk_8dfff0(void*, void*);
 bool Unk_138c980(u64);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

@@ -102,7 +102,7 @@ struct Unk_bbeba0_S0 {
     u64 _0[0x1];
 };
 void Unk_eb6230(void*, u32);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 u64 Unk_6a4d50_getFieldb0(const Unk_6a4d50*);

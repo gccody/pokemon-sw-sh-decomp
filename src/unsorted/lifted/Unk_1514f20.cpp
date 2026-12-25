@@ -283,7 +283,7 @@ struct Unk_151b940_Self_b0 {
 };
 void Unk_14e1a30(u64, bool);
 u64 Unk_e84310(Unk_23f4760*, const u64&);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 Unk_239a418_Ref<Unk_1515020_Local48_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);

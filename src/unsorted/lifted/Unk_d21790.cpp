@@ -5,6 +5,7 @@
 #include <nn/util.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_239a418_Handle;
@@ -166,7 +167,6 @@ struct Unk_d29160_Local38_0 {
 PKMN_OFFSET_ASSERT(Unk_d29160_Local38_0, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_d29160_Local38_0, field_b0, 0xb0);
 f32 Unk_990590(f32, f32);
-void Unk_13ca950(void*, void*, void*);
 void Unk_ca28b0(void*, void*, u32, bool, bool, bool, f32);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
@@ -216,7 +216,7 @@ bool Unk_d21790(const s64& a0, f32 a1, f32 a2, s32 a3, bool a4, bool a5) {
         if (r1.m_ptr != nullptr) {
             reinterpret_cast<Unk_d21790_Local80_0_48*>(&r1.m_ptr->field_48)->vf2();
         }
-        Unk_13ca950(p7, p6, &l0);
+        Unk_13ca950_Insert(p7, p6, &l0);
         Unk_23e0b50* p8 = l0.field_0;
         if (p8 != nullptr) {
             reinterpret_cast<Unk_d21790_Local80_0_48*>(&p8->field_48)->vf3();

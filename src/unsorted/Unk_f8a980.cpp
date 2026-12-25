@@ -168,7 +168,7 @@ void Unk_f8b620_update() __attribute__((visibility("hidden")));
 void Unk_f8b630_update() __attribute__((visibility("hidden")));
 void Unk_f8b640_update() __attribute__((visibility("hidden")));
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 
 // 0x7100f8a980
 void Unk_f8a980(void* a0) {

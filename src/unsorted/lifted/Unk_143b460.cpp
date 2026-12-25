@@ -372,7 +372,7 @@ void Unk_eb6230(void*, u32);
 void Unk_eb77f0(u64);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_243b630 __attribute__((visibility("hidden")));
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 namespace nn {

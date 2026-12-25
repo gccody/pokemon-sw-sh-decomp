@@ -80,3 +80,9 @@ struct Unk_683020_Item : Unk_239a418_Ref2<Unk_239a418> {};
 // 0x7100683020
 template void std::vector<Unk_683020_Item, Unk_683020_Allocator<Unk_683020_Item>>::
     __push_back_slow_path<Unk_683020_Item>(Unk_683020_Item&&);
+
+struct Unk_14fa400_Item : Unk_239a418_Ref2<Unk_239a418> {};
+
+// 0x71014fa400
+template void std::vector<Unk_14fa400_Item, Unk_683020_Allocator<Unk_14fa400_Item>>::
+    __push_back_slow_path<Unk_14fa400_Item>(Unk_14fa400_Item&&);

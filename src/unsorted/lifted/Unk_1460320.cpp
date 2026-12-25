@@ -180,7 +180,7 @@ void Unk_145ec40(void*);
 Unk_1460320_Local48_ Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_e80580(u64, u32, bool);
+void Unk_e80580(u64, bool, bool);
 bool Unk_eb8e80(u64);
 
 // 0x7101460320

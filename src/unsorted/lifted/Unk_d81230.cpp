@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <arm_neon.h>
 #include <types.h>
+#include "unsorted/Unk_13ca950.h"
 
 struct Unk_13bd600_Vector;
 struct Unk_239a418_Allocator;
@@ -157,7 +158,6 @@ bool Unk_61a530(Unk_239a498*);
 f32 Unk_990590(f32, f32);
 float32x4_t Unk_9733f0(const Unk_13bd600_Vector&);
 bool Unk_d42e80_call(void*);
-void Unk_13ca950(void*, void*, void*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100d81230
@@ -246,7 +246,7 @@ void Unk_d81230(void* a0, void* a1, void* a2) {
         void* p8 = p7->field_208;
         {
             Unk_239a418_Ref<Unk_23edd30> l0((r1));
-            Unk_13ca950(reinterpret_cast<u8*>(p7) + 0x208, p8, &l0);
+            Unk_13ca950_Insert(reinterpret_cast<u8*>(p7) + 0x208, p8, &l0);
         }
         reinterpret_cast<Unk_d81230_Local60_0_48*>(&r1->field_48)->vf3();
         p9 = r1;
