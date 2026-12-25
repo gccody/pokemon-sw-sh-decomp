@@ -213,30 +213,6 @@ bool Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner) {
     return true;
 }
 
-// Drops the handles at +0x340 whose object is gone, the last one put in the
-// place of each, and adds a new object for the owner.
-// 0x710115a7e0
-void Unk_115a7e0(Unk_27e9f48* self, const Unk_239a418_Ref<Unk_27771c8>& owner) {
-    Unk_2419c38* part = Unk_115ade0_Part(owner.m_ptr);
-    if (part == nullptr)
-        nn::diag::detail::AbortImpl("", "", "", 0);
-    for (auto& slot : self->field_340) {
-        if (!Unk_Alive(slot)) {
-            const Unk_239a418_Ref2<Unk_239a418_Handle> last(
-                static_cast<const Unk_115ab80_List&>(self->field_340).back());
-            self->field_340.back() = static_cast<const Unk_239a418_Ref2<Unk_239a418_Handle>&>(slot);
-            slot = last;
-        }
-    }
-    while (!self->field_340.empty() && !Unk_Alive(self->field_340.back()))
-        self->field_340.pop_back();
-    Unk_239a418_Ref<Unk_241b378> made(Unk_115ade0_Make(
-        Unk_New(), self->field_8, Unk_115ade0_Lock<Unk_27771c8>(self->field_68.m_ptr), owner));
-    self->field_340.push_back(Unk_115ade0_Take(made.m_ptr->vf2()));
-    Unk_1136f70(reinterpret_cast<Unk_1139f10_Self*>(part),
-                reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(made));
-}
-
 // Tells the owner's part, then drops the handles at +0x370 whose object is gone.
 // 0x710115b300
 void Unk_115b300(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner) {

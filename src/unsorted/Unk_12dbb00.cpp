@@ -8,7 +8,7 @@
 #include "unsorted/Unk_12769d0.h"
 #include "unsorted/Unk_12adc20.h"
 
-struct Unk_762fe0;
+struct Unk_765dd0;
 struct Unk_767810;
 struct Unk_769240;
 struct Unk_17919c0;
@@ -58,7 +58,7 @@ Unk_239a418_Ref<Unk_12dbb00_Resource> Unk_e7eb10(u64 owner, u32 id);
 void* Unk_12d2130(void* list);
 u32 Unk_763380(void* pokemon, u32 id);
 bool Unk_767950(void* pokemon, u32 value);
-u32 Unk_762fe0_call(const Unk_762fe0* pokemon);
+u32 Unk_762fe0_call(const Unk_765dd0* pokemon);
 u32 Unk_767810_call(const Unk_767810* pokemon);
 bool Unk_769240_call(const Unk_769240* pokemon);
 bool Unk_12feb10(u8 version);
@@ -270,7 +270,7 @@ u32 Unk_12dc420(void* a0, void* pokemon) {
     u32 place = Unk_763380(pokemon, 7);
     bool egg = Unk_IsEgg(pokemon);
     bool mine = Unk_IsMine(data, pokemon);
-    u32 version = Unk_762fe0_call(static_cast<const Unk_762fe0*>(pokemon));
+    u32 version = Unk_762fe0_call(static_cast<const Unk_765dd0*>(pokemon));
     Unk_12dbb00_Self* self = static_cast<Unk_12dbb00_Self*>(a0);
     u32 kind;
     bool look = false;
@@ -320,7 +320,7 @@ void Unk_12dc5f0(void* a0, u64 part, u32 kind) {
     Unk_1315b90(values.m_ptr, 5, Unk_763380(pokemon, 0) % 100, 2, 2, 1);
     Unk_1315b90(values.m_ptr, 6, Unk_763380(pokemon, 1), 2, 2, 1);
     Unk_1315b90(values.m_ptr, 7, Unk_763380(pokemon, 2), 2, 2, 1);
-    u32 version = Unk_762fe0_call(static_cast<const Unk_762fe0*>(pokemon));
+    u32 version = Unk_762fe0_call(static_cast<const Unk_765dd0*>(pokemon));
     if (self->Unk_IsTraded(pokemon) || self->Unk_IsTradedEgg(pokemon)) {
         Unk_12fe780(Unk_239a418_Ref<Unk_239a418>(values.m_ptr), 8, place);
     } else if (Unk_IsOld(version) || Unk_12feb10(version)) {

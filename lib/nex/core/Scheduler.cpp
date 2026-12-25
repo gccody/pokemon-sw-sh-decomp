@@ -88,6 +88,7 @@ public:
 PKMN_SIZE_ASSERT(SingleThreadCallPolicy, 0x28);
 
 // 0x71015cfab0
+// NON_MATCHING: the original stores field_10 after the vtable and field_8.
 Scheduler::Scheduler(Unk_15cfab0_Arg /*arg*/, u32 level, SchedulerWorkerThread* worker)
     : field_8(0), field_10(false), m_condition(false), m_waitLock(0x20000000), field_78(level, true), m_jobLock(0x400, true) {
     if (Unk_244fa10) {
@@ -256,6 +257,7 @@ bool Scheduler::Unk_15d0710(const Unk_Time& now) {
 }
 
 // 0x71015cd070
+// NON_MATCHING: the last count of the jobs, whose value nothing uses, still reads field_10 in the original.
 void Scheduler::Unk_15cd070(u32 timeout, bool wakeWaiting) {
     if (wakeWaiting) {
         Unk_ScopedLock lock(m_jobLock);
