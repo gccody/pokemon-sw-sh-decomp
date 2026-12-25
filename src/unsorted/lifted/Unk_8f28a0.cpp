@@ -70,7 +70,7 @@ void Unk_8f2ea0(void*);
 void Unk_8f1a90(void*);
 
 // 0x71008f28a0
-void Unk_8f28a0(void* a0, u32 a1) {
+void Unk_8f28a0(void* a0, bool a1) {
     Unk_8f28a0_Self* self = static_cast<Unk_8f28a0_Self*>(a0);
     u64 v0 = self->field_d0;
     if (v0 == 0xcbf29ce484222645) {
@@ -79,8 +79,7 @@ void Unk_8f28a0(void* a0, u32 a1) {
     if (v0 == 0) {
         return;
     }
-    Unk_e83930(static_cast<Unk_23f4760*>(self->field_10), *&self->field_d0,
-               static_cast<f32>(a1 & 1));
+    Unk_e83930(static_cast<Unk_23f4760*>(self->field_10), *&self->field_d0, static_cast<f32>(a1));
 }
 
 // 0x71008f29b0
