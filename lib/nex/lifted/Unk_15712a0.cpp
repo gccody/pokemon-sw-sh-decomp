@@ -29,9 +29,6 @@ PKMN_OFFSET_ASSERT(Unk_15712a0_Self, field_d0, 0xd0);
 PKMN_OFFSET_ASSERT(Unk_15712a0_Self, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_15712a0_Self, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_15712a0_Self, field_e8, 0xe8);
-struct Unk_244bcf8 {
-    Unk_244bcf8(u16);
-};
 struct Unk_244b340_0 {
     virtual void vf0();
     virtual void vf1();
@@ -361,12 +358,14 @@ bool Unk_157a2c0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const 
 bool Unk_157a520(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const nn::nex::qVector<u64>&, void*, void*, const u64&);
 bool Unk_157a800(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const Unk_158f560&, const u64&);
 
+void Unk_158ccc0(nn::nex::ClientProtocol* self, u16 protocolId);
+
 // 0x71015712a0
 void Unk_15712a0(void* a0) {
     Unk_15712a0_Self* self = static_cast<Unk_15712a0_Self*>(a0);
     Unk_163a1b0(self, 0x73);
     new (self) Unk_244b340;
-    new (reinterpret_cast<Unk_244bcf8*>(self->field_28)) Unk_244bcf8(0x73);
+    Unk_158ccc0(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), 0x73);
     self->field_c0 = 0x10;
     self->field_c4 = 1;
     self->field_c8 = 0xea60000000a7;
