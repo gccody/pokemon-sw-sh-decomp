@@ -243,6 +243,129 @@ u32 Unk_3680c0(u32 type, Unk_3be850_Ctx* ctx) {
     return 1;
 }
 
+struct Unk_3da630 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21(Unk_3be850_Ctx* ctx);
+    virtual void vf22();
+};
+void Unk_3da630_update(Unk_3da630* self);
+
+// Only what is used here.
+struct Unk_3be850_Ctx {
+    u8 _0[0x200];
+    Unk_3da630* field_200;  // what plays it
+    u8 _208[0x63];
+    struct __attribute__((packed)) {
+        u64 field_26b_0 : 12;
+        u64 field_26b_12 : 1;
+        u64 field_26b_13 : 27;
+    };
+    u8 _270[0x48];
+    s32 field_2b8;
+};
+PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_200, 0x200);
+PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_2b8, 0x2b8);
+
+u32 Unk_3c6870(void* ctx, void* node);
+Unk_3da630* Unk_3c5e50(void* request);
+
+// Does what was asked for, in order. The ones of one time wait for each
+// other: none is done until all can be.
+// NON_MATCHING: the next item has the register of the current one where the
+// original copies it at the end of the loop.
+// 0x71003683a0
+void Unk_3683a0() {
+    Unk_367ed0_Requests::IteratorEx it;
+again:
+    it = Unk_24bcb50.BeginEx();
+    while (it.item != nullptr) {
+        Unk_367ed0_Item& item = it.item->item;
+        u32 time = item.field_8;
+        bool wait = false;
+        for (auto same = it; same.item != nullptr && time == same.item->item.field_8; ++same) {
+            Unk_367ed0_Item& other = same.item->item;
+            if (other.field_c_0 > 1 || other.field_c_8)
+                continue;
+            Unk_3be850_Ctx* ctx = other.field_0;
+            if (ctx->field_26b_12 && ctx->field_2b8 == -1)
+                continue;
+            u32 result = 2;
+            if (ctx->field_200 != nullptr)
+                result = Unk_3c6870(ctx, ctx->field_200);
+            if (result == 0x3f) {
+                wait = true;
+            } else if (result == 2) {
+                Unk_24bcb50.Erase(same);
+                goto again;
+            } else {
+                other.field_c_8 = 1;
+            }
+        }
+        if (wait) {
+            do {
+                ++it;
+            } while (it.item != nullptr && time == it.item->item.field_8);
+            continue;
+        }
+        Unk_3da630* node;
+        if (item.field_c_8) {
+            node = item.field_0->field_200;
+        } else if (item.field_c_0 <= 1) {
+            node = nullptr;
+        } else {
+            node = Unk_3c5e50(&item);
+            if (node == nullptr) {
+                it = Unk_24bcb50.Erase(it);
+                continue;
+            }
+        }
+        if (item.field_c_8) {
+            switch (item.field_c_0) {
+            case 0:
+                Unk_3da630_update(node);
+                break;
+            case 1:
+                Unk_3da630_update(node);
+            case 2:
+                node->vf19();
+                break;
+            case 3:
+                node->vf20();
+                break;
+            case 4:
+                node->vf21(item.field_0);
+                break;
+            case 5:
+                node->vf22();
+                break;
+            }
+            it = Unk_24bcb50.Erase(it);
+        } else {
+            ++it;
+        }
+    }
+}
+
 // 0x7100368870
 void Unk_368870() {
     for (auto it = Unk_24bcb38.BeginEx(); it.item != nullptr;) {
