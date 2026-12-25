@@ -8,6 +8,7 @@
 #include "unsorted/Unk_7a4ba0.h"
 #include "unsorted/Unk_e83e60.h"
 #include "unsorted/Unk_e84250_Node.h"
+#include "unsorted/live_comm/Unk_f36040_List.h"
 #include "unsorted/live_comm/Unk_f38cc0.h"
 
 struct Unk_136b770;
@@ -23,35 +24,6 @@ struct Unk_f37470;
 struct Unk_f37470_arg1;
 struct Unk_f37480;
 struct Unk_f37480_arg1;
-
-// The view's list, by the layers its functions know it as.
-struct Unk_14f1840 : Unk_239a418 {
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-
-    u8 _60[0xc0 - 0x60];
-    Unk_add740_Callable field_c0;
-    u8 _140[0x80];
-    Unk_add740_Callable field_1c0;
-    Unk_add740_Callable field_240;
-    u8 _2c0[0x4e2];
-    bool field_7a2;
-};
-PKMN_OFFSET_ASSERT(Unk_14f1840, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_14f1840, field_1c0, 0x1c0);
-PKMN_OFFSET_ASSERT(Unk_14f1840, field_240, 0x240);
-PKMN_OFFSET_ASSERT(Unk_14f1840, field_7a2, 0x7a2);
-struct Unk_14f1850 {
-    Unk_14f1840 field_0;
-};
-struct Unk_f36040_List {
-    Unk_14f1840* Get() { return &field_0.field_0; }
-
-    Unk_14f1850 field_0;
-};
 
 struct Unk_f36040_Self {
     u8 _0[0x8];
@@ -92,7 +64,6 @@ void Unk_14edac0(void*);
 void Unk_14eead0(void*, u32, u32);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14f1870(void*, void*);
 Unk_7a4ba0_Maker Unk_149f4e0;
 
 UNK_LOCAL void Unk_f36fb0(void* captured, const s32* index);
@@ -107,11 +78,6 @@ UNK_LOCAL void Unk_f37300(void*, void*, u64, void*);
 UNK_LOCAL void Unk_f37460_update();
 UNK_LOCAL void Unk_f37470_set(const Unk_f37470*, Unk_f37470_arg1*);
 UNK_LOCAL void Unk_f37480_set(const Unk_f37480*, Unk_f37480_arg1*);
-
-// Holds a copy of a callable.
-inline void Unk_f36040_Set(Unk_add740_Callable& to, const Unk_add740_Callable& from) {
-    to.Assign(to.field_0.field_8, from);
-}
 
 // The view's list: what runs when it moves, when a cell is chosen and when one is shown.
 // 0x7100f36040
@@ -143,11 +109,6 @@ void Unk_f36040(void* a0) {
 }
 
 void Unk_f365f0(void* a0);
-
-inline void Unk_f36040_SetEntries(Unk_f36040_List* list,
-                                  Unk_239a418_Ref2<Unk_7a4ba0_List> entries) {
-    Unk_14f1870(list, &entries);
-}
 
 // An entry in the list for each icon.
 // 0x7100f36390
