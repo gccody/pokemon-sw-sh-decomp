@@ -26,7 +26,7 @@ public:
         u64 field_0[4];
     };
 
-    Unk_add740_Callable() : field_0() {}
+    Unk_add740_Callable() = default;
     // Holds a callable that captures one pointer. The functions are stored as plain words: their
     // stores are no pointers' to the compiler (0x7100add740 loads another callable's field_8 before
     // them).
@@ -88,7 +88,7 @@ public:
         }
     }
 
-    Ops field_0;
+    Ops field_0 = {};
     alignas(16) u8 field_20[0x60];
 
 private:
