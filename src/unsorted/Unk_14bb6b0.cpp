@@ -238,7 +238,7 @@ inline void Unk_Show(void* icon, void* path, u32 frame, const Unk_add740_Callabl
 }
 
 // 0x71014bb4c0: shows an item's picture.
-void Unk_14bb4c0(void* a0, u32 item) {
+void Unk_14bb4c0(void* a0, u16 item) {
     Unk_14bb6b0_Path path;
     u32 frame = 0;
     Unk_14bb6b0(&path, &frame, item);
