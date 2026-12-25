@@ -12,7 +12,7 @@
 
 // The class of the type 0x71027d8f98 (its getter is out of line), the base
 // of Unk_241b710, Unk_2419550 (vtable 0x7102419560) and the class of vtable
-// 0x710241f400: the constructors pass Unk_2399bf0 0xff and set +0x75 and
+// 0x710241f400: the constructors pass Unk_2399bf0 0xff (Unk_241f068's 5) and set +0x75 and
 // +0x78 the same way, and the vtables share slots 12-18 (15 is Unk_2419550's
 // own). Slot 12 keeps the time passed, in seconds (+0x78), and with slot 13
 // calls on to 15 and 16 while it's enabled (+0x75); enabling and disabling it
@@ -23,7 +23,7 @@ class Unk_27d8f98 : public Unk_2399bf0 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
 
-    Unk_27d8f98() : Unk_2399bf0(0xff), field_75(1), field_78(0) {}
+    explicit Unk_27d8f98(u8 arg = 0xff) : Unk_2399bf0(arg), field_75(1), field_78(0) {}
     // 0x710112e420, thunk 0x710112e4a0 (+0x48)
     void vf12(const Unk_23c1b18_Context& context) override {
         field_78 =
