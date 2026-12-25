@@ -152,6 +152,9 @@ void Unk_5d4d50(void* registry, u64 node);
 // constructor registers it with 0x71005d4d50).
 void Unk_5d4c20(void* self, Unk_2399590* node);
 
+// 0x71005d20e0: as Unk_2399590::Unk_5d1970, for a child.
+void Unk_5d20e0(void* node, void* child);
+
 class Unk_2399590 : public Unk_239a418 {
 public:
     // Its type, whose parent is the object's, inlined into vf_type.
@@ -173,6 +176,9 @@ public:
     // 0x71005d1970: adds a parent (if it isn't one yet), and itself to the
     // parent's children (if it isn't one yet).
     void Unk_5d1970(Unk_2399590* parent);
+    // 0x71005d2270: links it to the nodes it was given (+0xc0 and +0xf0), or to
+    // the registry's root and end.
+    void Unk_5d2270(Unk_2399590* root, Unk_2399590* end);
 
     Unk_2399590_Nodes field_60;  // its parents
     Unk_2399590_Nodes field_90;  // its children

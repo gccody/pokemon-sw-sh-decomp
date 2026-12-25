@@ -25,6 +25,8 @@
 //
 // The classes themselves are in src/gflib3/Unk_239a418.h: the handle
 // Unk_239a418 keeps its count in is on this object.
+#include <utility>
+
 #include "gflib3/Unk_239a418.h"
 
 // A reference to one of these objects (Unk_239a418_Ref's shape): it adds one
@@ -73,6 +75,9 @@ public:
         m_ptr = nullptr;
         return p;
     }
+    // Emptying a reference by swapping it with an empty one reads it again
+    // where the reference is destroyed after (Unk_5d5a00_Item::Clear).
+    void Swap(Unk_239a4c0_Ref& other) { std::swap(m_ptr, other.m_ptr); }
 
     T* m_ptr;
 };

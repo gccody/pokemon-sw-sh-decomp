@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 
 struct Unk_2399590;
 struct Unk_2399590_Arg;
@@ -114,7 +115,10 @@ struct TlsSlot {
 Unk_17e9010_Result* GetTlsValue(TlsSlot);
 }  // namespace os
 }  // namespace nn
-void Unk_5d3890(void*, void*);
+struct Unk_5d3890_Config;
+struct Unk_5d3890 {
+    explicit Unk_5d3890(const Unk_5d3890_Config&);
+};
 void Unk_5d3f50(u64);
 extern Unk_27736e0_Data_0* Unk_27736e0;
 extern u32 Unk_2771620;
@@ -164,7 +168,7 @@ void* Unk_5d41f0(void* a0) {
     }
     reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(p0);
     ++r1->field_80;
-    Unk_5d3890(r0, a0);
+    ::new (r0) Unk_5d3890(*static_cast<const Unk_5d3890_Config*>(a0));
     --r1->field_80;
     void* p1 = Unk_2773640.field_0;
     Unk_2773640.field_0 = r0;

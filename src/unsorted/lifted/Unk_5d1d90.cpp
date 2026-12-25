@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
-struct Unk_5d34c0;
+struct Unk_2399590;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -21,7 +21,7 @@ struct vector;
 }
 }  // namespace std
 template <>
-struct std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>> {
+struct std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -77,8 +77,8 @@ void Unk_5d1d90(void* a0, u64 a1) {
     Unk_5d1d90_Self* self = static_cast<Unk_5d1d90_Self*>(a0);
     u64 l0;
     l0 = a1;
-    std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>* p0 =
-        reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+    std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>* p0 =
+        reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
             &self->field_c0);
     u64* p1 = self->field_c0;
     u64* p2 = self->field_c8;
@@ -100,8 +100,8 @@ void Unk_5d1d90(void* a0, u64 a1) {
                     --r0->field_80;
                     ++self->field_c8;
                 } else {
-                    p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                        *reinterpret_cast<Unk_5d34c0* const*>(&l0));
+                    p0->__push_back_slow_path<Unk_2399590* const&>(
+                        *reinterpret_cast<Unk_2399590* const*>(&l0));
                 }
                 u64 v2 = self->field_130;
                 if (static_cast<u32>(v2) & 4) {
@@ -134,8 +134,8 @@ void Unk_5d1d90(void* a0, u64 a1) {
             --r1->field_80;
             ++self->field_c8;
         } else {
-            p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                *reinterpret_cast<Unk_5d34c0* const*>(&l0));
+            p0->__push_back_slow_path<Unk_2399590* const&>(
+                *reinterpret_cast<Unk_2399590* const*>(&l0));
         }
     }
     u64 v5 = self->field_130;
@@ -151,8 +151,8 @@ void Unk_5d1f00(void* a0, u64 a1) {
     Unk_5d1f00_Self* self = static_cast<Unk_5d1f00_Self*>(a0);
     u64 l0;
     l0 = a1;
-    std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>* p0 =
-        reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+    std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>* p0 =
+        reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
             &self->field_f0);
     u64* p1 = self->field_f0;
     u64* p2 = self->field_f8;
@@ -174,8 +174,8 @@ void Unk_5d1f00(void* a0, u64 a1) {
                     --r0->field_80;
                     ++self->field_f8;
                 } else {
-                    p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                        *reinterpret_cast<Unk_5d34c0* const*>(&l0));
+                    p0->__push_back_slow_path<Unk_2399590* const&>(
+                        *reinterpret_cast<Unk_2399590* const*>(&l0));
                 }
                 u64 v2 = self->field_130;
                 if (static_cast<u32>(v2) & 4) {
@@ -208,8 +208,8 @@ void Unk_5d1f00(void* a0, u64 a1) {
             --r1->field_80;
             ++self->field_f8;
         } else {
-            p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                *reinterpret_cast<Unk_5d34c0* const*>(&l0));
+            p0->__push_back_slow_path<Unk_2399590* const&>(
+                *reinterpret_cast<Unk_2399590* const*>(&l0));
         }
     }
     u64 v5 = self->field_130;

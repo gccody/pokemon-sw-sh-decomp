@@ -5,7 +5,7 @@
 #include <types.h>
 
 struct Unk_17e9010_Result;
-struct Unk_5d34c0;
+struct Unk_2399590;
 struct Unk_5d3680;
 template <typename>
 struct Unk_239a418_Ref;
@@ -74,7 +74,7 @@ PKMN_OFFSET_ASSERT(Unk_2399590, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_2399590, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2399590, field_78, 0x78);
 template <>
-struct std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>> {
+struct std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>> {
     template <class T0>
     void __push_back_slow_path(T0&&);
 };
@@ -144,7 +144,7 @@ void Unk_2399590::Unk_5d1970(Unk_2399590* a0) {
     Unk_5d1970_Arg1* p1_ = reinterpret_cast<Unk_5d1970_Arg1*>(a0);
     Unk_5d1970_Arg1* l0;
     Unk_2399590* l1;
-    std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>* p0;
+    std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>* p0;
     Unk_5d1970_Arg1** p1;
     Unk_5d1970_Arg1** p2;
     Unk_5d1970_Arg1** p3;
@@ -156,7 +156,7 @@ void Unk_2399590::Unk_5d1970(Unk_2399590* a0) {
     Unk_2399590** p9;
     Unk_5d1970_Arg1** p10;
     l0 = p1_;
-    p0 = reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+    p0 = reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
         &field_60);
     p1 = field_60;
     p2 = field_68;
@@ -172,8 +172,8 @@ void Unk_2399590::Unk_5d1970(Unk_2399590* a0) {
                     }
                     ++field_68;
                 } else {
-                    p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                        *reinterpret_cast<Unk_5d34c0**>(&l0));
+                    p0->__push_back_slow_path<Unk_2399590* const&>(
+                        *reinterpret_cast<Unk_2399590**>(&l0));
                 }
             label1:;
                 p4 = l0;
@@ -235,7 +235,7 @@ void Unk_5d20e0(void* a0, void* a1) {
     Unk_5d20e0_Arg1* p1_ = static_cast<Unk_5d20e0_Arg1*>(a1);
     Unk_5d20e0_Arg1* l0;
     Unk_5d20e0_Self* l1;
-    std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>* p0;
+    std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>* p0;
     Unk_5d20e0_Arg1** p1;
     Unk_5d20e0_Arg1** p2;
     Unk_5d20e0_Arg1** p3;
@@ -247,7 +247,7 @@ void Unk_5d20e0(void* a0, void* a1) {
     Unk_5d20e0_Self** p9;
     Unk_5d20e0_Arg1** p10;
     l0 = p1_;
-    p0 = reinterpret_cast<std::__1::vector<Unk_5d34c0*, Unk_2771620_Allocator<Unk_5d34c0*>>*>(
+    p0 = reinterpret_cast<std::__1::vector<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>>*>(
         &self->field_90);
     p1 = self->field_90;
     p2 = self->field_98;
@@ -263,8 +263,8 @@ void Unk_5d20e0(void* a0, void* a1) {
                     }
                     ++self->field_98;
                 } else {
-                    p0->__push_back_slow_path<Unk_5d34c0* const&>(
-                        *reinterpret_cast<Unk_5d34c0**>(&l0));
+                    p0->__push_back_slow_path<Unk_2399590* const&>(
+                        *reinterpret_cast<Unk_2399590**>(&l0));
                 }
             label1:;
                 p4 = l0;
