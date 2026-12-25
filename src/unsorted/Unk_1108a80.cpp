@@ -1,8 +1,7 @@
 // Scope: common
 // The camp's choice of what comes next (likely a Pokemon's), by the state of
 // what the object holds (+0x58), by a table of flags (+0xc0) and by chance.
-// Three more functions of the range (1109320, 11095a0, 11098a0) belong here and
-// don't match yet. Placeholder names: rename once the classes are known.
+// Placeholder names: rename once the classes are known.
 #include <time.h>
 #include <types.h>
 
@@ -47,6 +46,8 @@ f32 Unk_ead150(Unk_ead0f0_Random*, f32);
 void Unk_eaed70(void*);
 void Unk_1108830(void*, u32);
 tm Unk_13708c0(void*);
+s32 Unk_1108740(void*);
+bool Unk_11094a0(void*);
 u32 Unk_1109c80(void* self, u32 kind);
 
 // The amount for a level: that of the first range it's in.
@@ -218,6 +219,87 @@ u32 Unk_1108ca0(void* a0, u32 a1, u32 a2, bool a3) {
     return 1;
 }
 
+inline f32 Unk_1109320_Random(f32 max) {
+    return Unk_ead150(reinterpret_cast<Unk_ead0f0_Random*>(Unk_24ba5a8->field_98), max);
+}
+
+// One of three by its share, from 1.
+// 0x7101109320
+u32 Unk_1109320(void* a0) {
+    Unk_1108a80_Self* self = static_cast<Unk_1108a80_Self*>(a0);
+    if (self->field_a0.Get() == nullptr)
+        return 1;
+    f32 shares[3];
+    shares[0] = self->field_a0.Get()->Root()->field_e();
+    shares[1] = self->field_a0.Get()->Root()->field_8();
+    shares[2] = self->field_a0.Get()->Root()->field_6();
+    if (Unk_11094a0(self))
+        shares[1] += shares[1];
+    for (u32 i = 1; i < 3; ++i)
+        shares[i] += shares[i - 1];
+    const f32 at = Unk_1109320_Random(shares[2]);
+    if (!(at <= shares[0])) {
+        if (at <= shares[1])
+            return 2;
+        if (at <= shares[2])
+            return 3;
+    }
+    return 1;
+}
+
+// A kind that can be chosen, and whether it's allowed: by a margin, if that isn't below 0.
+struct Unk_11095a0_Choice {
+    Unk_11095a0_Choice(u32 kind, bool allowed) : field_0(kind), field_4(allowed) {}
+    Unk_11095a0_Choice(u32 kind, s32 margin) : Unk_11095a0_Choice(kind, margin >= 0) {}
+
+    u32 field_0;
+    bool field_4;
+};
+
+// One of the choices that are allowed and that the table has, by chance.
+template <size_t N>
+static u32 Unk_11095a0_Choose(const Unk_1108a80_Self* self,
+                              Unk_11095a0_Choice (&choices)[N],
+                              u32 otherwise) {
+    size_t last = N;
+    while (last-- != 0) {
+        const size_t i = std::uniform_int_distribution<size_t>(0, last)(*Unk_24ba5a8->field_98);
+        if (choices[i].field_4 && self->Has(choices[i].field_0))
+            return choices[i].field_0;
+        choices[i] = choices[last];
+    }
+    return otherwise;
+}
+
+// NON_MATCHING: Unk_11095a0_Choose computes the chosen entry's address again after the draw in the
+// original; here it's kept from both ways to it.
+// 0x71011095a0
+u32 Unk_11095a0(void* a0) {
+    Unk_1108a80_Self* self = static_cast<Unk_1108a80_Self*>(a0);
+    Unk_11095a0_Choice choices[] = {{0x21, Unk_1108740(self)},
+                                    {0x25, Unk_1108740(self) - 2},
+                                    {0x26, Unk_1108740(self) - 1},
+                                    {0x27, Unk_1108740(self) - 4},
+                                    {0x28, Unk_1108740(self) - 6}};
+    return Unk_11095a0_Choose(self, choices, 0x57);
+}
+
+// NON_MATCHING: Unk_11095a0_Choose computes the chosen entry's address again after the draw in the
+// original; here it's kept from both ways to it.
+// 0x71011098a0
+u32 Unk_11098a0(void* a0) {
+    Unk_1108a80_Self* self = static_cast<Unk_1108a80_Self*>(a0);
+    Unk_11095a0_Choice choices[] = {{0x2a, Unk_1108740(self) - 4},
+                                    {0x2b, Unk_1108740(self) - 5},
+                                    {0x30, Unk_1108740(self) - 4},
+                                    {0x21, 0},
+                                    {0x25, 0},
+                                    {0x26, 0},
+                                    {0x27, 0},
+                                    {0x28, 0}};
+    return Unk_11095a0_Choose(self, choices, 0x57);
+}
+
 // 0x7101109b30
 u32 Unk_1109b30(void* a0) {
     Unk_1108a80_Self* self = static_cast<Unk_1108a80_Self*>(a0);
@@ -240,4 +322,48 @@ u32 Unk_1109c80(void* a0, u32 a1) {
     if (self->Has(11))
         return 11;
     return 7;
+}
+
+// NON_MATCHING: Unk_11095a0_Choose computes the chosen entry's address again after the draw in the
+// original; here it's kept from both ways to it.
+// 0x7101109d80
+u32 Unk_1109d80(void* a0) {
+    Unk_1108a80_Self* self = static_cast<Unk_1108a80_Self*>(a0);
+    Unk_11095a0_Choice choices[] = {{0x21, static_cast<s32>(Unk_1108ca0_767870(self))},
+                                    {0x20, static_cast<s32>(Unk_1108ca0_767870(self))},
+                                    {0x25, Unk_1108ca0_767870(self) - 1},
+                                    {0x26, static_cast<s32>(Unk_1108ca0_767870(self))},
+                                    {0x27, Unk_1108ca0_767870(self) - 2},
+                                    {0x28, Unk_1108ca0_767870(self) - 3},
+                                    {0x22, Unk_1108ca0_767870(self) - 1},
+                                    {0x23, Unk_1108ca0_767870(self) >= 2 ||
+                                               (Unk_1108ca0_767870(self) >= 1 && !self->Has(0x22))},
+                                    {0x24, Unk_1108ca0_767870(self) - 3}};
+    if (Unk_1108ca0_Chance(0.5f) && self->field_a0.Get() != nullptr) {
+        switch (self->field_a0.Get()->Root()->field_c()) {
+            case 0:
+                if (choices[8].field_4 && self->Has(0x24))
+                    return 0x24;
+                if (choices[7].field_4 && self->Has(0x23))
+                    return 0x23;
+                if (choices[6].field_4 && self->Has(0x22))
+                    return 0x22;
+                break;
+            case 1:
+                if (choices[5].field_4 && self->Has(0x28))
+                    return 0x28;
+                if (choices[4].field_4 && self->Has(0x27))
+                    return 0x27;
+                if (choices[3].field_4 && self->Has(0x26))
+                    return 0x26;
+                if (choices[2].field_4 && self->Has(0x25))
+                    return 0x25;
+                break;
+            case 2:
+                if (choices[1].field_4 && self->Has(0x20))
+                    return 0x20;
+                break;
+        }
+    }
+    return Unk_11095a0_Choose(self, choices, 0x55);
 }

@@ -28,6 +28,15 @@ struct Unk_1109c80_Root : flatbuffers::Table {
     }
 };
 
+// The camp's settings for a group of what it holds: which moves it prefers, and the shares of the
+// ways to move.
+struct Unk_1109320_Root : flatbuffers::Table {
+    s32 field_6() const { return GetField<s32>(6, 0); }
+    s32 field_8() const { return GetField<s32>(8, 0); }
+    u32 field_c() const { return GetField<u32>(12, 0); }
+    s32 field_e() const { return GetField<s32>(14, 0); }
+};
+
 // A resource whose root table is a T.
 template <class T>
 struct Unk_1108a80_Resource : Unk_11364d0_Resource {
@@ -62,7 +71,9 @@ struct Unk_1108a80_Self {
     u8 field_54;
     void* field_58;
     Unk_1108a80_ResourceRef<Unk_1109b30_Root> field_60;
-    u8 _68[0x58];
+    u8 _68[0x38];
+    Unk_1108a80_ResourceRef<Unk_1109320_Root> field_a0;
+    u8 _a8[0x18];
     Unk_1108a80_ResourceRef<Unk_1109c80_Root> field_c0;
     u8 _c8[0x5c];
     u32 field_124;
@@ -73,6 +84,7 @@ PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_124, 0x124);
 PKMN_OFFSET_ASSERT(Unk_1108a80_Self, field_12c, 0x12c);
