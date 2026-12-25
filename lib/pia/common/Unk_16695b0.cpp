@@ -3,9 +3,39 @@
 // WaitUntilLeaderLeavesMesh (lib/pia/common/Unk_16695b0.h).
 #include "pia/common/Unk_16695b0.h"
 
+void Unk_1725280(void*);
+
 namespace nn {
 namespace pia {
 namespace lan {
+
+// 0x71016693a0
+LanMatchJointSessionJob::Result LanMatchJointSessionJob::Unk_16693a0() {
+    Unk_1725280(this);
+    Unk_27fc0a8->field_15d = true;
+    SetStep(&LanMatchJointSessionJob::WaitNextSessionId, "LanMatchJointSessionJob::WaitNextSessionId");
+    switch (field_90) {
+        case 7:
+            if (field_f4) {
+                SetStep(&LanMatchJointSessionJob::StartJoinMatchmakeSession, "LanMatchJointSessionJob::StartJoinMatchmakeSession");
+            }
+            break;
+        case 9:
+        case 10:
+            if (field_f4) {
+                SetStep(&LanMatchJointSessionJob::SendInvitationAsCompanion, "LanMatchJointSessionJob::SendInvitationAsCompanion");
+            } else {
+                SetStep(&LanMatchJointSessionJob::SendAnswerToInvitation, "LanMatchJointSessionJob::SendAnswerToInvitation");
+            }
+            break;
+        case 8:
+            if (field_f4) {
+                SetStep(&LanMatchJointSessionJob::StartRandomMatchmake, "LanMatchJointSessionJob::StartRandomMatchmake");
+            }
+            break;
+    }
+    return {0};
+}
 
 // 0x71016695b0
 LanMatchJointSessionJob::Result LanMatchJointSessionJob::StartJoinMatchmakeSession() {

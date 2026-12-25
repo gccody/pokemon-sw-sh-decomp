@@ -3,7 +3,7 @@
 // a common::StepSequenceJob (lib/pia/common/Unk_16998e0.h). Its small virtual
 // functions are in lib/nx_middleware/class and lib/pia/gen. Its steps are
 // named after the strings stored with them ("LanMatchJointSessionJob::<step>");
-// 0x71016695b0-0x710166a3a0 are in Unk_16695b0.cpp and Unk_1669da0.cpp
+// 0x71016693a0-0x710166a3a0 are in Unk_16695b0.cpp and Unk_1669da0.cpp
 // (WaitNextSessionId, 0x71016694f0, isn't decompiled yet). Most of them first check whether the session is gone
 // (Unk_172be20 is 5) and then fail the job's context with 0xc406; that check is
 // written out in each (clang keeps a shared inline helper out of line). Other
@@ -32,6 +32,7 @@ class LanMatchJointSessionJob : public common::StepSequenceJob {
 public:
     typedef common::Unk_165bb20_result Result;
 
+    Result Unk_16693a0();  // its first step
     Result StartJoinMatchmakeSession();
     Result StartRandomMatchmake();
     Result SendInvitationAsCompanion();
@@ -62,11 +63,14 @@ public:
     Result ProcessComplete();
 
     Unk_1655080* m_Context;
-    u8 _60[0xf4 - 0x60];
+    u8 _60[0x90 - 0x60];
+    u32 field_90;  // what kind of session is joined
+    u8 _94[0xf4 - 0x94];
     bool field_f4;  // picks SendInvitationAsCompanion over SendAnswerToInvitation
     bool field_f5;  // picks StartCreateNextMesh over StartGetNextMeshHostStationLocation
 };
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, m_Context, 0x58);
+PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_90, 0x90);
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_f4, 0xf4);
 PKMN_OFFSET_ASSERT(LanMatchJointSessionJob, field_f5, 0xf5);
 
