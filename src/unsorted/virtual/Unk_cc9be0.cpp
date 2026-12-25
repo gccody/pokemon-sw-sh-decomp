@@ -5,7 +5,9 @@
 #include <types.h>
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
-void Unk_c67a60(u64, void*);
+struct Unk_c67a60_Self;
+struct Unk_c68970;
+void* Unk_c67a60(Unk_c67a60_Self* self, Unk_c68970* object);
 void Unk_ccb590(void*, u64, u64);
 void Unk_ccc300(void*, u64, u64);
 void Unk_ccca20(void*, u64, u64);
@@ -204,7 +206,7 @@ PKMN_OFFSET_ASSERT(Unk_23e13a8, field_80, 0x80);
 
 // 0x7100ccacb0
 void Unk_23e13a8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccacc0
@@ -305,7 +307,7 @@ PKMN_OFFSET_ASSERT(Unk_23e15c8, field_80, 0x80);
 
 // 0x7100ccc200
 void Unk_23e15c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccc210
@@ -371,7 +373,7 @@ PKMN_OFFSET_ASSERT(Unk_23e16c8, field_80, 0x80);
 
 // 0x7100ccc920
 void Unk_23e16c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccc930
@@ -437,7 +439,7 @@ PKMN_OFFSET_ASSERT(Unk_23e17c8, field_80, 0x80);
 
 // 0x7100ccd040
 void Unk_23e17c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccd050
@@ -503,7 +505,7 @@ PKMN_OFFSET_ASSERT(Unk_23e18c8, field_80, 0x80);
 
 // 0x7100ccd9e0
 void Unk_23e18c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccd9f0
@@ -569,7 +571,7 @@ PKMN_OFFSET_ASSERT(Unk_23e19c8, field_80, 0x80);
 
 // 0x7100cce0f0
 void Unk_23e19c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cce100
@@ -635,7 +637,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1ac8, field_80, 0x80);
 
 // 0x7100cce800
 void Unk_23e1ac8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cce810
@@ -701,7 +703,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1bc8, field_80, 0x80);
 
 // 0x7100ccef10
 void Unk_23e1bc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccef20
@@ -767,7 +769,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1cc8, field_80, 0x80);
 
 // 0x7100ccf7c0
 void Unk_23e1cc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccf7d0
@@ -833,7 +835,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1dc8, field_80, 0x80);
 
 // 0x7100ccfed0
 void Unk_23e1dc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100ccfee0
@@ -899,7 +901,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1ec8, field_80, 0x80);
 
 // 0x7100cd05e0
 void Unk_23e1ec8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd05f0
@@ -965,7 +967,7 @@ PKMN_OFFSET_ASSERT(Unk_23e1fc8, field_80, 0x80);
 
 // 0x7100cd0cf0
 void Unk_23e1fc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd0d00
@@ -1031,7 +1033,7 @@ PKMN_OFFSET_ASSERT(Unk_23e20c8, field_80, 0x80);
 
 // 0x7100cd1400
 void Unk_23e20c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd1410
@@ -1097,7 +1099,7 @@ PKMN_OFFSET_ASSERT(Unk_23e21c8, field_80, 0x80);
 
 // 0x7100cd1b10
 void Unk_23e21c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd1b20
@@ -1163,7 +1165,7 @@ PKMN_OFFSET_ASSERT(Unk_23e22c8, field_80, 0x80);
 
 // 0x7100cd2230
 void Unk_23e22c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd2240
@@ -1229,7 +1231,7 @@ PKMN_OFFSET_ASSERT(Unk_23e23c8, field_80, 0x80);
 
 // 0x7100cd2940
 void Unk_23e23c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd2950
@@ -1295,7 +1297,7 @@ PKMN_OFFSET_ASSERT(Unk_23e24c8, field_80, 0x80);
 
 // 0x7100cd3050
 void Unk_23e24c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd3060
@@ -1361,7 +1363,7 @@ PKMN_OFFSET_ASSERT(Unk_23e25c8, field_80, 0x80);
 
 // 0x7100cd3760
 void Unk_23e25c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd3770
@@ -1427,7 +1429,7 @@ PKMN_OFFSET_ASSERT(Unk_23e26c8, field_80, 0x80);
 
 // 0x7100cd3e70
 void Unk_23e26c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd3e80
@@ -1493,7 +1495,7 @@ PKMN_OFFSET_ASSERT(Unk_23e27c8, field_80, 0x80);
 
 // 0x7100cd4580
 void Unk_23e27c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd4590
@@ -1559,7 +1561,7 @@ PKMN_OFFSET_ASSERT(Unk_23e28c8, field_80, 0x80);
 
 // 0x7100cd4c90
 void Unk_23e28c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd4ca0
@@ -1625,7 +1627,7 @@ PKMN_OFFSET_ASSERT(Unk_23e29c8, field_80, 0x80);
 
 // 0x7100cd53a0
 void Unk_23e29c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd53b0
@@ -1691,7 +1693,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2ac8, field_80, 0x80);
 
 // 0x7100cd5ac0
 void Unk_23e2ac8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd5ad0
@@ -1757,7 +1759,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2bc8, field_80, 0x80);
 
 // 0x7100cd61d0
 void Unk_23e2bc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd61e0
@@ -1823,7 +1825,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2cc8, field_80, 0x80);
 
 // 0x7100cd68e0
 void Unk_23e2cc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd68f0
@@ -1889,7 +1891,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2dc8, field_80, 0x80);
 
 // 0x7100cd6ff0
 void Unk_23e2dc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd7000
@@ -1955,7 +1957,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2ec8, field_80, 0x80);
 
 // 0x7100cd7700
 void Unk_23e2ec8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd7710
@@ -2021,7 +2023,7 @@ PKMN_OFFSET_ASSERT(Unk_23e2fc8, field_80, 0x80);
 
 // 0x7100cd7e10
 void Unk_23e2fc8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd7e20
@@ -2087,7 +2089,7 @@ PKMN_OFFSET_ASSERT(Unk_23e30c8, field_80, 0x80);
 
 // 0x7100cd8520
 void Unk_23e30c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd8530
@@ -2153,7 +2155,7 @@ PKMN_OFFSET_ASSERT(Unk_23e31c8, field_80, 0x80);
 
 // 0x7100cd8c30
 void Unk_23e31c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd8c40
@@ -2219,7 +2221,7 @@ PKMN_OFFSET_ASSERT(Unk_23e32c8, field_80, 0x80);
 
 // 0x7100cd9340
 void Unk_23e32c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd9350
@@ -2285,7 +2287,7 @@ PKMN_OFFSET_ASSERT(Unk_23e33c8, field_80, 0x80);
 
 // 0x7100cd9a50
 void Unk_23e33c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cd9a60
@@ -2351,7 +2353,7 @@ PKMN_OFFSET_ASSERT(Unk_23e34c8, field_80, 0x80);
 
 // 0x7100cda160
 void Unk_23e34c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cda170
@@ -2417,7 +2419,7 @@ PKMN_OFFSET_ASSERT(Unk_23e35c8, field_80, 0x80);
 
 // 0x7100cda870
 void Unk_23e35c8::vf2(u64 value) {
-    Unk_c67a60(value, this);
+    Unk_c67a60(reinterpret_cast<Unk_c67a60_Self*>(value), reinterpret_cast<Unk_c68970*>(this));
 }
 
 // 0x7100cda880

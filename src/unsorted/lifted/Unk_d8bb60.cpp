@@ -4,10 +4,6 @@
 #include <types.h>
 
 struct Unk_239a418_Allocator;
-struct Unk_767160;
-struct Unk_767810;
-struct Unk_767830;
-struct Unk_7847d0;
 struct Unk_cb1610;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
@@ -150,29 +146,6 @@ struct Unk_d90b20_Local70 {
     u8 field_20[0x10];
 };
 PKMN_OFFSET_ASSERT(Unk_d90b20_Local70, field_20, 0x20);
-struct Unk_d919a0_Arg1_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_d919a0_Arg1_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10(u32);
-    virtual void* vf11(u32);
-    u8 _8[0x40];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_d919a0_Arg1_0, field_48, 0x48);
 struct Unk_27771d8 {
     static Unk_239a418_Type* Unk_GetType();
 };
@@ -201,11 +174,6 @@ bool Unk_cb2e60();
 bool Unk_cb1840(void*, void*);
 void Unk_cb1610_set(Unk_cb1610*, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
-u32 Unk_7847d0_getField88(const Unk_7847d0*);
-bool Unk_767950(void*, u32);
-u32 Unk_767160_call(const Unk_767160*);
-u32 Unk_767810_call(const Unk_767810*);
-void Unk_767830_call(const Unk_767830*, u32);
 
 // 0x7100d8bb60
 Unk_23ee5c8* Unk_d8bb60(void* a0, void* a1) {
@@ -293,55 +261,6 @@ bool Unk_d90b20(void*, void* a1) {
     }
     reinterpret_cast<Unk_d90b20_Arg1_0_90_48*>(&p0->field_48)->vf3();
     return false;
-}
-
-// 0x7100d919a0
-void Unk_d919a0(u64, void* a1) {
-    Unk_d919a0_Arg1_0** p1_ = static_cast<Unk_d919a0_Arg1_0**>(a1);
-    u32 r0 = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(*p1_));
-    Unk_d919a0_Arg1_0* p0 = *p1_;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_d919a0_Arg1_0_48*>(&p0->field_48)->vf2();
-    }
-    u32 r1 = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(p0));
-    u32 v1;
-    if (r1 != 0) {
-        u32 v0 = 0;
-        for (;;) {
-            void* r2 = p0->vf11(v0);
-            bool r3 = Unk_767950(r2, 2);
-            u32 r4 = Unk_767160_call(static_cast<const Unk_767160*>(r2));
-            if (!r3 && (r4 == 0x28 || r4 == 0x31 || r4 == 0xf3)) {
-                v1 = 2;
-                break;
-            }
-            u32 v2 = v0 + 1;
-            if (v2 >= r1) {
-                v1 = 1;
-                break;
-            }
-            v0 = v2;
-        }
-    } else {
-        v1 = 1;
-    }
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_d919a0_Arg1_0_48*>(&p0->field_48)->vf3();
-    }
-    if (r0 == 0) {
-        return;
-    }
-    u32 v3 = 0;
-    do {
-        void* r5 = (*p1_)->vf10(v3);
-        if (Unk_767950(r5, 0)) {
-            u32 v4 = Unk_767810_call(static_cast<const Unk_767810*>(r5)) - v1;
-            Unk_767830_call(static_cast<const Unk_767830*>(r5),
-                            v4 & ~(static_cast<s32>(v4) >> 0x1f));
-        }
-        u32 v5 = v3 + 1;
-        v3 = v5;
-    } while (r0 != v3);
 }
 
 // 0x7100d920c0
