@@ -28,7 +28,7 @@ u32 Unk_2432ae0::Unk_1379eb0() {
 }
 
 // 0x7101379ef0
-u8 Unk_2432ae0::Unk_1379ef0() {
+u32 Unk_2432ae0::Unk_1379ef0() {
     return field_60.field_4b02;
 }
 

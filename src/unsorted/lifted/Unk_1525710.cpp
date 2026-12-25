@@ -10,7 +10,6 @@ struct Unk_151cd10;
 struct Unk_15288d0;
 struct Unk_239a418;
 struct Unk_5cfaf0_Name;
-struct Unk_eb8ea0;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
@@ -221,16 +220,6 @@ struct Unk_1539850_Self_68_60 {
     virtual void* vf0();
 };
 struct Unk_1539850_Self_68;
-struct Unk_1539850_Self {
-    u64 _0[0xd];
-    Unk_1539850_Self_68* field_68;
-    u8 _70[0x10];
-    void* field_80;
-    void* field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_1539850_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_1539850_Self, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_1539850_Self, field_88, 0x88);
 struct Unk_1539850_Self_68 {
     u64 _0[0xc];
     Unk_1539850_Self_68_60* field_60;
@@ -257,9 +246,6 @@ void Unk_151cd10_call(const Unk_151cd10*, void*);
 void* Unk_1527950(void*);
 bool Unk_1527af0(void*);
 void Unk_15247e0(void*, u32);
-bool Unk_eb8e80(u64);
-u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
-void Unk_1447e00(void*, void*);
 
 // 0x7101525710
 void Unk_2447cf0::Unk_1525710(Unk_23f6118* a0) {
@@ -479,51 +465,4 @@ bool Unk_1535850(void* a0) {
     Unk_15247e0(self->field_78, 1);
     Unk_151c2f0_setField6c(reinterpret_cast<Unk_151c2f0*>(p2), 0xb);
     return true;
-}
-
-// 0x7101539850
-bool Unk_1539850(void* a0) {
-    Unk_1539850_Self* self = static_cast<Unk_1539850_Self*>(a0);
-    bool v0;
-    if (Unk_eb8e80(reinterpret_cast<u64>(self->field_80))) {
-        Unk_1539850_Self_68* p0 = self->field_68;
-        Unk_1539850_Self_68_60* p2;
-        if (p0 != nullptr) {
-            Unk_1539850_Self_68_60* p1 = p0->field_60;
-            if (p1 != nullptr) {
-                void* r0 = p1->vf0();
-                void* r1 = Unk_2447af8::Unk_GetType();
-                if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r0),
-                                static_cast<Unk_239a418_Type*>(r1))) {
-                    p2 = nullptr;
-                } else {
-                    p2 =
-                        reinterpret_cast<Unk_1539850_Self_68_60*>(reinterpret_cast<u8*>(p1) - 0x50);
-                }
-            } else {
-                p2 = p1;
-            }
-        } else {
-            p2 = nullptr;
-        }
-        u32 r2 = Unk_eb8ea0_get(static_cast<const Unk_eb8ea0*>(self->field_80));
-        if (r2 != 1) {
-            if (r2 == 0) {
-                Unk_151c2d0_Result* r3 =
-                    Unk_151c2d0_getField60(reinterpret_cast<const Unk_151c2d0*>(p2));
-                r3->field_4 = 1;
-                Unk_1447e00(self->field_88, r3->field_10);
-                Unk_151c2f0_setField6c(reinterpret_cast<Unk_151c2f0*>(p2), 2);
-                v0 = true;
-            } else {
-                v0 = false;
-            }
-        } else {
-            Unk_151c2f0_setField6c(reinterpret_cast<Unk_151c2f0*>(p2), 0xe);
-            v0 = true;
-        }
-    } else {
-        v0 = false;
-    }
-    return v0;
 }
