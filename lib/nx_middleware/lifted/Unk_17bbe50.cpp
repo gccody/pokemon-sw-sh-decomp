@@ -38,7 +38,8 @@ struct Unk_17bbe50_Self_110 {
     u64 field_0;
     Unk_17bbe50_S0* field_8;
 };
-void Unk_17aad00(void*, void*);
+struct Unk_17aad00_Pane;
+void Unk_17aad00(Unk_17aad00_Pane*, void*);
 void Unk_179cd30(u64);
 void Unk_17a67c0(void*, u64);
 void Unk_179a100_call(Unk_179a100*);
@@ -46,7 +47,7 @@ void Unk_179a100_call(Unk_179a100*);
 // 0x71017bbe50
 void Unk_17bbe50(void* a0, void* a1) {
     Unk_17bbe50_Self* self = static_cast<Unk_17bbe50_Self*>(a0);
-    Unk_17aad00(self, a1);
+    Unk_17aad00(reinterpret_cast<Unk_17aad00_Pane*>(self), a1);
     u64 v0 = self->field_120;
     if (v0 != 0) {
         Unk_179cd30(v0);

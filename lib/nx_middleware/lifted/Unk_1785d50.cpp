@@ -288,7 +288,8 @@ u32 Unk_17afd30(void*, void*, u32);
 Unk_17ab140_Vector2 Unk_17ab140(void*);
 void Unk_179a340(void*, void*, void*, void*, u32, u64);
 extern u8 Unk_1f495ec __attribute__((visibility("hidden")));
-void Unk_17aad00(void*, void*);
+struct Unk_17aad00_Pane;
+void Unk_17aad00(Unk_17aad00_Pane*, void*);
 void Unk_17a67c0(void*, u64);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
@@ -546,7 +547,7 @@ void Unk_17ae480(void* a0, void* a1) {
 // 0x71017b5bf0
 u64 Unk_17b5bf0(void* a0, void* a1) {
     Unk_17b5bf0_Self* self = static_cast<Unk_17b5bf0_Self*>(a0);
-    Unk_17aad00(self, a1);
+    Unk_17aad00(reinterpret_cast<Unk_17aad00_Pane*>(self), a1);
     Unk_17b5bf0_Self_140* p0 = self->field_140;
     if (p0 != nullptr && !(p0->field_49 & 1)) {
         Unk_17a67c0(p0, reinterpret_cast<u64>(a1));

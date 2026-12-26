@@ -109,7 +109,11 @@ extern u8 Unk_239b378;
 bool Unk_17d89f0(void*, void*, u32, void*, u64, void*);
 void Unk_1788610(Unk_1787d90_CommandBuffer*, s32, const Unk_178d730_Address*, s64, u64);
 void* Unk_17e8ee0(u64, u32);
-void Unk_17d8600(void*, u64, void*, u64, void*, void*, void*, void*);
+struct Unk_17d8600_Shader;
+struct Unk_17d8600_Super;
+struct Unk_17d8600_Resource;
+struct Unk_17d8600_Stripe;
+void Unk_17d8600(Unk_1787d90_CommandBuffer*, u64, void*, u64, const Unk_17d8600_Shader*, const Unk_17d8600_Resource*, const Unk_17d8600_Super*, const Unk_17d8600_Stripe*);
 
 // 0x71017d5e10
 void Unk_17d5e10(void* a0, u64 a1, void* a2) {
@@ -161,7 +165,7 @@ void Unk_17d84a0(void* a0, void* a1, void* a2, u32 a3, u64 a4, void* a5) {
             break;
         }
         if (p8->field_78 >= 1) {
-            Unk_17d8600(a0, v0, p3, reinterpret_cast<u64>(p2_), p4, p2, p0, p8);
+            Unk_17d8600(static_cast<Unk_1787d90_CommandBuffer*>(a0), v0, p3, reinterpret_cast<u64>(p2_), static_cast<const Unk_17d8600_Shader*>(p4), static_cast<const Unk_17d8600_Resource*>(p2), reinterpret_cast<const Unk_17d8600_Super*>(p0), reinterpret_cast<const Unk_17d8600_Stripe*>(p8));
         }
         Unk_17d84a0_Arg2_418_18* p9 = p8->field_68;
         p8 = p9;
@@ -176,7 +180,7 @@ void Unk_17d84a0(void* a0, void* a1, void* a2, u32 a3, u64 a4, void* a5) {
         Unk_17d84a0_S0* p10 = static_cast<Unk_17d84a0_S1*>(p2_->field_b0)[v4].field_18;
         s32 v7;
         if (p10 != nullptr && p10->field_84 != 0 && p10->field_78 >= 1) {
-            Unk_17d8600(a0, v0, p3, reinterpret_cast<u64>(p2_), p4, p2, p0, p10);
+            Unk_17d8600(static_cast<Unk_1787d90_CommandBuffer*>(a0), v0, p3, reinterpret_cast<u64>(p2_), static_cast<const Unk_17d8600_Shader*>(p4), static_cast<const Unk_17d8600_Resource*>(p2), reinterpret_cast<const Unk_17d8600_Super*>(p0), reinterpret_cast<const Unk_17d8600_Stripe*>(p10));
             s32 v6 = p2_->field_230;
             v7 = v6;
         } else {

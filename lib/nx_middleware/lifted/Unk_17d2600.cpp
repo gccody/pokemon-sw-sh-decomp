@@ -443,9 +443,6 @@ struct Unk_17dcf00_Self_418_18 {
     Unk_17dcf00_Self_418_18* field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_17dcf00_Self_418_18, field_68, 0x68);
-struct Unk_2494740 {
-    ~Unk_2494740();
-};
 struct Unk_17df650_Arg2_a0 {
     u8 _0[0x752];
     u8 field_752;
@@ -1019,12 +1016,6 @@ u32 Unk_17dcf00(void* a0) {
         p2 = p3;
     }
     return v1;
-}
-
-// 0x71017de2c0
-void Unk_17de2c0(void* a0) {
-    static_cast<Unk_2494740*>(a0)->~Unk_2494740();
-    operator delete(a0);
 }
 
 // 0x71017df650
