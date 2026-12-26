@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+class Unk_239a418_Handle;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -117,7 +118,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x71007f5f60
-void Unk_7f5f60(void* a0, u64 a1, u64 a2, u32 a3, void* a4, void* a5) {
+void Unk_7f5f60(void* a0, Unk_239a418_Handle& a1, u64 a2, u32 a3, void* a4, void* a5) {
     Unk_7f5f60_Self* self = static_cast<Unk_7f5f60_Self*>(a0);
     Unk_24ba5a8_Data_0* p0 = Unk_24ba5a8;
     memset(self, 0, 0xce0);
@@ -125,7 +126,7 @@ void Unk_7f5f60(void* a0, u64 a1, u64 a2, u32 a3, void* a4, void* a5) {
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, p0, a4, a5);
     Unk_e87fe0(0x48232cc4d6902eac, self->field_310);
-    Unk_7f4000(self, a1, a5);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a1), a5);
     Unk_7f4210(self, 2, a3, a5);
     Unk_7f5210(reinterpret_cast<u64>(self), 1, a2, a5);
     self->field_0 = 0x100000000;
