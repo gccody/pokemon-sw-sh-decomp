@@ -106,7 +106,7 @@ bool Unk_82aca0(const Unk_23acc98* self, u32 flags);
 bool Unk_82acb0(const Unk_23acc98* self, const Unk_7ee6b0* a, const Unk_7ee6b0* b);
 void* Unk_82b500_getField28(const Unk_82b500* self);
 bool Unk_82b7b0_check(const Unk_82b7b0* self, u8 value);
-void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
+void Unk_82c6b0(void* self, Unk_819c80_Out* out, const Unk_85cfe0_Arg* in);
 u32 Unk_82d930(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
 bool Unk_8362b0(void* self, void* poke);
 u8 Unk_836f10(void* self,

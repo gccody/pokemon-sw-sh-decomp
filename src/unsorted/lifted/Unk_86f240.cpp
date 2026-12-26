@@ -82,7 +82,7 @@ bool Unk_81ae20(const Unk_819600_Self*, u8);
 void Unk_819640_call(const Unk_819640*, u32, u32);
 extern const u16 Unk_1f135e4[] __attribute__((visibility("hidden")));
 u32 Unk_7f2530_getField341(const Unk_7f2530*);
-u8 Unk_7f7220(u32, void*);
+u8 Unk_7f7220(u32, u8*);
 bool Unk_7f0670(const Unk_7ee6b0*, u32);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_803c60_set(Unk_803c60*);
@@ -154,7 +154,7 @@ void Unk_870a70(void* a0, u8 a1) {
         return;
     }
     u32 l0[0x5];
-    u8 r1 = Unk_7f7220(r0, l0);
+    u8 r1 = Unk_7f7220(r0, reinterpret_cast<u8*>(l0));
     if (!r1) {
         return;
     }

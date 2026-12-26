@@ -6,6 +6,7 @@
 #include "battle/battle_engine/Unk_7e8a20.h"
 #include "battle/battle_engine/Unk_7ee6b0.h"
 
+struct Unk_85cfe0_Arg;
 struct Unk_7fe1d0;
 struct Unk_7fe1e0;
 struct Unk_7fe250;
@@ -113,7 +114,7 @@ struct Unk_81ab90_Arg {
 
 void Unk_864070(void* self, u64* out, const Unk_819600_Byte* in);
 void Unk_8641a0(void* self, u64* out, const Unk_819600_Byte* in);
-void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
+void Unk_82c6b0(void* self, Unk_819c80_Out* out, const Unk_85cfe0_Arg* in);
 void Unk_836da0(void* self, u64* out, const void* in);
 void Unk_8530d0(void* self, u64* out, const Unk_81a250_Arg* in);
 // Declared as src/unsorted/unk_82e410/Handler.h declares it (it's matched there).
@@ -221,7 +222,7 @@ u8 Unk_819ac0(const Unk_819600_Self* self, u8 arg) {
 bool Unk_819c80(const Unk_819600_Self* self, const void* arg) {
     Unk_819c80_Out result;
     Unk_82c6b0(Unk_8289a0_getFieldb20(static_cast<const Unk_8289a0*>(self->field_20)), &result,
-               arg);
+               reinterpret_cast<const Unk_85cfe0_Arg*>(arg));
     return result.field_0;
 }
 

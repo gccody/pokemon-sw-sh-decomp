@@ -4,6 +4,7 @@
 #include <string.h>
 #include <types.h>
 
+struct Unk_85cfe0_Arg;
 struct Unk_7ee6b0;
 struct Unk_803c60;
 struct Unk_803d20;
@@ -44,7 +45,7 @@ u32 Unk_7f7ff0(u32);
 void Unk_803c60_set(Unk_803c60*);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
-void Unk_82c6b0(void*, Unk_819c80_Out*, const void*);
+void Unk_82c6b0(void*, Unk_819c80_Out*, const Unk_85cfe0_Arg*);
 void* Unk_8289a0_getFieldb20(const Unk_8289a0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 
@@ -81,7 +82,8 @@ bool Unk_845410(void* a0, void* a1, u8 a2) {
         Unk_845410_S0 l1;
         Unk_82c6b0(Unk_8289a0_getFieldb20(static_cast<const Unk_8289a0*>(
                        Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
-                   reinterpret_cast<Unk_819c80_Out*>(&l1), reinterpret_cast<const void*>(&l0));
+                   reinterpret_cast<Unk_819c80_Out*>(&l1),
+                   reinterpret_cast<const Unk_85cfe0_Arg*>(&l0));
     }
     return false;
 }

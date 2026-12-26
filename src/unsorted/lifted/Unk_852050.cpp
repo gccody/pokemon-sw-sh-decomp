@@ -4,6 +4,7 @@
 #include <string.h>
 #include <types.h>
 
+struct Unk_85cfe0_Arg;
 struct Unk_23acc98_Result;
 struct Unk_23ae4a0;
 struct Unk_7ee6b0;
@@ -47,7 +48,7 @@ void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_80e1b0_call(const Unk_80e1b0*, u32, u32);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_803c60_set(Unk_803c60*);
-void Unk_82c6b0(void*, Unk_819c80_Out*, const void*);
+void Unk_82c6b0(void*, Unk_819c80_Out*, const Unk_85cfe0_Arg*);
 void* Unk_8289a0_getFieldb20(const Unk_8289a0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 void Unk_8524e0(Unk_23ae4a0*, Unk_23acc98_Result&, const Unk_8524e0_Arg&);
@@ -92,7 +93,8 @@ void Unk_852050(void* a0, void*, void* a2) {
     Unk_852050_S0 l1;
     Unk_82c6b0(Unk_8289a0_getFieldb20(static_cast<const Unk_8289a0*>(
                    Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
-               reinterpret_cast<Unk_819c80_Out*>(&l1), reinterpret_cast<const void*>(&l0));
+               reinterpret_cast<Unk_819c80_Out*>(&l1),
+               reinterpret_cast<const Unk_85cfe0_Arg*>(&l0));
     l0.field_0 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0));
     Unk_8524e0(static_cast<Unk_23ae4a0*>(Unk_828b40_getFielde80(static_cast<const Unk_828b40*>(
                    Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),

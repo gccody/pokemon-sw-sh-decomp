@@ -20,10 +20,10 @@ void* Unk_7ed1a0(Unk_7ecc90_Con*, u32);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 
 // 0x71007fee90
-bool Unk_7fee90(void* a0, void* a1, u32 a2) {
+bool Unk_7fee90(void* a0, void* a1, u8 a2) {
     Unk_7fee90_Self* self = static_cast<Unk_7fee90_Self*>(a0);
     const Unk_7fee90_Table* table = static_cast<const Unk_7fee90_Table*>(a1);
-    if (table->field_6() != Unk_7cb490(static_cast<u8>(a2)))
+    if (table->field_6() != Unk_7cb490(a2))
         return false;
     u32 v4 = table->field_6();
     u32 v5 = table->field_8();
