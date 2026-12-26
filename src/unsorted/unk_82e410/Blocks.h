@@ -37,21 +37,25 @@ struct Unk_82b8b0_Arg {
     u8 field_0;
     u8 _1[3];
     u32 field_4;
-    u16 field_8;
+    u8 field_8;
+    u8 field_9;
     u8 _a[6];
     u64 field_10;
     u16 field_18;
     u8 _1a[2];
     Unk_840b50_List field_1c;
-    u8 field_40;
-    u8 field_41;
+    bool field_40;
+    bool field_41;
 
-    Unk_82b8b0_Arg() : field_0(0x1f), field_4(0xa), field_8(0), field_10(0), field_18(0xea) {
+    Unk_82b8b0_Arg()
+        : field_0(0x1f), field_4(0xa), field_8(0), field_9(0), field_10(0), field_18(0xea) {
         Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_1c));
-        field_40 = 0;
-        field_41 = 0;
+        field_40 = false;
+        field_41 = false;
     }
 };
+PKMN_OFFSET_ASSERT(Unk_82b8b0_Arg, field_4, 0x4);
+PKMN_OFFSET_ASSERT(Unk_82b8b0_Arg, field_9, 0x9);
 PKMN_OFFSET_ASSERT(Unk_82b8b0_Arg, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_82b8b0_Arg, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_82b8b0_Arg, field_1c, 0x1c);

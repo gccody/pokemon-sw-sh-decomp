@@ -300,7 +300,7 @@ struct Unk_239b8d8_50 {
 };
 struct Unk_239b8d8 : Unk_239b8d8_0, Unk_239b8d8_48, Unk_239b8d8_50 {
     ~Unk_239b8d8();
-    Unk_239b8d8(void*);
+    Unk_239b8d8(const Unk_5cfaf0_Name& name);
     u8 _58[0x1b8];
 };
 struct Unk_23a20c8 : Unk_239b8d8 {
@@ -461,7 +461,7 @@ void Unk_699740(void* a0, void* a1) {
 }
 
 // 0x7100699a00
-Unk_23a20c8::Unk_23a20c8(void* a0) : Unk_239b8d8(Unk_AddressOf(Unk_5cfaf0_Name("PfxRenderPath"))) {
+Unk_23a20c8::Unk_23a20c8(void* a0) : Unk_239b8d8(Unk_5cfaf0_Name("PfxRenderPath")) {
     void** p1_ = static_cast<void**>(a0);
     field_210 = 0;
     Unk_5fc550(field_220);

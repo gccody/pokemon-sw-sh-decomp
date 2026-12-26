@@ -301,7 +301,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 extern u8 Unk_2773708;
 struct Unk_2771620_Scope {
     struct Stack {
@@ -360,7 +360,7 @@ Unk_239aed8::Unk_239aed8(void* a0) : Unk_239af68(static_cast<Unk_5f1c60_Arg1*>(a
     l0.field_c = p1_->field_c;
     l0.field_4 = p1_->field_10;
     l0.field_0 = 2;
-    void* p3 = Unk_27736f0->field_10;
+    void* p3 = Unk_2773ff0->field_10;
     u64 r0 = Unk_1790350(reinterpret_cast<const Unk_1791080_Device*>(&Unk_2773708),
                          reinterpret_cast<const Unk_1790350_Info*>(&l0));
     Unk_5f1c60_Localc0 l1 =

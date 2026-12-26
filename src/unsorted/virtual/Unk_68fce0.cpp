@@ -14,8 +14,6 @@ public:
 
     const Unk_239a418_Type* vf_type() override;
     void vf7() override;
-    u64 _a0;
-    u64 _a8;
     Unk_239a418_Ref<Unk_239a418> field_b0;
     Unk_239a418_Ref<Unk_239a418> field_b8;
 };

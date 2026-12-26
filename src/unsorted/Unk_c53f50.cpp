@@ -148,11 +148,11 @@ PKMN_SIZE_ASSERT(Unk_239a2f0, 0x140);
 struct Unk_5f8bc0_Self;
 u32 Unk_5f8c10(const Unk_5f8bc0_Self* self, u32 kind);
 u32 Unk_5f8c90(const Unk_5f8bc0_Self* self, u32 kind);
-struct Unk_27736f0_Object {
+struct Unk_2773ff0_Object {
     u8 _0[0x10];
     void* field_10;
 };
-extern Unk_27736f0_Object* Unk_27736f0;
+extern Unk_2773ff0_Object* Unk_2773ff0;
 extern u64 Unk_27d6160;
 
 // vtable 0x71023dc5b8.
@@ -251,7 +251,7 @@ Unk_23dc5b8::Unk_23dc5b8(u64 arg1, u64 arg2) {
     Unk_239a418_Allocator* allocator = field_8;
     u32 width = Unk_5f8c10(reinterpret_cast<const Unk_5f8bc0_Self*>(field_ad00.m_ptr), 1);
     u32 height = Unk_5f8c90(reinterpret_cast<const Unk_5f8bc0_Self*>(field_ad00.m_ptr), 1);
-    void* memory = Unk_27736f0->field_10;
+    void* memory = Unk_2773ff0->field_10;
     field_acf8 = Unk_239a418_Ref<Unk_239a2f0>(
         Unk_New().Create<Unk_239a2f0>(allocator, height * width, memory));
     field_ad1c = 0;

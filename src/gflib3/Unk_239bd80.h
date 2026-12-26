@@ -33,8 +33,6 @@ public:
     void vf7() override;
     virtual void vf15() {}
 
-    u64 field_a0;
-    u64 field_a8;
     // Vectors of references; the allocator is the constructor's (from a
     // thread's stack of them, or the default one).
     std::vector<Unk_239a418_Ref<Unk_239a418>, Unk_23c1a68_Allocator<Unk_239a418_Ref<Unk_239a418>>>

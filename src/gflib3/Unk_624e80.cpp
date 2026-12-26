@@ -2,17 +2,17 @@
 // A model's file: its constructor, and the function that calls it for others.
 #include "gflib3/Unk_239d4d8.h"
 
-struct Unk_27736f0_Object {
+struct Unk_2773ff0_Object {
     u8 _0[0x10];
     void* field_10;
 };
-extern Unk_27736f0_Object* Unk_27736f0;
+extern Unk_2773ff0_Object* Unk_2773ff0;
 
 // 0x7100624e60
 void Unk_624e60(void* self, u64 key, u64 allocator) {
     new (self)
         Unk_239d4d8(*reinterpret_cast<const Unk_5e5840_Key*>(key),
-                    reinterpret_cast<Unk_239a418_Allocator*>(allocator), Unk_27736f0->field_10);
+                    reinterpret_cast<Unk_239a418_Allocator*>(allocator), Unk_2773ff0->field_10);
 }
 
 // 0x7100624e80
