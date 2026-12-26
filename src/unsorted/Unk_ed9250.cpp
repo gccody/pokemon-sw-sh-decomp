@@ -22,6 +22,7 @@
 #include "unsorted/Unk_d0c0.h"
 
 using Unk_Ref = Unk_239a418_Ref<Unk_239a418>;
+using Unk_Ref2 = Unk_239a418_Ref2<Unk_239a418>;
 
 // gflib3's class with vtable 0x710239c110, on Unk_239b8d8 (its constructor
 // 0x7100608fa0, D2 0x7100609f30 and vf15 to vf17 are gflib3's, not written
@@ -95,16 +96,35 @@ void Unk_ed9410(const Unk_ed9410_Call* self, void* arg) {
     (self->m_object->*self->m_method)(arg);
 }
 
-// Fourteen references and a word, with an out-of-line destructor
-// (0x7100ed9480).
+// Fourteen references, three flags and a number, copied (0x7100ee5250) and
+// destroyed (0x7100ed9480) out of line.
 struct Unk_ed9480 {
+    Unk_ed9480(const Unk_ed9480& other);
     ~Unk_ed9480();
 
-    Unk_Ref field_0[13];
-    u64 field_68;
-    Unk_Ref field_70;
+    Unk_Ref2 field_0;
+    Unk_Ref2 field_8;
+    Unk_Ref2 field_10;
+    Unk_Ref2 field_18;
+    Unk_Ref2 field_20;
+    Unk_Ref2 field_28;
+    Unk_Ref2 field_30;
+    Unk_Ref2 field_38;
+    Unk_Ref2 field_40;
+    Unk_Ref2 field_48;
+    Unk_Ref2 field_50;
+    Unk_Ref2 field_58;
+    Unk_Ref2 field_60;
+    bool field_68;
+    bool field_69;
+    bool field_6a;
+    Unk_Ref2 field_70;
+    u32 field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_ed9480, field_70, 0x70);
+
+// 0x7100ee5250
+Unk_ed9480::Unk_ed9480(const Unk_ed9480& other) = default;
 
 // 0x7100ed9480
 Unk_ed9480::~Unk_ed9480() {}
