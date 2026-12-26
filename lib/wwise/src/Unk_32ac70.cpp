@@ -91,3 +91,35 @@ void Unk_32b160(Unk_32b160_Self* self, void* data, u32 count) {
         count -= part;
     }
 }
+
+// 0x710032b2d0: the plain delay with the output apart from the input.
+void Unk_32b2d0(Unk_32b160_Self* self, const f32* samples, f32* dest, u32 count) {
+    f32* line = self->field_8 + self->field_10;
+    const f32* from = samples;
+    f32* to = dest;
+    while (count != 0) {
+        u32 part = Unk_32b160_Min(count, self->field_0 - self->field_10);
+        u32 fours = part / 4;
+        u32 rest = part % 4;
+        for (u32 i = 0; i < fours; ++i) {
+            float32x4_t out = vld1q_f32(line);
+            float32x4_t in = vld1q_f32(from);
+            vst1q_f32(line, in);
+            vst1q_f32(to, out);
+            line += 4;
+            from += 4;
+            to += 4;
+        }
+        for (u32 i = 0; i < rest; ++i) {
+            f32 out = *line;
+            *line++ = *from++;
+            *to++ = out;
+        }
+        self->field_10 += part;
+        if (self->field_10 == self->field_0) {
+            self->field_10 = 0;
+            line = self->field_8;
+        }
+        count -= part;
+    }
+}

@@ -8,26 +8,8 @@ struct Unk_1789530_Slot;
 struct Unk_179a9e0;
 struct Unk_179a9f0;
 struct Unk_179c420_Resource;
-struct Unk_17a0140;
 struct Unk_17b3ff0;
 template <u32 N> struct Unk_Stride { u8 _0[N]; };
-struct Unk_17a5a50_Arg1 {
-    Unk_17a5a50_Arg1() {}
-    Unk_17a5a50_Arg1(const Unk_17a5a50_Arg1&);
-    union { u16 field_0; struct { u16 : 9, field_0_9 : 3, : 4; }; };
-};
-PKMN_OFFSET_ASSERT(Unk_17a5a50_Arg1, field_0, 0x0);
-struct Unk_17a5a50_Arg3 {
-    u64 _0[0x6];
-    void* field_30;
-    u8 _38[0x5c];
-    u32 field_94;
-    u8 _98[0x8];
-    void* field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_17a5a50_Arg3, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_17a5a50_Arg3, field_94, 0x94);
-PKMN_OFFSET_ASSERT(Unk_17a5a50_Arg3, field_a0, 0xa0);
 struct Unk_17a8630_Self_20;
 struct Unk_17a8630_Self {
     u32 _0[0x5];
@@ -67,12 +49,6 @@ struct Unk_17a8630_S1 {
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_17a8630_S1, field_8, 0x8);
-u32 Unk_17a0140_get(const Unk_17a0140*);
-void* Unk_17b9c90(void*);
-u32 Unk_17b9d10(void*);
-void* Unk_17a0130(void*, u32);
-u64 Unk_179fe50(void*, void*);
-u64 Unk_179fb40(void*, void*);
 u32 Unk_17b3ff0_get(const Unk_17b3ff0*);
 u64* Unk_179c8e0(Unk_179c420_Resource*, s32, s32, s32, s32);
 void Unk_1789590(Unk_1787d90_CommandBuffer*, s32, s32, const Unk_1789530_Slot*, const Unk_1789530_Slot*);
@@ -80,35 +56,6 @@ u32 Unk_178f1e0(void*, u32, u32, void*);
 void* Unk_17b3af0(void*, u32);
 void* Unk_179a9e0_get(const Unk_179a9e0*);
 void* Unk_179a9f0_get(const Unk_179a9f0*);
-
-// 0x71017a5a50
-u64 Unk_17a5a50(void*, void* a1, u64 a2, void* a3, void* a4) {
-    Unk_17a5a50_Arg1* p1_ = static_cast<Unk_17a5a50_Arg1*>(a1);
-    Unk_17a5a50_Arg3* p3_ = static_cast<Unk_17a5a50_Arg3*>(a3);
-    void* p0 = p3_->field_a0;
-    void* p1 = p3_->field_30;
-    u32 r0 = Unk_17a0140_get(static_cast<const Unk_17a0140*>(p0));
-    void* r1 = Unk_17b9c90(a4);
-    u32 v1;
-    if (p1 != reinterpret_cast<void*>(a2)) {
-        u32 v0 = p3_->field_94;
-        v1 = Unk_17b9d10(a4) + v0;
-    } else {
-        v1 = r0;
-    }
-    void* r2 = Unk_17a0130(p3_->field_a0, v1);
-    u64 r3 = Unk_179fe50(r2, r1);
-    u64 v2;
-    if (r3 != 0) {
-        v2 = r3;
-    } else {
-        u64 r4 = Unk_179fb40(r2, r1);
-        p1_->field_0 |= 0x100;
-        v2 = r4;
-    }
-    p1_->field_0_9 = r0 - v1;
-    return v2;
-}
 
 // 0x71017a8630
 void Unk_17a8630(void* a0, void* a1, void* a2) {
