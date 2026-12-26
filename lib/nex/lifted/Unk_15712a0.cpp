@@ -349,7 +349,9 @@ struct Unk_157a7d0_Self {
     u8 field_28[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_157a7d0_Self, field_28, 0x28);
-void Unk_163a1b0(void*, u32);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 namespace nn { namespace util { void ReferSymbol(const void*); }}
 void Unk_1638220(nn::nex::ClientProtocol*);
 void Unk_163a360(void*);
@@ -363,7 +365,7 @@ void Unk_158ccc0(nn::nex::ClientProtocol* self, u16 protocolId);
 // 0x71015712a0
 void Unk_15712a0(void* a0) {
     Unk_15712a0_Self* self = static_cast<Unk_15712a0_Self*>(a0);
-    Unk_163a1b0(self, 0x73);
+    new (self) Unk_2455dd8(0x73);
     new (self) Unk_244b340;
     Unk_158ccc0(reinterpret_cast<nn::nex::ClientProtocol*>(self->field_28), 0x73);
     self->field_c0 = 0x10;

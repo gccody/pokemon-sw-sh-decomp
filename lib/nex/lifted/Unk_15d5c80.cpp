@@ -610,9 +610,6 @@ PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_70, 0x70);
-struct Unk_2450e10 {
-    ~Unk_2450e10();
-};
 struct Unk_2450ee8 {
     ~Unk_2450ee8();
 };
@@ -1116,12 +1113,6 @@ void Unk_15dff40(void* a0, void* a1) {
 // 0x71015e02a0
 bool Unk_15e02a0(void* a0) {
     return Unk_15ea560(a0, reinterpret_cast<u64>(&Unk_1f3c149), 0) != 0;
-}
-
-// 0x71015e54f0
-void Unk_15e54f0(void* a0) {
-    static_cast<Unk_2450e10*>(a0)->~Unk_2450e10();
-    Unk_15b6e10(a0);
 }
 
 // 0x71015e6f90

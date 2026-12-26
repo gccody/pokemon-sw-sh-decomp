@@ -52,7 +52,9 @@ struct Unk_1622060_Self {
     u8 field_10[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_1622060_Self, field_10, 0x10);
-void Unk_15d6e10(void*, void*);
+class Unk_15d6e10_Table;
+struct Unk_Time;
+void Unk_15d6e10(Unk_15d6e10_Table*, const Unk_Time*);
 void Unk_1606420(void*, u64, u32, u64, u32, u64, void*);
 void Unk_15b6e10(void*);
 void Unk_1619a10(void*, void*, u32);
@@ -68,7 +70,7 @@ namespace nn { namespace socket { void InetNtohl(u32); }}
 // 0x71015f0910
 void Unk_15f0910(void* a0, void* a1) {
     Unk_15f0910_Self* self = static_cast<Unk_15f0910_Self*>(a0);
-    Unk_15d6e10(self->field_18, a1);
+    Unk_15d6e10(reinterpret_cast<Unk_15d6e10_Table*>(self->field_18), static_cast<const Unk_Time*>(a1));
 }
 
 // 0x71016069f0

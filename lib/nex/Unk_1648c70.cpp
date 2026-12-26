@@ -29,7 +29,7 @@ bool Unk_1634ef0(void* client, void* context, void* result0, const u32* number, 
 extern u8 Unk_27f9b09 __attribute__((visibility("hidden")));
 // 0x71015d7320: connects a stream to a station.
 bool Unk_15d7320(void* streams, void* context, u64 sent, u64 received, void* urls, u64 a5,
-                 u32 timeout, u32 a7, u64 result);
+                 u32 timeout, bool a7, u64 result);
 // 0x71015c7cf0: reads a buffer as a stream.
 void Unk_15c7cf0(void* stream, void* out);
 // 0x710163cd70: writes the ticket and a number.
@@ -197,7 +197,7 @@ void Unk_2455ae0::Unk_1649500() {
                     this, false);
     if (!Unk_15d7320(streams, &field_210, reinterpret_cast<u64>(field_138->field_10),
                     reinterpret_cast<u64>(field_140->field_10), &urls,
-                    reinterpret_cast<u64>(&field_2a8), Unk_Remaining(m_deadline), 0,
+                    reinterpret_cast<u64>(&field_2a8), Unk_Remaining(m_deadline), false,
                     reinterpret_cast<u64>(&field_3f0))) {
         m_result = Unk_15bbc10(0x8001000d);
         m_step = 4;

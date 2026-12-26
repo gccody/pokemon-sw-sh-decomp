@@ -223,4 +223,3 @@ struct Unk_2771620_Scope {
     ~Unk_2771620_Scope() { m_stack->count--; }
     Stack* m_stack;
 };
-

@@ -109,7 +109,11 @@ struct Unk_244dbc8 {
 };
 bool Unk_15dc500(void*);
 void Unk_15db1b0(void*);
-void Unk_15da450(void*);
+class Unk_2450be8 {
+public:
+    void Unk_15da450();
+};
+inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 u32* Unk_6a5230(void*);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
@@ -185,7 +189,7 @@ void Unk_15dd0c0(void* a0) {
     }
     Unk_15dd0c0_Localb0 l2;
     new (&l2) Unk_244dbc8;
-    l2.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_15da450));
+    l2.field_8 = Unk_StepAddress(&Unk_2450be8::Unk_15da450);
     l2.field_10 = 0;
     l2.field_18 = "";
     static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l2));

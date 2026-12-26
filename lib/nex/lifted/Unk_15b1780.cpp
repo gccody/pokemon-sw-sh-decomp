@@ -115,7 +115,8 @@ struct Unk_244e6e8 {
     virtual void vf8();
     Unk_244e6e8() {}
 };
-void Unk_15b19c0(u64, void*);
+struct Unk_244e308;
+bool Unk_15b19c0(u64, Unk_244e308*);
 extern u8 Unk_27f2650;
 s32 Unk_15b17e0();
 void Unk_1638220(nn::nex::ClientProtocol*);
@@ -126,8 +127,8 @@ bool Unk_15b1cf0(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, void*,
 bool Unk_15b2740(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, const u32&, void*);
 
 // 0x71015b1780
-void Unk_15b1780(u64, void* a1) {
-    Unk_15b19c0(reinterpret_cast<u64>(&Unk_27f2650), a1);
+bool Unk_15b1780(u64, Unk_244e308* a1) {
+    return Unk_15b19c0(reinterpret_cast<u64>(&Unk_27f2650), a1);
 }
 
 // 0x71015b1790

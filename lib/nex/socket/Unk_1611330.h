@@ -10,6 +10,8 @@ namespace nex {
 class InetAddress : public RootObject {
 public:
     InetAddress();
+    // 0x7101618440
+    InetAddress(u32 host, u16 port);
     // 0x71016181b0: stores the vtable, then copies the address and field_88.
     InetAddress(const InetAddress& other);
     virtual ~InetAddress();

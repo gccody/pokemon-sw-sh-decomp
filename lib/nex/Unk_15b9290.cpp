@@ -8,6 +8,8 @@
 // N2nn3nex15PseudoSingletonE, derived from N2nn3nex15InstanceControlE).
 #include <stddef.h>
 
+#include <atomic>
+
 #include <nn/nex/qVector.h>
 #include <nn/os.h>
 #include <nn/nex/Unk_ThreadVariable.h>
@@ -66,7 +68,9 @@ inline void Unk_Free(void* p) {
 
 // Where errors are reported, and the core's allocator.
 struct Unk_27f35d8_t {
-    u8 _0[0x38];
+    u8 _0[0x8];
+    std::atomic<s32> field_8;
+    u8 _c[0x2c];
     Unk_ThreadVariable<u32> m_codes;
     Unk_ThreadVariable<u32> m_args;
     u8 _138[0xa0];
@@ -499,3 +503,29 @@ void nn::nex::PacketBufferManager::Unk_15b99c0() {
 }
 
 // 0x71015c06f0: std::vector<Unk_15b99c0_Record, MemAllocator<Unk_15b99c0_Record>>::__push_back_slow_path
+
+// Pseudo-singleton 3, as far as 0x71015c00d0 shows it.
+struct Unk_15c00d0_Core {
+    u8 _0[0x10];
+    void* field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_15c00d0_Core, field_10, 0x10);
+extern nn::nex::CriticalSection Unk_27f36c8 __attribute__((visibility("hidden")));
+
+inline bool Unk_HasCore() {
+    Unk_15c00d0_Core* core = static_cast<Unk_15c00d0_Core*>(Unk_GetPseudoSingleton(3));
+    return core != nullptr && core->field_10 != nullptr;
+}
+
+// 0x71015c00d0: the count of what the errors are kept in, without the core's own.
+s32 Unk_15c00d0() {
+    Unk_15b9860_Lock lock(&Unk_27f36c8);
+    if (Unk_27f35d8 == nullptr) {
+        return 0;
+    }
+    s32 count = Unk_27f35d8->field_8.load(std::memory_order_acquire);
+    if (Unk_HasCore() && count > 0) {
+        --count;
+    }
+    return count;
+}

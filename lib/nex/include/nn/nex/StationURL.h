@@ -14,6 +14,10 @@ namespace nex {
 class InetAddress : public RootObject {
 public:
     InetAddress();
+    // 0x7101618240
+    InetAddress(const char* text, u16 port);
+    // 0x7101618440
+    InetAddress(u32 host, u16 port);
     InetAddress(const InetAddress& other);
     virtual ~InetAddress();
     void Unk_1618170();
@@ -57,6 +61,11 @@ public:
         m_address = new InetAddress();
         SetText(text);
     }
+    explicit StationURL(const String& text)
+        : m_text(nullptr), field_68(false), field_69(true), field_6a(false) {
+        m_address = new InetAddress();
+        SetText(text.m_ptr);
+    }
     // 0x71015e9870
     StationURL(const StationURL& other)
         : m_text(nullptr), field_68(true), field_69(false), field_6a(false) {
@@ -96,6 +105,11 @@ public:
     }
     void SetAddress(const char* address) {
         Unk_16182b0(Address(), const_cast<char*>(address));
+    }
+    void SetAddress(const InetAddress& address) {
+        Parse();
+        *m_address = address;
+        field_69 = false;
     }
     void SetPort(u16 port) {
         Parse();

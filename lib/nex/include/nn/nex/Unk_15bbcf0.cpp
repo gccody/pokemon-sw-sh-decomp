@@ -6,11 +6,13 @@
 #include <stddef.h>
 #include <string.h>
 
+#include <algorithm>
 #include <atomic>
 
 #include <nn/nex/Call.h>
 #include <nn/nex/ObjectThread.h>
 #include <nn/nex/String.h>
+#include <nn/nex/Unk_StringMove.h>
 #include <nn/os.h>
 #include <nn/nex/Unk_ThreadVariable.h>
 #include <nn/nex/qChain.h>
@@ -384,6 +386,63 @@ void nn::nex::String::Unk_15bc310() {
     if (m_ptr != nullptr && m_ptr != m_buf) {
         Unk_Free(m_ptr - 4);
     }
+}
+
+// A measure, linked with the others (vtable 0x710244f0a0).
+class Unk_244f090 {
+public:
+    // 0x71015bb460
+    virtual ~Unk_244f090();
+
+    Unk_244f090* m_chainNext;
+    Unk_244f090* m_chainPrev;
+    u64 field_18[6];
+    u32 field_48;
+    u32 field_4c;
+    nn::nex::String field_50;
+    bool field_78;
+    u16 field_7a;
+    u32 field_7c;
+    u64 field_80;
+    nn::nex::String field_88;
+    nn::nex::String field_b0;
+};
+PKMN_OFFSET_ASSERT(Unk_244f090, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_244f090, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_244f090, field_b0, 0xb0);
+PKMN_SIZE_ASSERT(Unk_244f090, 0xd8);
+
+// The measures, and their lock.
+typedef nn::nex::qChain<Unk_244f090*, nn::nex::DefaultChainPolicy<Unk_244f090*>> Unk_244f090_Chain;
+extern Unk_244f090_Chain Unk_27f34e0;
+extern nn::nex::CriticalSection Unk_27f3508;
+
+inline void Unk_RemoveAll(Unk_244f090_Chain& chain, Unk_244f090* element) {
+    typedef Unk_244f090_Chain::Iterator Iterator;
+    for (Iterator it = chain.Begin(); chain.End() != it;) {
+        it = std::find(it, chain.End(), element);
+        if (chain.End() != it) {
+            it = chain.Erase(it);
+        }
+    }
+}
+
+// 0x71015bb460
+Unk_244f090::~Unk_244f090() {
+    Unk_ScopedLock lock(Unk_27f3508);
+    Unk_RemoveAll(Unk_27f34e0, this);
+    if (field_78 && field_48 != 0) {
+        Unk_GetTime();
+    }
+}
+
+// 0x71015bc850: the two texts, one after the other.
+nn::nex::String Unk_15bc850(const nn::nex::String& a, const nn::nex::String& b);
+
+// 0x71015bc680: appends `other` to the string.
+nn::nex::String& Unk_15bc680(nn::nex::String& self, const nn::nex::String& other) {
+    Unk_Move(Unk_15bc850(self, other), self);
+    return self;
 }
 
 namespace nn {

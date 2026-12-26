@@ -61,13 +61,6 @@ struct Unk_15d7e70_S0 {
     Unk_15d7e70_S1* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_15d7e70_S0, field_10, 0x10);
-struct Unk_15d89e0_S3 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual u64 vf4();
-};
 struct nn::nex::StepSequenceJob {
     struct Step;
     void Unk_15cc060(const nn::nex::StepSequenceJob::Step&);
@@ -86,21 +79,7 @@ PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_108, 0x108);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_260, 0x260);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_270, 0x270);
-struct Unk_15d89e0_Local50 {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    const char* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15d89e0_Local50, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15d89e0_Local50, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15d89e0_Local50, field_18, 0x18);
 struct Unk_15d89e0_S1;
-struct Unk_15d89e0_S0 {
-    u64 _0[0x2];
-    Unk_15d89e0_S1* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15d89e0_S0, field_10, 0x10);
 struct Unk_15d89e0_S2 {
     u64 _0[0xf];
     u64 field_78;
@@ -598,9 +577,13 @@ void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-void Unk_15ddb10(void*);
 void Unk_15db100(void*);
-void Unk_15da450(void*);
+class Unk_2450be8 {
+public:
+    void Unk_15da4d0();
+    void Unk_15da450();
+};
+inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 extern Unk_27f3aa8_Data_0* Unk_27f3aa8;
 void Unk_15ce0f0(u64, u32);
 void* Unk_15c5e40(void*, u32);
@@ -671,34 +654,9 @@ void Unk_15d7e70() {
     p2->vf1();
 }
 
-// 0x71015d89e0
-u64 Unk_15d89e0(void* a0, u32 a1) {
-    Unk_15d89e0_S0* p0 = Unk_GetInstance<Unk_15d89e0_S0, 0x28>();
-    Unk_15d89e0_S2* p3;
-    if (p0 != nullptr) {
-        Unk_15d89e0_S1* p1 = p0->field_10;
-        if (p1 != nullptr) {
-            Unk_15d89e0_S2* p2 = p1->field_10;
-            p3 = p2;
-        } else {
-            p3 = nullptr;
-        }
-    } else {
-        p3 = nullptr;
-    }
-    reinterpret_cast<Unk_15d89e0_S3*>(&p3->field_78)->vf2();
-    static_cast<nn::nex::StepSequenceJob*>(a0)->field_a0 = a1;
-    Unk_15d89e0_Local50 l0;
-    new (&l0) Unk_244dbc8;
-    l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_15ddb10));
-    l0.field_10 = 0;
-    l0.field_18 = "";
-    static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));
-    return reinterpret_cast<Unk_15d89e0_S3*>(&p3->field_78)->vf4();
-}
-
 // 0x71015da4d0
-void Unk_15da4d0(void* a0) {
+void Unk_2450be8::Unk_15da4d0() {
+    void* a0 = this;
     Unk_15da4d0_S0* p0 = Unk_GetInstance<Unk_15da4d0_S0, 0x18>();
     u64 v1;
     if (p0 != nullptr) {
@@ -743,7 +701,7 @@ void Unk_15da4d0(void* a0) {
         static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));
         return;
     }
-    v4 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_15da450));
+    v4 = Unk_StepAddress(&Unk_2450be8::Unk_15da450);
     new (&l0) Unk_244dbc8;
     l0.field_8 = v4;
     l0.field_10 = 0;

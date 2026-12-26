@@ -58,14 +58,16 @@ PKMN_OFFSET_ASSERT(Unk_15af410_Arg1, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_15af410_Arg1, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_15af410_Arg1, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_15af410_Arg1, field_28, 0x28);
-void Unk_163a1b0(void*, u32);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 void Unk_15af580(void*, u16);
 void Unk_15cf360(nn::nex::qBuffer*, const nn::nex::qBuffer&);
 
 // 0x71015ae4c0
 void Unk_15ae4c0(void* a0) {
     Unk_15ae4c0_Self* self = static_cast<Unk_15ae4c0_Self*>(a0);
-    Unk_163a1b0(self, 0x78);
+    new (self) Unk_2455dd8(0x78);
     new (self) Unk_244e058;
     Unk_15af580(self->field_20, 0x78);
 }

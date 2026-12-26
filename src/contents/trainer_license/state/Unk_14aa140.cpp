@@ -101,7 +101,9 @@ static inline void Unk_Move(Unk_131fb20_Array<Unk_14ab180_Entry>& table,
 
 template <class T>
 inline Unk_2442140_Table<T>::Unk_2442140_Table(Unk_239a418_Allocator* allocator, u64 capacity)
-    : field_0{allocator}, field_8(~u64(0) / sizeof(T)), field_40{{allocator}, ~u64(0) / sizeof(T), {}, nullptr, 0, 0} {
+    : field_0{allocator},
+      field_8(~u64(0) / sizeof(T)),
+      field_40{{allocator}, ~u64(0) / sizeof(T), {}, nullptr, 0, 0} {
     T* start = static_cast<T*>(field_40.m_allocator.field_0->vf2(capacity * sizeof(T), alignof(T)));
     Unk_Move(field_40, start, capacity);
 }

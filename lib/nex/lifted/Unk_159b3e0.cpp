@@ -21,9 +21,6 @@ namespace nn { namespace nex { struct String; } }
 namespace nn { namespace nex { struct _DDL_MatchmakeSession; } }
 namespace nn { namespace nex { struct qBuffer; } }
 namespace nn { namespace os { struct SystemEventType; } }
-struct Unk_244d108 {
-    ~Unk_244d108();
-};
 struct Unk_159b3e0_Result;
 struct Unk_159b3e0_Self {
     virtual void vf0();
@@ -320,12 +317,6 @@ void Unk_15a7420_write(nn::nex::ByteStream*, const Unk_15a7420&);
 void Unk_15a75f0(void*, void*);
 void Unk_15acad0(void*, void*, u64);
 extern "C" int strcmp(const char*, const char*);
-
-// 0x710159a660
-void Unk_159a660(void* a0) {
-    static_cast<Unk_244d108*>(a0)->~Unk_244d108();
-    Unk_15b6e10(a0);
-}
 
 // 0x710159b3e0
 u64 Unk_159b3e0(void* a0) {

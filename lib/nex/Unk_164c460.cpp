@@ -12,7 +12,9 @@ struct Unk_164da60;
 extern void* Unk_24564b8[];
 
 // 0x710163a1b0: the protocol clients' base constructor, with the protocol's ID.
-void Unk_163a1b0(void* self, u32 protocolId);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 // 0x710163a360: the protocol clients' base destructor.
 void Unk_163a360(void* self);
 // 0x710164e720: the ClientProtocol's constructor, with the protocol's ID.
@@ -37,7 +39,7 @@ static void Unk_SetVtable(void* self) {
 // 0x710164c460
 void Unk_164c460(void* self) {
     const u32 protocolId = 0x75;
-    Unk_163a1b0(self, protocolId);
+    new (self) Unk_2455dd8(protocolId);
     Unk_SetVtable(self);
     Unk_164e720(Unk_Protocol(self), protocolId);
 }

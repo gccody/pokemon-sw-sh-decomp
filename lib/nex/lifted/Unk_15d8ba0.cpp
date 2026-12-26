@@ -83,24 +83,6 @@ struct Unk_15db3d0_Result1 {
     Unk_15db3d0_Result1_18* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_15db3d0_Result1, field_18, 0x18);
-struct Unk_15de030_Self_c8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-};
-struct Unk_15de030_Self {
-    u32 _0[0x11];
-    u32 field_44;
-    u8 _48[0x60];
-    u32 field_a8;
-    u8 _ac[0x1c];
-    u64 field_c8;
-};
-PKMN_OFFSET_ASSERT(Unk_15de030_Self, field_44, 0x44);
-PKMN_OFFSET_ASSERT(Unk_15de030_Self, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_15de030_Self, field_c8, 0xc8);
 struct Unk_15e70a0_Self_8 {
     virtual void vf0();
     virtual void vf1();
@@ -174,8 +156,6 @@ bool Unk_16182b0(void*, void*);
 void Unk_1618510(void*, void*, u64);
 void Unk_15bcba0(void*, void*);
 void Unk_15dd760(void*, u32, Unk_15bbc10);
-void Unk_15ce0f0(u64, u32);
-void Unk_15ddd60(void*, void*);
 Unk_15e70a0_Self_50* Unk_15b9340(u64);
 nn::nex::InetAddress* Unk_15b6dc0(u64);
 void Unk_15e9900(void*, void*);
@@ -214,22 +194,6 @@ void Unk_15dad40(void* a0) {
     }
     Unk_15dd760(a0, 4, Unk_15bbc10(0x80010004));
     static_cast<nn::nex::Job*>(a0)->Unk_15c5ee0();
-}
-
-// 0x71015de030
-void Unk_15de030(void* a0) {
-    Unk_15de030_Self* self = static_cast<Unk_15de030_Self*>(a0);
-    reinterpret_cast<Unk_15de030_Self_c8*>(&self->field_c8)->vf2();
-    Unk_15bbc10 l0;
-    new (&l0) Unk_15bbc10(0x80010001);
-    if (self->field_a8 == l0.field_0) {
-        Unk_15ce0f0(reinterpret_cast<u64>(self), 1);
-        self->field_44 = 0xa;
-    } else {
-        new (&l0) Unk_15bbc10(0x80010004);
-        Unk_15ddd60(self, &l0);
-    }
-    reinterpret_cast<Unk_15de030_Self_c8*>(&self->field_c8)->vf4();
 }
 
 // 0x71015e70a0

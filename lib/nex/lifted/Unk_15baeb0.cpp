@@ -17,7 +17,8 @@ PKMN_OFFSET_ASSERT(Unk_27f2b08_Data, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_27f2b08_Data, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_27f2b08_Data, field_9c0, 0x9c0);
 namespace nn { namespace os { void GenerateRandomBytes(void*, u64); }}
-u64 Unk_15bafc0(void*, u32);
+struct Unk_15bb890;
+u64 Unk_15bafc0(Unk_15bb890*, u32);
 extern u8 Unk_27f34d4;
 extern Unk_27f2b08_Data Unk_27f2b08;
 extern "C" int strcmp(const char*, const char*);
@@ -48,7 +49,7 @@ u64 Unk_15baeb0(u32 a0) {
         } while (v2 < 0x270);
         Unk_27f34d4 = 1;
     }
-    return Unk_15bafc0(&Unk_27f2b08, a0);
+    return Unk_15bafc0(reinterpret_cast<Unk_15bb890*>(&Unk_27f2b08), a0);
 }
 
 // 0x71015bc5d0

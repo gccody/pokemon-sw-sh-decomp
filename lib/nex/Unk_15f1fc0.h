@@ -13,4 +13,4 @@ struct Unk_15f1fc0_Key {
 PKMN_OFFSET_ASSERT(Unk_15f1fc0_Key, field_4, 0x4);
 
 // 0x71015f1fc0: the transport's connection with a key, or null.
-void* Unk_15f1fc0(void* self, Unk_15f1fc0_Key key);
+void* Unk_15f1fc0(void* self, const Unk_15f1fc0_Key& key);

@@ -47,8 +47,14 @@ struct Unk_244dbc8 {
 void Unk_15db1b0(void*);
 void Unk_15db100(void*);
 
+class Unk_2450be8 {
+public:
+    void Unk_15da380();
+};
+
 // 0x71015da380
-void Unk_15da380(void* a0) {
+void Unk_2450be8::Unk_15da380() {
+    void* a0 = this;
     void* p0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_260;
     static_cast<nn::nex::StepSequenceJob*>(a0)->field_318 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_268;
     static_cast<nn::nex::StepSequenceJob*>(a0)->field_278 = false;

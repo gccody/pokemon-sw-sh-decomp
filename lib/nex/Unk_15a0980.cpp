@@ -80,22 +80,11 @@ u32 Unk_15a0e20(u64 value) {
     return 0;
 }
 
-// A copy of a string's text for its scope (an inline helper; the name isn't the
-// executable's).
-class Unk_15ba6a0_Text {
-public:
-    explicit Unk_15ba6a0_Text(const nn::nex::String& string) { Unk_15ba6a0(string, &m_text); }
-    ~Unk_15ba6a0_Text() { Unk_15ba780(m_text); }
-
-    char* m_text;
-};
-
 static inline void Unk_SetKey(nn::nex::HMACChecksum* algorithm, const nn::nex::Buffer& key) {
     algorithm->Unk_15c63b0(nn::nex::Key(key.GetData(), key.m_size));
 }
 
 // Keys the checksum with the MD5 of a text.
-// NON_MATCHING: the stack slots of the text's copy and of the key are in the other order.
 // 0x71015a0eb0
 void Unk_15a0eb0(const nn::nex::String& text) {
     if (Unk_15bca70(&text) == 0) {
@@ -107,10 +96,10 @@ void Unk_15a0eb0(const nn::nex::String& text) {
     nn::nex::MD5Checksum algorithm;
     nn::nex::Buffer in;
     nn::nex::Buffer out(algorithm.vf7(), 0);
-    {
-        Unk_15ba6a0_Text copy(text);
-        Unk_15c3ee0(reinterpret_cast<nn::nex::Buffer*>(&in), copy.m_text, Unk_15bca70(&text), static_cast<u64>(-1));
-    }
+    char* copy;
+    Unk_15ba6a0(text, &copy);
+    Unk_15c3ee0(&in, copy, Unk_15bca70(&text), static_cast<u64>(-1));
+    Unk_15ba780(copy);
     algorithm.vf2(in, &out);
     Unk_SetKey(Unk_27f22d8, out);
     Unk_27f22e0 = true;

@@ -150,6 +150,7 @@ protected:
         field_60 |= a2 & 0xf;
         field_60 |= a3 & 0xfff0;
         field_200 = 0;
+        field_202 = 0;
         field_228 = 0;
         field_208 = 0;
         field_1f8 = a1;
@@ -170,7 +171,8 @@ public:
 
     Unk_2451b78* field_1f0;
     u64 field_1f8;
-    u32 field_200;
+    u16 field_200;
+    u16 field_202;
     u64 field_208;
     bool field_210;
     bool field_211;
@@ -196,4 +198,5 @@ PKMN_OFFSET_ASSERT(Unk_2451a60, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_cc, 0xcc);
+PKMN_OFFSET_ASSERT(Unk_2451a60, field_202, 0x202);
 PKMN_OFFSET_ASSERT(Unk_2451a60, field_230, 0x230);

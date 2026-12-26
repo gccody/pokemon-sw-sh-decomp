@@ -23,7 +23,8 @@ void Unk_15c9c60(void* self);
 void Unk_15e02d0(void* self);
 void Unk_15e04e0(void* self);
 void Unk_15e1bd0(void* self);
-void Unk_15e3df0(void* self, const Unk_Time& now);
+struct Unk_15dd3e0_Self;
+void Unk_15e3df0(Unk_15dd3e0_Self* self, const Unk_Time& now);
 void Unk_15e4270(void* self);
 
 struct Unk_15e4150_Self {
@@ -60,7 +61,7 @@ void Unk_15e4150(void* a0) {
             Unk_15c9c60(self->field_a0);
         }
         Unk_15e04e0(self);
-        Unk_15e3df0(self, time);
+        Unk_15e3df0(reinterpret_cast<Unk_15dd3e0_Self*>(self), time);
         self->field_140 = (Unk_Time(now) + Unk_2450db4).m_value;
     }
 }

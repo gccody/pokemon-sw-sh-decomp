@@ -1,11 +1,6 @@
 // Scope: common
 // The gatherings' models: adding one, if there is none with its type name yet.
-#include <nn/nex/InstanceTable.h>
-#include <nn/nex/qList.h>
-#include "Unk_15b2f20.h"
-
-extern nn::nex::CriticalSection Unk_27f2660;
-extern nn::nex::qList<Unk_15b2f20*>* Unk_27f26f0 __attribute__((visibility("hidden")));
+#include "Unk_244e278.h"
 
 inline bool operator==(const nn::nex::String& a, const nn::nex::String& b) {
     return Unk_15bc5d0(a.m_ptr, b.m_ptr);
@@ -23,8 +18,7 @@ inline Unk_15b2f20* Unk_FindModel(const nn::nex::String& name) {
 }
 
 // 0x71015b19c0
-bool Unk_15b19c0(u64, void* a1) {
-    auto* gathering = static_cast<Unk_15b2f20*>(a1);
+bool Unk_15b19c0(u64, Unk_244e308* gathering) {
     Unk_ScopedLock lock(Unk_27f2660);
     if (Unk_FindModel(gathering->vf3()) != nullptr) {
         return false;
@@ -52,13 +46,6 @@ bool Unk_15b1be0(u64, const nn::nex::String& name) {
     }
     return false;
 }
-
-struct Unk_244e2d8_View {
-    void* field_0;
-    s32 field_8;
-};
-extern Unk_244e2d8_View Unk_27f2650;
-extern void* Unk_27f2570;
 
 // 0x71015b17e0
 s32 Unk_15b17e0() {

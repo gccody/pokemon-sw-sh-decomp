@@ -49,6 +49,8 @@ struct nn::nex::StepSequenceJob {
     struct Step : nn::nex::RootObject {
         Step(void (*function)(void*), const char* name)
             : m_function(reinterpret_cast<u64>(function)), field_10(0), m_name(name) {}
+        // (a member function by its address)
+        Step(u64 function, const char* name) : m_function(function), field_10(0), m_name(name) {}
         template <class T>
         Step(void (T::*function)(), const char* name) : m_name(name) {
             *reinterpret_cast<void (T::**)()>(&m_function) = function;
@@ -144,7 +146,11 @@ void Unk_15e9b40(void*);
 void Unk_1618200(void*, void*);
 void Unk_1618410_call(Unk_1618410*, u16);
 void Unk_15db1b0(void*);
-void Unk_15da450(void*);
+class Unk_2450be8 {
+public:
+    void Unk_15da450();
+};
+inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -212,7 +218,7 @@ void Unk_15dceb0(void* a0) {
         }
     } else {
         static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(
-            nn::nex::StepSequenceJob::Step(&Unk_15da450, ""));
+            nn::nex::StepSequenceJob::Step(Unk_StepAddress(&Unk_2450be8::Unk_15da450), ""));
     }
 }
 

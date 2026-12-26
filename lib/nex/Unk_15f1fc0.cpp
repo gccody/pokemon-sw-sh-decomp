@@ -34,7 +34,7 @@ void Unk_161d050(void* connection, void* a1);
 void Unk_161d4f0(void* connection, void* a1);
 
 // 0x71015f1fc0
-void* Unk_15f1fc0(void* a0, Unk_15f1fc0_Key key) {
+void* Unk_15f1fc0(void* a0, const Unk_15f1fc0_Key& key) {
     Unk_15f1fc0_Self* self = static_cast<Unk_15f1fc0_Self*>(a0);
     if (Unk_244fa11) {
         Unk_ScopedCoreLock lock;

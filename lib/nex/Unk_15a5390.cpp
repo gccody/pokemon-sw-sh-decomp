@@ -3,6 +3,7 @@
 // NEX 4.6.8's matchmaking session (Unk_15a5390.h), the parameters of the
 // calls that use it with their default values, and the lists calls return.
 #include "Unk_15a5390.h"
+#include "Unk_244e278.h"
 #include "ddl/Streams.h"
 
 namespace nn {
@@ -19,6 +20,7 @@ void Unk_15b3830(Unk_15b2f20* self);
 void Unk_15b38b0_set(Unk_15b38b0* self, u32 value, u32 arg2);
 struct Unk_15a34b0;
 void Unk_15a34b0_read(nn::nex::ByteStream* s, Unk_15a34b0& v);
+void Unk_15a3970(void* self, u16 protocol);
 void Unk_15a75f0(void*, void*);
 size_t Unk_15bc520(void* text);
 size_t Unk_15bca70(const nn::nex::String* self);
@@ -35,8 +37,32 @@ using nn::nex::ProtocolCallContext;
 using nn::nex::qList;
 using nn::nex::String;
 
+struct Unk_15a3970_Client {
+    explicit Unk_15a3970_Client(u16 protocol) { Unk_15a3970(this, protocol); }
+
+    u8 _0[0x90];
+};
+
+// Vtable 0x710244d698.
+class Unk_244d698 : public Unk_244e278 {
+public:
+    Unk_244d698();
+    ~Unk_244d698() override;
+
+    Unk_15a3970_Client field_140;
+    void* field_1d0;
+};
+PKMN_OFFSET_ASSERT(Unk_244d698, field_140, 0x140);
+PKMN_OFFSET_ASSERT(Unk_244d698, field_1d0, 0x1d0);
+
 // 0x710159cf80
 _DDL_MatchmakeSession::~_DDL_MatchmakeSession() {}
+
+// 0x710159d190
+Unk_244d698::Unk_244d698() : field_140(0x6d), field_1d0(nullptr) {
+    Unk_Register(new MatchmakeSession);
+    Unk_Register(new Unk_244d888);
+}
 
 // Reads the session a call returns into the caller's one, or skips it.
 inline __attribute__((always_inline)) void Unk_ReadSession(ByteStream* s, ProtocolCallContext* context) {

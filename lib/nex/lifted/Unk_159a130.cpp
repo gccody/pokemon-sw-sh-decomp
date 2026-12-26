@@ -194,7 +194,7 @@ extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 void Unk_15b74e0(nn::nex::String*, const char*, ...);
-void Unk_15bc680(void*, void*);
+nn::nex::String& Unk_15bc680(nn::nex::String&, const nn::nex::String&);
 extern u8 Unk_1aac704 __attribute__((visibility("hidden")));
 extern u8 Unk_1ab8eec __attribute__((visibility("hidden")));
 template <class T, u32 N>
@@ -320,7 +320,7 @@ bool Unk_15a6910(void* a0, u32 a1, void* a2) {
             nn::nex::String l0("");
             p3 = p2 + 1;
             Unk_15b74e0(&l0, reinterpret_cast<const char*>(&Unk_1ab8eec), *p2);
-            Unk_15bc680(static_cast<Unk_Stride<0x28>*>(self->field_10) + a1, &l0);
+            Unk_15bc680(*reinterpret_cast<nn::nex::String*>(static_cast<Unk_Stride<0x28>*>(self->field_10) + a1), *reinterpret_cast<nn::nex::String*>(&l0));
         }
         p2 = p3;
     }

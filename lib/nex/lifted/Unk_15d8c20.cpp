@@ -115,7 +115,10 @@ void Unk_15bca80(nn::nex::String*, u64);
 Unk_15b6dc0_Result* Unk_15b6dc0(u64);
 void Unk_15d8ba0(void*);
 void Unk_15d7c90();
-void Unk_15d89e0(void*, u32);
+class Unk_15ddb10_Job {
+public:
+    void Unk_15d89e0(u32 callId);
+};
 void Unk_15c5460(Unk_Core*, nn::nex::Job*, bool);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -184,7 +187,7 @@ bool Unk_15d8c20(void* a0, void* a1, void* a2, void* a3) {
         r0->field_118 = r1;
         Unk_15d7c90();
     }
-    Unk_15d89e0(r0, p1_->field_18);
+    reinterpret_cast<Unk_15ddb10_Job*>(r0)->Unk_15d89e0(p1_->field_18);
     Unk_15d8c20_S0* p1 = Unk_GetInstance<Unk_15d8c20_S0, 0x28>();
     void* p4;
     if (p1 != nullptr) {

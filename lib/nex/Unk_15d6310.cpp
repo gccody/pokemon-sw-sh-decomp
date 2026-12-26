@@ -7,9 +7,9 @@
 nn::nex::String Unk_15b77e0(const nn::nex::String& a, const char* b);
 nn::nex::String Unk_15b9f90(const char* a, const nn::nex::String& b);
 // 0x71015bc680: appends `other` to the string.
-void Unk_15bc680(void* self, void* other);
+nn::nex::String& Unk_15bc680(nn::nex::String& self, const nn::nex::String& other);
 inline void Unk_Append(nn::nex::String& self, const nn::nex::String& other) {
-    Unk_15bc680(&self, const_cast<nn::nex::String*>(&other));
+    Unk_15bc680(self, other);
 }
 // 0x71015bca70: the string's length.
 u64 Unk_15bca70(const nn::nex::String* self);

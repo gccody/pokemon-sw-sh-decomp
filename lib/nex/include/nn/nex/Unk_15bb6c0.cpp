@@ -103,6 +103,37 @@ PKMN_OFFSET_ASSERT(Unk_15bb890, m_index, 0x9c0);
 PKMN_OFFSET_ASSERT(Unk_15bb890, m_mag01, 0x9c4);
 PKMN_SIZE_ASSERT(Unk_15bb890, 0x9cc);
 
+// 0x71015bafc0: the next number, below `limit`.
+u32 Unk_15bafc0(Unk_15bb890* self, u32 limit) {
+    if (limit == 0) {
+        return 0;
+    }
+    u32* state = self->m_state;
+    if (self->m_index >= 624) {
+        if (self->m_index == 625) {
+            self->seed(4357);
+        }
+        u32 i;
+        for (i = 0; i < 624 - 397; i++) {
+            u32 y = (state[i] & 0x80000000) | (state[i + 1] & 0x7fffffff);
+            state[i] = state[i + 397] ^ (y >> 1) ^ self->m_mag01[y & 1];
+        }
+        for (; i < 624 - 1; i++) {
+            u32 y = (state[i] & 0x80000000) | (state[i + 1] & 0x7fffffff);
+            state[i] = state[i + (397 - 624)] ^ (y >> 1) ^ self->m_mag01[y & 1];
+        }
+        u32 y = (state[624 - 1] & 0x80000000) | (state[0] & 0x7fffffff);
+        state[624 - 1] = state[397 - 1] ^ (y >> 1) ^ self->m_mag01[y & 1];
+        self->m_index = 0;
+    }
+    u32 y = state[self->m_index++];
+    y ^= y >> 11;
+    y ^= (y << 7) & 0x9d2c5680;
+    y ^= (y << 15) & 0xefc60000;
+    y ^= y >> 18;
+    return y % limit;
+}
+
 // 0x71015bb890
 void Unk_15bb890_init(Unk_15bb890* self) {
     self->m_mag01[0] = 0;

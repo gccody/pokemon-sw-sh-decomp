@@ -320,7 +320,8 @@ u64 Unk_e83200(void* a0, void* a1) {
         if (self->field_8c >= 2) {
             u64 v0 = 1;
             do {
-                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3e0>*>(self->field_3c8) + v0));
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(
+                    static_cast<Unk_Stride<0x3e0>*>(self->field_3c8) + v0));
                 v0 = v0 + 1;
             } while (v0 < static_cast<u64>(self->field_8c));
         }
@@ -331,7 +332,8 @@ u64 Unk_e83200(void* a0, void* a1) {
         if (self->field_98 >= 2) {
             u64 v1 = 1;
             do {
-                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(self->field_3e8) + v1));
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(
+                    static_cast<Unk_Stride<0x3d0>*>(self->field_3e8) + v1));
                 v1 = v1 + 1;
             } while (v1 < static_cast<u64>(self->field_98));
         }
@@ -342,7 +344,8 @@ u64 Unk_e83200(void* a0, void* a1) {
         if (self->field_9c >= 2) {
             u64 v2 = 1;
             do {
-                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(self->field_408) + v2));
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(
+                    static_cast<Unk_Stride<0x3d0>*>(self->field_408) + v2));
                 v2 = v2 + 1;
             } while (v2 < static_cast<u64>(self->field_9c));
         }
@@ -351,7 +354,8 @@ u64 Unk_e83200(void* a0, void* a1) {
     if (p3 != nullptr && p3->field_1a0 != 0) {
         u64 v3 = 0;
         do {
-            Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(p3->field_180) + v3));
+            Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(
+                static_cast<Unk_Stride<0x3d0>*>(p3->field_180) + v3));
             v3 = v3 + 1;
         } while (v3 < static_cast<u64>(p3->field_1a0));
     }
