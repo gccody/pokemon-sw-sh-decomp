@@ -51,3 +51,34 @@ struct Unk_853f20_Arg {
     bool field_5;
 };
 PKMN_OFFSET_ASSERT(Unk_853f20_Arg, field_5, 0x5);
+
+// The set and the block again, for the functions whose code has the size as a
+// constant (0x7100835750, 0x7100869210): set when the set is cleared.
+struct Unk_869210_Kinds {
+    u8 field_0[4];
+    void Unk_Add(u8 kind) {
+        const u8 index = (kind >> 3) + 1;
+        if (index < 4)
+            field_0[index] |= 1 << (kind & 7);
+    }
+    void Unk_Clear() {
+        field_0[0] = 4;
+        memset(&field_0[1], 0, 3);
+    }
+    void Unk_Fill(bool (*test)(u16)) {
+        Unk_Clear();
+        for (u32 kind = 0; kind < 22; ++kind) {
+            if (test(kind))
+                Unk_Add(kind);
+        }
+    }
+};
+
+struct Unk_869210_Arg {
+    u8 field_0;
+    u8 field_1;
+    Unk_869210_Kinds field_2;
+    bool field_6;
+
+    Unk_869210_Arg() : field_6(false) { memset(&field_2, 0, sizeof(field_2)); }
+};
