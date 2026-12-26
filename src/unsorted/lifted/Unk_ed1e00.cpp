@@ -5,7 +5,6 @@
 
 struct Unk_645e20;
 struct Unk_645e20_arg1;
-struct Unk_69a220;
 struct Unk_ed1e00_Arg2 {
     u8 _0[0x48];
     u64 field_48;
@@ -356,7 +355,11 @@ namespace detail {
 }  // namespace nn
 extern "C" void* memcpy(void*, const void*, unsigned long);
 Unk_ed33e0_Local230 Unk_6829a0(u64);
-void Unk_69a220_call(Unk_69a220*, u32, void*);
+struct Unk_611bd0_Fields;
+class Unk_23a20c8 {
+public:
+    void Unk_69a220(u32 arg1, const Unk_611bd0_Fields& record);
+};
 void Unk_682dd0(void*);
 void Unk_63d820(void*, void*);
 void Unk_63b210(void*, void*, void*);
@@ -448,7 +451,8 @@ void Unk_ed33e0(void* a0, u32 a1, void* a2) {
     }
     u64 v0 = self->field_1c8;
     Unk_ed33e0_Local230 l0 = Unk_6829a0(v0);
-    Unk_69a220_call(static_cast<Unk_69a220*>(p0), a1, &l0);
+    reinterpret_cast<Unk_23a20c8*>(p0)->Unk_69a220(a1,
+                                                   reinterpret_cast<const Unk_611bd0_Fields&>(l0));
     Unk_682dd0(&l0);
     Unk_ed33e0_Self_1a8* p1 = self->field_1a8;
     p1->vf13(1);

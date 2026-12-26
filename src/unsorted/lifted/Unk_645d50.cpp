@@ -93,7 +93,9 @@ struct Unk_658030_Local40_18 {
 PKMN_OFFSET_ASSERT(Unk_658030_Local40_18, field_48, 0x48);
 void Unk_60e2c0(void*, void*, void*, u32);
 void* Unk_64d770_setField270(Unk_64d770*, f32);
-void Unk_699f60(void*, void*);
+struct Unk_611bd0_Fields {
+    Unk_611bd0_Fields& operator=(const Unk_611bd0_Fields&);
+};
 
 // 0x7100645d50
 Unk_645d50_Local40_18* Unk_645d50(void* a0, void* a1, void* a2) {
@@ -165,7 +167,8 @@ u8 Unk_64ece0(void* a0, u64 a1) {
 // 0x7100658030
 Unk_658030_Local40_18* Unk_658030(void* a0, void* a1) {
     Unk_658030_Self* self = static_cast<Unk_658030_Self*>(a0);
-    Unk_699f60(self->field_270, a1);
+    *reinterpret_cast<Unk_611bd0_Fields*>(self->field_270) =
+        *reinterpret_cast<const Unk_611bd0_Fields*>(a1);
     void* p0 = self->field_268;
     Unk_658030_Local40 l0;
     l0.field_0 = 0xe9c3870c222012aa;

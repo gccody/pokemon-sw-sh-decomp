@@ -203,18 +203,6 @@ u32 Unk_4186a0(void*, u32, const void*);
 u32 Unk_4185e0(void*, const void*);
 u32 Unk_418b90_call(void*, u64, u64);
 
-// 0x710069a4c0
-void Unk_69a4c0(void* a0) {
-    Unk_69a4c0_Self_0** self = static_cast<Unk_69a4c0_Self_0**>(a0);
-    Unk_69a4c0_Self_0* p0 = *self;
-    void* p1 = Unk_2778af0;
-    Unk_69be00(p1);
-    Unk_69a4c0_Self_0_b0* p2 = p0->field_b0;
-    void* r0 = p2->vf7(0, 0);
-    void* p3 = Unk_2778af0;
-    Unk_69bde0_call(static_cast<const Unk_69bde0*>(p3), r0);
-}
-
 // 0x710069be30
 bool Unk_69be30(void* a0, void* a1) {
     Unk_69be30_Self* self = static_cast<Unk_69be30_Self*>(a0);

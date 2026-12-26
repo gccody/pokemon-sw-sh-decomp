@@ -13,6 +13,8 @@
 
 class Unk_2399708 : public Unk_2399590 {
 public:
+    // On the default registry.
+    Unk_2399708() : field_29c(false) {}
     // 0x71005d5470 (Unk_5d5470.cpp).
     explicit Unk_2399708(void* registry);
     // 0x71005d5560.

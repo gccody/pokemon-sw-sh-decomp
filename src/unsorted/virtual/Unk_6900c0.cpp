@@ -68,26 +68,3 @@ public:
 
 // 0x7100696600, 0x71006965c0
 Unk_23a1ee8::~Unk_23a1ee8() {}
-
-class Unk_23a20c8 {
-public:
-    virtual ~Unk_23a20c8();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-};
-
-// 0x710069a2a0
-void Unk_23a20c8::vf15() {}

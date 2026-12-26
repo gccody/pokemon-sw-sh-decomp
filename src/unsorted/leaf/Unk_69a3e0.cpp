@@ -41,71 +41,13 @@ void Unk_69a3e0_call(Unk_69a3e0* self) {
     }
 }
 
-// 0x710069a490
-void Unk_69a490_update() {}
 
-struct Unk_69a4a0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a4a0_arg1, field_0, 0x0);
 
-struct Unk_69a4a0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a4a0, field_0, 0x0);
 
-// 0x710069a4a0
-void Unk_69a4a0_set(const Unk_69a4a0* self, Unk_69a4a0_arg1* value) {
-    value->field_0 = self->field_0;
-}
 
-struct Unk_69a4b0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a4b0_arg1, field_0, 0x0);
 
-struct Unk_69a4b0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a4b0, field_0, 0x0);
 
-// 0x710069a4b0
-void Unk_69a4b0_set(const Unk_69a4b0* self, Unk_69a4b0_arg1* value) {
-    value->field_0 = self->field_0;
-}
 
-// 0x710069a510
-void Unk_69a510_update() {}
-
-struct Unk_69a520_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a520_arg1, field_0, 0x0);
-
-struct Unk_69a520 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a520, field_0, 0x0);
-
-// 0x710069a520
-void Unk_69a520_set(const Unk_69a520* self, Unk_69a520_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_69a530_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a530_arg1, field_0, 0x0);
-
-struct Unk_69a530 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_69a530, field_0, 0x0);
-
-// 0x710069a530
-void Unk_69a530_set(const Unk_69a530* self, Unk_69a530_arg1* value) {
-    value->field_0 = self->field_0;
-}
 
 struct Unk_69bde0 {
     u8 _0[0x50];
@@ -143,11 +85,17 @@ struct Unk_69c1e0 {
 };
 PKMN_OFFSET_ASSERT(Unk_69c1e0, field_50, 0x50);
 
-void Unk_69b100(void*, u32, void*, void*, void*);
+void Unk_69b100(void*, u32, void*, f32, f32, void*, void*);
 
 // 0x710069c1e0
-void Unk_69c1e0_call(const Unk_69c1e0* self, u32 value, void* arg2, void* arg3, void* arg4) {
-    Unk_69b100(self->field_50, value, arg2, arg3, arg4);
+void Unk_69c1e0_call(const Unk_69c1e0* self,
+                     u32 value,
+                     void* arg2,
+                     f32 arg3,
+                     f32 arg4,
+                     void* arg5,
+                     void* arg6) {
+    Unk_69b100(self->field_50, value, arg2, arg3, arg4, arg5, arg6);
 }
 
 struct Unk_69c250_50 {

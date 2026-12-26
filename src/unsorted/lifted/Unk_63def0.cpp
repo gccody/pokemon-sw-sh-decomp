@@ -394,7 +394,6 @@ struct Unk_239f338 : Unk_239f338_0, Unk_239f338_48, Unk_239f338_50 {
     ~Unk_239f338();
     Unk_239f338() {}
 };
-void Unk_699f60(void*, void*);
 
 // 0x710063def0
 Unk_239e4d0::~Unk_239e4d0() {
@@ -469,7 +468,8 @@ Unk_239ee90::Unk_239ee90(void* a0, void* a1) : Unk_2399bf0(4) {
     }
     *reinterpret_cast<Unk_611bd0_Fields*>(field_80) = static_cast<Unk_611bd0_Fields&&>(*r1);
     Unk_682dd0(r1);
-    Unk_699f60(field_78->field_b0, field_80);
+    *reinterpret_cast<Unk_611bd0_Fields*>(field_78->field_b0) =
+        *reinterpret_cast<const Unk_611bd0_Fields*>(field_80);
 }
 
 // 0x7100653e00

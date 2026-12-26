@@ -4,7 +4,6 @@
 #include <types.h>
 #include <new>
 
-struct Unk_69a210;
 struct Unk_ed2f40_Self_148_148;
 struct Unk_ed2f40_Self_148 {
     u8 _0[0xe0];
@@ -624,7 +623,11 @@ Unk_ed2f40_Self_148_148* Unk_6445a0(u64, u32, u32);
 Unk_ed3660_Local230 Unk_6829a0(u64);
 void Unk_ee2510(void*, void*, u32);
 void Unk_682dd0(void*);
-void Unk_69a210_call(Unk_69a210*, u32, void*);
+struct Unk_611bd0_Fields;
+class Unk_23a20c8 {
+public:
+    void Unk_69a210(u32 arg1, const Unk_611bd0_Fields& record);
+};
 void Unk_63d820(void*, void*);
 void Unk_63b210(void*, void*, void*);
 u32 Unk_63d6d0(void*, void*);
@@ -698,7 +701,8 @@ void Unk_ed3660(void* a0, void* a1, u32 a2) {
             u64 v1 = self->field_1c0;
             new (&l0) Unk_ed3660_Local230(Unk_6829a0(v1));
             v2 = 4;
-            Unk_69a210_call(static_cast<Unk_69a210*>(p1), v2, &l0);
+            reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(
+                v2, reinterpret_cast<const Unk_611bd0_Fields&>(l0));
             Unk_682dd0(&l0);
             Unk_ed3660_Self_1a0* p2 = self->field_1a0;
             p2->vf13(1);
@@ -707,7 +711,8 @@ void Unk_ed3660(void* a0, void* a1, u32 a2) {
         default: {
             u64 v3 = self->field_1c0;
             new (&l0) Unk_ed3660_Local230(Unk_6829a0(v3));
-            Unk_69a210_call(static_cast<Unk_69a210*>(p1), 0, &l0);
+            reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(
+                0, reinterpret_cast<const Unk_611bd0_Fields&>(l0));
             Unk_682dd0(&l0);
             Unk_ed3660_Self_1a0* p3 = self->field_1a0;
             p3->vf13(0);
@@ -717,7 +722,8 @@ void Unk_ed3660(void* a0, void* a1, u32 a2) {
             u64 v4 = self->field_1c0;
             new (&l0) Unk_ed3660_Local230(Unk_6829a0(v4));
             v2 = 1;
-            Unk_69a210_call(static_cast<Unk_69a210*>(p1), v2, &l0);
+            reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(
+                v2, reinterpret_cast<const Unk_611bd0_Fields&>(l0));
             Unk_682dd0(&l0);
             Unk_ed3660_Self_1a0* p4 = self->field_1a0;
             p4->vf13(1);
@@ -727,7 +733,8 @@ void Unk_ed3660(void* a0, void* a1, u32 a2) {
             u64 v5 = self->field_1c0;
             new (&l0) Unk_ed3660_Local230(Unk_6829a0(v5));
             v2 = 2;
-            Unk_69a210_call(static_cast<Unk_69a210*>(p1), v2, &l0);
+            reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(
+                v2, reinterpret_cast<const Unk_611bd0_Fields&>(l0));
             Unk_682dd0(&l0);
             Unk_ed3660_Self_1a0* p5 = self->field_1a0;
             p5->vf13(1);
@@ -737,7 +744,8 @@ void Unk_ed3660(void* a0, void* a1, u32 a2) {
             u64 v6 = self->field_1c0;
             new (&l0) Unk_ed3660_Local230(Unk_6829a0(v6));
             v2 = 3;
-            Unk_69a210_call(static_cast<Unk_69a210*>(p1), v2, &l0);
+            reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(
+                v2, reinterpret_cast<const Unk_611bd0_Fields&>(l0));
             Unk_682dd0(&l0);
             Unk_ed3660_Self_1a0* p6 = self->field_1a0;
             p6->vf13(1);

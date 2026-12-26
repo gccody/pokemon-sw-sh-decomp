@@ -230,7 +230,7 @@ private:
 
 // 0x71005e95a0
 Unk_239a820::~Unk_239a820() {
-    Unk_5e95a0_Locked<Unk_239ab90_Interfaces> list(field_90.m_ptr);
+    Unk_5e95a0_Locked<Unk_2774000> list(field_90.m_ptr);
     if (list)
         list->vf7(this);
     field_90.Reset();

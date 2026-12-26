@@ -8,17 +8,6 @@
 // from the reference the callable's invoker gets).
 #include "types.h"
 
-class Unk_5d9e50_Object;
-struct Unk_5d9e50_Bound {
-    Unk_5d9e50_Object* object;
-    void (Unk_5d9e50_Object::*function)(u64);
-};
-PKMN_SIZE_ASSERT(Unk_5d9e50_Bound, 0x18);
-
-// 0x71005d9e50
-void Unk_5d9e50_call(Unk_5d9e50_Bound* bound, u64 arg1) {
-    (bound->object->*bound->function)(arg1);
-}
 
 class Unk_604110_Object;
 struct Unk_604110_Bound {

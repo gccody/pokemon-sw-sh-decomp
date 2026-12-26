@@ -1338,7 +1338,11 @@ extern u8 Unk_23f7888;
 extern u8 Unk_239b890;
 Unk_ed6830_Self_188* Unk_ed8aa0(u64, void*, void*);
 Unk_ed6830_Local240 Unk_6829a0(u64);
-void Unk_699f50(u64, void*);
+struct Unk_611bd0_Fields;
+class Unk_23a20c8 {
+public:
+    void Unk_699f50(const Unk_611bd0_Fields& record);
+};
 void Unk_682dd0(void*);
 Unk_ed6830_Self_190* Unk_ed8b90(u64, void*);
 Unk_ed6830_Self_1a0* Unk_ed8e10(void*, void*, void*);
@@ -1799,7 +1803,7 @@ void Unk_ed6830(void* a0, void* a1) {
     }
     self->field_188 = r0;
     new (&l0) Unk_ed6830_Local240(Unk_6829a0(self->field_f0->field_b0));
-    Unk_699f50(reinterpret_cast<u64>(r0), &l0);
+    reinterpret_cast<Unk_23a20c8*>(r0)->Unk_699f50(reinterpret_cast<const Unk_611bd0_Fields&>(l0));
     Unk_682dd0(&l0);
     Unk_ed6830_Self_108* p1 = self->field_108;
     Unk_ed6830_Self_188* p2 = self->field_188;

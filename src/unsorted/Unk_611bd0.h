@@ -157,6 +157,7 @@ class Unk_236d1d8 {
 public:
     Unk_236d1d8() = default;
     Unk_236d1d8(const Unk_236d1d8& other) = default;
+    Unk_236d1d8& operator=(const Unk_236d1d8& other) = default;
     Unk_236d1d8& operator=(Unk_236d1d8&& other) = default;
     ~Unk_236d1d8() {
         if (field_8.m_ptr)
@@ -178,6 +179,7 @@ class Unk_236d308 : public Unk_236d1d8 {
 public:
     Unk_236d308() = default;
     Unk_236d308(const Unk_236d308& other) = default;
+    Unk_236d308& operator=(const Unk_236d308& other) = default;
     Unk_236d308& operator=(Unk_236d308&& other) = default;
 
     void vf0() override;
@@ -260,6 +262,8 @@ struct Unk_611bd0_Fields {
     Unk_611bd0_Fields(const Unk_611bd0_Fields& other);
     // 0x7100611740
     Unk_611bd0_Fields& operator=(Unk_611bd0_Fields&& other);
+    // 0x7100699f60
+    Unk_611bd0_Fields& operator=(const Unk_611bd0_Fields& other);
 
     const Unk_239a418_Ref2<Unk_239a418>& Unk_GetTexture(u32 index) const {
         return field_150[index];

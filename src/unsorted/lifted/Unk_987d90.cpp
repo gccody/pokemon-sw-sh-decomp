@@ -335,8 +335,11 @@ struct Unk_9a5290_Self {
     virtual void vf23();
 };
 struct Unk_9a5290_Return_0_58;
+struct Unk_239bfa0_Kind {
+    u32 field_0;
+};
 struct Unk_239d658 {
-    Unk_239d658(u64);
+    Unk_239d658(Unk_239bfa0_Kind);
     u8 _0[0x8];
     Unk_9a5290_Self* field_8;
     Unk_239d658* field_10;
@@ -1272,7 +1275,7 @@ Unk_9a5290_Return Unk_9a5290(void* a0) {
     if (r1 == nullptr) {
         self->vf23();
     }
-    new (r1) Unk_239d658(0x7f00);
+    new (r1) Unk_239d658(Unk_239bfa0_Kind{0x7f00});
     r1->field_8 = self;
     r1->field_10 = r1;
     r1->field_18 = 0x1b0;

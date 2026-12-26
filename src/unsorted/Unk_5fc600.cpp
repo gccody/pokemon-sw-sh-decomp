@@ -114,3 +114,6 @@ Unk_611bd0_Fields::Unk_611bd0_Fields(const Unk_611bd0_Fields& other) = default;
 
 // 0x7100611740 = _ZN17Unk_611bd0_FieldsaSEOS_
 Unk_611bd0_Fields& Unk_611bd0_Fields::operator=(Unk_611bd0_Fields&& other) = default;
+
+// 0x7100699f60 = _ZN17Unk_611bd0_FieldsaSERKS_
+Unk_611bd0_Fields& Unk_611bd0_Fields::operator=(const Unk_611bd0_Fields& other) = default;

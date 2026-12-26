@@ -3,6 +3,7 @@
 // the same way, with callables of their own. Placeholder names: rename once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_608660.h"
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_14c9750_Path.h"
@@ -20,14 +21,14 @@ extern template Unk_239a418_Ref<Unk_23d9690> Unk_Lock<Unk_23d9690>(Unk_239a418_H
 
 // What the object is made with: a kind in the second byte.
 struct Unk_239d658_Kind {
-    operator u64() const { return static_cast<u64>(static_cast<u8>(field_0)) << 8; }
+    operator Unk_239bfa0_Kind() const { return {static_cast<u32>(static_cast<u8>(field_0)) << 8}; }
     u32 field_0;
 };
 
 // The object it makes (vtable 0x710239ea10).
 class alignas(16) Unk_239d658 : public Unk_239a418 {
 public:
-    explicit Unk_239d658(u64 arg);  // 0x7100631840
+    explicit Unk_239d658(Unk_239bfa0_Kind kind);  // 0x7100631840
 
     // Its count, kept in its handle: added to and dropped inline.
     void Unk_Hold() {

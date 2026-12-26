@@ -5,7 +5,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
-#include "gflib3/Unk_239a820.h"
+#include "gflib3/Unk_Callable.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -54,7 +54,7 @@ public:
         field_90.Reset();
     }
 
-    Unk_239a820_Callable field_10;
+    Unk_Callable<> field_10;
     Unk_239a418_Ref<Unk_239a418_Handle> field_90;
 };
 PKMN_OFFSET_ASSERT(Unk_239a820, field_10, 0x10);
@@ -73,7 +73,7 @@ public:
     Unk_239a820 field_f0 = {};
     Unk_239a820 field_190 = {};
     Unk_239a820 field_230 = {};
-    Unk_239a820_Callable field_2d0 = {};
+    Unk_Callable<> field_2d0 = {};
     u32 field_350 = 0;
 };
 PKMN_SIZE_ASSERT(Unk_23f5cb0, 0x360);
