@@ -193,7 +193,8 @@ u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_ff4640(void*);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
@@ -223,7 +224,7 @@ void Unk_1475a30(void* a0) {
     u32 r1 = Unk_14eebe0_get(reinterpret_cast<const Unk_14eebe0*>(self->field_5e0));
     Unk_14f1840_set(reinterpret_cast<Unk_14f1840*>(self->field_5e0), r0, false);
     Unk_14f1850_setField79c(reinterpret_cast<Unk_14f1850*>(self->field_5e0), r1);
-    Unk_14edac0(self->field_5e0);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_5e0));
     Unk_14e1a00(self->field_5e0, 1);
     self->field_5e0->vf10();
     Unk_14e1a30(self->field_5e8, 1);

@@ -35,7 +35,8 @@ void Unk_143d4b0_set(const Unk_143d4b0*, Unk_143d4b0_arg1*) __attribute__((visib
 void Unk_143d4c0_set(const Unk_143d4c0*, Unk_143d4c0_arg1*) __attribute__((visibility("hidden")));
 Unk_7a4ba0_List* Unk_143d090(void*, Unk_239a418_Allocator*, u32&, Unk_239a418_Allocator*&);
 void Unk_143d260(Unk_239a418*, bool);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
 void Unk_14f1860_set(Unk_14f1860*, bool);
@@ -128,7 +129,7 @@ void Unk_143be20(void* a0) {
         Unk_14f1850_setField79c(reinterpret_cast<Unk_14f1850*>(self->field_5f0.m_ptr), 0);
         Unk_14f1840_set(reinterpret_cast<Unk_14f1840*>(self->field_5f0.m_ptr), 0, true);
         Unk_14f1860_set(reinterpret_cast<Unk_14f1860*>(self->field_5f0.m_ptr), false);
-        Unk_14edac0(self->field_5f0.m_ptr);
+        Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_5f0.m_ptr));
         Unk_143d260(self->field_5f0.m_ptr, false);
         Unk_14f1ef0_set(reinterpret_cast<Unk_14f1ef0*>(self->field_5f0.m_ptr), 0x40, 0x80);
     }

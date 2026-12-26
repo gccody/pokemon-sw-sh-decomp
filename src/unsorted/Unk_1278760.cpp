@@ -18,7 +18,8 @@ struct Unk_14f1850;
 struct Unk_14f1860;
 struct Unk_23f4660;
 void Unk_1278950(void*, u64);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
 void Unk_14f1860_set(Unk_14f1860*, bool);
@@ -57,6 +58,6 @@ void Unk_1278760(void* a0) {
     Unk_add740_Callable chosen(self, Unk_12795f0, Unk_1279630_update, Unk_1279640_set,
                                Unk_1279650_set);
     node->field_c0.Assign(chosenOld, chosen);
-    Unk_14edac0(self->field_650);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_650));
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self), false, true);
 }

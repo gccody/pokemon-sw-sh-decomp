@@ -37,7 +37,8 @@ Unk_131d440_List* Unk_e83e60(Unk_23f4760* self, const u64& key);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
 void Unk_14f1870(void*, void*);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_131e5a0_set(Unk_131e5a0* self);
 void Unk_131e5b0(void* a0, u32 index, u64, u32 row);
 void Unk_131e8e0(void* a0, u32 index, u64, u32 row);
@@ -133,7 +134,7 @@ void Unk_131d440(void* a0) {
     list->field_c0 = row;
     list->field_1c0 = shown;
     list->field_7a2 = true;
-    Unk_14edac0(list);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(list));
     if (!self->field_18c0) {
         for (s32 i = 0; i < 7; ++i) {
             char name[0x40];

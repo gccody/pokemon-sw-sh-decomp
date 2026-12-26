@@ -291,15 +291,15 @@ struct Unk_14ff1d0_Self {
     const Unk_14ff1d0_Table* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_14ff1d0_Self, field_60, 0x60);
-void Unk_14efbc0(void*);
-bool Unk_14efd30(void*);
 struct Unk_24454f0_List;
+void Unk_14efbc0(Unk_24454f0_List*);
+bool Unk_14efd30(void*);
 void Unk_14efe40(Unk_24454f0_List*);
 void Unk_14f6790(f32, f32, void*);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 s32 Unk_14f58b0(const Unk_14f5fb0*, s32);
 void Unk_14f7e50(f32, void*, u32);
-bool Unk_14effe0(void*);
+bool Unk_14effe0(Unk_24454f0_List*);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
 void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14e1a30(u64, bool);
@@ -311,7 +311,7 @@ void Unk_14eef90(void* a0) {
     u32 v0 = self->field_728;
     switch (v0) {
         case 0:
-            Unk_14efbc0(self);
+            Unk_14efbc0(reinterpret_cast<Unk_24454f0_List*>(self));
             self->field_728 = 1;
             return;
         case 1:
@@ -369,7 +369,7 @@ void Unk_14eef90(void* a0) {
             return;
         }
         case 5:
-            if (!Unk_14effe0(self)) {
+            if (!Unk_14effe0(reinterpret_cast<Unk_24454f0_List*>(self))) {
                 return;
             }
             self->field_728 = 6;

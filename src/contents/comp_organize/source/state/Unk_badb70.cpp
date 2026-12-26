@@ -21,7 +21,8 @@ void Unk_14f1870(void*, void*);
 void Unk_14e1a00(void*, bool);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 bool Unk_e83930(Unk_23f4760* self, const u64& key, f32 frame);
 void Unk_baeb10(u64, u32);
 void Unk_badb70(void*);
@@ -120,7 +121,7 @@ void Unk_badb70(void* a0) {
     Unk_14e1a00(list, true);
     Unk_14f1840_set(static_cast<Unk_14f1840*>(list), 0, false);
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(list), 0);
-    Unk_14edac0(list);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(list));
 }
 
 // 0x7100badfe0
@@ -140,7 +141,7 @@ void Unk_badfe0(void* a0) {
     Unk_14e1a00(list, true);
     Unk_14f1840_set(static_cast<Unk_14f1840*>(list), 0, false);
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(list), 0);
-    Unk_14edac0(list);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(list));
 }
 
 // 0x7100bae780
@@ -157,7 +158,7 @@ void Unk_bae780(void* a0) {
     void* list2 = self->Unk_List();
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(list2), self->field_800);
     Unk_14f1840_set(static_cast<Unk_14f1840*>(list2), self->field_80c, false);
-    Unk_14edac0(list);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(list));
     Unk_baeb10(reinterpret_cast<u64>(self), self->field_80c + self->field_800);
 }
 

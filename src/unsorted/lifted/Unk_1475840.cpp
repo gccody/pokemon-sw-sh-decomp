@@ -110,7 +110,8 @@ Unk_1475840_Local30 Unk_1459e20(void*, u32);
 void Unk_14f1870(void*, void*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 
 // 0x7101475840
 void Unk_1475840(void* a0, u32 a1) {
@@ -139,5 +140,5 @@ void Unk_1475840(void* a0, u32 a1) {
     }
     Unk_14f1840_set(static_cast<Unk_14f1840*>(self->field_5e0), 0, false);
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(self->field_5e0), 0);
-    Unk_14edac0(self->field_5e0);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_5e0));
 }
