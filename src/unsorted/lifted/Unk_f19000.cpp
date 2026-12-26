@@ -71,8 +71,8 @@ struct Unk_f19000_Self {
 PKMN_OFFSET_ASSERT(Unk_f19000_Self, field_dc20, 0xdc20);
 Unk_106bb30_Result* Unk_106bb30_getFieldc0Ptr(Unk_106bb30*);
 void* Unk_1064e20_getFieldc0Ptr(Unk_1064e20*);
-bool Unk_106de30(void*);
 struct Unk_106dcb0_Return;
+bool Unk_106de30(const Unk_106dcb0_Return&);
 bool Unk_106dfe0(const Unk_106dcb0_Return&, const Unk_106dcb0_Return&);
 void Unk_106dc30_set(Unk_106dc30*);
 Unk_106bb20_Result* Unk_106bb20_getField60Ptr(Unk_106bb20*);
@@ -81,7 +81,8 @@ void Unk_f18630(void*, void*, bool);
 Unk_106bb10_Result* Unk_106bb10();
 Unk_106bb40_Result* Unk_106bb40_getField120Ptr(Unk_106bb40*);
 Unk_106bb50_Result* Unk_106bb50_getField180Ptr(Unk_106bb50*);
-void Unk_f19250(void*, void*);
+struct Unk_24ba708_Data;
+void Unk_f19250(Unk_24ba708_Data*, void*);
 extern void* Unk_24ba5b8;
 
 // 0x7100f19000
@@ -103,7 +104,7 @@ void Unk_f19000(void* a0) {
                 void* p4 = self->field_dc20;
                 u64 v1 = 0;
                 for (;;) {
-                    bool r1 = Unk_106de30(p4);
+                    bool r1 = Unk_106de30(*reinterpret_cast<const Unk_106dcb0_Return*>(p4));
                     if (r1 && Unk_106dfe0(*reinterpret_cast<const Unk_106dcb0_Return*>(p4),
                                           *reinterpret_cast<const Unk_106dcb0_Return*>(&l0))) {
                         Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(&l1));
@@ -206,7 +207,7 @@ void Unk_f19000(void* a0) {
             p24 = l5.field_0;
         }
         if (p24 != nullptr) {
-            Unk_f19250(self, p24);
+            Unk_f19250(reinterpret_cast<Unk_24ba708_Data*>(self), p24);
         }
         p23 = static_cast<u8*>(p23) + 0x28;
     } while (p23 != p22);

@@ -4,6 +4,7 @@
 #include "unsorted/stamps/Unk_f2a0d0.h"
 
 #include "unsorted/Unk_10783c0.h"
+#include "unsorted/live_comm/Unk_f324d0.h"
 
 struct Unk_10784a0;
 struct Unk_1078430;
@@ -11,6 +12,9 @@ struct Unk_1078420;
 struct Unk_1078460;
 struct Unk_1074fe0;
 struct Unk_106ea00;
+struct Unk_106e9f0;
+struct Unk_1078400;
+struct Unk_10783f0;
 struct Unk_1064970_Handle {
     Unk_1064970_Handle(const Unk_1064970_Handle& other) : field_0(other.field_0) {}
 
@@ -24,6 +28,9 @@ u8* Unk_1078420_getField90Ptr(Unk_1078420* record);
 u8* Unk_1078460_getField210Ptr(Unk_1078460* record);
 bool Unk_106f330_call(const Unk_1074fe0* value);
 u8 Unk_106ea00_getField0(const Unk_106ea00* value);
+bool Unk_106e9f0_check(const Unk_106e9f0* value);
+u8* Unk_1078400_getField190Ptr(Unk_1078400* record);
+u8* Unk_10783f0_getField1e8Ptr(Unk_10783f0* record);
 
 // 0x7100f28d40
 void Unk_f28d40(Unk_f2a0d0_Stamps* self) {
@@ -193,4 +200,34 @@ void Unk_f28970(Unk_f2a0d0_Stamps* self) {
         }
     }
     self->field_119e4 = count;
+}
+
+// Takes the new stamp of a record's player out of the page.
+// 0x7100f19250
+// NON_MATCHING: the count of the inlined move (49 - i) is computed before the first address, not
+// after
+void Unk_f19250(Unk_24ba708_Data* self, void* record) {
+    const Unk_10783c0_Optional<Unk_106e890_Value> found =
+        *reinterpret_cast<const Unk_10783c0_Optional<Unk_106e890_Value>*>(
+            Unk_1078420_getField90Ptr(static_cast<Unk_1078420*>(record)));
+    if (!found.Has())
+        return;
+    if (!Unk_106e9f0_check(reinterpret_cast<const Unk_106e9f0*>(&found.Get())))
+        return;
+    Unk_106ea00_getField0(reinterpret_cast<const Unk_106ea00*>(&found.Get()));
+    const Unk_10783c0_Optional<Unk_106fa30_Return> card =
+        *reinterpret_cast<const Unk_10783c0_Optional<Unk_106fa30_Return>*>(
+            Unk_1078400_getField190Ptr(static_cast<Unk_1078400*>(record)));
+    if (!card.Has())
+        return;
+    const Unk_f2a0d0_Id id = *reinterpret_cast<const Unk_f2a0d0_Id*>(
+        Unk_10783f0_getField1e8Ptr(static_cast<Unk_10783f0*>(record)));
+    for (u32 i = 0; i < Unk_f2a0d0_Stamps::kPage; i++) {
+        Unk_f2a0d0_Stamp& stamp = self->field_108.field_0[1][i];
+        if (stamp.field_58.IsSet() && !stamp.IsEmpty() && stamp.field_58 == id) {
+            stamp.field_4 = -1;
+            Unk_f2a0d0(&self->field_108, i, Unk_f2a0d0_Stamps::kPage - 1, 1);
+            break;
+        }
+    }
 }

@@ -100,8 +100,8 @@ bool Unk_106dda0(void* a0, void* a1) {
 }
 
 // 0x710106de30
-bool Unk_106de30(void* a0) {
-    Unk_106de30_Self* self = static_cast<Unk_106de30_Self*>(a0);
+bool Unk_106de30(const Unk_106dcb0_Return& a0) {
+    const Unk_106de30_Self* self = reinterpret_cast<const Unk_106de30_Self*>(&a0);
     if (memcmp(reinterpret_cast<const void*>(self), reinterpret_cast<const void*>(&Unk_1f2b440),
                0x10) != 0) {
         if (self->field_10 != 0) {
