@@ -76,40 +76,6 @@ public:
     virtual void vf6();
 };
 
-class Unk_23ecc88 : public Unk_23c15f8 {
-public:
-    void vf4() override;
-    void vf2() override;
-    void vf3() override;
-    void vf5() override;
-    void vf6() override;
-};
-
-// 0x7100d68380
-void Unk_23ecc88::vf4() {}
-
-// 0x7100d68390
-void Unk_23ecc88::vf5() {
-    ::operator delete(this);
-}
-
-class Unk_23eccd0 : public Unk_23c15f8 {
-public:
-    void vf4() override;
-    void vf2() override;
-    void vf3() override;
-    void vf5() override;
-    void vf6() override;
-};
-
-// 0x7100d68640
-void Unk_23eccd0::vf4() {}
-
-// 0x7100d68650
-void Unk_23eccd0::vf5() {
-    ::operator delete(this);
-}
-
 class Unk_23ecd18 {
 public:
     virtual ~Unk_23ecd18();

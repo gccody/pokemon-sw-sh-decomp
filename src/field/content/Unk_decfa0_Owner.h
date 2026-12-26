@@ -57,7 +57,16 @@ public:
     bool Unk_d0d4b0();
     // 0x7100d0d500 (the rotation, in radians, that faces the position)
     float32x4_t Unk_d0d500(const float32x4_t& target);
+
+    u8 _60[0x10];
+    // Whose motion it is: its rotation at 0xa0, its position at 0xb0.
+    struct Unk_Place {
+        u8 _0[0xa0];
+        float32x4_t field_a0;
+        float32x4_t field_b0;
+    }* field_70;
 };
+PKMN_OFFSET_ASSERT(Unk_23e7a38, field_70, 0x70);
 
 // An object on gflib3's object (its handle getter is slot 2).
 struct Unk_decfa0_Owner : Unk_239a418 {

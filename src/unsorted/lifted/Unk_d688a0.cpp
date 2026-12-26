@@ -11,7 +11,6 @@ struct Unk_59b250_Model;
 struct Unk_5b9220_Motion;
 struct Unk_b4c060;
 struct Unk_d68980;
-struct Unk_ee72b0_Owner;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -38,22 +37,7 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
-struct Unk_Vector {
-    float32x4_t value;
-};
 struct Unk_d68660_Local38_0;
-struct Unk_d68660_Local38 {
-    Unk_d68660_Local38() {}
-    Unk_d68660_Local38(const Unk_d68660_Local38&);
-    Unk_d68660_Local38_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_d68660_Local38, field_0, 0x0);
-struct Unk_24ba5a8_Data_0_88_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_d68660_Local38_0_58 {
     u32 _0[0x15];
     u32 field_54;
@@ -462,7 +446,6 @@ struct Unk_d6b480_Self_70_408_0 {
     Unk_d6b480_Self_70_408_0_60* field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_d6b480_Self_70_408_0, field_60, 0x60);
-Unk_d68660_Local38 Unk_ee7920(const Unk_ee72b0_Owner*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 void Unk_ceeb40(void*, void*, void*, void*);
 void Unk_106dc30_set(Unk_106dc30*);
@@ -487,40 +470,6 @@ u64* Unk_5b9220(const Unk_5b9220_Motion&);
 extern u8 Unk_27dc6d0;
 extern u32 Unk_1f25000;
 extern u8 Unk_27dc5d0;
-
-// 0x7100d68660
-bool Unk_d68660(void*, void* a1, void* a2) {
-    float32x4_t** p1_ = static_cast<float32x4_t**>(a1);
-    float32x4_t** p2_ = static_cast<float32x4_t**>(a2);
-    float32x4_t* p0 = *p1_;
-    Unk_24ba5a8_Data_0* p1 = Unk_24ba5a8;
-    float32x4_t* p2 = *p2_;
-    Unk_24ba5a8_Data_0_88* p3 = p1->field_88;
-    Unk_d68660_Local38 l0;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_24ba5a8_Data_0_88_48*>(&p3->field_48)->vf2();
-        new (&l0) Unk_d68660_Local38(Unk_ee7920(reinterpret_cast<const Unk_ee72b0_Owner*>(p3)));
-        reinterpret_cast<Unk_24ba5a8_Data_0_88_48*>(&p3->field_48)->vf3();
-    } else {
-        new (&l0) Unk_d68660_Local38(Unk_ee7920(nullptr));
-    }
-    Unk_d68660_Local38_0* p4 = l0.field_0;
-    if (p4 == nullptr) {
-        return false;
-    }
-    reinterpret_cast<Unk_Vector&>(*p0) = reinterpret_cast<Unk_Vector&>(p4->field_1a8->field_f0);
-    float32x4_t v0 = p4->field_1a8->field_e0;
-    float32x4_t v1 = *p0;
-    float32x4_t v2 = v0 - v1;
-    *p2 = v2;
-    Unk_d68660_Local38_0_58* p5 = p4->field_58;
-    if (__atomic_fetch_sub(&p5->field_54, 1, __ATOMIC_ACQ_REL) == 1) {
-        p5->field_60 = 0;
-        p4->vf3(v2, v1);
-    }
-    l0.field_0 = nullptr;
-    return true;
-}
 
 // 0x7100d688a0
 void Unk_d688a0(void* a0, void* a1, void* a2, void* a3) {
