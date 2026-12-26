@@ -12,7 +12,8 @@ typedef Unk_List2Keep<Unk_3358b0_Pending> Unk_33a710_List;
 void Unk_32ee80(u64);
 void Unk_3689d0_update();
 void Unk_38fcb0(void* self, u32 id);
-bool Unk_341d60(void* a0, void* a1, u64 a2, void* a3);
+struct Unk_341d60_Self;
+bool Unk_341d60(Unk_341d60_Self* self, void* a1, u64 object, void* a3);
 bool Unk_33b390(void* a0, void* a1, void* a2);
 void Unk_33a710(void* a0, u32 a1, void* a2, u32 a3);
 void Unk_33aaf0(void* a0, void* a1);
@@ -409,7 +410,7 @@ bool Unk_33a340(void* a0, void* a1, u64 a2, u32 a3) {
             Unk_3358b0_Obj* obj = action->field_8;
             Unk_33e810_Node* node = Unk_33a710_Target(obj);
             if ((target == nullptr || (node != nullptr && Unk_33a710_IsIn(node, target))) && (action->field_40 == a2 || a2 == 0) && (action->field_30 == a3 || a3 == 0)) {
-                if (obj->field_34 == 0x403 || (obj->field_34 == 0x503 && Unk_341d60(action->field_8, target, action->field_40, action))) {
+                if (obj->field_34 == 0x403 || (obj->field_34 == 0x503 && Unk_341d60(reinterpret_cast<Unk_341d60_Self*>(action->field_8), target, action->field_40, action))) {
                     Unk_33a710_Notify(action);
                     it = self->field_28.Erase(it);
                     Unk_33a710_Delete(action);
@@ -430,7 +431,7 @@ bool Unk_33a340(void* a0, void* a1, u64 a2, u32 a3) {
             Unk_3358b0_Obj* obj = action->field_8;
             Unk_33e810_Node* node = Unk_33a710_Target(obj);
             if ((target == nullptr || (node != nullptr && Unk_33a710_IsIn(node, target))) && (action->field_40 == a2 || a2 == 0) && (action->field_30 == a3 || a3 == 0)) {
-                if (obj->field_34 == 0x503 && Unk_341d60(action->field_8, target, action->field_40, action)) {
+                if (obj->field_34 == 0x503 && Unk_341d60(reinterpret_cast<Unk_341d60_Self*>(action->field_8), target, action->field_40, action)) {
                     Unk_33a710_Notify(action);
                     it = self->field_50.Erase(it);
                     Unk_33a710_Delete(action);
@@ -542,7 +543,7 @@ bool Unk_33ac80(void* a0, void* a1, void* a2, u32 a3) {
         while (it != self->field_28.End()) {
             Unk_3358b0_Action* action = it.item->item.field_8;
             if (action->field_8 == target) {
-                if (a3 != 2 || Unk_341d60(target, a2, action->field_40, action)) {
+                if (a3 != 2 || Unk_341d60(reinterpret_cast<Unk_341d60_Self*>(target), a2, action->field_40, action)) {
                 Unk_33a710_NotifyOnce(action);
                 it = self->field_28.Erase(it);
                 Unk_33a710_Delete(action);
@@ -559,7 +560,7 @@ bool Unk_33ac80(void* a0, void* a1, void* a2, u32 a3) {
         while (it != self->field_50.End()) {
             Unk_3358b0_Action* action = it.item->item.field_8;
             if (action->field_8 == target) {
-                if (Unk_341d60(target, a2, action->field_40, action)) {
+                if (Unk_341d60(reinterpret_cast<Unk_341d60_Self*>(target), a2, action->field_40, action)) {
                 Unk_33a710_Notify(action);
                 it = self->field_50.Erase(it);
                 Unk_33a710_Delete(action);

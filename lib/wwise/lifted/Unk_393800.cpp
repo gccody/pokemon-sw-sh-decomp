@@ -109,7 +109,8 @@ Unk_3921b0_Result* Unk_3921b0(void*, void*, void*, void*);
 u32 Unk_37f560(void*, void*, u32, void*, u64, u32);
 u32 Unk_38e5c0_get(const Unk_38e5c0*);
 u32 Unk_380dd0(void*, void*);
-u32 Unk_37fbd0(void*, void*);
+struct Unk_380dd0_Params;
+u32 Unk_37fbd0(void*, Unk_380dd0_Params*);
 
 // 0x7100393800
 u32 Unk_393800(void* a0, void* a1) {
@@ -157,6 +158,6 @@ u32 Unk_393800(void* a0, void* a1) {
     if (p1_->field_0 == 0) {
         return 2;
     }
-    u32 r3 = Unk_37fbd0(a0, p1_);
+    u32 r3 = Unk_37fbd0(a0, reinterpret_cast<Unk_380dd0_Params*>(p1_));
     return r3;
 }

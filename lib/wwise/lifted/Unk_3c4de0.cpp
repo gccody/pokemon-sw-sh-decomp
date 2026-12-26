@@ -275,7 +275,9 @@ PKMN_OFFSET_ASSERT(Unk_3e6310_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3e6310_Self, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_3e6310_Self, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_3e6310_Self, field_d8, 0xd8);
-void Unk_3c4f40(void*, void*, u64, u64, void*, void*);
+struct Unk_380dd0_User;
+struct Unk_380dd0_Midi;
+void Unk_3c4f40(void*, void*, void*, u64, const Unk_380dd0_User&, const Unk_380dd0_Midi&);
 u32 Unk_3dc0c0(Unk_2384a98_T*, Unk_3dd7b0_Ctx*, bool);
 void Unk_38d310_set(Unk_38d310*);
 Unk_2384a98* Unk_3045e0(s32, u64);
@@ -302,7 +304,8 @@ void Unk_3c4de0(void* a0, u64 a1, void* a2) {
     Unk_3c4de0_Arg2* p2_ = static_cast<Unk_3c4de0_Arg2*>(a2);
     if (self->field_28 == 0x90 && self->field_2b != 0) {
         void* p0 = self->field_20;
-        Unk_3c4f40(self, p0, reinterpret_cast<u64>(p0), a1, p2_, &self->field_28);
+        Unk_3c4f40(self, p0, p0, a1, *reinterpret_cast<const Unk_380dd0_User*>(p2_),
+                   *reinterpret_cast<const Unk_380dd0_Midi*>(&self->field_28));
         return;
     }
     Unk_3c4de0_Self_10_18* p1 = self->field_10->field_18;
@@ -313,7 +316,8 @@ void Unk_3c4de0(void* a0, u64 a1, void* a2) {
             l0.field_0 = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x28);
             *reinterpret_cast<u8*>(reinterpret_cast<u8*>(&l0) + 0x1) = p2->field_19;
             *reinterpret_cast<u8*>(reinterpret_cast<u8*>(&l0) + 0x2) = p2->field_18;
-            Unk_3c4f40(self, p2->field_10, reinterpret_cast<u64>(self->field_20), a1, p2_, &l0);
+            Unk_3c4f40(self, p2->field_10, self->field_20, a1, *reinterpret_cast<const Unk_380dd0_User*>(p2_),
+                       *reinterpret_cast<const Unk_380dd0_Midi*>(&l0));
         }
         Unk_3c4de0_Self_10_18* p3 = p2->field_0;
         p2 = p3;

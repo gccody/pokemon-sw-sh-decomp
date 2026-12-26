@@ -53,8 +53,10 @@ u32 Unk_393800(void*, void*);
 void* Unk_35b580();
 void Unk_35b5d0(void*);
 void Unk_3790e0(Unk_378d40_Array*);
-u32 Unk_393980(void*, void*);
-u32 Unk_393e30(void*, void*);
+struct Unk_3921b0_Self;
+struct Unk_380dd0_Params;
+u32 Unk_393980(Unk_3921b0_Self*, Unk_380dd0_Params*);
+u32 Unk_393e30(Unk_3921b0_Self*, Unk_380dd0_Params*);
 
 // 0x71003936d0
 u32 Unk_3936d0(void* a0, void* a1) {
@@ -78,5 +80,7 @@ u32 Unk_3936d0(void* a0, void* a1) {
         if (p1_->field_88->field_18 == nullptr)
             return 2;
     }
-    return (self->field_fc & 0xf) == 5 ? Unk_393980(self, p1_) : Unk_393e30(self, p1_);
+    Unk_3921b0_Self* container = reinterpret_cast<Unk_3921b0_Self*>(self);
+    Unk_380dd0_Params* event = reinterpret_cast<Unk_380dd0_Params*>(p1_);
+    return (self->field_fc & 0xf) == 5 ? Unk_393980(container, event) : Unk_393e30(container, event);
 }
