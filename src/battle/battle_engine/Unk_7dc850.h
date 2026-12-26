@@ -43,7 +43,7 @@ struct Unk_7cdac0_View {
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual bool vf21();
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
@@ -160,9 +160,9 @@ struct Unk_7cdac0_View {
     virtual void vf135();
     virtual void vf136();
     virtual void vf137();
-    virtual void vf138();
+    virtual bool vf138();
     virtual void vf139();
-    virtual void vf140();
+    virtual bool vf140();
     virtual void vf141();
     virtual void vf142();
     virtual void vf143();
@@ -176,11 +176,11 @@ struct Unk_7cdac0_View {
     virtual void vf151();
     virtual void vf152();
     virtual void vf153();
-    virtual void vf154();
-    virtual void vf155();
+    virtual u8 vf154();
+    virtual void vf155(u16 arg1, u16 arg2);
     virtual void vf156();
-    virtual void vf157();
-    virtual void vf158();
+    virtual void vf157(u16 arg1);
+    virtual void vf158(u16 arg1, bool arg2);
     virtual void vf159();
     virtual void vf160();
     virtual void vf161();
@@ -202,6 +202,26 @@ struct Unk_7cdac0_View {
     virtual void vf177();
     virtual void vf178(u8 arg1);
     virtual bool vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187(u32 arg1);
+    virtual void vf188(u32 arg1);
+    virtual bool vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual void vf192();
+    virtual void vf193();
+    virtual void vf194();
+    virtual void vf195();
+    virtual void vf196();
+    virtual void vf197();
+    virtual void vf198();
+    virtual void vf199();
 };
 
 // What the client's +0x360 holds: the Pokemon its view shows.
@@ -273,23 +293,50 @@ PKMN_SIZE_ASSERT(Unk_7df390_Queue, 0xa08);
 
 struct Unk_813b40_Reader;
 
+struct Unk_8a7ab0_Handle;
 struct Unk_7cdac0_Self {
-    // Its state while it waits for the server (0x71007d0160, not decompiled yet).
+    // Its state while it waits for the server.
     bool Unk_7d0160();
 
     u8 _0[0x58];
     Unk_7c2d80_Main* field_58;
     u8 _60[0x70 - 0x60];
     const Unk_7fe1d0* field_70;
-    u8 _78[0xd0 - 0x78];
+    u8 _78[0xc0 - 0x78];
+    u8 field_c0[2];
+    u8 : 2, field_c2_2 : 1, field_c2_3 : 1, field_c2_4 : 1, field_c2_5 : 1, : 2;
+    u8 _c3[0xc8 - 0xc3];
+    u16 field_c8;
+    u8 _ca[0xcc - 0xca];
+    u16 field_cc;
+    u8 _ce[0xd0 - 0xce];
     bool (Unk_7cdac0_Self::*field_d0)();
-    u8 _e0[0x1f0 - 0xe0];
+    u8 _e0[0xf0 - 0xe0];
+    Unk_8a7ab0_Handle* field_f0;
+    u8 _f8[0x1f0 - 0xf8];
     const Unk_7e88f0* field_1f0;
     u8 _1f8[0x210 - 0x1f8];
     Unk_813b40_Reader* field_210;
-    u8 _218[0x340 - 0x218];
+    u8 _218[0x2a7 - 0x218];
+    u8 field_2a7;
+    u8 field_2a8;
+    bool field_2a9;
+    u8 _2aa[0x2ad - 0x2aa];
+    u8 field_2ad;
+    u8 _2ae[0x2b5 - 0x2ae];
+    u8 : 3, field_2b5_3 : 1, : 4;
+    u8 _2b6[0x2c0 - 0x2b6];
+    // What the server asks, and the answer.
+    u16 field_2c0;
+    u8 field_2c2;
+    u8 field_2c3;
+    const void* field_2c8;
+    u32 field_2d0;
+    u32 field_2d4;
+    u8 _2d8[0x340 - 0x2d8];
     Unk_7fc430_Party* field_340;
-    u8 _348[0x358 - 0x348];
+    u8 _348[0x350 - 0x348];
+    void* field_350;
     Unk_239a418_Ref<Unk_7cdac0_View> field_358;
     Unk_7dc850_List* field_360;
     Unk_7dc850_Counts field_368[6];
@@ -300,18 +347,32 @@ struct Unk_7cdac0_Self {
         return index < 0x10 ? field_4c0[index] : 0;
     }
 
-    u8 _410[0x4c0 - 0x410];
+    u8 _410[0x460 - 0x410];
+    u32 field_460[0x18];
     u32 field_4c0[0x10];
     u8 field_500;
     u8 _501[0x508 - 0x501];
     u32* field_508;
-    u8 _510[0x574 - 0x510];
+    u8 _510[0x548 - 0x510];
+    // The step that answers.
+    bool (Unk_7cdac0_Self::*field_548)(u32* step);
+    u32 field_558;
+    u8 _55c[0x574 - 0x55c];
     Unk_7dc850_Message field_574;
-    u8 _584[0x638 - 0x584];
+    u8 _584[0x610 - 0x584];
+    // The server's command being done.
+    bool (Unk_7cdac0_Self::*field_610)(u32* seq, const u32* args);
+    u16 field_620;
+    u32 field_624;
+    u8 _628[0x638 - 0x628];
     Unk_7df390_Queue field_638;
     bool field_1040;
     bool field_1041;
 };
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_c8, 0xc8);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_2a8, 0x2a8);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_2c8, 0x2c8);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_548, 0x548);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_d0, 0xd0);
@@ -322,6 +383,8 @@ PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_360, 0x360);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_368, 0x368);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_508, 0x508);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_574, 0x574);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_2ad, 0x2ad);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_610, 0x610);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_638, 0x638);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_1040, 0x1040);
 

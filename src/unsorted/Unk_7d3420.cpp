@@ -302,7 +302,7 @@ void* Unk_7cb070_get(const Unk_7cb070*);
 bool Unk_84b9b0(void*);
 class Unk_2432458;
 void Unk_1367100(Unk_2432458*, u16, u16, bool);
-bool Unk_7f7b00(u32);
+bool Unk_7f7b00(u16);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71007d3420

@@ -40,7 +40,8 @@ u32 Unk_7fc940(void*);
 void* Unk_7ed5e0(Unk_7ecc90_Con*, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 Unk_7ed6f0_Result* Unk_7ed6f0(const Unk_7ecc90_Con*, u8, u8);
-u32 Unk_7d7a80(void*, void*, void*);
+struct Unk_7d30c0_Self;
+u32 Unk_7d7a80(Unk_7d30c0_Self*, Unk_7ee6b0*, const Unk_7ee6b0*);
 bool Unk_780ec0(u32);
 u16 Unk_7eef40_getField70(const Unk_7eef40*);
 void Unk_8503a0(void*, u8, u32, u8, u32, u32);
@@ -67,7 +68,8 @@ void Unk_7d7750(void* a0, void* a1) {
     Unk_7ed6f0_Result* r2 = Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(
                                            static_cast<const Unk_7fe1d0*>(self->field_70))),
                                        self->field_2a6, 0);
-    u32 r3 = Unk_7d7a80(self, r2, r1);
+    u32 r3 = Unk_7d7a80(static_cast<Unk_7d30c0_Self*>(a0), reinterpret_cast<Unk_7ee6b0*>(r2),
+                        static_cast<const Unk_7ee6b0*>(r1));
     bool r4 = !Unk_780ec0(r3);
     s32 v0 = Unk_7eef40_getField70(reinterpret_cast<const Unk_7eef40*>(r2)) == 0x37a &
              r2->field_33d == 1;

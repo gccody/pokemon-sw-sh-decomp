@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7d30c0_Self;
 struct Unk_67bdb0;
 struct Unk_7c2d80_Main;
 struct Unk_7ecc90_Con;
@@ -216,10 +217,10 @@ void* Unk_7fc450(Unk_7fc430_Party*, u8);
 void* Unk_7ed1b0(const Unk_7ecc90_Con*, u32);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 bool Unk_8ac6d0(void*, void*, u8, u32);
-void Unk_7d4f10(void*, void*);
+bool Unk_7d4f10(Unk_7d30c0_Self*, u32*);
 bool Unk_7d3dd0(void*, void*, void*);
 void Unk_7d5000(void*, void*, void*, u8);
-void Unk_7d5150(void*, void*);
+bool Unk_7d5150(Unk_7d30c0_Self*, u32*);
 void Unk_8aabb0(void*, u32, u32);
 void Unk_8aabe0(void*, u32);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
@@ -248,14 +249,14 @@ u32 Unk_7d42a0(void* a0) {
 }
 
 // 0x71007d4640
-bool Unk_7d4640(void* a0, void* a1) {
-    Unk_7d4640_Self* self = static_cast<Unk_7d4640_Self*>(a0);
+bool Unk_7d4640(Unk_7d30c0_Self* a0, u32* a1) {
+    Unk_7d4640_Self* self = reinterpret_cast<Unk_7d4640_Self*>(a0);
     u32* p1_ = static_cast<u32*>(a1);
     u32 v0 = *p1_;
     u32 v1;
     switch (v0) {
         case 0:
-            Unk_7d4f10(self, p1_);
+            Unk_7d4f10(a0, p1_);
             return false;
         case 2: {
             if (self->field_34a != self->field_348 || self->field_34c != 0) {
@@ -283,7 +284,7 @@ bool Unk_7d4640(void* a0, void* a1) {
             break;
         }
         case 5:
-            Unk_7d5150(self, p1_);
+            Unk_7d5150(a0, p1_);
             return false;
         case 6: {
             if (!self->field_358->vf39()) {

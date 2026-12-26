@@ -142,6 +142,14 @@ struct Unk_7e37b0_Self;
 struct Unk_7fe1d0;
 struct Unk_7c2d80_View;
 
+// An object and what frees it.
+struct Unk_7c5930_Object {
+    void* field_0;
+    Unk_239a418_Allocator* field_8;
+    u64 field_10;
+    u64 field_18;
+};
+
 struct Unk_7c2d80_Main {
     // Its setup's steps (src/battle/battle_engine/Unk_7c6850.cpp): each is called until it returns
     // true, `step` being its own counter.
@@ -151,6 +159,8 @@ struct Unk_7c2d80_Main {
     bool Unk_7c9650(u32* step);
     bool Unk_7c9860(u32* step);
     bool Unk_7c99b0(u32* step);
+    // Lets go of the clients.
+    bool Unk_7c6b10(u32* step);
     // What it does each frame (+0xd8).
     bool Unk_7ca1f0();
     bool Unk_7ca370();
@@ -167,7 +177,8 @@ struct Unk_7c2d80_Main {
     Unk_7c2d80_View* field_90;
     u8 _98[0xb8 - 0x98];
     u64 field_b8;
-    u8 _c0[0xd4 - 0xc0];
+    bool (Unk_7c2d80_Main::*field_c0)(u32* step);  // the step of the end
+    u32 field_d0;
     u32 field_d4;  // the setup step's counter
     bool (Unk_7c2d80_Main::*field_d8)();
     Unk_7c2d80_Ref field_e8[5];
@@ -206,7 +217,7 @@ struct Unk_7c2d80_Main {
     Unk_7cca80_Client field_1e8[4];
     u8 _3a8[0x418 - 0x3a8];
     Unk_7c2d80_Ref field_418[5];
-    u8 _440[0x460 - 0x440];
+    Unk_7c5930_Object field_440;
     u8 field_460[0x5c0 - 0x460];
     u8 field_5c0[2];
     u8 _5c2[0x5c8 - 0x5c2];
@@ -215,7 +226,10 @@ struct Unk_7c2d80_Main {
     Unk_7fe1d0* field_5f0;
     u8 _5f8[0x610 - 0x5f8];
     Unk_7fe1d0* field_610;
-    u8 _618[0x750 - 0x618];
+    u8 _618[0x630 - 0x618];
+    u8 field_630[8];
+    Unk_239a418* field_638;
+    u8 _640[0x750 - 0x640];
     void* field_750;
     void* field_758;
 };
@@ -224,7 +238,10 @@ PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_d4, 0xd4);
+PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_440, 0x440);
+PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_638, 0x638);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_e8, 0xe8);
 PKMN_OFFSET_ASSERT(Unk_7c2d80_Main, field_110, 0x110);

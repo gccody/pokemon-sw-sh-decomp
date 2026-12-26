@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
 
+struct Unk_7d30c0_Self;
 struct Unk_7ecc90_Con;
 struct Unk_7fe1d0;
 struct Unk_850560;
@@ -21,7 +22,7 @@ struct Unk_7d4f10_Self {
     u8 field_348;
     u8 _349[0xc7];
     Unk_7d4f10_Item field_410[0x2a];
-    void (*field_560)(void*, void*);
+    bool (*field_560)(Unk_7d30c0_Self*, u32*);
     u64 field_568;
     u32 field_570;
 };
@@ -39,7 +40,7 @@ void* Unk_7ed6f0(const Unk_7ecc90_Con*, u8, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 void Unk_850560_clearField0(Unk_850560*);
 bool Unk_7d44c0(void*, void*, void*);
-void Unk_7d5420(void*, void*);
+bool Unk_7d5420(Unk_7d30c0_Self*, u32*);
 static inline u8 S_At(const Unk_7d4f10_Self* p, u32 i) {
     return p->field_2ae[i];
 }
@@ -66,8 +67,8 @@ static inline u8 S_SumC(const Unk_7d4f10_Self* p, u8 n) {
     return s;
 }
 // 0x71007d4f10
-bool Unk_7d4f10(void* a0, void* a1) {
-    Unk_7d4f10_Self* self = static_cast<Unk_7d4f10_Self*>(a0);
+bool Unk_7d4f10(Unk_7d30c0_Self* a0, u32* a1) {
+    Unk_7d4f10_Self* self = reinterpret_cast<Unk_7d4f10_Self*>(a0);
     u8 sum = S_SumA(self);
     self->field_78 =
         Unk_7ed6f0(static_cast<const Unk_7ecc90_Con*>(Unk_7fe1d0_getField8(self->field_70)),

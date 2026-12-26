@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7d30c0_Self;
 struct Unk_7c4c70;
 struct Unk_7d4c10_Self_358;
 struct Unk_7d4c10_Self {
@@ -235,8 +236,8 @@ u8 Unk_7c4c70_get(const Unk_7c4c70*);
 void Unk_8ac500(u64, u32, u8);
 
 // 0x71007d4c10
-bool Unk_7d4c10(void* a0, void* a1) {
-    Unk_7d4c10_Self* self = static_cast<Unk_7d4c10_Self*>(a0);
+bool Unk_7d4c10(Unk_7d30c0_Self* a0, u32* a1) {
+    Unk_7d4c10_Self* self = reinterpret_cast<Unk_7d4c10_Self*>(a0);
     u32* p1_ = static_cast<u32*>(a1);
     u32 v0;
     Unk_7d4c10_Self_358__0** p0;

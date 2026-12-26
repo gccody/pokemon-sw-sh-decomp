@@ -20,7 +20,7 @@ static u16 Unk_8cb700_find(u16 id, u32* value) {
     return id;
 }
 // 0x71008cb700
-void Unk_8cb700(void* a0, u16 a1, void* a2) {
+void Unk_8cb700(void* a0, u32 a1, void* a2) {
     u32* value = static_cast<u32*>(a2);
     Unk_8cb7b0(a0, Unk_8cb700_find(a1, value), value);
 }

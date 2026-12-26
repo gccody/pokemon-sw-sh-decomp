@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
 struct Unk_7ca1c0;
+struct Unk_7d30c0_Self;
 struct Unk_7ee6b0;
 struct Unk_7ee6c0;
 struct Unk_7fc430_Party;
@@ -27,7 +28,7 @@ u32 Unk_7ca1c0_getField150(const Unk_7ca1c0*);
 u8 Unk_7fc2f0(const Unk_7fc430_Party*);
 bool Unk_7d44c0(void*, void*, void*);
 void Unk_850560_clearField0(Unk_850560*);
-u8 Unk_7d4d80(void*, void*, bool, void*);
+u8 Unk_7d4d80(Unk_7d30c0_Self*, Unk_7ee6b0*, bool, bool*);
 bool Unk_7ee6c0_getField298(const Unk_7ee6c0*);
 u32 Unk_7f8320_call(void*, u64, void*, u32, void*);
 u64 Unk_7fe1d0_getField8(const Unk_7fe1d0*);
@@ -50,8 +51,9 @@ void Unk_7d4a80(void* a0, void* a1, void* a2) {
         return;
     }
     Unk_7d4a80_S0 l1x;
-    u32 l0;
-    u8 k = Unk_7d4d80(self, a2, Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(a2)), &l0);
+    bool moves[4];
+    u8 k = Unk_7d4d80(static_cast<Unk_7d30c0_Self*>(a0), static_cast<Unk_7ee6b0*>(a2),
+                      Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(a2)), moves);
     if (k == 4) {
         u32 id = 0xa5;
         u8 r = Unk_7f8320_call(self->field_58,
