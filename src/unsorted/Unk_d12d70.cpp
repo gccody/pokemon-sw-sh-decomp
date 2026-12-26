@@ -25,7 +25,7 @@ struct Unk_d12d70_Self : public Unk_239a418 {
 };
 PKMN_OFFSET_ASSERT(Unk_d12d70_Self, field_8a8, 0x8a8);
 PKMN_OFFSET_ASSERT(Unk_d12d70_Self, field_990, 0x990);
-bool Unk_d4e9a0(void*, void*, u32);
+bool Unk_d4e9a0(void*, void*, bool);
 // 0x7100d12d70
 bool Unk_d12d70(void* a0, void* a1, u32 a2) {
     Unk_d12d70_Self* self = static_cast<Unk_d12d70_Self*>(a0);

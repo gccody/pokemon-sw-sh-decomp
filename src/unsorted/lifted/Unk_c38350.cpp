@@ -135,8 +135,11 @@ struct Unk_c38350_Self_70 {
 PKMN_OFFSET_ASSERT(Unk_c38350_Self_70, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_c38350_Self_70, field_128, 0x128);
 struct Unk_672c10_Step;
+struct Unk_239a418_Allocator;
+struct Unk_23f9c00;
 struct Unk_New {
-    Unk_672c10_Step* Unk_c38850(void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator*, Args&&...);
 };
 struct Unk_672c10_Step {
     Unk_672c10_Step() {}
@@ -212,7 +215,8 @@ void Unk_c38350(Unk_8e1ef0_Manager* a0, Unk_c38350_Pair a1) {
 
 // 0x7100c385e0
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_c385e0(void* a0, void* a1) {
-    Unk_672c10_Step* r0 = Unk_New().Unk_c38850(a1);
+    Unk_672c10_Step* r0 = reinterpret_cast<Unk_672c10_Step*>(
+        Unk_New().Create<Unk_23f9c00>(static_cast<Unk_239a418_Allocator*>(a1)));
     return Unk_1253b10_Add(static_cast<Unk_1253b10_Manager*>(a0),
                            Unk_239a418_Ref<Unk_672c10_Step>(r0));
 }

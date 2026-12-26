@@ -154,7 +154,7 @@ namespace pkmn {
 u8 GetVersion();
 }
 s32 Unk_1357f20_getField150(const Unk_1357f20*);
-Unk_143e240_Local78_ Unk_1357ee0(u64, u32);
+Unk_143e240_Local78_ Unk_1357ee0(const void*, s32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 bool Unk_767950(void*, u32);
 u32 Unk_763000_call(const Unk_763000*);
@@ -208,7 +208,7 @@ void Unk_143e240(void* a0) {
                 p4 = p3;
                 do {
                     {
-                        Unk_143e240_Local78_ l0 = Unk_1357ee0(reinterpret_cast<u64>(p2), v1);
+                        Unk_143e240_Local78_ l0 = Unk_1357ee0(p2, v1);
                         *static_cast<Unk_Block<0x24>*>(p4) =
                             *reinterpret_cast<Unk_Block<0x24>*>(&l0);
                         v2 = v1 + 1;

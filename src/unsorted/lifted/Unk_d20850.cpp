@@ -194,7 +194,7 @@ struct Unk_23dd820 {
         return &type;
     }
 };
-bool Unk_d206a0(void*, void*);
+bool Unk_d206a0(const s64&, const Unk_d20850_Request&);
 bool Unk_d33f90(void*, void*);
 float32x4_t Unk_972c70(f32, f32, f32);
 Unk_d20850_Locale8 Unk_d34070(void*, void*);
@@ -210,7 +210,7 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
     Unk_27d6158_Data_0_b0_0_50* p5;
     for (;;) {
         if (p3 == p2) {
-            return Unk_d206a0(const_cast<s64*>(&a0), const_cast<Unk_d20850_Request*>(&a1));
+            return Unk_d206a0(a0, a1);
         }
         Unk_27d6158_Data_0_b0_0* p4 = *p3;
         p5 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&p4->field_50);
@@ -288,7 +288,7 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
             v19 = true;
         }
     } else {
-        v19 = Unk_d206a0(const_cast<s64*>(&a0), const_cast<Unk_d20850_Request*>(&a1));
+        v19 = Unk_d206a0(a0, a1);
     }
     reinterpret_cast<Unk_d20850_S11*>(reinterpret_cast<u8*>(reinterpret_cast<u8*>(p5) - 0x50) +
                                       0x48)

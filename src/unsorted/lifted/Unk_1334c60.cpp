@@ -70,7 +70,26 @@ struct Unk_23a2630 {
 void* Unk_e768a0(void*);
 void* Unk_e76a20();
 bool Unk_e76980(void*);
-u64 Unk_e79560(void*, void*);
+struct Unk_239a418;
+// A counted reference, passed by value: the caller releases it.
+template <class T>
+struct Unk_239a418_Ref {
+    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
+        if (ptr != nullptr)
+            Unk_Count(ptr)->vf2();
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_Count(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    static Unk_1334c60_Self_80_48* Unk_Count(T* ptr) {
+        return reinterpret_cast<Unk_1334c60_Self_80_48*>(reinterpret_cast<u8*>(ptr) + 0x48);
+    }
+    T* m_ptr;
+};
+u64 Unk_e79560(void*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_e769b0(void*);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
@@ -103,19 +122,8 @@ bool Unk_1334c60(void* a0) {
             u32 v1 = self->field_78;
             return v1 != 0;
         }
-        void* p0 = self->field_60;
-        Unk_1334c60_Self_80* p1 = self->field_80;
-        Unk_1334c60_Self_80* l0;
-        l0 = p1;
-        if (p1 != nullptr) {
-            reinterpret_cast<Unk_1334c60_Self_80_48*>(&p1->field_48)->vf2();
-        }
-        u64 r1 = Unk_e79560(p0, &l0);
-        Unk_1334c60_Self_80* p2 = l0;
-        if (p2 != nullptr) {
-            reinterpret_cast<Unk_1334c60_Self_80_48*>(&p2->field_48)->vf3();
-            l0 = nullptr;
-        }
+        u64 r1 = Unk_e79560(self->field_60, Unk_239a418_Ref<Unk_239a418>(
+                                                reinterpret_cast<Unk_239a418*>(self->field_80)));
         Unk_e769b0(self->field_60);
         if (static_cast<u32>(r1) == 0) {
             Unk_1334c60_S0 l1;

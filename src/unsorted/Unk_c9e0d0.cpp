@@ -1,0 +1,67 @@
+// Scope: common
+// What Unk_d19e10 (src/unsorted/Unk_d19e10.cpp) does for an owner with one more way to stop:
+// the longer time and the kind 0xd2 when it's asked for.
+// Placeholder names: rename once the classes are known.
+#include <utility>
+
+#include <types.h>
+
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_d0c0.h"
+#include "unsorted/Unk_d4d590.h"
+
+class Unk_23e4758 : public Unk_27effd0_Owner {};
+
+class Unk_d27210_Target {
+public:
+    Unk_d27210_Target(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) : m_handle(handle) {}
+
+    Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
+};
+class Unk_b33500_Self : public Unk_239a418 {};
+struct Unk_b4c060;
+Unk_239a418_Ref<Unk_b33500_Self> Unk_b4c060_call(const Unk_b4c060* self);
+struct Unk_c9e0d0_Global {
+    u8 _0[0x78];
+    const Unk_b4c060* field_78;
+};
+PKMN_OFFSET_ASSERT(Unk_c9e0d0_Global, field_78, 0x78);
+extern Unk_c9e0d0_Global* Unk_24ba5a8;
+void Unk_d27210(f32 value, Unk_239a418_Ref<Unk_b33500_Self> system, Unk_d27210_Target target);
+void Unk_cf13a0(void*, f32, f32, u32, u32);
+
+struct Unk_c9e0d0_Self {
+    u8 _0[0x70];
+    Unk_27effd0_Owner* field_70;
+    u8 _78[0x28];
+    bool field_a0;
+};
+PKMN_OFFSET_ASSERT(Unk_c9e0d0_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_c9e0d0_Self, field_a0, 0xa0);
+
+template <class T>
+bool Unk_61a530(Unk_239a498* object);
+template <class T>
+inline T* Unk_Cast(Unk_27effd0_Owner* object) {
+    Unk_239a498& interface = *object;
+    return Unk_61a530<T>(&interface) ? &static_cast<T&>(interface) : nullptr;
+}
+
+// 0x7100c9e0d0
+void Unk_c9e0d0(void* a0, bool a1) {
+    Unk_c9e0d0_Self* self = static_cast<Unk_c9e0d0_Self*>(a0);
+    if (!self->field_a0)
+        return;
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = self->field_70->vf2();
+    Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
+    if (a1) {
+        Unk_d27210(15.0f, system.Get(), handle);
+        if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
+            Unk_cf13a0(object, 0.0f, 0.0f, 0xd2, 0);
+    } else {
+        Unk_d27210(0.5f, system, handle);
+        if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
+            Unk_cf13a0(object, 0.0f, 0.0f, 7, 0);
+    }
+    self->field_a0 = false;
+}

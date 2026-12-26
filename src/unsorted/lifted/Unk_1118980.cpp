@@ -53,10 +53,16 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
 };
 PKMN_OFFSET_ASSERT(Unk_239a418, field_8, 0x8);
 struct Unk_1118980_Self_70;
+struct Unk_1118980_Args;
+template <class T>
+struct Unk_239a418_Ref {
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 struct Unk_2418be8 : Unk_239a418 {
     virtual void vf6();
     void vf0();
-    Unk_2418be8(void*, void*);
+    Unk_2418be8(const Unk_1118980_Args&, Unk_239a418_Ref<Unk_239a418>);
     u64 field_60;
     u64 field_68;
     Unk_1118980_Self_70* field_70;
@@ -97,12 +103,12 @@ template <>
 struct std::__1::vector<Unk_1398430_Callable, Unk_2771620_Allocator<Unk_1398430_Callable>> {
     void reserve(u64);
 };
-struct Unk_1118980_Arg1 {
+struct Unk_1118980_Args {
     u64 field_0;
     u64 field_8;
 };
-PKMN_OFFSET_ASSERT(Unk_1118980_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1118980_Arg1, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_1118980_Args, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_1118980_Args, field_8, 0x8);
 struct Unk_1118980_Self_70 {
     u64 _0[0x9];
     u64 field_48;
@@ -111,9 +117,10 @@ PKMN_OFFSET_ASSERT(Unk_1118980_Self_70, field_48, 0x48);
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
 
 // 0x7101118980
-Unk_2418be8::Unk_2418be8(void* a0, void* a1) : Unk_239a418() {
-    Unk_1118980_Arg1* p1_ = static_cast<Unk_1118980_Arg1*>(a0);
-    Unk_1118980_Self_70** p2_ = static_cast<Unk_1118980_Self_70**>(a1);
+Unk_2418be8::Unk_2418be8(const Unk_1118980_Args& a0, Unk_239a418_Ref<Unk_239a418> a1)
+    : Unk_239a418() {
+    const Unk_1118980_Args* p1_ = &a0;
+    Unk_1118980_Self_70** p2_ = reinterpret_cast<Unk_1118980_Self_70**>(&a1);
     u64 v0 = p1_->field_0;
     u64 v1 = p1_->field_8;
     field_60 = v0;

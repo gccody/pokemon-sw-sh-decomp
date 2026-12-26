@@ -235,7 +235,7 @@ PKMN_OFFSET_ASSERT(Unk_d0c330_Self, field_894, 0x894);
 PKMN_OFFSET_ASSERT(Unk_d0c330_Self, field_b20, 0xb20);
 void Unk_d08ee0(void*);
 void Unk_c6cf50(Unk_23dcdd0*, const u64&, s32);
-void Unk_d4e9a0(void*, void*, u32);
+void Unk_d4e9a0(void*, void*, bool);
 void Unk_d4f630(void*);
 void Unk_d4f850(void*);
 void Unk_d4f930(void*);

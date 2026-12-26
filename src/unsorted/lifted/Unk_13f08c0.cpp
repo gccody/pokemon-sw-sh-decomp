@@ -399,7 +399,8 @@ void Unk_134f3e0(u64, void*, u32, u32);
 s32 Unk_1370690(u64);
 void Unk_1345bf0(u64, u32);
 void Unk_dcbe80(void*, void*);
-Unk_13f53a0_Local20 Unk_13f6370(u32, u32, u64, u32, void*);
+struct Unk_13f6370_Values;
+Unk_13f53a0_Local20 Unk_13f6370(u32, u32, u32, bool, Unk_13f6370_Values*);
 Unk_13f53a0_Locala0 Unk_12fd120(u32);
 void Unk_136b850_setField136(Unk_136b850*, u8);
 void Unk_135a2d0(void*, u64);
@@ -619,8 +620,9 @@ bool Unk_13f4700(void* a0, void* a1) {
 u64 Unk_13f53a0(void*, void* a1) {
     Unk_13f53a0_Arg1* p1_ = static_cast<Unk_13f53a0_Arg1*>(a1);
     Unk_13f53a0_Local18 l1;
-    Unk_13f53a0_Local20 l0 = Unk_13f6370(p1_->field_8, p1_->field_10,
-                                         static_cast<u64>(p1_->field_18), p1_->field_20 != 0, &l1);
+    Unk_13f53a0_Local20 l0 =
+        Unk_13f6370(p1_->field_8, p1_->field_10, static_cast<u32>(p1_->field_18),
+                    p1_->field_20 != 0, reinterpret_cast<Unk_13f6370_Values*>(&l1));
     Unk_13f53a0_Local20_0* p0 = l0.field_0;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_13f53a0_Local20_0_48*>(&p0->field_48)->vf3();

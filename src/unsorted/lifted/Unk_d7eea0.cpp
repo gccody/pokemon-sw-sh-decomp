@@ -292,7 +292,8 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba560_Data_0* Unk_24ba560;
 bool Unk_d82ad0(void*);
 void Unk_d82c90(f32, void*);
-bool Unk_d82e70(void*);
+struct Unk_d82e70_Self;
+bool Unk_d82e70(Unk_d82e70_Self*);
 void Unk_d830e0(void*);
 Unk_239a418_Type* Unk_b4a5e0();
 u64 Unk_59b250(Unk_59b250_Model*);
@@ -390,7 +391,7 @@ label0:;
             self->field_6a = false;
         case 2:
         label6:;
-            if (Unk_d82e70(self)) {
+            if (Unk_d82e70(reinterpret_cast<Unk_d82e70_Self*>(self))) {
             label7:;
                 Unk_d830e0(self);
                 self->field_60 = 3;
