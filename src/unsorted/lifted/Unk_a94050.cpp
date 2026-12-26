@@ -121,13 +121,14 @@ PKMN_OFFSET_ASSERT(Unk_aa94d0_Self, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_aa94d0_Self, field_600, 0x600);
 PKMN_OFFSET_ASSERT(Unk_aa94d0_Self, field_620, 0x620);
 PKMN_OFFSET_ASSERT(Unk_aa94d0_Self, field_68c, 0x68c);
-bool Unk_ab16d0(void*, u32, u32, u32);
-void Unk_ab0d70(void*, u64, u32, u32, bool);
+struct Unk_ab0c80_Self;
+bool Unk_ab16d0(Unk_ab0c80_Self*, u32, u32, u32);
+void Unk_ab0d70(Unk_ab0c80_Self*, u64, u32, u32, bool);
 void* Unk_aac6b0_call(void*, u32, u32, u32);
-void Unk_ab2d40(void*, u32, u32, u32, bool);
+void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);
 bool Unk_aa8470(void*, u32, u32, u32);
 void Unk_1354400(void*, u32);
-void Unk_ab2e90(void*, u32, u32, u32);
+void Unk_ab2e90(Unk_ab0c80_Self*, u32, u32, u32);
 void Unk_a97680(void*, void*, u32, bool);
 void Unk_a9b370(void*, u32, bool);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -160,15 +161,17 @@ void Unk_a94050(void* a0, u32 a1) {
     v0 = 0;
     for (;;) {
     label0:;
-        if (Unk_ab16d0(self->field_5f0, 1, a1, v0)) {
-            Unk_ab0d70(self->field_5f0, 0, 3, v0, false);
+        if (Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 1, a1, v0)) {
+            Unk_ab0d70(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 0, 3, v0, false);
             p0 = nullptr;
         } else {
             r0 = Unk_aac6b0_call(self->field_5e8, 1, a1, v0);
-            Unk_ab0d70(self->field_5f0, reinterpret_cast<u64>(r0), 3, v0, false);
+            Unk_ab0d70(static_cast<Unk_ab0c80_Self*>(self->field_5f0), reinterpret_cast<u64>(r0), 3,
+                       v0, false);
             if (r0 != nullptr) {
                 p1 = self->field_5f0;
-                Unk_ab2d40(p1, 3, v0, Unk_aa8470(self, 1, a1, v0) ? 0 : 2, false);
+                Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p1), 3, v0,
+                           Unk_aa8470(self, 1, a1, v0) ? 0 : 2, false);
                 v1 = self->field_6d8;
                 if (v1 != 0) {
                     p2 = self->field_6d0;
@@ -199,7 +202,7 @@ void Unk_a94050(void* a0, u32 a1) {
                             if (p5 != nullptr) {
                                 reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p5->field_48)->vf3();
                             }
-                            Unk_ab2e90(self->field_5f0, 3, v0, 0);
+                            Unk_ab2e90(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 3, v0, 0);
                             p0 = r0;
                         label2:;
                             Unk_a97680(self, p0, v0, false);
@@ -222,7 +225,7 @@ void Unk_a94050(void* a0, u32 a1) {
                 if (v6 == v1) {
                     goto label1;
                 }
-                Unk_ab2e90(self->field_5f0, 3, v0, 4);
+                Unk_ab2e90(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 3, v0, 4);
                 p0 = r0;
             } else {
                 p0 = nullptr;

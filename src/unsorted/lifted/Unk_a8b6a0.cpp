@@ -311,7 +311,8 @@ void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_aaf5f0(u32, u32, void*, void*);
 bool Unk_14ab2b0(u64, u64);
 bool Unk_ab2bd0(void*);
-void Unk_ab0c80(void*, u32, bool);
+struct Unk_ab0c80_Self;
+void Unk_ab0c80(Unk_ab0c80_Self*, u32, bool);
 u64 Unk_14e6d50_split(const Unk_14e6d50*);
 void Unk_14e6550(u64, void*, bool, bool);
 bool Unk_aad060(u64, u32, u32, u32);
@@ -736,7 +737,7 @@ bool Unk_23c81e8::Unk_aa5e60() {
     if (Unk_ab2bd0(field_5f0)) {
         return false;
     }
-    Unk_ab0c80(field_5f0, 3, 0);
+    Unk_ab0c80(static_cast<Unk_ab0c80_Self*>(field_5f0), 3, 0);
     return true;
 }
 

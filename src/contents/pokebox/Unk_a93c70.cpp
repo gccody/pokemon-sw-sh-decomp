@@ -32,12 +32,13 @@ Unk_14e6d50* Unk_e840a0(Unk_23f4760* self, const char* name);
 void Unk_e83430_call(const Unk_e83430* self, void* key);
 u32 Unk_13533f0(void* self);
 u32 Unk_13546c0(u64 self, u32 box);
-void Unk_ab0c80(void* self, u32 arg1, bool arg2);
-void Unk_ab0d70(void* self, u64 pokemon, u32 arg2, u32 index, bool arg4);
-void Unk_ab0fa0(void* self, u32 arg1, u32 arg2, u32 arg3);
-bool Unk_ab16d0(void* self, u32 arg1, u32 box, u32 index);
-void Unk_ab2d40(void* self, u32 arg1, u32 index, u32 arg3, bool arg4);
-void Unk_ab2e90(void* self, u32 arg1, u32 index, u32 arg3);
+struct Unk_ab0c80_Self;
+void Unk_ab0c80(Unk_ab0c80_Self* self, u32 arg1, bool arg2);
+void Unk_ab0d70(Unk_ab0c80_Self* self, u64 pokemon, u32 arg2, u32 index, bool arg4);
+void Unk_ab0fa0(Unk_ab0c80_Self* self, u32 arg1, u32 arg2, u32 arg3);
+bool Unk_ab16d0(Unk_ab0c80_Self* self, u32 arg1, u32 box, u32 index);
+void Unk_ab2d40(Unk_ab0c80_Self* self, u32 arg1, u32 index, u32 arg3, bool arg4);
+void Unk_ab2e90(Unk_ab0c80_Self* self, u32 arg1, u32 index, u32 arg3);
 u64 Unk_aac6b0_call(void* self, u32 arg1, u32 box, u32 index);
 u32* Unk_aafbb0_getField690Ptr(Unk_aafbb0* self);
 bool Unk_aa8470(void* self, u32 arg1, u32 box, u32 index);
@@ -96,7 +97,7 @@ struct Unk_TopView {
         Unk_ab0d70(field_5f0, pokemon, 0, index, false);
         if (pokemon == 0)
             return;
-        void* icons = field_5f0;
+        Unk_ab0c80_Self* icons = field_5f0;
         Unk_ab2d40(icons, 0, index, held ? 1 : Unk_aa8470(this, 0, box, index) ? 0 : 2, false);
         icons = field_5f0;
         Unk_ab2e90(icons, 0, index, Unk_a98a80(this, 0, box, index));
@@ -109,7 +110,7 @@ struct Unk_TopView {
     u32 field_5cc;
     u8 _5d0[0x18];
     void* field_5e8;
-    void* field_5f0;
+    Unk_ab0c80_Self* field_5f0;
     void* field_5f8;
     u8 _600[0xc];
     bool field_60c;
@@ -289,7 +290,7 @@ bool Unk_a9a7e0(void* a0, u32 a1) {
             empty = item == 0;
         }
         if (pokemon != 0) {
-            void* icons = self->field_5f0;
+            Unk_ab0c80_Self* icons = self->field_5f0;
             Unk_ab2d40(icons, 2, i, Unk_aa8470(self, 0, box, i) ? 0 : 2, empty);
             icons = self->field_5f0;
             Unk_ab2e90(icons, 2, i, Unk_a98a80(self, 0, box, i));

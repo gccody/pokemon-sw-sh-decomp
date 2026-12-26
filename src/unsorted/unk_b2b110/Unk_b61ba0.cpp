@@ -100,7 +100,8 @@ struct Unk_b60780_Iterator {
 struct Unk_b60780_List {
     Unk_b60780_Iterator begin() { return Unk_b60780_Iterator(m_end.next); }
     Unk_b60780_Link* end() { return &m_end; }
-    void erase(Unk_b60780_Iterator it) {
+    Unk_b60780_Iterator erase(Unk_b60780_Iterator it) {
+        Unk_b60780_Iterator after(it.m_link->next);
         Unk_b60780_Node* node = static_cast<Unk_b60780_Node*>(it.m_link);
         Unk_b60780_Link* next = node->next;
         Unk_b60780_Link* prev = node->prev;
@@ -110,6 +111,7 @@ struct Unk_b60780_List {
         node->next = nullptr;
         node->prev = nullptr;
         node->value.~Unk_239a418_Ref<Unk_b60780_Item>();
+        return after;
     }
 
     u64 m_size;
@@ -437,6 +439,36 @@ bool Unk_b626a0(const Unk_23d08c0* self) {
            Unk_b626a0_Empty(self->field_4d0, std::size(self->field_4d0)) &&
            Unk_b626a0_Empty(self->field_550, std::size(self->field_550)) &&
            Unk_b626a0_Empty(self->field_710, std::size(self->field_710));
+}
+
+void Unk_b62d70(Unk_23d08c0* self);
+void Unk_b63890(void* entries);
+void Unk_b63b30(Unk_23d08c0* self, Unk_23d08c0_Slot* slots, u32 count);
+void Unk_b63d50(Unk_23d08c0* self, Unk_23d08c0_Slot* slots, u32 count);
+
+// Goes on with what is being loaded: the ones that are to go are dropped as soon as they can be.
+// NON_MATCHING: the next node is loaded twice where one is erased (0.886).
+// 0x7100b628f0
+void Unk_b628f0(void* owner) {
+    Unk_23d08c0* self = static_cast<Unk_23d08c0*>(owner);
+    Unk_b62d70(self);
+    self->field_208.Lock();
+    for (Unk_b60780_Iterator it = self->field_228->begin(); self->field_228->end() != it.m_link;) {
+        Unk_b60780_Weak item(Unk_239a418_Ref<Unk_239a418>(it.Get()->field_78).Get()->vf2());
+        Unk_23d2148_LockIn<Unk_27d85b8>(item.m_handle).Get()->vf7();
+        if (Unk_23d2148_LockIn<Unk_27d85b8>(item.m_handle).Get()->vf14() &&
+            Unk_23d2148_LockIn<Unk_27d85b8>(item.m_handle).Get()->vf15())
+            it = self->field_228->erase(it);
+        else
+            ++it;
+    }
+    Unk_b63890(self->field_288.field_0);
+    Unk_b63890(self->field_2a8.field_0);
+    self->field_208.Unlock();
+    Unk_b63b30(self, self->field_310, std::size(self->field_310));
+    Unk_b63b30(self, self->field_4d0, std::size(self->field_4d0));
+    Unk_b63d50(self, self->field_550, std::size(self->field_550));
+    Unk_b63d50(self, self->field_710, std::size(self->field_710));
 }
 
 // What the handle leads to, which is one.

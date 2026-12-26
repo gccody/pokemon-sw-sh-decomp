@@ -106,10 +106,11 @@ void Unk_aad520(void*,
                 u32 rows);
 bool Unk_aa8470(void*, u32 kind, u32 box, u32 index);
 // 0: a box's slot, 3: the party's.
-void Unk_ab2d40(void*, u32 kind, u32 index, u32 state, bool);
+struct Unk_ab0c80_Self;
+void Unk_ab2d40(Unk_ab0c80_Self*, u32 kind, u32 index, u32 state, bool);
 void Unk_ab2ae0(void*, u32 kind, u32 box, u32 index);
 bool Unk_ab2b20(void*, u32 kind, u32 box, u32 index);
-void Unk_ab2050(void*, u32, u32);
+void Unk_ab2050(Unk_ab0c80_Self*, u32, u32);
 
 void Unk_a95550(void*, void*, bool);
 void Unk_a97680(void*, void*, u32, bool);

@@ -163,7 +163,8 @@ void* Unk_e840a0(Unk_23f4760*, const char*);
 u32 Unk_aaf5d0(u32, u32, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_aaa220(void*);
-void Unk_ab2e90(void*, u32, u32, u32);
+struct Unk_ab0c80_Self;
+void Unk_ab2e90(Unk_ab0c80_Self*, u32, u32, u32);
 void Unk_a959b0(void*, bool);
 void Unk_14e1a00(void*, bool);
 void* Unk_e83e60(Unk_23f4760*, const u64&);
@@ -249,9 +250,9 @@ bool Unk_aa0b60(void* a0) {
             Unk_aaa220(self);
             void* p5 = self->field_5f0;
             if (v0 != 0) {
-                Unk_ab2e90(p5, 3, v2, 0);
+                Unk_ab2e90(static_cast<Unk_ab0c80_Self*>(p5), 3, v2, 0);
             } else {
-                Unk_ab2e90(p5, 0, v2, 0);
+                Unk_ab2e90(static_cast<Unk_ab0c80_Self*>(p5), 0, v2, 0);
             }
             return true;
         }

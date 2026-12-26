@@ -1,6 +1,6 @@
 // Scope: common
 #include <types.h>
-struct Unk_ab16d0_Self {
+struct Unk_ab0c80_Self {
     u8 _0[0x3008];
     u32 field_3008;
     u32 field_300c : 8;
@@ -11,8 +11,7 @@ struct Unk_ab16d0_Self {
 };
 void Unk_aaf5f0(u32, u32, void*, void*);
 // 0x7100ab16d0
-bool Unk_ab16d0(void* a0, u32 a1, u32 a2, u32 a3) {
-    Unk_ab16d0_Self* self = static_cast<Unk_ab16d0_Self*>(a0);
+bool Unk_ab16d0(Unk_ab0c80_Self* self, u32 a1, u32 a2, u32 a3) {
     if (self->field_3008 != a1 || self->field_300c != a2) {
         return false;
     }
