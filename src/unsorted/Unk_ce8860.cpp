@@ -63,8 +63,7 @@ float32x4_t Unk_9733f0(const Unk_13bd600_Vector&);
 
 // 0x7100ce8860
 void Unk_ce8860(void* a0, void* a1) {
-    const Unk_239a418_Ref<Unk_23dc940_State>& ref =
-        *static_cast<const Unk_239a418_Ref<Unk_23dc940_State>*>(a1);
+    const Unk_239a418_Ref<Unk_2433620>& ref = *static_cast<const Unk_239a418_Ref<Unk_2433620>*>(a1);
     static_cast<Unk_23dc940*>(a0)->Unk_23dc940::vf35(ref);
     Unk_ce8860_Self* self = static_cast<Unk_ce8860_Self*>(a0);
     const Unk_ce8860_State* state = reinterpret_cast<const Unk_ce8860_State*>(ref.m_ptr);

@@ -46,3 +46,9 @@ Unk_2771620_RefVector<Unk_13fb250>::__swap_out_circular_buffer(
     std::__split_buffer<Unk_239a418_Ref2<Unk_13fb250>,
                         Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_13fb250>>&>&,
     Unk_239a418_Ref2<Unk_13fb250>*);
+// 0x71013f8700
+template Unk_2771620_RefVector<Unk_13fb250>::iterator Unk_2771620_RefVector<Unk_13fb250>::insert<
+    std::__wrap_iter<const Unk_239a418_Ref2<Unk_13fb250>*>>(
+    const_iterator,
+    std::__wrap_iter<const Unk_239a418_Ref2<Unk_13fb250>*>,
+    std::__wrap_iter<const Unk_239a418_Ref2<Unk_13fb250>*>);

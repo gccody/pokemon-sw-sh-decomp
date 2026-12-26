@@ -136,21 +136,6 @@ struct Unk_23a8158 {
     Unk_23a8158() {}
 };
 
-// 0x7100d603f0
-Unk_23ec8d8::~Unk_23ec8d8() {
-    Unk_d603f0_Self_58_0** p0 = field_58;
-    field_58 = nullptr;
-    if (p0 == nullptr) {
-        return;
-    }
-    Unk_d603f0_Self_58_0* p1 = *p0;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_d603f0_Self_58_0_48*>(&p1->field_48)->vf3();
-        *p0 = nullptr;
-    }
-    field_60->vf3(p0, field_68, field_70);
-}
-
 // 0x7100d60ce0
 Unk_23ec8f8::~Unk_23ec8f8() {
     Unk_d60ce0_Self_4b8* p0 = field_4b8;

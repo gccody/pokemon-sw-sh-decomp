@@ -84,3 +84,33 @@ bool Unk_cf15b0(void* a0) {
             return false;
     }
 }
+
+// 0x7100d46dc0
+bool Unk_d46dc0(void* a0) {
+    Unk_cf15b0_Self* self = static_cast<Unk_cf15b0_Self*>(a0);
+    if (self->field_408 == self->field_410)
+        return false;
+    Unk_cf15b0_Self_408_0* p1 = *self->field_408;
+    if (p1 == nullptr)
+        return false;
+    Unk_cf15b0_Self_408_0_60* p2 = p1->field_60;
+    if (p2 == nullptr)
+        return false;
+    if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(p2->vf0()), Unk_b4a5e0()))
+        return false;
+    Unk_59b250_Model* model = reinterpret_cast<Unk_59b250_Model*>(reinterpret_cast<u64>(p2) - 0x50);
+    bool result = false;
+    u64 l0 = Unk_59b250(model);
+    switch (Unk_5b9220(*reinterpret_cast<Unk_5b9220_Motion*>(&l0)).field_0) {
+        case 0x20bc64734786891b:
+        case 0x289c55baf0a88895:
+        case 0xa121ea1a72a30d4c:
+        case 0xfa081f54b3ae6202:
+        case 0x0ade7f9ba76923fc:
+        case 0x72c7a349fd3ebde9:
+        case 0x4e8da957d620e016:
+            result = true;
+            break;
+    }
+    return result;
+}
