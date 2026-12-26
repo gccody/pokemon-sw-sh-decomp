@@ -5,6 +5,13 @@
 #include <algorithm>
 
 #include "gflib3/Unk_5e2700_Task.h"
+#include "gflib3/Unk_5e2bc0.h"
+
+namespace nn {
+namespace os {
+bool IsMutexLockedByCurrentThread(const MutexType* mutex);
+}  // namespace os
+}  // namespace nn
 
 // 0x71005e2830
 void Unk_5e2830(Unk_239a360_Self* self) {
@@ -17,6 +24,23 @@ inline void Unk_5e2d80_Remove(Unk_239a360_Listeners& listeners, Unk_239a360_List
     auto it = std::find(listeners.begin(), listeners.end(), listener);
     if (it != listeners.end())
         listeners.erase(it);
+}
+
+// 0x71005e2bc0
+void Unk_5e2bc0(Unk_239a360_Self* self, Unk_239a360_Listener* listener) {
+    if (nn::os::IsMutexLockedByCurrentThread(&self->field_110)) {
+        self->field_e0.push_back(listener);
+        return;
+    }
+    nn::os::LockMutex(&self->field_110);
+    auto it = std::find(self->field_b0.begin(), self->field_b0.end(), listener);
+    if (it != self->field_b0.end())
+        self->field_b0.erase(it);
+    for (Unk_239a360_Listener* removed : self->field_e0) {
+        Unk_5e2d80_Remove(self->field_b0, removed);
+    }
+    self->field_e0.clear();
+    nn::os::UnlockMutex(&self->field_110);
 }
 
 // NON_MATCHING: `this` and this + 0x130 swap registers; the rest is the same.
