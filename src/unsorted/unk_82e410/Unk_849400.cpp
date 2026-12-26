@@ -33,6 +33,7 @@ struct Unk_81c460_Arg {
         Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_4));
     }
 };
+PKMN_OFFSET_ASSERT(Unk_81c460_Arg, field_4, 0x4);
 struct Unk_84ae40_Arg {
     u8 field_0;
     u32 field_4;
@@ -41,6 +42,7 @@ struct Unk_84ae40_Arg {
         Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_8));
     }
 };
+PKMN_OFFSET_ASSERT(Unk_84ae40_Arg, field_8, 0x8);
 void Unk_81c460(Unk_23acbb8* self, Unk_23acc98_Result& result, const Unk_81c460_Arg& arg);
 void* Unk_82ac20(const Unk_23acc98*, u8);
 u32 Unk_82ad50_call(const Unk_82ad50*, void*);
@@ -238,6 +240,7 @@ struct Unk_849aa0_Effect {
     u32 field_4;
     u8 (Unk_23ae060::*field_8)(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
 };
+PKMN_OFFSET_ASSERT(Unk_849aa0_Effect, field_4, 0x4);
 // 0x710084a070's first argument is never set: something empty, by value.
 struct Unk_84a070_Tag {};
 bool Unk_84a070(Unk_84a070_Tag, u32 item, u8 state, u8 position);
@@ -246,6 +249,7 @@ struct Unk_849aa0_Result {
     u8 field_1;  // whether the item is used up
     u8 field_2;  // whether it was a ball
 };
+PKMN_OFFSET_ASSERT(Unk_849aa0_Result, field_2, 0x2);
 struct Unk_849aa0_Arg {
     Unk_7ee6b0* field_0;  // whose trainer uses it
     u16 field_8;          // the item

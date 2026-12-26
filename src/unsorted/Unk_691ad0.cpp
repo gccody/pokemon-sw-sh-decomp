@@ -8,6 +8,7 @@ struct Unk_691ad0_Self {
     u8 _0[0x238];
     Unk_694bd0_Ref field_238;
 };
+PKMN_OFFSET_ASSERT(Unk_691ad0_Self, field_238, 0x238);
 
 // 0x7100691ad0
 s32 Unk_691ad0(Unk_691ad0_Self* self, Unk_23a1db8* loader) {

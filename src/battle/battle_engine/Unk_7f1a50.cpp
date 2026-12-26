@@ -24,6 +24,7 @@ struct Unk_7f2380_Head {
     virtual void vf0();
     u8 _8[0x40];
 };
+PKMN_SIZE_ASSERT(Unk_7f2380_Head, 0x48);
 struct Unk_7f2380_Party : Unk_7f2380_Head, Unk_7f2380_Ref_48 {};
 
 struct Unk_7f2380_Ref {
@@ -39,6 +40,7 @@ struct Unk_7f2380_Ref {
     }
     Unk_7f2380_Party* field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_7f2380_Ref, field_0, 0x0);
 
 static inline void Unk_7ee6b0_ClearCondition(Unk_7ee6b0* self, u32 condition) {
     self->field_60.field_30[condition].field_0 = Unk_7f8780_get();
@@ -181,34 +183,42 @@ static inline void Unk_7ee6b0_SetMove(Unk_7ee6b0_Move* m, u32 move, u8 maxPP) {
 struct Unk_Types {
     u8 _0[0x14];
 };
+PKMN_SIZE_ASSERT(Unk_Types, 0x14);
 
 struct Unk_Stages {
     u8 _0[7];
 };
+PKMN_SIZE_ASSERT(Unk_Stages, 0x7);
 
 struct Unk_Slots {
     Unk_7ee6b0_Slot field_0[4];
 };
+PKMN_OFFSET_ASSERT(Unk_Slots, field_0, 0x0);
 
 struct Unk_Flags {
     u32 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_Flags, field_0, 0x0);
 
 struct Unk_Counts {
     u8 field_0[6];
 };
+PKMN_OFFSET_ASSERT(Unk_Counts, field_0, 0x0);
 
 struct Unk_Last {
     u32 field_0[4];
 };
+PKMN_OFFSET_ASSERT(Unk_Last, field_0, 0x0);
 
 struct Unk_Turns {
     Unk_7ee6b0_Turn field_0[3];
 };
+PKMN_OFFSET_ASSERT(Unk_Turns, field_0, 0x0);
 
 struct Unk_Three {
     u8 field_0[3];
 };
+PKMN_OFFSET_ASSERT(Unk_Three, field_0, 0x0);
 
 template <typename T>
 static inline void Copy(void* to, const void* from) {

@@ -9,6 +9,7 @@ void Unk_819ef0(const Unk_819600_Self*, const Unk_863ab0_Arg&);
 struct Unk_863ab0_Arg {
     u8 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_863ab0_Arg, field_0, 0x0);
 
 // 0x710087c4c0
 void Unk_87c4c0(void* self, u8 pokeId) {

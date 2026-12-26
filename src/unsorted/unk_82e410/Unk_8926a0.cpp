@@ -29,10 +29,12 @@ void Unk_892a10(void*, void*, void*, u32, bool);
 struct Unk_8926a0_Answer {
     alignas(8) bool field_0;
 };
+PKMN_SIZE_ASSERT(Unk_8926a0_Answer, 0x8);
 struct Unk_8926a0_List {
     u8 field_0;
     u8 field_1[5];
 };
+PKMN_OFFSET_ASSERT(Unk_8926a0_List, field_1, 0x1);
 struct Unk_8926a0_Self {
     void* _0;
     Unk_890c40_Self* field_8;

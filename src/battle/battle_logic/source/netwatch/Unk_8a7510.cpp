@@ -67,6 +67,7 @@ struct Unk_8a7090_Id {
     u64 field_0;
     u64 field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_8a7090_Id, field_8, 0x8);
 
 // A station and its id.
 struct Unk_8a7510_Station {
@@ -79,6 +80,7 @@ struct Unk_8a7510_Station {
     u64 field_0;
     Unk_8a7090_Id field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_8a7510_Station, field_8, 0x8);
 
 struct Unk_8a7510_Watcher {
     // Which members came that weren't there already.
@@ -220,6 +222,7 @@ struct Unk_8a6520_Captures {
     Unk_8a7510_Watcher* field_0;
     Unk_239a418_Ref<Unk_239a418_Handle> field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_8a6520_Captures, field_8, 0x8);
 
 // 0x71008a6520: runs the state.
 void Unk_8a6520(void* self_) {

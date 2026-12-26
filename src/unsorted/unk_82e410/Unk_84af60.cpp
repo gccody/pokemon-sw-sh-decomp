@@ -56,6 +56,7 @@ struct Unk_84af60_Out {
     bool field_1;
     u8 field_2;
 };
+PKMN_OFFSET_ASSERT(Unk_84af60_Out, field_2, 0x2);
 struct Unk_84af60_Arg {
     void* field_0;
     void* field_8;

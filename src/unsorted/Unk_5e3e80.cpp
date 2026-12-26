@@ -11,6 +11,7 @@ struct Unk_5e3e80_Args {
     u64 field_8;
     bool field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_5e3e80_Args, field_10, 0x10);
 
 // 0x71005e3e80
 void Unk_5e3e80(Unk_239a528* self, size_t size) {

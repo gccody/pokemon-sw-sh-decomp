@@ -7,6 +7,7 @@
 struct Unk_8d59b0_Type {
     Unk_8d59b0_Type* field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_8d59b0_Type, field_0, 0x0);
 class Unk_23bb988 {
 public:
     static Unk_8d59b0_Type* Unk_GetType();
@@ -19,15 +20,18 @@ struct Unk_8d59b0_Owner {
     u8 _0[0x68];
     u64 field_68;
 };
+PKMN_OFFSET_ASSERT(Unk_8d59b0_Owner, field_68, 0x68);
 struct Unk_8d59b0_Object {
     virtual Unk_8d59b0_Type* vf0();
     u64 field_8;
     Unk_8d59b0_Owner* field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_8d59b0_Object, field_10, 0x10);
 struct Unk_8d59b0_Screen {
     u8 _0[0x60];
     Unk_8d59b0_Object* field_60;
 };
+PKMN_OFFSET_ASSERT(Unk_8d59b0_Screen, field_60, 0x60);
 struct Unk_8d59b0_Self {
     u8 _0[0x68];
     Unk_8d59b0_Screen* field_68;

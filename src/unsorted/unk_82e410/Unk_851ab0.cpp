@@ -36,19 +36,23 @@ struct Unk_851ab0_Action {
     u8 field_58;
     u8 field_59;
 };
+PKMN_OFFSET_ASSERT(Unk_851ab0_Action, field_59, 0x59);
 
 struct Unk_82e440_Arg {
     u32 field_0;
     u32 field_4;
 };
+PKMN_OFFSET_ASSERT(Unk_82e440_Arg, field_4, 0x4);
 
 struct Unk_852050_Arg {
     u8 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_852050_Arg, field_0, 0x0);
 
 struct Unk_851ab0_Arg {
     Unk_851ab0_Action* field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_851ab0_Arg, field_0, 0x0);
 
 inline void Unk_851ab0_Start(Unk_23acc98* self, const Unk_7ee6b0* poke) {
     Unk_852050_Arg block;

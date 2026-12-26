@@ -9,6 +9,7 @@ struct Unk_8faa60_Pane {
     u8 _0[0x58];
     u8 field_58;
 };
+PKMN_OFFSET_ASSERT(Unk_8faa60_Pane, field_58, 0x58);
 struct Unk_8faa60_Item {
     virtual void vf0();
     virtual void vf1();
@@ -26,6 +27,7 @@ struct Unk_8faa60_Self {
     u8 _0[0x698];
     Unk_8faa60_Item* field_698;
 };
+PKMN_OFFSET_ASSERT(Unk_8faa60_Self, field_698, 0x698);
 extern const u64 Unk_1b16420[] __attribute__((visibility("hidden")));
 // Where a Pokemon's panel is in the view's array: 0, 2, 1, 3.
 // Unless flags[1] forces it, a Pokemon the battle hides stays hidden.

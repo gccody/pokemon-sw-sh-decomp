@@ -8,6 +8,7 @@ Unk_239a418_Allocator* Unk_e7f7f0(void*);
 struct Unk_8fb3f0_Entry {
     u64 field_0[5];
 };
+PKMN_OFFSET_ASSERT(Unk_8fb3f0_Entry, field_0, 0x0);
 
 class Unk_23bd8a8_Base {
 public:
@@ -15,6 +16,7 @@ public:
     virtual ~Unk_23bd8a8_Base() {}
     void* field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_23bd8a8_Base, field_8, 0x8);
 
 class Unk_23bd8a8 : public Unk_23bd8a8_Base {
 public:

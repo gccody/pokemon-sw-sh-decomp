@@ -29,11 +29,13 @@ struct Unk_929670_Member {
     bool field_a;
     u32 field_c;
 };
+PKMN_OFFSET_ASSERT(Unk_929670_Member, field_c, 0xc);
 
 // An animation's name, hashed.
 struct Unk_8f3e10_Key {
     u64 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_8f3e10_Key, field_0, 0x0);
 
 struct Unk_929530_Slot {
     // The last one it plays.

@@ -11,6 +11,7 @@ struct Unk_7844a0_Self {
     u8 field_88;
     u8 field_89;
 };
+PKMN_OFFSET_ASSERT(Unk_7844a0_Self, field_89, 0x89);
 
 // 0x71007844a0
 void Unk_7844a0(Unk_7844a0_Self* self, u8 a, u8 b) {
