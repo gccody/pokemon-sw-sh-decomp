@@ -50,6 +50,7 @@ struct Unk_5cf0f0_String {
 struct Unk_5cf0f0_Name {
     Unk_5cf0f0_Name() {}
     explicit Unk_5cf0f0_Name(const char* str) : field_0(str) {}
+    explicit Unk_5cf0f0_Name(const Unk_5cf0f0_String& string) : field_0(string) {}
 
     Unk_5cf0f0_String field_0;
     Unk_239a418_Ref2<Unk_239a418_Handle> field_18;
@@ -122,6 +123,8 @@ class Unk_236d1b8 {
 public:
     Unk_236d1b8() = default;
     Unk_236d1b8(const Unk_236d1b8& other) = default;
+    Unk_236d1b8& operator=(const Unk_236d1b8& other) = default;
+    Unk_236d1b8& operator=(Unk_236d1b8&& other) = default;
     ~Unk_236d1b8() {
         if (field_8.m_ptr)
             Unk_5e2bc0(field_8.m_ptr, this);
@@ -140,6 +143,11 @@ PKMN_SIZE_ASSERT(Unk_236d1b8, 0x110);
 
 class Unk_236d2e8 : public Unk_236d1b8 {
 public:
+    Unk_236d2e8() = default;
+    Unk_236d2e8(const Unk_236d2e8& other) = default;
+    Unk_236d2e8& operator=(const Unk_236d2e8& other) = default;
+    Unk_236d2e8& operator=(Unk_236d2e8&& other) = default;
+
     void vf0() override;
     void vf1() override;
 };

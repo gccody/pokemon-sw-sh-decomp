@@ -61,12 +61,6 @@ struct Unk_623900_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_623900_Arg3_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_239c490 {
     Unk_239c490(u64, void*);
     u8 _0[0x8];
@@ -79,11 +73,6 @@ PKMN_OFFSET_ASSERT(Unk_239c490, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_239c490, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_239c490, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_239c490, field_20, 0x20);
-struct Unk_623900_Arg3_0 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_623900_Arg3_0, field_48, 0x48);
 struct Unk_635bc0_S0;
 struct Unk_635bc0_S6;
 struct Unk_635bc0_S4;
@@ -520,12 +509,6 @@ struct Unk_635f40_S0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_635f40_S0, field_48, 0x48);
-struct Unk_644660_Self_2f0;
-struct Unk_644660_Self_2f0 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_644660_Self_2f0, field_48, 0x48);
 struct Unk_239ed38;
 struct Unk_64ba30_Arg1 {
     virtual void vf0();
@@ -574,12 +557,6 @@ struct Unk_64ba30_Local48_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_64df80_Self_70;
-struct Unk_64df80_Self_70 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_64df80_Self_70, field_48, 0x48);
 struct Unk_239ca40;
 struct Unk_653780_Arg1 {
     virtual void vf0();
@@ -628,24 +605,6 @@ struct Unk_653780_Local48_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_657800_Self_18;
-struct Unk_657800_Self_28;
-struct Unk_657800_Self_138;
-struct Unk_657800_Self_138 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_657800_Self_138, field_48, 0x48);
-struct Unk_657800_Self_28 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_657800_Self_28, field_48, 0x48);
-struct Unk_657800_Self_18 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_657800_Self_18, field_48, 0x48);
 struct Unk_65aaa0_S0;
 struct Unk_65aaa0_S2;
 struct Unk_65aaa0_S1 {
@@ -849,41 +808,6 @@ namespace os {
 void StartPeriodicTimerEvent(nn::os::TimerEventType*, nn::TimeSpan, nn::TimeSpan);
 }
 }  // namespace nn
-
-// 0x7100623900
-Unk_239c490* Unk_623900(void*, void* a1, u64 a2, void* a3) {
-    Unk_623900_Arg1* p1_ = static_cast<Unk_623900_Arg1*>(a1);
-    Unk_623900_Arg3_0** p3_ = static_cast<Unk_623900_Arg3_0**>(a3);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_239c490* r1 = p1_->vf2(0x1b0, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    Unk_623900_Arg3_0* p0 = *p3_;
-    Unk_623900_Arg3_0* l0;
-    l0 = p0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_623900_Arg3_0_48*>(&p0->field_48)->vf2();
-    }
-    new (r1) Unk_239c490(a2, &l0);
-    Unk_623900_Arg3_0* p1 = l0;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_623900_Arg3_0_48*>(&p1->field_48)->vf3();
-        l0 = nullptr;
-    }
-    r1->field_8 = p1_;
-    r1->field_10 = r1;
-    r1->field_18 = 0x1b0;
-    r1->field_20 = 8;
-    --r0->field_80;
-    return r1;
-}
 
 // 0x7100635bc0
 Unk_635bc0_S0* Unk_635bc0(void* a0) {

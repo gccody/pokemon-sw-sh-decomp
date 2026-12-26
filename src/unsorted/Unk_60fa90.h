@@ -5,13 +5,17 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_611bd0.h"
 
+struct Unk_1789940_Pool;
+
 struct Unk_60fa90_Item {
     Unk_60fa90_Item(const Unk_5cf0f0_Name& name, u32 a, u32 b);
 
+    // Takes the object, and puts its two buffers in the graphics library's descriptors.
+    void Unk_60fb00(Unk_239a418_Ref2<Unk_239a418> object, Unk_1789940_Pool* pool, u32 index);
+
     Unk_239a418_Ref2<Unk_239a418> field_0;
     Unk_5cf0f0_Name field_8;
-    s64 field_28;
-    s64 field_30;
+    u64 field_28[2];  // their handles, by frame
     u32 field_38;
     u32 field_3c;
 };

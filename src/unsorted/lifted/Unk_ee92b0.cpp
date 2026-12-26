@@ -390,7 +390,13 @@ void Unk_602710(void*, void*);
 Unk_ee92b0_Local250 Unk_6829a0(u64);
 u32 Unk_63d6d0(void*, void*);
 void Unk_682dd0(void*);
-u32 Unk_63a9a0(void*, void*, void*);
+class Unk_239e4b0;
+class Unk_236d2e8;
+u32 Unk_63a9a0(Unk_239e4b0*, const Unk_236d2e8&, const u32&);
+inline u32 Unk_63a9a0(void* a0, void* a1, void* a2) {
+    return Unk_63a9a0(static_cast<Unk_239e4b0*>(a0), *static_cast<const Unk_236d2e8*>(a1),
+                      *static_cast<const u32*>(a2));
+}
 void Unk_5d76c0(void*, u64);
 void Unk_5d1b50_set(Unk_5d1b50*);
 void Unk_ee9800(void*);

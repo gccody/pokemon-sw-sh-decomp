@@ -111,12 +111,6 @@ struct Unk_239b5e8 : Unk_239b398 {
     ~Unk_239b5e8();
     static void operator delete(void*) {}
 };
-struct Unk_5fda30_Self_198_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_5fda30_Self_190_48 {
     virtual void vf0();
     virtual void vf1();
@@ -388,51 +382,6 @@ struct Unk_60c170_Self_290 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_60c170_Self_290, field_48, 0x48);
-struct Unk_60dab0_Self_60;
-struct Unk_239c500_0 {
-    virtual ~Unk_239c500_0() {}
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x40];
-};
-struct Unk_239c500_48 {
-    virtual ~Unk_239c500_48() {}
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239c500 : Unk_239c500_0, Unk_239c500_48 {
-    ~Unk_239c500();
-    static void operator delete(void*) {}
-    u8 _50[0x8];
-    void* field_58;
-    Unk_60dab0_Self_60* field_60;
-    u64 field_68;
-    u64 field_70;
-    u8 _78[0x8];
-    struct {
-        u64 field_80;
-        u64 field_88;
-        u64 field_90;
-        u64 field_98;
-    };
-    u8 field_a0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_239c500, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_239c500, field_a0, 0xa0);
-struct Unk_60dab0_Self_60 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64, u64);
-};
 struct Unk_60f390_S1 {
     u64 field_0;
     u64 field_8;
@@ -829,7 +778,6 @@ void Unk_5e2830(Unk_239a360_Self*);
 void Unk_5fd790(void*);
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
-void Unk_5f6f80(void*);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();
@@ -1007,41 +955,6 @@ Unk_239c310::~Unk_239c310() {
         field_2a0 = nullptr;
     }
     Unk_60c170_Self_290* p9 = field_290;
-}
-
-// 0x710060dab0
-Unk_239c500::~Unk_239c500() {
-    u64 v0 = field_80;
-    if (v0 != 0) {
-        void* l0;
-        l0 = &field_58;
-        reinterpret_cast<void (*)(void*, void*)>(v0)(field_a0, &l0);
-    }
-    u64 v1 = field_88;
-    if (v1 != 0) {
-        field_90 = 0;
-        field_98 = 0;
-        field_80 = 0;
-        field_88 = 0;
-        reinterpret_cast<void (*)(void*)>(v1)(field_a0);
-    }
-    void* p0 = field_58;
-    field_58 = nullptr;
-    if (p0 == nullptr) {
-        return;
-    }
-    u64 v2 = field_68;
-    if (v2 >= 0x70) {
-        void* p1 = p0;
-        u64 v3 = 0;
-        do {
-            Unk_5f6f80(p1);
-            p1 = static_cast<u8*>(p1) + 0x70;
-            v3 = v3 + 1;
-        } while (v3 < static_cast<u64>(
-                          static_cast<unsigned __int128>(v2 >> 4) * 0x2492492492492493 >> 64));
-    }
-    field_60->vf3(p0, field_68, field_70);
 }
 
 // 0x710060f390

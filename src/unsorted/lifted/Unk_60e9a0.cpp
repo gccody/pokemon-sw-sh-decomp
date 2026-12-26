@@ -16,9 +16,6 @@ struct Unk_60f850_T {
     Unk_239a418_Ref2<Unk_60f850_T_Object> field_0;
     u64 field_8;
 };
-struct alignas(4) Unk_6133a0_T {
-    u8 _0[0x4];
-};
 struct alignas(4) Unk_615070_T {
     u8 _0[0x4];
 };
@@ -43,9 +40,7 @@ template void std::vector<Unk_60f850_T, Unk_2771620_Allocator<Unk_60f850_T>>::__
     Unk_60f850_T>(Unk_60f850_T&&);
 
 // 0x71006133a0
-template void std::vector<Unk_6133a0_T, Unk_2771620_Allocator<Unk_6133a0_T>>::__append(
-    size_t,
-    const Unk_6133a0_T&);
+template void std::vector<u32, Unk_2771620_Allocator<u32>>::__append(size_t, const u32&);
 
 // 0x7100615070
 template std::vector<Unk_615070_T, Unk_2771620_Allocator<Unk_615070_T>>::vector(

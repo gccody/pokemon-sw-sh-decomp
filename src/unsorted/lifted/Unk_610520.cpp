@@ -41,13 +41,16 @@ struct Unk_8a9570_Name : Unk_5cfaf0_Name {
         return s_default;
     }
 };
+struct Unk_60fdb0_Item;
+struct Unk_5cf0f0_Name;
 struct Unk_239c738 {
-    Unk_239c738(void*, u64);
+    Unk_239c738(const Unk_5cf0f0_Name&, u64);
+    void Unk_6105d0(const Unk_60fdb0_Item&);
+    explicit Unk_239c738(const Unk_60fdb0_Item&);
 };
-void Unk_6105d0(void*, void*);
 
 // 0x7100610520
-void Unk_610520(void* a0, void* a1) {
-    new (a0) Unk_239c738(&Unk_8a9570_Name::Default(), 0);
-    Unk_6105d0(a0, a1);
+Unk_239c738::Unk_239c738(const Unk_60fdb0_Item& a1)
+    : Unk_239c738(reinterpret_cast<const Unk_5cf0f0_Name&>(Unk_8a9570_Name::Default()), 0) {
+    Unk_6105d0(a1);
 }

@@ -15,8 +15,6 @@ struct Unk_239a418;
 struct Unk_5cf0f0_Name;
 struct Unk_5f8bc0_Self;
 struct Unk_611bd0_Record;
-struct Unk_62d630_Item;
-struct Unk_6408c0_Item;
 template <typename>
 struct Unk_239a418_Ref;
 template <typename>
@@ -75,41 +73,7 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-struct Unk_628c20_Table;
-struct Unk_628c20_Table : flatbuffers::Table {
-    const flatbuffers::Vector<u8>* field_4() const {
-        return GetPointer<const flatbuffers::Vector<u8>*>(4);
-    }
-};
-struct Unk_Callable {
-    ~Unk_Callable() {
-        if (void (*dispose)(void*) = field_8) {
-            Clear();
-            dispose(field_20);
-        }
-    }
-    void Clear() {
-        field_18 = 0;
-        field_10 = 0;
-        field_8 = nullptr;
-        field_0 = 0;
-    }
-    u64 field_0;
-    void (*field_8)(void*);
-    u64 field_10;
-    u64 field_18;
-    alignas(16) u8 field_20[0x60];
-};
 struct Unk_239a418;
-struct Unk_Kept {
-    ~Unk_Kept() {
-        if (m_ptr != nullptr) {
-            Unk_CountOf(m_ptr)->vf3();
-            m_ptr = nullptr;
-        }
-    }
-    Unk_239a418* m_ptr;
-};
 template <class T>
 inline void Unk_Drop(T* holder) {
     if (holder->field_8.m_ptr != nullptr)
@@ -119,10 +83,6 @@ inline void Unk_Drop(T* holder) {
     if (object != nullptr)
         Unk_CountOf(object)->vf3();
 }
-struct Unk_AnyHolder {
-    void* field_0;
-    Unk_Kept field_8;
-};
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -154,62 +114,6 @@ template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
 };
-struct Unk_236d1b8 {
-    virtual void vf0();
-    virtual void vf1();
-    ~Unk_236d1b8() { Unk_Drop(this); }
-    Unk_Kept field_8;
-    Unk_Callable field_10;
-    Unk_Callable field_90;
-};
-struct Unk_628c20_Local80_18;
-struct Unk_628c20_Local80 {
-    u64 field_0;
-    void* field_8;
-    u64 field_10;
-    Unk_628c20_Local80_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_628c20_Local80, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_628c20_Local80, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_628c20_Local80, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_628c20_Local80, field_18, 0x18);
-struct Unk_628c20_Self_8;
-template <>
-struct std::__1::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>> {
-    template <class T0>
-    void __push_back_slow_path(T0&&);
-    u64 _0[0x1];
-    Unk_628c20_Self_8* field_8;
-    Unk_628c20_Self_8* field_10;
-    u64 field_18;
-};
-struct Unk_628c20_Self_8 {
-    u64 field_0;
-    void* field_8;
-    u64 field_10;
-    Unk_628c20_Local80_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_628c20_Self_8, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_628c20_Self_8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_628c20_Self_8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_628c20_Self_8, field_18, 0x18);
-struct Unk_628c20_Local80_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual u64 vf3();
-};
-struct Unk_628c20_Arg1 {
-    u32 field_0;
-    u8 field_4[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_628c20_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_628c20_Arg1, field_4, 0x4);
-struct Unk_628c20_Local80_18 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_628c20_Local80_18, field_48, 0x48);
 template <>
 struct std::__1::vector<Unk_611bd0_Record, Unk_2771620_Allocator<Unk_611bd0_Record>> {
     template <class... T0>
@@ -341,26 +245,7 @@ struct Unk_63e190_Self_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_63e190_Self_0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_63e190_Self_0, field_d8, 0xd8);
-struct Unk_63fba0_S0;
-struct Unk_63fba0_S2 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-template <>
-struct std::__1::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>> {
-    void __append(u64);
-    u64 field_0;
-    u64 field_8;
-};
-struct Unk_63fba0_S1 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_63fba0_S1, field_48, 0x48);
 extern u32 Unk_2771620;
-u64 Unk_5dd4d0(void*, u64);
 extern "C" unsigned long strlen(const char*);
 namespace nn {
 namespace os {
@@ -402,82 +287,6 @@ struct Unk_2771620_Scope {
     ~Unk_2771620_Scope() { m_stack->count--; }
     Stack* m_stack;
 };
-
-// 0x7100628c20
-void Unk_628c20(void* a0, void* a1) {
-    Unk_628c20_Arg1* p1_ = static_cast<Unk_628c20_Arg1*>(a1);
-    u64 r0 = Unk_5dd4d0(a0, static_cast<u64>(p1_->field_0));
-    if (p1_->field_0 != 0) {
-        u64 v0 = 0;
-        do {
-            const flatbuffers::Vector<u8>* p0 =
-                flatbuffers::GetRoot<Unk_628c20_Table>(
-                    reinterpret_cast<Unk_Stride<0x4>*>(p1_->field_4) + v0)
-                    ->field_4();
-            void* p1 = const_cast<u8*>(p0->Data());
-            u64 r1 = strlen(static_cast<const char*>(p1));
-            u32 v1 = p0->Get(0);
-            u64 v6;
-            if (v1 != 0) {
-                u8* p2 = const_cast<u8*>(p0->Data()) + 0x1;
-                u64 v2 = 0xcbf29ce484222645;
-                u32 v3 = v1;
-                do {
-                    u64 v4 = (v2 ^ static_cast<u8>(static_cast<u64>(v3))) * 0x100000001b3;
-                    u8 v5 = *p2;
-                    p2 = p2 + 1;
-                    v2 = v4;
-                    v3 = v5;
-                } while (v3 != 0);
-                v6 = v2;
-            } else {
-                v6 = 0xcbf29ce484222645;
-            }
-            Unk_628c20_Local80 l0;
-            l0.field_0 = v6;
-            l0.field_8 = p1;
-            l0.field_10 = r1;
-            l0.field_18 = nullptr;
-            Unk_628c20_Self_8* p3 =
-                static_cast<
-                    std::__1::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>>*>(a0)
-                    ->field_8;
-            if (p3 <
-                static_cast<
-                    std::__1::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>>*>(a0)
-                    ->field_10) {
-                {
-                    Unk_2771620_Scope s0(reinterpret_cast<void*>(
-                        static_cast<std::__1::vector<Unk_62d630_Item,
-                                                     Unk_2771620_Allocator<Unk_62d630_Item>>*>(a0)
-                            ->field_18));
-                    p3->field_0 = l0.field_0;
-                    p3->field_8 = l0.field_8;
-                    p3->field_10 = l0.field_10;
-                    Unk_628c20_Local80_18* p4 = l0.field_18;
-                    l0.field_18 = nullptr;
-                    p3->field_18 = p4;
-                }
-                ++static_cast<
-                      std::__1::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>>*>(
-                      a0)
-                      ->field_8;
-            } else {
-                static_cast<
-                    std::__1::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>>*>(a0)
-                    ->__push_back_slow_path<Unk_62d630_Item>(
-                        static_cast<Unk_62d630_Item&&>(*reinterpret_cast<Unk_62d630_Item*>(&l0)));
-            }
-            Unk_628c20_Local80_18* p5 = l0.field_18;
-            if (p5 != nullptr) {
-                reinterpret_cast<Unk_628c20_Local80_18_48*>(&p5->field_48)->vf3();
-                l0.field_18 = nullptr;
-            }
-            v0 = v0 + 1;
-        } while (v0 < static_cast<u64>(p1_->field_0));
-        return;
-    }
-}
 
 // 0x710063b0b0
 u32 Unk_63b0b0(void* a0, void* a1, void* a2) {
@@ -613,41 +422,4 @@ void Unk_63e190(void* a0) {
     p3->field_634 = r1;
     p3->field_636 = r2;
     reinterpret_cast<Unk_239b8d8_Object_48*>(&p2->field_48)->vf3();
-}
-
-// 0x710063fba0
-void Unk_63fba0(void* a0, u64 a1) {
-    u64 v0 =
-        static_cast<std::__1::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>*>(a0)
-            ->field_0;
-    u64 v1 =
-        static_cast<std::__1::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>*>(a0)
-            ->field_8;
-    u64 v2 = static_cast<u64>(reinterpret_cast<Unk_Stride<0x120>*>(v1) -
-                              reinterpret_cast<Unk_Stride<0x120>*>(v0));
-    if (v2 < a1) {
-        static_cast<std::__1::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>*>(a0)
-            ->__append(a1 - v2);
-        return;
-    }
-    if (v2 <= a1) {
-        return;
-    }
-    u64 v3 = a1 * 0x120;
-    u64 v4 = v0 + v3;
-    if (v4 != v1) {
-        u64 v5 = reinterpret_cast<u64>(
-                     static_cast<Unk_Stride<0x120>*>(reinterpret_cast<void*>(v0)) + a1) -
-                 v1;
-        u64 v6 = 0;
-        do {
-            Unk_63fba0_S0* p0 = reinterpret_cast<Unk_63fba0_S0*>(
-                static_cast<u8*>(reinterpret_cast<void*>(v1)) + v6);
-            void* p1 = reinterpret_cast<u8*>(p0) - 0x120;
-            reinterpret_cast<Unk_236d1b8*>(reinterpret_cast<u8*>(p0) - 0x120)->~Unk_236d1b8();
-            v6 = v6 - 0x120;
-        } while (v5 != v6);
-    }
-    static_cast<std::__1::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>*>(a0)
-        ->field_8 = v4;
 }

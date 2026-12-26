@@ -92,29 +92,6 @@ struct Unk_New {
     Unk_60d9a0_Result1* Unk_60d9a0(void*);
     void* Unk_612360(void*, void*, void*, void*);
 };
-struct Unk_236d378 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_236d378() {}
-};
-struct Unk_239c500_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    u8 _8[0x40];
-};
-struct Unk_239c500_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-};
-struct Unk_239c500 : Unk_239c500_0, Unk_239c500_48 {
-    void vf0();
-    Unk_239c500() {}
-};
 struct Unk_60feb0_Self {
     u64 _0[0x1];
     u64 field_8;
@@ -250,41 +227,6 @@ extern Unk_239c890_Data Unk_239c910 __attribute__((visibility("hidden")));
 extern Unk_239c890_Data Unk_239c7d0 __attribute__((visibility("hidden")));
 extern Unk_239c890_Data Unk_239c8d0 __attribute__((visibility("hidden")));
 u64 Unk_65d700();
-inline void Unk_60d9a0_Make(Unk_60d9a0_Result1* r1) {
-    new (r1) Unk_236d378;
-    r1->field_38 = 0;
-    r1->field_40 = 0;
-    memset(&r1->field_10, 0, 0x24);
-    nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    r1->field_50 = 0;
-    new (r1) Unk_239c500;
-    memset(r1->field_80, 0, 0x20);
-}
-
-// 0x710060d9a0
-Unk_60d9a0_Result1* Unk_New::Unk_60d9a0(void* a0) {
-    Unk_60d9a0_Arg1* p1_ = static_cast<Unk_60d9a0_Arg1*>(a0);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_60d9a0_Result1* r1 = p1_->vf2(0x100, 0x10);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    Unk_60d9a0_Make(r1);
-    r1->field_10 = r1;
-    memset(r1->field_58, 0, 0x20);
-    r1->field_8 = p1_;
-    r1->field_18 = 0x100;
-    r1->field_20 = 0x10;
-    --r0->field_80;
-    return r1;
-}
-
 // 0x710060feb0
 void Unk_60feb0(void* a0, u32 a1) {
     Unk_60feb0_Self* self = static_cast<Unk_60feb0_Self*>(a0);

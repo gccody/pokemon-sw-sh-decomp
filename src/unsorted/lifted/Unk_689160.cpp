@@ -57,9 +57,9 @@ inline void Unk_Retain(T*& slot, T* ptr) {
         Unk_CountOf(ptr)->vf2();
 }
 struct Unk_689160_Local190_8;
-struct Unk_236d2e8 {
-    Unk_236d2e8(void*, u32, u32);
-    Unk_236d2e8() {}
+struct Unk_60fdb0_Item {
+    Unk_60fdb0_Item(void*, u32, u32);
+    Unk_60fdb0_Item() {}
     u64 _0[0x1];
     Unk_689160_Local190_8* field_8;
     u8 field_10[0x8];
@@ -71,13 +71,13 @@ struct Unk_236d2e8 {
     u8 _a0[0x10];
     u8 field_b0[0x70];
 };
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_b0, 0xb0);
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -454,7 +454,9 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_610520(void*, void*);
+struct Unk_239c738 {
+    explicit Unk_239c738(const Unk_60fdb0_Item&);
+};
 void Unk_60e130(void*, void*);
 extern u32 Unk_2771620;
 void Unk_69c1f0(void*, void*);
@@ -496,7 +498,7 @@ void Unk_689160(void* a0, void* a1, u64 a2) {
         v0 = 0;
         do {
             p0 = self->field_8;
-            Unk_236d2e8 l0(p1_, v0, 0x3f);
+            Unk_60fdb0_Item l0(p1_, v0, 0x3f);
             r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
             v1 = r1->field_80;
             if (v1 >= 0x10) {
@@ -508,7 +510,7 @@ void Unk_689160(void* a0, void* a1, u64 a2) {
             if (r2 == nullptr) {
                 p0->vf23();
             }
-            Unk_610520(r2, &l0);
+            new (r2) Unk_239c738(l0);
             r2->field_8 = p0;
             r2->field_10 = r2;
             r2->field_18 = 0x8f0;

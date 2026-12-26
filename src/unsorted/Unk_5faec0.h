@@ -18,24 +18,14 @@
 #include <memory>
 #include <vector>
 
+#include <nn/util.h>
+
 #include <types.h>
 
 #include "gflib3/Unk_239a360.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_5e2700_Task.h"
 #include "unsorted/Unk_2771620.h"
-
-namespace nn {
-namespace util {
-// The SDK imports this (include/nn/util.h declares the class's other member).
-class BinaryBlockHeader;
-class BinaryFileHeader {
-public:
-    // _ZN2nn4util16BinaryFileHeader13GetFirstBlockEv
-    BinaryBlockHeader* GetFirstBlock() noexcept;
-};
-}  // namespace util
-}  // namespace nn
 
 // Frees the file's buffer: hands it back to its allocator with its size and
 // alignment.

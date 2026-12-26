@@ -9,17 +9,21 @@
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
 
+struct Unk_239d4d8_Material;  // src/gflib3/Unk_239d4d8.h
+
 struct Unk_62d890_Item {
     Unk_5cf0f0_Name field_0;
     Unk_5cf0f0_Name field_20;
     Unk_611bd0_Record field_40;
-    u64 field_230;
+    const void* field_230;  // how the texture is read, in the file
 };
 PKMN_SIZE_ASSERT(Unk_62d890_Item, 0x240);
 PKMN_OFFSET_ASSERT(Unk_62d890_Item, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_62d890_Item, field_230, 0x230);
 
-struct Unk_62d4f0_Item : Unk_5cf0f0_Name {};
+struct Unk_62d4f0_Item : Unk_5cf0f0_Name {
+    using Unk_5cf0f0_Name::Unk_5cf0f0_Name;
+};
 
 struct Unk_62cb80_Item {
     template <class T>
@@ -27,7 +31,7 @@ struct Unk_62cb80_Item {
 
     Unk_5cf0f0_Name field_0;
     Unk_5cf0f0_Name field_20;
-    u64 field_40;
+    const Unk_239d4d8_Material* field_40;  // what it's made of, in the file
     List<Unk_62d890_Item> field_48;
     List<Unk_62d4f0_Item> field_78;
     List<Unk_62d4f0_Item> field_a8;
@@ -38,9 +42,12 @@ struct Unk_62cb80_Item {
     Unk_236d2e8 field_280;
     Unk_236d2e8 field_390;
     u32 field_4a0;
-    bool field_4a4 = false;
-    s64 field_4a8 = -1;
-    s64 field_4b0 = -1;
+    u8 field_4a4 = 0;
+    // Whether it has some names: -1 before it's looked up.
+    s32 field_4a8 = -1;
+    s32 field_4ac = -1;
+    s32 field_4b0 = -1;
+    s32 field_4b4 = -1;
 };
 PKMN_SIZE_ASSERT(Unk_62cb80_Item, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_62cb80_Item, field_48, 0x48);

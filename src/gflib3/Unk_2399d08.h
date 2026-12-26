@@ -31,8 +31,10 @@ PKMN_SIZE_ASSERT(Unk_2399d08_Fieldc0, 0x30);
 // 0x710065ccf0 (not decompiled yet): sets both vectors from constants and
 // clears the words.
 void Unk_65ccf0(Unk_2399d08_Fieldc0* self);
-// 0x710065cdb0 (not decompiled yet).
+// 0x710065cdb0
 Unk_2399d08_Matrix Unk_65cdb0(const Unk_2399d08_Fieldc0* self);
+// 0x710065cf90: the same, with the parent's scale taken out.
+Unk_2399d08_Matrix Unk_65cf90(const Unk_2399d08_Fieldc0* self, const Unk_2399d08_Vector* scale);
 
 // 0x710059b970 (not decompiled yet). Placeholder: its real signature isn't
 // known.

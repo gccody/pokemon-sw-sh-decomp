@@ -8,13 +8,12 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_239d4d8.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
 
 struct Unk_5cf0f0_Item : Unk_5cf0f0_Name {};
-struct Unk_62b1d0_Item : Unk_5cf0f0_Name {};
 struct Unk_5de630_Item : Unk_5cf0f0_Name {};
-struct Unk_62d630_Item : Unk_5cf0f0_Name {};
 struct Unk_1117690_Item : Unk_5cf0f0_Name {};
 
 // 0x71005cf0f0
@@ -30,8 +29,8 @@ template void std::vector<Unk_5de630_Item, Unk_2771620_Allocator<Unk_5de630_Item
     __emplace_back_slow_path<Unk_5de630_Item>(Unk_5de630_Item&&);
 
 // 0x710062d630
-template void std::vector<Unk_62d630_Item, Unk_2771620_Allocator<Unk_62d630_Item>>::
-    __push_back_slow_path<Unk_62d630_Item>(Unk_62d630_Item&&);
+template void std::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>::
+    __push_back_slow_path<Unk_62d4f0_Item>(Unk_62d4f0_Item&&);
 
 // 0x7101117690
 template void std::vector<Unk_1117690_Item, Unk_2771620_Allocator<Unk_1117690_Item>>::

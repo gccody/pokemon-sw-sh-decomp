@@ -57,3 +57,9 @@ public:
     s32 field_138;
 };
 PKMN_SIZE_ASSERT(Unk_23a1768, 0x140);
+
+// Indices, of 2 bytes each (vtable 0x71023a16f8).
+class Unk_23a16f8 : public Unk_23a1768 {
+public:
+    Unk_23a16f8(u32 count, void* memory);
+};

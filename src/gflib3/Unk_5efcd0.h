@@ -25,6 +25,30 @@ struct Unk_5efcd0_Commands {
 };
 PKMN_SIZE_ASSERT(Unk_5efcd0_Commands, 0x170);
 
+// What records a list's commands later: a function object kept in place, with its call and what
+// destroys and copies it.
+struct Unk_5efcd0_Callable {
+    void Unk_Clear() {
+        field_18 = nullptr;
+        field_10 = nullptr;
+        field_8 = nullptr;
+        field_0 = nullptr;
+    }
+    void Unk_Reset() {
+        if (auto destroy = field_8) {
+            Unk_Clear();
+            destroy(field_20);
+        }
+    }
+
+    void (*field_0)(void* functor);
+    void (*field_8)(void* functor);
+    void (*field_10)(const void* from, void* to);
+    void (*field_18)(const void* from, void* to);
+    alignas(16) u8 field_20[0x60];
+};
+PKMN_SIZE_ASSERT(Unk_5efcd0_Callable, 0x80);
+
 // Command buffers, one for each frame in flight.
 struct Unk_5efcd0_CommandList {
     Unk_5efcd0_Commands* Unk_Current() {
@@ -34,7 +58,10 @@ struct Unk_5efcd0_CommandList {
 
     u8 _0[0x58];
     Unk_5efcd0_Commands* field_58;
-    u8 _60[0xa8];
+    u8 _60[0x20];
+    Unk_5efcd0_Callable field_80;
+    u32 field_100;  // whether the commands are recorded later, by the callable
+    s32 field_104;  // for which frame
     bool field_108;
     bool field_109;
 };

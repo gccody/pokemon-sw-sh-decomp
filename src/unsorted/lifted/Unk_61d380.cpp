@@ -9,9 +9,9 @@
 
 struct Unk_239a418;
 struct Unk_61d380_Local150_8;
-struct Unk_236d2e8 {
-    Unk_236d2e8(void*, u32, u32);
-    Unk_236d2e8() {}
+struct Unk_60fdb0_Item {
+    Unk_60fdb0_Item(void*, u32, u32);
+    Unk_60fdb0_Item() {}
     u64 _0[0x1];
     Unk_61d380_Local150_8* field_8;
     u8 field_10[0x8];
@@ -23,13 +23,13 @@ struct Unk_236d2e8 {
     u8 _a0[0x10];
     u8 field_b0[0x70];
 };
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_90, 0x90);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_98, 0x98);
-PKMN_OFFSET_ASSERT(Unk_236d2e8, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_60fdb0_Item, field_b0, 0xb0);
 struct Unk_61d380_Self;
 struct Unk_61d380_Local150_8_48 {
     virtual void vf0();
@@ -69,15 +69,20 @@ struct Unk_236d1b8 {
     virtual void vf1();
     Unk_236d1b8() {}
 };
-void Unk_6105d0(void*, void*);
+struct Unk_239c738 {
+    void Unk_6105d0(const Unk_60fdb0_Item&);
+};
+inline void Unk_6105d0(void* a0, void* a1) {
+    static_cast<Unk_239c738*>(a0)->Unk_6105d0(*static_cast<const Unk_60fdb0_Item*>(a1));
+}
 void Unk_60feb0(void*, u32);
 
 // 0x710061d380
 Unk_61d380_Self* Unk_61d380(Unk_61d380_Self* a0, void* a1, Unk_61d380_Arg2* a2) {
-    Unk_236d2e8 l0;
+    Unk_60fdb0_Item l0;
     Unk_61d380_Self* p5;
     if (a2->field_178 != 0) {
-        new (&l0) Unk_236d2e8(a2->field_170, 0, 1);
+        new (&l0) Unk_60fdb0_Item(a2->field_170, 0, 1);
         Unk_6105d0(a1, &l0);
         new (&l0) Unk_236d1b8;
         Unk_61d380_Local150_8* p0 = l0.field_8;
@@ -116,7 +121,7 @@ Unk_61d380_Self* Unk_61d380(Unk_61d380_Self* a0, void* a1, Unk_61d380_Arg2* a2) 
     }
     Unk_61d380_Self* p11;
     if (a2->field_288 != 0) {
-        new (&l0) Unk_236d2e8(a2->field_280, 0, 8);
+        new (&l0) Unk_60fdb0_Item(a2->field_280, 0, 8);
         Unk_6105d0(a1, &l0);
         new (&l0) Unk_236d1b8;
         Unk_61d380_Local150_8* p6 = l0.field_8;
@@ -158,7 +163,7 @@ Unk_61d380_Self* Unk_61d380(Unk_61d380_Self* a0, void* a1, Unk_61d380_Arg2* a2) 
         return p11;
     }
     if (a0->field_d0 != 0) {
-        new (&l0) Unk_236d2e8(a2->field_390, 0, 0x10);
+        new (&l0) Unk_60fdb0_Item(a2->field_390, 0, 0x10);
     } else {
         Unk_60feb0(&l0, 0x10);
     }
