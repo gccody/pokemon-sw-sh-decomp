@@ -60,7 +60,7 @@ PKMN_OFFSET_ASSERT(Unk_23a79a8, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23a79a8, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_23a79a8, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_23a79a8, field_b0, 0xb0);
-u32 Unk_76c560(u32, u32);
+u32 Unk_76c560(u32, u16);
 struct Unk_23a0ed0;
 u32 Unk_67d080(Unk_23a0ed0*, u32, void*);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);

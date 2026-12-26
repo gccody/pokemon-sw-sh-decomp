@@ -14,7 +14,7 @@ struct Unk_76d660_Self {
     Unk_76d660_Set field_e;
     u8 field_112;
 };
-u32 Unk_76c560(u32, u32);
+u32 Unk_76c560(u32, u16);
 extern Unk_76d660_Set* Unk_2779d60;
 // 0x710076d660
 void Unk_76d660(void* a0, u32 a1, u32 a2) {

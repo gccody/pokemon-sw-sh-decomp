@@ -154,7 +154,7 @@ PKMN_OFFSET_ASSERT(Unk_d68db0_Self, field_722, 0x722);
 PKMN_OFFSET_ASSERT(Unk_d68db0_Self, field_723, 0x723);
 bool Unk_7c2db0(void*, u32);
 void Unk_7c2da0_set(Unk_7c2da0*);
-void Unk_d68750(void*, u64, void*, void*);
+void Unk_d68750(void*, const void*, void*, void*);
 extern void* Unk_27e06c0;
 void Unk_c627e0_call(Unk_c627e0*, bool);
 void Unk_cf21b0(void*, bool);
@@ -256,7 +256,7 @@ label17:;
     if (v4 == 1) {
     label18:;
         p4 = self->field_130;
-        Unk_d68750(self, reinterpret_cast<u64>(a1), p4, reinterpret_cast<void*>(a2));
+        Unk_d68750(self, a1, p4, reinterpret_cast<void*>(a2));
     label19:;
         return 1;
     }
