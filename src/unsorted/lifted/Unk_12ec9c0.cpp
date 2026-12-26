@@ -260,7 +260,7 @@ bool Unk_eb6530(void*);
 bool Unk_12d1f50(void*, u32, bool);
 Unk_239a418_Ref<Unk_12eccc0_Local60_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x71012ec9c0
 bool Unk_12ec9c0(void* a0) {
@@ -396,7 +396,7 @@ void Unk_12eccc0(void* a0, u64 a1) {
         }
     }
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p10), &l0, reinterpret_cast<Unk_239a418*>(p3));
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p1), p5, p3);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p1), p5, *reinterpret_cast<Unk_239a418*>(p3));
     l1.field_0 = p5;
     self->field_a0->Unk_eb8930(*reinterpret_cast<Unk_eb8930_Params*>(&l1));
     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_a0), true);

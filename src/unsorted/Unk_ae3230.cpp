@@ -26,7 +26,7 @@ void Unk_23ca420::Unk_ae1080() {
                 Unk_1313430(field_b38.m_ptr, 0, reinterpret_cast<u64>(words.m_ptr),
                             field_700.field_18, 0, 0);
                 Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                                 field_b30.m_ptr);
+                                 *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
                 static_cast<Unk_239a458&>(*words.Release()).vf5();
             }
             break;
@@ -36,7 +36,7 @@ void Unk_23ca420::Unk_ae1080() {
             Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
                                field_b30);
             Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                             field_b30.m_ptr);
+                             *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
             field_700.field_50.field_0 = true;
             break;
         case 1:
@@ -48,7 +48,7 @@ void Unk_23ca420::Unk_ae1080() {
                 Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
                                    field_b30);
                 Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                                 field_b30.m_ptr);
+                                 *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
             }
             break;
     }
@@ -182,7 +182,7 @@ void Unk_23ca420::Unk_ae2b60() {
         static_cast<Unk_239a458&>(*words.Release()).vf5();
     }
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                     field_b30.m_ptr);
+                     *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
     field_700.field_60 = [this](u32) { field_b44 = 1; };
     Unk_ae1080();
 }
@@ -198,7 +198,7 @@ void Unk_23ca420::Unk_ae2e20() {
         static_cast<Unk_239a458&>(*words.Release()).vf5();
     }
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                     field_b30.m_ptr);
+                     *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
     field_700.field_60 = [this](u32) { field_b44 = 1; };
     Unk_ae1080();
 }
@@ -213,7 +213,7 @@ void Unk_23ca420::Unk_ae3230() {
     Unk_ae3230_SetWords(this);
     Unk_1315b90(field_b38.m_ptr, 1, field_b48.field_14, 7, 0, 1);
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                     field_b30.m_ptr);
+                     *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
     field_700.field_50.field_0 = false;
     Unk_ae1080();
 }
@@ -223,7 +223,7 @@ void Unk_23ca420::Unk_ae3380() {
     field_700.field_8 = "msg_ui_btlspot_rank_change_05";
     Unk_1315b90(field_b38.m_ptr, 0, field_b48.field_c, 7, 0, 1);
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                     field_b30.m_ptr);
+                     *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
     field_700.field_60 = [this](u32) { field_b44 = 1; };
     Unk_ae1080();
 }

@@ -317,7 +317,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
@@ -529,7 +529,8 @@ label2:;
     if (p15 != nullptr) {
         reinterpret_cast<Unk_ec6b00_Self_9b0_60_48*>(&p15->field_48)->vf2();
     }
-    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p15), static_cast<u16>(a1), p3);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p15), static_cast<u16>(a1),
+               reinterpret_cast<Unk_239a418*>(p3));
     Unk_14ac040(reinterpret_cast<Unk_14abe00_Parts*>(p2), reinterpret_cast<const u64&>(Unk_1f269c8),
                 reinterpret_cast<Unk_239a418*>(p3), 0xa);
     if (p15 != nullptr) {

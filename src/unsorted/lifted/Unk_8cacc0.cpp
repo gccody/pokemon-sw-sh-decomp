@@ -138,7 +138,8 @@ void Unk_8cce50(void*, u32, u32);
 void Unk_8ccf40(void*, u32, u32);
 void Unk_1452ee0(void*, u32, u8, void*);
 void Unk_8cb080(u8, u8);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_8cd550(void*);
 namespace nn {
 namespace os {
@@ -233,13 +234,14 @@ void Unk_8cc930(void* a0, u32 a1, u32 a2) {
 void Unk_8cd030(void* a0, u32 a1, u32 a2) {
     Unk_1452ee0(Unk_27d17f8.field_18, a1, static_cast<u8>(a2), Unk_27d17f8.field_98);
     Unk_8cb080(0, 0);
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(Unk_27d17f8.field_10), a0, Unk_27d17f8.field_18);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(Unk_27d17f8.field_10), a0,
+                     *reinterpret_cast<Unk_239a418*>(Unk_27d17f8.field_18));
 }
 
 // 0x71008cd080
 void Unk_8cd080(u64 a0, u64 a1) {
     Unk_1311c60_call(static_cast<Unk_1311c60*>(Unk_27d17f8.field_10), reinterpret_cast<void*>(a0),
-                     reinterpret_cast<void*>(a1));
+                     *reinterpret_cast<Unk_239a418*>(reinterpret_cast<void*>(a1)));
 }
 
 // 0x71008cd3f0

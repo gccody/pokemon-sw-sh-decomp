@@ -46,7 +46,7 @@ void Unk_67be60_call(Unk_23a0e68*, const u16*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 
@@ -67,7 +67,7 @@ void Unk_fce890(void* a0, u32 a1, void* a2) {
         Unk_1314a80(self->field_710, 0, *reinterpret_cast<Unk_239a418*>(self->field_718),
                     p2_->field_1a, p2_->field_1b);
         Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_710), self->field_720,
-                         self->field_728);
+                         *reinterpret_cast<Unk_239a418*>(self->field_728));
         Unk_e83b20_call(
             reinterpret_cast<const Unk_e83b20*>(self->field_100),
             (reinterpret_cast<void*>(
@@ -86,7 +86,7 @@ void Unk_fce890(void* a0, u32 a1, void* a2) {
         Unk_1314a80(self->field_710, 0, *reinterpret_cast<Unk_239a418*>(self->field_718),
                     p2_->field_1a, p2_->field_1b);
         Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_710), self->field_720,
-                         self->field_728);
+                         *reinterpret_cast<Unk_239a418*>(self->field_728));
         Unk_e83b20_call(
             reinterpret_cast<const Unk_e83b20*>(self->field_100),
             (reinterpret_cast<void*>(

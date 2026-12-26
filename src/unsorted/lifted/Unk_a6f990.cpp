@@ -125,13 +125,13 @@ struct Unk_a6f990_Local80__0_5f8 {
     virtual void vf2();
     virtual void vf3(u64, u64, u64);
 };
-struct Unk_a704f0;
+struct Unk_10473b0;
 template <>
-struct std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>> {
+struct std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>> {
     template <class T0>
     typename enable_if<
         __is_forward_iterator<T0>::value &&
-            is_constructible<Unk_a704f0, typename iterator_traits<T0>::reference>::value,
+            is_constructible<Unk_10473b0, typename iterator_traits<T0>::reference>::value,
         void>::type assign(T0, T0);
     void* field_0;
     void* field_8;
@@ -160,12 +160,12 @@ struct Unk_23f6118 {
     Unk_23f6118() {}
     Unk_23f6118(const Unk_23f6118&);
 };
-struct Unk_a704f0 {};
+struct Unk_10473b0 {};
 void Unk_e7c0f0(void*, void*, u64);
 Unk_239a418_Ref<void> Unk_78f150(void*);
 void Unk_78f240(void*);
 u64 Unk_a6fc00(void*);
-std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>>* Unk_1047170(u64);
+std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>>* Unk_1047170(u64);
 void Unk_e7e890(void*, void*, u32);
 
 // 0x7100a6f990
@@ -180,11 +180,11 @@ void Unk_a6f990(void* a0) {
         Unk_239a418_Ref<Unk_23c6030> l0 = Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23c6030>, p0,
                                                     p0->field_58, nullptr, "View_Top");
         Unk_23c6030* p1 = l0.m_ptr;
-        std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>>* r1 =
+        std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>>* r1 =
             Unk_1047170(r0 + 0x90);
-        if (static_cast<void*>(
-                reinterpret_cast<std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>>*>(
-                    &p1->field_5e0)) != r1) {
+        if (static_cast<void*>(reinterpret_cast<
+                               std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>>*>(
+                &p1->field_5e0)) != r1) {
             Unk_a6f990_Local80__0_5f8* p2 = p1->field_5f8;
             Unk_a6f990_Local80__0_5f8* p4;
             if (p2 != r1->field_18) {
@@ -192,7 +192,7 @@ void Unk_a6f990(void* a0) {
                 p1->field_5e8 = v0;
                 p2->vf3(v0, p1->field_5f0 - v0, 8);
                 memset(reinterpret_cast<
-                           std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>>*>(
+                           std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>>*>(
                            &p1->field_5e0),
                        0, 0x18);
                 Unk_a6f990_Local80__0_5f8* p3 = r1->field_18;
@@ -201,10 +201,10 @@ void Unk_a6f990(void* a0) {
                 p4 = p2;
             }
             p1->field_5f8 = p4;
-            reinterpret_cast<std::__1::vector<Unk_a704f0, Unk_2771620_Allocator<Unk_a704f0>>*>(
+            reinterpret_cast<std::__1::vector<Unk_10473b0, Unk_2771620_Allocator<Unk_10473b0>>*>(
                 &p1->field_5e0)
-                ->assign<Unk_a704f0*>(static_cast<Unk_a704f0*>(r1->field_0),
-                                      static_cast<Unk_a704f0*>(r1->field_8));
+                ->assign<Unk_10473b0*>(static_cast<Unk_10473b0*>(r1->field_0),
+                                       static_cast<Unk_10473b0*>(r1->field_8));
         }
         Unk_790260_Owner* p5 = self->field_548;
         Unk_Build(&Unk_790260_Owner::Unk_790140<Unk_23f6218>, p5, p5->field_58, nullptr,

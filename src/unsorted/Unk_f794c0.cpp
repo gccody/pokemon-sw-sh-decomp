@@ -64,7 +64,8 @@ u8 Unk_15b80e0_get(const Unk_15b80e0* self);
 
 void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
 struct Unk_1311c60;
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 
 // 0x7100f795e0
 void Unk_2400128::Unk_f795e0(u32 index) {
@@ -86,7 +87,7 @@ void Unk_2400128::Unk_f795e0(u32 index) {
                     2, 1);
         Unk_239a418_Ref<Unk_239a418> object(parts.m_ptr->field_2e8.m_ptr);
         Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(text.m_ptr), object.Get(),
-                         field_5f8[index].m_ptr);
+                         *reinterpret_cast<Unk_239a418*>(field_5f8[index].m_ptr));
         params.field_8 = object.Get();
         field_740 = false;
     } else {

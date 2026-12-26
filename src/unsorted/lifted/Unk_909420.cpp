@@ -472,7 +472,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-bool Unk_1047180(void*, void*);
+struct Unk_eaa040_Return;
+bool Unk_1047180(void*, const Unk_eaa040_Return&);
 Unk_90a310_Self_2c8_8* Unk_e7c160(void*);
 namespace nn {
 namespace diag {
@@ -488,7 +489,7 @@ u32 Unk_909420(void* a0) {
     void* p0 = self->field_618;
     bool v0;
     if (self->field_4b8 != 0 || self->field_4c0 != 0) {
-        if (Unk_1047180(p0, &self->field_4b8)) {
+        if (Unk_1047180(p0, *reinterpret_cast<const Unk_eaa040_Return*>(&self->field_4b8))) {
             self->field_4b8 = 0;
             self->field_4c0 = 0;
             v0 = false;
@@ -502,7 +503,7 @@ u32 Unk_909420(void* a0) {
     if (self->field_538 == 0 && self->field_540 == 0) {
         v1 = v0;
     } else {
-        if (Unk_1047180(p0, &self->field_538)) {
+        if (Unk_1047180(p0, *reinterpret_cast<const Unk_eaa040_Return*>(&self->field_538))) {
             self->field_538 = 0;
             self->field_540 = 0;
             v1 = v0;
@@ -513,7 +514,7 @@ u32 Unk_909420(void* a0) {
     if (self->field_5b8 == 0 && self->field_5c0 == 0) {
         return v1;
     }
-    if (Unk_1047180(p0, &self->field_5b8)) {
+    if (Unk_1047180(p0, *reinterpret_cast<const Unk_eaa040_Return*>(&self->field_5b8))) {
         self->field_5b8 = 0;
         self->field_5c0 = 0;
         return v1;

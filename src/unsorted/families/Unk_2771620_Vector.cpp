@@ -68,9 +68,6 @@ struct alignas(8) Unk_696620 {
 struct alignas(8) Unk_6b87e0 {
     u8 _0[0x20];
 };
-struct alignas(8) Unk_a704f0 {
-    u8 _0[0x80];
-};
 struct alignas(8) Unk_c260c0 {
     u8 _0[0x140];
 };
@@ -251,7 +248,7 @@ template void Unk_2771620_Vector<Unk_696620>::__append(size_t);
 // 0x71006b87e0
 template void Unk_2771620_Vector<Unk_6b87e0>::__push_back_slow_path<Unk_6b87e0>(Unk_6b87e0&&);
 // 0x7100a704f0
-template void Unk_2771620_Vector<Unk_a704f0>::assign<Unk_a704f0*>(Unk_a704f0*, Unk_a704f0*);
+template void Unk_2771620_Vector<Unk_10473b0>::assign<Unk_10473b0*>(Unk_10473b0*, Unk_10473b0*);
 // 0x7100c260c0
 template void Unk_2771620_Vector<Unk_c260c0>::__push_back_slow_path<const Unk_c260c0&>(
     const Unk_c260c0&);

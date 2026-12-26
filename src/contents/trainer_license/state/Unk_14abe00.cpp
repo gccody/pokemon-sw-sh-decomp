@@ -11,7 +11,8 @@ struct Unk_67bdb0;
 // Placeholders: the signatures are what the calls pass.
 void Unk_130adb0(void* part, u64 arg, u64 slot, u32 arg2, u32 arg3);
 void Unk_130b180_call(void* part, const Unk_67bdb0* arg, u64 slot, u32 arg2, u32 arg3);
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 void Unk_685cc0(void* layout, u8 value);
 
 // The second table's objects: slot 14 takes a flag.
@@ -50,7 +51,8 @@ void Unk_14ac280(Unk_14abe00_Parts* self, Unk_14abe00_Part* part, const Unk_67bd
 
 // 0x71014ac370
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg) {
-    Unk_1311c60_call(self->field_2e0, self->field_2f0, self->field_2e8);
+    Unk_1311c60_call(self->field_2e0, self->field_2f0,
+                     *reinterpret_cast<Unk_239a418*>(self->field_2e8));
     Unk_14ac040(self, *reinterpret_cast<const u64*>(key),
                 static_cast<Unk_239a418*>(self->field_2f0), arg);
 }

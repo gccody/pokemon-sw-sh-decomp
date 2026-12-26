@@ -129,7 +129,7 @@ void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u16 Unk_136f5a0_getField60(const Unk_136f5a0*);
 u8 Unk_136f5b0_getField62(const Unk_136f5b0*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u32 Unk_2771620;
@@ -185,7 +185,7 @@ void Unk_13421d0(void* a0) {
     if (p6 != nullptr) {
         p7->vf2();
     }
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p8), r1, p6);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p8), r1, *reinterpret_cast<Unk_239a418*>(p6));
     p7->vf3();
     Unk_e83ac0(self->field_100, "pane_T_param_06",
                Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), 0xa);

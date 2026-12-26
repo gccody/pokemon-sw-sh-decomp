@@ -75,7 +75,7 @@ void Unk_eb76a0_call(const Unk_eb76a0*);
 u16 Unk_1459e00(void*, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern const u64 Unk_1f356d8[] __attribute__((visibility("hidden")));
 
 // 0x7101459340
@@ -98,6 +98,7 @@ void Unk_1459340(void* a0, u32 a1) {
     Unk_1315b90(self->field_28, 1, v2, 3, 0, 1);
     Unk_67d450(static_cast<Unk_239a418*>(self->field_20), &l0,
                static_cast<Unk_239a418*>(self->field_30));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_28), self->field_38, self->field_30);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_28), self->field_38,
+                     *reinterpret_cast<Unk_239a418*>(self->field_30));
     self->field_18->Unk_eb7640(Unk_239a418_Ref<Unk_239a418>(self->field_38));
 }

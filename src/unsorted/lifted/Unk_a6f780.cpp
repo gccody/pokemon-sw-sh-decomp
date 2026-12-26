@@ -81,7 +81,7 @@ struct Unk_a6f780_Arg3_0 {
 PKMN_OFFSET_ASSERT(Unk_a6f780_Arg3_0, field_48, 0x48);
 void Unk_a6f6b0(void*, void*, void*, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x7100a6f780
 void Unk_a6f780(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
@@ -104,14 +104,16 @@ void Unk_a6f780(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void
         Unk_239a418_Ref<Unk_a6f780_Arg3_0> p2(*p3_);
         Unk_67d450(reinterpret_cast<Unk_239a418*>(p2.m_ptr), static_cast<u64*>(a5),
                    static_cast<Unk_239a418*>(self->field_78));
-        Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p1, self->field_78);
+        Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p1,
+                         *reinterpret_cast<Unk_239a418*>(self->field_78));
     }
     void* p3 = self->field_70;
     {
         Unk_239a418_Ref<Unk_a6f780_Arg3_0> p4(*p3_);
         Unk_67d450(reinterpret_cast<Unk_239a418*>(p4.m_ptr), static_cast<u64*>(a6),
                    static_cast<Unk_239a418*>(self->field_78));
-        Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p3, self->field_78);
+        Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p3,
+                         *reinterpret_cast<Unk_239a418*>(self->field_78));
     }
     memset(p2_->field_18, 0, 0x20);
     p2_->field_8 = nullptr;

@@ -276,7 +276,7 @@ void Unk_1315270(void*, u32, u32, u32);
 void Unk_1314fd0(void*, u32, u32);
 u16 Unk_786c10_call(u16);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_ec0370(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 extern u32 Unk_2771620;
@@ -408,7 +408,8 @@ void Unk_14203c0(void* a0, u64 a1, u32 a2, u32 a3, u32 a4) {
                 if (p11 != nullptr) {
                     p12->vf2();
                 }
-                Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p9), p10, p11);
+                Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p9), p10,
+                                 *reinterpret_cast<Unk_239a418*>(p11));
                 p12->vf3();
                 if (p10 != nullptr) {
                     reinterpret_cast<Unk_14203c0_Local70_0_48*>(&p10->field_48)->vf3();

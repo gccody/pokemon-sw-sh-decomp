@@ -286,7 +286,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ea9e0(Unk_2444f50*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_14ea4f0(Unk_2444f50*, u32, u32, Unk_239a418_Ref<Unk_239a418>);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 
 // 0x7100ace460
@@ -467,7 +467,7 @@ void Unk_acf3e0(void* a0,
     if (p12 != nullptr) {
         p13->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p7), p9, p12);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p7), p9, *reinterpret_cast<Unk_239a418*>(p12));
     p13->vf3();
     if (p9 != nullptr) {
         reinterpret_cast<Unk_acf3e0_Self_5f8_2f0_48*>(&p9->field_48)->vf3();
@@ -505,7 +505,8 @@ void Unk_acf3e0(void* a0,
     if (p21 != nullptr) {
         p22->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p16), p18, p21);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p16), p18,
+                     *reinterpret_cast<Unk_239a418*>(p21));
     p22->vf3();
     if (p18 != nullptr) {
         reinterpret_cast<Unk_acf3e0_Self_5f8_2f0_48*>(&p18->field_48)->vf3();
@@ -584,7 +585,8 @@ void Unk_acf3e0(void* a0,
     if (p35 != nullptr) {
         p36->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p30), p32, p35);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p30), p32,
+                     *reinterpret_cast<Unk_239a418*>(p35));
     p36->vf3();
     if (p32 != nullptr) {
         reinterpret_cast<Unk_acf3e0_Self_5f8_2f0_48*>(&p32->field_48)->vf3();
@@ -636,7 +638,7 @@ void Unk_ad0610(void* a0, u32 a1, u32 a2, u64 a3, void* a4, u64 a5, void* a6, vo
     if (p8 != nullptr) {
         p9->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p5, p8);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p5, *reinterpret_cast<Unk_239a418*>(p8));
     p9->vf3();
     if (p5 != nullptr) {
         reinterpret_cast<Unk_ad0610_Self_5f8_2f0_48*>(&p5->field_48)->vf3();
@@ -674,7 +676,8 @@ void Unk_ad0610(void* a0, u32 a1, u32 a2, u64 a3, void* a4, u64 a5, void* a6, vo
     if (p17 != nullptr) {
         p18->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p12), p14, p17);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p12), p14,
+                     *reinterpret_cast<Unk_239a418*>(p17));
     p18->vf3();
     if (p14 != nullptr) {
         reinterpret_cast<Unk_ad0610_Self_5f8_2f0_48*>(&p14->field_48)->vf3();
@@ -720,7 +723,8 @@ void Unk_ad0610(void* a0, u32 a1, u32 a2, u64 a3, void* a4, u64 a5, void* a6, vo
     if (p27 != nullptr) {
         p28->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p22), p24, p27);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p22), p24,
+                     *reinterpret_cast<Unk_239a418*>(p27));
     p28->vf3();
     if (p24 != nullptr) {
         reinterpret_cast<Unk_ad0610_Self_5f8_2f0_48*>(&p24->field_48)->vf3();

@@ -311,7 +311,7 @@ void Unk_1268170(void*, void*) __attribute__((visibility("hidden")));
 void Unk_1268210_update() __attribute__((visibility("hidden")));
 void Unk_1268220_set(const Unk_1268220*, Unk_1268220_arg1*) __attribute__((visibility("hidden")));
 void Unk_1268230_set(const Unk_1268230*, Unk_1268230_arg1*) __attribute__((visibility("hidden")));
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -500,7 +500,8 @@ label37:;
         p20->vf2();
     }
 label39:;
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p15), p17, p19);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p15), p17,
+                     *reinterpret_cast<Unk_239a418*>(p19));
     p20->vf3();
     reinterpret_cast<Unk_1267310_Self_2b0_48*>(&p18->field_48)->vf3();
     if (p17 != nullptr) {

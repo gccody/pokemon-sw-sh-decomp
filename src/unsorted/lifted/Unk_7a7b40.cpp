@@ -133,7 +133,7 @@ PKMN_OFFSET_ASSERT(Unk_7a7b40_Self, field_108, 0x108);
 PKMN_OFFSET_ASSERT(Unk_7a7b40_Self, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_7a7b40_Self, field_118, 0x118);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -156,7 +156,7 @@ void Unk_7a7b40(void* a0, u64 a1, bool a2) {
     Unk_67d450(static_cast<Unk_239a418*>(self->field_118), &l1,
                static_cast<Unk_239a418*>(self->field_108));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_100->field_5d8), self->field_110,
-                     self->field_108);
+                     *reinterpret_cast<Unk_239a418*>(self->field_108));
     l0.field_0 = self->field_110;
     Unk_7a7b40_Local90 l2;
     memset(l2.field_18, 0, 0x20);

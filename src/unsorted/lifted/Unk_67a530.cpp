@@ -411,7 +411,7 @@ void Unk_3f7fc0(u64);
 u32 Unk_3f7fd0_call(void*, u64);
 bool Unk_67c270(const u16*, const u16*);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_67fb20_setField0(Unk_67fb20*, u64);
 void Unk_683b00(void*, void*);
 void Unk_683b30(void*, void*);
@@ -501,7 +501,7 @@ void Unk_67d450(Unk_239a418* a0, u64* a1, Unk_239a418* a2) {
     } else {
         v0 = static_cast<u32>(-1);
     }
-    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(self), v0, a2);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(self), v0, reinterpret_cast<Unk_239a418*>(a2));
 }
 
 // 0x710067d750

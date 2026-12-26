@@ -323,7 +323,7 @@ struct Unk_137a340_Self;
 u32 Unk_137a340(const Unk_137a340_Self* self);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_13149a0(void*, u32, void*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern u8 Unk_1f36920 __attribute__((visibility("hidden")));
 
@@ -519,7 +519,7 @@ Unk_152e2d0_Return Unk_152e2d0(void* a0) {
     if (p6 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p6->field_48)->vf3();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p5), p4, p3);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p5), p4, *reinterpret_cast<Unk_239a418*>(p3));
     if (p5 != nullptr) {
         reinterpret_cast<Unk_152e2d0_Self_2b0_2e0_48*>(&p5->field_48)->vf3();
     }

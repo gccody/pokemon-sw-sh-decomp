@@ -201,7 +201,7 @@ Unk_239a418_Ref<Unk_124a900_Local58__0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1312f50(void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern void* Unk_2426bc8;
@@ -269,7 +269,7 @@ void Unk_124a900(void* a0, u32 a1) {
     if (p8 != nullptr) {
         p9->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p6, p8);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p6, *reinterpret_cast<Unk_239a418*>(p8));
     p9->vf3();
     reinterpret_cast<Unk_124a900_Self_2b0_48*>(&p7->field_48)->vf3();
     if (p6 != nullptr) {

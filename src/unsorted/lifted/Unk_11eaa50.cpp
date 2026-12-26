@@ -4,6 +4,8 @@
 #include <string.h>
 #include <types.h>
 
+#include "unsorted/Unk_add740_Callable.h"
+
 struct Unk_27771c8;
 template <typename>
 struct Unk_59bee0_Tag;
@@ -165,8 +167,8 @@ template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 
 // 0x71011eaa50
-void Unk_11eaa50(u64 a0, u32 a1, void* a2) {
-    Unk_11eaa50_Arg2* p2_ = static_cast<Unk_11eaa50_Arg2*>(a2);
+void Unk_11eaa50(u64 a0, u32 a1, Unk_add740_Callable a2) {
+    Unk_11eaa50_Arg2* p2_ = reinterpret_cast<Unk_11eaa50_Arg2*>(&a2);
     Unk_11eaa50_S0* p0 =
         &reinterpret_cast<Unk_ItemsAt<Unk_11eaa50_S0, 0x80>*>(reinterpret_cast<void*>(a0))
              ->Unk_At(static_cast<s32>(a1));

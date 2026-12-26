@@ -204,7 +204,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1313580(void*, u32, void*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -419,7 +419,8 @@ void Unk_1450e40(void* a0, void* a1) {
             reinterpret_cast<Unk_1450e40_Arg1_278_48*>(&r12->field_48)->vf2();
         }
         Unk_1314a80(r9, 1, *reinterpret_cast<Unk_239a418*>(r12), self->field_aa, self->field_a9);
-        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_278, r7);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_278,
+                         *reinterpret_cast<Unk_239a418*>(r7));
         Unk_1313580(r9, 2, self->field_98);
         if (self->field_a0 != 0) {
             p9 = Unk_Copied(Unk_24ba4e0->field_1e8);
@@ -435,7 +436,8 @@ void Unk_1450e40(void* a0, void* a1) {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0xf518a1aad1ba5ad7);
             Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
                        reinterpret_cast<Unk_239a418*>(r7));
-            Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280, r7);
+            Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280,
+                             *reinterpret_cast<Unk_239a418*>(r7));
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0xf518a2aad1ba5c8a);
             Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
                        reinterpret_cast<Unk_239a418*>(r7));
@@ -443,12 +445,14 @@ void Unk_1450e40(void* a0, void* a1) {
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x211f89b1332436c0);
             Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
                        reinterpret_cast<Unk_239a418*>(r7));
-            Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280, r7);
+            Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_280,
+                             *reinterpret_cast<Unk_239a418*>(r7));
             l0 = reinterpret_cast<Unk_1450e40_Self_90*>(0x211f8cb133243bd9);
             Unk_67d450(reinterpret_cast<Unk_239a418*>(p4), reinterpret_cast<u64*>(&l0),
                        reinterpret_cast<Unk_239a418*>(r7));
         }
-        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_288, r7);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(r9), p1_->field_288,
+                         *reinterpret_cast<Unk_239a418*>(r7));
         reinterpret_cast<Unk_1450e40_Arg1_278_48*>(&r12->field_48)->vf3();
         if (p4 != nullptr) {
             reinterpret_cast<Unk_1450e40_Self_170_60_48*>(&p4->field_48)->vf3();

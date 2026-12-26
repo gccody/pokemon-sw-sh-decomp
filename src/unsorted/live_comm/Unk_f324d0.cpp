@@ -152,7 +152,7 @@ bool Unk_f2db90(void* stamps);
 bool Unk_f2ded0(void* stamps);
 void Unk_f2de00(void* view, bool, bool);
 void Unk_f33d50(void* a0, bool);
-bool Unk_1047180(void* players, void* id);
+bool Unk_1047180(void* players, const Unk_eaa040_Return& id);
 bool Unk_1365930(void* session);
 void Unk_f25360(u64 view, bool, u32);
 bool Unk_f297f0(void* view);
@@ -828,9 +828,10 @@ void Unk_f2ec00(void* a0) {
                 if (self->field_80 == 1) {
                     Unk_f2a0d0_Stamp stamp = Unk_f29270(self->field_90);
                     Unk_23fbb10* data = Unk_f324d0_Data(self);
-                    if (Unk_1047180(data->field_118,
-                                    Unk_106dea0_getField10Ptr(
-                                        reinterpret_cast<Unk_106dea0*>(&stamp.field_58)))) {
+                    if (Unk_1047180(
+                            data->field_118,
+                            *reinterpret_cast<const Unk_eaa040_Return*>(Unk_106dea0_getField10Ptr(
+                                reinterpret_cast<Unk_106dea0*>(&stamp.field_58))))) {
                         Unk_f33060(self, 0x126104ec9b956b73, false, true, true);
                         self->field_7c = 0x2c;
                     } else {

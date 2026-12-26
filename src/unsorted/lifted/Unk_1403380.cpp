@@ -926,7 +926,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long);
 Unk_140c790_Local28 Unk_140c820(void*, void*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 bool Unk_e7ea20(void*);
 void Unk_14eea30(void*);
 void* Unk_e84250(void*, void*);
@@ -1297,7 +1297,8 @@ void Unk_140da60(void* a0, void* a1, void* a2) {
     void* p0 = self->field_60;
     Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a2),
                static_cast<Unk_239a418*>(self->field_78));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p0, self->field_78);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p0,
+                     *reinterpret_cast<Unk_239a418*>(self->field_78));
     void* p1 = self->field_60;
     p1_->field_0 = 0;
     p1_->field_8 = p1;

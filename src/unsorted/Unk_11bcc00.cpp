@@ -1,11 +1,13 @@
 // Scope: common
 //
-// The start of a class of the camp's: it listens to the peers and to Unk_27f0358, and makes its own
-// listener (0x71011bcc00). Placeholder names: rename once the class is known.
+// The start and the end of a class of the camp's: it listens to the peers and to Unk_27f0358, and
+// makes its own listener (0x71011bcc00). Placeholder names: rename once the class is known.
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_23d4470.h"
+#include "unsorted/Unk_2771620.h"
 
 struct Unk_23b8fb8 {
     virtual void vf0();
@@ -34,7 +36,10 @@ struct Unk_1050000_Listener : Unk_fefcb0_Weak<Unk_11bcc00_Base60> {
 struct Unk_240b460;
 void Unk_6aea40(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
 void Unk_1050000(Unk_240b460* self, Unk_1050000_Listener listener);
+void Unk_6aeb70(u64 self, const Unk_fefcb0_Weak<Unk_23b8fb8>& listener);
+void* Unk_104ffc0(void* self);
 void Unk_11be7a0(void* self);
+void Unk_11be900(void* self);
 extern u64 Unk_24ba170;
 extern Unk_240b460* Unk_27f0358;
 struct Unk_27fc0a8_Type {
@@ -69,16 +74,38 @@ struct Unk_11bcc00_Held {
         m_ptr = object;
     }
 
+    void Unk_Reset() {
+        Unk_241fc68* object = m_ptr;
+        m_ptr = nullptr;
+        if (object != nullptr)
+            object->Unk_Count()->vf5();
+    }
+
     Unk_241fc68* m_ptr;
 };
+
+struct Unk_11bcc00_Entry {
+    u8 _0[0x18];
+    Unk_239a418_Ref<Unk_239a418> field_18;
+    Unk_239a418_Ref<Unk_239a418> field_20;
+    Unk_239a418_Ref<Unk_239a418> field_28;
+    Unk_239a418_Ref<Unk_239a418> field_30;
+    Unk_239a418_Ref<Unk_239a418> field_38;
+    u8 _40[0x8];
+};
+PKMN_SIZE_ASSERT(Unk_11bcc00_Entry, 0x48);
 
 class Unk_11bcc00_Self : public Unk_239a418, public Unk_11bcc00_Base60, public Unk_23b8fb8 {
 public:
     u64 field_70;
-    u8 _78[0xe0 - 0x78];
+    u8 _78[0x8];
+    std::vector<Unk_11bcc00_Entry, Unk_2771620_Allocator<Unk_11bcc00_Entry>> field_80;
+    std::vector<Unk_23d4470_Callable, Unk_2771620_Allocator<Unk_23d4470_Callable>> field_b0;
     Unk_11bcc00_Held field_e0;
 };
 PKMN_OFFSET_ASSERT(Unk_11bcc00_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_11bcc00_Self, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_11bcc00_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_11bcc00_Self, field_e0, 0xe0);
 
 // A listener for `object` (none when it's null).
@@ -87,6 +114,20 @@ inline W Unk_WeakOf(Unk_11bcc00_Self* object) {
     if (object != nullptr)
         return W(object->vf2(), object);
     return W();
+}
+
+// 0x71011bc8d0
+void Unk_11bc8d0(void* a0) {
+    Unk_11bcc00_Self* self = static_cast<Unk_11bcc00_Self*>(a0);
+    const Unk_6aea40_Listener listener = Unk_WeakOf<Unk_23b8fb8, Unk_6aea40_Listener>(self);
+    Unk_6aeb70(Unk_24ba170, listener);
+    Unk_104ffc0(Unk_27f0358);
+    self->field_80.clear();
+    self->field_b0.clear();
+    if (self->field_e0.m_ptr != nullptr) {
+        Unk_11be900(self->field_e0.m_ptr);
+        self->field_e0.Unk_Reset();
+    }
 }
 
 // 0x71011bcc00

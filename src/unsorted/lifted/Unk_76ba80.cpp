@@ -62,7 +62,8 @@ PKMN_OFFSET_ASSERT(Unk_23a79a8, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_23a79a8, field_b0, 0xb0);
 u32 Unk_76c560(u32, u16);
 struct Unk_23a0ed0;
-u32 Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+u32 Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_67c120(u64, u64, u32);
 extern void* Unk_2779b80 __attribute__((visibility("hidden")));
@@ -75,7 +76,7 @@ u32 Unk_76ba80(u64 a0, u32 a1, u32 a2) {
         void* p0 = Unk_2779b80;
         u32 r0 = Unk_76c560(a1, 0);
         void* p1 = reinterpret_cast<void**>(reinterpret_cast<u8*>(&Unk_2779b80) + 0x168)[a2];
-        u32 r1 = Unk_67d080(static_cast<Unk_23a0ed0*>(p1), r0, p0);
+        u32 r1 = Unk_67d080(static_cast<Unk_23a0ed0*>(p1), r0, reinterpret_cast<Unk_239a418*>(p0));
         v0 = r1;
     } else {
         v0 = 0;

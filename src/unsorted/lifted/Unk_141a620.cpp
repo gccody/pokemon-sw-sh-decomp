@@ -394,7 +394,7 @@ bool Unk_786cf0(u16);
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_1314fd0(void*, u32, u32);
 u16 Unk_786c10_call(u16);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_ec0370(void*, u32);
 Unk_1424ce0_Self_2c8_8* Unk_e7c160(void*);
 namespace nn {
@@ -491,7 +491,7 @@ void Unk_1420090(void* a0, u64 a1, u32 a2, u32 a3) {
     if (p9 != nullptr) {
         p10->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p6, p9);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p6, *reinterpret_cast<Unk_239a418*>(p9));
     p10->vf3();
     if (p6 != nullptr) {
         reinterpret_cast<Unk_1420090_Local60_0_48*>(&p6->field_48)->vf3();

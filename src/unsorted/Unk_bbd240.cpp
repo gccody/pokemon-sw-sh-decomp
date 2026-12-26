@@ -6,12 +6,12 @@
 
 class Unk_1311c60;
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
-void Unk_1311c60_call(Unk_1311c60* self, void* pane, void* object);
+void Unk_1311c60_call(Unk_1311c60* self, void* pane, Unk_239a418& object);
 
 struct Unk_bbd240_Self {
     void Unk_SetText(void* pane, u64* key) {
         Unk_67d450(field_98, key, field_68);
-        Unk_1311c60_call(field_a0, pane, field_68);
+        Unk_1311c60_call(field_a0, pane, *reinterpret_cast<Unk_239a418*>(field_68));
     }
     bool Unk_On(u32 kind) const { return kind == 2 ? false : kind == 1 ? true : !field_b1; }
 

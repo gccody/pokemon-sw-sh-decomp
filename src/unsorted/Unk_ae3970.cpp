@@ -32,7 +32,7 @@ void Unk_23ca420::Unk_ae3a90() {
     Unk_ae3230_SetWords(this);
     Unk_1315b90(field_b38.m_ptr, 1, field_b48.field_14, 4, 0, 1);
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
-                     field_b30.m_ptr);
+                     *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr));
     field_700.field_50.field_0 = false;
     Unk_ae1080();
 }

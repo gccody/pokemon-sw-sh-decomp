@@ -171,7 +171,7 @@ Unk_eaa040_Return Unk_eaa040(void*);
 Unk_90ab60_Localc0_ Unk_1061830(void*);
 Unk_90ab60_Localc8 Unk_1052ca0(void*, u64);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
-bool Unk_1047180(void*, void*);
+bool Unk_1047180(void*, const Unk_eaa040_Return&);
 void Unk_ec0870(void*, void*, u64, u64);
 extern void* Unk_24ba658;
 extern void* Unk_27d1048;
@@ -240,7 +240,8 @@ void Unk_90ab60(void* a0) {
                             Unk_239a418_Ref<Unk_90ab60_Localc8_0_8> p9(
                                 reinterpret_cast<const Unk_239a418_Ref<Unk_90ab60_Localc8_0_8>&>(
                                     p8->field_8));
-                            if (Unk_1047180(p2->field_618, &l3)) {
+                            if (Unk_1047180(p2->field_618,
+                                            *reinterpret_cast<const Unk_eaa040_Return*>(&l3))) {
                                 v3 = v1;
                             } else {
                                 if (3 <= static_cast<u64>(v1)) {

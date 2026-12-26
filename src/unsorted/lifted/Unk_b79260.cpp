@@ -17,10 +17,16 @@ struct Unk_b79260_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_b79260_Self, field_170, 0x170);
 
+struct Unk_b79260_Key {
+    u64 field_0;
+    u64 field_8;
+};
+
 // 0x7100b79260
-u64 Unk_b79260(void* a0, u64 a1, u64) {
+u64 Unk_b79260(void* a0, Unk_b79260_Key a1) {
     Unk_b79260_Self* self = static_cast<Unk_b79260_Self*>(a0);
-    u64 v0 = (a1 & 0x400000000) == 0 ? a1 : a1 & 0xfffffff800000000 | 0xffff;
+    u64 v0 =
+        (a1.field_0 & 0x400000000) == 0 ? a1.field_0 : a1.field_0 & 0xfffffff800000000 | 0xffff;
     if (Unk_FindConstNode<Unk_b79260_S0, u64>(reinterpret_cast<const void*>(self->field_170), v0) ==
         nullptr) {
         return 0;

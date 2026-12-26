@@ -27,7 +27,8 @@ PKMN_SIZE_ASSERT(Unk_23a0ed0, 0x1d0);
 struct Unk_67bdb0;
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
 u32 Unk_67c120(u64 dst, u64 src, u32 size);
-u16 Unk_67d080(Unk_23a0ed0* messages, u32 id, void* string);
+struct Unk_239a418;
+u16 Unk_67d080(Unk_23a0ed0* messages, u32 id, Unk_239a418* string);
 // The path of a message file in a language (10: this game's own).
 Unk_23f4660_Name Unk_130b6b0(void* name, u32 language);
 
@@ -58,7 +59,7 @@ PKMN_OFFSET_ASSERT(Unk_1352380_Self, field_570, 0x570);
 inline u64 Unk_TextOf(const Unk_239a418_Ref2<Unk_23a0ed0>& messages,
                       u32 id,
                       const Unk_239a418_Ref2<Unk_23a0e68>& text) {
-    Unk_67d080(messages.m_ptr, id, text.m_ptr);
+    Unk_67d080(messages.m_ptr, id, reinterpret_cast<Unk_239a418*>(text.m_ptr));
     return Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr));
 }
 

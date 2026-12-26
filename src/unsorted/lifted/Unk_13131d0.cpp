@@ -83,7 +83,8 @@ PKMN_OFFSET_ASSERT(Unk_13149a0_Self, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_13149a0_Self, field_198, 0x198);
 PKMN_OFFSET_ASSERT(Unk_13149a0_Self, field_1a0, 0x1a0);
 struct Unk_23a0ed0;
-u16 Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+u16 Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 u8 Unk_136b580_getField105(const Unk_136b580*);
 u32 Unk_7c2af0(u8, bool);
@@ -96,7 +97,8 @@ extern void* Unk_24ba5d8;
 // 0x71013131d0
 void Unk_13131d0(void* a0, u32 a1, void* a2, u32 a3, u8 a4) {
     Unk_13131d0_Self* self = static_cast<Unk_13131d0_Self*>(a0);
-    u16 r0 = Unk_67d080(static_cast<Unk_23a0ed0*>(a2), a3, self->field_170);
+    u16 r0 = Unk_67d080(static_cast<Unk_23a0ed0*>(a2), a3,
+                        reinterpret_cast<Unk_239a418*>(self->field_170));
     if (self->field_198 <= a1) {
         return;
     }

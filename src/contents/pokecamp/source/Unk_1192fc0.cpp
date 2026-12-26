@@ -5,6 +5,7 @@
 // classes are known.
 #include <types.h>
 #include "unsorted/Unk_11631c0.h"
+struct Unk_1f2da68_Value;
 struct Unk_11967d0_Bound;
 struct Unk_1196800;
 struct Unk_1196820;
@@ -106,14 +107,14 @@ void Unk_11a0e20_set(Unk_11a0e20 const*, Unk_11a0e20*);
 void Unk_11a0040(unsigned long);
 void Unk_11a0050(void*);
 void Unk_11a0230(unsigned long);
-void Unk_11a0240(void*);
+Unk_1f2da68_Value Unk_11a0240(void*, const Unk_23c1b18_Context&);
 void Unk_11a0420(void*);
 void Unk_11a1bd0_call(Unk_11a1bd0_Bound*, unsigned long);
 void Unk_11a1bf0_update();
 void Unk_11a1c00_set(Unk_11a1c00 const*, Unk_11a1c00*);
 void Unk_11a1c20_set(Unk_11a1c20 const*, Unk_11a1c20*);
 void Unk_11a1170(void*);
-void Unk_11a1230(void*);
+Unk_1f2da68_Value Unk_11a1230(void*, const Unk_23c1b18_Context&);
 void Unk_11a1460(void*);
 void Unk_11a14d0(void*);
 void Unk_11a15f0(void*);
@@ -166,7 +167,8 @@ void Unk_11a6ef0(void*);
 void Unk_11a70f0(void*);
 void Unk_11a7150(void*);
 void Unk_11a7590(void*);
-void Unk_11a79f0(void*);
+class Unk_241b640;
+void Unk_11a79f0(Unk_241b640*);
 void Unk_11a7c30(unsigned long);
 void Unk_11a9800_call(Unk_11a9800_Bound*, unsigned long);
 void Unk_11a9820_update();

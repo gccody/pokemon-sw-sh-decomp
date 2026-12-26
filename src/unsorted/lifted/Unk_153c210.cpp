@@ -544,7 +544,7 @@ void Unk_1313580(void*, u32, void*);
 void Unk_1313e50(void*, u32, void*);
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern u8 Unk_1f36ba8 __attribute__((visibility("hidden")));
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
 void Unk_14ba7b0(void*, u64, u64, u32);
@@ -842,7 +842,7 @@ Unk_1541340_Return Unk_1541340(void* a0, u32 a1, u64 a2, u64 a3, u32 a4) {
                reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f36ba8) +
                                       static_cast<s32>(a1)),
                reinterpret_cast<Unk_239a418*>(p3));
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p4, p3);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p4, *reinterpret_cast<Unk_239a418*>(p3));
     Unk_Retain(result.field_0, p4);
     if (p2 != nullptr) {
         reinterpret_cast<Unk_1541340_Self_2b0_2e0_48*>(&p2->field_48)->vf3();

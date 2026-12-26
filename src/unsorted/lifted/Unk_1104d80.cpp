@@ -121,7 +121,7 @@ PKMN_OFFSET_ASSERT(Unk_1104d80_Self_278_60, field_48, 0x48);
 u32 Unk_130b1d0_get();
 void Unk_1307de0(void*, void*, u32, bool);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_130ad50_call(void*, const Unk_67bdb0*, u32, u32);
 void* Unk_685270(void*, void*);
 extern Unk_5cfad0_Literal Unk_24187d0 __attribute__((visibility("hidden")));
@@ -145,9 +145,10 @@ void Unk_1104d80(u64 a0) {
                        .m_ptr),
                reinterpret_cast<u64*>(&Unk_24187e8),
                static_cast<Unk_239a418*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_288),
-                     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298,
-                     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290);
+    Unk_1311c60_call(
+        static_cast<Unk_1311c60*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_288),
+        reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298,
+        *reinterpret_cast<Unk_239a418*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_290));
     Unk_130ad50_call(
         Unk_685270(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_258,
                    const_cast<char*>("T_save_00")),

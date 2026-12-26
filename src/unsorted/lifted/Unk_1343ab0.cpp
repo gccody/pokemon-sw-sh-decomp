@@ -128,7 +128,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 void Unk_1312f50(void*);
 void Unk_13149a0(void*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 void Unk_e83c60(u64, void*);
@@ -188,7 +188,7 @@ void Unk_1343ab0(void* a0) {
     if (p8 != nullptr) {
         p7->vf2();
     }
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p6), r1, p8);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p6), r1, *reinterpret_cast<Unk_239a418*>(p8));
     p7->vf3();
     Unk_e83ac0(self->field_100, "pane_T_message_00",
                Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), 0xa);

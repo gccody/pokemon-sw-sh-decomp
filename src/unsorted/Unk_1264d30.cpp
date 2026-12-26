@@ -201,7 +201,8 @@ Unk_1264d30_Localc0 Unk_125b840(void*);
 bool Unk_1179ed0_getField59(const Unk_1179ed0*);
 void Unk_1266a80(void*);
 void Unk_1265b20(void*, u32);
-bool Unk_1047180(void*, void*);
+struct Unk_eaa040_Return;
+bool Unk_1047180(void*, const Unk_eaa040_Return&);
 bool Unk_12637d0_getField8c(const Unk_12637d0*);
 namespace nn {
 namespace os {
@@ -266,7 +267,12 @@ bool Unk_1264d30(void* a0) {
                     if (r1) {
                         r0->Unk_1263790();
                         Unk_1266a80(self->field_88);
-                        Unk_1265b20(self, Unk_1047180(self->field_b8, self->field_78) ? 3 : 0);
+                        Unk_1265b20(
+                            self,
+                            Unk_1047180(self->field_b8,
+                                        *reinterpret_cast<const Unk_eaa040_Return*>(self->field_78))
+                                ? 3
+                                : 0);
                         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x80) = 4;
                         return false;
                     }

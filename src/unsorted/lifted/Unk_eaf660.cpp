@@ -984,8 +984,9 @@ u8 Unk_136b580_getField105(const Unk_136b580*);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
-bool Unk_1047180(void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
+struct Unk_eaa040_Return;
+bool Unk_1047180(void*, const Unk_eaa040_Return&);
 bool Unk_1308340(void*);
 struct Unk_14ba820_Icon;
 void Unk_14bacd0(Unk_14ba820_Icon*);
@@ -1706,7 +1707,7 @@ void Unk_ec1810(void* a0, u32 a1, u64 a2, u32 a3, void* a4) {
     Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(p2), reinterpret_cast<const u16*>(p4_->field_2));
     Unk_1314a80(p3, a3, *reinterpret_cast<Unk_239a418*>(p2), v0, p4_->field_0);
     Unk_67d450(static_cast<Unk_239a418*>(self->field_2c8), &l0, reinterpret_cast<Unk_239a418*>(p2));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p3), p0, p2);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p3), p0, *reinterpret_cast<Unk_239a418*>(p2));
 }
 
 // 0x7100ec1c40
@@ -1721,7 +1722,7 @@ bool Unk_ec1c40(void* a0, void* a1) {
     if (v0 == v1 && p1_->field_28 == self->field_2e0) {
         return false;
     }
-    if (Unk_1047180(self->field_2d0, &p1_->field_20)) {
+    if (Unk_1047180(self->field_2d0, *reinterpret_cast<const Unk_eaa040_Return*>(&p1_->field_20))) {
         return false;
     }
     u64 v2 = self->field_a0;

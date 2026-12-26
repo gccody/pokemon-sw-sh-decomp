@@ -328,7 +328,7 @@ struct Unk_2447268 : Unk_2447268_0, Unk_2447268_48, Unk_2447268_50 {
 };
 Unk_239a418_Ref<Unk_150d550_Locala8__0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_eb7e40(Unk_23f6218_Mode*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 namespace nn {
@@ -404,7 +404,7 @@ void Unk_150d550(void* a0, u64 a1) {
         p14->vf2();
     }
     reinterpret_cast<Unk_150d550_Self_90_2b0_48*>(&p12->field_48)->vf3();
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p9), p11, p13);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p9), p11, *reinterpret_cast<Unk_239a418*>(p13));
     p14->vf3();
     if (p11 != nullptr) {
         reinterpret_cast<Unk_150d550_Local68_0_48*>(&p11->field_48)->vf3();

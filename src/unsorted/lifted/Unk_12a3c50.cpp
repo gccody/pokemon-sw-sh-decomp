@@ -103,7 +103,7 @@ void Unk_eaed70(void*);
 void Unk_eadb00(void*);
 extern const u64 Unk_1f2ffe0[] __attribute__((visibility("hidden")));
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x71012a3c50
 void Unk_12a3c50() {
@@ -143,7 +143,8 @@ void Unk_12a4350(void* a0, void* a1, void* a2, u32 a3) {
     void* p1 = self->field_60;
     Unk_67d450(static_cast<Unk_239a418*>(p0), static_cast<u64*>(a2),
                static_cast<Unk_239a418*>(self->field_68));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_a0), p1, self->field_68);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_a0), p1,
+                     *reinterpret_cast<Unk_239a418*>(self->field_68));
     u32 v0;
     if (a3 != 1) {
         if (a3 == 2) {
@@ -168,5 +169,6 @@ void Unk_12a43e0(void* a0, void* a1, void* a2) {
     Unk_12a43e0_Self* self = static_cast<Unk_12a43e0_Self*>(a0);
     Unk_67d450(static_cast<Unk_239a418*>(self->field_98), static_cast<u64*>(a2),
                static_cast<Unk_239a418*>(self->field_68));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_a0), a1, self->field_68);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_a0), a1,
+                     *reinterpret_cast<Unk_239a418*>(self->field_68));
 }

@@ -79,7 +79,7 @@ struct Unk_23c95b0 {
     }
 };
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 
 // 0x7100af4b20
@@ -119,7 +119,7 @@ void Unk_af4b20(void* a0) {
     if (p9 != nullptr) {
         reinterpret_cast<Unk_af4b20_Self_5f8_2e8_48*>(&p9->field_48)->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p6, p9);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p6, *reinterpret_cast<Unk_239a418*>(p9));
     reinterpret_cast<Unk_af4b20_Self_5f8_2e8_48*>(&p9->field_48)->vf3();
     if (p6 != nullptr) {
         reinterpret_cast<Unk_af4b20_Self_5f8_2f0_48*>(&p6->field_48)->vf3();

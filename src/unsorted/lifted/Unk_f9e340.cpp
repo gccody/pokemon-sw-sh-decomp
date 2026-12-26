@@ -51,7 +51,11 @@ struct Unk_f9e340_Local28_0 {
 PKMN_OFFSET_ASSERT(Unk_f9e340_Local28_0, field_48, 0x48);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-void Unk_f9d0b0(void*, void*, u64);
+struct Unk_f9d0b0_Kind {
+    u8 field_0;
+    u8 field_1;
+};
+void Unk_f9d0b0(void*, void*, Unk_f9d0b0_Kind);
 
 // 0x7100f9e340
 void Unk_f9e340(void* a0) {
@@ -72,7 +76,7 @@ void Unk_f9e340(void* a0) {
             if (p2 != nullptr) {
                 reinterpret_cast<Unk_f9e340_Self_48_48*>(&p2->field_48)->vf2();
             }
-            Unk_f9d0b0(p1, &l1, 0);
+            Unk_f9d0b0(p1, &l1, Unk_f9d0b0_Kind{0, 0});
             Unk_f9e340_Self_48* p3 = l1;
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_f9e340_Self_48_48*>(&p3->field_48)->vf3();

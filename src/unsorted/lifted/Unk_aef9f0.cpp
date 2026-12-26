@@ -194,7 +194,7 @@ PKMN_OFFSET_ASSERT(Unk_afaa60_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_afaa60_Self, field_8, 0x8);
 void Unk_14d9fe0_call(const Unk_14d9fe0*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 
 // 0x7100aef9f0
@@ -245,7 +245,7 @@ void Unk_af4c90(void* a0, u32 a1) {
     if (p8 != nullptr) {
         reinterpret_cast<Unk_af4c90_Self_5f8_2e8_48*>(&p8->field_48)->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p5, p8);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), p5, *reinterpret_cast<Unk_239a418*>(p8));
     reinterpret_cast<Unk_af4c90_Self_5f8_2e8_48*>(&p8->field_48)->vf3();
     if (p5 != nullptr) {
         reinterpret_cast<Unk_af4c90_Self_5f8_2f0_48*>(&p5->field_48)->vf3();

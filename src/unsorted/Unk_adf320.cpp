@@ -7,7 +7,8 @@
 #include "unsorted/Unk_adf320.h"
 
 struct Unk_1311c60;
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 
 // A reference to the message Unk_1311c60_call takes. It's let go of without a
@@ -36,7 +37,8 @@ void Unk_adf320(Unk_23ca2e0* self, u32 value, u8 kind) {
     Unk_239a418_Ref<Unk_239a418> text = Unk_adf320_GetOwner(self)->field_2e0;
     Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
     Unk_adf320_Message message(Unk_adf320_GetOwner(self)->field_2e8.m_ptr);
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(text.Get()), object.Get(), message.m_ptr);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(text.Get()), object.Get(),
+                     *reinterpret_cast<Unk_239a418*>(message.m_ptr));
 }
 
 // 0x7100adf4a0

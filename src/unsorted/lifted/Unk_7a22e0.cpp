@@ -202,7 +202,7 @@ bool Unk_14d6820_check(const Unk_14d6820*);
 bool Unk_14b9450(void*);
 bool Unk_14d5250_check(const Unk_14d5250*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x71007a22e0
 void Unk_7a22e0(void* a0) {
@@ -334,7 +334,7 @@ void Unk_7a7ac0(void* a0, u64 a1, bool a2) {
     Unk_67d450(static_cast<Unk_239a418*>(self->field_118), &l1,
                static_cast<Unk_239a418*>(self->field_108));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_100->field_5d8), self->field_110,
-                     self->field_108);
+                     *reinterpret_cast<Unk_239a418*>(self->field_108));
     l0.field_0 = self->field_110;
     self->field_100->Unk_eb8930(*reinterpret_cast<Unk_eb8930_Params*>(&l0));
 }

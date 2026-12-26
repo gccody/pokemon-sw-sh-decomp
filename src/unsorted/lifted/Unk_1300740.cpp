@@ -257,7 +257,8 @@ void* Unk_130e1b0(u64, u32, u32);
 u32 Unk_130e1d0(u32);
 void Unk_17b7520(void*, void*);
 extern u64 Unk_24ba5c8;
-void Unk_130b320(void*, void*, f32, void*);
+class Unk_130b320_Font;
+s32 Unk_130b320(const u16*, Unk_130b320_Font*, f32, u32*);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_177dd60(void*);
@@ -569,7 +570,9 @@ void Unk_130b590(void* a0, Unk_14b2b20_Part* a1, u32) {
                 Unk_17ac790(a1, "no_short");
             }
             Unk_17b7510_Result* r4 = Unk_17b7510_get(reinterpret_cast<const Unk_17b7510*>(a1));
-            Unk_130b320(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0)), r4, v0, nullptr);
+            Unk_130b320(
+                static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0))),
+                reinterpret_cast<Unk_130b320_Font*>(r4), v0, nullptr);
             return;
         }
         p0 = r3;
@@ -582,7 +585,8 @@ void Unk_130b590(void* a0, Unk_14b2b20_Part* a1, u32) {
         Unk_17ac790(a1, "no_short");
     }
     Unk_17b7510_Result* r5 = Unk_17b7510_get(reinterpret_cast<const Unk_17b7510*>(a1));
-    Unk_130b320(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0)), r5, v0, nullptr);
+    Unk_130b320(static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0))),
+                reinterpret_cast<Unk_130b320_Font*>(r5), v0, nullptr);
 }
 
 // 0x710130c6c0
