@@ -1,40 +1,12 @@
 // Scope: common
 // The constructor of the camera that follows (src/unsorted/Unk_23e4008.h) and
 // its constants. Placeholder names.
-#include <cstring>
-
 #include "gflib3/Unk_2399928.h"
 #include "nn/util.h"
 #include "unsorted/Unk_23e4008.h"
 #include "unsorted/Unk_24ba5a8_Scene.h"
 #include "unsorted/Unk_b0f170_Tags.h"
-
-namespace nn {
-namespace ldn {
-
-struct Ipv4Address {
-    u8 raw[4];
-};
-struct MacAddress {
-    explicit MacAddress(const u8 (&address)[6]) { memcpy(raw, address, sizeof(raw)); }
-
-    u8 raw[6];
-    u8 _6[2];
-};
-
-Ipv4Address MakeIpv4Address(u8 a, u8 b, u8 c, u8 d);
-
-}  // namespace ldn
-}  // namespace nn
-
-// The local network's header has these, for every file that includes it.
-const nn::ldn::Ipv4Address Unk_LoopbackAddress = nn::ldn::MakeIpv4Address(127, 0, 0, 1);
-const nn::ldn::Ipv4Address Unk_BroadcastAddress = nn::ldn::MakeIpv4Address(255, 255, 255, 255);
-const nn::ldn::Ipv4Address Unk_ZeroAddress = nn::ldn::MakeIpv4Address(0, 0, 0, 0);
-const u8 Unk_ZeroMac[6] = {};
-const u8 Unk_BroadcastMac[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-const nn::ldn::MacAddress Unk_ZeroMacAddress(Unk_ZeroMac);
-const nn::ldn::MacAddress Unk_BroadcastMacAddress(Unk_BroadcastMac);
+#include "unsorted/Unk_ldn_Constants.h"
 
 void Unk_c88f00(void*);
 void Unk_ce8e50(void*);

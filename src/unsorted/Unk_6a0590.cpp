@@ -4,9 +4,12 @@
 // Placeholder names.
 #include <types.h>
 
+#include <memory>
 #include <new>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflnet3/src/p2p/Unk_Constants.h"
+#include "nn/os.h"
 #include "unsorted/Unk_2771620.h"
 
 struct Unk_7c20_Interface;
@@ -17,8 +20,10 @@ void Unk_5cf9c0(Unk_7c20_Interface* object);  // registers a singleton
 class Unk_23a2590 : public Unk_236d378 {
 public:
     u32 _44;
-    u8 field_48[8];
+    u8 field_48[0x48];
+    u64 field_90;
 };
+PKMN_OFFSET_ASSERT(Unk_23a2590, field_90, 0x90);
 class Unk_23a25e0 : public Unk_236d378 {
 public:
     u32 _44;
@@ -133,30 +138,36 @@ static inline void Unk_6a0590_Make(Unk_6a0590_Owned<T>& singleton,
 // What the library reports to, and how it's freed.
 struct Unk_2778c50_Listener {
     virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual u16 vf4();
+    virtual void vf5(u32, u64);
 };
 struct Unk_6a0590_Deleter {
+    void operator()(Unk_2778c50_Listener* object) const {
+        object->vf0();
+        allocator->vf3(reinterpret_cast<u64>(object), size, alignment);
+    }
+
     Unk_239a418_Allocator* allocator;
     u64 size;
     u64 alignment;
 };
-struct Unk_6a0590_ListenerPtr {
-    Unk_2778c50_Listener* m_ptr;
-    Unk_6a0590_Deleter deleter;
+using Unk_6a0590_ListenerPtr = std::unique_ptr<Unk_2778c50_Listener, Unk_6a0590_Deleter>;
+struct Unk_6a0590_Setting {
+    u64 field_0[3];
 };
 struct Unk_6a0590_Settings {
-    u64 field_0[6];
+    Unk_6a0590_Setting field_0;
+    Unk_6a0590_Setting field_18;
 };
-struct Unk_2778c50_Data {
-    void* field_0;  // the allocator: null when the library isn't set up
-    u8 _8[0x20];
-    Unk_2778c50_Listener* field_28;
-    u8 _30[0x18];
-    Unk_6a0590_Settings field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_2778c50_Data, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_2778c50_Data, field_48, 0x48);
-extern Unk_2778c50_Data Unk_2778c50 __attribute__((visibility("hidden")));
-extern Unk_6a0590_Deleter Unk_2778c80 __attribute__((visibility("hidden")));
+
+// 0x71006a18e0: the function that sets these (and the local network's constants).
+static Unk_239a418_Allocator* Unk_2778c50;  // null when the library isn't set up
+static nn::os::Mutex Unk_2778c58(false);
+static Unk_6a0590_ListenerPtr Unk_2778c78;
+static Unk_6a0590_Settings Unk_2778c98;
 
 struct Unk_6a2a20;
 struct Unk_6a1d40;
@@ -168,7 +179,7 @@ void Unk_6cdc10(void* allocator);
 void Unk_6a0590(Unk_239a418_Allocator* allocator,
                 const Unk_6a0590_Settings* settings,
                 Unk_6a0590_ListenerPtr* listener) {
-    if (Unk_2778c50.field_0 != nullptr)
+    if (Unk_2778c50 != nullptr)
         return;
     Unk_6a0590_Make(Unk_2778be8, allocator);
     Unk_6a2a20_setField50(reinterpret_cast<Unk_6a2a20*>(Unk_2778be8.m_ptr),
@@ -183,16 +194,126 @@ void Unk_6a0590(Unk_239a418_Allocator* allocator,
     Unk_6a1d40_call(reinterpret_cast<Unk_6a1d40*>(Unk_2778c18.m_ptr),
                     reinterpret_cast<u64>(allocator));
     Unk_6cdc10(allocator);
-    Unk_2778c50.field_0 = allocator;
-    Unk_2778c50.field_48 = *settings;
-    Unk_2778c50_Listener* object = listener->m_ptr;
-    listener->m_ptr = nullptr;
-    Unk_2778c50_Listener* old = Unk_2778c50.field_28;
-    Unk_2778c50.field_28 = object;
-    if (old != nullptr) {
-        old->vf0();
-        Unk_2778c80.allocator->vf3(reinterpret_cast<u64>(old), Unk_2778c80.size,
-                                   Unk_2778c80.alignment);
+    Unk_2778c50 = allocator;
+    Unk_2778c98 = *settings;
+    Unk_2778c78 = std::move(*listener);
+}
+
+struct Unk_6a2a30;
+void Unk_6ae4c0(void*);
+void Unk_6a2a30_clearField50(Unk_6a2a30*);
+void Unk_6a1bd0(void*);
+void Unk_6cde20();
+
+// 0x71006a09d0
+void Unk_6a09d0() {
+    if (Unk_2778c50 == nullptr)
+        return;
+    Unk_6ae4c0(Unk_24ba170.m_ptr);
+    Unk_24ba160.m_ptr->field_50 = nullptr;
+    Unk_2778bf8.m_ptr->field_80 = nullptr;
+    Unk_6a2a30_clearField50(reinterpret_cast<Unk_6a2a30*>(Unk_2778be8.m_ptr));
+    Unk_6a1bd0(Unk_2778c18.m_ptr);
+    Unk_6cde20();
+    Unk_2778c50 = nullptr;
+    Unk_2778c98 = {};
+    Unk_2778c78.reset();
+}
+
+f64 Unk_6ac220(void*);
+void Unk_6ae720(void*, f64);
+struct Unk_6ae870;
+bool Unk_6ae870_call(const Unk_6ae870*);
+bool Unk_6bedb0(void*);
+void Unk_6a4f60(void*, u32, bool);
+void Unk_6cdef0(u64);
+struct Unk_6a1d70_Self;
+u64 Unk_6a1d70(Unk_6a1d70_Self*);
+extern bool Unk_23a24e8 __attribute__((visibility("hidden")));
+extern u8 Unk_23a24ec __attribute__((visibility("hidden")));
+
+// 0x71006a0ab0
+void Unk_6a0ab0() {
+    Unk_2778c58.Lock();
+    if (Unk_23a24e8) {
+        if (void* clock = Unk_24ba160.m_ptr) {
+            f64 now = Unk_6ac220(clock);
+            if (void* sender = Unk_24ba170.m_ptr) {
+                Unk_6ae720(sender, now);
+                void* peers = Unk_2778c08.m_ptr;
+                if (peers != nullptr && Unk_6ae870_call(static_cast<const Unk_6ae870*>(sender)))
+                    Unk_6bedb0(peers);
+            }
+        }
     }
-    Unk_2778c80 = listener->deleter;
+    Unk_2778c58.Unlock();
+    if (void* object = Unk_2778bf8.m_ptr)
+        Unk_6a4f60(object, 0x1e, false);
+    if (void* object = Unk_2778c18.m_ptr)
+        Unk_6cdef0(Unk_6a1d70(static_cast<Unk_6a1d70_Self*>(object)));
+}
+
+bool Unk_6a2c90(void*);
+void Unk_6a3260(void*, u32);
+void Unk_6a2a40(void*, void*);
+void Unk_6a3c90(void*, u32);
+void Unk_6ac3f0(void*, u8);
+void Unk_6ad930(void*, u64, void*, u32);
+
+// 0x71006a0b80
+bool Unk_6a0b80(u8 mode, void* a1) {
+    if (Unk_23a24ec != 4)
+        return false;
+    Unk_23a24ec = mode;
+    void* p0 = Unk_2778be8.m_ptr;
+    if (mode == 0) {
+        Unk_6a3260(p0, false);
+        Unk_6a2a40(p0, &Unk_2778c98.field_18);
+    } else {
+        if (!Unk_6a2c90(p0))
+            return false;
+        if (mode == 3) {
+            Unk_6a3260(p0, true);
+            Unk_6a2a40(p0, &Unk_2778c98.field_18);
+        } else {
+            Unk_6a3260(p0, false);
+            Unk_6a2a40(p0, &Unk_2778c98.field_18);
+            if (mode == 1)
+                return true;
+            if (mode == 2)
+                Unk_6a3c90(Unk_2778bf8.m_ptr, 2);
+        }
+    }
+    Unk_6ac3f0(Unk_24ba160.m_ptr, mode);
+    Unk_6ad930(Unk_24ba170.m_ptr, reinterpret_cast<u64>(&Unk_2778c98), a1, 0);
+    return true;
+}
+
+// 0x71006a0d50
+void Unk_6a0d50(bool a0) {
+    Unk_2778c58.Lock();
+    Unk_23a24e8 = a0;
+    Unk_2778c58.Unlock();
+}
+
+// 0x71006a0d90
+u64 Unk_6a0d90() {
+    return reinterpret_cast<u64>(&Unk_2778c98);
+}
+
+// 0x71006a0e50
+void Unk_6a0e50(u64 a0) {
+    Unk_2778be8.m_ptr->field_90 = a0;
+}
+
+// 0x71006a0e70
+u16 Unk_6a0e70() {
+    Unk_2778c50_Listener* listener = Unk_2778c78.get();
+    return listener != nullptr ? listener->vf4() : 0;
+}
+
+// 0x71006a0e90
+void Unk_6a0e90(u32 a0, u64 a1) {
+    if (Unk_2778c50_Listener* listener = Unk_2778c78.get())
+        listener->vf5(a0, a1);
 }
