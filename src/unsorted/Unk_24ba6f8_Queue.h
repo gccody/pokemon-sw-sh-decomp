@@ -16,7 +16,7 @@ public:
     explicit Unk_23a7be8(Unk_239a418_Allocator* allocator);
     ~Unk_23a7be8() override;
 
-    virtual void vf5();
+    virtual void vf5(Unk_239a4c0* member);  // adds a member
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
