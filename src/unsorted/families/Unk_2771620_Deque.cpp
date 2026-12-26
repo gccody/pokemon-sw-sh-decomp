@@ -10,6 +10,7 @@
 #include <deque>
 
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_5f5d20.h"
 
 template <class T>
 using Unk_2771620_Deque = std::deque<T, Unk_2771620_Allocator<T>>;
@@ -19,9 +20,6 @@ struct Unk_1230ca0 {
 };
 struct Unk_12181e0 {
     u64 _0[12];
-};
-struct Unk_5f5d20 {
-    u64 _0[9];
 };
 
 // 0x7101230ca0 (and 0x71012335e0, 0x7101233ac0, 0x7101233cc0, 0x7101233ec0, 0x71012340d0)
