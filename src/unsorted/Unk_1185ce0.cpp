@@ -2,7 +2,7 @@
 #include <string.h>
 #include <types.h>
 #include <new>
-struct Unk_1185f80_T;
+struct Unk_118aa30_T;
 struct Unk_1185dc0;
 template <typename>
 struct Unk_2771620_Allocator;
@@ -66,7 +66,7 @@ PKMN_OFFSET_ASSERT(Unk_1185ce0_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_1185ce0_Self, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(Unk_1185ce0_Self, field_d0, 0xd0);
 template <>
-struct std::__1::vector<Unk_1185f80_T, Unk_2771620_Allocator<Unk_1185f80_T>> {
+struct std::__1::vector<Unk_118aa30_T, Unk_2771620_Allocator<Unk_118aa30_T>> {
     void reserve(u64);
 };
 template <>
@@ -139,8 +139,8 @@ void Unk_1185ce0(void* a0, u64 a1) {
     self->field_80 = 0;
     self->field_88 = a1;
     memset(self->field_90, 0, 0xc);
-    std::__1::vector<Unk_1185f80_T, Unk_2771620_Allocator<Unk_1185f80_T>>* p1 =
-        reinterpret_cast<std::__1::vector<Unk_1185f80_T, Unk_2771620_Allocator<Unk_1185f80_T>>*>(
+    std::__1::vector<Unk_118aa30_T, Unk_2771620_Allocator<Unk_118aa30_T>>* p1 =
+        reinterpret_cast<std::__1::vector<Unk_118aa30_T, Unk_2771620_Allocator<Unk_118aa30_T>>*>(
             &self->field_a0);
     self->field_a0 = 0;
     self->field_a8 = 0;
