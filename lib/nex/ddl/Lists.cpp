@@ -352,6 +352,23 @@ inline void Read(nn::nex::ByteStream* s, nn::nex::qVector<Unk_244cb18>& v) {
     Unk_158b530(s, &v);
 }
 
+void Unk_162d000_read(nn::nex::ByteStream* s, nn::nex::String& v);
+namespace nn {
+namespace nex {
+// Its elements' namespace: where ReadList finds it.
+inline void Read(ByteStream* s, String& v) {
+    Unk_162d000_read(s, v);
+}
+}  // namespace nex
+}  // namespace nn
+
+// 0x71015a7030
+// 0x71015ad6f0: reserve
+// 0x71015ad870: push_back's slow path
+void Unk_15a7030(void* a0, void* a1) {
+    ReadList<nn::nex::String>(a0, a1);
+}
+
 // 0x7101593a50: a list of lists. (Its loop is ReadList's, but it breaks where
 // that returns.)
 void Unk_1593a50(void* a0, void* a1) {
@@ -382,6 +399,9 @@ void Unk_1593a50(void* a0, void* a1) {
 void Unk_1596390(void* a0, void* a1) {
     ReadList<Unk_23a2720>(a0, a1);
 }
+
+// 0x71015a6b50
+template void std::vector<nn::nex::String, nn::nex::MemAllocator<nn::nex::String>>::assign(size_t, const nn::nex::String&);
 
 // 0x7101594420
 template void std::vector<Unk_244c878, nn::nex::MemAllocator<Unk_244c878>>::reserve(size_t);

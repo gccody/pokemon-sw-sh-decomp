@@ -54,6 +54,19 @@ struct Unk_6b8610_Words6 {
     u64 field_28;
 };
 
+// A number and two pairs of 16 bytes (src/unsorted/lifted/Unk_14ea9a0.cpp's
+// Unk_14f6740 fills one).
+struct alignas(16) Unk_14f6980_Pair {
+    u64 field_0;
+    u64 field_8;
+};
+
+struct Unk_14f6980_Element {
+    u32 field_0;
+    Unk_14f6980_Pair field_10;
+    Unk_14f6980_Pair field_20;
+};
+
 struct Unk_6b8610_Words5 {
     u64 field_0;
     u64 field_8;
@@ -272,4 +285,10 @@ Unk_6b8610_Iter<Unk_6b8610_Halves2> Unk_152fb70(void* a0, void* a1, u64 a2, void
     return static_cast<Unk_6b8610_Table<Unk_6b8610_Halves2>*>(a0)->Insert(
         *static_cast<Unk_6b8610_Iter<Unk_6b8610_Halves2>*>(a1), a2,
         *static_cast<Unk_6b8610_Halves2*>(a3));
+}
+
+// 0x71014f6980
+void Unk_14f6980(void* a0, void* a1) {
+    static_cast<Unk_6b8610_Table<Unk_14f6980_Element>*>(a0)->PushBack(
+        *static_cast<Unk_14f6980_Element*>(a1));
 }
