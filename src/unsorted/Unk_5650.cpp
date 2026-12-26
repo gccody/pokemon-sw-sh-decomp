@@ -214,7 +214,7 @@ extern u64 Unk_236d008;
 extern u64 Unk_24ba0d8;
 
 void Unk_5e98e0(Unk_239a7d0* self, const Unk_5e8ef0_Desc* desc);
-void Unk_5e3e80(Unk_239a528* self, u32 size);
+void Unk_5e3e80(Unk_239a528* self, size_t size);
 
 // What 0x7100005d50 gives Unk_24ba130's object. Placeholder fields.
 struct Unk_681320_Arg {

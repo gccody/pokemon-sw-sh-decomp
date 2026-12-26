@@ -29,6 +29,10 @@ template <class T>
 class Unk_6925c0_Ref {
 public:
     Unk_6925c0_Ref() : m_ptr(nullptr) {}
+    Unk_6925c0_Ref(const Unk_6925c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr)
+            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+    }
     Unk_6925c0_Ref(Unk_6925c0_Ref&& other) : m_ptr(other.Release()) {}
     ~Unk_6925c0_Ref() {
         if (m_ptr) {

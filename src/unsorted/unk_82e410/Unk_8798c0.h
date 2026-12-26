@@ -13,7 +13,7 @@ void Unk_877630(void* self, u8 pokeId, u8 otherId);
 
 // What the handlers of 0x710087a0a0-0x710087a8c4 call.
 u16 Unk_7ef200(const Unk_7ee6b0* self);
-u32 Unk_7f05d0(void* object);
+u16 Unk_7f05d0(void* object);
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);
 // Named (u32, u32); 0x710087a310 passes it u8s without extending them.
 u64 Unk_7f7940(u8 pokeId, u8 turns);

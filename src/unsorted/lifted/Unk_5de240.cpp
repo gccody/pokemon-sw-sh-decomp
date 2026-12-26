@@ -335,7 +335,7 @@ void Unk_5d42f0();
 extern Unk_27736e0_Data_0* Unk_27736e0;
 void Unk_5cf9c0(Unk_7c20_Interface*);
 extern Unk_24ba500_Data_0* Unk_24ba500;
-void Unk_5e3e80(Unk_239a528*, u32);
+void Unk_5e3e80(Unk_239a528*, size_t);
 namespace nn {
 namespace os {
 s32 GetHostArgc();
