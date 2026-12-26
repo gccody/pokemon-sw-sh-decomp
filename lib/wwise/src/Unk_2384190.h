@@ -1,7 +1,7 @@
 #pragma once
 // The two filters with their memory that the class with the vtable
 // 0x7102384248 has at 0x10. Written from the executable. Placeholder names.
-#include <types.h>
+#include "Unk_24df148.h"
 
 // A filter: 0xb0 bytes with its memory at the end.
 struct Unk_2384190_Filter {
@@ -12,10 +12,11 @@ struct Unk_2384190_Filter {
 PKMN_SIZE_ASSERT(Unk_2384190_Filter, 0xb0);
 
 struct Unk_2384190_State {
-    void* field_0;
-    u16 field_8;  // samples
-    bool field_a;
-    bool field_b;
+    f32 field_0;  // from
+    f32 field_4;  // to
+    u16 field_8;  // samples since it was set
+    u8 field_a;
+    bool field_b;  // it has changed
     bool field_c;  // its memory is empty
     bool field_d;
     bool field_e;
@@ -38,7 +39,7 @@ PKMN_SIZE_ASSERT(Unk_2384190, 0x190);
 
 // The same with how many channels there are.
 struct Unk_3cd330_T : Unk_2384190 {
-    u32 field_190;
+    Unk_24df148_Config field_190;
 };
 PKMN_OFFSET_ASSERT(Unk_3cd330_T, field_190, 0x190);
 
@@ -48,4 +49,5 @@ struct Unk_3cd530_Arg {
 };
 
 void Unk_3cd4d0(Unk_2384190* self);
+u32 Unk_3cd330(Unk_3cd330_T* self, Unk_24df148_Config channels);
 void Unk_3cd530(Unk_2384190* self, Unk_3cd530_Arg* arg);

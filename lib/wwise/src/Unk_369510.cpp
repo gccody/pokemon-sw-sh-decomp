@@ -118,7 +118,8 @@ static inline void Unk_3697a0_Init(Unk_369950_T* self, Unk_3d08c0_Self* a1, Unk_
     self->field_68.field_48.field_8 = 0;
     self->field_68.field_48.field_c = 0;
     self->field_68.field_58 = nullptr;
-    self->field_d0 = 0;
+    self->field_d0 = 0.0f;
+    self->field_d4 = 0.0f;
     self->field_e0 = Unk_2384248 + 2;
     self->field_e8 = 0;
     Unk_3cd230(self->field_f0);

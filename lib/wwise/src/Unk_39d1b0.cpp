@@ -43,7 +43,7 @@ inline bool Unk_2382c48::Start(Unk_39d1b0_Ramp& ramp, f32 from, f32 to, bool uns
 }
 
 inline void Unk_2382c48::Change(Unk_39d1b0_Ramp& ramp, f32 to, bool unset) {
-    Unk_3be290(Unk_24bbbe8, field_10, 0x10000000, ramp.field_0, ramp.field_4, 0, to);
+    Unk_3be290(Unk_24bbbe8, field_10, 0x10000000, to, ramp.field_0, ramp.field_4, 0);
     field_50 = unset;
 }
 

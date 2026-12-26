@@ -195,14 +195,15 @@ struct Unk_24df148_Bus {
     Unk_24df148_Fx* field_328;
     Unk_KeyArray<u32, Unk_24df148_Value> field_330;
     u16 field_340;  // no effect is used when it is set
-    u8 _342[2];
+    u16 field_342;  // what it was the time before
     u8 field_344_0 : 1;
     u8 field_344_1 : 1;
     u8 _345[3];
     u32 field_348;
     u32 field_34c;
-    u8 _350[4];
+    s32 field_350;
     u8 field_354_0 : 1;
+    u8 field_354_1 : 1;
     u8 _355[0xb];
     f32 field_360;  // decibels: the lowest it goes
     u8 _364[4];

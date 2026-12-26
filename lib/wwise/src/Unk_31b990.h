@@ -38,7 +38,8 @@ PKMN_OFFSET_ASSERT(Unk_31b990_Ctx, field_4c, 0x4c);
 
 struct Unk_31b990_T {
     void* field_0;  // vptr
-    u8 _8[0x10];
+    u8 _8[8];
+    void* field_10;
     void* field_18;  // vptr
     u8 _20[8];
     void* field_28;  // vptr

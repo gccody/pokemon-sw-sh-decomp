@@ -55,12 +55,6 @@ u32 Unk_3ddc20(Unk_3dd7b0_T* self) {
 // 0x71003ddc60: asks for `*count` samples that nobody reads
 u32 Unk_3ddc60(Unk_3dd7b0_T* self, u32* count) {
     Unk_3dd7b0_Buffer buffer;
-    buffer.field_0 = nullptr;
-    buffer.field_8 = 0;
-    buffer.field_c = 0x2b;
-    buffer.field_12 = 0;
-    buffer.field_14 = 0;
-    buffer.field_18 = 0;
     buffer.field_10 = *count;
     self->vf12(&buffer);
     if (buffer.field_0 != nullptr) {

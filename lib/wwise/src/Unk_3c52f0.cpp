@@ -2,13 +2,8 @@
 // What starts and stops the lower engine (globals at 0x71024df148-0x71024df180:
 // two arrays and a list). Written from the executable. Placeholder names.
 #include "Unk_24df148.h"
+#include "Unk_368a60.h"
 #include "block_pool.h"
-
-// An item of the list at 0x71024df158: its next one is at 0x68.
-struct Unk_3c54c0_T {
-    u8 _0[0x68];
-    Unk_3c54c0_T* next;
-};
 
 struct Unk_24bbc30_T {
     u8 _0[0x58];
@@ -18,7 +13,7 @@ struct Unk_24bbc30_T {
 struct Unk_24df328_T;
 
 extern Unk_Array<Unk_24df148_Bus*, Unk_Pool2381488> Unk_24df148;
-extern Unk_ListPolicy<Unk_3c54c0_T, Unk_ListCount, Unk_ListLast> Unk_24df158;
+extern Unk_ListPolicy<Unk_368a60_T, Unk_ListCount, Unk_ListLast> Unk_24df158;
 extern Unk_Array<void*, Unk_Pool2381488> Unk_24df170;
 extern Unk_24df328_T* Unk_24df328;
 extern Unk_24bbc30_T Unk_24bbc30;
@@ -33,8 +28,6 @@ u32 Unk_368900();
 // 0x7100368990 has a parameter in its name and reads none: what is in x0
 // when it is called here is what the call before it left there.
 void Unk_368990(void* arg);
-struct Unk_368a60_T;  // Unk_368a60.h: the items of the list
-void Unk_368a60(Unk_368a60_T* item, u32 arg1);
 void* Unk_368ff0();
 u32 Unk_37bef0();
 void Unk_37c450();
@@ -78,9 +71,9 @@ void Unk_3c5360() {
 void Unk_3c54c0() {
     auto it = Unk_24df158.BeginEx();
     while (it != Unk_24df158.End()) {
-        Unk_3c54c0_T* item = *it;
+        Unk_368a60_T* item = *it;
         it = Unk_24df158.Erase(it);
-        Unk_368a60(reinterpret_cast<Unk_368a60_T*>(item), 0);
+        Unk_368a60(item, 0);
     }
     Unk_3c5550();
     Unk_368870();

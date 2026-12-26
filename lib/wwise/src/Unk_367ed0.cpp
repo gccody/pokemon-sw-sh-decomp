@@ -1,6 +1,8 @@
 // Scope: common
 // Pooled lists of the range 0x710035ead0-0x71003b6ee0: the Term of three of
 // them. Placeholder names.
+#include "Unk_2380d10.h"
+#include "Unk_2384980.h"
 #include "Unk_368a60.h"
 #include "Unk_KeyArray.h"
 #include "list2.h"
@@ -174,6 +176,7 @@ struct Unk_368870_List {
     struct IteratorEx {
         Unk_368a60_T* item;
         Unk_368a60_T* prev;
+        void operator++() { prev = item; item = item->field_68; }
     };
 
     Unk_368a60_T* field_0;  // last
@@ -270,20 +273,34 @@ struct Unk_3da630 {
 };
 void Unk_3da630_update(Unk_3da630* self);
 
+// What a context has before the sound at 0x18.
+struct Unk_3686a0_First {
+    virtual void vf0();
+
+    u8 _8[0x10];
+};
 // Only what is used here.
-struct Unk_3be850_Ctx {
-    u8 _0[0x200];
+struct Unk_3be850_Ctx : Unk_3686a0_First, Unk_32c5b0_Self {
+    u8 _170[0x90];
     Unk_3da630* field_200;  // what plays it
-    u8 _208[0x63];
+    u8 _208[0xc];
+    f32 field_214;  // samples played for a sample of the source
+    u8 _218[0x53];
     struct __attribute__((packed)) {
         u64 field_26b_0 : 12;
         u64 field_26b_12 : 1;
-        u64 field_26b_13 : 27;
+        u64 field_26b_13 : 1;
+        u64 field_26b_14 : 1;
+        u64 field_26b_15 : 25;
     };
-    u8 _270[0x48];
+    u8 _270[0x18];
+    s32 field_288;  // samples to wait before it plays
+    u8 _28c[0x2c];
     s32 field_2b8;
 };
 PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_200, 0x200);
+PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_214, 0x214);
+PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_288, 0x288);
 PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_2b8, 0x2b8);
 
 u32 Unk_3c6870(void* ctx, void* node);
@@ -385,12 +402,6 @@ struct Unk_3689f0_Settings {
 };
 PKMN_SIZE_ASSERT(Unk_3689f0_Settings, 0x90);
 Unk_3689f0_Settings Unk_24bcb80;
-
-struct Unk_2380d10_T {
-    u64 field_0;
-    u32 field_8;
-};
-extern Unk_2380d10_T Unk_2380d10;
 
 int Unk_305450(void* a0, u32 size, u32 a2, u32 a3, u32 a4);
 bool Unk_3044e0();
@@ -680,4 +691,32 @@ f32 Unk_3694d0(f32 x0, f32 y0, f32 x1, f32 y1, f32 x) {
     if (x >= x1)
         return y1;
     return y0 + (x - x0) / (x1 - x0) * (y1 - y0);
+}
+
+// Lets the ones that wait come closer by the samples of one time around, and
+// deletes the ones that would play for ever, with what was asked for them.
+// 0x71003686a0
+void Unk_3686a0(u32 frames) {
+    auto it = Unk_24bcb38.BeginEx();
+    while (it.item != nullptr) {
+        Unk_3be850_Ctx* ctx = static_cast<Unk_3be850_Ctx*>(it.item->field_20);
+        if (ctx->field_26b_12 && ctx->field_2b8 == -1) {
+            for (auto r = Unk_24bcb50.BeginEx(); r.item != nullptr;) {
+                if (static_cast<Unk_32c5b0_Self*>(r.item->item.field_0) ==
+                    reinterpret_cast<Unk_2384980_T*>(it.item)->field_20)
+                    r = Unk_24bcb50.Erase(r);
+                else
+                    ++r;
+            }
+            Unk_368a60_T* item = it.item;
+            it = Unk_24bcb38.Erase(it);
+            Unk_368a60(item, 0);
+        } else {
+            if (!ctx->field_26b_14 && ctx->field_288 >= 0) {
+                f32 n = ctx->field_214 * static_cast<f32>(frames);
+                ctx->field_288 -= static_cast<s32>(n + (n > 0.0f ? 0.5f : -0.5f));
+            }
+            ++it;
+        }
+    }
 }

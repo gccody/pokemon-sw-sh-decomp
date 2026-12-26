@@ -366,7 +366,7 @@ extern "C" unsigned long strlen(const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_358590(void*, void*);
 extern Unk_24bce80_Data Unk_24bce80;
-void Unk_3831c0(Unk_2382098*, void*, u32, u32, f32, u32, u32);
+void Unk_3831c0(Unk_2382098*, void*, u32, f32, u32, u32, u32);
 u32 Unk_37f4b0(void*);
 bool Unk_388120(void*);
 bool Unk_355bd0(Unk_237ff98*, Unk_237ff98*);
@@ -533,7 +533,7 @@ void Unk_37ee30(void* a0, u32 a1, u64 a2, u32 a3, f32 a4, u32 a5, u32 a6) {
     if (r0 == nullptr) {
         return;
     }
-    Unk_3831c0(reinterpret_cast<Unk_2382098*>(self), r0, a1, a3, a4, a5, a6);
+    Unk_3831c0(reinterpret_cast<Unk_2382098*>(self), r0, a1, a4, a3, a5, a6);
 }
 
 // 0x710037f2f0

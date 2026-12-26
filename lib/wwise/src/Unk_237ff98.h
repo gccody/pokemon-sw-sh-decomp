@@ -171,7 +171,7 @@ struct Unk_352df0_Out {
 PKMN_OFFSET_ASSERT(Unk_352df0_Out, field_64, 0x64);
 PKMN_OFFSET_ASSERT(Unk_352df0_Out, field_80, 0x80);
 
-void Unk_3be290(void* self, void* change, u64 prop, u32 a3, u32 a4, u32 a5, f32 a6);
+void Unk_3be290(void* self, void* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
 extern void* Unk_24bbbe8;
 
 class Unk_237ff98 : public Unk_NodeActiveParent<Unk_NodeParent<Unk_2382098>> {
@@ -211,7 +211,7 @@ public:
     void vf38(bool a1) override;
     void vf41(void* a1, void* a2, bool a3) override;
     void vf42() override;
-    void vf43(f32 a1, u32 a2, void* a3, u32 a4, u32 a5, u32 a6) override;
+    void vf43(u32 a1, void* a2, u32 a3, f32 a4, u32 a5, u32 a6) override;
     void vf45(void* a1, u32 a2, u32 a3) override;
     void vf47(u32 a1, u32 a2) override;
     void vf48(bool a1) override;
@@ -272,7 +272,7 @@ public:
         void* change = item.field_8.field_10;
         item.field_8.field_1c = false;
         if (change != nullptr)
-            Unk_3be290(Unk_24bbbe8, change, prop, 0, 4, 1, value);
+            Unk_3be290(Unk_24bbbe8, change, prop, value, 0, 4, 1);
         else
             item.User()->vf0(prop, value, true);
     }

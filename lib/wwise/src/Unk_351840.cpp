@@ -600,16 +600,14 @@ void Unk_3557c0(void* self_) {
     }
 }
 
-void Unk_3831c0(Unk_2382098* self, void* a1, u32 a2, u32 a3, f32 a4, u32 a5, u32 a6);
+void Unk_3831c0(Unk_2382098* self, void* a1, u32 a2, f32 a4, u32 a3, u32 a5, u32 a6);
 void Unk_383410(Unk_2382098* self, void* a1, u32 a2, u32 a3, f32 a4);
 
-// NON_MATCHING: the copies of the float argument and of a4 are in the other order (the float's
-// place in the signature isn't found: last of the first three it gives two registers swapped)
 // 0x7100356e60
-void Unk_237ff98::vf43(f32 a1, u32 a2, void* a3, u32 a4, u32 a5, u32 a6) {
-    void* target = vf68(a2 == 5 ? a3 : nullptr);
+void Unk_237ff98::vf43(u32 a1, void* a2, u32 a3, f32 a4, u32 a5, u32 a6) {
+    void* target = vf68(a1 == 5 ? a2 : nullptr);
     if (target != nullptr)
-        Unk_3831c0(this, target, a2, a4, a1, a5, a6);
+        Unk_3831c0(this, target, a1, a4, a3, a5, a6);
 }
 
 // 0x7100356f00
@@ -889,7 +887,7 @@ void Unk_237ff98::Unk_355510(u32 id, u32 a2, u32 a3, u32 prop) {
             void* change = item.field_8.field_10;
             item.field_8.field_1c = true;
             if (change != nullptr) {
-                Unk_3be290(Unk_24bbbe8, change, prop, a2, a3, 0, 0.0f);
+                Unk_3be290(Unk_24bbbe8, change, prop, 0.0f, a2, a3, 0);
             } else {
                 Unk_237ff98_Item28_8* user = item.User();
                 if (a2 != 0 && item.field_8.field_18 != 0.0f) {
@@ -947,7 +945,7 @@ void Unk_237ff98::Unk_3552e0(u32 id, f32 target, u32 a3, u32 a4, u32 prop) {
     void* change = item->field_10;
     item->field_1c = false;
     if (change != nullptr) {
-        Unk_3be290(Unk_24bbbe8, change, prop, a3, a4, 2, target);
+        Unk_3be290(Unk_24bbbe8, change, prop, target, a3, a4, 2);
     } else if (a3 != 0 && item->field_18 != target) {
         Unk_3bdd90_Params params;
         params.field_0 = item;

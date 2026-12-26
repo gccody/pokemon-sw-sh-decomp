@@ -589,7 +589,7 @@ u16 Unk_3a7a60(void*);
 void Unk_34f480_call(const Unk_34f480*);
 bool Unk_3bd790_get(const Unk_3bd790*);
 void Unk_38c410(void*, bool, u64, u64, u32);
-void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
+void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
 extern void* Unk_24bbbe8;
 void Unk_3514b0_call(const Unk_3514b0*, bool);
 void Unk_3797f0(Unk_379440_T*);
@@ -684,7 +684,7 @@ void Unk_38c050(Unk_3be850_Ctx* a0, Unk_3bff70_Transition* a1, bool a2) {
         }
         void* p1 = self->field_1e0;
         if (p1 != nullptr) {
-            Unk_3be290(Unk_24bbbe8, p1, 0x2000000, 0, 4, 0, 0.0f);
+            Unk_3be290(Unk_24bbbe8, p1, 0x2000000, 0.0f, 0, 4, 0);
             return;
         }
         if (!a2) {

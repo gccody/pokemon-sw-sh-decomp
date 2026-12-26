@@ -122,7 +122,8 @@ struct Unk_35b310;
 void Unk_35b310_set(Unk_35b310*);
 void Unk_35b330(void*);
 bool Unk_37a8f0(void*, u32);
-f32 Unk_393280(void*, void*);
+u32 Unk_393270_get(const Unk_3921b0_Self*);
+f32 Unk_393280(Unk_3921b0_Self*, void*);
 u32 Unk_37f080(void*, f32, void*);
 u32 Unk_37fbd0(void*, Unk_380dd0_Params*);
 

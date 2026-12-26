@@ -20,17 +20,23 @@ struct Unk_3be850_Ctx {
     u8 _198[0xd3];
     // 40 bits of flags, not aligned.
     struct __attribute__((packed)) {
-        u64 field_26b_0 : 20;
+        u64 field_26b_0 : 16;
+        u64 field_26b_16 : 1;
+        u64 field_26b_17 : 3;
         u64 field_26b_20 : 1;
         u64 field_26b_21 : 4;
         u64 field_26b_25 : 1;
         u64 field_26b_26 : 1;
-        u64 field_26b_27 : 13;
+        u64 field_26b_27 : 1;
+        u64 field_26b_28 : 1;
+        u64 field_26b_29 : 11;
     };
-    u8 _270[0x38];
+    f32 field_270;  // its priority
+    u8 _274[0x34];
     u8 field_2a8[8];
 };
 PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, next, 0x190);
+PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_270, 0x270);
 PKMN_OFFSET_ASSERT(Unk_3be850_Ctx, field_2a8, 0x2a8);
 
 // What a node is asked to play or to count with.
@@ -287,6 +293,57 @@ u32 Unk_3bf5a0(f32 priority, u32* state) {
 // 0x71003bf600
 void Unk_3bf600(Unk_3be850_Ctx* ctx) {
     Unk_24df0a8.AddLast(ctx);
+}
+
+// Two of the settings: how full each of the pools may be, from 0 to 1.
+struct Unk_24bbc30_Data {
+    u8 _0[0x10];
+    f32 field_10;
+};
+struct Unk_24bcb80_Data {
+    u8 _0[0x80];
+    f32 field_80;
+};
+extern Unk_24bbc30_Data Unk_24bbc30;
+extern Unk_24bcb80_Data Unk_24bcb80;
+void Unk_304950(int poolId, u32* stats);
+void Unk_38dfb0(void* ctx, u32 arg1);
+
+// Whether more of a pool is used than the limit.
+static inline bool Unk_3bfa20_IsOver(f32 limit, int& pool) {
+    if (limit < 1.0f) {
+        struct {
+            u32 size;
+            u32 used;
+        } stats = {0, 0};
+        Unk_304950(pool, &stats.size);
+        if (stats.size != 0 && static_cast<f32>(stats.used) / static_cast<f32>(stats.size) > limit)
+            return true;
+    }
+    return false;
+}
+
+// 0x71003bfa20: when a pool is too full, stops the context with the lowest
+// priority (the last of them); false if none is lower than `priority`.
+bool Unk_3bfa20(f32 priority) {
+    if (Unk_3bfa20_IsOver(Unk_24bbc30.field_10, Unk_237e820) ||
+        Unk_3bfa20_IsOver(Unk_24bcb80.field_80, Unk_2381488)) {
+        Unk_3be850_Ctx* lowest = nullptr;
+        f32 low = 101.0f;
+        for (auto it = Unk_24df0a8.Begin(); it != Unk_24df0a8.End(); ++it) {
+            Unk_3be850_Ctx* ctx = *it;
+            if (!(ctx->field_26b_16 || ctx->field_26b_25 || ctx->field_26b_26 || ctx->field_26b_28)) {
+                if (ctx->field_270 < low || ctx->field_270 == low) {
+                    low = ctx->field_270;
+                    lowest = ctx;
+                }
+            }
+        }
+        if (lowest == nullptr || low >= priority)
+            return false;
+        Unk_38dfb0(lowest, 3);
+    }
+    return true;
 }
 
 // 0x71003bfce0: something to do with a context later

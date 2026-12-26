@@ -2,6 +2,7 @@
 // The effect between a source and what plays it that gives other samples
 // than it gets (on the class with the vtable 0x7102384c90): two buffers.
 // Written from the executable. Placeholder names.
+#include <alloca.h>
 #include <stddef.h>
 #include <string.h>
 
@@ -27,7 +28,7 @@ static inline Unk_3dd7b0_Ctx* Unk_3dd1c0_Ctx(void* base) {
 struct Unk_3dd380_T {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void vf2(Unk_3dd7b0_Buffer* buffer);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -49,7 +50,8 @@ struct Unk_3dd380_T {
     u8 field_8c;
     u32 field_90;
     Unk_2384c90_Plugin* field_98;
-    u8 _a0[8];
+    u16 field_a0;  // samples a channel has room for
+    u8 _a2[6];
     Unk_3dd7b0_Buffer field_a8;  // what it gets
     Unk_3dd7b0_Buffer field_e0;  // what it gives
     u32 field_118;  // where in its samples the effect is
@@ -192,4 +194,94 @@ u32 Unk_3dd600(Unk_3dd380_T* self, u32* count) {
         self->field_88 = result == 0x11;
     }
     return result;
+}
+
+extern int Unk_2381488;
+void* Unk_3045e0(int pool, size_t size);
+u32 Unk_3ad140(u32, Unk_24df148_Config from, Unk_24df148_Config to, void* gains, void*, f32, f32, f32);
+void Unk_3cad90(void* from, void* to, void* gain, void* first, void* last, u32 count, f32 step);
+
+// The effect, given samples to make others of.
+struct Unk_3dcec0_Plugin {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8(Unk_3dd7b0_Buffer* from, u32 start, Unk_3dd7b0_Buffer* to);
+};
+
+struct Unk_3dcec0_Gain {
+    f32 field_0;
+    f32 field_4;
+};
+
+static inline Unk_24df148_Config Unk_3dcec0_Config(const Unk_3dd7b0_Buffer& buffer) {
+    return reinterpret_cast<const Unk_24df148_Config&>(buffer.field_8);
+}
+static inline u32 Unk_3dcec0_Channels(const Unk_3dd7b0_Buffer& buffer) {
+    return Unk_3dcec0_Config(buffer).field_0_0;
+}
+static inline f32* Unk_3dcec0_Channel(const Unk_3dd7b0_Buffer& buffer, u32 index) {
+    return reinterpret_cast<f32*>(static_cast<u8*>(buffer.field_0) +
+                                  index * sizeof(f32) * buffer.field_10);
+}
+
+// 0x71003dcec0: samples through the effect; when it isn't used they are mixed
+// from the one buffer into the other as they are
+void Unk_3dcec0(Unk_3dd380_T* self, Unk_3dd7b0_Buffer* buffer) {
+    if (buffer->field_30 == 0x11)
+        self->field_88 = true;
+    if (self->field_a8.field_12 == 0) {
+        self->field_118 = 0;
+        self->field_a8 = *buffer;
+        Unk_3d6160(buffer, &self->field_a8, 0, buffer->field_12);
+    }
+    self->field_a8.field_c = buffer->field_30;
+    if (self->field_e0.field_0 == nullptr) {
+        void* p = Unk_3045e0(Unk_2381488, sizeof(f32) * self->field_a0 * Unk_3dcec0_Channels(self->field_e0));
+        if (p == nullptr) {
+            buffer->field_30 = 2;
+            return;
+        }
+        self->field_e0.field_0 = p;
+        self->field_e0.field_10 = self->field_a0;
+        self->field_e0.field_12 = 0;
+    }
+    self->field_11c = self->field_a8.field_12;
+    if (self->field_8a != 0 || Unk_3dd1c0_Ctx(self->field_10->field_20)->field_fc != 0) {
+        if (!self->field_8c)
+            self->field_98->vf3();
+        self->field_8c = 1;
+        u32 count = self->field_a8.field_12 < self->field_e0.field_10 ? self->field_a8.field_12 : self->field_e0.field_10;
+        if (count != 0) {
+            u32 room = (count + 15) & ~15;
+            for (u32 i = 0; i < Unk_3dcec0_Channels(self->field_e0); ++i)
+                memset(Unk_3dcec0_Channel(self->field_e0, i), 0, room * sizeof(f32));
+            u32 left = (room - count) * sizeof(f32);
+            if (left != 0) {
+                for (u32 i = 0; i < Unk_3dcec0_Channels(self->field_a8); ++i)
+                    memset(Unk_3dcec0_Channel(self->field_a8, i) + count, 0, left);
+            }
+            u32 size = Unk_3dcec0_Config(self->field_a8).field_0_0 * 16 * ((Unk_3dcec0_Config(self->field_e0).field_0_0 + 3) >> 2);
+            void* gains = alloca(size);
+            Unk_3ad140(0, Unk_3dcec0_Config(self->field_a8), Unk_3dcec0_Config(self->field_e0), gains, nullptr, 0.0f, 0.0f, 1.0f);
+            Unk_3dcec0_Gain gain = {1.0f, 1.0f};
+            Unk_3cad90(&self->field_a8, &self->field_e0, &gain, gains, gains, room, 1.0f / static_cast<f32>(count));
+        }
+        self->field_a8.field_12 = 0;
+        if (self->field_88)
+            self->field_e0.field_c = 0x11;
+        else if (self->field_e0.field_12 == self->field_e0.field_10)
+            self->field_e0.field_c = 0x2d;
+        else
+            self->field_e0.field_c = 0x2b;
+    } else {
+        self->field_8c = 0;
+        reinterpret_cast<Unk_3dcec0_Plugin*>(self->field_98)->vf8(&self->field_a8, self->field_118, &self->field_e0);
+    }
+    self->vf2(buffer);
 }

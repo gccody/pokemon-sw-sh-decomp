@@ -6,7 +6,7 @@
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
-struct Unk_393270;
+struct Unk_3921b0_Self;
 namespace nn { namespace os { struct MutexType; } }
 struct Unk_357b90_Self {
     void* field_0;
@@ -262,7 +262,7 @@ void Unk_3396f0(void*, u32);
 Unk_3351b0_Result* Unk_3351b0(void*, u32, u32);
 extern void* Unk_24bbbc0;
 extern void* Unk_24bbbb8;
-u32 Unk_393270_get(const Unk_393270*);
+u32 Unk_393270_get(const Unk_3921b0_Self*);
 void Unk_38c850(void*, u32, bool);
 
 // 0x7100357b90
@@ -340,16 +340,16 @@ void Unk_35dcd0(void* a0, u32 a1, u32 a2) {
         do {
             bool v1;
             if (p1->vf17() == 2) {
-                if (Unk_393270_get(reinterpret_cast<const Unk_393270*>(p1)) == 1) {
+                if (Unk_393270_get(reinterpret_cast<const Unk_3921b0_Self*>(p1)) == 1) {
                     return;
                 }
-                if (Unk_393270_get(reinterpret_cast<const Unk_393270*>(p1)) == 2) {
+                if (Unk_393270_get(reinterpret_cast<const Unk_3921b0_Self*>(p1)) == 2) {
                     return;
                 }
-                if (Unk_393270_get(reinterpret_cast<const Unk_393270*>(p1)) == 5) {
+                if (Unk_393270_get(reinterpret_cast<const Unk_3921b0_Self*>(p1)) == 5) {
                     return;
                 }
-                u32 r0 = Unk_393270_get(reinterpret_cast<const Unk_393270*>(p1));
+                u32 r0 = Unk_393270_get(reinterpret_cast<const Unk_3921b0_Self*>(p1));
                 v1 = (v0 | r0 == 4) != 0;
             } else {
                 v1 = v0;

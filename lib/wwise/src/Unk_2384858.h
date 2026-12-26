@@ -3,7 +3,8 @@
 // and two buffers. Written from the executable. Placeholder names.
 #include "Unk_3dd7b0.h"
 
-struct Unk_390440;
+
+struct Unk_2384a98_T;
 struct Unk_390500;
 struct Unk_3d7680;
 struct Unk_3d7690;
@@ -58,10 +59,11 @@ struct Unk_2384858_T {
     Unk_2384858_State field_10;
     Unk_3dd7b0_Buffer field_70;
     Unk_3dd7b0_Buffer field_a8;
-    u8 _e0[8];
+    Unk_2384a98_T* field_e0;  // what plays the source
     Unk_3dd7b0_Ctx* field_e8;
     bool field_f0;
     bool field_f1;
+    bool field_f2;  // the samples to wait are to be made
 };
 PKMN_OFFSET_ASSERT(Unk_2384858_T, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_2384858_T, field_e8, 0xe8);

@@ -37,17 +37,22 @@ struct Unk_37c450_Device {
     u32 field_18;  // kind
     u8 _1c[4];
     Unk_24bce98_Set field_20;
-    u8 _38[0x20];
+    u8 _38[4];
+    bool field_3c;  // whether it has a bus of its own
+    u8 _3d[0x1b];
     u32 field_58;
     u32 field_5c;
-    u8 _60[0xc0];
+    u8 _60[0xb8];
+    struct Unk_24df148_Bus* field_118;  // its bus
     u32 field_120;
-    u8 field_124;
+    bool field_124;  // whether field_118 is what it should be
     bool field_125;
     bool field_126;  // plays only for the listeners in field_20
 };
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_3c, 0x3c);
+PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_126, 0x126);
 
 struct Unk_24bce80_List {

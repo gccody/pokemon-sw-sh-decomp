@@ -55,17 +55,18 @@ void Unk_3cd470(void* object) {
 extern u16 Unk_2382e7c;  // samples of a buffer
 
 static inline void Unk_3cd330_InitState(Unk_2384190_State* state) {
-    state->field_0 = nullptr;
+    state->field_0 = 0.0f;
+    state->field_4 = 0.0f;
     state->field_8 = Unk_2382e7c;
     state->field_e = true;
-    state->field_a = false;
+    state->field_a = 0;
     state->field_b = true;
     state->field_c = true;
     state->field_d = true;
 }
 
-static inline u32 Unk_3cd330_InitFilter(Unk_2384190_Filter* filter, u32 channels) {
-    u32 size = (channels & 0xff) * 16;
+static inline u32 Unk_3cd330_InitFilter(Unk_2384190_Filter* filter, Unk_24df148_Config channels) {
+    u32 size = channels.field_0_0 * 16;
     filter->field_a8 = size;
     filter->field_a0 = static_cast<f32*>(Unk_3cd470_GetAlloc()->vf2(size));
     if (filter->field_a0 == nullptr)
@@ -75,7 +76,7 @@ static inline u32 Unk_3cd330_InitFilter(Unk_2384190_Filter* filter, u32 channels
 }
 
 // 0x71003cd330: the memory of the filters for a number of channels
-u32 Unk_3cd330(Unk_3cd330_T* self, u32 channels) {
+u32 Unk_3cd330(Unk_3cd330_T* self, Unk_24df148_Config channels) {
     self->field_190 = channels;
     Unk_3cd330_InitState(&self->field_170);
     Unk_3cd330_InitState(&self->field_180);

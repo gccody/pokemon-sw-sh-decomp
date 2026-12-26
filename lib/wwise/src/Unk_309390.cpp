@@ -34,7 +34,7 @@ struct Unk_3bdd90_Params {
         : field_0(a0), field_8(a1), field_10(a2), field_14(a3), field_18{a4, a4b}, field_20(a5), field_21(a6), field_22(a7) {}
 };
 void* Unk_3bdd90(Unk_3bdca0* self, Unk_3bdd90_Params* params, bool paused, u32 kind);
-void Unk_3be290(void* a0, void* a1, u64 a2, u32 a3, u32 a4, u32 a5, f32 a6);
+void Unk_3be290(void* a0, void* a1, u64 a2, f32 a6, u32 a3, u32 a4, u32 a5);
 extern void* Unk_24bbbe8;
 struct Unk_309390_Self : Unk_309390_Target {
     u8 _8[0x20];
@@ -47,7 +47,7 @@ struct Unk_309390_Self : Unk_309390_Target {
 void Unk_309390(Unk_309390_Self* self, Unk_309390_Time* a1) {
     ++self->field_58;
     if (self->field_40 != nullptr) {
-        Unk_3be290(Unk_24bbbe8, self->field_40, 0x4000000, a1->field_0, a1->field_4, 0, 0.0f);
+        Unk_3be290(Unk_24bbbe8, self->field_40, 0x4000000, 0.0f, a1->field_0, a1->field_4, 0);
         return;
     }
     Unk_3bdd90_Params params(self->field_28, 0x4000000, 1.0f, 0.0f, a1->field_0, a1->field_4, false, true, false);
