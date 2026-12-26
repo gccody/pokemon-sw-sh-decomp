@@ -100,7 +100,8 @@ u32 Unk_7f7b60(u32, u32, u32);
 u32 Unk_7f7b90(u32, u32, u32);
 void Unk_765830(void*, u32);
 bool Unk_7692e0(void*);
-void Unk_7efa20(u64, void*, void*);
+struct Unk_7ee050_Values;
+void Unk_7efa20(void*, Unk_7ee050_Values*, void*);
 u8 Unk_764b40(Unk_239a418*);
 void Unk_7655b0(void*, u32);
 void Unk_7ee820(void*);
@@ -162,7 +163,7 @@ bool Unk_7f2770(Unk_7ee6b0* a0, u32 a1) {
         u16 v5 = self->field_72;
         bool r0 = Unk_7692e0(p0);
         u8 v6 = self->field_298;
-        Unk_7efa20(reinterpret_cast<u64>(self), self->field_2bc, p0);
+        Unk_7efa20(self, reinterpret_cast<Unk_7ee050_Values*>(self->field_2bc), p0);
         self->field_6c = v3;
         Unk_765830(p0, v3);
         void* p1 = self->field_60;
