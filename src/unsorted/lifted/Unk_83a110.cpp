@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_811d90_Self;
 struct Unk_7ee6b0;
 struct Unk_8286b0;
 struct Unk_82a9b0;
@@ -60,7 +61,12 @@ struct Unk_83a110_S0 {
     u64 _0[0x1];
 };
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
-void Unk_80e310(void*, void*, u32, void*, void*, bool);
+void Unk_80e310(Unk_811d90_Self*,
+                const Unk_7ee6b0*,
+                u32,
+                const s32*,
+                const Unk_7ee6b0* const*,
+                bool);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
@@ -76,7 +82,9 @@ void Unk_83a110(void* a0, void*, void* a2) {
     if (p0->field_9 != 0) {
         void* r0 = Unk_82a9e0_getField20(static_cast<const Unk_82a9e0*>(a0));
         Unk_83a110_Arg2_0* p1 = p2_->field_0;
-        Unk_80e310(r0, p2_->field_10, p2_->field_20, &p1->field_34, p1, p2_->field_21);
+        Unk_80e310(static_cast<Unk_811d90_Self*>(r0), static_cast<const Unk_7ee6b0*>(p2_->field_10),
+                   p2_->field_20, reinterpret_cast<const s32*>(&p1->field_34),
+                   reinterpret_cast<const Unk_7ee6b0* const*>(p1), p2_->field_21);
         u8 v0 = p2_->field_20;
         if (v0 != 0) {
             u64 v1 = 0;

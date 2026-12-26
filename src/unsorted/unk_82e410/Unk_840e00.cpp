@@ -29,7 +29,11 @@ bool Unk_8068f0(Unk_804630_Flow* self,
                 const Unk_7ee6b0* defender,
                 const Unk_807e00_Move* move);
 bool Unk_808a90(void* self, void* object, void* target, void* move);
-bool Unk_808b60(void* self, void* object, void* target, void* move, bool* shown);
+bool Unk_808b60(Unk_804630_Flow* self,
+                const Unk_7ee6b0* object,
+                const Unk_7ee6b0* target,
+                const Unk_807e00_Move* move,
+                bool* shown);
 void Unk_808eb0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, bool arg2);
 bool Unk_80bde0(void* self, void* object, void* target, u32 move, void* show);
 void Unk_80e1f0(void* self, void* object, u16 id);
@@ -113,7 +117,10 @@ inline bool Unk_Works(Unk_23acc98* self,
     void* arg3 = const_cast<Unk_840e00_Move*>(move);
     *shown = false;
     return Unk_808a90(Unk_23acc98_Field38(self), object, target, arg3) ||
-           Unk_808b60(Unk_23acc98_Field38(self), object, target, arg3, shown);
+           Unk_808b60(static_cast<Unk_804630_Flow*>(Unk_23acc98_Field38(self)),
+                      static_cast<const Unk_7ee6b0*>(object),
+                      static_cast<const Unk_7ee6b0*>(target),
+                      static_cast<const Unk_807e00_Move*>(arg3), shown);
 }
 inline void Unk_Show(Unk_23acc98* self, void* target, u32 move, bool shown) {
     void* queue = Unk_23acc98_Field20(self);

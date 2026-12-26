@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7e3d00_Self;
 struct Unk_23b9008_Args;
 struct Unk_23b9028_Args;
 struct Unk_67be10;
@@ -569,7 +570,7 @@ bool Unk_7d2130(Unk_7cdac0_Self*, u32*);
 u32 Unk_8a7ce0(Unk_8a7ab0_Handle*, u8**);
 void Unk_8ad9c0(void*, u8, void*, u64);
 void Unk_892b30(void*, void*, u32);
-void Unk_7e3d00(void*, void*, u64);
+void Unk_7e3d00(Unk_7e3d00_Self*, void*, u64);
 u8 Unk_892bb0_get(void*, const Unk_892bb0_arg1*);
 struct Unk_7d30c0_Self;
 bool Unk_7d24f0(Unk_7d30c0_Self*, u32*);
@@ -706,7 +707,7 @@ bool Unk_7d2420(void* a0) {
     }
     void* p2 = self->field_350;
     if (p2 != nullptr) {
-        Unk_7e3d00(p2, l0, static_cast<u64>(r0));
+        Unk_7e3d00(static_cast<Unk_7e3d00_Self*>(p2), l0, static_cast<u64>(r0));
         self->field_2ad = Unk_892bb0_get(self->field_98, static_cast<const Unk_892bb0_arg1*>(l0));
     }
     if (p0 == nullptr) {
