@@ -46,6 +46,7 @@ struct Unk_239a418_Ref {
     T* m_ptr;
 };
 struct Unk_ed9480 {
+    Unk_ed9480(const Unk_ed9480&);
     ~Unk_ed9480();
     u64 _0[0xd];
     u8 field_68;
@@ -75,7 +76,6 @@ struct Unk_24ba5a8_Data_0_88 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_88, field_48, 0x48);
-void Unk_ee5250(void*, void*);
 void* Unk_ee79c0_get(const Unk_ee79c0*);
 Unk_ee5100_Return Unk_ee4cf0(void*, void*, void*);
 void Unk_ed34f0_call(const Unk_ed34f0*, bool);
@@ -84,14 +84,16 @@ void Unk_ed33b0(void*, u32);
 void Unk_b58470(void*, void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
+inline Unk_ed9480 Unk_ee5100_Get() {
+    Unk_239a418_Ref<Unk_24ba5a8_Data_0_88> p0(Unk_24ba5a8->field_88);
+    return *static_cast<const Unk_ed9480*>(
+        Unk_ee79c0_get(reinterpret_cast<const Unk_ee79c0*>(p0.m_ptr)));
+}
+
 // 0x7100ee5100
 Unk_ee5100_Return Unk_ee5100(void* a0, void* a1) {
     Unk_ee5100_Return result;
-    Unk_ed9480 l0;
-    {
-        Unk_239a418_Ref<Unk_24ba5a8_Data_0_88> p0(Unk_24ba5a8->field_88);
-        Unk_ee5250(&l0, Unk_ee79c0_get(reinterpret_cast<const Unk_ee79c0*>(p0.m_ptr)));
-    }
+    Unk_ed9480 l0 = Unk_ee5100_Get();
     l0.field_68 = 1;
     new (&result) Unk_ee5100_Return(Unk_ee4cf0(a0, a1, &l0));
     Unk_ee5100_Return_0* p1 = result.field_0;
