@@ -281,7 +281,14 @@ u64 Unk_1790350(const Unk_1791080_Device*, const Unk_1790350_Info*);
 Unk_5f1c60_Localc0 Unk_5f2480(Unk_5f2480_Self*, s32, u64, s64);
 u64 Unk_1790300(const Unk_1791080_Device*, const Unk_178d740_In*);
 void Unk_5f7130(Unk_5faec0_Block*);
-void Unk_1790420(void*, void*, void*, void*, u64, u64);
+struct Unk_1790420_Info;
+struct Unk_1790b60_Pool;
+void Unk_1790420(Unk_1790640_SwapChain*,
+                 const Unk_1791080_Device*,
+                 const Unk_1790420_Info*,
+                 const Unk_1790b60_Pool*,
+                 s64,
+                 size_t);
 void* Unk_5f7190_call(const Unk_5f7190*);
 void Unk_1790780(Unk_1790640_SwapChain*, Unk_1790640_Texture**, s32);
 void Unk_17906e0(Unk_1790640_SwapChain*, Unk_1790640_View**, s32);
@@ -379,8 +386,12 @@ Unk_239aed8::Unk_239aed8(void* a0) : Unk_239af68(static_cast<Unk_5f1c60_Arg1*>(a
         reinterpret_cast<Unk_5f1c60_Self_b8_48*>(&p5->field_48)->vf3();
         l1.field_8 = nullptr;
     }
-    Unk_1790420(field_e0, &Unk_2773708, &l0, Unk_5f7190_call(static_cast<const Unk_5f7190*>(p0)),
-                field_c0, field_c8);
+    Unk_1790420(
+        reinterpret_cast<Unk_1790640_SwapChain*>(field_e0),
+        reinterpret_cast<const Unk_1791080_Device*>(&Unk_2773708),
+        reinterpret_cast<const Unk_1790420_Info*>(&l0),
+        static_cast<const Unk_1790b60_Pool*>(Unk_5f7190_call(static_cast<const Unk_5f7190*>(p0))),
+        field_c0, field_c8);
     Unk_1790780(reinterpret_cast<Unk_1790640_SwapChain*>(field_e0),
                 reinterpret_cast<Unk_1790640_Texture**>(field_880), 2);
     Unk_17906e0(reinterpret_cast<Unk_1790640_SwapChain*>(field_e0),

@@ -107,7 +107,9 @@ PKMN_OFFSET_ASSERT(Unk_17dee90_Arg1, field_1a4, 0x1a4);
 PKMN_OFFSET_ASSERT(Unk_17dee90_Arg1, field_1a8, 0x1a8);
 PKMN_OFFSET_ASSERT(Unk_17dee90_Arg1, field_1b0, 0x1b0);
 PKMN_OFFSET_ASSERT(Unk_17dee90_Arg1, field_230, 0x230);
-void Unk_17c10f0(void*, u32, bool, u64, f32);
+struct Unk_17c10f0_Self;
+struct Unk_17c1370_Argument;
+void Unk_17c10f0(Unk_17c10f0_Self*, u32, bool, int (*)(Unk_17c1370_Argument*), f32);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
 void Unk_17ccc10(const char*, ...);
@@ -124,9 +126,9 @@ bool Unk_17dee90(void* a0, void* a1, u32 a2, f32 a3) {
     u8 v1 = p1_->field_a;
     u64 v2 = self->field_11f0;
     if (v1 == 1) {
-        Unk_17c10f0(p1_, a2, false, v2, a3);
+        Unk_17c10f0(reinterpret_cast<Unk_17c10f0_Self*>(p1_), a2, false, reinterpret_cast<int (*)(Unk_17c1370_Argument*)>(v2), a3);
     } else {
-        Unk_17c10f0(p1_, a2, false, v2, 0.0f);
+        Unk_17c10f0(reinterpret_cast<Unk_17c10f0_Self*>(p1_), a2, false, reinterpret_cast<int (*)(Unk_17c1370_Argument*)>(v2), 0.0f);
     }
     s32 v4 = p1_->field_17c;
     u8 v5 = p1_->field_c;

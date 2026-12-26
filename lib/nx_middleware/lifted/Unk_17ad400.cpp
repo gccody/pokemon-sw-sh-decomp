@@ -66,7 +66,8 @@ struct Unk_17b0d20_Self_f8 {
 };
 PKMN_OFFSET_ASSERT(Unk_17b0d20_Self_f8, field_18, 0x18);
 void Unk_179cd30(u64);
-void Unk_17aad00(void*, void*);
+struct Unk_17aad00_Pane;
+void Unk_17aad00(Unk_17aad00_Pane*, void*);
 void Unk_17a67c0(void*, u64);
 void Unk_179a100_call(Unk_179a100*);
 u64 Unk_1791420_get(const Unk_1791420*);
@@ -130,7 +131,7 @@ void Unk_17ad400(Unk_17ad400_Self* a0) {
 // 0x71017b0d20
 void Unk_17b0d20(void* a0, void* a1) {
     Unk_17b0d20_Self* self = static_cast<Unk_17b0d20_Self*>(a0);
-    Unk_17aad00(self, a1);
+    Unk_17aad00(reinterpret_cast<Unk_17aad00_Pane*>(self), a1);
     Unk_17b0d20_Self_d8* p0 = self->field_d8;
     if (p0 != nullptr && !(p0->field_49 & 1)) {
         Unk_17a67c0(p0, reinterpret_cast<u64>(a1));

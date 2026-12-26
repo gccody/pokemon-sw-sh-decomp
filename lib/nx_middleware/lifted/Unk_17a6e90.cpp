@@ -9,7 +9,7 @@ struct Unk_17a6e90_Sample { f32 field_0; f32 field_4; f32 field_8; f32 field_c; 
 struct Unk_17a6e90_Info { f32 field_0; f32 field_4; f32 field_8; f32 field_c; f32 field_10; };
 
 // 0x71017a6e90
-void Unk_17a6e90(f32* out, const Unk_17a6e90_Info* info) {
+void Unk_17a6e90(f32* out, const Unk_17a6e90_Info* info, const void*) {
     f32 degrees = info->field_8;
     s64 angle = static_cast<s64>(degrees * (static_cast<f32>(nn::util::detail::AngleIndexHalfRound) / nn::util::detail::FloatDegree180));
     const Unk_17a6e90_Sample* sample = &reinterpret_cast<const Unk_17a6e90_Sample*>(&nn::util::detail::SinCosSampleTable)[static_cast<u8>(static_cast<u32>(static_cast<u64>(angle) >> 0x18))];

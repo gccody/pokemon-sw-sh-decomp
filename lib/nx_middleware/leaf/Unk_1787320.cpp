@@ -2125,13 +2125,13 @@ u8 Unk_17c1b90_get(const Unk_17c1b90* self) {
 }
 
 // 0x71017c48e0
-void Unk_17c48e0_update() {
+void Unk_17c48e0_update(void*) {
 }
 
-void Unk_17c6ff0(void*, u64, void*, u64, u32, void*);
+void Unk_17c6ff0(void*, u64, void*, s32, u32, void*);
 
 // 0x71017c8440
-void Unk_17c8440_call(void* self, u64 value, void* arg2, u64 arg3, bool arg4, void* arg5) {
+void Unk_17c8440_call(void* self, u64 value, void* arg2, s32 arg3, bool arg4, void* arg5) {
     Unk_17c6ff0(self, value, arg2, arg3, arg4, arg5);
 }
 

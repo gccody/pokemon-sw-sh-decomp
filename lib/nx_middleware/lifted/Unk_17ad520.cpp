@@ -34,10 +34,19 @@ struct Unk_17ad520_Self_190 {
 PKMN_OFFSET_ASSERT(Unk_17ad520_Self_190, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_17ad520_Self_190, field_38, 0x38);
 void* Unk_17aa9f0(void*, u32);
-void Unk_17ad690(void*, u64, void*, void*, void*);
-void Unk_17ad8c0(void*, void*, void*, void*);
+struct Unk_17ad690_Self;
+struct Unk_17ad690_Info;
+struct Unk_17ad690_Args;
+void Unk_17ad690(Unk_17ad690_Self*, u64, void*, const Unk_17ad690_Info*, Unk_17ad690_Args*);
+struct Unk_17ad8c0_Self;
+struct Unk_17ad8c0_Info;
+void Unk_17ad8c0(Unk_17ad8c0_Self*, u64, const Unk_17ad8c0_Info*, Unk_17ad690_Args*);
 void Unk_17ada00(void*, u64, void*, u64, u64);
-void Unk_17adad0(void*, void*, void*, void*, void*);
+struct Unk_17adad0_Self;
+struct Unk_17adad0_Mask;
+struct Unk_17adad0_Shadow;
+struct Unk_1791080_Device;
+void Unk_17adad0(Unk_17adad0_Self*, const Unk_1791080_Device*, u64, const Unk_17adad0_Mask*, const Unk_17adad0_Shadow*);
 Unk_17ad520_Self_190* Unk_179f4e0(void*, u64, u32, u64, void*);
 u32 Unk_17b9050(void*, u32, u64, void*);
 u32 Unk_17b3ff0_get(const Unk_17b3ff0*);
@@ -51,14 +60,14 @@ Unk_17ad520_Self::Unk_17ad520_Self(u64 a1, void* a2, void* a3, Unk_17ad520_Arg4*
     void* p1 = Unk_17aa9f0(field_0, 4);
     if (p0 != nullptr) {
         field_8 = p0;
-        Unk_17ad690(this, a1, a2, p0, p4_);
+        Unk_17ad690(reinterpret_cast<Unk_17ad690_Self*>(this), a1, a2, static_cast<const Unk_17ad690_Info*>(p0), reinterpret_cast<Unk_17ad690_Args*>(p4_));
     }
     if (p1 != nullptr) {
         field_58 = p1;
-        Unk_17ad8c0(this, a2, p1, p4_);
+        Unk_17ad8c0(reinterpret_cast<Unk_17ad8c0_Self*>(this), reinterpret_cast<u64>(a2), static_cast<const Unk_17ad8c0_Info*>(p1), reinterpret_cast<Unk_17ad690_Args*>(p4_));
         Unk_17ada00(this, reinterpret_cast<u64>(a2), source, reinterpret_cast<u64>(p0),
                     reinterpret_cast<u64>(p1));
-        Unk_17adad0(this, a2, source, p0, p1);
+        Unk_17adad0(reinterpret_cast<Unk_17adad0_Self*>(this), static_cast<const Unk_1791080_Device*>(a2), reinterpret_cast<u64>(source), static_cast<const Unk_17adad0_Mask*>(p0), static_cast<const Unk_17adad0_Shadow*>(p1));
     } else {
         if (p0 != nullptr) {
             void* first = source;
@@ -70,7 +79,7 @@ Unk_17ad520_Self::Unk_17ad520_Self(u64 a1, void* a2, void* a3, Unk_17ad520_Arg4*
         const Unk_17ad520_Self_190* program = field_190;
         const s32* slots = program->field_30;
         field_19c = slots[static_cast<s32>(Unk_17b3ff0_get(reinterpret_cast<const Unk_17b3ff0*>(program)) * index)];
-        Unk_17adad0(this, a2, source, p0, nullptr);
+        Unk_17adad0(reinterpret_cast<Unk_17adad0_Self*>(this), static_cast<const Unk_1791080_Device*>(a2), reinterpret_cast<u64>(source), static_cast<const Unk_17adad0_Mask*>(p0), nullptr);
     }
     field_8 = nullptr;
     field_58 = nullptr;
