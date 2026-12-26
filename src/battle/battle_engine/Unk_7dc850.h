@@ -39,7 +39,7 @@ struct Unk_7cdac0_View {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual bool vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
@@ -295,7 +295,8 @@ struct Unk_813b40_Reader;
 
 struct Unk_8a7ab0_Handle;
 struct Unk_7cdac0_Self {
-    // Its state while it waits for the server.
+    // Its states while it waits for the server.
+    bool Unk_7cf4b0();
     bool Unk_7d0160();
 
     u8 _0[0x58];
@@ -304,7 +305,7 @@ struct Unk_7cdac0_Self {
     const Unk_7fe1d0* field_70;
     u8 _78[0xc0 - 0x78];
     u8 field_c0[2];
-    u8 : 2, field_c2_2 : 1, field_c2_3 : 1, field_c2_4 : 1, field_c2_5 : 1, : 2;
+    u8 : 1, field_c2_1 : 1, field_c2_2 : 1, field_c2_3 : 1, field_c2_4 : 1, field_c2_5 : 1, : 2;
     u8 _c3[0xc8 - 0xc3];
     u16 field_c8;
     u8 _ca[0xcc - 0xca];
@@ -313,7 +314,9 @@ struct Unk_7cdac0_Self {
     bool (Unk_7cdac0_Self::*field_d0)();
     u8 _e0[0xf0 - 0xe0];
     Unk_8a7ab0_Handle* field_f0;
-    u8 _f8[0x1f0 - 0xf8];
+    void* field_f8;
+    void* field_100;
+    u8 _108[0x1f0 - 0x108];
     const Unk_7e88f0* field_1f0;
     u8 _1f8[0x210 - 0x1f8];
     Unk_813b40_Reader* field_210;
@@ -324,8 +327,9 @@ struct Unk_7cdac0_Self {
     u8 _2aa[0x2ad - 0x2aa];
     u8 field_2ad;
     u8 _2ae[0x2b5 - 0x2ae];
-    u8 : 3, field_2b5_3 : 1, : 4;
-    u8 _2b6[0x2c0 - 0x2b6];
+    u8 : 1, field_2b5_1 : 1, : 1, field_2b5_3 : 1, field_2b5_4 : 1, field_2b5_5 : 1, : 2;
+    bool field_2b6;
+    u8 _2b7[0x2c0 - 0x2b7];
     // What the server asks, and the answer.
     u16 field_2c0;
     u8 field_2c2;

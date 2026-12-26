@@ -497,7 +497,7 @@ Unk_8a9570_Name Unk_1453d80(void* name);
 u8 Unk_7fa500(u32 rule, u32 client);
 u8 Unk_7facf0(u32 rule, u32 arg1);
 bool Unk_7faf80(u32 rule, u8 arg1, u32 client);
-bool Unk_7fb740(u32 rule, u8 arg1, u8 arg2, u32 client);
+bool Unk_7fb740(u32 rule, u8 arg1, u8 kind, s32 client);
 void Unk_891d80(void* self, void* arg1);
 void Unk_892bf0(void* self, u64 arg1, u32 arg2);
 u32 Unk_892e60(u64 self);
