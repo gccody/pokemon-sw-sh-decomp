@@ -87,7 +87,7 @@ Unk_82ce80_Entry* Unk_82ce80(void* self, u8 index);
 // The event's targets: a count in variable 5, the Pokemon from variable 6
 // (as in Unk_819600.cpp).
 static inline u8 Unk_81ad70_Target(const Unk_819600_Self* self, u8 index) {
-    void* event = self->field_30;
+    Unk_7e8a20* event = self->field_30;
     if (index < Unk_7e9830(event, 5))
         return Unk_7e9830(event, 6 + index);
     return 0x1f;

@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7e8a20;
 struct Unk_23ac958;
 struct Unk_7c2d80_Main;
 struct Unk_7e9ba0;
@@ -622,7 +623,7 @@ bool Unk_81be10(const Unk_819600_Self*, u8);
 bool Unk_7f0b70_check(const Unk_7f0b70*);
 u8 Unk_8198c0(const Unk_819600_Self*, u8);
 void Unk_81aa40(const Unk_819600_Self*, const Unk_856990_Arg&);
-u32 Unk_7e9830(void*, u16);
+u32 Unk_7e9830(Unk_7e8a20*, u16);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0*);
 void Unk_8196c0_call(const Unk_8196c0*);
 u8 Unk_819610(const Unk_819600_Self*);
@@ -1589,10 +1590,10 @@ void Unk_87b910(void* a0, u8 a1) {
 // 0x710087baf0
 void Unk_87baf0(void* a0, u8 a1) {
     Unk_87baf0_Self* self = static_cast<Unk_87baf0_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1602,10 +1603,10 @@ void Unk_87baf0(void* a0, u8 a1) {
 // 0x710087bbd0
 void Unk_87bbd0(void* a0, u8 a1) {
     Unk_87bbd0_Self* self = static_cast<Unk_87bbd0_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1616,10 +1617,10 @@ void Unk_87bbd0(void* a0, u8 a1) {
 // 0x710087bc50
 void Unk_87bc50(void* a0, u8 a1) {
     Unk_87bc50_Self* self = static_cast<Unk_87bc50_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1635,11 +1636,11 @@ void Unk_87bc50(void* a0, u8 a1) {
 // 0x710087bce0
 void Unk_87bce0(void* a0, u8 a1) {
     Unk_87bce0_Self* self = static_cast<Unk_87bce0_Self*>(a0);
-    u32 r0 = Unk_7e9830(self->field_30, 2);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2);
     if (r0 != a1) {
         return;
     }
-    u32 r1 = Unk_7e9830(self->field_30, 0x12);
+    u32 r1 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r1 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1675,10 +1676,10 @@ void Unk_87bce0(void* a0, u8 a1) {
 // 0x710087bf10
 void Unk_87bf10(void* a0, u8 a1) {
     Unk_87bf10_Self* self = static_cast<Unk_87bf10_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1698,10 +1699,10 @@ void Unk_87bf10(void* a0, u8 a1) {
 // 0x710087bfd0
 void Unk_87bfd0(void* a0, u8 a1) {
     Unk_87bfd0_Self* self = static_cast<Unk_87bfd0_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }

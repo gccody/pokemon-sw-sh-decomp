@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_804630_Flow;
 struct Unk_23acc98;
 struct Unk_23ae680;
 struct Unk_7c2d80_Main;
@@ -74,7 +75,7 @@ void Unk_8126d0(const Unk_811d90_Self*, u8);
 void Unk_8124b0(void*, u8, u32, s32);
 u32 Unk_7eef50(void*, u32);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
-void Unk_804ad0(void*, u32, u32, u32, u32, void*, Unk_830590_Value*);
+void Unk_804ad0(Unk_804630_Flow*, u32, u32, u32, u32, void*, Unk_830590_Value*);
 void Unk_83fef0(void*, void*, void*);
 void* Unk_828650_getField480(const Unk_828650*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
@@ -139,7 +140,8 @@ void Unk_8546d0(Unk_23ae680* a0, Unk_8546d0_Result& a1, const Unk_8546d0_Arg& a2
     Unk_8546d0_Local80 l1;
     Unk_8546d0_Local88 l2;
     Unk_8546d0_S0 l0;
-    Unk_804ad0(r12, v5, v5, v5, 0, r0, reinterpret_cast<Unk_830590_Value*>(&l0));
+    Unk_804ad0(static_cast<Unk_804630_Flow*>(r12), v5, v5, v5, 0, r0,
+               reinterpret_cast<Unk_830590_Value*>(&l0));
     u8 v6 = reinterpret_cast<Unk_8546d0_Arg2*>(const_cast<Unk_8546d0_Arg*>(&a2))->field_8;
     l1.field_0 = r0;
     l1.field_10 = &l0;

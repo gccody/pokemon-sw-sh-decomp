@@ -24,7 +24,7 @@ struct Unk_7ca1c0;
 struct Unk_7cb3d0;
 struct Unk_7eef40;
 u32 Unk_7ca1c0_getField150(const Unk_7ca1c0* self);
-u32 Unk_7cb3d0_call(const Unk_7cb3d0* self, u32 slot, u32 step);
+u32 Unk_7cb3d0_call(const Unk_7cb3d0* self, u8 slot, u32 step);
 u32 Unk_7eef50(void* self, u32 kind);
 u16 Unk_7eef40_getField70(const Unk_7eef40* self);
 bool Unk_8a8290(u8 id);

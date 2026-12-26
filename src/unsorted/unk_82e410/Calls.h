@@ -5,6 +5,7 @@
 #include "unsorted/unk_82e410/Event.h"
 #include "unsorted/unk_82e410/Kinds.h"
 
+struct Unk_7e8a20;
 struct Unk_7e8c60;
 struct Unk_7e9b00_Node;
 struct Unk_7e9ba0;
@@ -22,7 +23,7 @@ u32 Unk_780d70(u32 move);
 u32 Unk_7cc000(void* self, u8 pokeId);
 const Unk_7eaac0_Pool* Unk_7e8c60_call(const Unk_7e8c60* self);
 void Unk_7e8d00(void* self, void* node);
-u32 Unk_7e9830(void* self, u16 label);
+u32 Unk_7e9830(Unk_7e8a20* self, u16 label);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0* self);
 Unk_7e9b00_Node* Unk_7eafc0(const Unk_7eaac0_Pool* self, u8 kind, u8 owner);
 Unk_7e9b00_Node* Unk_7eb050(const Unk_7eaac0_Pool* self, Unk_7e9b00_Node* node, bool arg2);

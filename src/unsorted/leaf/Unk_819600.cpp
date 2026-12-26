@@ -3,17 +3,18 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7e8a20;
 struct Unk_819600 {
     u8 _0[0x30];
     void* field_30;
 };
 PKMN_OFFSET_ASSERT(Unk_819600, field_30, 0x30);
 
-void Unk_7e9830(void*, u16);
+void Unk_7e9830(Unk_7e8a20*, u16);
 
 // 0x7100819600
 void Unk_819600_call(const Unk_819600* self, u32 value) {
-    Unk_7e9830(self->field_30, value);
+    Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), value);
 }
 
 struct Unk_819630 {
@@ -22,11 +23,11 @@ struct Unk_819630 {
 };
 PKMN_OFFSET_ASSERT(Unk_819630, field_30, 0x30);
 
-void Unk_7e9830(void*, u16);
+void Unk_7e9830(Unk_7e8a20*, u16);
 
 // 0x7100819630
 void Unk_819630_call(const Unk_819630* self) {
-    Unk_7e9830(self->field_30, 0x1b);
+    Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x1b);
 }
 
 struct Unk_819640 {
@@ -35,11 +36,11 @@ struct Unk_819640 {
 };
 PKMN_OFFSET_ASSERT(Unk_819640, field_30, 0x30);
 
-void Unk_7e97b0(void*, u32, u32);
+void Unk_7e97b0(Unk_7e8a20*, u32, u32);
 
 // 0x7100819640
 void Unk_819640_call(const Unk_819640* self, u32 value, u32 arg2) {
-    Unk_7e97b0(self->field_30, value, arg2);
+    Unk_7e97b0(static_cast<Unk_7e8a20*>(self->field_30), value, arg2);
 }
 
 struct Unk_819650 {
@@ -48,11 +49,11 @@ struct Unk_819650 {
 };
 PKMN_OFFSET_ASSERT(Unk_819650, field_30, 0x30);
 
-void Unk_7e97b0(void*, u32, u32);
+void Unk_7e97b0(Unk_7e8a20*, u32, u32);
 
 // 0x7100819650
 void Unk_819650_call(const Unk_819650* self, u8 value) {
-    Unk_7e97b0(self->field_30, 0x25, value);
+    Unk_7e97b0(static_cast<Unk_7e8a20*>(self->field_30), 0x25, value);
 }
 
 struct Unk_819660 {
@@ -411,7 +412,7 @@ struct Unk_81bf10 {
 };
 PKMN_OFFSET_ASSERT(Unk_81bf10, field_0, 0x0);
 
-void Unk_7cb3d0_call(const Unk_7cb3d0*, u32, u32);
+void Unk_7cb3d0_call(const Unk_7cb3d0*, u8, u32);
 
 // 0x710081bf10
 void Unk_81bf10_call(const Unk_81bf10* self, u32 value, u32 arg2) {

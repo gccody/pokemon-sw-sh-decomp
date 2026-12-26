@@ -54,7 +54,7 @@ u32 Unk_802bc0(const Unk_802660_Self*, u8, u8);
 bool Unk_82aca0(const Unk_23acc98*, u32);
 void* Unk_82ab10(void*, u8);
 u32 Unk_7ef250_getField271(const Unk_7ef250*);
-bool Unk_82ad70(void*, u32);
+bool Unk_82ad70(void*, u8);
 u8 Unk_82ac10_call(const Unk_82ac10*, u32);
 Unk_84d540_Local80 Unk_7cafa0(const Unk_7c2d80_Main*);
 void Unk_848a60(u64, void*);

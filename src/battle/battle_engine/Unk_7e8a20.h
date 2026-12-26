@@ -16,10 +16,10 @@ void Unk_7e9610(Unk_7e8a20* self, u16 label, u32 value);
 void Unk_7e9680(Unk_7e8a20* self, u16 label, u32 value);
 void Unk_7e9720(Unk_7e8a20* self, u16 label, u32 value, u32 min, u32 max);
 void Unk_7e98a0(Unk_7e8a20* self, u16 label, void* value);
-void Unk_7e8f60_call(void* self, u64 event);
+void Unk_7e8f60_call(Unk_7e8a20* self, u32 event);
 void Unk_7e9050_call(void* self, u64 event);
 
 // Declared as src/unsorted/leaf/Unk_819600.cpp declares them (its callers
 // there match): the system as a void*.
-u32 Unk_7e9830(void* self, u16 label);
-bool Unk_7e97b0(void* self, u32 label, u32 value);
+u32 Unk_7e9830(Unk_7e8a20* self, u16 label);
+bool Unk_7e97b0(Unk_7e8a20* self, u32 label, u32 value);

@@ -9,11 +9,12 @@ struct Unk_80e820;
 struct Unk_812cc0;
 struct Unk_812db0;
 struct Unk_812e10;
+struct Unk_804630_Flow;
 struct Unk_812e30;
 struct Unk_813320;
 struct Unk_813330;
 struct Unk_82d670;
-void Unk_804ad0(void* self,
+void Unk_804ad0(Unk_804630_Flow* self,
                 u32 arg1,
                 u32 arg2,
                 u32 arg3,
@@ -90,7 +91,7 @@ void Unk_8636a0(Unk_23b1280* self, Unk_23acc98_Result& result, const Unk_8636a0_
     Unk_830590_Value value;
     void* flow = Unk_23acc98_Field38(self);
     const u32 n = arg.field_4;
-    Unk_804ad0(flow, n, n, n, 0, object, &value);
+    Unk_804ad0(static_cast<Unk_804630_Flow*>(flow), n, n, n, 0, object, &value);
     Unk_830590_Info info;
     Unk_812ec0(&info);
     Unk_813270* targets = reinterpret_cast<Unk_813270*>(&info);

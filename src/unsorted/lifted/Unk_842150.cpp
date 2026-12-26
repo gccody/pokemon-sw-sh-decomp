@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_23acc98;
 struct Unk_23acc98_Result;
 struct Unk_23adbf8;
 struct Unk_7ca1c0;
@@ -50,7 +51,7 @@ void Unk_812ee0(Unk_813270*);
 u32 Unk_82abb0(void*, u8);
 bool Unk_80d220(Unk_804630_Flow*, const Unk_7ee6b0*, const u32*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
-void Unk_842c20(u64, void*, void*, void*, u8, void*, u32, u64, u64);
+void Unk_842c20(const Unk_23acc98*, void*, void*, void*, u8, void*, u8, u64, u64);
 void Unk_842920(u64, void*, void*, void*, u8, void*, u32, u64, u64);
 void Unk_8427b0(u64, void*, void*, void*, Unk_Tag, void*, u8, u64);
 bool Unk_80cf50(Unk_804630_Flow*, const Unk_7ee6b0*, bool);
@@ -116,8 +117,8 @@ void Unk_842150(Unk_23adbf8* a0, Unk_23acc98_Result&, const Unk_842150_Arg& a2) 
     void* p5 = reinterpret_cast<Unk_842150_Arg2*>(const_cast<Unk_842150_Arg*>(&a2))->field_18;
     switch (Unk_7ca1c0_getField150(static_cast<const Unk_7ca1c0*>(r0))) {
         case 2:
-            Unk_842c20(reinterpret_cast<u64>(a0), r0, r1, p3, static_cast<u8>(v4), p4, v1,
-                       reinterpret_cast<u64>(p5), reinterpret_cast<u64>(&l0));
+            Unk_842c20(reinterpret_cast<const Unk_23acc98*>(a0), r0, r1, p3, static_cast<u8>(v4),
+                       p4, v1, reinterpret_cast<u64>(p5), reinterpret_cast<u64>(&l0));
             break;
         case 1:
             Unk_842920(reinterpret_cast<u64>(a0), r0, r1, p3, static_cast<u8>(v4), p4, v1,

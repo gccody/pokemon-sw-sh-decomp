@@ -15,8 +15,8 @@ void Unk_7e94d0(Unk_7e8a20*);
 void Unk_7e9610(Unk_7e8a20*, u16, u32);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_7e9680(Unk_7e8a20*, u16, u32);
-void Unk_7e8f60_call(void*, u64);
-u32 Unk_7e9830(void*, u16);
+void Unk_7e8f60_call(Unk_7e8a20*, u32);
+u32 Unk_7e9830(Unk_7e8a20*, u16);
 void Unk_7e9510(Unk_7e8a20*);
 
 // 0x710080bde0
@@ -38,9 +38,9 @@ bool Unk_80bde0(void* a0, void* a1, void* a2, u32, void* a4) {
     Unk_7e9610(static_cast<Unk_7e8a20*>(self->field_10), 0x24, r0);
     Unk_7e9680(static_cast<Unk_7e8a20*>(self->field_10), 0x49, 1);
     Unk_7e9680(static_cast<Unk_7e8a20*>(self->field_10), 0x56, *p4_);
-    Unk_7e8f60_call(self->field_10, 0xbd);
-    u32 v0 = Unk_7e9830(self->field_10, 0x49) != 0;
-    *p4_ = Unk_7e9830(self->field_10, 0x56) != 0;
+    Unk_7e8f60_call(static_cast<Unk_7e8a20*>(self->field_10), 0xbd);
+    u32 v0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x49) != 0;
+    *p4_ = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x56) != 0;
     Unk_7e9510(static_cast<Unk_7e8a20*>(self->field_10));
     return v0 != 0;
 }
