@@ -283,6 +283,12 @@ struct Unk_239a418_Ref<Unk_239a418_Handle> {
     Unk_13441d0_Local38_0* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_239a418_Handle>, field_0, 0x0);
+class Unk_239a418;
+template <>
+struct Unk_239a418_Ref<Unk_239a418> {
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    Unk_1340e50_Arg2_0* field_0;
+};
 struct Unk_13441d0_Arg1_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -789,9 +795,8 @@ Unk_133e930_Self_8* Unk_133e930(void* a0) {
 }
 
 // 0x7101340e50
-void Unk_1340e50(void* a0, void* a1, void* a2) {
-    Unk_1340e50_Arg2_0** p2_ = static_cast<Unk_1340e50_Arg2_0**>(a2);
-    Unk_1340e50_Arg2_0* p0 = *p2_;
+void Unk_1340e50(void* a0, void* a1, Unk_239a418_Ref<Unk_239a418> a2) {
+    Unk_1340e50_Arg2_0* p0 = a2.field_0;
     Unk_1340e50_Arg2_0* l0;
     l0 = p0;
     if (p0 != nullptr) {
@@ -802,7 +807,7 @@ void Unk_1340e50(void* a0, void* a1, void* a2) {
     } else {
         Unk_1340f30(a0, a1, &l0);
     }
-    Unk_1340e50_Arg2_0* p1 = *p2_;
+    Unk_1340e50_Arg2_0* p1 = a2.field_0;
     Unk_1340e50_Arg2_0* l1;
     l1 = p1;
     if (p1 == nullptr) {

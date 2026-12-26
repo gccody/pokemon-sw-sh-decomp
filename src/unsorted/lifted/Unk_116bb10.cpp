@@ -608,7 +608,7 @@ u32 Unk_116c8d0(void*);
 void Unk_116c770(void*, u32);
 u64* Unk_5b9220(const Unk_5b9220_Motion&);
 void Unk_5b5790_getField8Ptr(Unk_5b5790*);
-void Unk_116e170(void*, u64);
+void Unk_116e170(void*, void*);
 void Unk_116e4d0(void*, void*);
 u64* Unk_5a00c0_getField8Ptr(Unk_5a00c0*);
 extern "C" int strncmp(const char*, const char*, unsigned long);
@@ -748,7 +748,7 @@ Unk_116e860_Arg1_20* Unk_116e860(void* a0, void* a1) {
         reinterpret_cast<Unk_116e860_Arg1_20_48*>(&p0->field_48)->vf2();
     }
     l0.field_28 = p1_->field_28;
-    Unk_116e170(*self, reinterpret_cast<u64>(&l0));
+    Unk_116e170(*self, &l0);
     Unk_116e860_Arg1_20* p1 = l0.field_20;
     if (p1 != nullptr) {
         u64 r0 = reinterpret_cast<Unk_116e860_Arg1_20_48*>(&p1->field_48)->vf3();

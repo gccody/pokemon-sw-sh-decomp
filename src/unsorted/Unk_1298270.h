@@ -10,7 +10,9 @@
 // An entry of the table: its state and a flag.
 struct Unk_13736e0_Entry {
     u8 field_0;
-    u8 _1[0x7];
+    u8 field_1;  // how it went
+    u8 field_2;  // the list of who was sent
+    u8 _3[0x5];
     s64 field_8;  // when it was started
     u8 _10[0x8];
     u8 field_18;  // how many hours it takes
@@ -51,7 +53,7 @@ public:
     s32 Unk_129e9b0(s32 index);                 // exp_grade
     s32 Unk_129ea20(s32 index);                 // effort_type
     s32 Unk_129ea90(s32 index);                 // effort_value
-    u32 Unk_129eb00(s32 index);                 // effort_up
+    bool Unk_129eb00(s32 index);                // effort_up
     f32 Unk_129eb80(s32 index);                 // exp_bonus_factor
     s32 Unk_129ee70(s32 index);                 // reward_rank
     Unk_11069b0_String Unk_129e490(s32 index);  // description_txt

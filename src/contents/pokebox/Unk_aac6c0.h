@@ -78,7 +78,7 @@ void Unk_13506d0(u64 boxes, u32 box, u32 index, void* object);
 bool Unk_13510b0(u64 boxes, void* box, void* index, void* object);
 void Unk_1353620(void* teams, u32 box, u32 index, u32 toBox, u32 toIndex);
 u32 Unk_1353ad0(u64 teams, u32 team, u32 index);
-u32 Unk_1353b00(u64 teams, u32 team, u32 index);
+u32 Unk_1353b00(Unk_239a418* teams, u32 team, u32 index);
 bool Unk_1353b50(u64 teams, u32 team, u32 index);
 bool Unk_1353bb0(u64 teams, u32 box, u32 index);
 void Unk_1353f20(u64 teams, u32 box, u32 index);

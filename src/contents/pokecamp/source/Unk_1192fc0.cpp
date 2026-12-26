@@ -88,7 +88,7 @@ void Unk_119d900_update();
 void Unk_119d910_set(Unk_119d910 const*, Unk_119d910*);
 void Unk_119d930_set(Unk_119d930 const*, Unk_119d930*);
 void Unk_119c8a0(void*);
-void Unk_119ca50(void*);
+Unk_1f2da68_Value Unk_119ca50(void*);
 void Unk_119cce0(void*);
 void Unk_119cdc0(void*);
 void Unk_119d0f0(void*);
