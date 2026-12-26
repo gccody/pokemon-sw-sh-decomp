@@ -35,7 +35,7 @@ struct Unk_3ed770_Self {
     u8 field_80[0x10];
     Unk_Array<u64, Unk_Pool2385820> field_90;
 };
-void Unk_3ebb80(void*, void*);
+u32 Unk_3ebb80(void*, void*);
 void Unk_3eba40(void*, void*);
 
 // 0x71003ec6d0

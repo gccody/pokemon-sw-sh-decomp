@@ -329,10 +329,3 @@ u32 Unk_3ed2b0(void* a0, u64 key, void* a2) {
     }
     return result == 1 ? 1 : 0x34;
 }
-
-struct Unk_3ee1d0_Item {
-    u8 _0[0x20];
-};
-
-// 0x71003ee1d0
-template Unk_3ee1d0_Item* Unk_BlockPool<Unk_3ee1d0_Item, 64>::Take();
