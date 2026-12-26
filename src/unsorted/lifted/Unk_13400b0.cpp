@@ -6,6 +6,7 @@
 #include <types.h>
 #include <new>
 
+struct Unk_239a418;
 struct Unk_14aaec0_Parts;
 struct Unk_239a498;
 struct Unk_23f3840;
@@ -700,12 +701,12 @@ u8 Unk_1353ad0(u64 a0, u32 a1, u32 a2) {
 }
 
 // 0x7101353b00
-u8 Unk_1353b00(u64 a0, u32 a1, u32 a2) {
+u8 Unk_1353b00(Unk_239a418* a0, u32 a1, u32 a2) {
     u32 v0 = a1;
     u64 v1 = static_cast<u64>(v0 > 5 ? 0 : a1) * 0xc;
     u32 v2 = a2 > 5 ? 0 : a2;
-    return reinterpret_cast<Unk_1353b00_S0*>(static_cast<u8*>(reinterpret_cast<void*>(v1)) + a0 +
-                                             0x524)[v2]
+    return reinterpret_cast<Unk_1353b00_S0*>(static_cast<u8*>(reinterpret_cast<void*>(v1)) +
+                                             reinterpret_cast<u64>(a0) + 0x524)[v2]
         .field_0;
 }
 

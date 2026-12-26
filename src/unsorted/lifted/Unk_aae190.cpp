@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a418;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -56,7 +57,7 @@ PKMN_OFFSET_ASSERT(Unk_aae190_Self, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_aae190_Self, field_78, 0x78);
 u32 Unk_1353ad0(u64, u32, u32);
 void Unk_134f3e0(u64, void*, u32, u32);
-u32 Unk_1353b00(u64, u32, u32);
+u32 Unk_1353b00(Unk_239a418*, u32, u32);
 
 // 0x7100aae190
 void Unk_aae190(void* a0, u32 a1, u32 a2, u32 a3) {
@@ -71,7 +72,8 @@ void Unk_aae190(void* a0, u32 a1, u32 a2, u32 a3) {
             Unk_239a418_Ref<void> l0((self->field_78));
             u32 v1 = a2 - 1;
             u32 r0 = Unk_1353ad0(self->field_70, v1, a3);
-            Unk_134f3e0(v0, &l0, r0, Unk_1353b00(self->field_70, v1, a3));
+            Unk_134f3e0(v0, &l0, r0,
+                        Unk_1353b00(reinterpret_cast<Unk_239a418*>(self->field_70), v1, a3));
         }
         return;
     }

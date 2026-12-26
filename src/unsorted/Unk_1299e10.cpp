@@ -11,8 +11,8 @@ bool Unk_7690e0_call(const Unk_7690e0*);
 
 // What a job gives: to its own type, and to another (6: none).
 struct Unk_1299e10_Efforts {
-    u32 field_0;
-    u32 field_4;
+    s32 field_0;
+    s32 field_4;
     u32 field_8;
 };
 
@@ -24,16 +24,16 @@ inline u16 Unk_ItemOf(const Unk_762d70* const& pokemon) {
 Unk_1299e10_Efforts Unk_1299e10(Unk_1298270_Jobs* self,
                                 s32 index,
                                 const Unk_762d70* const& pokemon) {
-    u32 effort = self->Unk_129ea90(index);
-    u32 rate = Unk_ItemOf(pokemon) == 0xd7 ? 2 : 1;
-    u32 bonus = 8;
+    s32 effort = self->Unk_129ea90(index);
+    s32 rate = Unk_ItemOf(pokemon) == 0xd7 ? 2 : 1;
+    s32 bonus = 8;
     if (Unk_7690e0_call(reinterpret_cast<const Unk_7690e0*>(pokemon))) {
         rate *= 2;
         bonus *= 2;
     }
     const s32 type = self->Unk_129ea20(index);
     u32 other = 6;
-    u32 extra = 0;
+    s32 extra = 0;
     auto give = [&](s32 kind) {
         if (type != kind) {
             other = kind;

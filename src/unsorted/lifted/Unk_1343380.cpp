@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 struct Unk_14aaec0_Parts;
 struct Unk_762d50;
 template <typename T>
@@ -71,9 +73,9 @@ extern u8 Unk_1f33c20 __attribute__((visibility("hidden")));
 extern u8 Unk_1f33c30 __attribute__((visibility("hidden")));
 
 // 0x7101343380
-Unk_14aad40_Result* Unk_1343380(void* a0, void* a1) {
+Unk_14aad40_Result* Unk_1343380(void* a0, Unk_239a418_Ref<Unk_239a418> a1) {
     Unk_1343380_Self* self = static_cast<Unk_1343380_Self*>(a0);
-    Unk_1343380_Arg1_0** p1_ = static_cast<Unk_1343380_Arg1_0**>(a1);
+    Unk_1343380_Arg1_0** p1_ = reinterpret_cast<Unk_1343380_Arg1_0**>(&a1);
     Unk_1343380_Self_4c8* p0 = self->field_4c8;
     void* r0 = (*p1_)->vf10(0);
     bool r1 = Unk_762d50_call(static_cast<const Unk_762d50*>(r0));

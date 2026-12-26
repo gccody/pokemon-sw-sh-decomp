@@ -130,7 +130,7 @@ bool Unk_aa2b00(void*);
 // The teams: which box (32 and over: none) and slot an entry names, how many
 // it has, and setting one, which returns the entry that had it (6: none).
 u32 Unk_1353ad0(u64, u32 team, u32 index);
-u32 Unk_1353b00(u64, u32 team, u32 index);
+u32 Unk_1353b00(Unk_239a418*, u32 team, u32 index);
 bool Unk_1354430(void*, u32 box, u32 slot);
 bool Unk_1353b50(u64, u32 team, u32 index);
 u32 Unk_1353ec0(u64, u32 team);
@@ -1476,10 +1476,12 @@ bool Unk_aa1f00(void* a0) {
             }
         } else {
             const u32 fromBox = Unk_1353ad0(teams, from->box - 1, from->row);
-            const u32 fromIndex = Unk_1353b00(teams, from->box - 1, from->row);
+            const u32 fromIndex =
+                Unk_1353b00(reinterpret_cast<Unk_239a418*>(teams), from->box - 1, from->row);
             const u32 team = slot.box - 1;
             const u32 toBox = Unk_1353ad0(teams, team, slot.index);
-            const u32 toIndex = Unk_1353b00(teams, team, slot.index);
+            const u32 toIndex =
+                Unk_1353b00(reinterpret_cast<Unk_239a418*>(teams), team, slot.index);
             if (from->box == slot.box) {
                 Unk_ab2a90(static_cast<Unk_ab2a90_Self*>(marks), 1, from->row, false);
                 Unk_1354530(teams, team, slot.index, fromBox, fromIndex);
@@ -1600,7 +1602,8 @@ void Unk_aa3bb0(void* a0) {
                 const u32 index =
                     Unk_aaf5d0(from->kind, from->column, from->row + static_cast<u32>(i));
                 entries[i].box = Unk_1353ad0(teams, from->box - 1, index);
-                entries[i].index = Unk_1353b00(teams, from->box - 1, index);
+                entries[i].index =
+                    Unk_1353b00(reinterpret_cast<Unk_239a418*>(teams), from->box - 1, index);
             }
             for (size_t i = 0; i < from->rows; ++i) {
                 if (entries[i].box >= 32 || entries[i].index >= 30)

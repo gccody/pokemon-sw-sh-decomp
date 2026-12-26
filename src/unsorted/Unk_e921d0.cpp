@@ -52,7 +52,7 @@ bool Unk_135a1a0(Unk_239a418*, u64);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100e921d0
-u32 Unk_e921d0(u64) {
+u32 Unk_e921d0(Unk_239a418*) {
     const u64 keys[] = {0x22936f41299e4801, 0xa8094414ff80169d, 0x82d47cf97f29d95e,
                         0xe10dc20971bfded1, 0xcfe185418bcbbcde, 0xe0522bd5fe5a7d5f,
                         0xd02c8568c90b46c2, 0x2277dcc8375fd6a8};

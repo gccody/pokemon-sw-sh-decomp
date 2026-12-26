@@ -54,7 +54,7 @@ s32 Unk_1298270_Jobs::Unk_129ea90(s32 index) {
 }
 
 // 0x710129eb00
-u32 Unk_1298270_Jobs::Unk_129eb00(s32 index) {
+bool Unk_1298270_Jobs::Unk_129eb00(s32 index) {
     Unk_1106320_Node job = field_120.Unk_1106320(index);
     return job.Unk_11063e0("effort_up").Unk_11065b0(0) == 1;
 }

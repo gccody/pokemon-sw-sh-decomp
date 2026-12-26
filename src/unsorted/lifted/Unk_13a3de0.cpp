@@ -299,7 +299,7 @@ struct Unk_239a418_Handle {
     Unk_239a418_Handle() {}
     Unk_239a418_Handle(const Unk_239a418_Handle&);
 };
-u8 Unk_e921d0(u64);
+u8 Unk_e921d0(Unk_239a418*);
 void Unk_d6c410(void*, void*, u64);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -348,7 +348,7 @@ bool Unk_13a3de0(void* a0, void* a1) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf2();
     }
-    r0->field_68 = Unk_e921d0(reinterpret_cast<u64>(p1));
+    r0->field_68 = Unk_e921d0(reinterpret_cast<Unk_239a418*>(p1));
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
     }

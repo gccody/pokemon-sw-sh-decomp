@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_239a418;
 struct Unk_1354890;
 template <typename>
 struct Unk_239a418_Ref;
@@ -113,7 +114,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90, field_48, 0x48);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_134f3a0(u64, void*, u32, u32);
 u32 Unk_1353ad0(u64, u32, u32);
-u32 Unk_1353b00(u64, u32, u32);
+u32 Unk_1353b00(Unk_239a418*, u32, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -193,8 +194,9 @@ void* Unk_12d2130(void* a0) {
                 if (p8 != nullptr) {
                     reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p8->field_48)->vf2();
                 }
-                Unk_134f3a0(reinterpret_cast<u64>(p6), &l0, r1,
-                            Unk_1353b00(reinterpret_cast<u64>(p8), self->field_8, self->field_4));
+                Unk_134f3a0(
+                    reinterpret_cast<u64>(p6), &l0, r1,
+                    Unk_1353b00(reinterpret_cast<Unk_239a418*>(p8), self->field_8, self->field_4));
                 if (p8 != nullptr) {
                     reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p8->field_48)->vf3();
                 }

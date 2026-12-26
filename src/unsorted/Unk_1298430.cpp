@@ -26,7 +26,7 @@ static bool Unk_CanOpen(Unk_1298270_Jobs* self, Unk_13736e0_Owner* table, const 
         }
         case 2: {
             const Unk_13736e0_Entry* entry = Unk_13736e0(table, self->Unk_129e3b0(index) - 1);
-            return entry->field_0 == 4 && entry->_1[0] == 2;
+            return entry->field_0 == 4 && entry->field_1 == 2;
         }
         case 4:
             return Unk_12985d0(reinterpret_cast<u64>(self)) >= self->Unk_129e420(index);
