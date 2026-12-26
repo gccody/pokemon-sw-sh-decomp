@@ -4,13 +4,6 @@
 #include <types.h>
 
 struct Unk_239a418_Allocator;
-struct Unk_78ebd0_Self {
-    s32 field_0;
-    u8 _4[0x4];
-    u8 field_8[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_78ebd0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_78ebd0_Self, field_8, 0x8);
 struct Unk_23a7d80 {
     virtual ~Unk_23a7d80();
     virtual void vf2();
@@ -64,24 +57,7 @@ struct Unk_78f150_Self_2b8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_78f150_Self_2b8, field_48, 0x48);
-void Unk_78e370(void*, void*, u64, u64, void*, void*);
-extern "C" void* malloc(unsigned long);
-extern "C" void* memcpy(void*, const void*, unsigned long);
-extern "C" void free(void*);
 void* Unk_e7c160(void*);
-
-// 0x710078ebd0
-void Unk_78ebd0(void* a0, void* a1, void* a2) {
-    Unk_78ebd0_Self* self = static_cast<Unk_78ebd0_Self*>(a0);
-    if (a1 != a2) {
-        Unk_78e370(a2, a1, 1, 1, self->field_8, self);
-        return;
-    }
-    void* r0 = malloc(static_cast<u64>(self->field_0) << 3);
-    Unk_78e370(r0, a1, 1, 1, self->field_8, self);
-    memcpy(a1, static_cast<const void*>(r0), static_cast<u64>(self->field_0) << 3);
-    free(r0);
-}
 
 // 0x710078ec70
 Unk_23a7d80::Unk_23a7d80() {}

@@ -47,7 +47,7 @@ SIMILAR = 3
 SNIPPET_LINES = 40
 HEADER_DIRS = ("include", "src", "lib")
 HEADER_SKIP = ("lib/physx", "lib/yebis", "lib/protobuf", "lib/curl", "lib/freetype", "lib/lua", "lib/zlib",
-               "lib/miniz", "lib/wslay", "include/libc", "include/libcxx")
+               "lib/miniz", "lib/kissfft", "lib/wslay", "include/libc", "include/libcxx")
 
 
 # --------------------------------------------------------------------------- pure parts (tested)

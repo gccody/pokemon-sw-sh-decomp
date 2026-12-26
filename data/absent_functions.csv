@@ -3621,6 +3621,9 @@ inflateSetDictionary,zlib 1.2.5 (YEBIS): not in the executable (unreferenced and
 inflateSync,zlib 1.2.5 (YEBIS): not in the executable (unreferenced and dropped by the linker; no exact copy anywhere in main)
 inflateSyncPoint,zlib 1.2.5 (YEBIS): not in the executable (unreferenced and dropped by the linker; no exact copy anywhere in main)
 inflateUndermine,zlib 1.2.5 (YEBIS): not in the executable (unreferenced and dropped by the linker; no exact copy anywhere in main)
+kiss_fft_cleanup,"KISS FFT 1.3.0: not in the executable (unreferenced, so dropped by the linker)"
+kiss_fft_next_fast_size,"KISS FFT 1.3.0: not in the executable (unreferenced, so dropped by the linker)"
+kiss_fft_stride,"KISS FFT 1.3.0: not in the executable: inlined into kiss_fft, its only caller, so the out-of-line copy is dropped"
 l_alloc@lauxlib,"not in the executable, like luaL_newstate"
 luaC_runtilstate,"not in the executable: inlined into all its callers (all in lgc.c), so the out-of-line copy is dropped"
 luaL_execresult,"not in the executable: its only callers (io_pclose, os_execute) were removed"
