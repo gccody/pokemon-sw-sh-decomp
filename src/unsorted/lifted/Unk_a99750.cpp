@@ -30,7 +30,8 @@ u32 Unk_762d70_call(const Unk_762d70*);
 Unk_aafbb0_Result* Unk_aafbb0_getField690Ptr(Unk_aafbb0*);
 void Unk_aaf920(void*, u32, u32, u32);
 bool Unk_aa8470(void*, u32, u32, u32);
-void Unk_ab2d40(void*, u32, u32, u32, bool);
+struct Unk_ab0c80_Self;
+void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);
 
 // 0x7100a99750
 void Unk_a99750(void* a0, u32 a1, u32 a2, u32 a3, bool a4, bool a5) {
@@ -51,16 +52,16 @@ void Unk_a99750(void* a0, u32 a1, u32 a2, u32 a3, bool a4, bool a5) {
     void* p0 = self->field_5f0;
     if (a5) {
         if (!static_cast<u16>(r2)) {
-            Unk_ab2d40(p0, v0, a3, 1, true);
+            Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p0), v0, a3, 1, true);
             return;
         }
-        Unk_ab2d40(p0, v0, a3, 1, false);
+        Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p0), v0, a3, 1, false);
     } else {
         u32 v2 = Unk_aa8470(self, a1, a2, a3) ? 0 : 2;
         if (!static_cast<u16>(r2)) {
-            Unk_ab2d40(p0, v0, a3, v2, true);
+            Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p0), v0, a3, v2, true);
             return;
         }
-        Unk_ab2d40(p0, v0, a3, v2, false);
+        Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p0), v0, a3, v2, false);
     }
 }

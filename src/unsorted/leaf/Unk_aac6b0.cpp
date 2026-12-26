@@ -21,17 +21,6 @@ u32 Unk_aad500_getField80(const Unk_aad500* self) {
     return self->field_80;
 }
 
-struct Unk_aad510 {
-    u8 _0[0x80];
-    u32 field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_aad510, field_80, 0x80);
-
-// 0x7100aad510
-void Unk_aad510_clearField80(Unk_aad510* self) {
-    self->field_80 = 0;
-}
-
 struct Unk_aafb90 {
     u8 _0[0x690];
     u32 field_690;
@@ -148,11 +137,12 @@ struct Unk_ab2040 {
 };
 PKMN_OFFSET_ASSERT(Unk_ab2040, field_300c, 0x300c);
 
-void Unk_ab2050(void*, u32, u32);
+struct Unk_ab0c80_Self;
+void Unk_ab2050(Unk_ab0c80_Self*, u32, u32);
 
 // 0x7100ab2040
 void Unk_ab2040_call(Unk_ab2040* self, u32 value) {
-    Unk_ab2050(self, value, self->field_300c >> 0x1a);
+    Unk_ab2050(reinterpret_cast<Unk_ab0c80_Self*>(self), value, self->field_300c >> 0x1a);
 }
 
 struct Unk_e807f0;

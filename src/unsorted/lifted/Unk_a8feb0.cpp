@@ -258,7 +258,8 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void* Unk_aac6b0_call(void*, u32, u32, u32);
 u16 Unk_762d70_call(const Unk_762d70*);
-void Unk_ab2d40(void*, u32, u32, u32, bool);
+struct Unk_ab0c80_Self;
+void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);
 bool Unk_aa8470(void*, u32, u32, u32);
 u32 Unk_13533f0(void*);
 
@@ -484,7 +485,8 @@ void Unk_aa90a0(void* a0) {
             v1 = false;
         }
         void* p2 = self->field_5f0;
-        Unk_ab2d40(p2, 0, v0, Unk_aa8470(self, 0, r0, v0) ? 0 : 2, v1);
+        Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p2), 0, v0, Unk_aa8470(self, 0, r0, v0) ? 0 : 2,
+                   v1);
         u32 v2 = v0 + 1;
         v0 = v2;
     } while (v0 != 0x1e);
@@ -502,7 +504,7 @@ void Unk_aa90a0(void* a0) {
         v5 = false;
     }
     void* p3 = self->field_5f0;
-    Unk_ab2d40(p3, 3, 0, Unk_aa8470(self, 1, v4, 0) ? 0 : 2, v5);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p3), 3, 0, Unk_aa8470(self, 1, v4, 0) ? 0 : 2, v5);
     bool v6;
     if (self->field_618 == 1) {
         void* r3 = Unk_aac6b0_call(self->field_5e8, 1, v4, 1);
@@ -515,7 +517,7 @@ void Unk_aa90a0(void* a0) {
         v6 = false;
     }
     void* p4 = self->field_5f0;
-    Unk_ab2d40(p4, 3, 1, Unk_aa8470(self, 1, v4, 1) ? 0 : 2, v6);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p4), 3, 1, Unk_aa8470(self, 1, v4, 1) ? 0 : 2, v6);
     bool v7;
     if (self->field_618 == 1) {
         void* r4 = Unk_aac6b0_call(self->field_5e8, 1, v4, 2);
@@ -528,7 +530,7 @@ void Unk_aa90a0(void* a0) {
         v7 = false;
     }
     void* p5 = self->field_5f0;
-    Unk_ab2d40(p5, 3, 2, Unk_aa8470(self, 1, v4, 2) ? 0 : 2, v7);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p5), 3, 2, Unk_aa8470(self, 1, v4, 2) ? 0 : 2, v7);
     bool v8;
     if (self->field_618 == 1) {
         void* r5 = Unk_aac6b0_call(self->field_5e8, 1, v4, 3);
@@ -541,7 +543,7 @@ void Unk_aa90a0(void* a0) {
         v8 = false;
     }
     void* p6 = self->field_5f0;
-    Unk_ab2d40(p6, 3, 3, Unk_aa8470(self, 1, v4, 3) ? 0 : 2, v8);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p6), 3, 3, Unk_aa8470(self, 1, v4, 3) ? 0 : 2, v8);
     bool v9;
     if (self->field_618 == 1) {
         void* r6 = Unk_aac6b0_call(self->field_5e8, 1, v4, 4);
@@ -554,7 +556,7 @@ void Unk_aa90a0(void* a0) {
         v9 = false;
     }
     void* p7 = self->field_5f0;
-    Unk_ab2d40(p7, 3, 4, Unk_aa8470(self, 1, v4, 4) ? 0 : 2, v9);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p7), 3, 4, Unk_aa8470(self, 1, v4, 4) ? 0 : 2, v9);
     bool v10;
     if (self->field_618 == 1) {
         void* r7 = Unk_aac6b0_call(self->field_5e8, 1, v4, 5);
@@ -567,7 +569,7 @@ void Unk_aa90a0(void* a0) {
         v10 = false;
     }
     void* p8 = self->field_5f0;
-    Unk_ab2d40(p8, 3, 5, Unk_aa8470(self, 1, v4, 5) ? 0 : 2, v10);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p8), 3, 5, Unk_aa8470(self, 1, v4, 5) ? 0 : 2, v10);
     if (Unk_13533f0(p1) != 0) {
         u32 v11 = 0;
         do {

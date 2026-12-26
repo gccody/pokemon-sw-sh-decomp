@@ -29,9 +29,10 @@ PKMN_OFFSET_ASSERT(Unk_23c81e8, field_60c, 0x60c);
 PKMN_OFFSET_ASSERT(Unk_23c81e8, field_614, 0x614);
 PKMN_OFFSET_ASSERT(Unk_23c81e8, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_23c81e8, field_620, 0x620);
-void Unk_ab0fa0(void*, u32, u32, u32);
-void Unk_ab0c80(void*, u32, bool);
-bool Unk_ab16d0(void*, u32, u32, u32);
+struct Unk_ab0c80_Self;
+void Unk_ab0fa0(Unk_ab0c80_Self*, u32, u32, u32);
+void Unk_ab0c80(Unk_ab0c80_Self*, u32, bool);
+bool Unk_ab16d0(Unk_ab0c80_Self*, u32, u32, u32);
 void* Unk_aac6b0_call(void*, u32, u32, u32);
 void Unk_a97680(void*, void*, u32, bool);
 void Unk_a9b370(void*, u32, bool);
@@ -46,13 +47,13 @@ void Unk_a9cb40(void*, void*);
 
 // 0x7100a9b6b0
 bool Unk_23c81e8::Unk_a9b6b0() {
-    Unk_ab0fa0(field_5f0, 3, 2, 6);
-    Unk_ab0c80(field_5f0, 3, false);
-    Unk_ab0c80(field_5f0, 3, true);
+    Unk_ab0fa0(static_cast<Unk_ab0c80_Self*>(field_5f0), 3, 2, 6);
+    Unk_ab0c80(static_cast<Unk_ab0c80_Self*>(field_5f0), 3, false);
+    Unk_ab0c80(static_cast<Unk_ab0c80_Self*>(field_5f0), 3, true);
     u32 v0 = field_618;
     u32 v1 = field_614;
     void* p0;
-    if (v0 != 2 && Unk_ab16d0(field_5f0, 1, v1, 0)) {
+    if (v0 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 0)) {
         p0 = nullptr;
     } else {
         void* r0 = Unk_aac6b0_call(field_5e8, 1, v1, 0);
@@ -60,7 +61,7 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     }
     Unk_a97680(this, p0, 0, false);
     void* p1;
-    if (field_618 != 2 && Unk_ab16d0(field_5f0, 1, v1, 1)) {
+    if (field_618 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 1)) {
         p1 = nullptr;
     } else {
         void* r1 = Unk_aac6b0_call(field_5e8, 1, v1, 1);
@@ -68,7 +69,7 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     }
     Unk_a97680(this, p1, 1, false);
     void* p2;
-    if (field_618 != 2 && Unk_ab16d0(field_5f0, 1, v1, 2)) {
+    if (field_618 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 2)) {
         p2 = nullptr;
     } else {
         void* r2 = Unk_aac6b0_call(field_5e8, 1, v1, 2);
@@ -76,7 +77,7 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     }
     Unk_a97680(this, p2, 2, false);
     void* p3;
-    if (field_618 != 2 && Unk_ab16d0(field_5f0, 1, v1, 3)) {
+    if (field_618 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 3)) {
         p3 = nullptr;
     } else {
         void* r3 = Unk_aac6b0_call(field_5e8, 1, v1, 3);
@@ -84,7 +85,7 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     }
     Unk_a97680(this, p3, 3, false);
     void* p4;
-    if (field_618 != 2 && Unk_ab16d0(field_5f0, 1, v1, 4)) {
+    if (field_618 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 4)) {
         p4 = nullptr;
     } else {
         void* r4 = Unk_aac6b0_call(field_5e8, 1, v1, 4);
@@ -92,7 +93,7 @@ bool Unk_23c81e8::Unk_a9b6b0() {
     }
     Unk_a97680(this, p4, 4, false);
     void* p5;
-    if (field_618 != 2 && Unk_ab16d0(field_5f0, 1, v1, 5)) {
+    if (field_618 != 2 && Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(field_5f0), 1, v1, 5)) {
         p5 = nullptr;
     } else {
         void* r5 = Unk_aac6b0_call(field_5e8, 1, v1, 5);

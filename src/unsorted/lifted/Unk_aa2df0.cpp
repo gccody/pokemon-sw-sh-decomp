@@ -115,14 +115,15 @@ u32 Unk_1354890_getField56e(const Unk_1354890*);
 u32 Unk_aaf5d0(u32, u32, u32);
 bool Unk_1354400(void*, u32);
 void Unk_1502120(const Unk_5cfaf0_Name&);
-void Unk_ab2d40(void*, u32, u32, u32, bool);
+struct Unk_ab0c80_Self;
+void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);
 bool Unk_aa8470(void*, u32, u32, u32);
 void Unk_aaf5f0(u32, u32, void*, void*);
-void Unk_ab11a0(void*, u32, u8, u32, u32, u32, u32);
-bool Unk_ab16d0(void*, u32, u32, u32);
+void Unk_ab11a0(Unk_ab0c80_Self*, u32, u8, u32, u32, u32, u32);
+bool Unk_ab16d0(Unk_ab0c80_Self*, u32, u32, u32);
 u64 Unk_aac6b0_call(void*, u32, u32, u32);
-void Unk_ab0d70(void*, u64, u32, u32, bool);
-void Unk_ab2e90(void*, u32, u32, u32);
+void Unk_ab0d70(Unk_ab0c80_Self*, u64, u32, u32, bool);
+void Unk_ab2e90(Unk_ab0c80_Self*, u32, u32, u32);
 void Unk_ab2a10(u64, bool);
 Unk_ab1ad0_Result* Unk_ab1ad0_get(const Unk_ab1ad0*);
 void Unk_aa2ca0(void*, u32, u32, bool);
@@ -226,18 +227,21 @@ bool Unk_aa2df0(void* a0) {
         reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p3->field_48)->vf3();
     }
     p5 = self->field_5f0;
-    Unk_ab2d40(p5, 3, v4, Unk_aa8470(self, 1, v5, v4) ? 0 : 2, false);
+    Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p5), 3, v4, Unk_aa8470(self, 1, v5, v4) ? 0 : 2,
+               false);
     l3 = 0;
     l4.field_0 = 0;
     Unk_aaf5f0(1, v4, &l4, &l3);
-    Unk_ab11a0(self->field_5f0, 1, static_cast<u8>(v5), l4.field_0, l3, 1, 1);
-    if (Unk_ab16d0(self->field_5f0, 1, v5, v4)) {
+    Unk_ab11a0(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 1, static_cast<u8>(v5), l4.field_0,
+               l3, 1, 1);
+    if (Unk_ab16d0(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 1, v5, v4)) {
         r1 = Unk_aac6b0_call(self->field_5e8, 1, v5, v4);
         if (r1 != 0) {
-            Unk_ab0d70(self->field_5f0, r1, 3, v4, false);
+            Unk_ab0d70(static_cast<Unk_ab0c80_Self*>(self->field_5f0), r1, 3, v4, false);
             p6 = self->field_5f0;
-            Unk_ab2d40(p6, 3, v4, Unk_aa8470(self, 1, v5, v4) ? 0 : 2, true);
-            Unk_ab2e90(self->field_5f0, 3, v4, 0);
+            Unk_ab2d40(static_cast<Unk_ab0c80_Self*>(p6), 3, v4,
+                       Unk_aa8470(self, 1, v5, v4) ? 0 : 2, true);
+            Unk_ab2e90(static_cast<Unk_ab0c80_Self*>(self->field_5f0), 3, v4, 0);
         }
     }
     Unk_ab2a10(reinterpret_cast<u64>(self->field_5f0), false);

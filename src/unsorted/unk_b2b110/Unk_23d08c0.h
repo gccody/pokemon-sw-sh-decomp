@@ -36,6 +36,8 @@ public:
     virtual bool vf11();
     virtual void vf12();
     virtual void vf13();
+    virtual bool vf14();
+    virtual bool vf15();
 
     u8 _64[0xc];
     u32 field_70;  // its kind
