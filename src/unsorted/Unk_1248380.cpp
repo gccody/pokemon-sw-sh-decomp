@@ -9,7 +9,8 @@
 
 struct Unk_1311c60;
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 
 // A file's messages (+0x188), and what writes them into a text.
 class Unk_1248380_File : public Unk_239a418 {
@@ -76,7 +77,7 @@ void Unk_1248380(void* a0, u64 name, bool flag, u32 kind) {
         if (writer.m_ptr != nullptr) {
             Unk_67d450(writer.m_ptr, &name, self->field_b0);
             Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(self->field_a8->field_5d8.m_ptr),
-                             self->field_b8, self->field_b0);
+                             self->field_b8, *reinterpret_cast<Unk_239a418*>(self->field_b0));
             params.field_0 = self->field_b8;
         }
     }

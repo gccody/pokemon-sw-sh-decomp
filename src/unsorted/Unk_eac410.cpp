@@ -75,7 +75,8 @@ PKMN_OFFSET_ASSERT(Unk_eac410_Local60, field_28, 0x28);
 void* Unk_1318b50(void*, void*);
 Unk_23f4660_Name Unk_130b6b0(void*, u32);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 extern void* Unk_24ba688;
 
 // 0x7100eac410
@@ -93,8 +94,8 @@ bool Unk_eac410(u16 a0, void* a1, void* a2) {
     }
     u32 v0 = a0;
     u32 v1 = v0 + 1;
-    Unk_67d080(static_cast<Unk_23a0ed0*>(r0), v0, *p1_);
-    Unk_67d080(static_cast<Unk_23a0ed0*>(r0), v1, *p2_);
+    Unk_67d080(static_cast<Unk_23a0ed0*>(r0), v0, reinterpret_cast<Unk_239a418*>(*p1_));
+    Unk_67d080(static_cast<Unk_23a0ed0*>(r0), v1, reinterpret_cast<Unk_239a418*>(*p2_));
     return true;
 }
 

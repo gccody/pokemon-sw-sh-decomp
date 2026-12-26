@@ -134,7 +134,7 @@ struct Unk_1532310_Self_2b0_2f0 {
 PKMN_OFFSET_ASSERT(Unk_1532310_Self_2b0_2f0, field_48, 0x48);
 Unk_239a418_Ref<Unk_1532310_Local48_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern u8 Unk_1f36a38 __attribute__((visibility("hidden")));
 
 // 0x7101532310
@@ -175,7 +175,7 @@ void Unk_1532310(void* a0, u32 a1) {
     if (p6 != nullptr) {
         p7->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p5, p6);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p5, *reinterpret_cast<Unk_239a418*>(p6));
     p7->vf3();
     if (p5 != nullptr) {
         reinterpret_cast<Unk_1532310_Self_2b0_2f0_48*>(&p5->field_48)->vf3();

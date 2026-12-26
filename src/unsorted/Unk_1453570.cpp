@@ -149,7 +149,8 @@ struct Unk_1453570_Result_48 {
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_130b6b0(void*, u32);
 void Unk_67c970(void*, void*, u32);
-u16 Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+u16 Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -194,7 +195,7 @@ void Unk_1453570(void* a0, void* a1, void* a2, u32 a3) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453570_Result_48*>(&r0->field_48)->vf2();
     }
-    *p1_ = Unk_67d080(table, v0, a0);
+    *p1_ = Unk_67d080(table, v0, reinterpret_cast<Unk_239a418*>(a0));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1453570_Result_48*>(&r0->field_48)->vf3();
     }

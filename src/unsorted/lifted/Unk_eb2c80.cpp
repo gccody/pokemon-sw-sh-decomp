@@ -596,7 +596,7 @@ void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_1307dd0_call(void*, void*, bool);
 extern Unk_5cfad0_Literal Unk_23f6fe8 __attribute__((visibility("hidden")));
 extern Unk_5cfad0_Literal Unk_23f7000 __attribute__((visibility("hidden")));
@@ -924,7 +924,7 @@ void Unk_ec1a70(void* a0, u32 a1, u64 a2) {
         Unk_1314a80(p3, v1, *reinterpret_cast<Unk_239a418*>(p2), p9->field_31, p9->field_0);
     }
     Unk_67d450(static_cast<Unk_239a418*>(self->field_2c8), &l0, reinterpret_cast<Unk_239a418*>(p2));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p3), p0, p2);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p3), p0, *reinterpret_cast<Unk_239a418*>(p2));
 }
 
 // 0x7100ec6760

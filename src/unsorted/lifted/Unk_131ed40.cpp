@@ -149,7 +149,7 @@ u32 Unk_14eebe0_get(const Unk_14eebe0*);
 void Unk_1313270(void*, u32, void*, void*, u8);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern u8 Unk_1f338a0 __attribute__((visibility("hidden")));
 
 // 0x710131ed40
@@ -225,7 +225,7 @@ label14:;
                reinterpret_cast<u64*>(reinterpret_cast<Unk_Stride<0x8>*>(&Unk_1f338a0) +
                                       static_cast<s32>(a1)),
                reinterpret_cast<Unk_239a418*>(p4));
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p3, p4);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p3, *reinterpret_cast<Unk_239a418*>(p4));
     reinterpret_cast<Unk_131ed40_Self_2b0_2e8_48*>(&p4->field_48)->vf3();
     if (p3 != nullptr) {
     label15:;

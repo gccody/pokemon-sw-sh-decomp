@@ -9,6 +9,7 @@
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_5e7640.h"
+#include "unsorted/Unk_d0c0.h"
 
 // vtable 0x710236d658: a loaded file, let go of with its holder
 // (gflib3/Unk_239a360_Ref.h).
@@ -70,15 +71,16 @@ static inline Unk_239a418_Ref<Unk_12fa910_Tables> Unk_GetTables() {
     return Unk_24ba5a8->field_b8;
 }
 
-static inline Unk_239a418_Ref<Unk_110ce80_Field> Unk_GetField() {
-    return Unk_24ba5a8->field_90;
+// The name's hash of the place it's in.
+static inline u64 Unk_GetPlace() {
+    Unk_239a418_Ref<Unk_110ce80_Field> field(Unk_24ba5a8->field_90);
+    return field.m_ptr->field_770->field_10;
 }
 
-// NON_MATCHING: the same blocks; the original reads the place through a constant address where the
-// field is null, and has the 4 before the test of the file.
-// 0x710110ce80
+// NON_MATCHING: the original has the 4 in its register before the test of the file, and picks with
+// a csel. 0x710110ce80
 s32 Unk_110ce80(void*) {
-    const u64 label = Unk_GetField().m_ptr->field_770->field_10;
+    const u64 label = Unk_GetPlace();
     Unk_23f4660_Name path = Unk_130b6b0(
         &const_cast<Unk_11069b0_String&>(
             static_cast<const Unk_11069b0_String&>(Unk_11069b0_String("script/place_name.dat"))),
@@ -108,4 +110,28 @@ s32 Unk_12fa910(void* a0) {
                             Unk_11069b0_String("script/poke_memory_place.dat"))),
                         10))));
     return file.Find(reinterpret_cast<const Unk_5cfaf0_Name&>(label));
+}
+
+// What the numbers of each file's places start at.
+extern const s32 Unk_1b133f0[4] __attribute__((visibility("hidden")));
+
+// 0x7101300800
+s32 Unk_1300800() {
+    const Unk_5cfad0_Literal files[] = {"script/place_name.dat", "common/place_name_spe.dat",
+                                        "common/place_name_out.dat", "common/place_name_per.dat"};
+    const u64 label = Unk_GetPlace();
+    for (u64 i = 0; i < 4; ++i) {
+        Unk_236d658 file = Unk_1318f70(
+            Unk_24ba688,
+            &const_cast<Unk_23f4660_Name&>(static_cast<const Unk_23f4660_Name&>(
+                Unk_130b6b0(&const_cast<Unk_5cfaf0_Name&>(
+                                static_cast<const Unk_5cfaf0_Name&>(files[i].Unk_5cfad0())),
+                            10))));
+        if (!file.field_8.m_ptr)
+            continue;
+        const s32 index = file.Find(reinterpret_cast<const Unk_5cfaf0_Name&>(label));
+        if (index >= 0)
+            return Unk_1b133f0[i] + index;
+    }
+    return 4;
 }

@@ -139,7 +139,8 @@ namespace detail {
 }  // namespace nn
 Unk_13198d0_Result* Unk_13198d0(u64, u32);
 void Unk_131e060(void*, u16, void*, u32);
-void Unk_131e340(void*);
+struct Unk_131e5b0_Self;
+void Unk_131e340(Unk_131e5b0_Self*);
 void Unk_131d430_call(void*);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 u32 Unk_13193d0_getField70(const Unk_13193d0*);
@@ -217,7 +218,7 @@ void Unk_1320670(void* a0) {
         u32 v1 = v0 + 1;
         v0 = v1;
     } while (v0 < 0x64);
-    Unk_131e340(self->field_78);
+    Unk_131e340(reinterpret_cast<Unk_131e5b0_Self*>(self->field_78));
     Unk_131d430_call(self->field_78);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_78), true, true);
     u32 r3 = Unk_13193d0_getField70(static_cast<const Unk_13193d0*>(p3));

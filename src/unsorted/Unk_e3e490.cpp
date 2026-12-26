@@ -201,7 +201,7 @@ struct Unk_e3e490_Self_198_58 {
 PKMN_OFFSET_ASSERT(Unk_e3e490_Self_198_58, field_48, 0x48);
 extern u32 Unk_2771620;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e3670(u64, u32, void*);
 namespace nn {
@@ -261,7 +261,8 @@ void Unk_e3e490(void* a0, void* a1, u64 a2) {
         r0->field_20 = 8;
     }
     Unk_239a418_Ref<Unk_23a0e68> step(r0);
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3.m_ptr), step.m_ptr, self->field_a0);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3.m_ptr), step.m_ptr,
+                     *reinterpret_cast<Unk_239a418*>(self->field_a0));
     u64 v0;
     {
         Unk_239a418_Ref<Unk_e3e490_Self_198_58> p5(

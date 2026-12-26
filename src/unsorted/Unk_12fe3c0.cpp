@@ -34,7 +34,7 @@ extern Unk_242f498* Unk_27ef248 __attribute__((visibility("hidden")));
 
 // How many texts a file has, and a text of one.
 u32 Unk_67d360_get(const Unk_67d360* file);
-void Unk_67d080(Unk_23a0ed0* file, u32 index, void* text);
+void Unk_67d080(Unk_23a0ed0* file, u32 index, Unk_239a418* text);
 // Sets a value of a message to a text of a file.
 void Unk_13131d0(void* values, u32 index, void* file, u32 text, u8 arg4);
 void Unk_13156f0(void* values, u32 index, u32 text);
@@ -126,57 +126,57 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_12fe870(u32 version, void* allocator) {
         case 3:
         case 26:
         case 27:
-            Unk_67d080(texts, 4, text.m_ptr);
+            Unk_67d080(texts, 4, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 30:
         case 31:
         case 32:
         case 33:
-            Unk_67d080(texts, 14, text.m_ptr);
+            Unk_67d080(texts, 14, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 35:
         case 36:
         case 37:
         case 38:
-            Unk_67d080(texts, 12, text.m_ptr);
+            Unk_67d080(texts, 12, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 20:
         case 21:
         case 22:
         case 23:
-            Unk_67d080(texts, 8, text.m_ptr);
+            Unk_67d080(texts, 8, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 39:
         case 40:
         case 41:
-            Unk_67d080(texts, 16, text.m_ptr);
+            Unk_67d080(texts, 16, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 10:
         case 11:
         case 12:
-            Unk_67d080(texts, 5, text.m_ptr);
+            Unk_67d080(texts, 5, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 4:
         case 5:
-            Unk_67d080(texts, 2, text.m_ptr);
+            Unk_67d080(texts, 2, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 7:
         case 8:
-            Unk_67d080(texts, 3, text.m_ptr);
+            Unk_67d080(texts, 3, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 42:
         case 43:
-            Unk_67d080(texts, 18, text.m_ptr);
+            Unk_67d080(texts, 18, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 24:
         case 25:
-            Unk_67d080(texts, 9, text.m_ptr);
+            Unk_67d080(texts, 9, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         default:
-            Unk_67d080(texts, 6, text.m_ptr);
+            Unk_67d080(texts, 6, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
         case 34:
-            Unk_67d080(texts, 11, text.m_ptr);
+            Unk_67d080(texts, 11, reinterpret_cast<Unk_239a418*>(text.m_ptr));
             break;
     }
     return text;

@@ -19,7 +19,8 @@ PKMN_OFFSET_ASSERT(Unk_14b8380_Self, field_390, 0x390);
 PKMN_OFFSET_ASSERT(Unk_14b8380_Self, field_398, 0x398);
 struct Unk_14b8430_Tag {};
 bool Unk_14b8430(Unk_14b8430_Tag, void*, void*);
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void* Unk_685270(void*, void*);
 void Unk_130ada0_call(void*, u64, u32, u32);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
@@ -32,7 +33,8 @@ void Unk_14b8380(void* a0) {
     l0 = 0;
     if (!self->field_398) {
         bool r0 = Unk_14b8430(Unk_14b8430_Tag(), self->field_88, &l0);
-        Unk_67d080(static_cast<Unk_23a0ed0*>(self->field_388), l0, self->field_390);
+        Unk_67d080(static_cast<Unk_23a0ed0*>(self->field_388), l0,
+                   reinterpret_cast<Unk_239a418*>(self->field_390));
         if (!r0) {
             self->field_398 = false;
             return;

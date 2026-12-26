@@ -7,7 +7,7 @@
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_1311c60;
-void Unk_1311c60_call(Unk_1311c60* message, void* value, void* texts);
+void Unk_1311c60_call(Unk_1311c60* message, void* value, Unk_239a418& texts);
 void Unk_67d450(Unk_239a418* message, u64* label, Unk_239a418* texts);
 
 // What 0x7100e7eb10 finds.
@@ -80,6 +80,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_f438c0(void* a0, u32 kind, u32 index) {
     const u64* label = Unk_f438c0_LabelOf(kind, index);
     Unk_67d450(message.m_ptr, const_cast<u64*>(label), texts);
     Unk_239a418_Ref2<Unk_239a418>& row = self->field_5d8[index];
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(values.m_ptr), row.m_ptr, texts);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(values.m_ptr), row.m_ptr,
+                     *reinterpret_cast<Unk_239a418*>(texts));
     return reinterpret_cast<Unk_239a418_Ref<Unk_239a418>&>(row);
 }

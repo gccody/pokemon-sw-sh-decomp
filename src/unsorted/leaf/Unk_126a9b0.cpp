@@ -25,18 +25,6 @@ u64 Unk_126ac90_getField68(const Unk_126ac90* self) {
     return self->field_68;
 }
 
-// 0x710126c5b0
-void Unk_126c5b0_update() {}
-
-// 0x710126c5c0
-void Unk_126c5c0_update() {}
-
-// 0x710126c5d0
-void Unk_126c5d0_update() {}
-
-// 0x710126c5e0
-void Unk_126c5e0_update() {}
-
 // 0x710126cb20
 void Unk_126cb20_update() {}
 

@@ -131,7 +131,7 @@ struct Unk_23d2f58 {
     static Unk_239a418_Type* Unk_GetType();
 };
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x7100bba890
@@ -165,7 +165,8 @@ void Unk_bba890(Unk_bba890_Self* a0, u64 a1, u32 a2, void* a3, bool a4, bool a5,
     void* p3 = p2->field_98;
     void* p4 = p2->field_60;
     Unk_67d450(static_cast<Unk_239a418*>(p3), &l0, static_cast<Unk_239a418*>(p2->field_68));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p2->field_a0), p4, p2->field_68);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p2->field_a0), p4,
+                     *reinterpret_cast<Unk_239a418*>(p2->field_68));
     Unk_bba890_Self_68_60* p6;
     Unk_239a418_Type* p7;
     if (a5) {

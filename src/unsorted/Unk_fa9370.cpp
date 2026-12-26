@@ -180,7 +180,7 @@ PKMN_OFFSET_ASSERT(Unk_fa9370_Self_28_5d0, field_60, 0x60);
 Unk_239a418_Ref<Unk_fa9370_Local58_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x7100fa9370
@@ -268,7 +268,7 @@ void Unk_fa95d0(void* a0,
     }
     Unk_1315b90(self->field_28->field_5d8, 0, a6, 4, 2, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_28->field_5d8), self->field_8,
-                     self->field_0);
+                     *reinterpret_cast<Unk_239a418*>(self->field_0));
     self->field_30 = self->field_8;
     void* p1 = &self->field_48;
     self->field_42 = !a2;

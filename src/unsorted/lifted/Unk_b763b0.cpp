@@ -352,7 +352,11 @@ extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
-u64 Unk_b79260(void*, u64, u64);
+struct Unk_b79260_Key {
+    u64 field_0;
+    u64 field_8;
+};
+u64 Unk_b79260(void*, Unk_b79260_Key);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -393,7 +397,7 @@ u64 Unk_b790f0(void* a0) {
             }
             reinterpret_cast<Unk_b790f0_Local38_0_308_48*>(&p0->field_48)->vf3();
         }
-        u64 r0 = Unk_b79260(p1, self->field_88, self->field_90);
+        u64 r0 = Unk_b79260(p1, Unk_b79260_Key{self->field_88, self->field_90});
         if (p1 != nullptr) {
             reinterpret_cast<Unk_b790f0_Local38_0_308_290_48*>(&p1->field_48)->vf3();
         }
@@ -418,7 +422,7 @@ u64 Unk_b790f0(void* a0) {
         }
         reinterpret_cast<Unk_b790f0_Local38_0_308_48*>(&p3->field_48)->vf3();
     }
-    u64 r1 = Unk_b79260(p4, self->field_88, self->field_90);
+    u64 r1 = Unk_b79260(p4, Unk_b79260_Key{self->field_88, self->field_90});
     if (p4 != nullptr) {
         reinterpret_cast<Unk_b790f0_Local38_0_308_170_48*>(&p4->field_48)->vf3();
         return r1;

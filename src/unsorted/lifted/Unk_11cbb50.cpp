@@ -645,7 +645,8 @@ extern const float32x4_t Unk_1f2f2a0[] __attribute__((visibility("hidden")));
 extern u8 Unk_1f2f2f0 __attribute__((visibility("hidden")));
 void Unk_112e3e0(void*, bool);
 bool Unk_112e3d0_getField75(const Unk_112e3d0*);
-void Unk_11dada0(void*);
+struct Unk_11daad0_Self;
+void Unk_11dada0(Unk_11daad0_Self*);
 void Unk_11dac90(void*);
 bool Unk_11daad0(void*);
 void Unk_ea9e40_call(const Unk_ea9e40*, void*);
@@ -878,7 +879,7 @@ void Unk_11dabf0(void* a0) {
         if (v0) {
             return;
         }
-        Unk_11dada0(self);
+        Unk_11dada0(reinterpret_cast<Unk_11daad0_Self*>(self));
         return;
     }
     if (v0) {

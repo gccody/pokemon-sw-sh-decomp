@@ -20,7 +20,8 @@ bool Unk_1074fe0_check(const Unk_1074fe0*);
 bool Unk_1075070_call(const Unk_1075070*);
 s64* Unk_1078490_getField228Ptr(Unk_1078490*);
 u32* Unk_10784a0_getField230Ptr(Unk_10784a0*);
-bool Unk_1047180(void*, void*);
+struct Unk_eaa040_Return;
+bool Unk_1047180(void*, const Unk_eaa040_Return&);
 void Unk_10466c0_call(void*);
 Unk_106dcb0_Return Unk_106dcb0();
 void Unk_106bb60(void*, void*);
@@ -244,9 +245,10 @@ static Unk_1064970_Handle Unk_10783c0_Receive(Unk_1064970_Self* self, u32 kind, 
             if (!self->field_580.Has())
                 self->field_580 = Unk_10783c0_Optional<Unk_1062640_Own>(Unk_1062640_Own());
             const Unk_106dcb0_Return& key = id.Get();
-            if (Unk_1047180(&self->field_580.Get(),
-                            Unk_106dea0_getField10Ptr(reinterpret_cast<Unk_106dea0*>(
-                                const_cast<Unk_106dcb0_Return*>(&key)))))
+            if (Unk_1047180(
+                    &self->field_580.Get(),
+                    *reinterpret_cast<const Unk_eaa040_Return*>(Unk_106dea0_getField10Ptr(
+                        reinterpret_cast<Unk_106dea0*>(const_cast<Unk_106dcb0_Return*>(&key))))))
                 return nullptr;
             if (Unk_106dfe0(key, Unk_106dcb0()))
                 return nullptr;

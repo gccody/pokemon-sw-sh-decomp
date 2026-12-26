@@ -150,7 +150,7 @@ struct Unk_aa4440_Self_2b0_2f0 {
 PKMN_OFFSET_ASSERT(Unk_aa4440_Self_2b0_2f0, field_48, 0x48);
 Unk_239a418_Ref<Unk_aa4440_Local68_0> Unk_e7eb10(u64, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x7100aa4440
 void Unk_aa4440(Unk_aa4440_Self* a0, void* a1, u32 a2, u64 a3, bool a4, bool a5) {
@@ -218,7 +218,8 @@ void Unk_aa4440(Unk_aa4440_Self* a0, void* a1, u32 a2, u64 a3, bool a4, bool a5)
         if (p6 != nullptr) {
             p7->vf2();
         }
-        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p5, p6);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), p5,
+                         *reinterpret_cast<Unk_239a418*>(p6));
         p7->vf3();
         if (p5 != nullptr) {
             reinterpret_cast<Unk_aa4440_Self_2b0_2f0_48*>(&p5->field_48)->vf3();

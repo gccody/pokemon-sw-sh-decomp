@@ -37,7 +37,8 @@ PKMN_OFFSET_ASSERT(Unk_1541600_View, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_1541600_View, field_5e0, 0x5e0);
 
 void Unk_67d450(Unk_239a418* archive, u64* id, Unk_239a418* buffer);
-void Unk_1311c60_call(Unk_1311c60* words, void* text, void* buffer);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60* words, void* text, Unk_239a418& buffer);
 void Unk_1313580(void* words, u32 index, void* pokemon);
 
 // The labels of the menus' items.
@@ -71,6 +72,6 @@ Unk_239a418_Ref<Unk_239a418> Unk_1541600(void* a0, u32 menu, u32 index, void* po
         Unk_67d450(archive.m_ptr, &Unk_1f36c00[item], buffer);
     }
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(words.m_ptr), view->field_5e0[item].m_ptr,
-                     buffer);
+                     *reinterpret_cast<Unk_239a418*>(buffer));
     return view->field_5e0[item];
 }

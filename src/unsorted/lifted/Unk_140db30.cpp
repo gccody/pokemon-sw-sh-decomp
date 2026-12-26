@@ -46,7 +46,7 @@ PKMN_OFFSET_ASSERT(Unk_140db30_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_140db30_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_140db30_Self, field_88, 0x88);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 
 // 0x710140db30
 void Unk_140db30(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, bool a6) {
@@ -57,15 +57,18 @@ void Unk_140db30(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, boo
     bool v0 = a6;
     Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a3),
                static_cast<Unk_239a418*>(self->field_78));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p0, self->field_78);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p0,
+                     *reinterpret_cast<Unk_239a418*>(self->field_78));
     void* p1 = self->field_68;
     Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a4),
                static_cast<Unk_239a418*>(self->field_78));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p1, self->field_78);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p1,
+                     *reinterpret_cast<Unk_239a418*>(self->field_78));
     void* p2 = self->field_70;
     Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a5),
                static_cast<Unk_239a418*>(self->field_78));
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p2, self->field_78);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p2,
+                     *reinterpret_cast<Unk_239a418*>(self->field_78));
     void* p3 = self->field_60;
     void* p4 = self->field_68;
     void* p5 = self->field_70;

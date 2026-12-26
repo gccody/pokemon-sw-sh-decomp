@@ -338,7 +338,7 @@ void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 Unk_ac4880_Result* Unk_ac4880(void*);
 void* Unk_ac4a90(void*);
@@ -477,7 +477,7 @@ void Unk_ae30e0(void* a0) {
     Unk_67d450(static_cast<Unk_239a418*>(p4), &l0,
                reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38), p0,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     if (p0 != nullptr) {
         reinterpret_cast<Unk_ae30e0_Self_b30_48*>(&p0->field_48)->vf3();
     }
@@ -485,7 +485,7 @@ void Unk_ae30e0(void* a0) {
                 static_cast<Unk_23ca420*>(a0)->field_b5c, 2, 0, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38),
                      static_cast<Unk_23ca420*>(a0)->field_900,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     static_cast<Unk_23ca420*>(a0)->field_750 = false;
     static_cast<Unk_23ca420*>(a0)->Unk_ae1080();
 }

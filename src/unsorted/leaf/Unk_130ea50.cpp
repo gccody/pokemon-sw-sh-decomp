@@ -87,19 +87,20 @@ PKMN_OFFSET_ASSERT(Unk_1311c60, field_230, 0x230);
 PKMN_OFFSET_ASSERT(Unk_1311c60, field_234, 0x234);
 PKMN_OFFSET_ASSERT(Unk_1311c60, field_23c, 0x23c);
 
+struct Unk_239a418;
 void Unk_1311cc0(void*, void*);
 void Unk_13120e0(void*, void*, void*, bool, bool);
 void Unk_67bfa0(void*);
 
 // 0x7101311c60
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2) {
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2) {
     self->field_22c = 0;
     self->field_230 = 0;
     self->field_234 = 0;
     self->field_23c = 0;
-    Unk_1311cc0(self, arg2);
+    Unk_1311cc0(self, &arg2);
     Unk_67bfa0(value);
-    Unk_13120e0(self, value, arg2, 0, 0);
+    Unk_13120e0(self, value, &arg2, 0, 0);
 }
 
 struct Unk_13193c0 {

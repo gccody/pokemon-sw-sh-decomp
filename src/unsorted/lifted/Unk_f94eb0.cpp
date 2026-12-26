@@ -188,7 +188,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1e8, field_48, 0x48);
 Unk_f94eb0_Local48 Unk_e7eb10(u64, u32);
 void Unk_13149a0(void*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
@@ -258,7 +258,7 @@ void Unk_f94eb0(void* a0) {
     l0.field_0 = reinterpret_cast<Unk_f94eb0_Local48_0*>(0x8040b456847fda8f);
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p12), reinterpret_cast<u64*>(&l0),
                reinterpret_cast<Unk_239a418*>(p5));
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p8, p5);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p2), p8, *reinterpret_cast<Unk_239a418*>(p5));
     Unk_13133a0(p2, 8, p8, 0, 0);
     l0.field_0 = reinterpret_cast<Unk_f94eb0_Local48_0*>(0x8040b056847fd3c3);
     Unk_67d450(reinterpret_cast<Unk_239a418*>(p12), reinterpret_cast<u64*>(&l0),

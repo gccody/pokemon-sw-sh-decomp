@@ -103,7 +103,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 void Unk_1307dd0_call(void*, void*, bool);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+struct Unk_239a418;
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_767570(void*, void*);
 extern u32 Unk_2771620;
 extern u8 Unk_27d18c0 __attribute__((visibility("hidden")));
@@ -141,10 +142,10 @@ void Unk_8cd0a0(void* a0, void* a1) {
     Unk_c4ac70_Result_60* p0 = r2->field_60;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_c4ac70_Result_60_48*>(&p0->field_48)->vf2();
-        Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0), 0x16b, r1);
+        Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0), 0x16b, reinterpret_cast<Unk_239a418*>(r1));
         reinterpret_cast<Unk_c4ac70_Result_60_48*>(&p0->field_48)->vf3();
     } else {
-        Unk_67d080(nullptr, 0x16b, r1);
+        Unk_67d080(nullptr, 0x16b, reinterpret_cast<Unk_239a418*>(r1));
     }
     Unk_767570(*p1_, r1);
     reinterpret_cast<Unk_c4ac70_Result_48*>(&r2->field_48)->vf3();

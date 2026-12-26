@@ -414,7 +414,7 @@ void Unk_14e38b0(void*);
 void Unk_14e3680(void*, u32, const Unk_14e3680_Value&, bool);
 extern u8 Unk_1f0d068 __attribute__((visibility("hidden")));
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 u64 Unk_1500c40(u64);
 void Unk_e83430_call(const Unk_e83430*, void*);
 f32 Unk_e83a20(void*, void*);
@@ -734,7 +734,7 @@ void Unk_7a29b0(void* a0, u32 a1, u64 a2, void* a3) {
     Unk_7a29b0_Self_2b0_2e8* p2 = p1->field_2e8;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_7a29b0_Self_2b0_2e8_48*>(&p2->field_48)->vf2();
-        Unk_67d080(static_cast<Unk_23a0ed0*>(p0), a1, p2);
+        Unk_67d080(static_cast<Unk_23a0ed0*>(p0), a1, reinterpret_cast<Unk_239a418*>(p2));
         reinterpret_cast<Unk_7a29b0_Self_2b0_2e8_48*>(&p2->field_48)->vf3();
     } else {
         Unk_67d080(static_cast<Unk_23a0ed0*>(p0), a1, nullptr);

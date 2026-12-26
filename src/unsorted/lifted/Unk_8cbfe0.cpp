@@ -91,8 +91,9 @@ void Unk_1313580(void*, u32, void*);
 void Unk_8cb080(u8, u8);
 u32 Unk_8cc7b0(u32);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+struct Unk_239a418;
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern Unk_27d17f8_Data Unk_27d17f8;
 Unk_8cdaa0_Local38 Unk_8cddf0(void*, Unk_Tag, u32, u64);
 
@@ -121,13 +122,14 @@ void Unk_8cbfe0(void* a0, u16 a1, void* a2) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf2();
     }
     void* p4 = Unk_27d17f8.field_18;
-    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p3), static_cast<u16>(v5), p4);
+    Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p3), static_cast<u16>(v5),
+               reinterpret_cast<Unk_239a418*>(p4));
     if (p3 != nullptr) {
         reinterpret_cast<Unk_27d17f8_Data_30_60_48*>(&p3->field_48)->vf3();
     }
     void* p5 = Unk_27d17f8.field_10;
     void* p6 = Unk_27d17f8.field_18;
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p5), a0, p6);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p5), a0, *reinterpret_cast<Unk_239a418*>(p6));
 }
 
 // 0x71008cdaa0

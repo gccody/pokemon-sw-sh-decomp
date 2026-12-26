@@ -76,7 +76,7 @@ public:
 static_assert(sizeof(Unk_23a0ed0) == 0x1d0, "Unk_23a0ed0");
 extern void* Unk_24ba688;
 Unk_23a0ed0* Unk_1318b50(void* cache, void* name);
-u16 Unk_67d080(Unk_23a0ed0* messages, u32 id, void* string);
+u16 Unk_67d080(Unk_23a0ed0* messages, u32 id, Unk_239a418* string);
 
 // What is known of a word besides its string: bits 0-1, 2-4, 9, 17 and 18-20
 // have a meaning of their own.
@@ -265,11 +265,11 @@ u16 Unk_1312fd0(void* arg0, void* string, const Unk_23f4660_Name* name, u32 id) 
     Unk_1312f50_Self* self = static_cast<Unk_1312f50_Self*>(arg0);
     Unk_23a0ed0* cached = Unk_1318b50(Unk_24ba688, const_cast<Unk_23f4660_Name*>(name));
     if (cached != nullptr)
-        return Unk_67d080(cached, id, string);
+        return Unk_67d080(cached, id, reinterpret_cast<Unk_239a418*>(string));
     Unk_5dd790_Load(self->field_60, *name, self->field_220);
     Unk_239a418_Ref<Unk_23a0ed0> messages(Unk_New().Create<Unk_23a0ed0>(
         self->field_220, const_cast<void*>(Unk_5dd790_FileOf(self->field_60)->field_190)));
-    return Unk_67d080(messages.m_ptr, id, string);
+    return Unk_67d080(messages.m_ptr, id, reinterpret_cast<Unk_239a418*>(string));
 }
 
 // 0x7101313270

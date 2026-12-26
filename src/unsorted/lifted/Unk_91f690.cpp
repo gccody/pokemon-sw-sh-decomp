@@ -134,7 +134,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u8 Unk_1f1af30 __attribute__((visibility("hidden")));
@@ -216,7 +216,8 @@ void Unk_91f690(void* a0) {
     l1 = 0xb2a2c394b0ba413b;
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(p8), reinterpret_cast<u64>(&l1), 0xa);
     reinterpret_cast<Unk_91f690_Self_2b0_48*>(&p8->field_48)->vf3();
-    Unk_67d080(static_cast<Unk_23a0ed0*>(self->field_5e0), p4->field_0, self->field_5e8);
+    Unk_67d080(static_cast<Unk_23a0ed0*>(self->field_5e0), p4->field_0,
+               reinterpret_cast<Unk_239a418*>(self->field_5e8));
     l1 = 0x5c87c917e2849780;
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p1), &l1,
                     Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_5e8)), 0xa);

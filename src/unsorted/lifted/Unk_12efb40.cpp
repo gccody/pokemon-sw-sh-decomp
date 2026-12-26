@@ -92,7 +92,11 @@ PKMN_OFFSET_ASSERT(Unk_27ef230_Data, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_27ef230_Data, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_27ef230_Data, field_18, 0x18);
 Unk_12f6d30_Return Unk_12f6d30(void*);
-Unk_b79260_Result* Unk_b79260(void*, u64, u64);
+struct Unk_b79260_Key {
+    u64 field_0;
+    u64 field_8;
+};
+Unk_b79260_Result* Unk_b79260(void*, Unk_b79260_Key);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_12fe070_call(Unk_12fe070*);
@@ -118,7 +122,7 @@ bool Unk_12efb40(void*, void* a1, void* a2) {
             reinterpret_cast<Unk_24ba5a8_Data_0_70_170_48*>(&p2->field_48)->vf2();
         }
         reinterpret_cast<Unk_24ba5a8_Data_0_70_48*>(&p1->field_48)->vf3();
-        Unk_b79260_Result* r1 = Unk_b79260(p2, r0.field_0, r0.field_8);
+        Unk_b79260_Result* r1 = Unk_b79260(p2, Unk_b79260_Key{r0.field_0, r0.field_8});
         if (r1 != nullptr) {
             p3 = p2;
             p4 = r1;
@@ -153,7 +157,7 @@ bool Unk_12efb40(void*, void* a1, void* a2) {
             reinterpret_cast<Unk_24ba5a8_Data_0_70_170_48*>(&p8->field_48)->vf2();
         }
         reinterpret_cast<Unk_24ba5a8_Data_0_70_48*>(&p7->field_48)->vf3();
-        Unk_b79260_Result* r2 = Unk_b79260(p8, r0.field_0, r0.field_8);
+        Unk_b79260_Result* r2 = Unk_b79260(p8, Unk_b79260_Key{r0.field_0, r0.field_8});
         if (r2 != nullptr) {
             p3 = p8;
             p4 = r2;

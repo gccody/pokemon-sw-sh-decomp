@@ -211,14 +211,14 @@ struct Unk_e3e9d0_Self_198_58 {
 PKMN_OFFSET_ASSERT(Unk_e3e9d0_Self_198_58, field_48, 0x48);
 bool Unk_13083a0_check(const Unk_13083a0*);
 struct Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e3670(u64, u32, void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -239,10 +239,12 @@ void Unk_e3e9d0(void* a0, void* a1, u32 a2, void* a3, u64 a4) {
         if (p0 != nullptr) {
             reinterpret_cast<Unk_e3e9d0_Arg1_0_60_48*>(&p0->field_48)->vf2();
             Unk_67d080(reinterpret_cast<Unk_23a0ed0*>(p0),
-                       static_cast<u32>(reinterpret_cast<u64>(p3_)), self->field_a0);
+                       static_cast<u32>(reinterpret_cast<u64>(p3_)),
+                       reinterpret_cast<Unk_239a418*>(self->field_a0));
             reinterpret_cast<Unk_e3e9d0_Arg1_0_60_48*>(&p0->field_48)->vf3();
         } else {
-            Unk_67d080(nullptr, static_cast<u32>(reinterpret_cast<u64>(p3_)), self->field_a0);
+            Unk_67d080(nullptr, static_cast<u32>(reinterpret_cast<u64>(p3_)),
+                       reinterpret_cast<Unk_239a418*>(self->field_a0));
         }
     } else {
         if (a2 == 2) {
@@ -295,7 +297,8 @@ void Unk_e3e9d0(void* a0, void* a1, u32 a2, void* a3, u64 a4) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_e3e9d0_Local60_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), r1, self->field_a0);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p4), r1,
+                     *reinterpret_cast<Unk_239a418*>(self->field_a0));
     Unk_e3e9d0_Self_198_58* p6 = self->field_198->field_58;
     if (p6 != nullptr) {
         reinterpret_cast<Unk_e3e9d0_Self_198_58_48*>(&p6->field_48)->vf2();

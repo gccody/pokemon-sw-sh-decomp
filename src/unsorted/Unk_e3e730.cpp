@@ -139,7 +139,7 @@ struct Unk_e3e730_Self {
     u8 _10[0x60];
     Unk_e3e730_Self_70* field_70;
     u8 _78[0x28];
-    void* field_a0;
+    Unk_239a418* field_a0;
     u8 _a8[0xf0];
     Unk_e3e730_Self_198* field_198;
     u8 _1a0[0x20];
@@ -202,8 +202,8 @@ struct Unk_e3e730_Self_198_58 {
 };
 PKMN_OFFSET_ASSERT(Unk_e3e730_Self_198_58, field_48, 0x48);
 extern u32 Unk_2771620;
-void Unk_67d080(Unk_23a0ed0*, u32, void*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_93c570(Unk_239a418*, Unk_93c570_Find*, bool);
 void Unk_14e3670(u64, u32, void*);
 namespace nn {
@@ -265,7 +265,7 @@ void Unk_e3e730(void* a0, u32 a1, u64 a2) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_e3e730_Result_48*>(&r0->field_48)->vf2();
     }
-    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), r0, self->field_a0);
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(p3), r0, *self->field_a0);
     u64 v0;
     {
         Unk_239a418_Ref<Unk_e3e730_Self_198_58> p5(

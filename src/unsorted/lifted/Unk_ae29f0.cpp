@@ -230,7 +230,8 @@ struct Unk_24ba668_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_24ba668_Data_0, field_b8, 0xb8);
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+struct Unk_239a418;
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 Unk_e71830_Result* Unk_e71830(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 bool Unk_10835c0(u32, const Unk_b16c90_Callable<void(bool)>&, const Unk_b16c90_Callable<void()>&);
 void Unk_afb2d0_call(const Unk_afb2d0*, const bool*) __attribute__((visibility("hidden")));
@@ -252,7 +253,7 @@ void Unk_ae29f0(void* a0) {
                 static_cast<Unk_23ca420*>(a0)->field_b58, 3, 1, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38),
                      static_cast<Unk_23ca420*>(a0)->field_900,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     void* p0 = static_cast<Unk_23ca420*>(a0)->field_760;
     std::__1::function<void(u32)> l0;
     new (&l0) Unk_23cab60;
@@ -270,7 +271,7 @@ void Unk_ae2ab0(void* a0) {
                 static_cast<Unk_23ca420*>(a0)->field_b54, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38),
                      static_cast<Unk_23ca420*>(a0)->field_900,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     void* p0 = static_cast<Unk_23ca420*>(a0)->field_760;
     std::__1::function<void(u32)> l0;
     new (&l0) Unk_23cac38;
@@ -288,7 +289,7 @@ void Unk_ae2d70(void* a0) {
                 static_cast<Unk_23ca420*>(a0)->field_b54, 7, 0, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38),
                      static_cast<Unk_23ca420*>(a0)->field_900,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     void* p0 = static_cast<Unk_23ca420*>(a0)->field_760;
     std::__1::function<void(u32)> l0;
     new (&l0) Unk_23cacc8;
@@ -306,7 +307,7 @@ void Unk_ae3030(void* a0) {
                 static_cast<Unk_23ca420*>(a0)->field_b54, 7, 0, 1);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(static_cast<Unk_23ca420*>(a0)->field_b38),
                      static_cast<Unk_23ca420*>(a0)->field_900,
-                     static_cast<Unk_23ca420*>(a0)->field_b30);
+                     *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30));
     void* p0 = static_cast<Unk_23ca420*>(a0)->field_760;
     std::__1::function<void(u32)> l0;
     new (&l0) Unk_23cad58;

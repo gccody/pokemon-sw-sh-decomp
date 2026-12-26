@@ -181,7 +181,7 @@ void Unk_14e1a30(u64 pane, bool visible);
 u64 Unk_e84310(Unk_23f4760* self, const u64& key);
 void Unk_1313e50(void*, u32, void*);
 struct Unk_1311c60;
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 
 // What Unk_e7eb10 returns a reference to: a reference of its own.
@@ -1073,7 +1073,8 @@ void Unk_23c81e8::Unk_aa4680(u32 arg1, u32 arg2) {
     {
         Unk_239a418_Ref<Unk_239a418> value = window.Get()->field_2f0;
         Unk_aa4680_Message message(window.Get()->field_2e8.m_ptr);
-        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(summary.Get()), value.Get(), message.m_ptr);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(summary.Get()), value.Get(),
+                         *reinterpret_cast<Unk_239a418*>(message.m_ptr));
     }
     self->field_688 = arg1;
 }

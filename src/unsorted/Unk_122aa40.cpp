@@ -172,3 +172,59 @@ void Unk_122aa40(void* a0, void* a1) {
         ++p1->field_8;
     }
 }
+
+struct Unk_115a6e0;
+u64 Unk_115a6e0_getField308(const Unk_115a6e0* self);
+
+struct Unk_122ae50_Entry {
+    u64 field_0;
+    u64 field_8;
+};
+struct Unk_122ae50_Entries {
+    const Unk_122ae50_Entry* begin() const { return field_0; }
+    const Unk_122ae50_Entry* end() const { return field_0 + 4; }
+
+    Unk_122ae50_Entry field_0[4];
+};
+// What it captures: the four entries, and where what's in one of them goes.
+struct Unk_122ae50_Captures {
+    const Unk_122ae50_Entries* field_0;
+    std::__1::vector<Unk_239a418_Ref2<Unk_122ac20>,
+                     Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_122ac20>>>* field_8;
+};
+
+inline const Unk_122ae50_Entry* Unk_FindEntry(const Unk_122ae50_Entry* entry,
+                                              const Unk_122ae50_Entry* end,
+                                              Unk_122aa40_Arg1_0* object) {
+    for (; entry != end; ++entry) {
+        if (entry->field_0 == Unk_115a6e0_getField308(reinterpret_cast<const Unk_115a6e0*>(object)))
+            break;
+    }
+    return entry;
+}
+
+// 0x710122ae50
+void Unk_122ae50(const Unk_122ae50_Captures* self, Unk_122aa40_Arg1_0** arg) {
+    Unk_122aa40_Arg1_0* p0 = *arg;
+    if (Unk_FindEntry(self->field_0->begin(), self->field_0->end(), p0) == self->field_0->end())
+        return;
+    std::__1::vector<Unk_239a418_Ref2<Unk_122ac20>,
+                     Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_122ac20>>>* p1 = self->field_8;
+    void* p2 = p0->field_68;
+    Unk_239a418_Ref<Unk_27771c8> p3ref =
+        p2 != nullptr ? Unk_LockAs<Unk_27771c8>(p2) : Unk_239a418_Ref<Unk_27771c8>();
+    void** p4 = p1->field_8;
+    if (p4 >= p1->field_10) {
+        p1->__push_back_slow_path<Unk_239a418_Ref2<Unk_122ac20>>(
+            static_cast<Unk_239a418_Ref2<Unk_122ac20>&&>(
+                *reinterpret_cast<Unk_239a418_Ref2<Unk_122ac20>*>(&p3ref.m_ptr)));
+    } else {
+        {
+            Unk_2771620_Scope s0(reinterpret_cast<void*>(p1->field_18));
+            void* p5 = p3ref.m_ptr;
+            p3ref.m_ptr = nullptr;
+            *p4 = p5;
+        }
+        ++p1->field_8;
+    }
+}

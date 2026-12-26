@@ -1096,7 +1096,7 @@ extern u8 Unk_1f35000 __attribute__((visibility("hidden")));
 u16 Unk_141a8b0(void*, u32);
 void Unk_14eec00(void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_1311c60_call(Unk_1311c60*, void*, void*);
+void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_ec0370(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 Unk_14214e0_Local30 Unk_1421570(void*, void*, void*);
@@ -1290,7 +1290,7 @@ void Unk_141fee0(void* a0, u64 a1) {
     if (p7 != nullptr) {
         reinterpret_cast<Unk_141fee0_Self_148_2e8_48*>(&p7->field_48)->vf2();
     }
-    Unk_1311c60_call(static_cast<Unk_1311c60*>(p2), p4, p7);
+    Unk_1311c60_call(static_cast<Unk_1311c60*>(p2), p4, *reinterpret_cast<Unk_239a418*>(p7));
     reinterpret_cast<Unk_141fee0_Self_148_2e8_48*>(&p7->field_48)->vf3();
     if (p4 != nullptr) {
         reinterpret_cast<Unk_141fee0_Local60_0_48*>(&p4->field_48)->vf3();

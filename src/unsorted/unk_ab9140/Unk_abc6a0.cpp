@@ -43,7 +43,7 @@ u32 Unk_10619f0(Unk_27d1048_Object* a0);
 Unk_abc6a0_EntryRef Unk_1052c50(void* a0, u8 a1);
 void Unk_13149a0(void* a0, u32 a1, void* a2);
 struct Unk_1311c60;
-void Unk_1311c60_call(Unk_1311c60* self, void* value, void* arg2);
+void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
 
 // One line of the list.
 struct Unk_abe950 {
@@ -110,7 +110,8 @@ Unk_abc6a0_Result Unk_abc6a0(Unk_abc6a0_Self* self) {
             ->Unk_b6fa70(name.Get());
         Unk_239a418_Ref<Unk_23a0e68> text(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x2du));
         Unk_13149a0(self->field_b8, 0, player.Get());
-        Unk_1311c60_call(self->field_b8, text.Get(), self->field_b0);
+        Unk_1311c60_call(self->field_b8, text.Get(),
+                         *reinterpret_cast<Unk_239a418*>(self->field_b0));
         Unk_abe950 line;
         line.field_0 = own == i ? self->field_78 : self->field_80;
         line.field_8 = reinterpret_cast<const Unk_239a418_Ref2<Unk_23a0e68>&>(text);

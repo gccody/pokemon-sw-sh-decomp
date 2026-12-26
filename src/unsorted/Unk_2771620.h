@@ -87,6 +87,8 @@ class Unk_2771620_Allocator {
 public:
     using value_type = T;
     using propagate_on_container_move_assignment = std::true_type;
+    // An assigned vector frees its memory first when the allocators differ (0x7100a6f990).
+    using propagate_on_container_copy_assignment = std::true_type;
 
     Unk_2771620_Allocator() : field_0(Unk_2771620_Current()), field_8(0), field_10(0) {}
     explicit Unk_2771620_Allocator(Unk_239a418_Allocator* allocator)
