@@ -9,7 +9,8 @@ struct Unk_93c570_Find {
 };
 void Unk_93c570(Unk_239a418* root, Unk_93c570_Find* query, bool);
 void Unk_14e4040(void* self, u32 a1, u32 a2, u32 a3);
-void Unk_14e4920(void* self, u32 a1);
+struct Unk_14e4920_Self;
+void Unk_14e4920(Unk_14e4920_Self* self, u32 a1);
 void Unk_1500c40(u64);
 
 struct Unk_e3ed90_Self {
@@ -43,7 +44,7 @@ void Unk_e3ed90(void* a0, s32 a1, u32 a2) {
     Unk_239a418* pane = Unk_FindPane(
         reinterpret_cast<Unk_e3ed90_Layout*>(self->field_198)->field_58, 0x60dd9a51c30b7a73);
     Unk_14e4040(pane, Unk_1b13e10[a1], Unk_1b12be0[a1], self->field_1c0);
-    Unk_14e4920(pane, a2);
+    Unk_14e4920(reinterpret_cast<Unk_14e4920_Self*>(pane), a2);
     Unk_1500c40(self->field_198);
     self->field_1a0 = -2;
     self->field_1c0 = 0;
