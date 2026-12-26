@@ -14,7 +14,7 @@
 // Placeholders: the signatures are what the calls pass.
 struct Unk_e83430;
 class Unk_7658a0;
-class Unk_7670a0;
+class Unk_762930;
 void Unk_e83430_call(const Unk_e83430*, void*);
 void Unk_14ba7b0(void* icon, u64 loader, u64 picture, u32 arg3);
 void Unk_14bbf30(void* icon, void* pokemon, u32, u32, void* callable);
@@ -24,7 +24,7 @@ u32 Unk_764b40(Unk_239a418* pokemon);
 s32 Unk_765930(void* pokemon);
 s32 Unk_7659e0(void* pokemon);
 s32 Unk_7658a0_call(const Unk_7658a0* pokemon);
-u32 Unk_7670a0_call(const Unk_7670a0* pokemon);
+u32 Unk_7670a0_call(const Unk_762930* pokemon);
 void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 void Unk_8f2470(void* layout, u64 pane, void* message, u32, void* pokemon);
 void Unk_1502120(const Unk_5cfaf0_Name& sound);
@@ -132,7 +132,7 @@ void Unk_23fb4d0::Unk_f11a40() {
     }
     Unk_12b1550_Parts gender = field_60.Sub3(Unk_12b1550_Name::Literal("L_seibetsu_00"));
     u64 anime = gender.Anime("switch");
-    switch (Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(field_128))) {
+    switch (Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(field_128))) {
         case 0:
             Unk_e83930(layout, anime, 0.0f);
             break;

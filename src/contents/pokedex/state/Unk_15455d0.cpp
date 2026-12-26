@@ -29,9 +29,8 @@ u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 
 // The Pokemon's species, form, and setting its nickname.
 struct Unk_762930;
-struct Unk_7670a0;
 u32 Unk_762930_call(const Unk_762930* self);
-u32 Unk_7670a0_call(const Unk_7670a0* self);
+u32 Unk_7670a0_call(const Unk_762930* self);
 void Unk_767570(void* pokemon, void* name);
 
 // The length of the name entered: 0 when none was.
@@ -109,7 +108,7 @@ u32 Unk_2449b70::vf8() {
                 Unk_67bfa0(name.m_ptr);
                 u32 species = Unk_762930_call(static_cast<const Unk_762930*>(
                     Unk_RegisterData(Unk_RegisterApp(this))->field_8));
-                u32 form = Unk_7670a0_call(static_cast<const Unk_7670a0*>(
+                u32 form = Unk_7670a0_call(static_cast<const Unk_762930*>(
                     Unk_RegisterData(Unk_RegisterApp(this))->field_8));
                 Unk_e774b0_Result result =
                     Unk_e774b0(field_90, Unk_239a418_Ref<Unk_239a418>(name.m_ptr), species, form);

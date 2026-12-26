@@ -8,12 +8,8 @@
 // opaque here: its accessors (0x71008c1ee0-0x71008c2060) are tools/leafgen.py
 // placeholders, each taking its own placeholder type.
 //
-// Not here yet: the dispatcher (the original compares the condition with
-// the table's size in 64 bits), the table, and the conditions that call leaf
-// placeholders with too few parameters (0x71007ef2b0, 0x71007ef630,
-// 0x71007cc000, 0x71007cce80, 0x71008c6180, 0x71007fe220, 0x7100780d70) or
-// with a u64 where the callers pass 32 bits (Unk_7dfdd0_call,
-// Unk_7f7ae0_call).
+// The conditions declared before the table and not defined here are in leaf/
+// and lifted/ files.
 //
 // The leaf placeholders declared below are tools/leafgen.py's: their return
 // types aren't part of their symbols, and a few that tools/leafgen.py
@@ -144,7 +140,6 @@ u32 Unk_8c2420(void* self, void* object1, void* object2, bool flag);
 s32 Unk_7fc4a0(const Unk_7fc430_Party* self, const Unk_7ee6b0* object);
 u32 Unk_7f75d0(u32 power, s32 value);
 u16 Unk_8a86e0(void* self, u8 id1, u8 id2, u32 id, bool arg4, bool flag);
-bool Unk_800680(void* self, u8 id, u32 arg2, u32 arg3);
 u8 Unk_7fc630(Unk_7fc430_Party* self);
 u32 Unk_7f8070(u32 value, const Unk_7ee6b0* object);
 bool Unk_786d90(u16 id);
@@ -167,6 +162,18 @@ u64 Unk_7ee810_getField278(const Unk_7ee810* self);
 u64 Unk_7f36f0_getField0(const Unk_7f36f0* self);
 bool Unk_7c56e0_check(const Unk_7c56e0* self, u32 value);
 
+struct Unk_23ac958;
+struct Unk_7fe220;
+struct Unk_802460;
+struct Unk_802470;
+bool Unk_800680(const Unk_23ac958* self, u8 id, u8 arg2, u8 arg3);
+bool Unk_8a8290(u8 id);
+u32 Unk_7cc000(void* self, u8 id);
+bool Unk_7cce80(void* self, u8 side, u8 position);
+void* Unk_7fe220_call(const Unk_7fe220* self, u32 id, u32 kind);
+bool Unk_802460_check(const Unk_802460* self);
+u32 Unk_802470_getField1c(const Unk_802470* self);
+
 // what 0x71008c1ee0 returns a pointer to (the context's field_70)
 struct Unk_8c6160_Data {
     u8 _0[0x30];
@@ -184,6 +191,314 @@ PKMN_OFFSET_ASSERT(Unk_8c5800_Object, field_33d, 0x33d);
 
 static void* Unk_8c26c0_Random(void* self) {
     return Unk_8c1ef0_getField290Ptr(static_cast<Unk_8c1ef0*>(self));
+}
+
+// One of the kinds of condition of a side.
+static void* Unk_8c26c0_Side(void* self, u32 side, u32 kind) {
+    return Unk_7fe220_call(
+        static_cast<const Unk_7fe220*>(Unk_8c1f30_getField60(static_cast<const Unk_8c1f30*>(self))),
+        side, kind);
+}
+
+// A condition: whose context it asks, which entry of the table and its
+// arguments.
+struct Unk_8c2fe0_Record {
+    u64 field_0;
+    u8 field_8;
+    u64 field_10;
+    s64 field_18[1];
+};
+PKMN_OFFSET_ASSERT(Unk_8c2fe0_Record, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_8c2fe0_Record, field_18, 0x18);
+
+// Placeholders of tools/leafgen.py and tools/liftgen.py have their own
+// argument types.
+struct Unk_8c3220_arg1;
+struct Unk_8c3250_arg1;
+struct Unk_8c32f0_arg1;
+struct Unk_8c3b80_arg1;
+struct Unk_8c4400_arg1;
+struct Unk_8c4710_arg1;
+struct Unk_8c5740_arg1;
+struct Unk_8c5820_arg1;
+struct Unk_8c5850_arg1;
+struct Unk_8c5880_arg1;
+struct Unk_8c58b0_arg1;
+s64 Unk_8c3020(void*, const s64*);
+s64 Unk_8c3060(void*, const s64*);
+s64 Unk_8c30a0(void*, const s64*);
+s64 Unk_8c30e0(void*, const s64*);
+s64 Unk_8c3120(void*, const s64*);
+s64 Unk_8c3160(void*, const s64*);
+s64 Unk_8c31a0(void*, const s64*);
+s64 Unk_8c31e0(void*, const s64*);
+s64 Unk_8c3220_call(void*, const Unk_8c3220_arg1*);
+s64 Unk_8c3250_call(void*, const Unk_8c3250_arg1*);
+s64 Unk_8c3280(void*, const s64*);
+s64 Unk_8c32b0(void*, const s64*);
+s64 Unk_8c32f0_call(void*, const Unk_8c32f0_arg1*);
+s64 Unk_8c3310(void*, u32*);
+s64 Unk_8c3340(void*, const s64*);
+s64 Unk_8c3370(void*, const s64*);
+s64 Unk_8c33b0(void*, const s64*);
+s64 Unk_8c36c0(void*, void*);
+s64 Unk_8c3740(void*, const s64*);
+s64 Unk_8c37a0(void*, const s64*);
+s64 Unk_8c37f0(void*, const s64*);
+s64 Unk_8c3850(void*, const s64*);
+s64 Unk_8c38c0(void*, const s64*);
+s64 Unk_8c3940(void*, const s64*);
+s64 Unk_8c3960(void*, const s64*);
+s64 Unk_8c3ac0(void*, void*);
+s64 Unk_8c3b80_call(void*, const Unk_8c3b80_arg1*);
+s64 Unk_8c3ba0(void*, const s64*);
+s64 Unk_8c3bc0(void*, const s64*);
+s64 Unk_8c3d20(void*, const s64*);
+s64 Unk_8c3d40(void*, const s64*);
+s64 Unk_8c3e30(void*, const s64*);
+s64 Unk_8c3ef0(void*, const s64*);
+s64 Unk_8c3f10(void*, const s64*);
+s64 Unk_8c3f30(void*, void*);
+s64 Unk_8c4030(void*, void*);
+s64 Unk_8c4100(void*, void*);
+s64 Unk_8c4280(void*, void*);
+s64 Unk_8c4400_call(void*, const Unk_8c4400_arg1*);
+s64 Unk_8c4420(void*, const s64*);
+s64 Unk_8c4440(void*, const s64*);
+s64 Unk_8c4460(void*, const s64*);
+s64 Unk_8c44a0(void*, const s64*);
+s64 Unk_8c44e0(void*, const s64*);
+s64 Unk_8c4520(void*, const s64*);
+s64 Unk_8c4560_call(void*);
+s64 Unk_8c4580(void*);
+s64 Unk_8c45a0(void*, void*);
+s64 Unk_8c4650(void*, void*);
+s64 Unk_8c4710_call(void*, const Unk_8c4710_arg1*);
+s64 Unk_8c4740(void*, const s64*);
+s64 Unk_8c4770(void*, const s64*);
+s64 Unk_8c4790(void*, const s64*);
+s64 Unk_8c47b0(void*, void*);
+s64 Unk_8c47f0(void*, const s64*);
+s64 Unk_8c4820(void*, const s64*);
+s64 Unk_8c4850(void*, const s64*);
+s64 Unk_8c4880(void*, const s64*);
+s64 Unk_8c48a0(void*, const s64*);
+s64 Unk_8c48c0(void*, const s64*);
+s64 Unk_8c48e0(void*, const s64*);
+s64 Unk_8c4900(void*, const s64*);
+s64 Unk_8c4920(void*, const s64*);
+s64 Unk_8c4940(void*, const s64*);
+s64 Unk_8c4970(void*, const s64*);
+s64 Unk_8c4a20(void*, const s64*);
+s64 Unk_8c4a50(void*, const s64*);
+s64 Unk_8c4a80(void*);
+s64 Unk_8c4b10(void*, const s64*);
+s64 Unk_8c4ba0(void*, const s64*);
+s64 Unk_8c4bd0(void*, const s64*);
+s64 Unk_8c4c00(void*, const s64*);
+s64 Unk_8c4c40(void*, const s64*);
+s64 Unk_8c4c70(void*, void*);
+s64 Unk_8c4cf0(void*, void*);
+s64 Unk_8c4da0(void*, void*);
+s64 Unk_8c4e80(void*, void*);
+s64 Unk_8c4ee0(void*, const s64*);
+s64 Unk_8c4f20(void*, void*);
+s64 Unk_8c4f70(void*);
+s64 Unk_8c4f90(void*);
+s64 Unk_8c4fc0(void*, const s64*);
+s64 Unk_8c5000(void*, const s64*);
+s64 Unk_8c5020(void*, void*);
+s64 Unk_8c5160(void*, const s64*);
+s64 Unk_8c5250(void*, const s64*);
+s64 Unk_8c5330(void*, const s64*);
+s64 Unk_8c5400(void*, const s64*);
+s64 Unk_8c5470(void*, const s64*);
+s64 Unk_8c54a0(void*, const s64*);
+s64 Unk_8c5740_call(void*, const Unk_8c5740_arg1*);
+s64 Unk_8c5760(void*, u32 const&);
+s64 Unk_8c5790(void*, const s64*);
+s64 Unk_8c57c0(void*, const s64*);
+s64 Unk_8c57e0(void*, const s64*);
+s64 Unk_8c5800(void*, const s64*);
+s64 Unk_8c5820_call(void*, const Unk_8c5820_arg1*);
+s64 Unk_8c5850_call(void*, const Unk_8c5850_arg1*);
+s64 Unk_8c5880_call(void*, const Unk_8c5880_arg1*);
+s64 Unk_8c58b0_call(void*, const Unk_8c58b0_arg1*);
+s64 Unk_8c58e0(void*, const s64*);
+s64 Unk_8c5920(void*, const s64*);
+s64 Unk_8c5970(void*, const s64*);
+s64 Unk_8c59c0(void*, const s64*);
+s64 Unk_8c5a10(void*, const s64*);
+s64 Unk_8c5a40(void*, const s64*);
+s64 Unk_8c5a80(void*, const s64*);
+s64 Unk_8c5ac0(void*, const s64*);
+s64 Unk_8c5ae0(void*, const s64*);
+s64 Unk_8c5b00_get();
+s64 Unk_8c5b10_get();
+s64 Unk_8c5b20(void*, void*);
+s64 Unk_8c5b50(void*, const s64*);
+s64 Unk_8c5b80(void*, const s64*);
+s64 Unk_8c5ba0(void*, void*);
+s64 Unk_8c5c50(void*, const s64*);
+s64 Unk_8c5d90(void*, const s64*);
+s64 Unk_8c5dd0(void*, const s64*);
+s64 Unk_8c5df0(void*, const s64*);
+s64 Unk_8c5e10(void*, const s64*);
+s64 Unk_8c5ea0(void*, const s64*);
+s64 Unk_8c5ee0(void*, const s64*);
+s64 Unk_8c5f20(void*, const s64*);
+s64 Unk_8c6010(void*, const s64*);
+s64 Unk_8c6040(void*, const s64*);
+s64 Unk_8c6070(void*, const s64*);
+s64 Unk_8c60a0(void*, const s64*);
+s64 Unk_8c6110(void*, const s64*);
+s64 Unk_8c6160(void*, const s64*);
+
+typedef s64 (*Unk_8c2fe0_Condition)(void* self, const s64* args);
+
+// 0x71023bad58
+static const Unk_8c2fe0_Condition Unk_23bad58[] = {
+    Unk_8c3020,
+    Unk_8c3060,
+    Unk_8c30a0,
+    Unk_8c30e0,
+    Unk_8c3120,
+    Unk_8c3160,
+    Unk_8c31a0,
+    Unk_8c31e0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3220_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3250_call),
+    Unk_8c3280,
+    Unk_8c32b0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c32f0_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3310),
+    Unk_8c3340,
+    Unk_8c3370,
+    Unk_8c33b0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c36c0),
+    Unk_8c3740,
+    Unk_8c37a0,
+    Unk_8c37f0,
+    Unk_8c3850,
+    Unk_8c38c0,
+    Unk_8c3940,
+    Unk_8c3960,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3ac0),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3b80_call),
+    Unk_8c3ba0,
+    Unk_8c3bc0,
+    Unk_8c3d20,
+    Unk_8c3d40,
+    Unk_8c3e30,
+    Unk_8c3ef0,
+    Unk_8c3f10,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c3f30),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4030),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4100),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4280),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4400_call),
+    Unk_8c4420,
+    Unk_8c4440,
+    Unk_8c4460,
+    Unk_8c44a0,
+    Unk_8c44e0,
+    Unk_8c4520,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4560_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4580),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c45a0),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4650),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4710_call),
+    Unk_8c4740,
+    Unk_8c4770,
+    Unk_8c4790,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c47b0),
+    Unk_8c47f0,
+    Unk_8c4820,
+    Unk_8c4850,
+    Unk_8c4880,
+    Unk_8c48a0,
+    Unk_8c48c0,
+    Unk_8c48e0,
+    Unk_8c4900,
+    Unk_8c4920,
+    Unk_8c4940,
+    Unk_8c4970,
+    Unk_8c4a20,
+    Unk_8c4a50,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4a80),
+    Unk_8c4b10,
+    Unk_8c4ba0,
+    Unk_8c4bd0,
+    Unk_8c4c00,
+    Unk_8c4c40,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4c70),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4cf0),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4da0),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4e80),
+    Unk_8c4ee0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4f20),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4f70),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c4f90),
+    Unk_8c4fc0,
+    Unk_8c5000,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5020),
+    Unk_8c5160,
+    Unk_8c5250,
+    Unk_8c5330,
+    Unk_8c5400,
+    Unk_8c5470,
+    Unk_8c54a0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5740_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5760),
+    Unk_8c5790,
+    Unk_8c57c0,
+    Unk_8c57e0,
+    Unk_8c5800,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5820_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5850_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5880_call),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c58b0_call),
+    Unk_8c58e0,
+    Unk_8c5920,
+    Unk_8c5970,
+    Unk_8c59c0,
+    Unk_8c5a10,
+    Unk_8c5a40,
+    Unk_8c5a80,
+    Unk_8c5ac0,
+    Unk_8c5ae0,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5b00_get),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5b10_get),
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5b20),
+    Unk_8c5b50,
+    Unk_8c5b80,
+    reinterpret_cast<Unk_8c2fe0_Condition>(Unk_8c5ba0),
+    Unk_8c5c50,
+    Unk_8c5d90,
+    Unk_8c5dd0,
+    Unk_8c5df0,
+    Unk_8c5e10,
+    Unk_8c5ea0,
+    Unk_8c5ee0,
+    Unk_8c5f20,
+    Unk_8c6010,
+    Unk_8c6040,
+    Unk_8c6070,
+    Unk_8c60a0,
+    Unk_8c6110,
+    Unk_8c6160,
+};
+
+extern void* Unk_27d16e0[5];
+
+// 0x71008c2fe0
+s64 Unk_8c2fe0(void* /*self*/, const Unk_8c2fe0_Record* record) {
+    size_t kind = static_cast<u32>(record->field_10);
+    if (kind < sizeof(Unk_23bad58) / sizeof(Unk_23bad58[0])) {
+        void* context = Unk_27d16e0[record->field_8];
+        return Unk_23bad58[kind](context, record->field_18);
+    }
+    return 0;
 }
 
 // 0x71008c3020
@@ -252,6 +567,23 @@ s64 Unk_8c3370(void* self, const s64* args) {
     return !Unk_7f05a0(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, args[0])), args[1]);
 }
 
+// 0x71008c33b0
+s64 Unk_8c33b0(void* self, const s64* args) {
+    u32 index = args[0];
+    u32 kind = args[1];
+    void* object = Unk_8c20a0(self, index);
+    u32 id = Unk_7cc000(Unk_8c1f00_getField58(static_cast<const Unk_8c1f00*>(self)),
+                        Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object)));
+    if (kind == 0x16) {
+        for (u32 i = 0; i < 0x16; i++)
+            if (Unk_802460_check(static_cast<const Unk_802460*>(Unk_8c26c0_Side(self, id, i))))
+                return 0;
+        return 1;
+    }
+    return Unk_802470_getField1c(static_cast<const Unk_802470*>(Unk_8c26c0_Side(self, id, kind))) !=
+           0;
+}
+
 // 0x71008c3740
 s64 Unk_8c3740(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
@@ -309,6 +641,83 @@ s64 Unk_8c3940(void* self, const s64* /*args*/) {
     return Unk_7ff460(Unk_7fe340_getField2a8(static_cast<const Unk_7fe340*>(
                           Unk_8c1f30_getField60(static_cast<const Unk_8c1f30*>(self)))),
                       0);
+}
+
+// 0x71008c3960
+s64 Unk_8c3960(void* self, const s64* args) {
+    u32 kind = args[0];
+    void* object1 = Unk_8c1f40_getField78(static_cast<const Unk_8c1f40*>(self));
+    void* object2 = Unk_8c1f50_getField80(static_cast<const Unk_8c1f50*>(self));
+    u8 type1 = 0;
+    u8 type2 = 0;
+    u8 other1 = 0;
+    u8 other2 = 0;
+    if (object1) {
+        u32 types = Unk_7f05d0(object1);
+        type2 = types >> 5 & 0x1f;
+        type1 = types & 0x1f;
+    }
+    if (object2) {
+        u32 types = Unk_7f05d0(object2);
+        other2 = types >> 5 & 0x1f;
+        other1 = types & 0x1f;
+    }
+    u32 types;
+    u8 result = 0;
+    switch (kind) {
+        case 0:
+            result = other1;
+            break;
+        case 1:
+            result = type1;
+            break;
+        case 2:
+            result = other2;
+            break;
+        case 3:
+            result = type2;
+            break;
+        case 4:
+            result = Unk_780d40(Unk_8c2050_getField8c(static_cast<const Unk_8c2050*>(self)));
+            break;
+        case 5:
+        case 7:
+            types = Unk_7f05d0(Unk_8c20a0(self, 2));
+            if (kind == 5) {
+                result = types & 0x1f;
+                break;
+            }
+            result = types >> 5 & 0x1f;
+            break;
+        case 6:
+        case 8:
+            types = Unk_7f05d0(Unk_8c20a0(self, 3));
+            if (kind == 6) {
+                result = types & 0x1f;
+                break;
+            }
+            result = types >> 5 & 0x1f;
+            break;
+        case 9:
+            result = Unk_7f05d0(Unk_8c20a0(self, 5)) & 0x1f;
+            break;
+        case 10:
+            result = Unk_7f05d0(Unk_8c20a0(self, 5)) >> 5 & 0x1f;
+            break;
+        case 11:
+            result = Unk_7f05d0(Unk_8c20a0(self, 6)) & 0x1f;
+            break;
+        case 12:
+            result = Unk_7f05d0(Unk_8c20a0(self, 6)) >> 5 & 0x1f;
+            break;
+        case 13:
+            result = Unk_7f05d0(Unk_8c20a0(self, 7)) & 0x1f;
+            break;
+        case 14:
+            result = Unk_7f05d0(Unk_8c20a0(self, 7)) >> 5 & 0x1f;
+            break;
+    }
+    return result;
 }
 
 // 0x71008c3ba0
@@ -577,6 +986,18 @@ s64 Unk_8c5000(void* self, const s64* args) {
     return Unk_7f0a90_getField344(static_cast<const Unk_7f0a90*>(Unk_8c20a0(self, args[0])));
 }
 
+// 0x71008c5330
+s64 Unk_8c5330(void* self, const s64* args) {
+    void* object = Unk_8c20a0(self, args[0]);
+    s32 sum = 0;
+    for (u32 i = 1; i < 8; i++) {
+        s32 value = Unk_7eef50(object, i) - 6;
+        if (value > 0)
+            sum += value;
+    }
+    return sum;
+}
+
 // 0x71008c5400
 s64 Unk_8c5400(void* self, const s64* args) {
     void* object1 = Unk_8c1f40_getField78(static_cast<const Unk_8c1f40*>(self));
@@ -682,6 +1103,43 @@ s64 Unk_8c5b80(void* self, const s64* /*args*/) {
                Unk_8c1f00_getField58(static_cast<const Unk_8c1f00*>(self)))) == 1;
 }
 
+// 0x71008c5c50
+// NON_MATCHING: the original compares with 0x72 before 0x57.
+s64 Unk_8c5c50(void* self, const s64* args) {
+    void* object = Unk_8c20a0(self, args[0]);
+    u8 type = Unk_780d40(args[1]);
+    u8 side = Unk_8c2270(self, 1);
+    void* main = Unk_8c1f00_getField58(static_cast<const Unk_8c1f00*>(self));
+    s32 ability = Unk_7eef50(object, 0x13);
+    if (!Unk_7cce80(main, side,
+                    Unk_7cb490(Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object)))) &&
+        !Unk_8a8290(Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object))))
+        ability = 0;
+    switch (type) {
+        case 10:
+            if (ability == 0xb || ability == 0x72 || ability == 0x57)
+                return 1;
+            break;
+        case 11:
+            if (ability == 0x9d)
+                return 1;
+            break;
+        case 12:
+            if (ability == 0xa || ability == 0x1f || ability == 0x4e)
+                return 1;
+            break;
+        case 4:
+            if (ability == 0x1a)
+                return 1;
+            break;
+        case 9:
+            if (ability == 0x12)
+                return 1;
+            break;
+    }
+    return 0;
+}
+
 // 0x71008c5d90
 s64 Unk_8c5d90(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
@@ -701,6 +1159,18 @@ s64 Unk_8c5dd0(void* self, const s64* /*args*/) {
 // 0x71008c5df0
 s64 Unk_8c5df0(void* self, const s64* /*args*/) {
     return Unk_8c2060_getField90(static_cast<const Unk_8c2060*>(self));
+}
+
+// 0x71008c5e10
+s64 Unk_8c5e10(void* self, const s64* args) {
+    u8 id = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, args[0])));
+    const Unk_23ac958* object =
+        static_cast<const Unk_23ac958*>(Unk_7fe290_getField128(static_cast<const Unk_7fe290*>(
+            Unk_8c1f30_getField60(static_cast<const Unk_8c1f30*>(self)))));
+    for (u32 i = 1; i <= 3; i++)
+        if (Unk_800680(object, id, 0, i))
+            return 1;
+    return 0;
 }
 
 // 0x71008c5ea0

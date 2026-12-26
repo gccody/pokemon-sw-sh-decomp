@@ -343,7 +343,7 @@ void Unk_76f6c0(void*, void*);
 f64 Unk_7691d0(void*, u32);
 u64 Unk_785ce0(u64, u16);
 extern u64 Unk_27cecf0;
-Unk_7871c0_Local38 Unk_7872d0(void*, void*, void*, void*);
+Unk_7871c0_Local38 Unk_7872d0(void*, Unk_762930*, Unk_762930*, const Unk_7871c0_Arg&);
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -528,7 +528,8 @@ Unk_7871c0_Return Unk_7871c0(Unk_239a418_Allocator* a0,
                              const Unk_7871c0_Arg& a4) {
     Unk_7871c0_Self* self = reinterpret_cast<Unk_7871c0_Self*>(a0);
     Unk_7871c0_Return result;
-    Unk_7871c0_Local38 l0 = Unk_7872d0(a1, a2, a3, const_cast<Unk_7871c0_Arg*>(&a4));
+    Unk_7871c0_Local38 l0 =
+        Unk_7872d0(a1, reinterpret_cast<Unk_762930*>(a2), reinterpret_cast<Unk_762930*>(a3), a4);
     Unk_7871c0_Local38_0* p0 = l0.field_0;
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;

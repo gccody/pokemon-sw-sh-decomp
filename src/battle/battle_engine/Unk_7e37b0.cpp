@@ -4,6 +4,8 @@
 // names the next step. Placeholder names: rename once the class is known.
 #include <types.h>
 
+#include "unsorted/Unk_23b7ea8.h"
+
 // A handle of a playing effect.
 struct Unk_8a7ab0_Handle;
 
@@ -32,7 +34,7 @@ struct Unk_7e37b0_Self {
     u8 _5c[0x60 - 0x5c];
     const Unk_7c2d80_Main* field_60;
     const Unk_7fe1d0* field_68;
-    u8 _70[0x78 - 0x70];
+    void* field_70;
     u16 field_78;
     u8 _7a[0x80 - 0x7a];
     Unk_7e37b0_Slot field_80[5];
@@ -57,10 +59,26 @@ PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_5e8, 0x5e8);
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_608, 0x608);
 
+struct Unk_7ecc90_Con;
+bool Unk_7e7b50(void* self);
+bool Unk_7c5910(void* self, u8 client);
+bool Unk_7cce80(void* self, u8 side, u8 client);
+const Unk_7fc430_Party* Unk_7ed1b0(const Unk_7ecc90_Con* self, u32 client);
+void* Unk_7ed5e0(Unk_7ecc90_Con* self, u8 position);
+bool Unk_7ef2b0_call(void* self);
+struct Unk_7fe310;
+struct Unk_801890;
+const Unk_801890* Unk_7fe310_getField248(const Unk_7fe310* self);
+bool Unk_801890_check(const Unk_801890* self);
+void Unk_892600(void* self, void* data, void* size, u8 id, u32 count);
+void Unk_892430(Unk_23b7ea8* self, u16 count, u8 kind, u8 id, const void* body, u32 size);
+bool Unk_891ee0(void* self, u32 count);
+void Unk_891e00(void* self, void* packet);
+void Unk_8a7a40(Unk_8a7ab0_Handle* self, u16 count, u8 kind, u8 id, const void* body, u32 size);
+void Unk_7e7710(void* self, u32 count, u32 kind, u32 id, void* body, u32 size);
 bool Unk_8a7ab0(Unk_8a7ab0_Handle* self);
 void Unk_8a79f0(Unk_8a7ab0_Handle* self);
 bool Unk_8a7a20(Unk_8a7ab0_Handle* self);
-struct Unk_7ecc90_Con;
 Unk_7ecc90_Con* Unk_7fe1d0_getField8(const Unk_7fe1d0* self);
 Unk_7fc430_Party* Unk_7ed1a0(Unk_7ecc90_Con* self, u32 client);
 void Unk_7e8880(const Unk_7e88d0* self);
@@ -763,4 +781,45 @@ void Unk_7e5770(Unk_7e37b0_Self* self, u32* seq, u8* next) {
             }
             break;
     }
+}
+
+// Plays a message on one client's handle, or on all of them.
+static inline void Unk_7e37b0_Play(Unk_7e37b0_Self* self,
+                                   u8 client,
+                                   u16 count,
+                                   u8 kind,
+                                   u32 id,
+                                   void* body,
+                                   u32 size) {
+    if (client == 5) {
+        Unk_7e7710(self, count, kind, id, body, size);
+    } else if (Unk_8a7ab0_Handle* handle = self->field_80[client].field_0) {
+        Unk_8a7be0(handle);
+        Unk_8a7a40(handle, count, kind, id, body, size);
+    }
+}
+
+static inline void Unk_7e37b0_Send(Unk_7e37b0_Self* self,
+                                   u16 count,
+                                   u8 kind,
+                                   u8 id,
+                                   const void* body,
+                                   u32 size) {
+    if (!Unk_891ee0(self->field_70, count)) {
+        Unk_23b7ea8 packet;
+        Unk_892430(&packet, count, kind, id, body, size);
+        Unk_891e00(self->field_70, &packet);
+    }
+}
+
+// 0x71007e75c0
+// NON_MATCHING: the original keeps the client in w21 and the body in x22, not the other way round.
+void Unk_7e75c0(Unk_7e37b0_Self* self, u32 id, u8 client) {
+    void* body = nullptr;
+    u32 size = 0;
+    Unk_892600(const_cast<Unk_8925b0*>(self->field_5e8), &body, &size, id, self->field_78);
+    Unk_7e37b0_Play(self, client, self->field_78, self->field_54, id, body, size);
+    if (self->field_78 != 0)
+        Unk_7e37b0_Send(self, self->field_78, self->field_54, id, body, size);
+    self->field_78++;
 }

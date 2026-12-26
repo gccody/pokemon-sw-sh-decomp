@@ -23,11 +23,11 @@ u16 Unk_1312fd0(void* self, void* string, const Unk_23f4660_Name* file, u32 id);
 
 class Unk_67d080;
 class Unk_767550;
-class Unk_7670a0;
+class Unk_762930;
 class Unk_762fd0;
 class Unk_1305db0;
 void Unk_767550_call(const Unk_767550*, void*);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 u8 Unk_7c2280();
 u32 Unk_7c2af0(u8, bool);
 u32 Unk_762fd0_call(const Unk_762fd0*);
@@ -306,7 +306,7 @@ void Unk_1313430(Unk_239a418* arg0, u32 index, u64 a2, u32 a3, u32 a4, u32 a5) {
 void Unk_1313580(void* arg0, u32 index, void* a2) {
     Unk_1312f50_Self* self = static_cast<Unk_1312f50_Self*>(arg0);
     Unk_767550_call(static_cast<const Unk_767550*>(a2), self->field_170);
-    u64 attr = Unk_AttrOf(Unk_7670a0_call(static_cast<const Unk_7670a0*>(a2)));
+    u64 attr = Unk_AttrOf(Unk_7670a0_call(static_cast<const Unk_762930*>(a2)));
     u32 kind = Unk_7c2af0(Unk_762fd0_call(static_cast<const Unk_762fd0*>(a2)), false);
     const Unk_67be10_arg1* name = self->GetName(kind);
     Unk_239a418_Ref<Unk_239a418> string(

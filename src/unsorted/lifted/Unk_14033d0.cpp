@@ -7,7 +7,6 @@
 #include <new>
 
 struct Unk_762930;
-struct Unk_7670a0;
 struct Unk_ea3d10;
 struct Unk_ea47d0;
 namespace nn {
@@ -383,7 +382,7 @@ extern void* Unk_24ba608;
 extern f32 Unk_1f248fc;
 Unk_1403910_Local48 Unk_134f490(u64, u32, u32, void*);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -510,7 +509,7 @@ Unk_24377b0::Unk_24377b0(void* a0, u64 a1, u32 a2, u32 a3, u32 a4) : Unk_24377b0
         }
     }
     u32 r1 = Unk_762930_call(reinterpret_cast<const Unk_762930*>(field_b8));
-    u32 r2 = Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(field_b8));
+    u32 r2 = Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(field_b8));
     field_68 = 3;
     field_78 = 0;
     field_7c = false;

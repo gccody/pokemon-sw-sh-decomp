@@ -13,7 +13,6 @@ class Unk_762930;
 class Unk_762d50;
 class Unk_762d70;
 class Unk_765dd0;
-class Unk_7670a0;
 class Unk_767160;
 
 struct Unk_133ab30_Part {
@@ -97,7 +96,7 @@ u16 Unk_762d70_call(const Unk_762d70* self);
 u8 Unk_768f00(void* self);
 u8 Unk_768fa0(void* self);
 u32 Unk_762930_call(const Unk_762930* self);
-u32 Unk_7670a0_call(const Unk_7670a0* self);
+u32 Unk_7670a0_call(const Unk_762930* self);
 u32 Unk_764b40(Unk_239a418* self);
 u32 Unk_767160_call(const Unk_767160* self);
 u32 Unk_765dd0_call(const Unk_765dd0* self, u8 index);
@@ -166,7 +165,7 @@ inline const T* Unk_As(const Unk_239a418_Ref<U>& pokemon) {
 
 // The frame that shows a Pokemon's gender.
 inline f32 Unk_GenderFrame(Unk_239a418_Ref2<Unk_133ab30_Pokemon> pokemon) {
-    switch (Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(pokemon.Get()))) {
+    switch (Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(pokemon.Get()))) {
         case 0:
             return 0.0f;
         case 1:

@@ -5,18 +5,9 @@
 #include "battle/battle_engine/Unk_7c2d80.h"
 #include "battle/battle_logic/source/netwatch/Unk_8a9570.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_23a0e68.h"
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_136af10.h"
-
-// What a client's entry makes at +0x8 (0x80 bytes): its constructor is
-// 0x710067b990.
-class Unk_23a0e68 : public Unk_239a418 {
-public:
-    explicit Unk_23a0e68(u32 arg);
-
-    u8 _60[0x20];
-};
-PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // src/unsorted/leaf. Unk_7fa500 returns a client (a byte): its callers here keep it
 // zero-extended, and Unk_67bdc0_getField7a's is compared as 32 bits.
@@ -38,7 +29,7 @@ void Unk_7cca80(const Unk_7c2d80_Main* self, Unk_7cca80_Client* entry) {
     entry->field_2d = kind;
     entry->field_2a = kind != 0;
     Unk_23a0e68* object = Unk_New().Create<Unk_23a0e68>(self->field_60, 0xd);
-    entry->field_8 = Unk_7c2d80_Ref(object);
+    entry->field_8 = Unk_239a4c0_Ref<Unk_23a0e68>(object);
     entry->field_0.m_ptr->Unk_136b520(object);
     entry->field_18.Reset();
     entry->field_20.Reset();
@@ -48,8 +39,7 @@ void Unk_7cca80(const Unk_7c2d80_Main* self, Unk_7cca80_Client* entry) {
     entry->field_4a = 0;
     entry->field_4c = 0;
     // The name's assignment is member by member, each load after the store before it (as a
-    // user-written operator= does: the source may alias). Unk_8a9570_Name declares none, and
-    // its implicit one copies the first three members together.
+    // user-written operator= does: the source may alias).
     const Unk_8a9570_Name& name = Unk_8a9570_Name::Default();
     entry->field_50.field_0 = name.field_0;
     entry->field_50.field_8 = name.field_8;
@@ -63,7 +53,7 @@ bool Unk_7ccca0(u64 address, u8 client) {
     bool valid = Unk_7faf80(self->field_150, self->field_88->field_3a5, client);
     if (client > 4 || !valid)
         return false;
-    Unk_239a418* object = self->field_1e8[client].field_8.m_ptr;
+    const Unk_23a0e68* object = self->field_1e8[client].field_8.m_ptr;
     if (object == nullptr)
         return false;
     return Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(object)) != 0;
@@ -111,14 +101,14 @@ bool Unk_7cce80(void* main, u8 position, u8 other) {
 }
 
 // 0x71007cced0
-Unk_7c2d80_Ref Unk_7cced0(const Unk_7c2d80_Main* self, u8 client, u16* out) {
+Unk_239a4c0_Ref<Unk_23a0e68> Unk_7cced0(const Unk_7c2d80_Main* self, u8 client, u16* out) {
     const Unk_7cca80_Client& entry = self->field_1e8[client];
     *out = entry.field_4a;
     return entry.field_8;
 }
 
 // 0x71007ccf00
-Unk_7c2d80_Ref Unk_7ccf00(const Unk_7c2d80_Main* self, u8 client, u16* out) {
+Unk_239a4c0_Ref<Unk_23a0e68> Unk_7ccf00(const Unk_7c2d80_Main* self, u8 client, u16* out) {
     const Unk_7cca80_Client& entry = self->field_1e8[client];
     *out = entry.field_4c;
     return entry.field_10;
@@ -142,12 +132,12 @@ Unk_8a9570_Name Unk_7ccfe0(const Unk_7c2d80_Main* self, u8 client) {
 }
 
 // 0x71007cd020
-Unk_7c2d80_Ref Unk_7cd020(const Unk_7c2d80_Main* self, u8 client, u32 which) {
+Unk_239a4c0_Ref<Unk_23a0e68> Unk_7cd020(const Unk_7c2d80_Main* self, u8 client, u32 which) {
     if (self->field_88->field_0 != 2)
-        return Unk_7c2d80_Ref();
+        return Unk_239a4c0_Ref<Unk_23a0e68>();
     const Unk_7cca80_Client& entry = self->field_1e8[client];
     if (entry.field_0.m_ptr != nullptr)
-        return Unk_7c2d80_Ref();
+        return Unk_239a4c0_Ref<Unk_23a0e68>();
     if (which == 1)
         return entry.field_20;
     return entry.field_18;

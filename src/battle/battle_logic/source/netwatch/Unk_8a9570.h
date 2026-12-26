@@ -24,6 +24,14 @@ struct Unk_8a9570_Name {
           field_8(other.field_8),
           field_10(other.field_10),
           field_18(other.field_18) {}
+    Unk_8a9570_Name& operator=(const Unk_8a9570_Name& other) = default;
+    Unk_8a9570_Name& operator=(Unk_8a9570_Name&& other) {
+        field_0 = std::move(other.field_0);
+        field_8 = std::move(other.field_8);
+        field_10 = std::move(other.field_10);
+        field_18 = std::move(other.field_18);
+        return *this;
+    }
 
     // The default name, "" (its guard and storage are weak, so it's an
     // inline function's).

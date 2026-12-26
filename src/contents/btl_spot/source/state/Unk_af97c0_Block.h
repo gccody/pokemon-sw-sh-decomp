@@ -14,12 +14,11 @@
 #include "unsorted/net_request/Unk_6ce3d0.h"
 
 struct Unk_762930;
-struct Unk_7670a0;
 struct Unk_765dd0;
 struct Unk_7847d0;
 u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762930* self);
-u32 Unk_7670a0_call(const Unk_7670a0* self);
+u32 Unk_7670a0_call(const Unk_762930* self);
 u32 Unk_765dd0_call(const Unk_765dd0* self, u8 index);
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 class Unk_af97c0_Party : public Unk_239a418 {
@@ -160,7 +159,7 @@ static inline Unk_af97c0_Member Unk_af97c0_MakeMember(Unk_239a418* member) {
     Unk_af97c0_Member e = {};
     e.field_0 = Unk_762930_call(reinterpret_cast<const Unk_762930*>(member));
     e.field_2 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(member));
-    e.field_3 = Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(member));
+    e.field_3 = Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(member));
     e.field_4[0] = Unk_765dd0_call(reinterpret_cast<const Unk_765dd0*>(member), 0);
     e.field_4[1] = Unk_765dd0_call(reinterpret_cast<const Unk_765dd0*>(member), 1);
     e.field_4[2] = Unk_765dd0_call(reinterpret_cast<const Unk_765dd0*>(member), 2);

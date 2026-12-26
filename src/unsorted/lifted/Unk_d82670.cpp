@@ -13,7 +13,6 @@ struct Unk_23f3840;
 struct Unk_59a520;
 struct Unk_67bdb0;
 struct Unk_762930;
-struct Unk_7670a0;
 struct Unk_767550;
 struct Unk_ea3d10;
 struct Unk_ea47d0;
@@ -258,7 +257,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 void Unk_767550_call(const Unk_767550*, void*);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 void Unk_d84080(void*, u32, u32, void*, u64);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
 extern u32 Unk_2771620;
@@ -382,7 +381,7 @@ void Unk_d83f50(void* a0) {
     self->field_c8 = r1;
     Unk_767550_call(static_cast<const Unk_767550*>(self->field_b0), r1);
     u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(self->field_b0));
-    u32 r3 = Unk_7670a0_call(static_cast<const Unk_7670a0*>(self->field_b0));
+    u32 r3 = Unk_7670a0_call(static_cast<const Unk_762930*>(self->field_b0));
     Unk_23a0e68* p3 = self->field_c8;
     Unk_d83f50_Self_d0* p4 = self->field_d0;
     Unk_d84080(p1, r2, r3, p4, Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p3)));

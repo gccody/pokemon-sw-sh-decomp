@@ -7,7 +7,6 @@
 
 struct Unk_17e9010_Result;
 struct Unk_762930;
-struct Unk_7670a0;
 template <typename>
 struct Unk_239a418_Ref;
 namespace nn {
@@ -186,7 +185,7 @@ PKMN_OFFSET_ASSERT(Unk_7f6c00_Arg2, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_7f6c00_Arg2, field_30, 0x30);
 u8 Unk_768f00(void*);
 u8 Unk_768fa0(void*);
-u8 Unk_7670a0_call(const Unk_7670a0*);
+u8 Unk_7670a0_call(const Unk_762930*);
 u32 Unk_7644a0(u64, u32);
 u32 Unk_763e60(u64, u32);
 u16 Unk_762930_call(const Unk_762930*);
@@ -230,7 +229,7 @@ void Unk_7ee6d0(void* a0, bool a1, bool a2, bool a3) {
         self->field_2b0 = 0;
         self->field_2ae = 0x12;
     }
-    self->field_2af = Unk_7670a0_call(static_cast<const Unk_7670a0*>(self->field_60));
+    self->field_2af = Unk_7670a0_call(static_cast<const Unk_762930*>(self->field_60));
     if (a2) {
         void* p0 = self->field_60;
         u32 v0;
