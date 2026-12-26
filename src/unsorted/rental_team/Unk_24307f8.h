@@ -2,6 +2,8 @@
 // A class of game/rental_team on gflib3's object (vtable 0x7102430808) that keeps five entries of
 // 0x880 bytes, picked by index (src/unsorted/rental_team/Unk_132bb70.cpp). Placeholder names:
 // rename once the class is known.
+#include <new>
+
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -40,6 +42,12 @@ PKMN_SIZE_ASSERT(Unk_24307f8_Value, 0x8);
 // it is cleared when the slot goes.
 struct Unk_24307f8_Slot {
     Unk_24307f8_Slot() : m_set(false) {}
+    Unk_24307f8_Slot(const Unk_24307f8_Slot& other) : m_set(false) {
+        if (other.m_set) {
+            new (&m_entry) Unk_24307f8_Entry(other.m_entry);
+            m_set = true;
+        }
+    }
     ~Unk_24307f8_Slot() {
         if (m_set) {
             m_entry.~Unk_24307f8_Entry();

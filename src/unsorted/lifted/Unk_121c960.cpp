@@ -18,7 +18,7 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 struct Unk_121c960_Self_68_60 {
     virtual void* vf0();
     u8 _8[0x640];
-    u8 field_648;
+    bool field_648;
 };
 PKMN_OFFSET_ASSERT(Unk_121c960_Self_68_60, field_648, 0x648);
 struct Unk_121c960_Self_68;
@@ -71,7 +71,7 @@ struct Unk_121e390_S0 {
 PKMN_OFFSET_ASSERT(Unk_121e390_S0, field_48, 0x48);
 bool Unk_11b2a40_check(const Unk_11b2a40*);
 bool Unk_11284a0(u64);
-void Unk_11b2ba0(void*, u32, u32);
+void Unk_11b2ba0(void*, bool, bool);
 void Unk_11b2ec0(void*);
 bool Unk_11285b0(u64);
 

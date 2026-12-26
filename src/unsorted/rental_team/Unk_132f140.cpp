@@ -164,7 +164,7 @@ void Unk_13348b0_update();
 void Unk_13348c0_update();
 void Unk_13348d0_update();
 void Unk_13348e0_update();
-void Unk_1334500(void*, void*);
+void Unk_1334500(void*);
 #pragma GCC visibility pop
 
 template <class T>

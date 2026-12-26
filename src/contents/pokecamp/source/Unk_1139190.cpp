@@ -143,7 +143,8 @@ public:
 
 // What the object is doing (0x7101160cf0).
 Unk_239a418_Ref<Unk_239a418> Unk_1160cf0(Unk_239a418* self);
-bool Unk_1161280(Unk_239a418* self, const Unk_241c218_Pair& id);
+class Unk_1161280_Self;
+bool Unk_1161280(Unk_1161280_Self* self, const Unk_241c218_Pair& id);
 
 // 0x71011397d0
 bool Unk_11397d0(Unk_1139f10_Self* self, u32 value, u64 count) {
@@ -159,7 +160,7 @@ bool Unk_11397d0(Unk_1139f10_Self* self, u32 value, u64 count) {
     Unk_241c218_Pair id;
     id.field_0 = 0xab272579fb8d6b99;
     id.field_8 = 0;
-    return Unk_1161280(self, id);
+    return Unk_1161280(reinterpret_cast<Unk_1161280_Self*>(self), id);
 }
 
 bool Unk_1137490(Unk_1139f10_Self* self, u32 index, bool flag, f32 speed);

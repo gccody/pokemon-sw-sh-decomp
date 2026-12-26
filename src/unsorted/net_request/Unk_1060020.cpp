@@ -89,7 +89,18 @@ struct Unk_1060020_Packet {
 };
 PKMN_OFFSET_ASSERT(Unk_1060020_Packet, field_bea, 0xbea);
 
-struct Unk_1060020_Self {
+// The interface at +0x60 (vtable 0x710240c868).
+class Unk_240c868 {
+public:
+    virtual void vf0(u64 peer, u8 index, void* data);
+};
+
+// The class (vtable 0x710240c7a8).
+class Unk_240c798 : public Unk_239a418, public Unk_240c868 {
+public:
+    ~Unk_240c798() override;
+    void vf0(u64 peer, u8 index, void* data) override;
+
     void SetPeer(u8 index, u64 peer) { field_78[index].field_28 = peer; }
     void SetFirst(u8 index, const Unk_239a418_Ref<Unk_23a7be8>& ref) {
         Unk_1060020_Store(field_78[index].field_0.m_ptr, ref.m_ptr);
@@ -107,39 +118,37 @@ struct Unk_1060020_Self {
         Unk_1060020_Store(field_78[index].field_20.m_ptr, ref.m_ptr);
     }
 
-    u8 _0[0x68];
     Unk_239a418_Allocator* field_68;
     u8 _70[0x8];
     Unk_1060020_Peer field_78[8];
     Unk_1060020_Listener* field_1f8;
 };
-PKMN_OFFSET_ASSERT(Unk_1060020_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_1060020_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_1060020_Self, field_1f8, 0x1f8);
+PKMN_OFFSET_ASSERT(Unk_240c798, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_240c798, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_240c798, field_1f8, 0x1f8);
 
 // 0x7101060020
-void Unk_1060020(void* a0, u64 a1, u8 index, void* a3) {
-    Unk_1060020_Self* self = static_cast<Unk_1060020_Self*>(a0);
-    Unk_1060020_Packet* packet = static_cast<Unk_1060020_Packet*>(a3);
-    Unk_239a418_Ref<Unk_23a7be8> first(
-        Unk_New().Create<Unk_23a7be8>(self->field_68, self->field_68));
+// 0x7101060480: for the interface at +0x60
+void Unk_240c798::vf0(u64 peer, u8 index, void* data) {
+    Unk_1060020_Packet* packet = static_cast<Unk_1060020_Packet*>(data);
+    Unk_239a418_Ref<Unk_23a7be8> first(Unk_New().Create<Unk_23a7be8>(field_68, field_68));
     Unk_785320_call(first.m_ptr, packet);
     Unk_1060020_DataRef second(
-        reinterpret_cast<Unk_1060020_Data*>(Unk_New().Create<Unk_2432540>(self->field_68)));
+        reinterpret_cast<Unk_1060020_Data*>(Unk_New().Create<Unk_2432540>(field_68)));
     Unk_136b8b0_set(reinterpret_cast<Unk_136b8b0*>(second.m_ptr), packet->field_814);
-    Unk_1060020_DataRef third(Unk_1060020_Make(Unk_b08840, self->field_68));
+    Unk_1060020_DataRef third(Unk_1060020_Make(Unk_b08840, field_68));
     memcpy(third.m_ptr->field_60, packet->field_924, 0x1c8);
     Unk_1060020_DataRef fourth(
-        reinterpret_cast<Unk_1060020_Data*>(Unk_New().Create<Unk_240c928>(self->field_68)));
+        reinterpret_cast<Unk_1060020_Data*>(Unk_New().Create<Unk_240c928>(field_68)));
     memcpy(fourth.m_ptr->field_60, packet->field_aec, 0xfe);
-    Unk_1060020_DataRef fifth(Unk_1060020_Make(Unk_10538c0, self->field_68));
+    Unk_1060020_DataRef fifth(Unk_1060020_Make(Unk_10538c0, field_68));
     memcpy(fifth.m_ptr->field_60, packet->field_bea, 0x188);
-    self->SetPeer(index, a1);
-    self->SetFirst(index, first);
-    self->SetSecond(index, second);
-    self->SetThird(index, third);
-    self->SetFourth(index, fourth);
-    self->SetFifth(index, fifth);
-    if (self->field_1f8 != nullptr)
-        self->field_1f8->vf0(a1, first, second, third, fourth, fifth);
+    SetPeer(index, peer);
+    SetFirst(index, first);
+    SetSecond(index, second);
+    SetThird(index, third);
+    SetFourth(index, fourth);
+    SetFifth(index, fifth);
+    if (field_1f8 != nullptr)
+        field_1f8->vf0(peer, first, second, third, fourth, fifth);
 }

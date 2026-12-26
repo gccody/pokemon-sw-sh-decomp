@@ -129,7 +129,8 @@ void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_11580a0(void*);
 bool Unk_1144eb0(void*, u32);
-void Unk_1161280(Unk_239a418*, const Unk_241c218_Pair&);
+class Unk_1161280_Self;
+bool Unk_1161280(Unk_1161280_Self*, const Unk_241c218_Pair&);
 
 // 0x7101158a40
 u64 Unk_1158a40(void* a0, void* a1) {
@@ -275,5 +276,6 @@ void Unk_115bd30(void* a0, u32 a1) {
     Unk_115bd30_Local40 l0;
     l0.field_0 = 0xb3950b703bb41ba1;
     l0.field_8 = 0;
-    Unk_1161280(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l0));
+    Unk_1161280(reinterpret_cast<Unk_1161280_Self*>(self),
+                *reinterpret_cast<Unk_241c218_Pair*>(&l0));
 }

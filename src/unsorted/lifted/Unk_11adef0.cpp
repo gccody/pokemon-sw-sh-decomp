@@ -121,7 +121,8 @@ bool Unk_116cc60(void*, u32);
 void* Unk_11971b0(Unk_241b640*);
 void Unk_1137490(Unk_1139f10_Self*, u32, bool, f32);
 void* Unk_1197110(Unk_241b640*);
-void Unk_1161280(Unk_239a418*, const Unk_241c218_Pair&);
+class Unk_1161280_Self;
+bool Unk_1161280(Unk_1161280_Self*, const Unk_241c218_Pair&);
 extern void* Unk_27ea710;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_1f2da68_Data Unk_1f2da68;
@@ -154,7 +155,8 @@ Unk_11adef0_Return Unk_11adef0(void* a0) {
             void* r1 = Unk_1197110(reinterpret_cast<Unk_241b640*>(self));
             l0.field_0 = 0x2b9b2fbc2200d176;
             l0.field_8 = 0;
-            Unk_1161280(static_cast<Unk_239a418*>(r1), *reinterpret_cast<Unk_241c218_Pair*>(&l0));
+            Unk_1161280(static_cast<Unk_1161280_Self*>(r1),
+                        *reinterpret_cast<Unk_241c218_Pair*>(&l0));
             Unk_Random128* p3 = Unk_24ba5a8->field_98;
             u32 v8 = Unk_RandomUpTo(*p3, 0x3c);
             self->field_16c = v8 + 0x3c;

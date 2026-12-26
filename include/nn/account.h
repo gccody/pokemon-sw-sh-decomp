@@ -5,10 +5,15 @@
 namespace nn {
 namespace account {
 
+struct UserHandle {
+    u64 _internal[3];
+};
+
 class AsyncContext {
 public:
     AsyncContext();
     ~AsyncContext();
+    u32 HasDone(bool* done);  // an nn::Result
 
 private:
     u64 m_Data[2];
@@ -18,7 +23,12 @@ private:
 class AsyncNetworkServiceLicenseInfoContext : public AsyncContext {
 public:
     AsyncNetworkServiceLicenseInfoContext();
+    u32 GetNetworkServiceLicenseKind();
 };
+
+// An nn::Result: 0 when it worked.
+u32 LoadNetworkServiceLicenseInfoAsync(AsyncNetworkServiceLicenseInfoContext* context,
+                                       const UserHandle& user);
 
 }  // namespace account
 }  // namespace nn
