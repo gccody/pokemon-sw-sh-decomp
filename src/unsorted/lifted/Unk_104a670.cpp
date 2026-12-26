@@ -22,4 +22,3 @@ u32 Unk_104ab60_getField0(const Unk_104ab60*);
 u16 Unk_104ab70_getField4(const Unk_104ab70*);
 u8 Unk_104ab80_getField6(const Unk_104ab80*);
 u16 Unk_104aba0_getField8(const Unk_104aba0*);
-

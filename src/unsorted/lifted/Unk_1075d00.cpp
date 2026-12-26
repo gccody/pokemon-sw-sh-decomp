@@ -37,4 +37,3 @@ void Unk_1075d00(void* a0, u8 a1, u8 a2, u8 a3, u8 a4, void* a5) {
     self->field_3 = a4;
     memcpy(self->field_10, static_cast<const void*>(a5), 0x90);
 }
-

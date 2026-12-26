@@ -51,13 +51,13 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_d730b0_Self_c0;
 struct Unk_d730b0_Self {
     u64 _0[0x11];
     u32 field_88;
     u8 _8c[0x4];
-    Unk_67be60* field_90;
+    Unk_23a0e68* field_90;
     u32 field_98;
     bool field_9c;
     u8 _9d[0x3];
@@ -74,7 +74,7 @@ PKMN_OFFSET_ASSERT(Unk_d730b0_Self, field_c0, 0xc0);
 struct Unk_d730b0_Self_c0 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -97,21 +97,21 @@ struct Unk_d730b0_Self_c0 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_d730b0_Self_c0* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_d730b0_Self_90_48 {
     virtual void vf0();
     virtual void vf1();
@@ -147,14 +147,14 @@ void Unk_d730b0(void* a0) {
     self->field_88 = 4;
     self->field_98 = 0;
     self->field_9c = false;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p0);
         r0 = p0->vf2(0x80, 8);
         if (r0 == nullptr) {
             p0->vf23();
         }
-        new (r0) Unk_67be60(4);
+        new (r0) Unk_23a0e68(4);
         r0->field_10 = r0;
         r0->field_8 = p0;
         r0->field_18 = 0x80;
@@ -163,7 +163,7 @@ void Unk_d730b0(void* a0) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_d730b0_Self_90_48*>(&r0->field_48)->vf2();
     }
-    Unk_67be60* p1 = self->field_90;
+    Unk_23a0e68* p1 = self->field_90;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_d730b0_Self_90_48*>(&p1->field_48)->vf3();
         self->field_90 = nullptr;

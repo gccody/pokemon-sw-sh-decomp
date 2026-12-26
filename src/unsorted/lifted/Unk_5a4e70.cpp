@@ -344,4 +344,3 @@ void Unk_5a4e70(void* a0, void* a1, void* a2) {
         goto label2;
     }
 }
-

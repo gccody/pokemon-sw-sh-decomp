@@ -92,11 +92,11 @@ PKMN_OFFSET_ASSERT(std::__1::__basic_string_common<true>, field_1, 0x1);
 PKMN_OFFSET_ASSERT(std::__1::__basic_string_common<true>, field_8, 0x8);
 PKMN_OFFSET_ASSERT(std::__1::__basic_string_common<true>, field_10, 0x10);
 struct Unk_e78b80_Local68_10;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_e78b80_Arg3_10 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -119,21 +119,21 @@ struct Unk_e78b80_Arg3_10 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_e78b80_Arg3_10* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_e78b80_Result1_48 {
     virtual void vf0();
     virtual void vf1();
@@ -249,14 +249,14 @@ bool Unk_e78b80(u64 a0, void* a1, void* a2, void* a3) {
         return false;
     }
     Unk_e78b80_Arg3_10* p2 = p3_->field_10;
-    Unk_67be60* r3;
+    Unk_23a0e68* r3;
     {
         Unk_2771620_Scope s0(p2);
         r3 = p2->vf2(0x80, 8);
         if (r3 == nullptr) {
             p2->vf23();
         }
-        new (r3) Unk_67be60(0x40);
+        new (r3) Unk_23a0e68(0x40);
         r3->field_8 = p2;
         r3->field_10 = r3;
         r3->field_18 = 0x80;

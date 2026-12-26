@@ -5,7 +5,16 @@ struct Unk_6ae870;
 bool Unk_6ae870_call(const Unk_6ae870* self);
 u64 Unk_6ae820(u64 self);
 u8 Unk_6ae9d0(u64 station);
-nn::pia::Unk_165e060 Unk_17411e0(void* self, const void* data, u32 size, u32 port, u32 a4);
+namespace nn {
+namespace pia {
+namespace transport {
+class ReliableBroadcastProtocol {
+public:
+    Unk_165e060 Unk_17411e0(const u8* data, u32 size, u32 flags, u32 a4);  // sends a block
+};
+}  // namespace transport
+}  // namespace pia
+}  // namespace nn
 extern u64 Unk_24ba170;
 extern const u16 Unk_1f456f2;
 
@@ -25,7 +34,9 @@ bool Unk_105f5b0(void* a0, const Unk_105f5b0_Data& data, const Unk_105f5b0_Targe
     Unk_6ac2d0_Result* protocol = Unk_6ac2d0(Unk_24ba160, index);
     if (protocol == nullptr)
         return false;
-    if (Unk_17411e0(protocol, &self->field_78, 0xd74, Unk_1f456f2, 0).m_Value != 0)
+    if (reinterpret_cast<nn::pia::transport::ReliableBroadcastProtocol*>(protocol)
+            ->Unk_17411e0(reinterpret_cast<const u8*>(&self->field_78), 0xd74, Unk_1f456f2, 0)
+            .m_Value != 0)
         return false;
     Unk_105f5b0_Entry& entry = self->field_df0[index];
     entry.field_d78 = station;

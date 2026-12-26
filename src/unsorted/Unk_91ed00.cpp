@@ -43,7 +43,7 @@ struct Unk_91ed00_Self {
     u8 _4f0[0xe8];
     Unk_239a418* field_5d8;
     Unk_239a418* field_5e0;
-    Unk_239a418_Ref<Unk_67be60> field_5e8;
+    Unk_239a418_Ref<Unk_23a0e68> field_5e8;
     u8 _5f0[0x8];
     void* field_5f8;
     u8 _600[0x10];
@@ -79,7 +79,7 @@ void Unk_91ed00(Unk_91ed00_Self* self) {
         self->field_5e0 =
             Unk_239a418_Ref<Unk_239a418>(Unk_e7ea90(files, info, 10).Get()->field_60.Get()).Get();
         self->field_5e8 =
-            Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x200u));
+            Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x200u));
     }
     Unk_91ed00_Button* left = static_cast<Unk_91ed00_Button*>(Unk_e83fe0(view, 0x503657c169b96f68));
     Unk_91ed00_Button* right =

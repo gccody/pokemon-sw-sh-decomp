@@ -5,7 +5,7 @@
 
 #include "unsorted/Unk_10783c0.h"
 
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_1078460;
 struct Unk_1078420;
 struct Unk_1078400;
@@ -62,7 +62,7 @@ u32 Unk_1075010_getField8(const Unk_1075010* look);
 bool Unk_1075020_getFieldc(const Unk_1075020* look);
 bool Unk_1075030_getFieldd(const Unk_1075030* look);
 u32 Unk_1075040_getField10(const Unk_1075040* look);
-void Unk_67be60_call(Unk_67be60* text, const u16* characters);
+void Unk_67be60_call(Unk_23a0e68* text, const u16* characters);
 void Unk_67bde0_call(Unk_67bde0* text, u64 to, u32 size);
 bool Unk_67c270(const u16* a, const u16* b);
 

@@ -44,12 +44,12 @@ struct Unk_1473260_Views {
 PKMN_OFFSET_ASSERT(Unk_1473260_Views, field_b0, 0xb0);
 
 // 0x80 bytes: its constructor is 0x710067b990.
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 arg);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 struct Unk_67bdb0;
 struct Unk_67bdd0;
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
@@ -89,7 +89,7 @@ public:
     u32 field_7c;
     Unk_243d7a0* field_80;
     Unk_23f6218* field_88;
-    Unk_239a418_Ref<Unk_67be60> field_90;
+    Unk_239a418_Ref<Unk_23a0e68> field_90;
 };
 PKMN_OFFSET_ASSERT(Unk_243dfe0, field_90, 0x90);
 
@@ -104,7 +104,7 @@ public:
     }
 };
 
-inline void Unk_SetText(Unk_239a418* messages, u64 key, const Unk_239a418_Ref<Unk_67be60>& text) {
+inline void Unk_SetText(Unk_239a418* messages, u64 key, const Unk_239a418_Ref<Unk_23a0e68>& text) {
     Unk_67d450(messages, &key, text.m_ptr);
 }
 
@@ -112,7 +112,7 @@ inline void Unk_SetText(Unk_239a418* messages, u64 key, const Unk_239a418_Ref<Un
 void Unk_243dfe0::vf7() {
     field_70 = Unk_d0c0_String("StateDownload");
     Unk_a7bb80_Views* views = Unk_StateViews(this);
-    field_90 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(field_8, 0x200));
+    field_90 = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(field_8, 0x200));
     field_88 = views->Unk_a7bb80<Unk_23f6218>("ViewMsg");
     if (field_88 != nullptr) {
         Unk_239a418_Ref<Unk_239a418> texts =

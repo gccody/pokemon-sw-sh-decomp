@@ -1,7 +1,7 @@
 // Scope: common
 #include <types.h>
 struct Unk_5cfaf0_Name;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_7ee6b0;
 struct Unk_239a660 {
     u32 Unk_5e7b30(const Unk_5cfaf0_Name&) const;
@@ -362,7 +362,7 @@ void Unk_140b6b0(void*, void*, u32);
 void Unk_140bd40(void*, void*, u32);
 void Unk_140b690(u64, void*, u32);
 Unk_8cd3d0_Result* Unk_8cd3d0(u32);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 void Unk_8cd330(void*, u32);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_8cd230(void*, u32, void*);
@@ -386,7 +386,7 @@ void Unk_a5ea20(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
         v0 = static_cast<u32>(-1);
     }
     if (a1->vf331() == 2) {
-        Unk_67be60_call(static_cast<Unk_67be60*>(a1->field_628),
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(a1->field_628),
                         reinterpret_cast<const u16*>(&Unk_1f1e920));
     } else {
         if (a1->vf331() == 1) {

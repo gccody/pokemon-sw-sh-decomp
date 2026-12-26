@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762fd0;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -54,7 +53,7 @@ struct Unk_24ba4e0_Data_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1f8, 0x1f8);
 u32 Unk_768a10(void*, u16);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_762930_call(const Unk_762930*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -62,7 +61,7 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 // 0x7100aae0a0
 bool Unk_aae0a0(void*, void* a1, u32 a2) {
     u32 r0 = Unk_768a10(a1, static_cast<u16>(a2));
-    if (Unk_762940_call(static_cast<const Unk_762940*>(a1)) == static_cast<u16>(r0)) {
+    if (Unk_762940_call(static_cast<const Unk_762930*>(a1)) == static_cast<u16>(r0)) {
         return false;
     }
     u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(a1));

@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_762940;
+struct Unk_762930;
 struct Unk_765dd0;
 struct Unk_e807f0;
 struct Unk_239a418_Type;
@@ -100,7 +100,7 @@ struct Unk_23a8358 {
     static Unk_239a418_Type* Unk_GetType();
 };
 u8 Unk_765de0(void*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 void Unk_768c60(void*, u8);
 u32 Unk_765dd0_call(const Unk_765dd0*, u8);
 void Unk_12fafe0(void*, u32, void*);
@@ -126,7 +126,7 @@ bool Unk_7b74a0(void* a0) {
     Unk_7b74a0_Self_68_60_48* p3 = p0->field_48;
     Unk_7b74a0_Local38_0* r2 = p3->field_10->vf10(p3->field_1c);
     u8 r3 = Unk_765de0(r2);
-    if (static_cast<bool>(Unk_762940_call(reinterpret_cast<const Unk_762940*>(r2)))
+    if (static_cast<bool>(Unk_762940_call(reinterpret_cast<const Unk_762930*>(r2)))
             ? r3 == 4
             : static_cast<bool>(r3)) {
         return false;

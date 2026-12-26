@@ -22,7 +22,6 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_228, 0x228);
 extern Unk_24ba4e0_Type* Unk_24ba4e0;
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_765dd0;
 struct Unk_767160;
@@ -32,7 +31,7 @@ struct Unk_769260;
 Unk_762d70* Unk_aac6b0_call(void*, u32 kind, u32 box, u32 index);
 bool Unk_1353c70(u64 teams, u32 box, u32 index, u32 team);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u16 Unk_762d70_call(const Unk_762d70*);
 s32 Unk_762db0(void*, u32 mark);
 u32 Unk_764b40(Unk_239a418*);
@@ -232,7 +231,7 @@ bool Unk_aa8470(void* a0, u32 kind, u32 box, u32 index) {
     }
     if (self->field_5d0->field_24 < 28) {
         if (egg || self->field_5d0->field_24 !=
-                       Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon)))
+                       Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon)))
             return false;
     }
     return true;

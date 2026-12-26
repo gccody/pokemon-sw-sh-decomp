@@ -13,12 +13,12 @@ struct Unk_23a0ed0;
 struct Unk_67d360;
 
 // A buffer for a text.
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 length);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 length);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // What holds a file of texts.
 struct Unk_242f498 : public Unk_239a418 {
@@ -115,10 +115,10 @@ void Unk_12fe780(Unk_239a418_Ref<Unk_239a418> values, u32 index, u32 place) {
 // 4 and 5, 7 and 8, 42 and 43, 24 and 25; 34 and the rest) come in another order, whatever the
 // order they're written in.
 // 0x71012fe870
-Unk_239a418_Ref<Unk_67be60> Unk_12fe870(u32 version, void* allocator) {
+Unk_239a418_Ref<Unk_23a0e68> Unk_12fe870(u32 version, void* allocator) {
     Unk_239a418_Ref<Unk_239a418> file = Unk_27ef238->field_60;
-    Unk_239a418_Ref<Unk_67be60> text(
-        Unk_New().Create<Unk_67be60>(static_cast<Unk_239a418_Allocator*>(allocator), 0x80));
+    Unk_239a418_Ref<Unk_23a0e68> text(
+        Unk_New().Create<Unk_23a0e68>(static_cast<Unk_239a418_Allocator*>(allocator), 0x80));
     Unk_23a0ed0* texts = reinterpret_cast<Unk_23a0ed0*>(file.m_ptr);
     switch (version) {
         case 1:

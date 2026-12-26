@@ -119,11 +119,11 @@ struct Unk_ebab60_Local58_18_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_ebab60_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -146,21 +146,21 @@ struct Unk_ebab60_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_ebab60_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_ebab60_Local60_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -260,14 +260,14 @@ void Unk_ebab60(void* a0) {
         l0.field_0 = nullptr;
     }
     Unk_ebab60_Self_8* p7 = self->field_8;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p7);
         r0 = p7->vf2(0x80, 8);
         if (r0 == nullptr) {
             p7->vf23();
         }
-        new (r0) Unk_67be60(0x100);
+        new (r0) Unk_23a0e68(0x100);
         r0->field_8 = p7;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -278,14 +278,14 @@ void Unk_ebab60(void* a0) {
     }
     Unk_67d450(reinterpret_cast<Unk_239a418*>(self->field_a28),
                reinterpret_cast<u64*>(&Unk_1f267b0), reinterpret_cast<Unk_239a418*>(r0));
-    Unk_67be60* l2;
+    Unk_23a0e68* l2;
     l2 = r0;
     if (r0 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local60_0_48*>(&r0->field_48)->vf2();
     }
     Unk_ebc2f0_call(reinterpret_cast<const Unk_ebc2f0*>(self),
                     reinterpret_cast<const Unk_ebc2f0_arg1*>(&l2));
-    Unk_67be60* p8 = l2;
+    Unk_23a0e68* p8 = l2;
     if (p8 != nullptr) {
         reinterpret_cast<Unk_ebab60_Local60_0_48*>(&p8->field_48)->vf3();
         l2 = nullptr;

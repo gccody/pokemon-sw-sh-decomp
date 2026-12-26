@@ -33,12 +33,12 @@ void* Unk_125da40(void* views, void* name);
 Unk_23f4660_Name Unk_130be10(void* path, u32 language);
 
 // A buffer of characters (0x710067b990 constructs it).
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 size);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 size);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 template <class T>
 inline void* Unk_AddressOf(const T& object) {
@@ -52,7 +52,7 @@ struct Unk_1259c80_Frame {
 PKMN_OFFSET_ASSERT(Unk_1259c80_Frame, field_548, 0x548);
 
 struct Unk_1259c80_Text {
-    Unk_239a418_Ref<Unk_67be60> field_0;
+    Unk_239a418_Ref<Unk_23a0e68> field_0;
     u8 _8[0x10];
 };
 PKMN_SIZE_ASSERT(Unk_1259c80_Text, 0x18);
@@ -89,7 +89,7 @@ void Unk_1259c80(Unk_1259c80_Self* self) {
                                         self->field_8);
     }
     self->field_600[0].field_0 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x80));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x80));
     self->field_600[1].field_0 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x100));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x100));
 }

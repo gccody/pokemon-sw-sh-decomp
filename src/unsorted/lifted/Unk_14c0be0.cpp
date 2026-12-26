@@ -12,7 +12,7 @@ struct Unk_239a418_Allocator;
 struct Unk_23c1b18;
 struct Unk_27771c8;
 struct Unk_59a4f0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_7c2d90;
 struct Unk_ee72b0_Owner;
 template <typename>
@@ -1142,7 +1142,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_13142b0(void*, u32, u32);
 void Unk_14ac040(Unk_14abe00_Parts*, const u64&, Unk_239a418*, u32);
 void Unk_67bfa0(void*);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 Unk_14d4cf0_Return Unk_ee49b0(void*, bool);
 void Unk_687680(void*, void*);
 void Unk_687770(void*);
@@ -1679,7 +1679,7 @@ void Unk_14d4080(void* a0, u64 a1, u32 a2, u32 a3) {
         reinterpret_cast<Unk_14d4080_Self_2b0_48*>(&p0->field_48)->vf2();
     }
     Unk_67bfa0(self->field_5e0);
-    Unk_67be60_call(static_cast<Unk_67be60*>(self->field_5e0), reinterpret_cast<const u16*>(a1));
+    Unk_67be60_call(static_cast<Unk_23a0e68*>(self->field_5e0), reinterpret_cast<const u16*>(a1));
     void* p1 = self->field_5d0;
     u64 l0;
     l0 = 0xe87e4e463c318d5f;

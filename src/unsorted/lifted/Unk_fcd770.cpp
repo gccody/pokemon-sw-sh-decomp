@@ -62,7 +62,7 @@ struct Unk_fcd770_Self_5e0;
 struct Unk_fcd770_Self_5f0;
 struct Unk_2403780;
 struct Unk_fcd770_Self_710;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_fcd770_Self {
     u64 _0[0x1];
     Unk_fcd770_Self_8* field_8;
@@ -78,9 +78,9 @@ struct Unk_fcd770_Self {
     u8 _5f8[0x110];
     Unk_2403780* field_708;
     Unk_fcd770_Self_710* field_710;
-    Unk_67be60* field_718;
-    Unk_67be60* field_720;
-    Unk_67be60* field_728;
+    Unk_23a0e68* field_718;
+    Unk_23a0e68* field_720;
+    Unk_23a0e68* field_728;
     u64 field_730;
     u64 field_738;
     u64 field_740;
@@ -206,21 +206,21 @@ struct Unk_fcd770_Self_710_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_fcd770_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_fcd770_Self_718_48 {
     virtual void vf0();
     virtual void vf1();
@@ -326,14 +326,14 @@ void Unk_fcd770(void* a0) {
     Unk_fcd770_Self_710* p2;
     Unk_fcd770_Self_710* p3;
     Unk_fcd770_Self_8* p4;
-    Unk_67be60* r1;
-    Unk_67be60* p5;
+    Unk_23a0e68* r1;
+    Unk_23a0e68* p5;
     Unk_fcd770_Self_8* p6;
-    Unk_67be60* r2;
-    Unk_67be60* p7;
+    Unk_23a0e68* r2;
+    Unk_23a0e68* p7;
     Unk_fcd770_Self_8* p8;
-    Unk_67be60* r3;
-    Unk_67be60* p9;
+    Unk_23a0e68* r3;
+    Unk_23a0e68* p9;
     Unk_fcd770_Self_528* p10;
     Unk_fcd770_Self_528* p11;
     u64 v0;
@@ -412,11 +412,11 @@ void Unk_fcd770(void* a0) {
                 p4 = self->field_8;
                 {
                     Unk_2771620_Scope s1(p4);
-                    r1 = reinterpret_cast<Unk_67be60*>(p4->vf2(0x80, 8));
+                    r1 = reinterpret_cast<Unk_23a0e68*>(p4->vf2(0x80, 8));
                     if (r1 == nullptr) {
                         p4->vf23();
                     }
-                    new (r1) Unk_67be60(0x80);
+                    new (r1) Unk_23a0e68(0x80);
                     r1->field_8 = p4;
                     r1->field_10 = r1;
                     r1->field_18 = 0x80;
@@ -435,11 +435,11 @@ void Unk_fcd770(void* a0) {
                     p6 = self->field_8;
                     {
                         Unk_2771620_Scope s2(p6);
-                        r2 = reinterpret_cast<Unk_67be60*>(p6->vf2(0x80, 8));
+                        r2 = reinterpret_cast<Unk_23a0e68*>(p6->vf2(0x80, 8));
                         if (r2 == nullptr) {
                             p6->vf23();
                         }
-                        new (r2) Unk_67be60(0x80);
+                        new (r2) Unk_23a0e68(0x80);
                         r2->field_8 = p6;
                         r2->field_10 = r2;
                         r2->field_18 = 0x80;
@@ -458,11 +458,11 @@ void Unk_fcd770(void* a0) {
                         p8 = self->field_8;
                         {
                             Unk_2771620_Scope s3(p8);
-                            r3 = reinterpret_cast<Unk_67be60*>(p8->vf2(0x80, 8));
+                            r3 = reinterpret_cast<Unk_23a0e68*>(p8->vf2(0x80, 8));
                             if (r3 == nullptr) {
                                 p8->vf23();
                             }
-                            new (r3) Unk_67be60(0x80);
+                            new (r3) Unk_23a0e68(0x80);
                             r3->field_8 = p8;
                             r3->field_10 = r3;
                             r3->field_18 = 0x80;

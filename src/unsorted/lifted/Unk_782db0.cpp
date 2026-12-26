@@ -7,7 +7,6 @@
 
 struct Unk_239a418_Allocator;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d40;
 struct Unk_762d50;
 struct Unk_763dc0;
@@ -326,7 +325,7 @@ PKMN_OFFSET_ASSERT(Unk_78d3d0_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_78d3d0_Arg1, field_8, 0x8);
 bool Unk_763dc0_call(const Unk_763dc0*);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 void Unk_76bf30(u32, u32);
 u8 Unk_76bfa0_call();
 bool Unk_762d50_call(const Unk_762d50*);
@@ -379,7 +378,7 @@ bool Unk_782ee0(u64, void* a1) {
         }
     }
     u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    u32 r3 = Unk_762940_call(static_cast<const Unk_762940*>(a1));
+    u32 r3 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     Unk_76bf30(static_cast<u64>(r2), r3);
     u8 r4 = Unk_76bfa0_call();
     return r4 != 0;

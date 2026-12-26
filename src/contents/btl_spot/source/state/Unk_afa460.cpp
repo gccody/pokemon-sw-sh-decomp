@@ -7,7 +7,6 @@
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_767160;
 struct Unk_7670a0;
@@ -15,7 +14,7 @@ struct Unk_7670b0;
 struct Unk_7847d0;
 
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u32 Unk_762d70_call(const Unk_762d70* self);
 u32 Unk_764b40(Unk_239a418* self);
 u32 Unk_767160_call(const Unk_767160* self);
@@ -53,7 +52,7 @@ PKMN_SIZE_ASSERT(Unk_afa460_Entry, 0xc);
 inline Unk_afa460_Entry MakeEntry(Unk_239a418* member) {
     Unk_afa460_Entry entry = {};
     entry.field_0 = Unk_762930_call(reinterpret_cast<const Unk_762930*>(member));
-    entry.field_2 = Unk_762940_call(reinterpret_cast<const Unk_762940*>(member));
+    entry.field_2 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(member));
     entry.field_3 = Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(member));
     entry.field_4 = Unk_764b40(member);
     entry.field_6 = Unk_767160_call(reinterpret_cast<const Unk_767160*>(member));

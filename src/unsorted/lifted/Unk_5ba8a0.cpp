@@ -74,4 +74,3 @@ void Unk_5bb490(void* a0) {
     }
     Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p3));
 }
-

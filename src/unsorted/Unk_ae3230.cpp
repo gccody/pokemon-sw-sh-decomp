@@ -19,7 +19,7 @@ void Unk_23ca420::Unk_ae1080() {
             break;
         case 2:
             if (field_700.field_10 != 0) {
-                Unk_239a418_Ref<Unk_67be60> words(Unk_New().Create<Unk_67be60>(field_8, 0x400));
+                Unk_239a418_Ref<Unk_23a0e68> words(Unk_New().Create<Unk_23a0e68>(field_8, 0x400));
                 Unk_67be60_call(words.m_ptr, reinterpret_cast<const u16*>(field_700.field_10));
                 Unk_ae3230_SetPane(field_b28.m_ptr, Unk_5cfaf0_Name::Hash(field_700.field_8),
                                    field_b30);
@@ -41,7 +41,7 @@ void Unk_23ca420::Unk_ae1080() {
             break;
         case 1:
             if (field_700.field_30 != 0 && field_700.field_38 != -1 && field_700.field_3a != -1) {
-                Unk_67be60_call(reinterpret_cast<Unk_67be60*>(field_b30.m_ptr),
+                Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(field_b30.m_ptr),
                                 reinterpret_cast<const u16*>(field_700.field_30));
                 Unk_1314a80(field_b38.m_ptr, 0, *reinterpret_cast<Unk_239a418*>(field_b30.m_ptr),
                             field_700.field_38, field_700.field_3a);
@@ -64,7 +64,7 @@ void Unk_23ca420::Unk_ae1080() {
         if (field_700.field_90[i] != 999) {
             u8 option = field_700.field_90[i];
             Unk_67be60_call(
-                reinterpret_cast<Unk_67be60*>(field_908[option].m_ptr),
+                reinterpret_cast<Unk_23a0e68*>(field_908[option].m_ptr),
                 reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
                     reinterpret_cast<const Unk_67bdb0*>(field_700.field_a8[option].m_ptr))));
             field_ae0[option] = field_908[option].m_ptr;
@@ -176,7 +176,7 @@ void Unk_23ca420::Unk_ae2b60() {
     field_700.field_8 = "msg_ui_btlspot_win_52";
     Unk_1315b90(field_b38.m_ptr, 0, field_b48.field_c, 2, 0, 1);
     {
-        Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_67be60>(field_8, 0x400));
+        Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_23a0e68>(field_8, 0x400));
         Unk_ae3c70(field_b48.field_10, Unk_239a418_Ref<Unk_239a418>(words.Get()), field_b28);
         Unk_13133a0(field_b38.m_ptr, 1, words.m_ptr, 0, 0);
         static_cast<Unk_239a458&>(*words.Release()).vf5();
@@ -192,7 +192,7 @@ void Unk_23ca420::Unk_ae2e20() {
     field_700.field_8 = "msg_ui_btlspot_win_61";
     Unk_1315b90(field_b38.m_ptr, 0, field_b48.field_c, 2, 0, 1);
     {
-        Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_67be60>(field_8, 0x400));
+        Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_23a0e68>(field_8, 0x400));
         Unk_ae3c70(field_b48.field_10, Unk_239a418_Ref<Unk_239a418>(words.Get()), field_b28);
         Unk_13133a0(field_b38.m_ptr, 1, words.m_ptr, 0, 0);
         static_cast<Unk_239a458&>(*words.Release()).vf5();

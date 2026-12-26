@@ -104,12 +104,12 @@ void Unk_767880_call(const Unk_767880* self, u32 value);
 void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 
 // A text, and the table of messages it's from.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 length);
+    explicit Unk_23a0e68(u32 length);
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 struct Unk_1307dd0_Self {
     Unk_239a418_Ref<Unk_239a418> Unk_Get() const { return field_60; }
     u8 _0[0x60];
@@ -153,11 +153,11 @@ inline void Unk_Put(const Unk_239a418_Ref<Unk_239a418>& messages, u64 key, Unk_2
 }
 
 // 0x71011847d0
-Unk_239a418_Ref<Unk_67be60> Unk_11847d0(Unk_1184950_Self* self, u64 key) {
+Unk_239a418_Ref<Unk_23a0e68> Unk_11847d0(Unk_1184950_Self* self, u64 key) {
     const Unk_1307dd0_Self* messages = reinterpret_cast<const Unk_1307dd0_Self*>(self->field_170);
     if (messages->Unk_Get().m_ptr == nullptr)
         Unk_1308200(const_cast<Unk_1307dd0_Self*>(messages));
-    Unk_239a418_Ref<Unk_67be60> text(Unk_New().Create<Unk_67be60>(self->field_58, 0x40u));
+    Unk_239a418_Ref<Unk_23a0e68> text(Unk_New().Create<Unk_23a0e68>(self->field_58, 0x40u));
     if (Unk_239a418* table =
             reinterpret_cast<const Unk_1307dd0_Self*>(self->field_170)->field_60.m_ptr)
         Unk_Put(Unk_239a418_Ref<Unk_239a418>(table), key, text.m_ptr);

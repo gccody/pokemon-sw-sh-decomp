@@ -36,12 +36,12 @@ void* Unk_e84190(Unk_23f4760* view, const u64& name);
 Unk_5cfaf0_Name Unk_901440_call(u64);
 
 // 0x80 bytes: its constructor is 0x710067b990.
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 arg);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_91ed00_Button {
     void Unk_Set(const Unk_5cfaf0_Name& name) { field_120 = name; }

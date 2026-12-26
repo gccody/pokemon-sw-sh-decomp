@@ -15,7 +15,7 @@
 #include "unsorted/live_comm/Unk_f36040_List.h"
 #include "unsorted/net_request/Unk_6ce3d0.h"
 
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_106dea0;
 struct Unk_eadcf0;
 struct Unk_eb8ea0;
@@ -40,7 +40,7 @@ bool Unk_10f22e0(void*, const Unk_6ce3d0_Callable&, const Unk_6ce3d0_Callable&);
 void* Unk_1046880(u64, void* player);
 void Unk_1314a80(void* layout, u32, Unk_239a418& texts, u8, u8);
 void* Unk_106dea0_getField10Ptr(Unk_106dea0* id);
-void Unk_67be60_call(Unk_67be60* text, const u16* characters);
+void Unk_67be60_call(Unk_23a0e68* text, const u16* characters);
 void Unk_67c010(u16* to, const u16* from);
 u64 Unk_eadcf0_getField50(const Unk_eadcf0* clock);
 tm Unk_eadb10(u64 time);
@@ -844,7 +844,7 @@ void Unk_f2ec00(void* a0) {
                                             0xcbf29ce484222645};
                             data->SetChoices(names, 2);
                             Unk_67be60_call(
-                                reinterpret_cast<Unk_67be60*>(self->field_88->TextsOnce().m_ptr),
+                                reinterpret_cast<Unk_23a0e68*>(self->field_88->TextsOnce().m_ptr),
                                 stamp.field_80);
                             Unk_1314a80(self->field_a8->field_5d8.m_ptr, 0,
                                         *self->field_88->Texts().m_ptr, stamp.field_53,
@@ -1102,7 +1102,7 @@ void Unk_f324d0(void* a0) {
     const u32 answer = Unk_eb8ea0_get(reinterpret_cast<const Unk_eb8ea0*>(self->field_a8));
     if (answer == 0) {
         Unk_f2a0d0_Stamp stamp = Unk_f29270(self->field_90);
-        Unk_67be60_call(reinterpret_cast<Unk_67be60*>(self->field_88->Texts().m_ptr),
+        Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(self->field_88->Texts().m_ptr),
                         stamp.field_80);
         Unk_1314a80(self->field_a8->field_5d8.m_ptr, 0, *self->field_88->Texts().m_ptr,
                     stamp.field_53, stamp.field_52);

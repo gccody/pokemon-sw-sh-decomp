@@ -4,10 +4,10 @@
 // (Unk_8de510.h). Placeholder names: rename once the classes are known.
 #include "unsorted/unk_8bf520/Unk_8de510.h"
 
-u16 Unk_762940_call(const Unk_762940* pokemon);  // its form
+u16 Unk_762940_call(const Unk_762930* pokemon);  // its form
 
 inline u16 Unk_8de510_Form(Unk_239a418* pokemon) {
-    return Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon));
+    return Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon));
 }
 
 // Whether the team's Pokemon is of a species and form (0xff: any).

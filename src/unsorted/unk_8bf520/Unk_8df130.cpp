@@ -4,10 +4,10 @@
 // Placeholder names: rename once the classes are known.
 #include "unsorted/unk_8bf520/Unk_8de510.h"
 
-u32 Unk_762940_call(const Unk_762940* pokemon);  // its form
+u32 Unk_762940_call(const Unk_762930* pokemon);  // its form
 
 inline u32 Unk_8df8a0_Form(Unk_239a418* pokemon) {
-    return Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon));
+    return Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon));
 }
 
 // What the checks tell: one flag for each rule, then the species or items and

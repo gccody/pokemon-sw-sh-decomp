@@ -44,7 +44,7 @@ PKMN_OFFSET_ASSERT(Unk_136b2b0_T, field_cc, 0xcc);
 PKMN_OFFSET_ASSERT(Unk_136b2b0_T, field_d6, 0xd6);
 
 struct Unk_67bde0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 // What Unk_2432540::Unk_136b5b0 fills: the ID, the bytes at +0xa5 and
 // +0xa7, and the string.
@@ -66,7 +66,7 @@ public:
 
     void Unk_136b4f0(const Unk_2432540& other);
     u32 Unk_136b500(Unk_67bde0* source);
-    u32 Unk_136b520(Unk_67be60* target);
+    u32 Unk_136b520(Unk_23a0e68* target);
     u32 Unk_136b530(u16* name);
     void Unk_136b5b0(Unk_136b5b0_Out* out);
     bool Unk_136b5e0(void* object);

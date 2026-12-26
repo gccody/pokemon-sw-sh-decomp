@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_763dc0;
 struct Unk_783940_Self {
@@ -28,7 +27,7 @@ PKMN_OFFSET_ASSERT(Unk_783940_Local60, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_783940_Local60, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_783940_Local60, field_c, 0xc);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 bool Unk_763dc0_call(const Unk_763dc0*);
 bool Unk_767950(void*, u32);
 u16 Unk_762d70_call(const Unk_762d70*);
@@ -55,7 +54,7 @@ u32 Unk_783940(void* a0, void* a1, void* a2, void* a3) {
     u32 v1;
 label0:;
     r0 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    r1 = Unk_762940_call(static_cast<const Unk_762940*>(a1));
+    r1 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     if (Unk_763dc0_call(static_cast<const Unk_763dc0*>(a1))) {
     label1:;
         r2 = Unk_762930_call(static_cast<const Unk_762930*>(a1));

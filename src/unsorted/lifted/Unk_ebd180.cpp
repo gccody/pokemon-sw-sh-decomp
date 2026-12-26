@@ -6,7 +6,6 @@
 
 struct Unk_239a418;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -176,7 +175,7 @@ struct Unk_24ba4e0_Data_0_248 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_248, field_48, 0x48);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_764b40(Unk_239a418*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -203,7 +202,7 @@ void Unk_ebd180(void* a0, void* a1, void* a2, u32 a3) {
         void* r0 = p2->vf11(0);
         if (r0 != nullptr) {
             self->field_28 = static_cast<u64>(Unk_762930_call(static_cast<const Unk_762930*>(r0)));
-            self->field_48 = Unk_762940_call(static_cast<const Unk_762940*>(r0));
+            self->field_48 = Unk_762940_call(static_cast<const Unk_762930*>(r0));
             self->field_68 = static_cast<u64>(Unk_764b40(static_cast<Unk_239a418*>(r0)));
         }
     }
@@ -212,7 +211,7 @@ void Unk_ebd180(void* a0, void* a1, void* a2, u32 a3) {
         void* r1 = p3->vf11(0);
         if (r1 != nullptr) {
             self->field_30 = static_cast<u64>(Unk_762930_call(static_cast<const Unk_762930*>(r1)));
-            self->field_50 = Unk_762940_call(static_cast<const Unk_762940*>(r1));
+            self->field_50 = Unk_762940_call(static_cast<const Unk_762930*>(r1));
             self->field_70 = static_cast<u64>(Unk_764b40(static_cast<Unk_239a418*>(r1)));
         }
     }
@@ -221,7 +220,7 @@ void Unk_ebd180(void* a0, void* a1, void* a2, u32 a3) {
         void* r2 = p4->vf11(0);
         if (r2 != nullptr) {
             self->field_38 = static_cast<u64>(Unk_762930_call(static_cast<const Unk_762930*>(r2)));
-            self->field_58 = Unk_762940_call(static_cast<const Unk_762940*>(r2));
+            self->field_58 = Unk_762940_call(static_cast<const Unk_762930*>(r2));
             self->field_78 = static_cast<u64>(Unk_764b40(static_cast<Unk_239a418*>(r2)));
         }
     }
@@ -230,7 +229,7 @@ void Unk_ebd180(void* a0, void* a1, void* a2, u32 a3) {
         void* r3 = p5->vf11(0);
         if (r3 != nullptr) {
             self->field_40 = static_cast<u64>(Unk_762930_call(static_cast<const Unk_762930*>(r3)));
-            self->field_60 = Unk_762940_call(static_cast<const Unk_762940*>(r3));
+            self->field_60 = Unk_762940_call(static_cast<const Unk_762930*>(r3));
             self->field_80 = static_cast<u64>(Unk_764b40(static_cast<Unk_239a418*>(r3)));
         }
     }

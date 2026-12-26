@@ -6,11 +6,10 @@
 
 // A Pokemon: its HP, whether it's an egg, its species, form and held item.
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_762d90;
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u16 Unk_762d70_call(const Unk_762d70* self);
 void Unk_762d90_call(const Unk_762d90* self, u16 item);
 u32 Unk_765520(void* pokemon);
@@ -219,7 +218,7 @@ u32 Unk_2449c40::vf8() {
                     u32 item = Unk_Item(pokemon);
                     if (Unk_AddItem(item)) {
                         u32 form = Unk_768a10(pokemon, 0);
-                        if (Unk_762940_call(static_cast<const Unk_762940*>(pokemon)) !=
+                        if (Unk_762940_call(static_cast<const Unk_762930*>(pokemon)) !=
                             static_cast<u16>(form)) {
                             u32 species = Unk_762930_call(static_cast<const Unk_762930*>(pokemon));
                             if (species == 773 || species == 493) {

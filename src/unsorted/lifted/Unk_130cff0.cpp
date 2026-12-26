@@ -166,11 +166,11 @@ struct Unk_130d1a0_Self_b18 {
     u8 field_170;
 };
 PKMN_OFFSET_ASSERT(Unk_130d1a0_Self_b18, field_170, 0x170);
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_130eab0_Return {
     Unk_130eab0_Return() {}
     Unk_130eab0_Return(const Unk_130eab0_Return&);
-    Unk_67be60* field_0;
+    Unk_23a0e68* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_130eab0_Return, field_0, 0x0);
 struct Unk_130eab0_S2 {
@@ -187,7 +187,7 @@ PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_130eab0_Arg1 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -210,18 +210,18 @@ struct Unk_130eab0_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_130eab0_Arg1* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
 struct Unk_130eab0_S5 {
     virtual void vf0();
     virtual void vf1();
@@ -546,11 +546,11 @@ Unk_130eab0_Return Unk_130eab0(u64, void* a1, void* a2, u32 a3) {
         reinterpret_cast<u64*>(r3)[v6] = reinterpret_cast<u64>(p1_);
         u64 v7 = r3->field_80;
         r3->field_80 = v7 + 1;
-        Unk_67be60* r4 = p1_->vf2(0x80, 8);
+        Unk_23a0e68* r4 = p1_->vf2(0x80, 8);
         if (r4 == nullptr) {
             p1_->vf23();
         }
-        new (r4) Unk_67be60(2);
+        new (r4) Unk_23a0e68(2);
         r4->field_8 = p1_;
         r4->field_10 = r4;
         r4->field_18 = 0x80;

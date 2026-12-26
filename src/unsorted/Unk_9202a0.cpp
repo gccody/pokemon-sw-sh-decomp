@@ -90,7 +90,7 @@ struct Unk_9202a0_Self {
     u8 _2b8[0x208];
     Unk_24450e8_Panes* field_4c0;
     u8 _4c8[0x2a8];
-    Unk_239a418_Ref<Unk_67be60> field_770;
+    Unk_239a418_Ref<Unk_23a0e68> field_770;
     u64 field_778;
     void* field_780;
     u8 _788[0x10];
@@ -135,7 +135,8 @@ void Unk_9202a0(Unk_9202a0_Self* self) {
     self->field_7c0[2] = Unk_12b1550_Parts{Unk_12b1550_Name("L_mark_02")}.Anime("onoff");
     self->field_7c0[3] = Unk_12b1550_Parts{Unk_12b1550_Name("L_mark_03")}.Anime("onoff");
     self->field_7c0[4] = Unk_12b1550_Parts{Unk_12b1550_Name("L_mark_04")}.Anime("onoff");
-    self->field_770 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x400u));
+    self->field_770 =
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x400u));
     {
         Unk_239a418_Ref<Unk_2444570> root = self->field_4c0->field_58;
         Unk_24450e8* node = Unk_91ed00_Append(root.m_ptr, allocator, 0xdbaef0a63de573cc);

@@ -52,13 +52,8 @@ public:
 
     Unk_241b000_Owner* field_2a0;
     Function field_2a8;
-    // Not set by the constructor. The class is 0x2c0 bytes: its +0x48
-    // destructor thunks address the members from the adjusted `this` (0x2c0
-    // - 0x48 lands on the node's lock's thread), the +0x50 ones fold it back
-    // (into the lock's light event).
-    u64 field_2b8;
 };
-static_assert(sizeof(Unk_241b000) == 0x2c0, "Unk_241b000");
+static_assert(sizeof(Unk_241b000) == 0x2b8, "Unk_241b000");
 static_assert(__builtin_offsetof(Unk_241b000, field_2a0) == 0x2a0, "Unk_241b000::field_2a0");
 static_assert(__builtin_offsetof(Unk_241b000, field_2a8) == 0x2a8, "Unk_241b000::field_2a8");
 

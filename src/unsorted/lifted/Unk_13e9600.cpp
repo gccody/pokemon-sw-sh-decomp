@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -79,7 +78,7 @@ u32 Unk_1354700(u64);
 Unk_239a418_Ref<void> Unk_134f490(u64, u32, u32, void*);
 bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
@@ -112,7 +111,7 @@ u64 Unk_13e9600(void*, void* a1) {
                             v5 = 7;
                         } else {
                             u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(l0.m_ptr));
-                            if (r1 == v0 && Unk_762940_call(static_cast<const Unk_762940*>(
+                            if (r1 == v0 && Unk_762940_call(static_cast<const Unk_762930*>(
                                                 l0.m_ptr)) == static_cast<u16>(v1)) {
                                 v5 = 1;
                             } else {

@@ -38,14 +38,14 @@ void Unk_11294d0(Unk_2419550* self, void*) {
 // whose voices are PM025_* and PM133_*.
 void Unk_1129500(Unk_2419550* self) {
     u32 species = Unk_762930_call(reinterpret_cast<const Unk_762930*>(self->field_a0.m_ptr));
-    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762940*>(self->field_a0.m_ptr));
+    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762930*>(self->field_a0.m_ptr));
     snprintf(self->field_f8, sizeof(self->field_f8), "Play_PV_%03d_%02d_00", species, form);
     Unk_2419550_SetName(self->field_158, self->field_f8);
     snprintf(self->field_b8, sizeof(self->field_b8), "PM%03dVC", species);
     Unk_2419550_SetName(self->field_138, self->field_b8);
 
     if (Unk_762930_call(reinterpret_cast<const Unk_762930*>(self->field_a0.m_ptr)) == 25) {
-        switch (Unk_762940_call(reinterpret_cast<const Unk_762940*>(self->field_a0.m_ptr))) {
+        switch (Unk_762940_call(reinterpret_cast<const Unk_762930*>(self->field_a0.m_ptr))) {
             case 0:
                 Unk_112a570(self);
                 break;

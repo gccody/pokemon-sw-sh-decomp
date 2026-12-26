@@ -55,9 +55,8 @@ void Unk_765f10(void* self, void* other);
 // of an object, from what it holds at +0x98 (as src/unsorted/Unk_ecff80.cpp
 // reads them).
 struct Unk_762930;
-struct Unk_762940;
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 
 // 0x7101367890
 class Unk_2432458;
@@ -81,12 +80,12 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_208, 0x208);
 
 // What a client's entry makes at +0x8 (as src/battle/battle_engine/
 // Unk_7cca80.cpp declares it): its constructor is 0x710067b990.
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 arg);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // 0x710136b690, 0x710137baf0 (src/unsorted/leaf/Unk_1361f80.cpp): what
 // Unk_24ba4e0 holds at +0x1e8 and +0x208 keep at +0x100 and +0x190.
@@ -106,7 +105,7 @@ extern Unk_ead0f0_Random Unk_2431a20 __attribute__((visibility("hidden")));
 // with.
 struct Unk_7871c0_Arg {
     u32 field_0;
-    Unk_67be60* field_8;
+    Unk_23a0e68* field_8;
     bool field_10;
     u32 (*field_18)(u32 max);
     u8 field_20;
@@ -316,7 +315,7 @@ u32 Unk_2431a38::Unk_134a960(Unk_239a418_Allocator* allocator, u32 index, u32 sl
 u16 Unk_2431a38::Unk_134a9d0(Unk_239a418_Allocator* allocator, u32 index, u32 slot) {
     if (index < 2 && slot < 2) {
         Unk_239a418_Ref<Unk_23a7aa8> object = Unk_134a700(allocator, index, slot);
-        return Unk_762940_call(reinterpret_cast<const Unk_762940*>(object.m_ptr));
+        return Unk_762940_call(reinterpret_cast<const Unk_762930*>(object.m_ptr));
     }
     return 0;
 }
@@ -376,7 +375,7 @@ Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* all
     Unk_239a418_Ref<Unk_239a418> owner_1d8 = Unk_24ba4e0->field_1d8;
     Unk_239a418_Ref<Unk_239a418> owner_208 = Unk_24ba4e0->field_208;
     Unk_239a418_Ref<Unk_2432540> owner_1e8 = Unk_24ba4e0->field_1e8;
-    Unk_239a418_Ref<Unk_67be60> object(Unk_New().Create<Unk_67be60>(allocator, 0xd));
+    Unk_239a418_Ref<Unk_23a0e68> object(Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
     owner_1e8.m_ptr->Unk_136b520(object.m_ptr);
     Unk_2431a20.Unk_ead0f0(field_60.field_0[index].field_298);
     Unk_7871c0_Arg arg = {

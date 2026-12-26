@@ -337,7 +337,7 @@ bool Unk_aae310(void* a0, u32 kind, u32 box, u32 index) {
     }
     const u32 species = Unk_762930_call(static_cast<const Unk_762930*>(object));
     if ((species == 800 || species == 646) &&
-        Unk_762940_call(static_cast<const Unk_762940*>(object)) != 0) {
+        Unk_762940_call(static_cast<const Unk_762930*>(object)) != 0) {
         self->field_80 = 15;
         return false;
     }
@@ -453,7 +453,7 @@ u32 Unk_aaed20(void* a0,
     if (Unk_767950(object, 2))
         return 1;
     if (checkForm && Unk_8ddcc0(Unk_762930_call(static_cast<const Unk_762930*>(object)),
-                                Unk_762940_call(static_cast<const Unk_762940*>(object))))
+                                Unk_762940_call(static_cast<const Unk_762930*>(object))))
         return 7;
     if (Unk_765520(object) == 0 && !any)
         return 6;

@@ -39,10 +39,10 @@ public:
 // (0x710067b990 constructs one, the leaf Unk_67be60_call copies into it).
 // The constructor takes the capacity as 32 bits: its caller's switch gives
 // it from a table of words, and the constructor masks it.
-class Unk_67be60 : public Unk_239a4c0 {
+class Unk_23a0e68 : public Unk_239a4c0 {
 public:
-    explicit Unk_67be60(u32 capacity);
-    ~Unk_67be60() override;
+    explicit Unk_23a0e68(u32 capacity);
+    ~Unk_23a0e68() override;
 
     u16* field_58;
     u8 _60[0x18];
@@ -50,12 +50,12 @@ public:
     u16 field_7a;
     u8 field_7c;
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_78, 0x78);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_78, 0x78);
 
 // Copies a string into it. Its name takes the characters' address as an
 // integer.
-u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
+u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
 
 // 0x71008e0670
 bool Unk_8e0670(void* object) {
@@ -259,7 +259,7 @@ static inline u64 Unk_8e0840_LanguageIndex(u8 language) {
 }
 
 // 0x71008e0840
-void Unk_8e0840(Unk_8e0670_Owner* self, u8 kind, u8 language, Unk_8e0670_Ref<Unk_67be60> out) {
+void Unk_8e0840(Unk_8e0670_Owner* self, u8 kind, u8 language, Unk_8e0670_Ref<Unk_23a0e68> out) {
     switch (kind) {
         case 0:
         case 1:
@@ -319,11 +319,11 @@ static inline u32 Unk_8e0960_Capacity(u8 kind) {
 }
 
 // 0x71008e0960
-Unk_8e0670_Ref<Unk_67be60> Unk_8e0960(Unk_8e0670_Owner* self, u8 kind, u8 language) {
+Unk_8e0670_Ref<Unk_23a0e68> Unk_8e0960(Unk_8e0670_Owner* self, u8 kind, u8 language) {
     if (self->field_188 == nullptr)
-        return Unk_8e0670_Ref<Unk_67be60>(nullptr);
+        return Unk_8e0670_Ref<Unk_23a0e68>(nullptr);
     u32 capacity = Unk_8e0960_Capacity(kind);
-    Unk_8e0670_Ref<Unk_67be60> string(Unk_New().Create<Unk_67be60>(self->field_60, capacity));
+    Unk_8e0670_Ref<Unk_23a0e68> string(Unk_New().Create<Unk_23a0e68>(self->field_60, capacity));
     Unk_8e0840(self, kind, language, string);
     return string;
 }

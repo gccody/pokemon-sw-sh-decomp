@@ -5,7 +5,7 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_e7f7b0;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -105,7 +105,7 @@ struct Unk_e704f0_Self_10_1b0_2e8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e704f0_Self_10_1b0_2e8, field_48, 0x48);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 Unk_e704f0_Local48_ Unk_e7eb10(u64, u32);
@@ -144,7 +144,8 @@ label0:;
         reinterpret_cast<Unk_e704f0_Self_10_1b0_48*>(
             reinterpret_cast<void*>(reinterpret_cast<u64>(p0) + 0x48))
             ->vf3();
-        Unk_67be60_call(static_cast<Unk_67be60*>(self->field_848), reinterpret_cast<const u16*>(v0));
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(self->field_848),
+                        reinterpret_cast<const u16*>(v0));
         Unk_1314a80(p1, 0, *reinterpret_cast<Unk_239a418*>(self->field_848), a2, a3);
         {
             Unk_e704f0_Local48_ l0 =

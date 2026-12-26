@@ -15,7 +15,7 @@
 // Unk_1379600.h).
 class Unk_2432540 : public Unk_239a418 {
 public:
-    u32 Unk_136b520(Unk_67be60* target);
+    u32 Unk_136b520(Unk_23a0e68* target);
 };
 
 class Unk_2432ae0 : public Unk_239a418 {

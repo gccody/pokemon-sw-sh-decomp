@@ -12,7 +12,6 @@ struct Unk_239d598;
 struct Unk_23f4660_Name;
 struct Unk_5e5840_Key;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7670a0;
 template <typename>
 struct Unk_239a418_Ref;
@@ -166,7 +165,7 @@ struct Unk_f94850_Local70_20 {
 };
 PKMN_OFFSET_ASSERT(Unk_f94850_Local70_20, field_48, 0x48);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 bool Unk_768dd0(void*);
 Unk_f94850_Local70 Unk_ece390(u16, u16, bool, u32);
 u32 Unk_7670a0_call(const Unk_7670a0*);
@@ -178,7 +177,7 @@ extern Unk_239a528* Unk_24ba738;
 u64 Unk_f94850(void* a0, void* a1) {
     Unk_f94850_Self* self = static_cast<Unk_f94850_Self*>(a0);
     u32 r0 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    u32 r1 = Unk_762940_call(static_cast<const Unk_762940*>(a1));
+    u32 r1 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     bool r2 = Unk_768dd0(a1);
     Unk_f94850_Local70 l0 = Unk_ece390(static_cast<u16>(r0), static_cast<u16>(r1), r2,
                                        Unk_7670a0_call(static_cast<const Unk_7670a0*>(a1)));

@@ -9,7 +9,7 @@ struct Unk_14aaec0_Parts;
 struct Unk_239a418;
 struct Unk_23f4760;
 struct Unk_67bdb0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_abf400;
 struct Unk_ace0e0;
 template <typename>
@@ -334,7 +334,7 @@ void Unk_e80580(u64, bool, bool);
 extern Unk_5cfad0_Literal Unk_23ca2b0 __attribute__((visibility("hidden")));
 void Unk_eb8a30(void*, u32);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
@@ -465,7 +465,8 @@ void Unk_ae30e0(void* a0) {
         p2 = nullptr;
     }
     const char* p3 = static_cast<Unk_23ca420*>(a0)->field_708;
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p2), reinterpret_cast<const u16*>(static_cast<Unk_23ca420*>(a0)->field_730));
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(p2),
+                    reinterpret_cast<const u16*>(static_cast<Unk_23ca420*>(a0)->field_730));
     Unk_1314a80(static_cast<Unk_23ca420*>(a0)->field_b38, 0,
                 *reinterpret_cast<Unk_239a418*>(static_cast<Unk_23ca420*>(a0)->field_b30),
                 static_cast<Unk_23ca420*>(a0)->field_738, static_cast<Unk_23ca420*>(a0)->field_73a);

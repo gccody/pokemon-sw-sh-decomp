@@ -10,7 +10,6 @@ struct Unk_239a418;
 struct Unk_23f4760;
 struct Unk_5cfaf0_Name;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7847d0;
 struct Unk_e807f0;
 template <typename>
@@ -446,7 +445,7 @@ u32 Unk_8dfba0(u64, u32);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u32 Unk_762930_call(const Unk_762930*);
 bool Unk_8ddcc0(u16, u8);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 inline Unk_23bb988_Base::Unk_23bb988_Base(void* a1) : Unk_23f4318(a1) {
     field_60 = 0;
 }
@@ -760,7 +759,7 @@ bool Unk_8df370(void* a0, void* a1) {
                 }
                 u32 r1 = Unk_762930_call(reinterpret_cast<const Unk_762930*>(r0));
                 u32 v2 = v0 + Unk_8ddcc0(r1, static_cast<u8>(Unk_762940_call(
-                                                 reinterpret_cast<const Unk_762940*>(r0))));
+                                                 reinterpret_cast<const Unk_762930*>(r0))));
                 if (r0 != nullptr) {
                     reinterpret_cast<Unk_8df370_Result_48*>(&r0->field_48)->vf3();
                 }

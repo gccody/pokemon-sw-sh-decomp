@@ -8,15 +8,15 @@
 #include "unsorted/Unk_23d3240_Parts.h"
 #include "unsorted/Unk_23f4660.h"
 
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 class Unk_b6f8c0 {
 public:
-    void Unk_b6fa70(Unk_67be60* text) const;
+    void Unk_b6fa70(Unk_23a0e68* text) const;
 };
 
 // Placeholders: the signatures are what the calls pass.
-void Unk_67be60_call(Unk_67be60* self, const u16* arg);
+void Unk_67be60_call(Unk_23a0e68* self, const u16* arg);
 void Unk_67bfa0(void* self);
 void Unk_14ab0c0(u64 self, u64 key);
 void Unk_14ab440(u64 self, u64 key, f32 frame);

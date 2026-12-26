@@ -14,12 +14,12 @@
 #include "unsorted/Unk_2771620.h"
 
 // A text of up to `length` characters (0x710067b990).
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 length);
+    explicit Unk_23a0e68(u32 length);
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // Constructor: 0x71013118e0 (its destructor and members:
 // src/unsorted/unk_12ed1a0/Unk_13119f0.cpp).
@@ -41,8 +41,8 @@ public:
     void* field_278 = nullptr;
     u32 field_280 = 10;
     Unk_239a4c0_Ref<Unk_242f860> field_288;
-    Unk_239a418_Ref<Unk_67be60> field_290;
-    Unk_239a418_Ref<Unk_67be60> field_298;
+    Unk_239a418_Ref<Unk_23a0e68> field_290;
+    Unk_239a418_Ref<Unk_23a0e68> field_298;
 };
 PKMN_OFFSET_ASSERT(Unk_2418708, field_270, 0x270);
 PKMN_OFFSET_ASSERT(Unk_2418708, field_288, 0x288);
@@ -110,8 +110,8 @@ Unk_2418708::Unk_2418708(void* a0, void* context)
     Unk_239a418_Allocator* allocator = static_cast<Unk_239a418_Allocator*>(a0);
     field_288 = Unk_239a4c0_Ref<Unk_242f860>(
         Unk_New().Create<Unk_242f860>(allocator, 0x12u, 0x40u, allocator));
-    field_290 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x20u));
-    field_298 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x20u));
+    field_290 = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x20u));
+    field_298 = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x20u));
 }
 
 // The shader and the state the indicator is drawn with.

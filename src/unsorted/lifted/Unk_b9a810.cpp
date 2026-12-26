@@ -674,7 +674,8 @@ Unk_b9cfd0_Return Unk_b9cfd0(void* a0, void* a1, u32 a2, bool a3) {
         } else {
             p13 = nullptr;
         }
-        new (&l0) Unk_b9cfd0_Local68(Unk_b6a530(reinterpret_cast<Unk_23d08c0*>(p13), a2, 1, reinterpret_cast<u64>(self->field_b0)));
+        new (&l0) Unk_b9cfd0_Local68(Unk_b6a530(reinterpret_cast<Unk_23d08c0*>(p13), a2, 1,
+                                                reinterpret_cast<u64>(self->field_b0)));
         p14 = l0.field_0;
         l0.field_0 = nullptr;
         result.field_0 = p14;
@@ -699,7 +700,8 @@ Unk_b9cfd0_Return Unk_b9cfd0(void* a0, void* a1, u32 a2, bool a3) {
         } else {
             p18 = nullptr;
         }
-        new (&l0) Unk_b9cfd0_Local68(Unk_b6a530(reinterpret_cast<Unk_23d08c0*>(p18), a2, 9, reinterpret_cast<u64>(self->field_b0)));
+        new (&l0) Unk_b9cfd0_Local68(Unk_b6a530(reinterpret_cast<Unk_23d08c0*>(p18), a2, 9,
+                                                reinterpret_cast<u64>(self->field_b0)));
         p19 = l0.field_0;
         l0.field_0 = nullptr;
         result.field_0 = p19;
@@ -864,7 +866,8 @@ Unk_b9d390_Return Unk_b9d390(void* a0, void* a1, u32 a2, bool a3) {
         } else {
             p13 = nullptr;
         }
-        new (&l0) Unk_b9d390_Local68(Unk_b6ab70(reinterpret_cast<Unk_23d08c0*>(p13), a2, 1, reinterpret_cast<u64>(self->field_b0)));
+        new (&l0) Unk_b9d390_Local68(Unk_b6ab70(reinterpret_cast<Unk_23d08c0*>(p13), a2, 1,
+                                                reinterpret_cast<u64>(self->field_b0)));
         p14 = l0.field_0;
         l0.field_0 = nullptr;
         result.field_0 = p14;
@@ -889,7 +892,8 @@ Unk_b9d390_Return Unk_b9d390(void* a0, void* a1, u32 a2, bool a3) {
         } else {
             p18 = nullptr;
         }
-        new (&l0) Unk_b9d390_Local68(Unk_b6ab70(reinterpret_cast<Unk_23d08c0*>(p18), a2, 9, reinterpret_cast<u64>(self->field_b0)));
+        new (&l0) Unk_b9d390_Local68(Unk_b6ab70(reinterpret_cast<Unk_23d08c0*>(p18), a2, 9,
+                                                reinterpret_cast<u64>(self->field_b0)));
         p19 = l0.field_0;
         l0.field_0 = nullptr;
         result.field_0 = p19;

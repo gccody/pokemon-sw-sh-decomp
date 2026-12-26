@@ -5,7 +5,7 @@
 
 struct Unk_1354890;
 struct Unk_5cfaf0_Name;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -160,7 +160,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 u64 Unk_e768a0(void*);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 u64 Unk_1353600(u64, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 extern Unk_27d7008_Data_0* Unk_27d7008;
@@ -219,8 +219,10 @@ void Unk_a81e60(void* a0) {
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p7->field_48)->vf3();
     }
     void* p9 = l1.field_0;
-    Unk_67be60_call(static_cast<Unk_67be60*>(p9), reinterpret_cast<const u16*>(Unk_1353600(reinterpret_cast<u64>(p8),
-                                Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p8)))));
+    Unk_67be60_call(static_cast<Unk_23a0e68*>(p9),
+                    reinterpret_cast<const u16*>(Unk_1353600(
+                        reinterpret_cast<u64>(p8),
+                        Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p8)))));
     if (p8 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p8->field_48)->vf3();
         Unk_Release(l1.field_0);

@@ -6,7 +6,6 @@
 
 struct Unk_136b5b0_Out;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_767940;
 struct Unk_2432540 {
     void Unk_136b5b0(Unk_136b5b0_Out*);
@@ -16,7 +15,7 @@ struct Unk_13038a0_S0 {
 };
 bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 bool Unk_765e60(void*, u32);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_767430(void*, void*);
@@ -32,9 +31,9 @@ void Unk_1301880(u64, void* a1) {
     if (Unk_762930_call(static_cast<const Unk_762930*>(a1)) != 0x287) {
         return;
     }
-    u32 v0 = Unk_762940_call(static_cast<const Unk_762940*>(a1));
+    u32 v0 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     if (v0 != 1 || Unk_765e60(a1, 0x224)) {
-        if (static_cast<bool>(Unk_762940_call(static_cast<const Unk_762940*>(a1)))) {
+        if (static_cast<bool>(Unk_762940_call(static_cast<const Unk_762930*>(a1)))) {
             return;
         }
         if (!Unk_765e60(a1, 0x224)) {

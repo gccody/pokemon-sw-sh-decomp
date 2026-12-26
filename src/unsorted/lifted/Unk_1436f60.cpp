@@ -63,11 +63,11 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_d0c0_String {
     Unk_d0c0_String(const char*);
     Unk_d0c0_String() {}
-    Unk_67be60* field_0;
+    Unk_23a0e68* field_0;
     u64 field_8;
     u16 field_10;
     u8 field_12;
@@ -88,11 +88,11 @@ struct Unk_1436f60_Self {
     u64 _0[0x1];
     Unk_1436f60_Self_8* field_8;
     u8 _10[0x60];
-    Unk_67be60* field_70;
+    Unk_23a0e68* field_70;
     u8 _78[0x10];
     Unk_23f6218* field_88;
     u8 _90[0x8];
-    Unk_67be60* field_98;
+    Unk_23a0e68* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_1436f60_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1436f60_Self, field_70, 0x70);
@@ -106,7 +106,7 @@ PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_1436f60_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -129,21 +129,21 @@ struct Unk_1436f60_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_1436f60_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_1436f60_Self_88_5d0_60 {
     virtual void vf0();
     virtual void vf1(u32);
@@ -242,7 +242,7 @@ void Unk_1436f60(void* a0) {
     Unk_1436f60_Self* self = static_cast<Unk_1436f60_Self*>(a0);
     Unk_14359d0(self);
     Unk_d0c0_String l0("StateOnlineCheck");
-    Unk_67be60* p0 = self->field_70;
+    Unk_23a0e68* p0 = self->field_70;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_1436f60_Self_70_48*>(&p0->field_48)->vf3();
         self->field_70 = nullptr;
@@ -260,11 +260,11 @@ void Unk_1436f60(void* a0) {
     }
     reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1);
     ++r0->field_80;
-    Unk_67be60* r1 = p1->vf2(0x80, 8);
+    Unk_23a0e68* r1 = p1->vf2(0x80, 8);
     if (r1 == nullptr) {
         p1->vf23();
     }
-    new (r1) Unk_67be60(0x80);
+    new (r1) Unk_23a0e68(0x80);
     r1->field_8 = p1;
     r1->field_10 = r1;
     r1->field_18 = 0x80;
@@ -273,7 +273,7 @@ void Unk_1436f60(void* a0) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_1436f60_Self_70_48*>(&r1->field_48)->vf2();
     }
-    Unk_67be60* p2 = self->field_98;
+    Unk_23a0e68* p2 = self->field_98;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_1436f60_Self_70_48*>(&p2->field_48)->vf3();
         self->field_98 = nullptr;

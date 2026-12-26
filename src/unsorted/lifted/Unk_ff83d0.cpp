@@ -52,12 +52,12 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_ff83d0_Self_18;
 struct Unk_ff83d0_Self {
-    Unk_67be60* field_0;
-    Unk_67be60* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_0;
+    Unk_23a0e68* field_8;
+    Unk_23a0e68* field_10;
     Unk_ff83d0_Self_18* field_18;
     u64 field_20;
     u64 field_28;
@@ -95,7 +95,7 @@ struct Unk_ff83d0_Self_18_48 {
 struct Unk_ff83d0_Arg1 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -118,21 +118,21 @@ struct Unk_ff83d0_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_ff83d0_Arg1* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_ff83d0_Self_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -188,14 +188,14 @@ void Unk_ff83d0(void* a0, void* a1, void* a2, u64 a3) {
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x7a) = 0xffff;
     self->field_80 = false;
     memset(self->field_90, 0, 0x100);
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p1_);
         r0 = p1_->vf2(0x80, 8);
         if (r0 == nullptr) {
             p1_->vf23();
         }
-        new (r0) Unk_67be60(0x100);
+        new (r0) Unk_23a0e68(0x100);
         r0->field_8 = p1_;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -204,20 +204,20 @@ void Unk_ff83d0(void* a0, void* a1, void* a2, u64 a3) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&r0->field_48)->vf2();
     }
-    Unk_67be60* p1 = self->field_0;
+    Unk_23a0e68* p1 = self->field_0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&p1->field_48)->vf3();
         self->field_0 = nullptr;
     }
     self->field_0 = r0;
-    Unk_67be60* r1;
+    Unk_23a0e68* r1;
     {
         Unk_2771620_Scope s1(p1_);
         r1 = p1_->vf2(0x80, 8);
         if (r1 == nullptr) {
             p1_->vf23();
         }
-        new (r1) Unk_67be60(0x20);
+        new (r1) Unk_23a0e68(0x20);
         r1->field_8 = p1_;
         r1->field_10 = r1;
         r1->field_18 = 0x80;
@@ -226,20 +226,20 @@ void Unk_ff83d0(void* a0, void* a1, void* a2, u64 a3) {
     if (r1 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&r1->field_48)->vf2();
     }
-    Unk_67be60* p2 = self->field_8;
+    Unk_23a0e68* p2 = self->field_8;
     if (p2 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&p2->field_48)->vf3();
         self->field_8 = nullptr;
     }
     self->field_8 = r1;
-    Unk_67be60* r2;
+    Unk_23a0e68* r2;
     {
         Unk_2771620_Scope s2(p1_);
         r2 = p1_->vf2(0x80, 8);
         if (r2 == nullptr) {
             p1_->vf23();
         }
-        new (r2) Unk_67be60(0x20);
+        new (r2) Unk_23a0e68(0x20);
         r2->field_8 = p1_;
         r2->field_10 = r2;
         r2->field_18 = 0x80;
@@ -248,7 +248,7 @@ void Unk_ff83d0(void* a0, void* a1, void* a2, u64 a3) {
     if (r2 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&r2->field_48)->vf2();
     }
-    Unk_67be60* p3 = self->field_10;
+    Unk_23a0e68* p3 = self->field_10;
     if (p3 != nullptr) {
         reinterpret_cast<Unk_ff83d0_Self_0_48*>(&p3->field_48)->vf3();
         self->field_10 = nullptr;

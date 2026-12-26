@@ -8,7 +8,7 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_b4c060;
 namespace nn {
 namespace os {
@@ -167,7 +167,7 @@ struct Unk_14d41f0_Self_2b0_2e8_48 {
     virtual void vf3();
 };
 struct Unk_b6f8c0 {
-    void Unk_b6fa70(Unk_67be60*) const;
+    void Unk_b6fa70(Unk_23a0e68*) const;
 };
 struct Unk_14d41f0_Self_2b0_2e0_48 {
     virtual void vf0();
@@ -316,7 +316,7 @@ void Unk_14d41f0(void* a0, void* a1, bool a2) {
         if (p2 != nullptr) {
             reinterpret_cast<Unk_14d41f0_Self_2b0_2e8_48*>(&p2->field_48)->vf3();
         }
-        static_cast<Unk_b6f8c0*>(a1)->Unk_b6fa70(static_cast<Unk_67be60*>(self->field_5e8));
+        static_cast<Unk_b6f8c0*>(a1)->Unk_b6fa70(static_cast<Unk_23a0e68*>(self->field_5e8));
         Unk_14d41f0_Self_2b0_2e0* p3 = p0->field_2e0;
         if (p3 != nullptr) {
             reinterpret_cast<Unk_14d41f0_Self_2b0_2e0_48*>(&p3->field_48)->vf2();

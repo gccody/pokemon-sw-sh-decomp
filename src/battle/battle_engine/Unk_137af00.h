@@ -39,7 +39,7 @@ PKMN_OFFSET_ASSERT(Unk_137b770_T, field_10c, 0x10c);
 PKMN_OFFSET_ASSERT(Unk_137b770_T, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_137b770_T, field_200, 0x200);
 
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 // final: vf7 calls vf9 and vf10 directly (it inlines vf10 and tail-calls
 // vf9), as the constructor does vf10.
@@ -54,7 +54,7 @@ public:
 
     u32 Unk_137b970();
     void Unk_137b9a0(u8 count);
-    u32 Unk_137bb00(Unk_67be60* target);
+    u32 Unk_137bb00(Unk_23a0e68* target);
 
     Unk_137b770_T field_60;
     u16 field_27c;

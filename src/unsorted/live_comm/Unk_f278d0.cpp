@@ -168,13 +168,13 @@ PKMN_OFFSET_ASSERT(Unk_f278d0_Icons, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_f278d0_Icons, field_1a0, 0x1a0);
 
 // A buffer for a text.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 length);
+    explicit Unk_23a0e68(u32 length);
 
     u8 _60[0x80 - 0x60];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_f278d0_Self {
     Unk_f23d80_Pane* Find(u64 name) {
@@ -211,8 +211,8 @@ struct Unk_f278d0_Self {
     u8 _530[0x5cc - 0x530];
     u32 field_5cc;
     // Buffers for a name and for a text.
-    Unk_239a418_Ref<Unk_67be60> field_5d0;
-    Unk_239a418_Ref<Unk_67be60> field_5d8;
+    Unk_239a418_Ref<Unk_23a0e68> field_5d0;
+    Unk_239a418_Ref<Unk_23a0e68> field_5d8;
     // The rows, the stamp chosen and the player it's from.
     Unk_f278d0_Rows* field_5e0;
     u32 field_5e8;
@@ -398,8 +398,9 @@ void Unk_f26d60(Unk_f278d0_Self* self) {
     self->field_1aa0->field_141 = true;
     self->field_1a60 = reinterpret_cast<Unk_f278d0_Mark*>(Unk_e84310(view, 0x3e19e833a226e681));
     self->field_5d8 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x400));
-    self->field_5d0 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0xd));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x400));
+    self->field_5d0 =
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0xd));
     Unk_f278d0(self);
     Unk_f27db0(self);
     self->field_5f8 = self->Find(0x598d0e60e0a45d28);

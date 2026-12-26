@@ -3,9 +3,9 @@
 // it holds, and showing what it holds. Placeholder names.
 #include "gflib3/Unk_239a418.h"
 
-struct Unk_762940;
+struct Unk_762930;
 struct Unk_e807f0;
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u16 Unk_7a21c0(void*);
 void Unk_7a7b40(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
@@ -121,7 +121,7 @@ bool Unk_7b69d0(void* a0, bool a1) {
     Unk_7b0870_Self* self = static_cast<Unk_7b0870_Self*>(a0);
     Unk_23a8358& owner = Unk_7b0870_Owner(self);
     void* pokemon = owner.field_98->field_10->vf10(owner.field_98->field_1c);
-    const u16 item = Unk_762940_call(static_cast<Unk_762940*>(pokemon));
+    const u16 item = Unk_762940_call(static_cast<Unk_762930*>(pokemon));
     if (item == 0)
         return false;
     void* text = self->field_88->field_5d8;

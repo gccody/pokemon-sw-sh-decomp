@@ -69,20 +69,20 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23fd330, field_620, 0x620);
 class Unk_23fbd40 : public Unk_23f4660 {};
 
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 a1);
+    explicit Unk_23a0e68(u32 a1);
 
     u8 _60[0x80 - 0x60];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // The app's data.
 class Unk_23fbb10 : public Unk_239a418 {
 public:
     static Unk_239a418_Type* Unk_GetType();
 
-    void Unk_SetList(Unk_239a418_Ref<Unk_67be60> list) { field_78 = list; }
+    void Unk_SetList(Unk_239a418_Ref<Unk_23a0e68> list) { field_78 = list; }
 
     void Unk_SetPlayers(Unk_11061e0_Node players) { field_88 = players; }
     void Unk_SetObject(Unk_239a418_Ref<Unk_239a418> object) { field_110 = object; }
@@ -90,7 +90,7 @@ public:
     void* field_60;
     u8 _68[0x70 - 0x68];
     void* field_70;
-    Unk_239a418_Ref<Unk_67be60> field_78;
+    Unk_239a418_Ref<Unk_23a0e68> field_78;
     u8 _80[0x88 - 0x80];
     Unk_11061e0_Node field_88;
     u8 _98[0x110 - 0x98];
@@ -138,7 +138,7 @@ void Unk_f1fc50(Unk_f1fc50_Self* self) {
     Unk_23fbb10* data = Unk_AppData<Unk_23fbb10>(self);
     UNK_CHECK(data != nullptr);
     data->field_60 = self->field_708;
-    data->Unk_SetList(Unk_NewRef<Unk_67be60>(Unk_e7c160(self), 0x20));
+    data->Unk_SetList(Unk_NewRef<Unk_23a0e68>(Unk_e7c160(self), 0x20));
     Unk_AddView<Unk_23fbe78>(self, "LiveCommViewBg");
     Unk_AddView<Unk_23fc690>(self, "LiveCommViewTop");
     Unk_AddView<Unk_23fd038>(self, "LiveCommViewIcon");

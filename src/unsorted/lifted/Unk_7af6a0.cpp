@@ -5,7 +5,6 @@
 
 struct Unk_239a418;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_762d90;
 struct Unk_762fd0;
@@ -244,7 +243,7 @@ class Unk_2432458;
 void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_1367100(Unk_2432458*, u16, u16, bool);
 u32 Unk_768a10(void*, u16);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_762930_call(const Unk_762930*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -309,7 +308,7 @@ void Unk_7af8d0(void* a0) {
         Unk_1367100(reinterpret_cast<Unk_2432458*>(p4.m_ptr), static_cast<u16>(r3), 1, true);
     }
     u32 r5 = Unk_768a10(r2, static_cast<u16>(r4));
-    if (Unk_762940_call(static_cast<const Unk_762940*>(r2)) != static_cast<u16>(r5)) {
+    if (Unk_762940_call(static_cast<const Unk_762930*>(r2)) != static_cast<u16>(r5)) {
         u32 r6 = Unk_762930_call(static_cast<const Unk_762930*>(r2));
         if (r6 == 0x305 || r6 == 0x1ed) {
             Unk_768270(r2, r5, nullptr);
@@ -390,7 +389,7 @@ void Unk_7b6d30(void* a0) {
         Unk_7b6d30_Self_68_60_48* p4 = p1->field_48;
         void* p5 = reinterpret_cast<void*>(reinterpret_cast<u64>(p1) - 0x50);
         void* r2 = p4->field_10->vf10(p4->field_1c);
-        if (v0 == Unk_762940_call(static_cast<const Unk_762940*>(r2))) {
+        if (v0 == Unk_762940_call(static_cast<const Unk_762930*>(r2))) {
             Unk_7a7ac0(p5, 0xcf39f8ca2348b32d, 0);
             Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_88), false);
             *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x78) = 0;

@@ -12,7 +12,7 @@
 
 struct Unk_14aaec0_Parts;
 struct Unk_14e1b40_Self;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_e83430;
 struct Unk_f248d0;
 struct Unk_f280f0;
@@ -21,7 +21,7 @@ struct Unk_24ba708_Data {
     u8 _0[0x108];
     Unk_f2a0d0_Stamps field_108;
     u64 _11b10;
-    Unk_67be60* field_11b18;
+    Unk_23a0e68* field_11b18;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba708_Data, field_11b18, 0x11b18);
 extern Unk_24ba708_Data* Unk_24ba708;

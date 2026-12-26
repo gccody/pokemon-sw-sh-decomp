@@ -6,7 +6,7 @@
 struct Unk_1311c60;
 struct Unk_239a418;
 struct Unk_67bdb0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_e83b20;
 inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
     for (; *name != '\0'; ++name)
@@ -120,7 +120,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 extern u64 Unk_2403760[] __attribute__((visibility("hidden")));
@@ -215,7 +215,7 @@ void Unk_fce6b0(void* a0, u8 a1) {
     if (p2 != nullptr) {
         reinterpret_cast<Unk_fce6b0_Self_5e0_2e8_48*>(&p2->field_48)->vf3();
     }
-    Unk_67be60_call(static_cast<Unk_67be60*>(self->field_718), reinterpret_cast<const u16*>(r0));
+    Unk_67be60_call(static_cast<Unk_23a0e68*>(self->field_718), reinterpret_cast<const u16*>(r0));
     void* p3 = self->field_5d0;
     l0 = 0xcf177e9705ae4de5;
     Unk_67d450(static_cast<Unk_239a418*>(p3), &l0, static_cast<Unk_239a418*>(self->field_728));
@@ -239,7 +239,7 @@ void Unk_fce9e0(void* a0, u8 a1, void* a2) {
     if (a1 >= 4) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    Unk_67be60_call(static_cast<Unk_67be60*>(self->field_718), reinterpret_cast<const u16*>(p2_));
+    Unk_67be60_call(static_cast<Unk_23a0e68*>(self->field_718), reinterpret_cast<const u16*>(p2_));
     void* p0 = self->field_5d0;
     u64 l0;
     l0 = 0xcf177e9705ae4de5;

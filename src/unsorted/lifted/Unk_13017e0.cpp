@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7847d0;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -66,7 +65,7 @@ PKMN_OFFSET_ASSERT(Unk_13017e0_Self, field_58, 0x58);
 s32 Unk_7847d0_getField88(const Unk_7847d0*);
 void Unk_1301880(u64, void*);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_1301930(void*, u16);
 void Unk_13019b0(void* pokemon, u16 form);
@@ -91,17 +90,17 @@ void Unk_13017e0(void* a0) {
 // 0x71013037f0
 void Unk_13037f0(void* a0) {
     u32 r0 = Unk_762930_call(static_cast<const Unk_762930*>(a0));
-    if (r0 == 0x1ec && static_cast<bool>(Unk_762940_call(static_cast<const Unk_762940*>(a0)))) {
+    if (r0 == 0x1ec && static_cast<bool>(Unk_762940_call(static_cast<const Unk_762930*>(a0)))) {
         Unk_768270(a0, 0, nullptr);
     }
     u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(a0));
-    if (r1 == 0x2a4 && static_cast<bool>(Unk_762940_call(static_cast<const Unk_762940*>(a0)))) {
+    if (r1 == 0x2a4 && static_cast<bool>(Unk_762940_call(static_cast<const Unk_762930*>(a0)))) {
         Unk_1301930(a0, 0);
     }
     if (Unk_762930_call(static_cast<const Unk_762930*>(a0)) != 0x2d0) {
         return;
     }
-    if (!Unk_762940_call(static_cast<const Unk_762940*>(a0))) {
+    if (!Unk_762940_call(static_cast<const Unk_762930*>(a0))) {
         return;
     }
     Unk_13019b0(a0, 0);

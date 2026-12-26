@@ -7,7 +7,6 @@
 struct Unk_1108720;
 struct Unk_11364d0_Resource;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_763020;
 struct Unk_767720;
 struct Unk_767870;
@@ -421,7 +420,7 @@ void Unk_767880_call(const Unk_767880*, u32);
 u8 Unk_763020_call(const Unk_763020*);
 bool Unk_116bb10(Unk_11364d0_Resource*);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_768ef0_call(const Unk_768ef0*);
 
 // 0x7101104ca0
@@ -756,8 +755,8 @@ void Unk_110c990(void* a0, void* a1) {
     if (r0 != Unk_762930_call(reinterpret_cast<const Unk_762930*>(*p1_))) {
         return;
     }
-    u16 r1 = Unk_762940_call(reinterpret_cast<const Unk_762940*>(self->field_58));
-    if (r1 != Unk_762940_call(reinterpret_cast<const Unk_762940*>(*p1_))) {
+    u16 r1 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(self->field_58));
+    if (r1 != Unk_762940_call(reinterpret_cast<const Unk_762930*>(*p1_))) {
         return;
     }
     u32 r2 = Unk_768ef0_call(reinterpret_cast<const Unk_768ef0*>(self->field_58));

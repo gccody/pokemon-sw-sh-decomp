@@ -1,10 +1,10 @@
 // Scope: common
 #include <types.h>
 
-struct Unk_762940;
+struct Unk_762930;
 struct Unk_7658a0;
 struct Unk_767160;
-u8 Unk_762940_call(const Unk_762940*);
+u8 Unk_762940_call(const Unk_762930*);
 u32 Unk_7658a0_call(const Unk_7658a0*);
 u32 Unk_767160_call(const Unk_767160*);
 void Unk_7ee6d0(void*, bool, bool, bool);
@@ -55,7 +55,7 @@ void Unk_7efcb0(void* a0) {
     self->field_6c = Unk_7658a0_call(static_cast<const Unk_7658a0*>(self->field_60));
     Unk_7ee6d0(self, true, true, v);
     self->field_338 = Unk_767160_call(static_cast<const Unk_767160*>(self->field_60));
-    self->field_33d = Unk_762940_call(static_cast<const Unk_762940*>(self->field_60));
+    self->field_33d = Unk_762940_call(static_cast<const Unk_762930*>(self->field_60));
     u16 r = Unk_7f7b60(self->field_70, self->field_33d, 0x22);
     self->field_33a = r == 0 ? 1 : r;
     self->field_33c = 0;

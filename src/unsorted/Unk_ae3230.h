@@ -141,12 +141,12 @@ PKMN_OFFSET_ASSERT(Unk_23ca420, field_b48, 0xb48);
 PKMN_OFFSET_ASSERT(Unk_23ca420, field_b70, 0xb70);
 
 // A text object of field_0 characters at most (0x710067b990).
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 size);
+    explicit Unk_23a0e68(u32 size);
     u8 _60[0x20];
 };
-static_assert(sizeof(Unk_67be60) == 0x80, "Unk_67be60");
+static_assert(sizeof(Unk_23a0e68) == 0x80, "Unk_23a0e68");
 void Unk_ae3c70(u32 index,
                 Unk_239a418_Ref<Unk_239a418> object,
                 Unk_239a418_Ref<Unk_239a418> target);
@@ -156,7 +156,7 @@ void Unk_1313430(Unk_239a418* self, u32 index, u64 object, u32 a3, u32 a4, u32 a
 // The calls these make on the text objects (gflib3's message words).
 struct Unk_67bdb0;
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
-u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
+u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 
 // Sets target's pane of that (hashed) name to the object's text.
@@ -175,7 +175,7 @@ void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
 static inline void Unk_ae3230_SetWords(Unk_23ca420* self) {
     Unk_239a418_Ref<Unk_239a418> words = self->field_b30;
     const char* label = self->field_700.field_8;
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(self->field_b30.Get()),
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(self->field_b30.Get()),
                     reinterpret_cast<const u16*>(self->field_700.field_30));
     Unk_1314a80(self->field_b38.m_ptr, 0, *reinterpret_cast<Unk_239a418*>(self->field_b30.m_ptr),
                 self->field_700.field_38, self->field_700.field_3a);

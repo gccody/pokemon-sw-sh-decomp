@@ -1,7 +1,6 @@
 // Scope: common
 #include <types.h>
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_239a418_Type;
 struct Unk_7ace40_Self_68_60_48;
 struct Unk_7ace40_Self_68_60 {
@@ -52,7 +51,7 @@ struct Unk_23a8358 {
     static Unk_239a418_Type* Unk_GetType();
 };
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_7a21c0(void*);
 
 // 0x71007ace40
@@ -71,7 +70,7 @@ bool Unk_7ace40(void* a0) {
     }
     Unk_7ace40_Self_68_60_48* p3 = p0->field_48;
     u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(p3->field_10->vf10(p3->field_1c)));
-    u16 r3 = Unk_762940_call(static_cast<const Unk_762940*>(p3->field_10->vf10(p3->field_1c)));
+    u16 r3 = Unk_762940_call(static_cast<const Unk_762930*>(p3->field_10->vf10(p3->field_1c)));
     u32 r4 = Unk_7a21c0(self->field_88);
     if (r2 == 0x320) {
         if (r3 == 2 && r4 == 0x3b2)

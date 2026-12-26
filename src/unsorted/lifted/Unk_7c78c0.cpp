@@ -5,7 +5,6 @@
 
 struct Unk_239a418;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_7670a0;
 struct Unk_7c78c0_Self;
@@ -74,7 +73,7 @@ PKMN_OFFSET_ASSERT(Unk_7c78c0_Result, field_48, 0x48);
 u32 Unk_804810(u32);
 bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 u32 Unk_7670a0_call(const Unk_7670a0*);
 u32 Unk_764b40(Unk_239a418*);
 u16 Unk_762d70_call(const Unk_762d70*);
@@ -102,7 +101,7 @@ void Unk_7c78c0(Unk_7c78c0_Self*, u64* a1, u8 a2, Unk_7c78c0_Arg3* a3) {
             } else {
                 v4 = 0x37b;
             }
-            u32 r2 = Unk_762940_call(reinterpret_cast<const Unk_762940*>(r1.m_ptr));
+            u32 r2 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(r1.m_ptr));
             u32 r3 = Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(r1.m_ptr));
             u32 r4 = Unk_764b40(reinterpret_cast<Unk_239a418*>(r1.m_ptr));
             bool r5 = Unk_762d70_call(reinterpret_cast<const Unk_762d70*>(r1.m_ptr));
