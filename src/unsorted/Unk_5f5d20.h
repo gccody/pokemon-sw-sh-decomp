@@ -20,6 +20,7 @@ struct Unk_5f5d20_Link {
 
     Unk_5f5d20_Link() : field_0(nullptr), field_8(nullptr) {}
 };
+PKMN_OFFSET_ASSERT(Unk_5f5d20_Link, field_8, 0x8);
 
 // A node of the tree, in none at first.
 struct Unk_5f5d20_Node : Unk_5f5d20_Tree::node {

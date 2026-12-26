@@ -39,6 +39,7 @@ struct Unk_7da2f0_Args {
     u8 _8[0x4];
     bool field_c;
 };
+PKMN_OFFSET_ASSERT(Unk_7da2f0_Args, field_c, 0xc);
 
 struct Unk_7da2f0_Self {
     u8 _0[0x58];
@@ -77,6 +78,7 @@ struct Unk_7da2f0_Setup {
     Unk_7da2f0_Ref<Unk_23b9048> field_8;
     Unk_7da2f0_Ref<Unk_239a4c0> field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_7da2f0_Setup, field_10, 0x10);
 
 // A step of a client's turn about one member of its party, in up to six parts:
 // the object at +0x150 is set up and waited for when the checks ask for it, a

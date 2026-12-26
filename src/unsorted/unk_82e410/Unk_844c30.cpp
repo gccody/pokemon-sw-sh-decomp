@@ -45,11 +45,13 @@ struct Unk_844c30_Move {
     u32 field_4;
     u32 field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_844c30_Move, field_8, 0x8);
 struct Unk_844c30_Flags {
     u32 field_0;
     u8 field_4_0 : 3;
     u8 field_4_3 : 1;
 };
+PKMN_OFFSET_ASSERT(Unk_844c30_Flags, field_0, 0x0);
 
 inline u16 Unk_844c30_Move_Of(const Unk_7ee6b0* poke, u32 condition) {
     u64 value = Unk_7ef750(poke, condition);

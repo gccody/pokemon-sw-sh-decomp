@@ -18,6 +18,7 @@ struct Unk_819c80_Out {
     bool field_0;
     bool field_1[12];
 };
+PKMN_OFFSET_ASSERT(Unk_819c80_Out, field_1, 0x1);
 
 inline bool Unk_82c6b0_Next(const Unk_7ee6b0* poke, u32& kind, u32& status) {
     u32 current = Unk_7ef6a0(poke);

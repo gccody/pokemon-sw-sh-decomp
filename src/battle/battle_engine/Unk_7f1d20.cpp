@@ -21,6 +21,7 @@ struct Unk_7f1d20_Self {
     u8 _280[0x18];
     bool field_298;
 };
+PKMN_OFFSET_ASSERT(Unk_7f1d20_Self, field_298, 0x298);
 
 // 0x71007f1d20
 void Unk_7f1d20(Unk_7f1d20_Self* self) {

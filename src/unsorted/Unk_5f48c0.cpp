@@ -8,6 +8,7 @@ struct Unk_5f48c0_List {
     u64 field_0;
     Unk_5f5d20_Link field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_5f48c0_List, field_8, 0x8);
 
 struct Unk_5f48c0_Self {
     u8 _0[0x18];

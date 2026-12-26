@@ -9,6 +9,7 @@ bool Unk_893100(const Unk_892fa0_Block*, u32*, u8*, u8*, void*);
 struct Unk_7e3d00_Part {
     u64 field_0[6];
 };
+PKMN_OFFSET_ASSERT(Unk_7e3d00_Part, field_0, 0x0);
 
 struct Unk_7e3d00_Self {
     u8 _0[0xf8];
@@ -16,6 +17,7 @@ struct Unk_7e3d00_Self {
     Unk_7e3d00_Part field_4f0[5];
     u8 field_5e0[5];
 };
+PKMN_OFFSET_ASSERT(Unk_7e3d00_Self, field_5e0, 0x5e0);
 
 // 0x71007e3d00
 void Unk_7e3d00(Unk_7e3d00_Self* self, void* data, u64 size) {

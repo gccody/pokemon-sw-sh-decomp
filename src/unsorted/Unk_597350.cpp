@@ -128,6 +128,7 @@ template void Unk_2771620_Map<u64, Unk_792f30>::__table::__rehash(size_t);
 struct Unk_7c1e50 {
     u16 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_7c1e50, field_0, 0x0);
 
 // 0x71007c1d40
 template void Unk_2771620_Map<u64, Unk_7c1e50>::__table::rehash(size_t);

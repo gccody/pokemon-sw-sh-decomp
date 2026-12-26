@@ -29,6 +29,7 @@ struct Unk_7feb80_Self {
     u8 field_10[0x10];
     void* field_20;
 };
+PKMN_OFFSET_ASSERT(Unk_7feb80_Self, field_20, 0x20);
 
 namespace nn {
 namespace diag {

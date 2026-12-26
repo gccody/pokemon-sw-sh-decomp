@@ -43,6 +43,7 @@ static inline u8 Unk_842c20_Target(const Unk_7c2d80_Main* main,
 struct Unk_804200_Iterator {
     u8 data[0x20];
 };
+PKMN_SIZE_ASSERT(Unk_804200_Iterator, 0x20);
 
 // 0x7100842c20
 void Unk_842c20(const Unk_23acc98* self,

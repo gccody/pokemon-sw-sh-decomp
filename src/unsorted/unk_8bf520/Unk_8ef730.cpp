@@ -14,10 +14,12 @@ void Unk_e83430_call(const Unk_e83430*, void*);
 struct Unk_8ef730_Item {
     u8 _0[0x78];
 };
+PKMN_SIZE_ASSERT(Unk_8ef730_Item, 0x78);
 struct Unk_8ef730_Pane {
     u8 _0[0x58];
     u8 field_58;
 };
+PKMN_OFFSET_ASSERT(Unk_8ef730_Pane, field_58, 0x58);
 struct Unk_8ef730_Self {
     u8 _0[0x100];
     u8 field_100[0x4d0];

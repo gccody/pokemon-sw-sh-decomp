@@ -19,6 +19,7 @@ struct Unk_82a2a0_Arg {
     u32 field_0;
     u64 field_8;
 };
+PKMN_OFFSET_ASSERT(Unk_82a2a0_Arg, field_8, 0x8);
 void Unk_82a2a0(Unk_23acc58* self, Unk_23acc98_Result& result, const Unk_82a2a0_Arg& arg);
 
 inline u8 Unk_835750_Place(Unk_23acc98* self, u32 pokeId) {

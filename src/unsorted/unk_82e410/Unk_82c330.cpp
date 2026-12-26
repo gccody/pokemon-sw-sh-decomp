@@ -17,22 +17,26 @@ struct Unk_819c80_Out {
     u8 field_0;
     u8 _1[0xf];
 };
+PKMN_OFFSET_ASSERT(Unk_819c80_Out, field_0, 0x0);
 
 struct Unk_82dab0_Arg {
     const Unk_7ee6b0* field_0;
     bool field_8;
     bool field_9;
 };
+PKMN_OFFSET_ASSERT(Unk_82dab0_Arg, field_9, 0x9);
 
 struct Unk_82c9c0_Arg {
     const Unk_7ee6b0* field_0;
     u32 field_8;
     bool field_c;
 };
+PKMN_OFFSET_ASSERT(Unk_82c9c0_Arg, field_c, 0xc);
 
 struct Unk_82c330_Arg {
     u8 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_82c330_Arg, field_0, 0x0);
 
 inline void Unk_82c330_End(Unk_23acc98* self, const Unk_7ee6b0* poke, u32 condition) {
     Unk_85cfe0_Arg param;

@@ -12,20 +12,24 @@ struct Unk_76a5c0_Result {
     u8 _0[0x290];
     void* field_290;
 };
+PKMN_OFFSET_ASSERT(Unk_76a5c0_Result, field_290, 0x290);
 Unk_76a5c0_Result* Unk_76a5c0_get();
 // What the map 0x71007c1d40 is of has: an item's index (src/unsorted/Unk_597350.cpp).
 struct Unk_7c1e50 {
     u16 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_7c1e50, field_0, 0x0);
 struct Unk_7c1440_Entry {
     u64 field_0;
     u16 field_8;
     u8 _a[6];
 };
+PKMN_OFFSET_ASSERT(Unk_7c1440_Entry, field_8, 0x8);
 struct Unk_7c1440_Self {
     u8 _0[0xb0];
     Unk_2771620_Map<u64, Unk_7c1e50> field_b0;
 };
+PKMN_OFFSET_ASSERT(Unk_7c1440_Self, field_b0, 0xb0);
 extern template void Unk_2771620_Map<u64, Unk_7c1e50>::__table::rehash(size_t);
 
 // 0x71007c1440

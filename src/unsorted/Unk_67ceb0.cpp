@@ -21,6 +21,7 @@ struct Unk_67d080_Block {
     u32 field_0;
     Unk_67d080_Entry field_4[1];
 };
+PKMN_OFFSET_ASSERT(Unk_67d080_Block, field_4, 0x4);
 
 // The file's header: how many languages and texts it has, and where each
 // language's block is.

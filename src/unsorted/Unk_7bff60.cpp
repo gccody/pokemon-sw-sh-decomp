@@ -37,6 +37,7 @@ PKMN_OFFSET_ASSERT(Unk_23aa418, m_entries, 0x8);
 struct Unk_7c1e50 {
     u16 field_0;
 };
+PKMN_OFFSET_ASSERT(Unk_7c1e50, field_0, 0x0);
 
 // Set once there is one.
 extern bool Unk_27ceaf8;

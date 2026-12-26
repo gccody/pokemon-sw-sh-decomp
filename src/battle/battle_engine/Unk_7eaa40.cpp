@@ -30,6 +30,7 @@ struct Unk_23ac7e8_Entry {
         }
     }
 };
+PKMN_OFFSET_ASSERT(Unk_23ac7e8_Entry, field_18, 0x18);
 
 struct Unk_23ac7e8 {
     virtual ~Unk_23ac7e8();

@@ -73,6 +73,7 @@ struct Unk_869210_Kinds {
         }
     }
 };
+PKMN_OFFSET_ASSERT(Unk_869210_Kinds, field_0, 0x0);
 
 struct Unk_869210_Arg {
     u8 field_0;
@@ -82,3 +83,4 @@ struct Unk_869210_Arg {
 
     Unk_869210_Arg() : field_6(false) { memset(&field_2, 0, sizeof(field_2)); }
 };
+PKMN_OFFSET_ASSERT(Unk_869210_Arg, field_6, 0x6);

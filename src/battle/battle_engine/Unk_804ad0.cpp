@@ -25,6 +25,7 @@ struct Unk_830590_Value {
     u16 field_20;
     u32 field_24;
 };
+PKMN_OFFSET_ASSERT(Unk_830590_Value, field_24, 0x24);
 
 // 0x7100804ad0
 void Unk_804ad0(Unk_804630_Flow* self,

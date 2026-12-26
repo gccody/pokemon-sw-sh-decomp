@@ -21,6 +21,7 @@ struct Unk_839a30_Entry {
     u8 field_8;
     u8 field_9 : 1;
 };
+PKMN_OFFSET_ASSERT(Unk_839a30_Entry, field_8, 0x8);
 
 struct Unk_839a30_List {
     u8 field_0;
@@ -28,11 +29,13 @@ struct Unk_839a30_List {
     Unk_839a30_Entry field_4[1];
     u32 Count() const { return field_0 + field_1; }
 };
+PKMN_OFFSET_ASSERT(Unk_839a30_List, field_4, 0x4);
 
 struct Unk_839a30_Count {
     u8 field_0;
     u8 field_1;
 };
+PKMN_OFFSET_ASSERT(Unk_839a30_Count, field_1, 0x1);
 
 struct Unk_839a30_Arg {
     const Unk_7ee6b0* field_0;
@@ -40,6 +43,7 @@ struct Unk_839a30_Arg {
     Unk_839a30_List* field_10;
     const Unk_807e00_Move* field_18;
 };
+PKMN_OFFSET_ASSERT(Unk_839a30_Arg, field_18, 0x18);
 
 static inline void Unk_839a30_Use(void* self,
                                   const Unk_839a30_List* list,

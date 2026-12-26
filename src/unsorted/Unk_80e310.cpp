@@ -16,6 +16,7 @@ struct Unk_812bf0 {
     u8 count;
     u8 items[30];
 };
+PKMN_SIZE_ASSERT(Unk_812bf0, 0x27);
 
 struct Unk_811d90_Self {
     u64 field_0;
@@ -23,6 +24,7 @@ struct Unk_811d90_Self {
     u64 field_10;
     u64 field_18;
 };
+PKMN_OFFSET_ASSERT(Unk_811d90_Self, field_18, 0x18);
 
 template <u32 kText>
 static inline void Unk_80e310_Tell(Unk_811d90_Self* self, Unk_812bf0* list, u8 count) {
