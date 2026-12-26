@@ -6,36 +6,6 @@
 // 0x7100fb7930
 void Unk_fb7930_update() {}
 
-struct Unk_fb7940_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_fb7940_arg1, field_0, 0x0);
-
-struct Unk_fb7940 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_fb7940, field_0, 0x0);
-
-// 0x7100fb7940
-void Unk_fb7940_set(const Unk_fb7940* self, Unk_fb7940_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_fb7950_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_fb7950_arg1, field_0, 0x0);
-
-struct Unk_fb7950 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_fb7950, field_0, 0x0);
-
-// 0x7100fb7950
-void Unk_fb7950_set(const Unk_fb7950* self, Unk_fb7950_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 struct Unk_fb7960_0 {
     u8 _0[0x58];
     u8 field_58;
