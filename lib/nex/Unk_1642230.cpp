@@ -157,7 +157,9 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_2450910, 0x40);
 
-void Unk_163a1b0(void* self, u32 a1);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 void Unk_162e840();
 struct Unk_2454818 {
     Unk_2454818(u16 a0);
@@ -172,7 +174,7 @@ struct Unk_2455a80 {
 struct Unk_2455c88_Protocol {
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
     Unk_2455c88_Protocol() {
-        Unk_163a1b0(this, 2);
+        new (this) Unk_2455dd8(2);
         new (this) Unk_2455a80;
         new (field_20) Unk_2454818(0xb);
         Unk_162e840();

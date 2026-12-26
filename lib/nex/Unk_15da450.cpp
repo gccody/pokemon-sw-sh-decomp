@@ -28,8 +28,14 @@ inline Unk_15bbc10 Unk_GetError(u32 reason) {
     return Unk_15d9130(reason, Unk_15bbc10(0x80050002));
 }
 
+class Unk_2450be8 {
+public:
+    void Unk_15da450();
+};
+
 // 0x71015da450
-void Unk_15da450(void* a0) {
+void Unk_2450be8::Unk_15da450() {
+    void* a0 = this;
     auto* self = static_cast<Unk_15da450_Self*>(a0);
     Unk_15daa60(self, false);
     Unk_15bbc10 error = Unk_GetError(self->field_334);

@@ -3,8 +3,10 @@
 // the stream-in and the factory of the class in vtable group 0x710244e768
 // ("GameSession"), functions of the fields, and the constructor, destructor
 // and virtual functions of the classes in vtable groups 0x710244e510 and
-// 0x710244e318 ("Gathering").
+// 0x710244e318 ("Gathering"); the constructor of the client that hands the
+// models over (vtable 0x710244e278).
 #include "Unk_15b2f20.h"
+#include "Unk_244e278.h"
 
 using nn::nex::ReadField;
 using nn::nex::ReadLength;
@@ -141,5 +143,40 @@ void Unk_15b3a80_read(nn::nex::ByteStream* s, nn::nex::qList<nn::nex::StationURL
         nn::nex::StationURL url;
         Unk_162d5a0_read(s, reinterpret_cast<Unk_162d5a0&>(url));
         v.push_back(url);
+    }
+}
+
+namespace nn {
+namespace util {
+void ReferSymbol(const void* symbol) noexcept;
+}  // namespace util
+}  // namespace nn
+namespace nn {
+namespace nex {
+class ClientProtocol;
+}  // namespace nex
+}  // namespace nn
+void Unk_15b3be0(void* self, u16 protocolId);
+void Unk_15b3ea0(nn::nex::ClientProtocol* self, u32 protocolId);
+
+inline s32 Unk_244e2d8_View::Unk_AddClient() {
+    Unk_ScopedLock lock(Unk_27f2660);
+    if (field_8 == 0) {
+        Unk_27f26f0 = new nn::nex::qList<Unk_15b2f20*>;
+    }
+    Unk_27f2570 = this;
+    return field_8++;
+}
+
+// 0x71015b1380
+Unk_244e278::Unk_244e278() : Unk_2455dd8(12) {
+    Unk_15b3be0(field_20, 0x15);
+    Unk_15b3ea0(reinterpret_cast<nn::nex::ClientProtocol*>(field_b0), 0x32);
+    nn::util::ReferSymbol("SDK MW+Nintendo+NEX_MM-4_6_8");
+    Unk_ScopedCoreLock lock;
+    if (Unk_27f2650.Unk_AddClient() == 0) {
+        Unk_27f2650.Unk_Register(new Unk_244e308);
+        Unk_27f2650.Unk_Register(new Unk_244e6e8("DynamicGathering"));
+        Unk_27f2650.Unk_Register(new Unk_244e758);
     }
 }

@@ -59,6 +59,7 @@ struct Unk_2455dd8 {
     virtual void vf8();
     virtual void vf9();
     Unk_2455dd8() {}
+    explicit Unk_2455dd8(u32 protocolId);
 };
 struct Unk_163a360_Self_10;
 struct Unk_163a360_Self {
@@ -274,10 +275,9 @@ inline T* Unk_GetInstance() {
 }
 
 // 0x710163a1b0
-void Unk_163a1b0(void* a0, u32 a1) {
-    Unk_163a1b0_Self* self = static_cast<Unk_163a1b0_Self*>(a0);
-    self->field_8 = a1;
-    new (self) Unk_2455dd8;
+Unk_2455dd8::Unk_2455dd8(u32 protocolId) {
+    Unk_163a1b0_Self* self = reinterpret_cast<Unk_163a1b0_Self*>(this);
+    self->field_8 = protocolId;
     self->field_10 = 0;
     self->field_18 = false;
     Unk_163a1b0_S0* p0 = Unk_GetInstance<Unk_163a1b0_S0, 0x70>();

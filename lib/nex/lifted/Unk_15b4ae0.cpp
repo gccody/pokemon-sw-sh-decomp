@@ -125,7 +125,9 @@ Unk_24548e8* Unk_15b6dc0(u64);
 void Unk_162eed0(nn::nex::ClientProtocol*, u32);
 void Unk_1647560(Unk_1647560_t*, u16, nn::nex::ClientProtocol*);
 void Unk_16323e0_set(Unk_16323e0*, u32);
-void Unk_163a1b0(void*, u32);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 
 void Unk_15b58d0(nn::nex::ClientProtocol* self, u16 protocolId);
 
@@ -162,7 +164,7 @@ void Unk_15b4ae0(void* a0) {
 // 0x71015b4c30
 void Unk_15b4c30(void* a0) {
     Unk_15b4c30_Self* self = static_cast<Unk_15b4c30_Self*>(a0);
-    Unk_163a1b0(self, 3);
+    new (self) Unk_2455dd8(3);
     new (self) Unk_244e838;
     self->field_20 = 0;
     self->field_28 = 0;

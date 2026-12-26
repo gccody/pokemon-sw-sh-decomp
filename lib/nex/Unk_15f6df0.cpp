@@ -24,3 +24,11 @@ void Unk_15f6df0(Unk_15f6df0_Self* self, Unk_15f6df0_Packet* packet) {
     packet->AddRef();
     self->field_8[Unk_2452af8(packet->field_68)] = packet;
 }
+
+// 0x71015f6c50: lets every packet go.
+void Unk_15f6c50(Unk_15f6df0_Self* self) {
+    for (auto it = self->field_8.begin(); it != self->field_8.end();) {
+        it->second->Release();
+        self->field_8.erase(it++);
+    }
+}

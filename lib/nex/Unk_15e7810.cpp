@@ -53,6 +53,8 @@ public:
     virtual ~EncryptionAlgorithm();
     virtual u32 vf2(const Buffer& in, Buffer* out);
     virtual u32 vf3(Buffer* buffer);
+    virtual u32 vf4(const Buffer& in, Buffer* out);
+    virtual u32 vf5(Buffer* buffer);
     bool Unk_15c6bc0(const Key& key);
 };
 } }
@@ -68,7 +70,9 @@ struct Unk_15e7810_Arg1 {
         field_138 = data;
     }
 
-    u8 _0[0x60];
+    u8 _0[0x44];
+    u8 field_44;
+    u8 _45[0x1b];
     u16 field_60;
     u8 _62[0xe];
     u16 field_70;
@@ -81,11 +85,14 @@ struct Unk_15e7810_Arg1 {
     u8 _cd[0x6b];
     nn::nex::Buffer* field_138;
 };
+PKMN_OFFSET_ASSERT(Unk_15e7810_Arg1, field_44, 0x44);
 PKMN_OFFSET_ASSERT(Unk_15e7810_Arg1, field_138, 0x138);
 struct Unk_15e7810_Self {
     u64 _0;
     nn::nex::EncryptionAlgorithm** field_8;
-    u8 _10[0x28];
+    u8 _10[0x10];
+    nn::nex::EncryptionAlgorithm** field_20;
+    u8 _28[0x10];
     nn::nex::EncryptionAlgorithm* field_38;
     u8 _40[0x28];
     nn::nex::Key field_68;
@@ -140,4 +147,36 @@ bool Unk_15e7810(Unk_15e7810_Self* a0, Unk_15e7810_Arg1* a1, u32 a2, bool a3) {
         }
     }
     return true;
+}
+
+// 0x71015e7b50
+void Unk_15e7b50(Unk_15e7810_Self* a0, Unk_15e7810_Arg1* a1) {
+    u32 settings = a1->field_44;
+    if (!Unk_PseudoGlobal<Unk_15e7810_Settings>(reinterpret_cast<Unk_Stride<0x2a8>*>(&Unk_27f3b38) + settings)->field_108 || a1->field_cc) {
+        return;
+    }
+    nn::nex::Buffer* data = a1->field_138;
+    u32 type = a1->field_60 & 0xf;
+    if (data != nullptr && (type == 5 || type == 2)) {
+        if (!(a1->field_60 & 0x20)) {
+            Unk_244fb08 key(0x20);
+            u32 kind = a1->field_60 & 0x600;
+            u8* bytes = key.Unk_GetData();
+            if (kind != 0) {
+                memcpy(bytes, a0->field_90.Unk_GetData(), 0x20);
+            } else {
+                memcpy(bytes, a0->field_68.Unk_GetData(), 0x20);
+            }
+            u16 sequence = a1->field_70;
+            key.Unk_GetData()[0] += static_cast<u8>(sequence);
+            key.Unk_GetData()[1] += static_cast<u8>(sequence >> 8);
+            u8 session = a1->field_a1;
+            key.Unk_GetData()[key.Unk_GetSize() - 1] += session;
+            a0->field_38->Unk_15c6bc0(key);
+            a0->field_38->vf5(a1->field_138);
+        } else {
+            u8 channel = a1->field_a4;
+            a0->field_20[channel]->vf5(data);
+        }
+    }
 }

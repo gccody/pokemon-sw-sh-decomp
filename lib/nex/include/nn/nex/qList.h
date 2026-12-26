@@ -11,7 +11,9 @@ namespace nex {
 template <class T>
 class qList : public std::list<T, MemAllocator<T>> {
 public:
-    // 0x71015b17e0 frees one through NEX's allocator.
+    // 0x71015b1380 allocates one through NEX's allocator, 0x71015b17e0 frees it.
+    static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
+    static void* operator new(size_t, void* p) noexcept { return p; }
     static void operator delete(void* p) { Unk_15b6e10(p); }
 
     qList() {}

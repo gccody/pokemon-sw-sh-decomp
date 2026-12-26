@@ -31,16 +31,14 @@ public:
     ~Unk_244f498() override;
 };
 
-void Unk_15edc00(void* self);  // its constructor
-struct Unk_15edc00_Queue {
-    Unk_15edc00_Queue() {
-        Unk_15edc00(this);
-    }
+// TransportBufferMultiThread::TransportProtocolContext (lib/nex/Unk_15edc00.cpp).
+struct Unk_15edc00_Context {
+    Unk_15edc00_Context();
 
     u8 _0[0xe0];
     u32 m_Index;
 };
-PKMN_SIZE_ASSERT(Unk_15edc00_Queue, 0xe4);
+PKMN_SIZE_ASSERT(Unk_15edc00_Context, 0xe4);
 
 void Unk_15c0230(void* self, bool set);  // its constructor
 struct Unk_15c0230_Event {
@@ -74,9 +72,9 @@ public:
 
     bool field_8;  // the threads that wait stop (0x71015ee0e0)
     u32 m_Context;
-    alignas(8) Unk_15edc00_Queue field_10;
-    alignas(8) Unk_15edc00_Queue field_f8;
-    alignas(8) Unk_15edc00_Queue field_1e0;
+    alignas(8) Unk_15edc00_Context field_10;
+    alignas(8) Unk_15edc00_Context field_f8;
+    alignas(8) Unk_15edc00_Context field_1e0;
     alignas(8) Unk_15c0230_Event field_2c8;
     Unk_244f498 field_2d8;
     void* field_320;

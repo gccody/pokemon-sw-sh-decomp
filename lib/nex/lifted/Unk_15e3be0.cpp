@@ -2,12 +2,17 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <list>
 #include <new>
 
+#include <nn/nex/MemAllocator.h>
+#include <nn/nex/StationURL.h>
+
 struct Unk_Core;
-namespace nn { namespace nex { struct Job; } }
+namespace nn { namespace nex { class ProtocolCallContext; struct Job; } }
 struct Unk_2450e10 {
-    Unk_2450e10(void*, void*, void*);
+    Unk_2450e10(nn::nex::ProtocolCallContext*, const std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>>&,
+                const nn::nex::StationURL&);
 };
 struct Unk_15e3be0_Self {
     u64 _0[0x13];
@@ -30,7 +35,7 @@ struct Unk_15e3be0_S1 {
 };
 PKMN_OFFSET_ASSERT(Unk_15e3be0_S1, field_10, 0x10);
 void Unk_15c9c60(void*);
-Unk_2450e10* Unk_15b6dc0(u64);
+
 void Unk_15c5460(Unk_Core*, nn::nex::Job*, bool);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
@@ -65,9 +70,11 @@ void Unk_15e3be0(void* a0, void* a1, void* a2) {
     if (self->field_b4 != 0) {
         Unk_15c9c60(p0);
     }
-    Unk_2450e10* r0 = Unk_15b6dc0(0x1c8);
+    Unk_2450e10* r0 = static_cast<Unk_2450e10*>(Unk_15b6dc0(0x1c8));
     if (r0 != nullptr) {
-        new (r0) Unk_2450e10(p0, a1, a2);
+        new (r0) Unk_2450e10(static_cast<nn::nex::ProtocolCallContext*>(p0),
+                             *static_cast<const std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>>*>(a1),
+                             *static_cast<const nn::nex::StationURL*>(a2));
     }
     self->field_98 = r0;
     Unk_15e3be0_S0* p1 = Unk_GetInstance<Unk_15e3be0_S0, 0x28>();

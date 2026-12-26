@@ -49,7 +49,9 @@ struct Unk_2455498 {
     virtual void vf9();
     Unk_2455498() {}
 };
-void Unk_163a1b0(void*, u32);
+struct Unk_2455dd8 {
+    explicit Unk_2455dd8(u32 protocolId);
+};
 Unk_163a5e0_Local28 Unk_15bead0(u32);
 void Unk_162e840();
 void Unk_1637280(void*, u16);
@@ -67,7 +69,7 @@ public:
 // 0x710163a5e0
 nn::nex::AuthenticationClient::AuthenticationClient() {
     Unk_163a5e0_Self* self = reinterpret_cast<Unk_163a5e0_Self*>(this);
-    Unk_163a1b0(self, 1);
+    new (self) Unk_2455dd8(1);
     new (self) Unk_2455498;
     self->field_20 = nullptr;
     self->field_28 = nullptr;

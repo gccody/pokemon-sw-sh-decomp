@@ -4,16 +4,6 @@
 #include <types.h>
 #include <vector>
 
-struct Unk_1612ad0_T {
-    u8 field_0{};
-    u8 field_1{};
-    u8 field_2{};
-    u8 field_3{};
-    u8 field_4{};
-    u8 field_5{};
-    u8 field_6{};
-    u8 field_7{};
-};
 struct Unk_1612f90_T {
     u8 field_0{};
     u8 field_1{};
@@ -80,9 +70,6 @@ public:
     bool operator!=(const MemAllocator<U>&) const { return false; }
 };
 } }
-
-// 0x7101612ad0
-template void std::vector<Unk_1612ad0_T, nn::nex::MemAllocator<Unk_1612ad0_T>>::__push_back_slow_path<const Unk_1612ad0_T&>(const Unk_1612ad0_T&);
 
 // 0x7101612f90
 template void std::vector<Unk_1612f90_T, nn::nex::MemAllocator<Unk_1612f90_T>>::__append(size_t);

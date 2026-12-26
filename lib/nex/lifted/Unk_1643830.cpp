@@ -208,7 +208,7 @@ struct Unk_164a700_Self_48 {
 };
 PKMN_OFFSET_ASSERT(Unk_164a700_Self_48, field_10, 0x10);
 Unk_1643830_Local68* Unk_15b9340(u64);
-bool Unk_15d7320(void*, void*, u64, u64, void*, u64, u32, u32, u64);
+bool Unk_15d7320(void*, void*, u64, u64, void*, u64, u32, bool, u64);
 void Unk_15b9390(void*);
 bool Unk_1636c90(void*);
 void Unk_15ce0f0(u64, u32);
@@ -244,7 +244,7 @@ bool Unk_1643830(void* a0, void* a1, void* a2, u64 a3, u32 a4, u64 a5) {
     p0->field_8 = r0;
     ++l0.field_10;
     l0.field_0 = r0;
-    bool r1 = Unk_15d7320(a0, a1, 0, 0, &l0, a3, a4, 0, a5);
+    bool r1 = Unk_15d7320(a0, a1, 0, 0, &l0, a3, a4, false, a5);
     if (l0.field_10 != 0) {
         Unk_1643830_Local68* p1 = l0.field_0;
         Unk_1643830_Local68* p2 = l0.field_8;

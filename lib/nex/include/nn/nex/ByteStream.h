@@ -29,6 +29,8 @@ class Buffer : public RefCountedObject {
 public:
     Buffer() { Unk_15c7dd0(Unk_15c7dc0_get(), false); }
     Buffer(size_t capacity, u8 flags) { Unk_15c7dd0(capacity, flags); }
+    // 0x71015c8090: the bytes that `text` has in hexadecimal.
+    explicit Buffer(const String& text);
     // 0x71015c7ff0: a copy with an allocation of its own.
     Buffer(const Buffer& other);
     // 0x71015c8140 (D2)

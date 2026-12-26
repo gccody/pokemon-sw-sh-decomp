@@ -39,22 +39,7 @@ struct Unk_1606260_Arg1 {
     u8 field_40;
 };
 PKMN_OFFSET_ASSERT(Unk_1606260_Arg1, field_40, 0x40);
-struct Unk_2453368 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2453368(void*, u32);
-    u8 field_8[0x1];
-    u8 field_9;
-    u16 field_a;
-    u8 _c[0x7c];
-    u32 field_88;
-};
-PKMN_OFFSET_ASSERT(Unk_2453368, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2453368, field_9, 0x9);
-PKMN_OFFSET_ASSERT(Unk_2453368, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_2453368, field_88, 0x88);
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_16182b0(void*, void*);
 namespace nn { namespace socket { u16 InetHtons(u16); }}
 
 // 0x7101601b10
@@ -74,13 +59,4 @@ void Unk_1606260(void* a0, void* a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6) {
     void* p0 = self->field_8;
     Unk_1606260_S0* p1 = reinterpret_cast<Unk_1606260_S0*>(static_cast<u64*>(p0)[v0]);
     p1->vf5(p1_, a2, a3, a4, a5, a6);
-}
-
-// 0x7101618240
-Unk_2453368::Unk_2453368(void* a0, u32 a1) {
-    memset(field_8, 0, 0x10);
-    field_88 = 0;
-    field_9 = 2;
-    Unk_16182b0(this, a0);
-    field_a = nn::socket::InetHtons(static_cast<u16>(a1));
 }

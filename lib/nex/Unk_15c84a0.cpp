@@ -12,6 +12,9 @@ bool Unk_15c3ee0(nn::nex::Buffer* buffer, void* data, u64 size, u64 pos);
 void Unk_15b9390(void* p);
 // 0x71015bca80: makes room for `size` characters in the string.
 void Unk_15bca80(nn::nex::String* self, size_t size);
+u64 Unk_15bca70(const nn::nex::String* self);
+// 0x71015bd5a0: reads `size` bytes from their hexadecimal digits.
+void Unk_15bd5a0(const char* text, u8* out, size_t size);
 // 0x71015bd5f0: writes `size` bytes as hexadecimal digits to `out`, and
 // returns how many characters it wrote.
 u32 Unk_15bd5f0(const u8* data, char* out, size_t size);
@@ -34,6 +37,23 @@ void Buffer::Unk_15c7dd0(size_t capacity, u8 flags) {
     m_offset = 0;
     field_30 = flags;
     m_data = Unk_15c7e10(m_capacity);
+    field_31 = 0;
+    field_32 = 0;
+}
+
+// 0x71015c8090
+Buffer::Buffer(const String& text) {
+    m_offset = 0;
+    size_t length = Unk_15bca70(&text);
+    field_30 = 0;
+    if (length != 0) {
+        m_size = m_capacity = length / 2;
+        m_data = Unk_15c7e10(m_capacity);
+        Unk_15bd5a0(text.m_ptr, m_data, m_capacity);
+    } else {
+        m_size = m_capacity = 0;
+        m_data = nullptr;
+    }
     field_31 = 0;
     field_32 = 0;
 }

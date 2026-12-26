@@ -234,13 +234,12 @@ bool Unk_163f860_check(const Unk_163f860* self);
 void Unk_159ad40(void* self, void* key, u32 timeout);
 // 0x71015dff40
 void Unk_15dff40(void* self, void* settings);
-// 0x71015de4c0
-void Unk_15de4c0(void* self);
+// (its destructor: 0x71015de4c0)
 class Unk_2450d00 {
 public:
     // 0x71015de410
     Unk_2450d00();
-    ~Unk_2450d00() { Unk_15de4c0(this); }
+    ~Unk_2450d00();
 
     alignas(8) u8 _0[0x78];
 };

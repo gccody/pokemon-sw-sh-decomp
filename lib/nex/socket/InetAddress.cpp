@@ -4,11 +4,23 @@
 #include <string.h>
 
 namespace nn {
+namespace socket {
+u32 InetHtonl(u32 value);
+u16 InetHtons(u16 value);
+}  // namespace socket
+}  // namespace nn
+
+// 0x71016182b0: sets an address from its text, whether it could.
+bool Unk_16182b0(void* self, void* text);
+
+namespace nn {
 namespace nex {
 
 class InetAddress : public RootObject {
 public:
     InetAddress();
+    InetAddress(const char* text, u16 port);
+    InetAddress(u32 host, u16 port);
     virtual ~InetAddress();
     void Unk_1618170();
 
@@ -28,6 +40,20 @@ void InetAddress::Unk_1618170() {
 // 0x7101618120
 InetAddress::InetAddress() {
     Unk_1618170();
+}
+
+// 0x7101618240
+InetAddress::InetAddress(const char* text, u16 port) {
+    Unk_1618170();
+    Unk_16182b0(this, const_cast<char*>(text));
+    *reinterpret_cast<u16*>(m_sockaddr + 2) = nn::socket::InetHtons(port);
+}
+
+// 0x7101618440
+InetAddress::InetAddress(u32 host, u16 port) {
+    Unk_1618170();
+    *reinterpret_cast<u32*>(m_sockaddr + 4) = nn::socket::InetHtonl(host);
+    *reinterpret_cast<u16*>(m_sockaddr + 2) = nn::socket::InetHtons(port);
 }
 
 // 0x71016184e0 (D2), 0x71016184f0 (D0)
