@@ -14,4 +14,3 @@ inline T Unk_ReadBits(const u8* data, u64 at) {
     }
     return number;
 }
-

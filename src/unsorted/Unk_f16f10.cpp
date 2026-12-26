@@ -39,13 +39,13 @@ public:
     virtual void vf3();
 };
 
-class Unk_67be60 : public Unk_239a4c0 {
+class Unk_23a0e68 : public Unk_239a4c0 {
 public:
-    Unk_67be60(u32 count);  // 0x710067b990
+    Unk_23a0e68(u32 count);  // 0x710067b990
 
     u8 _58[0x28];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_f17130 {
     Unk_f17130();
@@ -80,7 +80,7 @@ public:
     u8 field_102 = 0;
     Unk_f17130 field_108;
     bool field_11b10 = false;
-    Unk_239a4c0_Ref<Unk_67be60> field_11b18;
+    Unk_239a4c0_Ref<Unk_23a0e68> field_11b18;
     u16 field_11b20 = 0x100;
 };
 
@@ -90,5 +90,5 @@ Unk_23fb7f0::Unk_23fb7f0()
       field_88(Unk_2771620_Allocator<Unk_f17920>(field_8)) {
     field_58.reserve(5);
     field_88.reserve(5);
-    field_11b18 = Unk_239a4c0_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(field_8, 0xd));
+    field_11b18 = Unk_239a4c0_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(field_8, 0xd));
 }

@@ -27,7 +27,7 @@ struct Unk_146b320_Self {
     Unk_239a418_Ref<Unk_24450e8> field_5e8;
     Unk_239a418_Ref<Unk_24450e8> field_5f0;
     u8 _5f8[8];
-    Unk_239a418_Ref<Unk_67be60> field_600;
+    Unk_239a418_Ref<Unk_23a0e68> field_600;
 };
 PKMN_OFFSET_ASSERT(Unk_146b320_Self, field_5d8, 0x5d8);
 PKMN_OFFSET_ASSERT(Unk_146b320_Self, field_600, 0x600);
@@ -73,5 +73,5 @@ void Unk_146b320(void* a0) {
         slot.Assign(old, callback);
     }
     self->field_600 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x40));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x40));
 }

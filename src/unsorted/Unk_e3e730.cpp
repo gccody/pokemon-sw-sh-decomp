@@ -77,11 +77,11 @@ struct Unk_24ba5a8_Data_0_b8_1e0_c0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_e3e730_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -104,21 +104,21 @@ struct Unk_e3e730_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_e3e730_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_e3e730_Result_48 {
     virtual void vf0();
     virtual void vf1();
@@ -249,14 +249,14 @@ void Unk_e3e730(void* a0, u32 a1, u64 a2) {
         }
     }
     Unk_e3e730_Self_8* p4 = self->field_8;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p4);
         r0 = p4->vf2(0x80, 8);
         if (r0 == nullptr) {
             p4->vf23();
         }
-        new (r0) Unk_67be60(0x5dc);
+        new (r0) Unk_23a0e68(0x5dc);
         r0->field_8 = p4;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -280,7 +280,7 @@ void Unk_e3e730(void* a0, u32 a1, u64 a2) {
                    reinterpret_cast<Unk_93c570_Find*>(&l0), false);
         v0 = l1;
     }
-    Unk_14e3670(v0, self->field_1c0, Unk_ByValue(Unk_239a418_Ref<Unk_67be60>(r0)));
+    Unk_14e3670(v0, self->field_1c0, Unk_ByValue(Unk_239a418_Ref<Unk_23a0e68>(r0)));
     reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x1a4)[self->field_1c0] =
         static_cast<u32>(a2);
     ++self->field_1c0;

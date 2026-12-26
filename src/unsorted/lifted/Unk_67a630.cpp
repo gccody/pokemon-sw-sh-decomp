@@ -685,16 +685,6 @@ Unk_23a0ce8::Unk_23a0ce8() {
     field_210 = false;
 }
 
-// 0x710067bb30
-Unk_23a0e68::~Unk_23a0e68() {
-    u64 v0 = field_58;
-    field_58 = 0;
-    if (v0 == 0) {
-        return;
-    }
-    field_60->vf3(v0, field_68, field_70);
-}
-
 // 0x710067bc30
 void Unk_67bc30(u64 a0, u64 a1) {
     reinterpret_cast<Unk_67bc30_Self*>(a0)->field_7c = false;

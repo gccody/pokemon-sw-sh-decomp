@@ -302,7 +302,7 @@ public:
         return true;
     }
     bool Unk_17409d0();  // sends the next parts
-    Unk_165e060 Unk_17411e0(const u8* data, u32 size, u16 flags, u32 a4);  // sends a block
+    Unk_165e060 Unk_17411e0(const u8* data, u32 size, u32 flags, u32 a4);  // sends a block
     void Unk_1740500();  // the next step
     // A step that needs every other station.
     void Unk_Await(s32 step, u32 others) {
@@ -614,7 +614,7 @@ void ReliableBroadcastProtocol::Unk_1740500() {
 // 0x71017411e0
 // NON_MATCHING: the original copies each error's code from a slot of its own where we make it in
 // the caller's, and leaves the first one's block right after its test.
-Unk_165e060 ReliableBroadcastProtocol::Unk_17411e0(const u8* data, u32 size, u16 flags, u32 a4) {
+Unk_165e060 ReliableBroadcastProtocol::Unk_17411e0(const u8* data, u32 size, u32 flags, u32 a4) {
     if (field_4c == 0x10000 || (field_4c & 0xff0000) == 0x20000)
         return Unk_165e060Value<0x10c08>();
     if (data == nullptr || size == 0) {

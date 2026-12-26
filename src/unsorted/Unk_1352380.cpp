@@ -7,12 +7,12 @@
 #include "unsorted/Unk_5dd790.h"
 
 // A text object of `size` characters at most (0x710067b990).
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 size);
+    explicit Unk_23a0e68(u32 size);
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // A message file's lines (constructed by 0x710067cbd0).
 class Unk_23a0ed0 : public Unk_239a418 {
@@ -57,7 +57,7 @@ PKMN_OFFSET_ASSERT(Unk_1352380_Self, field_570, 0x570);
 // A message's text.
 inline u64 Unk_TextOf(const Unk_239a418_Ref2<Unk_23a0ed0>& messages,
                       u32 id,
-                      const Unk_239a418_Ref2<Unk_67be60>& text) {
+                      const Unk_239a418_Ref2<Unk_23a0e68>& text) {
     Unk_67d080(messages.m_ptr, id, text.m_ptr);
     return Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr));
 }
@@ -70,7 +70,7 @@ inline void* Unk_AddressOf(const T& object) {
 // 0x7101352380
 void Unk_1352380(Unk_1352380_Self* self) {
     Unk_239a418_Allocator* heap = self->field_8;
-    const Unk_239a418_Ref2<Unk_67be60> text(Unk_New().Create<Unk_67be60>(heap, 17));
+    const Unk_239a418_Ref2<Unk_23a0e68> text(Unk_New().Create<Unk_23a0e68>(heap, 17));
     Unk_236d618 file;
     Unk_5dd790_Load(file, Unk_130b6b0(Unk_AddressOf(Unk_5cfaf0_Name("common/boxname.dat")), 10),
                     heap);

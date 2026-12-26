@@ -112,17 +112,17 @@ Unk_239a418_Ref<Unk_239a418_Handle> Unk_abcbd0(const Unk_abc650* self);
 
 // What the battle's clients make (0x80 bytes): its constructor is
 // 0x710067b990 (src/battle/battle_engine/Unk_7cca80.cpp).
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 arg);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 class Unk_afb660_Object : public Unk_239a418 {
 public:
     u8 _60[0x13a0];
-    Unk_239a418_Ref<Unk_67be60> field_1400;
+    Unk_239a418_Ref<Unk_23a0e68> field_1400;
     u8 field_1408;
     u8 field_1409;
 };
@@ -382,7 +382,7 @@ Unk_b18230_Count Unk_b18230(Unk_23ce028* self);
 bool Unk_b17c40(Unk_23ce028* self);
 bool Unk_b17e00(Unk_23ce028* self);
 void Unk_b17ef0(Unk_23ce028* self);
-Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2);
+Unk_239a418_Ref<Unk_23a0e68> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2);
 
 // The time now, in nanoseconds.
 static inline s64 Unk_b16c90_Now() {
@@ -478,7 +478,7 @@ u32 Unk_23ce028::vf8() {
         case 2: {
             u8 flag1;
             u8 flag2;
-            Unk_239a418_Ref<Unk_67be60> made = Unk_b17fd0(this, &flag1, &flag2);
+            Unk_239a418_Ref<Unk_23a0e68> made = Unk_b17fd0(this, &flag1, &flag2);
             if (made.Get() == nullptr) {
                 field_90 = 0x11;
                 break;

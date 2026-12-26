@@ -10,13 +10,13 @@
 
 // What a client's entry makes at +0x8 (0x80 bytes): its constructor is
 // 0x710067b990.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 arg);
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // src/unsorted/leaf. Unk_7fa500 returns a client (a byte): its callers here keep it
 // zero-extended, and Unk_67bdc0_getField7a's is compared as 32 bits.
@@ -37,7 +37,7 @@ void Unk_7cca80(const Unk_7c2d80_Main* self, Unk_7cca80_Client* entry) {
     u8 kind = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(entry->field_0.m_ptr));
     entry->field_2d = kind;
     entry->field_2a = kind != 0;
-    Unk_67be60* object = Unk_New().Create<Unk_67be60>(self->field_60, 0xd);
+    Unk_23a0e68* object = Unk_New().Create<Unk_23a0e68>(self->field_60, 0xd);
     entry->field_8 = Unk_7c2d80_Ref(object);
     entry->field_0.m_ptr->Unk_136b520(object);
     entry->field_18.Reset();

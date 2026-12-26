@@ -29,14 +29,14 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_7907e0_Local60_18;
 struct Unk_d0c0_String {
     Unk_d0c0_String(const char*);
     Unk_d0c0_String() {}
     u32 field_0;
     u8 _4[0x4];
-    Unk_67be60* field_8;
+    Unk_23a0e68* field_8;
     u64 field_10;
     Unk_7907e0_Local60_18* field_18;
 };
@@ -62,7 +62,7 @@ struct Unk_7907e0_Self {
     u8 _68[0x8];
     Unk_7907e0_Self_70* field_70;
     Unk_23f5fa8* field_78;
-    Unk_67be60* field_80;
+    Unk_23a0e68* field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_7907e0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_7907e0_Self, field_60, 0x60);
@@ -80,7 +80,7 @@ PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_7907e0_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -103,21 +103,21 @@ struct Unk_7907e0_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_7907e0_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_1ac507c_Data_48 {
     virtual void vf0();
     virtual void vf1();
@@ -250,11 +250,11 @@ void Unk_7907e0(void* a0) {
     }
     reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(p5);
     ++r1->field_80;
-    Unk_67be60* r2 = p5->vf2(0x80, 8);
+    Unk_23a0e68* r2 = p5->vf2(0x80, 8);
     if (r2 == nullptr) {
         p5->vf23();
     }
-    new (r2) Unk_67be60(0x400);
+    new (r2) Unk_23a0e68(0x400);
     r2->field_8 = p5;
     r2->field_10 = r2;
     r2->field_18 = 0x80;
@@ -263,7 +263,7 @@ void Unk_7907e0(void* a0) {
     if (r2 != nullptr) {
         reinterpret_cast<Unk_1ac507c_Data_48*>(&r2->field_48)->vf2();
     }
-    Unk_67be60* p7 = self->field_80;
+    Unk_23a0e68* p7 = self->field_80;
     if (p7 != nullptr) {
         reinterpret_cast<Unk_1ac507c_Data_48*>(&p7->field_48)->vf3();
         self->field_80 = nullptr;
@@ -272,7 +272,7 @@ void Unk_7907e0(void* a0) {
     Unk_a7bb80_Views* p8 = p4->field_548;
     *reinterpret_cast<Unk_7907e0_Self_70**>(&l0) =
         reinterpret_cast<Unk_7907e0_Self_70*>(0x53ffffdf53d3dd19);
-    l0.field_8 = reinterpret_cast<Unk_67be60*>(const_cast<char*>("attention"));
+    l0.field_8 = reinterpret_cast<Unk_23a0e68*>(const_cast<char*>("attention"));
     l0.field_10 = 9;
     l0.field_18 = nullptr;
     Unk_23f5fa8* r3 = p8->Unk_a7bb80<Unk_23f5fa8>(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));

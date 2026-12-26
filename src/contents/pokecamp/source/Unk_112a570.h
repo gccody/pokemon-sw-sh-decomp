@@ -126,9 +126,8 @@ PKMN_OFFSET_ASSERT(Unk_2419550_Owner, field_c0, 0xc0);
 // The Pokemon (+0xa0): its species and form (src/unsorted/leaf/Unk_7626f0.cpp,
 // placeholder types there).
 struct Unk_762930;
-struct Unk_762940;
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 
 // The table entries: a voice of a sound or a motion, and a voice and its
 // motions of a sound.

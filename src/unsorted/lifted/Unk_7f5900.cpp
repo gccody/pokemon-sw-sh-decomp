@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7847d0;
 struct Unk_7f5900_Self {
     virtual void vf0();
@@ -22,7 +21,7 @@ struct Unk_7f5900_Self {
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 u32 Unk_762930_call(const Unk_762930*);
 void Unk_76bd60(u32, u32);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 void Unk_765830(void*, u32);
 u32 Unk_76bdf0(u8);
 
@@ -37,7 +36,7 @@ void Unk_7f5900(void* a0, u8 a1) {
     do {
         void* r0 = self->vf10(v1);
         u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(r0));
-        Unk_76bd60(r1, Unk_762940_call(static_cast<const Unk_762940*>(r0)));
+        Unk_76bd60(r1, Unk_762940_call(static_cast<const Unk_762930*>(r0)));
         Unk_765830(r0, Unk_76bdf0(static_cast<u8>(((v0 << 3) - v0) / 10)));
         u32 v2 = static_cast<u8>(v1 + 1);
         v1 = v2;

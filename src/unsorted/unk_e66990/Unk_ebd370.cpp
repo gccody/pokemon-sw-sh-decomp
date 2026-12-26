@@ -217,13 +217,12 @@ PKMN_SIZE_ASSERT(Unk_23a7be8, 0x90);
 
 struct Unk_7847d0;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_761d10;
 
 void Unk_785110(void* self, u64 data);
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u64 Unk_67c7e0(char* dst, u64 dstSize, const u16* src, u64 srcCount);
 
 extern const char* const Unk_23f72c8[6] __attribute__((visibility("hidden")));
@@ -261,7 +260,7 @@ Unk_ed0030_ListPtr Unk_ecf3b0(const Unk_ecf3b0_Self* self) {
             list->push_back(Unk_ed0030_Entry(
                 Unk_23f72c8[i], Unk_762930_call(static_cast<const Unk_762930*>(pokemon))));
             list->push_back(Unk_ed0030_Entry(
-                Unk_23f72f8[i], Unk_762940_call(static_cast<const Unk_762940*>(pokemon))));
+                Unk_23f72f8[i], Unk_762940_call(static_cast<const Unk_762930*>(pokemon))));
         }
     }
     for (; i < 6; ++i) {

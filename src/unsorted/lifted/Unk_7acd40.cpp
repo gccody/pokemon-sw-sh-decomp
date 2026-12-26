@@ -6,7 +6,6 @@
 struct Unk_14aaec0_Parts;
 struct Unk_23f4760;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7863b0_Accessor;
 struct Unk_e807f0;
 struct Unk_23a8358;
@@ -302,7 +301,7 @@ PKMN_OFFSET_ASSERT(Unk_7baa60_Self_88, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_7baa60_Self_88, field_688, 0x688);
 PKMN_OFFSET_ASSERT(Unk_7baa60_Self_88, field_690, 0x690);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_7a21c0(void*);
 bool Unk_eb8c60(u64);
 void Unk_eb8a30(void*, u32);
@@ -339,7 +338,7 @@ bool Unk_7acd40(void* a0) {
     Unk_7acd40_Self_68_60_48_10* p4 = p3->field_10;
     u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(p4->vf10(p3->field_1c)));
     Unk_7acd40_Self_68_60_48_10* p5 = p3->field_10;
-    u16 r3 = Unk_762940_call(static_cast<const Unk_762940*>(p5->vf10(p3->field_1c)));
+    u16 r3 = Unk_762940_call(static_cast<const Unk_762930*>(p5->vf10(p3->field_1c)));
     u32 r4 = Unk_7a21c0(self->field_88);
     u32 v0 = r3;
     if (r2 != 0x320 || v0 != 0) {

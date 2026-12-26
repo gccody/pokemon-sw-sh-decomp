@@ -5,7 +5,6 @@
 
 struct Unk_239a418;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_763dc0;
 struct Unk_7835b0_Self {
@@ -17,7 +16,7 @@ struct Unk_7835b0_Self {
     virtual bool vf5(u32);
 };
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 bool Unk_763dc0_call(const Unk_763dc0*);
 bool Unk_767950(void*, u32);
 u16 Unk_762d70_call(const Unk_762d70*);
@@ -35,7 +34,7 @@ u32 Unk_7835b0(void* a0, void* a1, u64, u64, void* a4) {
     Unk_7835b0_Self* self = static_cast<Unk_7835b0_Self*>(a0);
     u32* p4_ = static_cast<u32*>(a4);
     u32 r0 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    u32 r1 = Unk_762940_call(static_cast<const Unk_762940*>(a1));
+    u32 r1 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     if (Unk_763dc0_call(static_cast<const Unk_763dc0*>(a1))) {
         u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
         if (r2 == 0x19 || r2 == 0x34 || r2 == 0x85) {

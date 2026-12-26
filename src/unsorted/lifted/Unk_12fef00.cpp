@@ -12,7 +12,6 @@ struct Unk_239a418_Allocator;
 struct Unk_23f4660;
 struct Unk_5cfaf0_Name;
 struct Unk_762930;
-struct Unk_762940;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -380,7 +379,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 u32 Unk_762930_call(const Unk_762930*);
 void Unk_76d660(void*, u32, u32);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 void Unk_12ff730(void*, void*);
 extern u32 Unk_2771620;
 void Unk_e806b0(Unk_23f4660*, bool, bool);
@@ -459,7 +458,7 @@ Unk_242ee98::Unk_242ee98(void* a0, void* a1) {
     field_410 = p1_;
     field_420 = 8;
     u32 r2 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    Unk_76d660(p1, r2, Unk_762940_call(static_cast<const Unk_762940*>(a1)));
+    Unk_76d660(p1, r2, Unk_762940_call(static_cast<const Unk_762930*>(a1)));
     Unk_12ff730(this, a1);
 }
 
@@ -468,7 +467,7 @@ bool Unk_12ffda0(void* a0, void* a1, u64) {
     Unk_12ffda0_Self* self = static_cast<Unk_12ffda0_Self*>(a0);
     void* p0 = self->field_408;
     u32 r0 = Unk_762930_call(static_cast<const Unk_762930*>(a1));
-    Unk_76d660(p0, r0, Unk_762940_call(static_cast<const Unk_762940*>(a1)));
+    Unk_76d660(p0, r0, Unk_762940_call(static_cast<const Unk_762930*>(a1)));
     Unk_12ff730(self, a1);
     return true;
 }

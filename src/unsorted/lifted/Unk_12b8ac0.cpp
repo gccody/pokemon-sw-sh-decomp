@@ -10,7 +10,6 @@ struct Unk_239a418_Handle;
 struct Unk_242cf00;
 struct Unk_5cfaf0_Name;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_765a90;
 struct Unk_8e1ef0_Manager;
@@ -422,7 +421,7 @@ Unk_12be4d0_Self_0** Unk_1500c40(u64);
 void Unk_1504d70(void*, u32, bool);
 void Unk_12feda0();
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 Unk_12bed00_Self_70* Unk_12fec50(u32, u32, u32, bool);
 bool Unk_763d50(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -620,7 +619,7 @@ Unk_12bed00_Self_70* Unk_12bed00(void* a0, u32 a1, u32 a2) {
     reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
     Unk_12feda0();
     u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(r0));
-    u32 v0 = Unk_762940_call(static_cast<const Unk_762940*>(r0));
+    u32 v0 = Unk_762940_call(static_cast<const Unk_762930*>(r0));
     return Unk_12fec50(r1, v0, 0, Unk_763d50(r0));
 }
 

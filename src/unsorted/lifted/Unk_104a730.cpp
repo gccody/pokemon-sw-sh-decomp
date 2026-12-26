@@ -10,4 +10,3 @@ struct Unk_104a730_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_104a730_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_104a730_Self, field_60, 0x60);
-

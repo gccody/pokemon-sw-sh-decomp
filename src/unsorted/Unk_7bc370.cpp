@@ -7,10 +7,9 @@
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7658a0;
 u32 Unk_762930_call(const Unk_762930* pokemon);
-u32 Unk_762940_call(const Unk_762940* pokemon);
+u32 Unk_762940_call(const Unk_762930* pokemon);
 u32 Unk_764b40(Unk_239a418* pokemon);
 u32 Unk_7658a0_call(const Unk_7658a0* pokemon);
 void Unk_76bd60(u32 species, u32 form);
@@ -96,7 +95,7 @@ u32 Unk_7bc370(void* a0, u16 item, u16 count) {
     Unk_239a418* pokemon = data->field_10->vf10(data->field_1c);
     u32 level = Unk_764b40(pokemon);
     Unk_76bd60(Unk_762930_call(reinterpret_cast<const Unk_762930*>(pokemon)),
-               Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon)));
+               Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon)));
     return Unk_76bdf0(level + count) -
            Unk_7658a0_call(reinterpret_cast<const Unk_7658a0*>(pokemon));
 }

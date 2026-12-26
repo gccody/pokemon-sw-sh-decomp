@@ -7,7 +7,6 @@
 #include "unsorted/unk_b2b110/Unk_23d2148_Handle.h"
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d50;
 struct Unk_762d70;
 struct Unk_7847d0;
@@ -54,7 +53,7 @@ u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 bool Unk_762d50_call(const Unk_762d50* self);
 u16 Unk_762d70_call(const Unk_762d70* self);
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u32 Unk_765520(void* object);
 bool Unk_767950(void* object, u32 which);
 void Unk_76f6c0(void* object, void* from);

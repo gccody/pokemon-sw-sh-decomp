@@ -160,10 +160,9 @@ Unk_ed0030_ListPtr Unk_ebed20(const Unk_ebed20_Self* self) {
 
 struct Unk_7847d0;
 struct Unk_762930;
-struct Unk_762940;
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u32 Unk_764b40(Unk_239a418* self);
 u8 Unk_763cc0(void* self);
 
@@ -265,11 +264,11 @@ Unk_ed0030_ListPtr Unk_ecaf40(const Unk_ecaf40_Self* self) {
                  ++i) {
                 if (void* pokemon = team->vf11(i)) {
                     monsNo[i] = Unk_762930_call(static_cast<const Unk_762930*>(pokemon));
-                    formNo[i] = Unk_762940_call(static_cast<const Unk_762940*>(pokemon));
+                    formNo[i] = Unk_762940_call(static_cast<const Unk_762930*>(pokemon));
                     level[i] = Unk_764b40(static_cast<Unk_239a418*>(pokemon));
                     if (Unk_763cc0(pokemon)) {
                         gformMonsNo = Unk_762930_call(static_cast<const Unk_762930*>(pokemon));
-                        gformFormNo = Unk_762940_call(static_cast<const Unk_762940*>(pokemon));
+                        gformFormNo = Unk_762940_call(static_cast<const Unk_762930*>(pokemon));
                     }
                 }
             }

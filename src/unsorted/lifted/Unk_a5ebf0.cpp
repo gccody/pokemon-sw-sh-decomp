@@ -7,7 +7,7 @@
 
 struct Unk_23c4ef0_Owner;
 struct Unk_5cfaf0_Name;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_98a710;
 struct Unk_98a780;
 namespace nn {
@@ -609,7 +609,7 @@ PKMN_OFFSET_ASSERT(Unk_23c38a0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23c38a0, field_20, 0x20);
 void Unk_140b6b0(void*, void*, u32);
 Unk_8cd3d0_Result* Unk_8cd3d0(u32);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 void Unk_98a710_call(const Unk_98a710*, u64, u64, u64, u64, u64, u64);
 void Unk_8cd230(void*, u32, void*);
 void Unk_98a780_call(const Unk_98a780*, u64);
@@ -665,9 +665,12 @@ void Unk_a5ebf0(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
         v3 = r2;
     }
     if (p1_->vf331() != 0) {
-        Unk_67be60_call(static_cast<Unk_67be60*>(p1_->field_628), reinterpret_cast<const u16*>(&Unk_1f1eafe));
-        Unk_67be60_call(static_cast<Unk_67be60*>(p1_->field_630), reinterpret_cast<const u16*>(&Unk_1f1eb2e));
-        Unk_67be60_call(static_cast<Unk_67be60*>(p1_->field_638), reinterpret_cast<const u16*>(&Unk_1f1eb86));
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(p1_->field_628),
+                        reinterpret_cast<const u16*>(&Unk_1f1eafe));
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(p1_->field_630),
+                        reinterpret_cast<const u16*>(&Unk_1f1eb2e));
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(p1_->field_638),
+                        reinterpret_cast<const u16*>(&Unk_1f1eb86));
         Unk_98a710_call(
             static_cast<const Unk_98a710*>(p1_->field_5c8), reinterpret_cast<u64>(p1_->field_628),
             reinterpret_cast<u64>(p1_->field_630), reinterpret_cast<u64>(p1_->field_638), 0, 0, 0);

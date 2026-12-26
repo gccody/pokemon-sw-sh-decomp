@@ -47,11 +47,11 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_1531160_Self_8 {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -74,21 +74,21 @@ struct Unk_1531160_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_1531160_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_1531160_Self_5e8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -102,8 +102,8 @@ struct Unk_1531160_Self {
     u8 _10[0x50];
     Unk_1531160_Self_60* field_60;
     u8 _68[0x580];
-    Unk_67be60* field_5e8;
-    Unk_67be60* field_5f0;
+    Unk_23a0e68* field_5e8;
+    Unk_23a0e68* field_5f0;
 };
 PKMN_OFFSET_ASSERT(Unk_1531160_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1531160_Self, field_60, 0x60);
@@ -144,12 +144,12 @@ void Unk_1531160(void* a0) {
     Unk_1531160_Local48_0_60* p2;
     Unk_17e9010_Result* r0;
     u64 v0;
-    Unk_67be60* r1;
-    Unk_67be60* p3;
+    Unk_23a0e68* r1;
+    Unk_23a0e68* p3;
     Unk_17e9010_Result* r2;
     u64 v1;
-    Unk_67be60* r3;
-    Unk_67be60* p4;
+    Unk_23a0e68* r3;
+    Unk_23a0e68* p4;
 label0:;
     p0 = self->field_60;
     p1 = self->field_8;
@@ -176,7 +176,7 @@ label4:;
         p1->vf23();
     }
 label6:;
-    new (r1) Unk_67be60(0x40);
+    new (r1) Unk_23a0e68(0x40);
     r1->field_8 = p1;
     r1->field_10 = r1;
     r1->field_18 = 0x80;
@@ -209,7 +209,7 @@ label10:;
             p1->vf23();
         }
     label13:;
-        new (r3) Unk_67be60(0x40);
+        new (r3) Unk_23a0e68(0x40);
         r3->field_8 = p1;
         r3->field_10 = r3;
         r3->field_18 = 0x80;

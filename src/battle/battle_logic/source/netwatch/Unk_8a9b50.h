@@ -22,13 +22,13 @@ struct Unk_8a9b50_Info;
 
 struct Unk_7d0b80;
 class Unk_2432540;
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 // What slot 250 fills: an object from the main module (+0x58's per-client
 // references), the object it is compared with and two bytes about it.
 struct Unk_8aa600_Out {
     Unk_2432540* field_0;
-    Unk_67be60* field_8;
+    Unk_23a0e68* field_8;
     u8 field_10;
     u8 field_11;
 };

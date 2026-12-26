@@ -8,7 +8,7 @@ struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_67be10;
 struct Unk_67be10_arg1;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_13131d0_S0 {
     u64 _0[0x1];
     u64 field_8;
@@ -44,7 +44,7 @@ PKMN_OFFSET_ASSERT(Unk_13131d0_Self, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_13131d0_Self, field_198, 0x198);
 PKMN_OFFSET_ASSERT(Unk_13131d0_Self, field_1a0, 0x1a0);
 struct Unk_2432540 {
-    void Unk_136b520(Unk_67be60*);
+    void Unk_136b520(Unk_23a0e68*);
 };
 struct Unk_13149a0_S0 {
     u64 _0[0x1];
@@ -115,7 +115,7 @@ void Unk_13131d0(void* a0, u32 a1, void* a2, u32 a3, u8 a4) {
 void Unk_13149a0(void* a0, u32 a1, void* a2) {
     Unk_13149a0_Self* self = static_cast<Unk_13149a0_Self*>(a0);
     void* p0 = self->field_170;
-    static_cast<Unk_2432540*>(a2)->Unk_136b520(static_cast<Unk_67be60*>(p0));
+    static_cast<Unk_2432540*>(a2)->Unk_136b520(static_cast<Unk_23a0e68*>(p0));
     u32 r0 = Unk_136b580_getField105(static_cast<const Unk_136b580*>(a2));
     u32 r1 = Unk_7c2af0(
         static_cast<u8>(Unk_136b590_getField107(static_cast<const Unk_136b590*>(a2))), false);

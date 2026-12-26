@@ -3,7 +3,7 @@
 // A camp object with no base (vtable 0x7102427f68, 2 slots: its destructors),
 // 0x1a0 bytes (game/pokecamp, 0x7101262d90-0x7101263dac): it shows messages
 // in one of two system message views (Unk_23f6218, contents/common/framework.h;
-// field_10 says which), with the strings it makes (Unk_67be60, a string of
+// field_10 says which), with the strings it makes (Unk_23a0e68, a string of
 // 16-bit characters) and a pane it finds in the view's layout, and runs two
 // callables: one when the view is done, one queued to follow it. Its small
 // getters and setters are leaves (src/unsorted/leaf/Unk_1262fa0.cpp). Its
@@ -20,14 +20,14 @@
 // A string of 16-bit characters with a fixed capacity, 0x80 bytes (as
 // src/battle/battle_engine/Unk_7cca80.cpp has it): 0x710067b990 makes an
 // empty one of a capacity, 0x710067b7e0 a copy of a string.
-struct Unk_67be60 : public Unk_239a418 {
+struct Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 capacity);
-    explicit Unk_67be60(const u16* text);
+    explicit Unk_23a0e68(u32 capacity);
+    explicit Unk_23a0e68(const u16* text);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // What field_30 holds: what the messages are set on (+0x60).
 class Unk_2427f68_30 : public Unk_239a418 {
@@ -196,7 +196,7 @@ struct Unk_eb8ea0;
 u32 Unk_eb8ea0_get(const Unk_eb8ea0* self);
 Unk_12633f0_Part* Unk_14aad40(const Unk_14aaec0_Parts* self, const u64& key);
 void Unk_14a9440(void* self, bool arg1, bool arg2);
-void Unk_14a95b0(void* self, Unk_67be60* text);
+void Unk_14a95b0(void* self, Unk_23a0e68* text);
 void Unk_14e3680(void* pane, u32 index, const Unk_14e3680_Value& value, bool arg);
 void Unk_14e38b0(void* pane);
 struct Unk_14e4110;
@@ -246,7 +246,7 @@ public:
     }
 
     // Sets a text of field_30's target to the name `key`.
-    void SetText(u64* key, const Unk_239a418_Ref<Unk_67be60>& text) {
+    void SetText(u64* key, const Unk_239a418_Ref<Unk_23a0e68>& text) {
         Unk_239a418_Ref<Unk_239a418> target = field_30.m_ptr->field_60;
         Unk_67d450(target.Get(), key, text.m_ptr);
     }
@@ -273,8 +273,8 @@ public:
     Unk_23f6218* field_20;
     Unk_239a418* field_28;
     Unk_239a418_Ref<Unk_2427f68_30> field_30;
-    Unk_239a418_Ref<Unk_67be60> field_38;
-    std::array<Unk_239a418_Ref<Unk_67be60>, 8> field_40;
+    Unk_239a418_Ref<Unk_23a0e68> field_38;
+    std::array<Unk_239a418_Ref<Unk_23a0e68>, 8> field_40;
     u64 field_80;
     u32 field_88;
     bool field_8c;
@@ -303,9 +303,9 @@ Unk_2427f68::Unk_2427f68(Unk_239a418_Allocator* allocator)
       field_88(-1),
       field_8c(true),
       field_190(0) {
-    field_38 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x400));
+    field_38 = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x400));
     for (auto& text : field_40)
-        text = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(allocator, 0x80));
+        text = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(allocator, 0x80));
 }
 
 // 0x7101262fb0
@@ -337,7 +337,7 @@ void Unk_2427f68::Unk_12630d0(const u64& hash) {
 void Unk_2427f68::Unk_1263160(const u16* text) {
     if (field_10 != 1)
         return;
-    Unk_239a418_Ref<Unk_67be60> object(Unk_New().Create<Unk_67be60>(field_8, text));
+    Unk_239a418_Ref<Unk_23a0e68> object(Unk_New().Create<Unk_23a0e68>(field_8, text));
     Unk_23f6218* view = field_20;
     Unk_239a418* part = view->field_5d0.m_ptr;
     if (object.m_ptr != nullptr) {
@@ -362,7 +362,7 @@ Unk_239a418* Unk_2427f68::Unk_1263300() {
 
 // 0x7101263340
 void Unk_2427f68::Unk_1263340(const u64& hash) {
-    const Unk_239a418_Ref<Unk_67be60>& text = field_40[field_80];
+    const Unk_239a418_Ref<Unk_23a0e68>& text = field_40[field_80];
     u64 key = hash;
     if (field_30.m_ptr != nullptr) {
         SetText(&key, text);

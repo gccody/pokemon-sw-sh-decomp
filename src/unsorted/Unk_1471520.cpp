@@ -64,7 +64,7 @@ struct Unk_1471520_Self {
     Unk_239a418_Ref<Unk_24450e8> field_5f8;
     Unk_14aad40_Result* field_600;
     Unk_239a418_Ref<Unk_239a418> field_608;
-    Unk_239a418_Ref<Unk_67be60> field_610;
+    Unk_239a418_Ref<Unk_23a0e68> field_610;
 };
 PKMN_OFFSET_ASSERT(Unk_1471520_Self, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_1471520_Self, field_5e0, 0x5e0);
@@ -77,7 +77,7 @@ void Unk_1471520(void* a0) {
         reinterpret_cast<const Unk_e83e60_Owner*>(Unk_e7eb10(self->field_60->field_b0, 0).m_ptr)
             ->field_60);
     self->field_610 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x40));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x40));
     self->field_600 = self->Unk_Find(0x275bed8a2c58ed9e);
     {
         Unk_24450e8* node = Unk_24450e8_Append(a0, 0x20b801c09d841dc);

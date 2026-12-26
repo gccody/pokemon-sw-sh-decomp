@@ -25,7 +25,7 @@ u8 Unk_7c2280();
 // 0x710067c120, 0x710067be60 and 0x710067bde0 (src/unsorted/leaf/Unk_67bdb0.cpp):
 // copy a string of u16 units.
 u32 Unk_67c120(u64, u64, u32);
-u32 Unk_67be60_call(Unk_67be60* self, const u16* value);
+u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
 u32 Unk_67bde0_call(Unk_67bde0* self, u64 value, u32 size);
 
 // A xoroshiro128+ generator.
@@ -130,7 +130,7 @@ u32 Unk_2432540::Unk_136b500(Unk_67bde0* source) {
 }
 
 // 0x710136b520
-u32 Unk_2432540::Unk_136b520(Unk_67be60* target) {
+u32 Unk_2432540::Unk_136b520(Unk_23a0e68* target) {
     return Unk_67be60_call(target, reinterpret_cast<const u16*>(field_60.field_b0));
 }
 

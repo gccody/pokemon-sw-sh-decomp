@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_5cfaf0_Name;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_7ee6b0;
 struct Unk_239a660 {
     u32 Unk_5e7b30(const Unk_5cfaf0_Name&) const;
@@ -368,7 +368,7 @@ PKMN_OFFSET_ASSERT(Unk_8cd3d0_Result, field_8, 0x8);
 void Unk_140b6b0(void*, void*, u32);
 void Unk_140b690(u64, void*, u32);
 Unk_8cd3d0_Result* Unk_8cd3d0(u32);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_8cbd80(void*, u32, void*);
 extern u8 Unk_1f1e920 __attribute__((visibility("hidden")));
@@ -389,7 +389,8 @@ void Unk_a5e930(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
         v0 = static_cast<u32>(-1);
     }
     if (static_cast<bool>(a1->vf331())) {
-        Unk_67be60_call(static_cast<Unk_67be60*>(a1->field_628), reinterpret_cast<const u16*>(&Unk_1f1e920));
+        Unk_67be60_call(static_cast<Unk_23a0e68*>(a1->field_628),
+                        reinterpret_cast<const u16*>(&Unk_1f1e920));
         a1->field_5c8->Unk_98a570(reinterpret_cast<u64>(a1->field_628), false);
         return;
     }

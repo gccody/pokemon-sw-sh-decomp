@@ -87,8 +87,12 @@ struct EventType;
 
 // 0xc bytes, 4-aligned: gflib3 keeps one at +0x4 with a pointer at +0x10
 // (0x710065f110) and one at +0xa4 with a pointer at +0xb0 (0x710065f1c0).
+// Members, not an array: the thunks 0x71014c72e0/0x71014c7520 address the object
+// that holds one through them (src/unsorted/unk_14b14a0/Unk_14c7160.cpp).
 struct LightEventType {
-    uint32_t field_0[3];
+    uint32_t field_0;
+    uint32_t field_4;
+    uint32_t field_8;
 };
 static_assert(sizeof(LightEventType) == 0xc, "LightEventType");
 

@@ -262,12 +262,12 @@ void Unk_e765a0(void* a0, void* a1) {
 // The number queries below read a string through 0x7100e7b290 and parse it.
 struct Unk_67bdb0;
 struct Unk_67bdc0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 struct Unk_e787b0_Allocator {
     virtual void vf0();
     virtual void vf1();
-    virtual Unk_67be60* vf2(u64, u64);
+    virtual Unk_23a0e68* vf2(u64, u64);
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -298,17 +298,17 @@ struct Unk_e787b0_Count {
     virtual void vf3();
 };
 
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0;
     Unk_e787b0_Allocator* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 
 struct Unk_e787b0_Object {
     u8 _0[0x48];
@@ -387,14 +387,14 @@ u64 Unk_e787b0(void* a0, void* a1) {
         p0 = self;
     }
     Unk_e787b0_Allocator* p1 = p0->field_10;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p1);
         r0 = p1->vf2(0x80, 8);
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_67be60(0x80);
+        new (r0) Unk_23a0e68(0x80);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -408,14 +408,14 @@ u64 Unk_e787b0(void* a0, void* a1) {
         Unk_239a418_Ref<Unk_e787b0_Object> p2(
             reinterpret_cast<const Unk_239a418_Ref<Unk_e787b0_Object>&>(p0->field_8->field_60));
         Unk_e787b0_Allocator* p3 = p0->field_10;
-        Unk_67be60* r1;
+        Unk_23a0e68* r1;
         {
             Unk_2771620_Scope s1(p0->field_10);
             r1 = p3->vf2(0x80, 8);
             if (r1 == nullptr) {
                 p3->vf23();
             }
-            new (r1) Unk_67be60(0x40);
+            new (r1) Unk_23a0e68(0x40);
             r1->field_8 = p3;
             r1->field_10 = r1;
             r1->field_18 = 0x80;
@@ -499,14 +499,14 @@ u64 Unk_e78da0(void* a0, u32 a1, void* a2) {
         p0 = self;
     }
     Unk_e787b0_Allocator* p1 = p0->field_10;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p1);
         r0 = p1->vf2(0x80, 8);
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_67be60(0x80);
+        new (r0) Unk_23a0e68(0x80);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -520,14 +520,14 @@ u64 Unk_e78da0(void* a0, u32 a1, void* a2) {
         Unk_239a418_Ref<Unk_e787b0_Object> p2(
             reinterpret_cast<const Unk_239a418_Ref<Unk_e787b0_Object>&>(p0->field_8->field_60));
         Unk_e787b0_Allocator* p3 = p0->field_10;
-        Unk_67be60* r1;
+        Unk_23a0e68* r1;
         {
             Unk_2771620_Scope s1(p3);
             r1 = p3->vf2(0x80, 8);
             if (r1 == nullptr) {
                 p3->vf23();
             }
-            new (r1) Unk_67be60(0x40);
+            new (r1) Unk_23a0e68(0x40);
             r1->field_8 = p3;
             r1->field_10 = r1;
             r1->field_18 = 0x80;
@@ -611,14 +611,14 @@ u64 Unk_e79cd0(void* a0, void* a1) {
         p0 = self;
     }
     Unk_e787b0_Allocator* p1 = p0->field_10;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p1);
         r0 = p1->vf2(0x80, 8);
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_67be60(0x40);
+        new (r0) Unk_23a0e68(0x40);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -628,14 +628,14 @@ u64 Unk_e79cd0(void* a0, void* a1) {
         reinterpret_cast<Unk_e787b0_Count*>(&r0->field_48)->vf2();
     }
     Unk_e787b0_Allocator* p2 = p0->field_10;
-    Unk_67be60* r1;
+    Unk_23a0e68* r1;
     {
         Unk_2771620_Scope s1(p2);
         r1 = p2->vf2(0x80, 8);
         if (r1 == nullptr) {
             p2->vf23();
         }
-        new (r1) Unk_67be60(0x40);
+        new (r1) Unk_23a0e68(0x40);
         r1->field_8 = p2;
         r1->field_10 = r1;
         r1->field_18 = 0x80;
@@ -703,14 +703,14 @@ u64 Unk_e7a6e0(void* a0, void* a1) {
         p0 = self;
     }
     Unk_e787b0_Allocator* p1 = p0->field_10;
-    Unk_67be60* r0;
+    Unk_23a0e68* r0;
     {
         Unk_2771620_Scope s0(p1);
         r0 = p1->vf2(0x80, 8);
         if (r0 == nullptr) {
             p1->vf23();
         }
-        new (r0) Unk_67be60(0x40);
+        new (r0) Unk_23a0e68(0x40);
         r0->field_8 = p1;
         r0->field_10 = r0;
         r0->field_18 = 0x80;
@@ -724,14 +724,14 @@ u64 Unk_e7a6e0(void* a0, void* a1) {
         Unk_239a418_Ref<Unk_e787b0_Object> p2(
             reinterpret_cast<const Unk_239a418_Ref<Unk_e787b0_Object>&>(p0->field_8->field_60));
         Unk_e787b0_Allocator* p3 = p0->field_10;
-        Unk_67be60* r1;
+        Unk_23a0e68* r1;
         {
             Unk_2771620_Scope s1(p3);
             r1 = p3->vf2(0x80, 8);
             if (r1 == nullptr) {
                 p3->vf23();
             }
-            new (r1) Unk_67be60(0x40);
+            new (r1) Unk_23a0e68(0x40);
             r1->field_8 = p3;
             r1->field_10 = r1;
             r1->field_18 = 0x80;

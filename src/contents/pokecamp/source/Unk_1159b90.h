@@ -34,7 +34,7 @@ public:
     // The lock of its second group of callables (Unk_2399590_Lock): what the
     // destructor thunks of the classes on it address from the adjusted
     // `this`.
-    u32 field_268;
+    u8 field_268[4];
     nn::os::LightEventType field_26c;
     nn::os::ThreadType* field_278;
     u8 _280[0x8];

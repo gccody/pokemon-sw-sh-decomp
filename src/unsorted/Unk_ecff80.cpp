@@ -27,10 +27,9 @@ Unk_ecff80_Name Unk_ecff80() {
 // The Pokémon whose numbers are read (src/unsorted/leaf/Unk_7626f0.cpp: the
 // getters' views of it).
 struct Unk_762930;
-struct Unk_762940;
 
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 
 // Where the numbers come from: two Pokémon and a byte.
 struct Unk_ecffc0_Source {
@@ -56,10 +55,10 @@ PKMN_SIZE_ASSERT(Unk_ecffc0_Numbers, 0x28);
 // 0x7100ecffc0
 void Unk_ecffc0(Unk_ecffc0_Numbers* numbers, const Unk_ecffc0_Source* source) {
     numbers->field_0 = Unk_762930_call(source->field_0);
-    numbers->field_8 = Unk_762940_call(reinterpret_cast<const Unk_762940*>(source->field_0));
+    numbers->field_8 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(source->field_0));
     numbers->field_10 = source->field_18;
     numbers->field_18 = Unk_762930_call(source->field_8);
-    numbers->field_20 = Unk_762940_call(reinterpret_cast<const Unk_762940*>(source->field_8));
+    numbers->field_20 = Unk_762940_call(reinterpret_cast<const Unk_762930*>(source->field_8));
 }
 
 // The yy_trade classes' object, as slot 1 reads it.

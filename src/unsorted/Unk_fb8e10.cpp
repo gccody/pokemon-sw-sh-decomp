@@ -17,16 +17,15 @@ PKMN_OFFSET_ASSERT(Unk_27e1e60, field_b8, 0xb8);
 template <class T>
 Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
 
-struct Unk_67be60;
+struct Unk_23a0e68;
 class Unk_2432540 : public Unk_239a418 {
 public:
-    void Unk_136b520(Unk_67be60* name);
+    void Unk_136b520(Unk_23a0e68* name);
 };
 struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b770;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7670a0;
 struct Unk_768ef0;
 u8 Unk_136b580_getField105(const Unk_136b580* self);
@@ -34,7 +33,7 @@ u8 Unk_136b590_getField107(const Unk_136b590* self);
 u16 Unk_136b770_getField12c(const Unk_136b770* self);
 void Unk_76f7e0(void* a0, void* a1);
 u32 Unk_762930_call(const Unk_762930* self);
-u16 Unk_762940_call(const Unk_762940* self);
+u16 Unk_762940_call(const Unk_762930* self);
 u32 Unk_7670a0_call(const Unk_7670a0* self);
 bool Unk_768dd0(void* self);
 bool Unk_767950(void* self, u32 a1);
@@ -94,7 +93,7 @@ inline Unk_239a418_Ref<T> Unk_fb8e10_Locked(Unk_239a418_Handle* handle) {
 void Unk_fb8e10(void* a0, void* handle) {
     Unk_fb8e10_Self* self = static_cast<Unk_fb8e10_Self*>(a0);
     Unk_239a418_Ref<Unk_2432540> player = Unk_24ba4e0->field_1e8;
-    player.m_ptr->Unk_136b520(reinterpret_cast<Unk_67be60*>(self->field_160.m_ptr));
+    player.m_ptr->Unk_136b520(reinterpret_cast<Unk_23a0e68*>(self->field_160.m_ptr));
     self->field_188 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player.m_ptr));
     self->field_189 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.m_ptr));
     self->field_168 = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(player.m_ptr));
@@ -102,7 +101,7 @@ void Unk_fb8e10(void* a0, void* handle) {
         Unk_fb8e10_Locked<Unk_27e1e60>(*static_cast<Unk_239a418_Handle**>(handle)).m_ptr;
     Unk_76f7e0(self->field_220, member->field_b8);
     self->field_16c.field_0 = Unk_762930_call(static_cast<const Unk_762930*>(self->field_220));
-    self->field_16c.field_4 = Unk_762940_call(static_cast<const Unk_762940*>(self->field_220));
+    self->field_16c.field_4 = Unk_762940_call(static_cast<const Unk_762930*>(self->field_220));
     self->field_16c.field_8 = Unk_7670a0_call(static_cast<const Unk_7670a0*>(self->field_220));
     self->field_16c.field_c = Unk_768dd0(self->field_220);
     self->field_16c.field_d = Unk_767950(self->field_220, 2);

@@ -11,13 +11,13 @@
 #include "unsorted/Unk_23f4660.h"
 
 // 0x80 bytes: its constructor is 0x710067b990.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 arg);
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_14aaec0_Parts;
 struct Unk_1427a90_Part {
@@ -48,8 +48,8 @@ public:
     u8 _100[0x1b0];
     Unk_239a418_Ref2<Unk_1427a90_Parts> field_2b0;
     u8 _2b8[0x5d0 - 0x2b8];
-    Unk_239a418_Ref<Unk_67be60> field_5d0;
-    Unk_239a418_Ref<Unk_67be60> field_5d8;
+    Unk_239a418_Ref<Unk_23a0e68> field_5d0;
+    Unk_239a418_Ref<Unk_23a0e68> field_5d8;
     Unk_1427a90_Part* field_5e0[75];
 };
 PKMN_OFFSET_ASSERT(Unk_1427a90_View, field_2b0, 0x2b0);
@@ -59,9 +59,9 @@ PKMN_OFFSET_ASSERT(Unk_1427a90_View, field_5d0, 0x5d0);
 void Unk_1427a90(void* a0) {
     Unk_1427a90_View* self = static_cast<Unk_1427a90_View*>(a0);
     self->field_5d0 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x100));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x100));
     self->field_5d8 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x100));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x100));
     Unk_23d3240_Parts root{};
     for (u32 i = 0; i < 75; ++i)
         self->Unk_Set(i, Unk_23d3240_Sub(root, Unk_23d3240_Numbered("T_%02d", i)).Pane());

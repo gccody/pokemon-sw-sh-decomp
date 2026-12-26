@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_eb8ea0;
 template <typename>
@@ -167,7 +166,7 @@ Unk_239a418_Ref<void> Unk_7a79d0(u64, u32);
 void Unk_14d5750(void*);
 u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_12fec50(u32, u32, u32, bool);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 
 // 0x71007af770
 void Unk_7af770(void* a0) {
@@ -260,6 +259,6 @@ void Unk_7b6fd0(void* a0) {
     Unk_7b6fd0_S1* p4 = p2->field_98;
     void* r0 = p4->field_10->vf10(p4->field_1c);
     u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(r0));
-    self->field_94 = Unk_12fec50(r1, Unk_762940_call(static_cast<const Unk_762940*>(r0)), 0, 0);
+    self->field_94 = Unk_12fec50(r1, Unk_762940_call(static_cast<const Unk_762930*>(r0)), 0, 0);
     self->field_78 = 5;
 }

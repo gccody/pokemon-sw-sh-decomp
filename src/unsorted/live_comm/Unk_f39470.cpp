@@ -28,13 +28,13 @@ struct Unk_f39470_Cell {
 };
 
 // A buffer for a text.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 length);
+    explicit Unk_23a0e68(u32 length);
 
     u8 _60[0x80 - 0x60];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // A part, which is shown or not.
 struct Unk_14aad40_Result {
@@ -61,7 +61,7 @@ struct Unk_f39470_Self {
     u8 field_100[0x2b0 - 0x100];
     Unk_239a418_Ref<Unk_f38cc0_Parts> field_2b0;
     u8 _2b8[0x5d0 - 0x2b8];
-    Unk_239a418_Ref<Unk_67be60> field_5d0;
+    Unk_239a418_Ref<Unk_23a0e68> field_5d0;
     Unk_14aad40_Result* field_5d8;
     Unk_f39470_List* field_5e0;
     Unk_e83e60_Object* field_5e8;
@@ -96,18 +96,13 @@ void Unk_14e1a00(void* element, bool shown);
 void Unk_14e1a30(u64 element, bool on);
 void Unk_14e1b40(Unk_14e1b40_Self* element);
 void Unk_14e6550(u64 list, void* cell, bool now, bool);
-void Unk_f1d9b0(void* image, void* file, u32, void* then);
+void Unk_f1d9b0(void* image, Unk_11069b0_String file, u32, Unk_add740_Callable then);
 void Unk_f39470(void* a0, s32 kind);
 
 UNK_LOCAL void Unk_f39a20(void* captured, const Unk_f39470_Cell* cell);
 UNK_LOCAL void Unk_f39b60_update();
 UNK_LOCAL void Unk_f39b70_set(const Unk_f39b70*, Unk_f39b70_arg1*);
 UNK_LOCAL void Unk_f39b80_set(const Unk_f39b80*, Unk_f39b80_arg1*);
-
-// Shows a picture's file, then calls `then`.
-inline void Unk_f39470_Load(void* image, Unk_11069b0_String file, Unk_add740_Callable then) {
-    Unk_f1d9b0(image, &file, 0, &then);
-}
 
 void Unk_14ba7b0(void* picture, u64 allocator, u64 pane, u32);
 Unk_e83e60_Object* Unk_e83d70(Unk_23f4760* view, const char* name);
@@ -132,7 +127,7 @@ inline void Unk_f39470_SetText(Unk_f39470_Self* self,
 void Unk_f385f0(void* a0) {
     Unk_f39470_Self* self = static_cast<Unk_f39470_Self*>(a0);
     self->field_5d0 =
-        Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0x400));
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x400));
     Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(self->field_100);
     self->field_5d8 = self->Find(0x598d0e60e0a45d28);
     self->Find(0x80a8e808288e407)->field_58_0 = false;
@@ -198,8 +193,8 @@ void Unk_f39470(void* a0, s32 kind) {
     for (u64 i = 0; Unk_1106280(table) > i; i++) {
         if (table.Unk_1106320(i).Unk_11063e0("stampId").Unk_11065b0(0) == Unk_23fd320[kind]) {
             const Unk_1106320_Node row = table.Unk_1106320(static_cast<u32>(i));
-            Unk_f39470_Load(self->field_630, row.Unk_11063e0("fieldImageName").Unk_11069b0(""),
-                            Unk_add740_Callable());
+            Unk_f1d9b0(self->field_630, row.Unk_11063e0("fieldImageName").Unk_11069b0(""), 0,
+                       Unk_add740_Callable());
             break;
         }
     }

@@ -7,7 +7,6 @@
 #include "gflib3/Unk_Random128.h"
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_763dc0;
 void* Unk_12d2130(void* self);
 bool Unk_767950(void* pokemon, u32 kind);
@@ -18,7 +17,7 @@ u32 Unk_12fefd0(u32 species, u32 form, u32 arg2, u32 arg3);
 bool Unk_763d50(void* pokemon);
 bool Unk_763dc0_call(const Unk_763dc0* pokemon);
 u32 Unk_762930_call(const Unk_762930* pokemon);
-u32 Unk_762940_call(const Unk_762940* pokemon);
+u32 Unk_762940_call(const Unk_762930* pokemon);
 
 struct Unk_12ef650_View {
     u8 _0[0x1f4];
@@ -62,7 +61,7 @@ void Unk_12ef650(void* a0) {
         Unk_12feda0();
         u32 kind = Unk_12ef650_CryKind(pokemon);
         Unk_12fefd0(Unk_762930_call(static_cast<const Unk_762930*>(pokemon)),
-                    static_cast<u16>(Unk_762940_call(static_cast<const Unk_762940*>(pokemon))), 0,
+                    static_cast<u16>(Unk_762940_call(static_cast<const Unk_762930*>(pokemon))), 0,
                     kind);
     }
 }

@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_767720;
 struct Unk_7847d0;
 struct Unk_7c56e0;
@@ -14,7 +13,7 @@ struct Unk_7fc430_Party;
 struct Unk_7ee6b0;
 u32 Unk_767720_call(const Unk_767720*);
 u16 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
 void Unk_7ed7d0_set(Unk_7ed7d0*, const Unk_7ed7d0_arg1*);
 void Unk_7edcf0(void*, void*);
@@ -193,7 +192,7 @@ void Unk_7ed090(void* a0,
     l0.field_0 = p;
     l0.field_30 = a2;
     u16 kind = Unk_762930_call(reinterpret_cast<const Unk_762930*>(p));
-    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762940*>(p));
+    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762930*>(p));
     bool b = false;
     if (Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_0), 0x800)
             ? (kind == 0x37a && form == 1)

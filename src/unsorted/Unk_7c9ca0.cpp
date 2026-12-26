@@ -111,10 +111,9 @@ PKMN_OFFSET_ASSERT(Unk_7c9ca0_Local48_0, field_48, 0x48);
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u16 Unk_762d70_call(const Unk_762d70*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_7cd140(Unk_239a418_Ref<Unk_7c9ca0_Local48_0> a0);
@@ -151,7 +150,7 @@ void Unk_7c9ca0(u64 a0, u8 a1, void* a2) {
 // 0x71007cd140
 void Unk_7cd140(Unk_239a418_Ref<Unk_7c9ca0_Local48_0> a0) {
     u32 kind = Unk_762930_call(reinterpret_cast<const Unk_762930*>(a0.m_ptr));
-    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762940*>(a0.m_ptr));
+    u16 form = Unk_762940_call(reinterpret_cast<const Unk_762930*>(a0.m_ptr));
     u16 item = Unk_762d70_call(reinterpret_cast<const Unk_762d70*>(a0.m_ptr));
     switch (kind) {
         case 0x2cc:

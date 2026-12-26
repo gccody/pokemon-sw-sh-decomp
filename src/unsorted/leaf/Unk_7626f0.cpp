@@ -29,16 +29,10 @@ void Unk_762930_call(const Unk_762930* self) {
     Unk_771ff0(self->field_98);
 }
 
-struct Unk_762940 {
-    u8 _0[0x98];
-    void* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_762940, field_98, 0x98);
-
 void Unk_774690(void*);
 
 // 0x7100762940
-void Unk_762940_call(const Unk_762940* self) {
+void Unk_762940_call(const Unk_762930* self) {
     Unk_774690(self->field_98);
 }
 

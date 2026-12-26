@@ -178,7 +178,7 @@ PKMN_OFFSET_ASSERT(Unk_de3660_Self_58, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_de3660_Self_58, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_de3660_Self_58, field_b0, 0xb0);
 struct Unk_242f498;
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_de3660_Self {
     u64 _0[0x1];
     Unk_de3660_Self_8* field_8;
@@ -186,7 +186,7 @@ struct Unk_de3660_Self {
     Unk_de3660_Self_58* field_58;
     Unk_Deleter<Unk_de3660_Self_8*> field_60;
     Unk_242f498* field_78;
-    Unk_67be60* field_80;
+    Unk_23a0e68* field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_de3660_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_de3660_Self, field_58, 0x58);
@@ -216,21 +216,21 @@ struct Unk_242f498 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_242f498, field_48, 0x48);
-struct Unk_67be60 {
-    Unk_67be60(u32);
+struct Unk_23a0e68 {
+    Unk_23a0e68(u32);
     u64 _0[0x1];
     Unk_de3660_Self_8* field_8;
-    Unk_67be60* field_10;
+    Unk_23a0e68* field_10;
     u64 field_18;
     u64 field_20;
     u8 _28[0x20];
     u64 field_48;
 };
-PKMN_OFFSET_ASSERT(Unk_67be60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_67be60, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_48, 0x48);
 struct Unk_de3660_Self_80_48 {
     virtual void vf0();
     virtual void vf1();
@@ -354,14 +354,14 @@ void Unk_de3660(Unk_de3660_Self* a0) {
                                  reinterpret_cast<Unk_239a418_Allocator*>(p13))));
     Unk_1307dd0_call(a0->field_78, Unk_AddressOf(Unk_5cfaf0_Name("common/tower_msg.dat")), true);
     Unk_de3660_Self_8* p15 = a0->field_8;
-    Unk_67be60* r3;
+    Unk_23a0e68* r3;
     {
         Unk_2771620_Scope s1(p15);
-        r3 = static_cast<Unk_67be60*>(p15->vf2(0x80, 8));
+        r3 = static_cast<Unk_23a0e68*>(p15->vf2(0x80, 8));
         if (r3 == nullptr) {
             p15->vf23();
         }
-        new (r3) Unk_67be60(0x80);
+        new (r3) Unk_23a0e68(0x80);
         r3->field_8 = p15;
         r3->field_10 = r3;
         r3->field_18 = 0x80;
@@ -370,7 +370,7 @@ void Unk_de3660(Unk_de3660_Self* a0) {
     if (r3 != nullptr) {
         reinterpret_cast<Unk_de3660_Self_80_48*>(&r3->field_48)->vf2();
     }
-    Unk_67be60* p16 = a0->field_80;
+    Unk_23a0e68* p16 = a0->field_80;
     if (p16 != nullptr) {
         reinterpret_cast<Unk_de3660_Self_80_48*>(&p16->field_48)->vf3();
         a0->field_80 = nullptr;

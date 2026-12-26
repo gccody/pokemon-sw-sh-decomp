@@ -33,12 +33,12 @@ PKMN_OFFSET_ASSERT(Unk_abc650, field_8, 0x8);
 Unk_abc650* Unk_ac4880(void* ref);
 
 // What the battle's clients make (0x80 bytes): its constructor is 0x710067b990.
-struct Unk_67be60 : public Unk_239a418 {
-    explicit Unk_67be60(u32 arg);
+struct Unk_23a0e68 : public Unk_239a418 {
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // Getters of the Unk_2432540.
 struct Unk_136b580;
@@ -61,7 +61,7 @@ static inline Unk_239a418_Allocator* Unk_b17fd0_AllocatorOf(Unk_23f43c8* state) 
 }
 
 // 0x7100af88a0
-Unk_239a418_Ref<Unk_67be60> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
+Unk_239a418_Ref<Unk_23a0e68> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
     Unk_23f43c8* state = static_cast<Unk_23f43c8*>(self);
     if (Unk_23cd4a8* app = Unk_b2a070_App(state)) {
         if (app->Unk_afb660().Get() != nullptr) {
@@ -71,7 +71,8 @@ Unk_239a418_Ref<Unk_67be60> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
                 Unk_239a418_Allocator* allocator = Unk_b17fd0_AllocatorOf(state);
                 Unk_2432540* object = target.Get();
                 if (object != nullptr && allocator != nullptr) {
-                    Unk_239a418_Ref<Unk_67be60> made(Unk_New().Create<Unk_67be60>(allocator, 0xd));
+                    Unk_239a418_Ref<Unk_23a0e68> made(
+                        Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
                     *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
@@ -80,11 +81,11 @@ Unk_239a418_Ref<Unk_67be60> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
             }
         }
     }
-    return Unk_239a418_Ref<Unk_67be60>();
+    return Unk_239a418_Ref<Unk_23a0e68>();
 }
 
 // 0x7100afe380: the same, for another state.
-Unk_239a418_Ref<Unk_67be60> Unk_afe380(void* self, u8* arg1, u8* arg2) {
+Unk_239a418_Ref<Unk_23a0e68> Unk_afe380(void* self, u8* arg1, u8* arg2) {
     Unk_23f43c8* state = static_cast<Unk_23f43c8*>(self);
     if (Unk_23cd4a8* app = Unk_b2a070_App(state)) {
         if (app->Unk_afb660().Get() != nullptr) {
@@ -94,7 +95,8 @@ Unk_239a418_Ref<Unk_67be60> Unk_afe380(void* self, u8* arg1, u8* arg2) {
                 Unk_239a418_Allocator* allocator = Unk_b17fd0_AllocatorOf(state);
                 Unk_2432540* object = target.Get();
                 if (object != nullptr && allocator != nullptr) {
-                    Unk_239a418_Ref<Unk_67be60> made(Unk_New().Create<Unk_67be60>(allocator, 0xd));
+                    Unk_239a418_Ref<Unk_23a0e68> made(
+                        Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
                     *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
@@ -103,13 +105,13 @@ Unk_239a418_Ref<Unk_67be60> Unk_afe380(void* self, u8* arg1, u8* arg2) {
             }
         }
     }
-    return Unk_239a418_Ref<Unk_67be60>();
+    return Unk_239a418_Ref<Unk_23a0e68>();
 }
 
 class Unk_23ce028;
 
 // 0x7100b17fd0: the same, for another state.
-Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
+Unk_239a418_Ref<Unk_23a0e68> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
     Unk_23f43c8* state = reinterpret_cast<Unk_23f43c8*>(self);
     if (Unk_23cd4a8* app = Unk_b2a070_App(state)) {
         if (app->Unk_afb660().Get() != nullptr) {
@@ -119,7 +121,8 @@ Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
                 Unk_239a418_Allocator* allocator = Unk_b17fd0_AllocatorOf(state);
                 Unk_2432540* object = target.Get();
                 if (object != nullptr && allocator != nullptr) {
-                    Unk_239a418_Ref<Unk_67be60> made(Unk_New().Create<Unk_67be60>(allocator, 0xd));
+                    Unk_239a418_Ref<Unk_23a0e68> made(
+                        Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
                     *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
@@ -128,5 +131,5 @@ Unk_239a418_Ref<Unk_67be60> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
             }
         }
     }
-    return Unk_239a418_Ref<Unk_67be60>();
+    return Unk_239a418_Ref<Unk_23a0e68>();
 }

@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_239a418;
-struct Unk_762940;
+struct Unk_762930;
 struct Unk_7658a0;
 struct Unk_767160;
 struct Unk_7ee6b0;
@@ -95,7 +95,7 @@ f32 Unk_7f36e0_getField20(const Unk_7f36e0*);
 u32 Unk_7658a0_call(const Unk_7658a0*);
 void Unk_7ee6d0(void*, bool, bool, bool);
 u16 Unk_767160_call(const Unk_767160*);
-u8 Unk_762940_call(const Unk_762940*);
+u8 Unk_762940_call(const Unk_762930*);
 u32 Unk_7f7b60(u32, u32, u32);
 u32 Unk_7f7b90(u32, u32, u32);
 void Unk_765830(void*, u32);
@@ -135,7 +135,7 @@ void Unk_7ee310(void* a0, bool a1, bool a2, bool a3, bool a4) {
     if (a3) {
         self->field_338 = Unk_767160_call(static_cast<const Unk_767160*>(self->field_60));
     }
-    u8 r0 = Unk_762940_call(static_cast<const Unk_762940*>(self->field_60));
+    u8 r0 = Unk_762940_call(static_cast<const Unk_762930*>(self->field_60));
     self->field_33d = r0;
     if (!a4) {
         return;

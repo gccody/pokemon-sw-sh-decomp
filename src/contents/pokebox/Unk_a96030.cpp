@@ -163,7 +163,7 @@ void Unk_a9bd60(void*, void* cell);
 void Unk_a9c4c0(void*, void* cell);
 void Unk_a9cb40(void*, void* cell);
 void Unk_a9d070(void*, void* cell);
-struct Unk_67be60;
+struct Unk_23a0e68;
 struct Unk_14abe00_Parts;
 void Unk_e837c0(Unk_23f4760* self, const char* name);
 void Unk_e83870(Unk_23f4760* self, const char* name, f32 frame);

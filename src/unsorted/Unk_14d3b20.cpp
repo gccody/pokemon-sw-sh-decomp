@@ -9,13 +9,13 @@
 #include "unsorted/Unk_23f4660.h"
 
 // 0x80 bytes: its constructor is 0x710067b990.
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 arg);
+    explicit Unk_23a0e68(u32 arg);
 
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_14aaec0_Parts;
 struct Unk_14aad40_Result {
@@ -33,8 +33,8 @@ struct Unk_14d3b20_Self {
     u8 _10[0x2b0 - 0x10];
     const Unk_14aaec0_Parts* field_2b0;
     u8 _2b8[0x5e0 - 0x2b8];
-    Unk_239a418_Ref<Unk_67be60> field_5e0;
-    Unk_239a418_Ref<Unk_67be60> field_5e8;
+    Unk_239a418_Ref<Unk_23a0e68> field_5e0;
+    Unk_239a418_Ref<Unk_23a0e68> field_5e8;
     u64 field_5f0;
     Unk_14aad40_Result* field_5f8;
     Unk_14aad40_Result* field_600;
@@ -56,8 +56,9 @@ inline u64 Unk_Hash(const char* str) {
 // 0x71014d3b20
 void Unk_14d3b20(void* a0) {
     Unk_14d3b20_Self* self = static_cast<Unk_14d3b20_Self*>(a0);
-    self->field_5e0 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 0xd));
-    self->field_5e8 = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(self->field_8, 8));
+    self->field_5e0 =
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0xd));
+    self->field_5e8 = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 8));
     self->field_5f0 = Unk_Text(self->field_2b0, 0x6890c50351130d23);
     self->field_5f8 = self->Unk_Find(0x8451ac9b0dff36af);
     self->field_600 = self->Unk_Find(0xb506efffe41194e3);

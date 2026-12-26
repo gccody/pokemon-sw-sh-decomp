@@ -118,9 +118,8 @@ struct Unk_f99cd0_Self {
 PKMN_OFFSET_ASSERT(Unk_f99cd0_Self, field_fc4, 0xfc4);
 
 struct Unk_762930;
-struct Unk_762940;
 u32 Unk_762930_call(const Unk_762930* a0);
-u32 Unk_762940_call(const Unk_762940* a0);
+u32 Unk_762940_call(const Unk_762930* a0);
 u8 Unk_763cc0(void* a0);
 void Unk_76f7e0(void* a0, void* a1);
 void Unk_7f4470(void* a0, u32 a1, u32 a2, u32 a3);
@@ -186,7 +185,7 @@ inline void SetBasics(Unk_f99cd0_Self* self, Unk_24ba6f8_Rules& rules) {
 // The limits a Pokemon has.
 inline void SetLimits(Unk_24ba6f8_Rules& rules, Unk_23a7aa8* const& pokemon) {
     const u32 species = Unk_762930_call(reinterpret_cast<const Unk_762930*>(pokemon));
-    const u32 form = Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon));
+    const u32 form = Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon));
     Unk_7f4470(&rules.field_184, species, form, rules.field_0);
 }
 

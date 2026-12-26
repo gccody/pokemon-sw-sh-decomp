@@ -5,7 +5,6 @@
 
 struct Unk_14aaec0_Parts;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_762fd0;
 struct Unk_239a418_Count {
@@ -185,7 +184,7 @@ void Unk_12b7e10(void*, void*, void*);
 void Unk_e83c60(u64, void*);
 void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 extern Unk_242c820_Data Unk_242c820;
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_768a10(void*, u16);
 u32 Unk_762d70_call(const Unk_762d70*);
 u32 Unk_762930_call(const Unk_762930*);
@@ -259,7 +258,7 @@ bool Unk_12c64b0(void* a0, u32 a1) {
         p1 = p2;
     }
     void* r2 = p0->field_10->field_8->vf10(a1);
-    u32 v0 = Unk_762940_call(static_cast<const Unk_762940*>(r2));
+    u32 v0 = Unk_762940_call(static_cast<const Unk_762930*>(r2));
     u32 r3 = Unk_768a10(r2, static_cast<u16>(Unk_762d70_call(static_cast<const Unk_762d70*>(r2))));
     if (v0 == static_cast<u16>(r3)) {
         return false;

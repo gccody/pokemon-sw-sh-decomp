@@ -9,7 +9,6 @@ struct Unk_11364d0_Self;
 struct Unk_1139f10_Self;
 struct Unk_241b640;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -86,7 +85,7 @@ u32 Unk_762930_call(const Unk_762930*);
 void* Unk_1108730_getField58(const Unk_1108730*);
 void** Unk_1197470(Unk_241b640*);
 void Unk_12fef00(void*, u32, s32, s32);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_1108740(void*);
 extern Unk_1f2da68_Data Unk_1f2da68;
 
@@ -119,7 +118,7 @@ Unk_1193660_Return Unk_1193660(void* a0) {
                 Unk_1108730_getField58(static_cast<const Unk_1108730*>(
                     *Unk_1197470(reinterpret_cast<Unk_241b640*>(self))))));
             Unk_12fef00(r0, r1,
-                        Unk_762940_call(static_cast<const Unk_762940*>(
+                        Unk_762940_call(static_cast<const Unk_762930*>(
                             Unk_1108730_getField58(static_cast<const Unk_1108730*>(
                                 *Unk_1197470(reinterpret_cast<Unk_241b640*>(self)))))),
                         4);

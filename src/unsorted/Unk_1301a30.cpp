@@ -2,9 +2,8 @@
 #include <types.h>
 
 class Unk_762930;
-class Unk_762940;
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 bool Unk_763d50(void*);
 void Unk_763d00(void*, u32);
@@ -23,7 +22,7 @@ static const Unk_1f330c0_Entry Unk_1f330c0[] = {
 // 0x7101301a30
 bool Unk_1301a30(void* a0) {
     u32 kind = Unk_762930_call(static_cast<const Unk_762930*>(a0));
-    u16 form = Unk_762940_call(static_cast<const Unk_762940*>(a0));
+    u16 form = Unk_762940_call(static_cast<const Unk_762930*>(a0));
     bool changed = false;
     for (u32 i = 0; i < 13; ++i) {
         const Unk_1f330c0_Entry& entry = Unk_1f330c0[i];

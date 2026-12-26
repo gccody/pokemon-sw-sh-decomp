@@ -2,7 +2,6 @@
 #include <types.h>
 #include <new>
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7670a0;
 struct Unk_768ef0;
 struct Unk_1074cb0_Self {
@@ -36,7 +35,7 @@ PKMN_OFFSET_ASSERT(Unk_1074cb0_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1074cb0_Self, field_14, 0x14);
 PKMN_OFFSET_ASSERT(Unk_1074cb0_Self, field_18, 0x18);
 u32 Unk_762930_call(const Unk_762930*);
-u16 Unk_762940_call(const Unk_762940*);
+u16 Unk_762940_call(const Unk_762930*);
 u32 Unk_7670a0_call(const Unk_7670a0*);
 bool Unk_768dd0(void*);
 bool Unk_767950(void*, u32);
@@ -54,7 +53,7 @@ inline u32 Unk_1074cb0_Kind(void* object) {
 // 0x7101074cb0
 void Unk_1074cb0(void* a0, void* a1) {
     new (a0) Unk_1074cb0_Self(Unk_762930_call(static_cast<const Unk_762930*>(a1)),
-                              Unk_762940_call(static_cast<const Unk_762940*>(a1)),
+                              Unk_762940_call(static_cast<const Unk_762930*>(a1)),
                               Unk_7670a0_call(static_cast<const Unk_7670a0*>(a1)), Unk_768dd0(a1),
                               Unk_767950(a1, 2), Unk_1074cb0_Kind(a1),
                               Unk_768ef0_call(static_cast<const Unk_768ef0*>(a1)), Unk_763330(a1));

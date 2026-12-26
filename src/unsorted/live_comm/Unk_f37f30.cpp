@@ -11,7 +11,7 @@
 struct Unk_e83430;
 struct Unk_23f4760;
 struct Unk_17919c0;
-struct Unk_67be60;
+struct Unk_23a0e68;
 
 // The app's data (its app's start: src/unsorted/Unk_f1fc50.cpp).
 class Unk_23fbb10 : public Unk_239a418 {
@@ -150,7 +150,7 @@ void Unk_f39100(void* view, Unk_239a418& words);
 u32 Unk_1350ab0(void* boxes, void* allocator, bool all);
 u32 Unk_7847f0_call(void* items, u64);
 
-void Unk_67be60_call(Unk_67be60* text, const u16* characters);
+void Unk_67be60_call(Unk_23a0e68* text, const u16* characters);
 
 inline void Unk_f37f30_Set(Unk_23f4660* view, u32 value) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(view), value);
@@ -219,7 +219,7 @@ void Unk_f39c10(void* a0) {
     Unk_f25c60(self->field_88);
     Unk_23fbb10* data = Unk_f37f30_Data(self);
     Unk_239a418_Ref<Unk_239a418> words = data->field_78;
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(words.m_ptr), reinterpret_cast<const u16*>(u""));
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(words.m_ptr), reinterpret_cast<const u16*>(u""));
     data->field_80 = false;
     Unk_f39100(self->field_90, *words.m_ptr);
     self->field_90->SetReset(false);

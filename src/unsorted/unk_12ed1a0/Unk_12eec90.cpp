@@ -9,12 +9,12 @@
 #include "unsorted/Unk_23f43c8.h"
 
 // A text of up to `length` characters (0x710067b990).
-class Unk_67be60 : public Unk_239a418 {
+class Unk_23a0e68 : public Unk_239a418 {
 public:
-    explicit Unk_67be60(u32 length);
+    explicit Unk_23a0e68(u32 length);
     u8 _60[0x20];
 };
-PKMN_SIZE_ASSERT(Unk_67be60, 0x80);
+PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // What 0x7100eb8990 shows (as src/unsorted/Unk_eb7a20.cpp has it), as it is
 // by default. The messages are plain pointers here: the class's destructor
@@ -41,7 +41,7 @@ public:
     u32 field_70 = 0;
     Unk_12eec90_Params field_80;
     u8 _e0[0x10];
-    Unk_239a418_Ref<Unk_67be60> field_f0[3];
+    Unk_239a418_Ref<Unk_23a0e68> field_f0[3];
     u8 field_108 = 0;
     u8 field_109 = 1;
 };
@@ -53,5 +53,5 @@ PKMN_OFFSET_ASSERT(Unk_242ea28, field_108, 0x108);
 // 0x71012eec90
 Unk_242ea28::Unk_242ea28(u64 a1) : Unk_23f4318(reinterpret_cast<void*>(a1)) {
     for (auto& text : field_f0)
-        text = Unk_239a418_Ref<Unk_67be60>(Unk_New().Create<Unk_67be60>(field_8, 0x20u));
+        text = Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(field_8, 0x20u));
 }

@@ -4,7 +4,7 @@ struct Unk_106fd00;
 struct Unk_106fd30;
 struct Unk_106fd40;
 struct Unk_1078400;
-struct Unk_67be60;
+struct Unk_23a0e68;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -95,7 +95,7 @@ struct Unk_fb8fe0_Self_160 {
 };
 PKMN_OFFSET_ASSERT(Unk_fb8fe0_Self_160, field_48, 0x48);
 Unk_1078400_Result* Unk_1078400_getField190Ptr(Unk_1078400*);
-void Unk_67be60_call(Unk_67be60*, const u16*);
+void Unk_67be60_call(Unk_23a0e68*, const u16*);
 u64 Unk_106fcf0(void*);
 u32 Unk_106fd00_getField1c(const Unk_106fd00*);
 u8 Unk_106fd30_getField24(const Unk_106fd30*);
@@ -116,7 +116,7 @@ void Unk_fb8fe0(void* a0, void* a1) {
     }
     auto* data = r0->field_4;
     Unk_fb8fe0_Self_160* p0 = self->field_160;
-    Unk_67be60_call(reinterpret_cast<Unk_67be60*>(p0),
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(p0),
                     reinterpret_cast<const u16*>(Unk_106fcf0(data)));
     self->field_188 = Unk_106fd00_getField1c(reinterpret_cast<const Unk_106fd00*>(data));
     self->field_189 = Unk_106fd30_getField24(reinterpret_cast<const Unk_106fd30*>(data));

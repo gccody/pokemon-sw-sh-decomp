@@ -2,7 +2,6 @@
 #include <types.h>
 class Unk_239a418_Handle;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_7f5b60_Self {
     u64 field_0;
     u8 field_8;
@@ -102,7 +101,7 @@ void Unk_7f4000(void*, u64, void*);
 void Unk_7f4210(void*, u32, u32, void*);
 void Unk_7f5210(u64, u32, u64, void*);
 u32 Unk_762930_call(const Unk_762930*);
-u32 Unk_762940_call(const Unk_762940*);
+u32 Unk_762940_call(const Unk_762930*);
 void Unk_76c4a0(void*, u32, u16);
 void Unk_76ca40(void*, void*, u32);
 extern void* Unk_24ba5a8;
@@ -128,7 +127,7 @@ void Unk_7f5b60(void* a0, Unk_239a418_Handle& a1, void* a2, u32 a3, void* a4, vo
     {
         void* r0 = p2_->vf11(0);
         u32 r1 = Unk_762930_call(static_cast<const Unk_762930*>(r0));
-        u32 r2 = Unk_762940_call(static_cast<const Unk_762940*>(r0));
+        u32 r2 = Unk_762940_call(static_cast<const Unk_762930*>(r0));
         Unk_23a79a8 l0;
         Unk_76c4a0(&l0, r1, r2);
         Unk_7f5b60_Local128 l1;

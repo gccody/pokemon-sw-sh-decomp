@@ -8,7 +8,6 @@
 
 struct Unk_8e0670_Owner;
 struct Unk_762930;
-struct Unk_762940;
 struct Unk_762d70;
 struct Unk_763dc0;
 struct Unk_765dd0;
