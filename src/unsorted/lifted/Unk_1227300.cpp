@@ -4,6 +4,9 @@
 #include <stdlib.h>
 #include <types.h>
 #include <new>
+struct Unk_239bfa0_Kind {
+    u32 field_0;
+};
 
 struct Unk_239a418;
 struct Unk_23c1b18;
@@ -231,7 +234,7 @@ struct Unk_122c9b0_Self {
 };
 struct Unk_122c9b0_Return_0_58;
 struct Unk_239dbe0 {
-    Unk_239dbe0(u32);
+    Unk_239dbe0(Unk_239bfa0_Kind);
     u64 _0[0x1];
     Unk_122c9b0_Self* field_8;
     Unk_239dbe0* field_10;
@@ -556,7 +559,7 @@ Unk_122c9b0_Return Unk_122c9b0(void* a0) {
     if (r1 == nullptr) {
         self->vf23();
     }
-    new (r1) Unk_239dbe0(0x7f00);
+    new (r1) Unk_239dbe0(Unk_239bfa0_Kind{0x7f00});
     r1->field_8 = self;
     r1->field_10 = r1;
     r1->field_18 = 0x150;

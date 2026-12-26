@@ -13,6 +13,7 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_239a418_Make.h"
 #include "unsorted/Unk_d0c0.h"
 
@@ -23,7 +24,6 @@ struct Unk_cfa610_Vector {
 PKMN_SIZE_ASSERT(Unk_cfa610_Vector, 0x10);
 
 // The rotation (0, 0, 0, 1) (src/contents/pokecamp/source/Unk_1172690.h).
-extern const Unk_cfa610_Vector Unk_1f07bd0;
 
 // The type Unk_23e4fa0's and Unk_23e5078's types derive from (and those of the
 // classes after them: src/unsorted/virtual/Unk_cfc100.cpp).
@@ -279,8 +279,8 @@ public:
     Unk_cfa610_Vector field_80{{0.0f, 1.0f, 0.0f, 0.0f}};
     bool field_90 = true;
     bool field_91 = false;
-    Unk_cfa610_Vector field_a0 = Unk_1f07bd0;
-    Unk_cfa610_Vector field_b0 = Unk_1f07bd0;
+    Unk_cfa610_Vector field_a0 = Unk_ConstantAs<Unk_cfa610_Vector>(Unk_1f07bd0);
+    Unk_cfa610_Vector field_b0 = Unk_ConstantAs<Unk_cfa610_Vector>(Unk_1f07bd0);
 };
 static_assert(sizeof(Unk_23e5078) == 0xc0, "Unk_23e5078");
 PKMN_OFFSET_ASSERT(Unk_23e5078, field_60, 0x60);
@@ -298,12 +298,8 @@ struct Unk_cfad70_Maker {
     Unk_23e5078* Unk_Make(Unk_239a418_Allocator* allocator);
 };
 
-// NON_MATCHING: the original loads the rotation (Unk_1f07bd0) once for both
-// copies, after the stores before it, where this loads it again for the second
-// (the first copy's store may alias it). The original's global is constant memory
-// to LLVM: a record type's is only when its initializer is visible (defining it
-// here with (0, 0, 0, 1) loads it once, but schedules it first). How the original
-// declared it isn't known.
+// NON_MATCHING: scheduling: the original loads the vtable's address before the stores of the -1s,
+// and the constant before the vptrs' stores.
 // 0x7100cfad70
 Unk_23e5078* Unk_cfad70_Maker::Unk_Make(Unk_239a418_Allocator* allocator) {
     return Unk_Create<Unk_23e5078>(allocator);

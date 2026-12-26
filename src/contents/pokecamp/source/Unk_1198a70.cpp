@@ -15,6 +15,7 @@
 #include <types.h>
 
 #include "contents/pokecamp/source/Unk_1172690.h"
+#include "gflib3/Unk_1f07ae0.h"
 #include "unsorted/Unk_241b640.h"
 
 // What the entries' functions return: the key of the entry to go on to, or
@@ -159,7 +160,7 @@ void Unk_241de70::vf9() {
     float32x4_t scaled = Unk_1f2ed70[index].field_c * vector;
     Unk_1174460_set(reinterpret_cast<Unk_1174460*>(target),
                     reinterpret_cast<const Unk_1174460_arg1*>(&scaled));
-    Unk_112e580(target, Unk_1f07af0);
+    Unk_112e580(target, Unk_ConstantAs<Unk_241c218_Vec>(Unk_1f07af0));
     field_a4 = 0;
 }
 

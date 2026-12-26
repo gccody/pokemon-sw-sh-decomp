@@ -51,7 +51,7 @@ public:
     u8 _348[0x28];
     Unk_241bff0 field_370;
     Unk_2419f98 field_3e0;
-    u8 _3f0[0x60];
+    u8 _448[0x8];
     Unk_2419f78 field_450;
     u8 _460[0x90];
     Unk_239a418_Ref<Unk_239a418> field_4f0;

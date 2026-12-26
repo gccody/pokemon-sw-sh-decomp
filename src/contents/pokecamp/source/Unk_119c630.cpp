@@ -10,6 +10,7 @@
 #include <types.h>
 
 #include "contents/pokecamp/source/Unk_241df40.h"
+#include "gflib3/Unk_1f07ae0.h"
 
 class Unk_1139f10_Self;
 
@@ -24,9 +25,6 @@ struct Unk_119c630_Vec {
     f32 w;
 };
 PKMN_SIZE_ASSERT(Unk_119c630_Vec, 0x10);
-
-// The rotation (0, 0, 0, 1).
-extern const Unk_119c630_Vec Unk_1f07bd0;
 
 // What the constructor stores before its vptrs: a parent's members (its
 // constructor sets the flag and the two u32s, the class's the rest). Its
@@ -64,10 +62,8 @@ public:
 PKMN_SIZE_ASSERT(Unk_241e110, 0xe0);
 
 // 0x710119c630
-// NON_MATCHING: scheduling: the original loads the vector's address (x8)
-// before the vtable's (x9), between its two stores to the parent's members.
 Unk_241e110::Unk_241e110(u8) : Unk_241e110_Parent(0) {
-    field_b0 = Unk_1f07bd0;
+    field_b0 = Unk_ConstantAs<Unk_119c630_Vec>(Unk_1f07bd0);
     field_c0 = 0;
     field_c8 = 0;
 }
