@@ -228,7 +228,15 @@ void Unk_7f47e0(void* a0,
 }
 
 // 0x71007f4fd0
-void Unk_7f4fd0(void* a0, void* a1, u64 a2, u64 a3, const void* a4, void* a5, u64 a6, void* a7) {
+void Unk_7f4fd0(void* a0,
+                void* a1,
+                Unk_23a7be8* a2,
+                Unk_23a7be8* a3,
+                const void* a4,
+                void* a5,
+                u64 a6,
+                void* a7,
+                void*) {
     Unk_24ba6f8_Queue* queue = static_cast<Unk_24ba6f8_Queue*>(a0);
     Reset(queue);
     Unk_7f38a0(queue, a1, a5, a7);
@@ -238,8 +246,8 @@ void Unk_7f4fd0(void* a0, void* a1, u64 a2, u64 a3, const void* a4, void* a5, u6
     Unk_7f4210(queue, 1, trainers[1], a7);
     Unk_7f4210(queue, 2, trainers[2], a7);
     Unk_7f4210(queue, 3, trainers[3], a7);
-    Unk_7f5210(reinterpret_cast<u64>(queue), 0, a2, a7);
-    Unk_7f5210(reinterpret_cast<u64>(queue), 4, a3, a7);
+    Unk_7f5210(reinterpret_cast<u64>(queue), 0, reinterpret_cast<u64>(a2), a7);
+    Unk_7f5210(reinterpret_cast<u64>(queue), 4, reinterpret_cast<u64>(a3), a7);
     SetLevels(queue);
     queue->field_0 = 0;
     queue->field_4 = 2;
