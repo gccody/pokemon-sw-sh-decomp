@@ -324,7 +324,7 @@ extern void* Unk_2779ca8 __attribute__((visibility("hidden")));
 void Unk_76dd80(void*, u8);
 
 // 0x710076bfc0
-void Unk_76bfc0_call(u32 self) {
+void Unk_76bfc0_call(u8 self) {
     Unk_76dd80(Unk_2779ca8, self);
 }
 

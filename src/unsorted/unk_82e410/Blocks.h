@@ -196,7 +196,7 @@ struct Unk_84a910_Arg {
     u16 field_e;
     u32 field_10;
     u8 field_14;
-    u8 field_15;
+    bool field_15;
     u8 field_16;
     u8 field_17;
     u8 field_18;
@@ -219,7 +219,7 @@ struct Unk_84a910_Arg {
           field_e(0),
           field_10(0),
           field_14(0),
-          field_15(0),
+          field_15(false),
           field_16(0),
           field_17(0),
           field_18(0),

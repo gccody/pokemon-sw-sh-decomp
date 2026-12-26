@@ -34,7 +34,7 @@ u16 Unk_762d70_call(const Unk_762d70*);
 void Unk_76bf30(u32, u32);
 u8 Unk_76bfa0_call();
 u32 Unk_76bfb0_call(u8);
-u16 Unk_76bfc0_call(u32);
+u16 Unk_76bfc0_call(u8);
 u32 Unk_76bfd0_call(u32);
 u8 Unk_76c000_call(u32);
 bool Unk_783a90(void*, void*, void*, void*);
@@ -87,7 +87,7 @@ label7:;
                 for (;;) {
                 label11:;
                     l0.field_0 = Unk_76bfb0_call(static_cast<u8>(v0));
-                    l0.field_4 = Unk_76bfc0_call(v0);
+                    l0.field_4 = Unk_76bfc0_call(static_cast<u8>(v0));
                     r5 = Unk_76bfd0_call(v0);
                     l0.field_8 = r5;
                     l0.field_c = Unk_76c000_call(v0);
