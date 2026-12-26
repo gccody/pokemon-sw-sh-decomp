@@ -3,7 +3,11 @@
 // names.
 #include <types.h>
 
+class Unk_2382098;
+
 void Unk_34f5e0(void*, u32, f32, f32);
+u32 Unk_356a80_call(void* node, u64 object);
+u32 Unk_385e80(Unk_2382098* node, u32 index, void* object);
 
 struct Unk_3c93f0_20 {
     u8 _0[0x120];
@@ -39,12 +43,34 @@ PKMN_OFFSET_ASSERT(Unk_3c93f0_158, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_3c93f0_158, field_340, 0x340);
 
 struct Unk_3c93f0_T {
-    u8 _0[0x60];
+    u8 _0[0x10];
+    void* field_10;
+    u8 _18[0x48];
     f32 field_60;
-    u8 _64[0xf4];
+    u8 _64[0xe4];
+    Unk_2382098* field_148;  // its node
+    u8 _150[8];
     Unk_3c93f0_158* field_158;
 };
 PKMN_OFFSET_ASSERT(Unk_3c93f0_T, field_158, 0x158);
+
+// 0x71003c9220: the counts of a node and an object that say which effects of
+// the bus aren't used, and whether none is.
+void Unk_3c9220(void* a0) {
+    Unk_3c93f0_T* self = static_cast<Unk_3c93f0_T*>(a0);
+    Unk_2382098* node = self->field_148;
+    Unk_3c93f0_158* bus = self->field_158;
+    if (node == nullptr || bus == nullptr)
+        return;
+    for (u32 i = 0; i < 4; i++) {
+        u16 value = Unk_385e80(node, i, self->field_10);
+        Unk_3c93f0_158* p = self->field_158;
+        p->Unk_Set(p->field_140[i].field_0, value);
+    }
+    u16 value = Unk_356a80_call(node, reinterpret_cast<u64>(self->field_10));
+    Unk_3c93f0_158* p = self->field_158;
+    p->Unk_Set(p->field_340, value);
+}
 
 // 0x71003c93f0
 void Unk_3c93f0(void* a0, u32 prop, f32 value, f32 change) {

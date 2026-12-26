@@ -204,9 +204,11 @@ struct Unk_24df148_Bus {
     s32 field_350;
     u8 field_354_0 : 1;
     u8 field_354_1 : 1;
-    u8 _355[0xb];
+    u8 field_354_2 : 1;
+    f32 field_358;
+    f32 field_35c;
     f32 field_360;  // decibels: the lowest it goes
-    u8 _364[4];
+    f32 field_364;  // how much of a level is left after the samples of one time
     f32 field_368;  // decibels from which what plays into it is less loud
     f32 field_36c;  // by this much of what it is over
 

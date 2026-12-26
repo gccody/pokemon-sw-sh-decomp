@@ -39,7 +39,7 @@ Unk_384650_Vector2 Unk_384650(void* a0, u64 a1) {
     Unk_384650_Vector2 result;
     result.field_0 = Unk_384650_IsFinite(priority) ? priority : 50.0f;
     result.field_4 = 0.0f;
-    if (self->field_9c_13 & 4) {
+    if (self->field_9c_15) {
         f32 offset = self->GetProp(8).f;
         result.field_4 = Unk_384650_IsFinite(offset) ? offset : 0.0f;
     }

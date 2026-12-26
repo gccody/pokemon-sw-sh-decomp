@@ -3,6 +3,7 @@
 // audio thread, and the two lists of actions waiting to run. Placeholder
 // names.
 #include <nn/os.h>
+#include "Unk_KeyArray.h"
 #include "Unk_List2Keep.h"
 #include "containers.h"
 
@@ -102,11 +103,11 @@ struct Unk_3358b0_Pending {
 
 // A handler of the messages of one kind.
 struct Unk_3358b0_Handler {
-    u32 field_0;
-    u8 _4[0xc];
-    void (*field_10)(void* data, u32 size);
+    u64 field_0;
+    void (*field_8)(void* data, u32 size);
 };
-PKMN_SIZE_ASSERT(Unk_3358b0_Handler, 0x18);
+typedef Unk_KeyArray<u32, Unk_3358b0_Handler> Unk_3358b0_Handlers;
+PKMN_SIZE_ASSERT(Unk_3358b0_Handlers::Item, 0x18);
 
 struct Unk_3358b0_T {
     Unk_3358b0_Queue field_0;
@@ -119,7 +120,7 @@ struct Unk_3358b0_T {
     volatile u32 field_90;
     volatile s32 field_94;
     u32 field_98;
-    Unk_Array<Unk_3358b0_Handler> field_a0;
+    Unk_3358b0_Handlers field_a0;
 };
 PKMN_OFFSET_ASSERT(Unk_3358b0_T, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_3358b0_T, field_50, 0x50);

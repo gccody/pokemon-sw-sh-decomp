@@ -226,7 +226,7 @@ struct Unk_3dd7b0_T {
     virtual void vf24();
     virtual u32 vf25();
     virtual void vf26();
-    virtual void vf27();
+    virtual s32 vf27();  // its priority
     virtual void vf28();
     virtual void vf29();
     virtual void vf30();

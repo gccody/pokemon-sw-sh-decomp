@@ -121,3 +121,30 @@ u32 Unk_3a48c0(Unk_2382e40* a0, u32 parameter) {
     }
     return 1;
 }
+
+// 0x71003a4af0
+void Unk_3a4af0(void* a0, u32 parameter) {
+    Unk_3a48c0_Self* self = static_cast<Unk_3a48c0_Self*>(a0);
+    if (self->field_8 == nullptr)
+        return;
+    self->field_8->field_0 &= ~(static_cast<u64>(1) << parameter);
+    for (Unk_3a48c0_Node* node = Unk_24bd028; node != nullptr; node = node->field_8) {
+        u64 before = node->field_40;
+        u64 object = node->vf5();
+        bool whole = node->vf6();
+        if (before != 0) { Unk_386530(before, node, reinterpret_cast<u64>(&object), whole);
+        if (node->field_40 == 0)
+            node->field_40 = before; }
+    }
+    Unk_3a48c0_Data* data = self->field_8;
+    if (data->field_0 == 0 && data->field_10.Length() == 0) {
+        int pool = Unk_237e820;
+        data->field_10.Term();
+        Unk_3047c0(pool, data);
+        self->field_8 = nullptr;
+        return;
+    }
+    u64 all = data->field_8 = 0xffffffffffffffff;
+    for (Unk_Array<Unk_3a48c0_Item>::Iterator it = data->field_10.Begin(), end = data->field_10.End(); it != end; ++it)
+        data->field_8 = all &= (*it).field_30;
+}

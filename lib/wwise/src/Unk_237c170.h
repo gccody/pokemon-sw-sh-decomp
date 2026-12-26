@@ -387,6 +387,19 @@ union Unk_PropValue {
     s32 i;
 };
 
+// The bounds of the random part of a property.
+union Unk_PropRange {
+    struct {
+        f32 low;
+        f32 high;
+    } f;
+    struct {
+        s32 low;
+        s32 high;
+    } i;
+};
+PKMN_SIZE_ASSERT(Unk_PropRange, 0x8);
+
 // A value of the sets with 16 bytes for each.
 struct Unk_PropValue16 {
     f32 field_0;
@@ -486,9 +499,9 @@ struct Unk_NodeB_16 {
 struct Unk_2381d78_70 {
     u8 _0[0x90];
     s16 field_90;
-    u8 _92[2];
+    s16 field_92;
     s16 field_94;
-    u8 _96[2];
+    s16 field_96;
     u8 field_98_0 : 1;
 };
 
@@ -559,9 +572,14 @@ public:
     u32 field_98_30 : 1;
     u32 field_98_31 : 1;
     u32 : 0;
-    u32 field_9c_0 : 12;
+    u32 field_9c_0 : 10;
+    u32 field_9c_10 : 1;
+    u32 field_9c_11 : 1;
     u32 field_9c_12 : 1;
-    u32 field_9c_13 : 4;
+    u32 field_9c_13 : 1;
+    u32 field_9c_14 : 1;
+    u32 field_9c_15 : 1;
+    u32 field_9c_16 : 1;
     u32 field_9c_17 : 1;
     u32 field_9c_18 : 1;
     u32 field_9c_19 : 1;
@@ -626,7 +644,7 @@ public:
         }
     }
 
-    u64 field_a0;
+    Unk_PropBundle<Unk_PropRange> field_a0;
     u64 field_a8;
     u8 field_b0_0 : 3;
     u8 field_b0_3 : 3;
