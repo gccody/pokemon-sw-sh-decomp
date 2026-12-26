@@ -22,7 +22,8 @@ struct Unk_14f76f0 {
     u32 field_10;
 };
 s32 Unk_14f5f10(void* self, u32 minor, u32 major);
-void Unk_14f5630(void*, f32);
+struct Unk_14f5490_Self;
+void Unk_14f5630(Unk_14f5490_Self*, f32);
 Unk_14f76f0* Unk_14f7960_findUsed(Unk_14f7960* self, s32 value);
 void Unk_14e9160(Unk_239a418*, void*, bool);
 struct Unk_e86130_Node;
@@ -176,7 +177,7 @@ void Unk_14ee480(void* a0, u32 minor, u32 major) {
     self->field_750->field_14 = minor;
     self->field_79c = major;
     self->field_750->field_10 = major;
-    Unk_14f5630(self->field_730, static_cast<s32>(major));
+    Unk_14f5630(reinterpret_cast<Unk_14f5490_Self*>(self->field_730), static_cast<s32>(major));
     Unk_14f7960* entries = reinterpret_cast<Unk_14f7960*>(self->field_6d8);
     if (self->field_1c0.field_0.field_0) {
         Unk_14f76f0* entry = Unk_14f7960_findUsed(entries, place);

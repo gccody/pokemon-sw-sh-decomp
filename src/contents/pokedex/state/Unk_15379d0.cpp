@@ -44,7 +44,8 @@ struct Unk_151cf70;
 struct Unk_151d5c0;
 Unk_151c2d0_Result* Unk_151c2d0_getField60(const Unk_151c2d0* self);
 u32 Unk_151c2e0_getField70(const Unk_151c2e0* self);
-void Unk_151c670(void* app, u32 value);
+struct Unk_151c7e0_Self;
+void Unk_151c670(Unk_151c7e0_Self* app, u32 value);
 void Unk_151cd10_call(const Unk_151cd10* self, void* list);
 void Unk_151cf20(void* app);
 u32 Unk_151cf70_getField70c(const Unk_151cf70* self);
@@ -152,7 +153,7 @@ bool Unk_1537ca0(Unk_2449098* self) {
             Unk_2432ae0* dex = Unk_239a418_Ref<Unk_2432ae0>(Unk_24ba4e0->field_1f8).m_ptr;
             Unk_2447af8* app = Unk_DexApp(self);
             app->Unk_151cd20(Unk_GetSpecies(self->field_80));
-            Unk_151c670(app, dex->Unk_1379ef0());
+            Unk_151c670(reinterpret_cast<Unk_151c7e0_Self*>(app), dex->Unk_1379ef0());
             self->field_88 = false;
             Unk_ClearInput(self->field_80);
             return false;

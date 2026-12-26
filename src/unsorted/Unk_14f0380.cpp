@@ -77,7 +77,8 @@ Unk_14f0380_Local38* Unk_14f5fb0_split(const Unk_14f5fb0*, s32);
 u32 Unk_14f5f10(void*, u32, u32);
 u32 Unk_14f5c40(const Unk_14f5fb0*, const Unk_14f5fb0_Pair*);
 u32 Unk_14f5ea0(const Unk_14f5fb0*, const Unk_14f5fb0_Pair*);
-void Unk_14f5630(void*, f32);
+struct Unk_14f5490_Self;
+void Unk_14f5630(Unk_14f5490_Self*, f32);
 void Unk_14e1a30(u64, bool);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 void Unk_14e9160(Unk_239a418*, void*, bool);
@@ -106,7 +107,7 @@ void Unk_14f0380(void* a0) {
                            reinterpret_cast<const Unk_14f5fb0_Pair*>(&l0));
     f32 v1 = static_cast<f32>(
         static_cast<s32>(static_cast<Unk_2444570*>(a0)->field_750->field_10 + (last - r0)));
-    Unk_14f5630(static_cast<Unk_2444570*>(a0)->field_730, v1);
+    Unk_14f5630(reinterpret_cast<Unk_14f5490_Self*>(static_cast<Unk_2444570*>(a0)->field_730), v1);
     Unk_14e1a30(static_cast<Unk_2444570*>(a0)->field_720, false);
     if (static_cast<Unk_2444570*>(a0)->field_7b8 != static_cast<u32>(-1)) {
         Unk_14f79b0_Result* r1 = Unk_14f7960_findUsed(

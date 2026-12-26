@@ -465,7 +465,8 @@ u64* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14e1a30(u64, bool);
 void Unk_14f76f0_clear(Unk_14f76f0*);
-void Unk_14f5490(void*);
+struct Unk_14f5490_Self;
+void Unk_14f5490(Unk_14f5490_Self*);
 void Unk_1500790(Unk_239a418*, void*, bool);
 Unk_1501090_Result* Unk_1501090(void*);
 void Unk_1500f60(Unk_239a418*, bool);
@@ -534,7 +535,7 @@ void Unk_14f5350(void* a0, void* a1) {
                 u64 v3 = p1_->field_20;
                 if (v3 != 0xcbf29ce484222645 && v3 != 0) {
                     self->field_8 = true;
-                    Unk_14f5490(self);
+                    Unk_14f5490(reinterpret_cast<Unk_14f5490_Self*>(self));
                     Unk_14f5350_Self_10* p3 = self->field_10;
                     float32x4_t r0 = p3->vf6(self->field_28);
                     Unk_14f5350_Self_10* p4 = self->field_10;

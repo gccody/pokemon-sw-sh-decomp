@@ -35,7 +35,8 @@ struct Unk_151c2d0_Result {
 };
 void Unk_151cd10_call(const Unk_151cd10* self, void* list);
 Unk_151c2d0_Result* Unk_151c2d0_getField60(const Unk_151c2d0* self);
-void Unk_151c670(void* app, u32 value);
+struct Unk_151c7e0_Self;
+void Unk_151c670(Unk_151c7e0_Self* app, u32 value);
 
 // The save data's Pokedex.
 struct Unk_24ba4e0_Type {
@@ -112,7 +113,7 @@ bool Unk_1534f40(Unk_2448c88* self) {
             Unk_152c1c0(self->field_78);
             Unk_2432ae0* dex = Unk_239a418_Ref<Unk_2432ae0>(Unk_24ba4e0->field_1f8).m_ptr;
             Unk_2447af8* app = Unk_DexApp(self);
-            Unk_151c670(app, dex->Unk_1379ef0());
+            Unk_151c670(reinterpret_cast<Unk_151c7e0_Self*>(app), dex->Unk_1379ef0());
             Unk_SetField78(app, 1);
             Unk_SetField6c(app, 9);
             done = true;
