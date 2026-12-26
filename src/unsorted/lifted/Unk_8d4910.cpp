@@ -28,6 +28,23 @@ struct Unk_239a418_Count {
 inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
+class Unk_23a7be8;
+// A reference to a party (as Unk_239a4c0_Ref, src/gflib3/Unk_239a4c0.h).
+template <typename T>
+class Unk_239a4c0_Ref {
+public:
+    Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr != nullptr)
+            Unk_CountOf(m_ptr)->vf2();
+    }
+    ~Unk_239a4c0_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
 template <typename T>
 struct Unk_239a418_Ref {
     Unk_239a418_Ref() : m_ptr(nullptr) {}
@@ -400,8 +417,8 @@ bool Unk_767950(void*, u32);
 bool Unk_8de140(void*, void*, void*, void*);
 extern u32 Unk_2771620;
 void Unk_8dde50(Unk_23bc530*, Unk_239a418_Ref<Unk_239a418>);
-void Unk_8ded40(void*, void*);
-void Unk_8def00(void*, void*);
+void Unk_8ded40(void*, Unk_239a4c0_Ref<Unk_23a7be8>);
+void Unk_8def00(void*, Unk_239a4c0_Ref<Unk_23a7be8>);
 void Unk_785960(void*);
 
 // 0x71008d4910
@@ -613,30 +630,8 @@ void Unk_8e2f20(void* a0, void* a1, void* a2) {
     Unk_23bc530* r2 = new (r0) Unk_23bc530(reinterpret_cast<u64>(p0));
     --r1->field_80;
     Unk_8dde50(r2, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(*p2_)));
-    Unk_8e2f20_Arg1_0* p3 = *p1_;
-    Unk_8e2f20_Arg1_0* l1;
-    l1 = p3;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg1_0_48*>(&p3->field_48)->vf2();
-    }
-    Unk_8ded40(r2, &l1);
-    Unk_8e2f20_Arg1_0* p4 = l1;
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg1_0_48*>(&p4->field_48)->vf3();
-        l1 = nullptr;
-    }
-    Unk_8e2f20_Arg1_0* p5 = *p1_;
-    Unk_8e2f20_Arg1_0* l2;
-    l2 = p5;
-    if (p5 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg1_0_48*>(&p5->field_48)->vf2();
-    }
-    Unk_8def00(r2, &l2);
-    Unk_8e2f20_Arg1_0* p6 = l2;
-    if (p6 != nullptr) {
-        reinterpret_cast<Unk_8e2f20_Arg1_0_48*>(&p6->field_48)->vf3();
-        l2 = nullptr;
-    }
+    Unk_8ded40(r2, *static_cast<Unk_239a4c0_Ref<Unk_23a7be8>*>(a1));
+    Unk_8def00(r2, *static_cast<Unk_239a4c0_Ref<Unk_23a7be8>*>(a1));
     Unk_785960(*p1_);
     if (r2 == nullptr) {
         return;

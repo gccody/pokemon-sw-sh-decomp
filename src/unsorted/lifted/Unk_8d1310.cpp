@@ -29,6 +29,23 @@ struct Unk_239a418_Count {
 inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
     return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
 }
+class Unk_23a7be8;
+// A reference to a party (as Unk_239a4c0_Ref, src/gflib3/Unk_239a4c0.h).
+template <typename T>
+class Unk_239a4c0_Ref {
+public:
+    Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr != nullptr)
+            Unk_CountOf(m_ptr)->vf2();
+    }
+    ~Unk_239a4c0_Ref() {
+        if (m_ptr != nullptr) {
+            Unk_CountOf(m_ptr)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
 template <typename T>
 struct Unk_239a418_Ref {
     Unk_239a418_Ref() : m_ptr(nullptr) {}
@@ -634,9 +651,9 @@ void Unk_8dde50(Unk_23bc530* a0, Unk_239a418_Ref<Unk_239a418> a1) {
 }
 
 // 0x71008def00
-void Unk_8def00(void* a0, void* a1) {
+void Unk_8def00(void* a0, Unk_239a4c0_Ref<Unk_23a7be8> a1) {
     Unk_8def00_Self* self = static_cast<Unk_8def00_Self*>(a0);
-    Unk_8def00_Arg1_0** p1_ = static_cast<Unk_8def00_Arg1_0**>(a1);
+    Unk_8def00_Arg1_0** p1_ = reinterpret_cast<Unk_8def00_Arg1_0**>(&a1);
     void* p0 = self->field_10;
     if (p0 == nullptr) {
         return;
