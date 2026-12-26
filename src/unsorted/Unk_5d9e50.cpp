@@ -8,7 +8,6 @@
 // from the reference the callable's invoker gets).
 #include "types.h"
 
-
 class Unk_604110_Object;
 struct Unk_604110_Bound {
     Unk_604110_Object* object;

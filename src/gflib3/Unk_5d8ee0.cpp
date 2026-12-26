@@ -19,7 +19,8 @@ public:
 
 // Calls one of the object's functions.
 inline Unk_Bound<Unk_5d9320_List, Unk_2399590_Arg*> Unk_5d8ee0_Bind(
-    void* object, void (Unk_5d9320_List::*function)(Unk_5d9320_Arg*)) {
+    void* object,
+    void (Unk_5d9320_List::*function)(Unk_5d9320_Arg*)) {
     return {static_cast<Unk_5d9320_List*>(object),
             reinterpret_cast<void (Unk_5d9320_List::*)(Unk_2399590_Arg*)>(function)};
 }

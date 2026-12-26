@@ -9,9 +9,7 @@
 
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_VectorMath.h"
-#include "unsorted/Unk_23dc940.h"
-#include "unsorted/Unk_ce7e10_View.h"
-#include "unsorted/Unk_d3aae0.h"
+#include "unsorted/Unk_23e4008.h"
 #include "unsorted/unk_133d350/Unk_13bd600.h"
 
 // The easing functions by kind.
@@ -31,112 +29,6 @@ struct Unk_ce7e10_Weak {
 
     Unk_239a418_Ref2<Unk_239a418_Handle> m_handle;
 };
-
-struct Unk_ce7e10_Vector {
-    float32x4_t v = {};
-};
-inline Unk_ce7e10_Vector operator+(const Unk_ce7e10_Vector& a, const Unk_ce7e10_Vector& b) {
-    return {vaddq_f32(a.v, b.v)};
-}
-inline Unk_ce7e10_Vector operator-(const Unk_ce7e10_Vector& a, const Unk_ce7e10_Vector& b) {
-    return {vsubq_f32(a.v, b.v)};
-}
-inline Unk_ce7e10_Vector operator*(const Unk_ce7e10_Vector& a, f32 b) {
-    return {vmulq_n_f32(a.v, b)};
-}
-template <class T>
-inline T Unk_Mix(const T& from, const T& to, f32 rate) {
-    return from + (to - from) * rate;
-}
-
-// How far it is, and from which height.
-struct Unk_ce7e10_Place {
-    f32 field_0 = 0.0f;
-    Unk_ce7e10_Vector field_10;
-};
-
-// The state it goes to by itself.
-struct Unk_ce7e10_Move {
-    Unk_ce9be0_Value field_0;    // from
-    Unk_d39c60_Target field_40;  // to
-    f32 field_80;                // how far it is, 0 to 1
-};
-
-class Unk_23e4008 : public Unk_23dc940 {
-public:
-    ~Unk_23e4008() override;
-    void Unk_Turn(float32x4_t rotation) {
-        reinterpret_cast<float32x4_t&>(field_a0) = rotation;
-        field_c0 = 1;
-    }
-    void Unk_Move(float32x4_t place) {
-        reinterpret_cast<float32x4_t&>(field_b0) = place;
-        field_c0 = 1;
-    }
-    // Reads the two settings about the stick's axes.
-    void Unk_ReadSettings(const Unk_239a418* settings);
-    void vf18() override;
-    virtual void vf47();
-    virtual void vf48();
-    virtual bool vf49();
-
-    Unk_239a418_Ref<Unk_ce7e10_View> field_390;
-    Unk_ce7e10_Weak field_398;
-    Unk_ce9be0_Value field_3a0;
-    bool field_3e0;  // the settings that turn the stick's axes round
-    bool field_3e1;
-    f32 field_3e4;
-    bool field_3e8;
-    bool field_3e9;
-    s32 field_3ec;
-    Unk_ce7e10_Place field_3f0;
-    Unk_ce7e10_Place field_410;
-    Unk_ce7e10_Place field_430;
-    s32 field_450;
-    s32 field_454;
-    f32 field_458;
-    f32 field_45c;
-    f32 field_460;
-    f32 field_464;
-    f32 field_468;
-    f32 field_46c;
-    f32 field_470;
-    f32 field_474;
-    s32 field_478;
-    Unk_ce7e10_Place field_480;
-    Unk_ce7e10_Place field_4a0;
-    s32 field_4c0;
-    u32 field_4c4;
-    s32 field_4c8;
-    bool field_4cc;
-    Unk_ce7e10_Move field_4d0;
-    float32x4_t field_560;
-    Unk_ce9be0_Value field_570;
-    f32 field_5b0;
-    f32 field_5b4;
-    f32 field_5b8;
-    f32 field_5bc;
-    bool field_5c0;
-    f32 field_5c4;
-    f32 field_5c8;
-    f32 field_5cc;
-    bool field_5d0;
-    s32 field_5d4;
-    u32 field_5d8;
-    bool field_5dc;
-    f32 field_5e0;
-    f32 field_5e4;
-    s32 field_5e8;
-};
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_390, 0x390);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_3a0, 0x3a0);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_3e0, 0x3e0);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_450, 0x450);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_480, 0x480);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_4d0, 0x4d0);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_560, 0x560);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_5c0, 0x5c0);
-PKMN_OFFSET_ASSERT(Unk_23e4008, field_5e8, 0x5e8);
 
 struct Unk_13575e0;
 struct Unk_13576a0;
@@ -259,7 +151,7 @@ void Unk_ce8080(void* a0) {
     Unk_239a418_Ref2<Unk_239a418> settings(Unk_24ba4e0->field_1f0);
     if (!Unk_13575e0_check(Unk_As<Unk_13575e0>(settings)) && Unk_ea4760(input, 0x40) &&
         !self->field_5dc) {
-        Unk_ce7e10_Weak target = self->field_398;
+        Unk_ce7e10_Weak target = reinterpret_cast<Unk_ce7e10_Weak&>(self->field_398);
         if (target.Unk_IsAlive()) {
             Unk_13bd600_Vector angles = Unk_9733f0(
                 reinterpret_cast<const Unk_13bd600_Vector&>(target.Unk_Lock().m_ptr->field_a0));
@@ -418,7 +310,7 @@ void Unk_ce8e50(void* a0) {
     if (Unk_13575e0_check(Unk_As<Unk_13575e0>(settings)))
         stick = *Unk_ea47e0_getFieldd0Ptr(static_cast<Unk_ea47e0*>(input));
     f32 length = stick.field_0 * stick.field_0 + stick.field_4 * stick.field_4;
-    float32x4_t moved = vsubq_f32(Unk_ce8ca0(self).v, self->field_560);
+    float32x4_t moved = vsubq_f32(Unk_ce8ca0(self).v, self->field_560.v);
     moved = vsetq_lane_f32(0.0f, moved, 1);
     f32 distance = vgetq_lane_f32(Unk_LengthSq(moved), 0);
     bool follows = false;
