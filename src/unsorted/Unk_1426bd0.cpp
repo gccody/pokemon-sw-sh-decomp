@@ -1,8 +1,9 @@
-// Scope: common
+// Scope: diverged
 // The staff roll's document: its list and how it scrolls. Placeholder names:
 // rename once the class is known.
 #include <types.h>
 
+#include "pkmn/version.h"
 #include "unsorted/Unk_1106320.h"
 
 struct Unk_1426bd0_File {
@@ -64,4 +65,52 @@ bool Unk_1426bd0(void* a0) {
     self->field_144 = (self->field_13c + 1080.0f) / self->field_138;
     self->field_14c = true;
     return true;
+}
+
+// A row that is on the screen.
+struct Unk_1426ea0_Row {
+    s32 field_0;   // which one it is
+    f32 field_4;   // its height
+    u64 field_8;   // the text on the right
+    u64 field_10;  // in the middle
+    u64 field_18;  // on the left
+};
+PKMN_SIZE_ASSERT(Unk_1426ea0_Row, 0x20);
+
+// Shield has another text for one of the labels.
+static inline u64 Unk_1426ea0_Label(u64 label) {
+#if PKMN_IS_SHIELD
+    if (label == 0x414c1c5b920e9abb)
+        return 0x414c1d5b920e9c6e;
+#endif
+    return label;
+}
+
+// The rows that are on the screen at `time`: how many.
+// 0x7101426ea0 (Shield 0x7101426ed0)
+u32 Unk_1426ea0(void* a0, void* a1, f32 time) {
+    Unk_1426bd0_Self* self = static_cast<Unk_1426bd0_Self*>(a0);
+    Unk_1426ea0_Row* rows = static_cast<Unk_1426ea0_Row*>(a1);
+    f32 height = 0.0f;
+    s32 count = 0;
+    for (s32 i = 0; i < self->field_148; ++i) {
+        const Unk_1106320_Node row = self->field_120.Unk_1106320(i);
+        height += row.Unk_11063e0("y_offset").Unk_11067c0(0.0f) + (i != 0 ? self->field_13c : 0.0f);
+        const f32 start = height / self->field_138 + self->field_140;
+        if (start > time)
+            break;
+        if (start + self->field_144 >= time) {
+            const u64 left = Unk_1426ea0_Label(Unk_1106cd0(row.Unk_11063e0("left_staff"), 0));
+            const u64 right = Unk_1426ea0_Label(Unk_1106cd0(row.Unk_11063e0("right_staff"), 0));
+            const u64 center = Unk_1426ea0_Label(Unk_1106cd0(row.Unk_11063e0("center_staff"), 0));
+            const f32 y = (time - start) * self->field_138 + -540.0f + self->field_13c * -0.5f;
+            Unk_1426ea0_Row& out = rows[count++];
+            out.field_0 = i;
+            out.field_4 = y;
+            out.field_8 = right;
+            out.field_10 = center;
+            out.field_18 = left;
+        }
+    }
+    return count;
 }

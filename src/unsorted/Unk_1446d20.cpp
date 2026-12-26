@@ -8,7 +8,10 @@
 #include <array>
 #include <random>
 
+#include "pkmn/version.h"
+#include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_12b1550.h"
+#include "unsorted/Unk_add740_Callable.h"
 
 // Placeholders: the signatures are what the calls pass.
 struct Unk_14aaec0_Parts;
@@ -290,4 +293,143 @@ void Unk_1449180(void* a0) {
     if (self->field_31b8 < 0)
         return;
     Unk_ShowPlace(self, self->field_888[self->field_31b8].field_0, false);
+}
+
+namespace pkmn {
+u8 GetVersion();
+}  // namespace pkmn
+
+struct Unk_24ba4e0_Data {
+    u8 _0[0x1b8];
+    Unk_239a418_Ref<Unk_239a418> field_1b8;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data, field_1b8, 0x1b8);
+extern Unk_24ba4e0_Data* Unk_24ba4e0;
+
+struct Unk_11061e0;
+struct Unk_11061e0_arg1;
+void Unk_11061e0_set(Unk_11061e0*, const Unk_11061e0_arg1*);
+void Unk_14ab040(u64 parts, const u64& key, bool visible);
+s32 Unk_135a760(void* flags, u64 key);
+u64 Unk_14434a0(void* table, u32 work);
+struct Unk_e7eb10_Object {
+    u8 _0[0x60];
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+class Unk_1447eb0_Object : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+Unk_239a418_Ref<Unk_1447eb0_Object> Unk_e7eb10(u64 owner, u32 id);
+void Unk_8f19b0(void* panes,
+                const u64& pane,
+                Unk_239a418_Ref<Unk_239a418> texts,
+                const u64& text,
+                u32);
+u64 Unk_1449f30(void* pictures, u16 number, Unk_add740_Callable then);
+
+// A node made as a copy of another by the constructor at 0x71011061e0.
+struct Unk_1447eb0_Node {
+    explicit Unk_1447eb0_Node(const Unk_1106320_Node& from) {
+        Unk_11061e0_set(reinterpret_cast<Unk_11061e0*>(node),
+                        reinterpret_cast<const Unk_11061e0_arg1*>(&from));
+    }
+    Unk_1447eb0_Node(const Unk_1447eb0_Node& from) : Unk_1447eb0_Node(from.Get()) {}
+    const Unk_1106320_Node& Get() const { return *reinterpret_cast<const Unk_1106320_Node*>(node); }
+    Unk_1106320_Node& Get() { return *reinterpret_cast<Unk_1106320_Node*>(node); }
+    alignas(8) u8 node[sizeof(Unk_1106320_Node)];
+};
+static inline Unk_1106320_Node Unk_RowOf(const Unk_1106320_Node& list, s32 index) {
+    return list.Unk_1106320(index);
+}
+
+// The table of destinations.
+struct Unk_1447eb0_Table {
+    explicit Unk_1447eb0_Table(Unk_1447eb0_Node from) : node(from) {}
+    Unk_1106320_Node& Get() { return node.Get(); }
+    Unk_1447eb0_Node node;
+};
+
+// The view with what else this one reads.
+struct Unk_1447eb0_Owner {
+    u8 _0[0xb0];
+    u64 field_b0;
+};
+struct Unk_1447eb0_View {
+    u8 _0[0x60];
+    Unk_1447eb0_Owner* field_60;
+    u8 _68[0x100 - 0x68];
+    u8 field_100[0x1b0];
+    Unk_239a418_Ref<Unk_239a418> field_2b0;
+    u8 _2b8[0x870 - 0x2b8];
+    Unk_1106320_Node field_870;  // the destinations' document
+    u8 _880[0x8];
+    Unk_1446d20_Item field_888[60];
+    u8 _24a8[0x2e59 - 0x24a8];
+    bool field_2e59;  // a picture is shown
+    u8 _2e5a[0x3198 - 0x2e5a];
+    void* field_3198;
+    const Unk_1446d20_Item& Unk_At(u32 i) const { return field_888[i]; }
+    u8 _31a0[0x31b8 - 0x31a0];
+    s8 field_31b8;
+};
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_870, 0x870);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_888, 0x888);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_2e59, 0x2e59);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_3198, 0x3198);
+PKMN_OFFSET_ASSERT(Unk_1447eb0_View, field_31b8, 0x31b8);
+
+inline void Unk_1447eb0_ShowOf(Unk_239a418_Ref<Unk_239a418> parts, const u64& pane, bool shown) {
+    Unk_14ab040(reinterpret_cast<u64>(parts.m_ptr), pane, shown);
+}
+inline void Unk_1447eb0_Show(Unk_1447eb0_View* self, const u64& pane, bool shown) {
+    Unk_1447eb0_ShowOf(self->field_2b0, pane, shown);
+}
+
+// Shows where the player is going: the destination's name, its mark, the cursor on its place and
+// its picture.
+// 0x7101447eb0
+void Unk_1447eb0(void* a0) {
+    Unk_1447eb0_View* self = static_cast<Unk_1447eb0_View*>(a0);
+    Unk_239a418_Ref<Unk_239a418> flags = Unk_24ba4e0->field_1b8;
+    const Unk_1106320_Node list = self->field_870.Unk_11063e0("DestinationDataList");
+    const u64 mark = 0xc2728d771b2df8b8;
+    const u64 label = 0x6d9df8717a38076a;
+    const u64 cursor = 0x9e1db376fe2e9b11;
+    Unk_1447eb0_Show(self, mark, false);
+    Unk_1447eb0_Show(self, cursor, false);
+    const s32 work = Unk_135a760(flags.m_ptr, 0x2fb825f2c4f35c2e);
+    for (u16 i = 0; Unk_1106280(list) > i; ++i) {
+        if (work != Unk_RowOf(list, i).Unk_11063e0("workId").Unk_11065b0(0))
+            continue;
+        Unk_239a418_Ref<Unk_239a418> texts =
+            Unk_e7eb10(self->field_60->field_b0, 2).m_ptr->field_60;
+        Unk_1447eb0_Table table(Unk_1447eb0_Node(self->field_870));
+        Unk_8f19b0(self->field_100, label, texts, Unk_14434a0(&table.Get(), work), 10);
+        Unk_1447eb0_Show(self, mark, true);
+        Unk_1447eb0_Show(self, cursor, true);
+        const u64 place = Unk_1106cd0(Unk_RowOf(list, i).Unk_11063e0("zoneHash"), 0);
+        if (place != 0xaf670d4c860758cf) {
+            for (u16 k = 0; k < 60; ++k) {
+                if (self->Unk_At(k).field_0 != place)
+                    continue;
+                const Unk_1446d20_Vec at = self->Unk_At(k).field_68->field_30;
+                Unk_14aad40_Result* moved = Unk_14aad40(
+                    reinterpret_cast<const Unk_14aaec0_Parts*>(self->field_2b0.m_ptr), cursor);
+                moved->field_30 = at;
+                moved->field_58 |= 0x10;
+                const s32 picture = Unk_RowOf(list, i).Unk_11063e0("screenShotId").Unk_11065b0(0);
+                const s32 other = Unk_RowOf(list, i).Unk_11063e0("screenShotId_T").Unk_11065b0(0);
+                const s32 shown = pkmn::GetVersion() == 0x2d && other != -1 ? other : picture;
+                if (shown >= 0) {
+                    self->field_2e59 = true;
+                    Unk_1449f30(self->field_3198, shown, Unk_add740_Callable());
+                }
+                self->field_31b8 = k;
+                break;
+            }
+        }
+    }
 }

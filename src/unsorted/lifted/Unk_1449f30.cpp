@@ -4,6 +4,8 @@
 #include <string.h>
 #include <types.h>
 
+#include "unsorted/Unk_add740_Callable.h"
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -89,8 +91,8 @@ class Unk_add740_Callable;
 void Unk_14ba820(void*, void*, u32, u32, u32, const Unk_add740_Callable&);
 
 // 0x7101449f30
-u64 Unk_1449f30(void* a0, u16 a1, void* a2) {
-    Unk_1449f30_Arg2* p2_ = static_cast<Unk_1449f30_Arg2*>(a2);
+u64 Unk_1449f30(void* a0, u16 a1, Unk_add740_Callable a2) {
+    Unk_1449f30_Arg2* p2_ = reinterpret_cast<Unk_1449f30_Arg2*>(&a2);
     Unk_1449f30_Local70 l2;
     u32 l0[0x41];
     memset(l0, 0, 0x104);
