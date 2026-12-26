@@ -52,7 +52,7 @@ u32 Unk_3047c0(int poolId, void* ptr);
 void Unk_362cc0(Unk_Indexed** arg);
 Unk_3e4760_Object* Unk_397bc0(void* self, u64 id);
 void Unk_3e59b0(Unk_3e4760_Object* object);
-void* Unk_3eb700(void* self, void* arg);
+u32 Unk_3eb700(void* self, void* arg);
 void Unk_3ec6d0(void* self, u64 id);
 void Unk_3ed2b0(void* self, u64 id, void* arg);
 void* Unk_3edcf0(void* self, u64 id);
