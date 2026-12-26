@@ -6,6 +6,7 @@
 // the code depends only on their size (and so on the block size), so each
 // element type is a placeholder of that size, named after its push_back.
 #include <types.h>
+#include <algorithm>
 #include <deque>
 
 #include "unsorted/Unk_2771620.h"
@@ -29,3 +30,19 @@ template void Unk_2771620_Deque<Unk_1230ca0>::push_back(const Unk_1230ca0&);
 template void Unk_2771620_Deque<Unk_12181e0>::push_back(const Unk_12181e0&);
 // 0x71005f5d20 (and 0x71005f6200, 0x71005f6400, 0x71005f6600, 0x71005f6810)
 template void Unk_2771620_Deque<Unk_5f5d20>::__add_back_capacity();
+
+// The first one's erase of one and of several (0x7101230660, 0x7101230d80), and what they move the
+// elements before or after them with.
+using Unk_1230ca0_Iterator = Unk_2771620_Deque<Unk_1230ca0>::iterator;
+// 0x7101233180
+template Unk_1230ca0_Iterator std::move_backward(Unk_1230ca0_Iterator,
+                                                 Unk_1230ca0_Iterator,
+                                                 Unk_1230ca0_Iterator);
+// 0x7101230930
+template Unk_1230ca0_Iterator Unk_2771620_Deque<Unk_1230ca0>::erase(const_iterator);
+// 0x71012310c0
+template Unk_1230ca0_Iterator Unk_2771620_Deque<Unk_1230ca0>::erase(const_iterator, const_iterator);
+// 0x7101233400
+template Unk_1230ca0_Iterator std::move(Unk_1230ca0_Iterator,
+                                        Unk_1230ca0_Iterator,
+                                        Unk_1230ca0_Iterator);

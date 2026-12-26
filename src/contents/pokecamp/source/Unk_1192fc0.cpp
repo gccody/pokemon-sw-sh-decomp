@@ -165,7 +165,7 @@ void Unk_11a6d20(void*, void*);
 void Unk_11a6e30(void*);
 void Unk_11a6ef0(void*);
 void Unk_11a70f0(void*);
-void Unk_11a7150(void*);
+void Unk_11a7150(void*, const Unk_23c1b18_Context&);
 void Unk_11a7590(void*);
 class Unk_241b640;
 void Unk_11a79f0(Unk_241b640*);

@@ -133,7 +133,7 @@ void Unk_762d90_call(const Unk_762d90*, u16);
 void Unk_764df0(void*, u32, u32);
 void Unk_763e00(void*, u32);
 void Unk_763dd0_call(const Unk_763dd0*);
-void Unk_763010_call(const Unk_763010*, u8);
+void Unk_763010_call(const Unk_763010*, u32);
 u32 Unk_1453ce0_getField2(const Unk_1453ce0*);
 void Unk_7664a0(void*, u8, u32);
 struct Unk_2771620_Scope {
@@ -192,7 +192,7 @@ void Unk_1452db0(void* a0, void* a1, void* a2) {
         Unk_763dd0_call(static_cast<const Unk_763dd0*>(a0));
     }
     Unk_763010_call(static_cast<const Unk_763010*>(a0),
-                    static_cast<u8>(Unk_1453ce0_getField2(static_cast<const Unk_1453ce0*>(a2))));
+                    Unk_1453ce0_getField2(static_cast<const Unk_1453ce0*>(a2)));
     u16 v0 = p1_->field_12;
     if (static_cast<u16>(p1_->field_14 | v0 | p1_->field_16) == 0 && p1_->field_18 == 0) {
         return;

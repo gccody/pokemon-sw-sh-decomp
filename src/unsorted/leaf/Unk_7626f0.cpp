@@ -137,7 +137,7 @@ PKMN_OFFSET_ASSERT(Unk_763010, field_98, 0x98);
 void Unk_77ce80(void*, u8);
 
 // 0x7100763010
-void Unk_763010_call(const Unk_763010* self, u8 value) {
+void Unk_763010_call(const Unk_763010* self, u32 value) {
     Unk_77ce80(self->field_98, value);
 }
 
