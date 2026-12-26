@@ -5,6 +5,15 @@
 
 #include "Unk_17cd230_Math.h"
 
+// 0x71017d0f70 (Shield 0x71017d1010)
+f32 Unk_17d0f70(f32 x, f32 scale, const Unk_17d0f70_Noise* noise) {
+    f32 w0 = noise->weight[0], w1 = noise->weight[1], w2 = noise->weight[2], w3 = noise->weight[3];
+    f32 at = x * scale;
+    f32 l0 = noise->length[0], l1 = noise->length[1], l2 = noise->length[2], l3 = noise->length[3];
+    f32 x0 = at / l0, x1 = at / l1, x2 = at / l2, x3 = at / l3;
+    return w0 * Unk_17cd230_Sin(x0) + w1 * Unk_17cd230_Sin(x1) + w2 * Unk_17cd230_Sin(x2) + w3 * Unk_17cd230_Sin(x3);
+}
+
 // 0x71017d1220
 f32 Unk_17d1220(f32 a, f32 b, f32 c, f32 d, f32 rate, f32 weight) {
     return (-Unk_17cd230_Sin(a * rate) + Unk_17cd230_Sin(b * rate) + Unk_17cd230_Sin(c * rate) - Unk_17cd230_Sin(d * rate)) *
