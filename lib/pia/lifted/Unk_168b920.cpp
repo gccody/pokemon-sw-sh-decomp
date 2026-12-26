@@ -561,27 +561,6 @@ u32 Unk_168eb90(void* a0) {
     return 5;
 }
 
-// 0x7101695fb0
-void* nn::pia::local::LocalProtocol::Unk_1695fb0(const void* a0) {
-    if (a0 == nullptr) {
-        return nullptr;
-    }
-    reinterpret_cast<nn::pia::Unk_1655c60*>(field_318)->Unk_1655c80();
-    void* p0 = field_338;
-    u32 r0 = vf62(p0, vf23(), const_cast<void*>(a0));
-    u32 r1 = vf21();
-    void* p1 = field_360;
-    void* p2 = field_338;
-    if (r0 < r1) {
-        Unk_1690c70(p1, p2, r0);
-    } else {
-        Unk_1690c70(p1, p2, vf21());
-    }
-    void* p3 = field_360;
-    reinterpret_cast<nn::pia::Unk_1655c60*>(field_318)->Unk_1655c90();
-    return p3;
-}
-
 // 0x71016963b0
 nn::pia::Unk_165e060 Unk_16963b0(void* a0, u64 a1, u64 a2) {
     Unk_16963b0_Self* self = static_cast<Unk_16963b0_Self*>(a0);

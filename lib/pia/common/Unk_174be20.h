@@ -147,7 +147,7 @@ PKMN_SIZE_ASSERT(Unk_1652c70, 0x20);
 // InetAddress.
 class Unk_165fb30 {
 public:
-    virtual ~Unk_165fb30();
+    virtual ~Unk_165fb30() {}
 
     Unk_1652c70 field_8;
 };
