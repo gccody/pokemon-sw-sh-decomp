@@ -107,19 +107,6 @@ struct Unk_239ca40 {
     }
 };
 struct Unk_9aefc0_Self_3b0_528;
-struct Unk_9aefc0_Self_3b0 {
-    u64 _0[0xa5];
-    Unk_9aefc0_Self_3b0_528* field_528;
-};
-PKMN_OFFSET_ASSERT(Unk_9aefc0_Self_3b0, field_528, 0x528);
-struct Unk_9aefc0_Self {
-    u64 _0[0x76];
-    Unk_9aefc0_Self_3b0* field_3b0;
-    u8 _3b8[0xf8];
-    void* field_4b0;
-};
-PKMN_OFFSET_ASSERT(Unk_9aefc0_Self, field_3b0, 0x3b0);
-PKMN_OFFSET_ASSERT(Unk_9aefc0_Self, field_4b0, 0x4b0);
 struct Unk_9aefc0_Self_3b0_528 {
     u64 _0[0x9];
     u64 field_48;
@@ -214,21 +201,8 @@ struct Unk_9af4d0_Self_3b0_528 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_9af4d0_Self_3b0_528, field_48, 0x48);
-Unk_239a418_Ref<void> Unk_b33800(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 Unk_239a418_Ref<void> Unk_b33c60(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_b46a10_call(const Unk_b46a10*, bool);
-
-// 0x71009aefc0
-Unk_239a418_Ref<Unk_239ca40> Unk_9aefc0(void* a0) {
-    Unk_9aefc0_Self* self = static_cast<Unk_9aefc0_Self*>(a0);
-    Unk_239a418_Ref<Unk_9aefc0_Self_3b0_528> p0(
-        reinterpret_cast<const Unk_239a418_Ref<Unk_9aefc0_Self_3b0_528>&>(
-            self->field_3b0->field_528));
-    Unk_239a418_Ref<Unk_239ca40> result = Unk_LockRef<Unk_239ca40>(
-        Unk_b33800(reinterpret_cast<const Unk_b33500_Self*>(p0.m_ptr),
-                   Unk_239a418_Ref<Unk_239a418>(static_cast<Unk_239a418*>(self->field_4b0))));
-    return result;
-}
 
 // 0x71009af4d0
 void Unk_9af4d0(void* a0) {
