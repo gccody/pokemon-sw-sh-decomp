@@ -128,14 +128,14 @@ class ThreadVariableRoot;
 using nn::nex::ThreadVariableRoot;
 
 // The chain of all thread variables and its lock.
-struct Unk_27f3628_t {
-    virtual ~Unk_27f3628_t();
+struct Unk_244f118 {
+    virtual ~Unk_244f118();
 
     nn::nex::qChain<ThreadVariableRoot*, nn::nex::DefaultChainPolicy<ThreadVariableRoot*>> field_8;
     nn::nex::CriticalSection field_30;
 };
-PKMN_OFFSET_ASSERT(Unk_27f3628_t, field_30, 0x30);
-extern Unk_27f3628_t* Unk_27f3628 __attribute__((visibility("hidden")));
+PKMN_OFFSET_ASSERT(Unk_244f118, field_30, 0x30);
+extern Unk_244f118* Unk_27f3628 __attribute__((visibility("hidden")));
 extern bool D_27f35d0;  // whether there is one
 
 // A critical section, held for the scope.
@@ -175,17 +175,29 @@ PKMN_SIZE_ASSERT(ThreadVariableRoot, 0x18);
 
 // 0x71015be770
 ThreadVariableRoot::ThreadVariableRoot() : m_chainNext(nullptr), m_chainPrev(nullptr) {
-    Unk_27f3628_t* variables = Unk_27f3628;
+    Unk_244f118* variables = Unk_27f3628;
     if (D_27f35d0) {
         Unk_ScopedLock lock(variables->field_30);
         variables->field_8.Add(this);
     }
 }
 
+// 0x71015be520
+// NON_MATCHING: the first element's address is kept for the chain's destructor.
+Unk_244f118::~Unk_244f118() {
+    if (D_27f35d0) {
+        Unk_ScopedLock lock(field_30);
+        for (auto it = field_8.Begin(); it != field_8.Unk_End(); ++it) {
+            (*it)->vf2();
+        }
+    }
+    D_27f35d0 = false;
+}
+
 // 0x71015be820 (D2), 0x71015be950 (D0)
 ThreadVariableRoot::~ThreadVariableRoot() {
     typedef nn::nex::qChain<ThreadVariableRoot*, nn::nex::DefaultChainPolicy<ThreadVariableRoot*>> Chain;
-    Unk_27f3628_t* variables = Unk_27f3628;
+    Unk_244f118* variables = Unk_27f3628;
     if (D_27f35d0) {
         Unk_ScopedLock lock(variables->field_30);
         Chain& chain = variables->field_8;

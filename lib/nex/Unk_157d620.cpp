@@ -53,11 +53,19 @@ struct Unk_16418e0_Request {
     u64 field_10;
     u64 field_18;
 };
-// 0x7101626130: the text between the parts of the request's form.
-const char* Unk_1626130(Unk_16418e0_Request* request);
 
 namespace nn {
 namespace nex {
+
+// The requests are these (lib/nex/CurlHttpConnection.cpp).
+class CurlHttpConnection {
+public:
+    // 0x7101626130: the text between the parts of the request's form.
+    const char* Unk_1626130();
+};
+inline const char* Unk_GetBoundary(Unk_16418e0_Request* request) {
+    return reinterpret_cast<CurlHttpConnection*>(request)->Unk_1626130();
+}
 
 // the parts of the form: a field, the start of the file, the end
 static void Unk_AppendField(qVector<char>* out, const String& boundary, const String& name,
@@ -131,10 +139,10 @@ void DataStorePostHttpEventListener::vf2(Unk_16418e0_Request* request) {
         request->vf22(m_rootCa->data(), m_rootCa->size());
     }
     for (qVector<DataStoreKeyValue>::iterator it = m_form->begin(); it != m_form->end(); ++it) {
-        Unk_AppendField(&m_head, String(Unk_1626130(request)), it->m_key, it->m_value);
+        Unk_AppendField(&m_head, String(Unk_GetBoundary(request)), it->m_key, it->m_value);
     }
-    Unk_AppendFile(&m_head, String(Unk_1626130(request)));
-    Unk_AppendEnd(&m_tail, String(Unk_1626130(request)));
+    Unk_AppendFile(&m_head, String(Unk_GetBoundary(request)));
+    Unk_AppendEnd(&m_tail, String(Unk_GetBoundary(request)));
     request->vf6(m_head.size() + m_size + m_tail.size());
 }
 

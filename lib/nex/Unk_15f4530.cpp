@@ -48,3 +48,36 @@ void Unk_15f4530(void* a0, u32 a1) {
         data->Release();
     } while (self->vf6() && result == success);
 }
+
+struct Unk_160e4d0_Self {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual u32 vf5(nn::nex::Buffer* data, nn::nex::InetAddress* address);
+    virtual void vf6();
+    virtual u32 vf7(nn::nex::Buffer* data, nn::nex::InetAddress* address);
+    u8 _8[0xd8];
+    u8 field_e0[0x60];
+    Unk_160e4d0_Transport* field_140;
+};
+PKMN_OFFSET_ASSERT(Unk_160e4d0_Self, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_160e4d0_Self, field_140, 0x140);
+
+// 0x710160e4d0: puts a copy of the data in the queue, or hands it on at once when nothing is held up.
+// NON_MATCHING: the data and the queue are in each other's registers.
+u32 Unk_160e4d0(Unk_160e4d0_Self* self, nn::nex::Buffer* data, nn::nex::InetAddress* address) {
+    u8* queue = self->field_e0;
+    if (self->field_140->field_8) {
+        void* p = Unk_15b6dc0(sizeof(nn::nex::Buffer));
+        nn::nex::Buffer* copy = static_cast<nn::nex::Buffer*>(p);
+        if (p != nullptr) {
+            new (p) nn::nex::Buffer(*data);
+        }
+        Unk_160c2a0(queue, copy, address);
+        copy->Release();
+        return Unk_1f3d290;
+    }
+    return self->vf7(data, address);
+}
