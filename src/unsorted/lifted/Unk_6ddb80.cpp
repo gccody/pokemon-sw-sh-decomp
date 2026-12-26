@@ -31,7 +31,7 @@ PKMN_OFFSET_ASSERT(Unk_6ddb80_Self, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_6ddb80_Self, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_6ddb80_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_6ddb80_Self, field_38, 0x38);
-bool Unk_6a0b80(u32, void*);
+bool Unk_6a0b80(u8, void*);
 
 // 0x71006ddb80
 bool Unk_6ddb80(void* a0) {
