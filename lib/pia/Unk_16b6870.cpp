@@ -1,6 +1,6 @@
 // Scope: common
-// nn::pia::mesh's ProcessHostMigrationJob: waits until the new host has greeted this station, then
-// takes it for the host.
+// nn::pia::mesh's ProcessHostMigrationJob: its end, and the step that waits until the new host has
+// greeted this station, then takes it for the host.
 #include <pia/common/Unk_1653bb0_flags.h>
 #include <pia/common/Unk_16998e0.h>
 
@@ -57,10 +57,10 @@ namespace pia {
 namespace transport {
 class ProtocolManager {
 public:
-    Unk_165e060 Unk_173e0c0(Unk_173e0c0_arg1* arg);
+    Unk_165e060 Unk_173e0c0(const Unk_173e0c0_arg1& arg);
     void Unk_Notify(u32 kind, const Unk_16b6870_Station* host) {
         Unk_173e0c0_arg1 change(kind, host->field_10, host->field_40);
-        Unk_173e0c0(&change);
+        Unk_173e0c0(change);
     }
 
     u8 _0[0x30];
@@ -118,8 +118,11 @@ struct Unk_16a7ec0;
 struct Unk_16a8390;
 struct Unk_174de50;
 struct Unk_174de60;
+struct Unk_16a7b10;
+struct Unk_16a7ea0;
 struct Unk_27fb2d8_Data {
-    u8 _0[0xab];
+    u8 _0[0xaa];
+    bool field_aa;
     u8 field_ab;  // the host
 };
 struct Unk_27fa890_Data {
@@ -136,13 +139,22 @@ extern Unk_27fb2d8_Data* Unk_27fb2d8;
 extern Unk_27fa890_Data* Unk_27fa890;
 extern Unk_27fc2d8_Data* Unk_27fc2d8;
 Unk_165e060 Unk_16a77c0(Unk_16a8390*);
-void Unk_16a5730(void*, u32, u32);
+void Unk_16a5730(void*, u32, u8);
+u8 Unk_16a65e0(Unk_16a8390*);
+bool Unk_16a7b10_check(const Unk_16a7b10*);
+void Unk_16a7e70_update(u64);
+u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 void* Unk_16a7ec0_get(const Unk_16a7ec0*);
 void Unk_16ae9f0(void*, u8);
 void Unk_16b62b0(void*);
 void Unk_16b6b30(void*);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 Unk_2460ce8* Unk_174de60_get(const Unk_174de60*);
+
+struct Unk_165c600 {
+    u64 field_0;
+};
+void Unk_165c600_call(Unk_165c600* self);  // reads the tick
 
 template <typename T, typename U>
 inline const T* Unk_As(const U* object) {
@@ -180,7 +192,12 @@ struct Unk_16b6870_Self {
     const char* field_40;
     u8 _48[0x10];
     u64 field_58;  // the time limit
-    u8 _60[0x26];
+    u8 _60[0x10];
+    u64 field_70;  // when it started
+    u64 field_78;  // how long it took
+    u8 _80[2];
+    u8 field_82;
+    u8 _83[3];
     u8 field_86;  // the old host
     u8 _87[9];
     u8 field_90;  // the station that is to be host
@@ -194,6 +211,8 @@ struct Unk_16b6870_Self {
     u8 _c5[0x4b];
     u32 field_110;
 };
+PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_82, 0x82);
 PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_86, 0x86);
 PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_b2, 0xb2);
@@ -202,6 +221,35 @@ PKMN_OFFSET_ASSERT(Unk_16b6870_Self, field_110, 0x110);
 
 inline Unk_174de50_Result* Unk_Stations() {
     return Unk_174de50_get(Unk_As<Unk_174de50>(Unk_27fc2d8));
+}
+
+static inline u64 Unk_GetTime() {
+    Unk_165c600 now;
+    now.field_0 = 0;
+    Unk_165c600_call(&now);
+    return now.field_0;
+}
+
+// 0x71016b66d0
+// ProcessHostMigrationJob::HostMigrationSuccess.
+u64 Unk_16b66d0(void* a0) {
+    auto* self = static_cast<Unk_16b6870_Self*>(a0);
+    if (Unk_16a77c0(reinterpret_cast<Unk_16a8390*>(Unk_27fb2d8)) == Unk_165e060Value<0x6c50>()) {
+        self->Unk_SetStep(&Unk_16b62b0, "ProcessHostMigrationJob::HostMigrationFailure");
+        return 0;
+    }
+    if (Unk_16a7b10_check(Unk_As<Unk_16a7b10>(Unk_27fb2d8))) {
+        Unk_16a5730(Unk_27fb2d8, 2, Unk_16a7ea0_get(Unk_As<Unk_16a7ea0>(Unk_27fb2d8)));
+        const Unk_16b6870_Station* host =
+            Unk_Stations()->vf9(Unk_16a7ea0_get(Unk_As<Unk_16a7ea0>(Unk_27fb2d8)));
+        Unk_27fc2d8->field_10.Unk_173e0c0(Unk_173e0c0_arg1(2, host->field_10, host->field_40));
+        Unk_27fb2d8->field_aa = true;
+    }
+    self->field_78 = Unk_GetTime() - self->field_70;
+    self->field_82 = Unk_16a65e0(reinterpret_cast<Unk_16a8390*>(Unk_27fb2d8));
+    self->vf13();
+    Unk_16a7e70_update(reinterpret_cast<u64>(Unk_27fb2d8));
+    return 1;
 }
 
 // 0x71016b6870

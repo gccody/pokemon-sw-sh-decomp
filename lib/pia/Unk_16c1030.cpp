@@ -17,7 +17,7 @@ nn::pia::Unk_165e060 Unk_16c0e00(void*, void*, void*, u32, u64, bool, u64, void*
 void Unk_1653900(void*);
 
 // 0x71016c1030
-nn::pia::Unk_165e060 Unk_16c1030(void* a0, s32* id, const void* data, u64 size, u8 station,
+nn::pia::Unk_165e060 Unk_16c1030(void* a0, s32* id, const void* data, u32 size, u8 station,
                                  Unk_16c1030_Id protocol, bool a6, u64 limit) {
     auto* self = static_cast<Unk_16c1030_Self*>(a0);
     u32 slot = 0;

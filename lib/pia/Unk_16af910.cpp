@@ -2,7 +2,9 @@
 // Pia: a join request being answered. The step that takes a station in (ProcessJoinRequestJob, before
 // its WaitResponseAck), and the messages with the stations' locations it sends.
 // Names are placeholders (lib/pia/README.md).
+#include "pia/common/Unk_1653bb0_flags.h"
 #include "pia/common/Unk_1749070.h"
+#include "pia/common/Unk_16c1030.h"
 
 using nn::pia::Unk_165e060;
 using nn::pia::Unk_165fb30;
@@ -14,6 +16,7 @@ struct Unk_16a7ea0;
 struct Unk_16a7ec0;
 struct Unk_16a8370;
 struct Unk_16a8380;
+struct Unk_16a8390;
 struct Unk_16a83c0;
 struct Unk_16a83d0;
 struct Unk_1749400;
@@ -33,13 +36,18 @@ struct Unk_16af910_flags {
     u32 field_8;
 };
 
+struct Unk_169cfe0_Players;
+
 // The mesh (what Unk_27fb2d8 points to).
 struct Unk_27fb2d8_t {
-    u8 _0[0xa8];
+    u8 _0[0x60];
+    bool (*field_60)(Unk_169cfe0_Players* players);  // whether these players may join
+    u8 _68[0x40];
     u8 field_a8;
     u8 _a9[0x23];
     u32 field_cc;
 };
+PKMN_OFFSET_ASSERT(Unk_27fb2d8_t, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_27fb2d8_t, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_27fb2d8_t, field_cc, 0xcc);
 extern Unk_27fb2d8_t* Unk_27fb2d8;
@@ -64,11 +72,14 @@ struct Unk_16af910_Station {
     u8 _8[8];
     Unk_165fb30 m_address;
     u8 m_index;
-    u8 _39[0x6f];
+    u8 _39[0xf];
+    s32 field_48;
+    u8 _4c[0x5c];
     Unk_16af910_StationOwner* field_a8;
 };
 PKMN_OFFSET_ASSERT(Unk_16af910_Station, m_address, 0x10);
 PKMN_OFFSET_ASSERT(Unk_16af910_Station, m_index, 0x38);
+PKMN_OFFSET_ASSERT(Unk_16af910_Station, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_16af910_Station, field_a8, 0xa8);
 
 struct Unk_16af910_Node {
@@ -105,6 +116,12 @@ class Unk_1749cf0 {
 public:
     Unk_165fb30 Unk_1749cf0_get() const;
 };
+namespace common {
+class StationAddress : public Unk_165fb30 {
+public:
+    void vf5(const Unk_1653bb0_flags& flags) const;
+};
+}  // namespace common
 namespace transport {
 class StationLocation {
 public:
@@ -144,7 +161,7 @@ struct Unk_16af910_Self {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual u64 vf3();
+    virtual Unk_16c1030_Id vf3();
 
     Unk_16af910_Packet* m_packet;
     u8 _10[0x7c];
@@ -169,7 +186,10 @@ struct Unk_16b80a0_Self {
     void* m_buffers[3];
     Unk_165fb30 m_address;
     u8 m_index;
+    bool field_b9;
+    u8 m_reason;  // why the station isn't let in
 };
+PKMN_OFFSET_ASSERT(Unk_16b80a0_Self, m_reason, 0xba);
 PKMN_OFFSET_ASSERT(Unk_16b80a0_Self, m_deadline, 0x58);
 PKMN_OFFSET_ASSERT(Unk_16b80a0_Self, m_acks, 0x68);
 PKMN_OFFSET_ASSERT(Unk_16b80a0_Self, m_buffers, 0x78);
@@ -193,19 +213,24 @@ void Unk_165c9b0_set(Unk_165c9b0* self, u32 value);
 Unk_165e060 Unk_1749fd0(void* self, void* data, void* size, u32 capacity);
 u64* Unk_165c6b0();
 void Unk_169de40(void* self, u64 station);
+Unk_165e060 Unk_169d670(void* self, u64 station, Unk_169cfe0_Players* players);
+void Unk_16672c0(void* players);
+u8 Unk_16a6d50(Unk_16a8390* self, nn::pia::transport::Station* station);
 u8 Unk_16a7010(void* self);
 bool Unk_16a5480(void* self, u8 index);
-void Unk_16a54e0(void* self, u32 index);
-void Unk_16a78a0(void* self, u32 index);
+void Unk_16a54e0(void* self, u8 index);
+void Unk_16a78a0(void* self, u8 index);
 void Unk_16acc00(void* self, bool arg1, u32 arg2);
 void Unk_16aff40(void* station);
 void Unk_174e2e0(void* self);
 Unk_165e060 Unk_16bfc20(void* self, u8 arg1, u8 arg2, u8 arg3);
-Unk_165e060 Unk_16c0d50(void* self, void* ack, void* data, u32 size, void* address, u64 arg5, u64 deadline);
+Unk_165e060 Unk_16c0d50(void* self, void* ack, void* data, u32 size, void* address, Unk_16c1030_Id arg5,
+                        u64 deadline);
 void Unk_16c1160(void* self, u32 ack);
 
 void Unk_16b7e40(void* self);
 void Unk_16b8000(void* self);
+u64 Unk_16b80a0(void* self);
 void Unk_16b85d0(void* self);
 
 static inline Unk_16af910_StationManager* Unk_GetStations() {
@@ -323,6 +348,59 @@ u8 Unk_16af910(Unk_16af910_Self* self, u8 index, u8** buffers, u32* sizes) {
     return messages;
 }
 
+// A station's players (Unk_169cfe0_Players in pia/common/Unk_169cfe0.h), as their size.
+struct Unk_16b7e80_Players {
+    Unk_16b7e80_Players() { Unk_16672c0(this); }
+
+    u64 data[0x430 / 8];
+};
+
+// Counts the players that weren't let in; never back to 0.
+struct Unk_27fac38_t {
+    void Unk_Count() { field_2fd = field_2fd == 0xff ? 1 : field_2fd + 1; }
+
+    u8 _0[0x2fd];
+    u8 field_2fd;
+};
+extern Unk_27fac38_t Unk_27fac38;
+
+// 0x71016b7e80
+u64 Unk_16b7e80(void* a0) {
+    Unk_16b80a0_Self* self = static_cast<Unk_16b80a0_Self*>(a0);
+    static_cast<const nn::pia::common::StationAddress&>(self->m_address)
+        .vf5(nn::pia::Unk_16b0630_flags(0x80000000000));
+    self->field_b9 = true;
+    Unk_16af910_Station* station = Unk_GetStations()->vf11(&self->m_address);
+    if (station == nullptr || station->field_48 != 5) {
+        Unk_SetStep(self, Unk_16b7e40, "ProcessJoinRequestJob::InitialStep");
+        return 0;
+    }
+    const u8 reason = Unk_16a6d50(reinterpret_cast<Unk_16a8390*>(Unk_27fb2d8),
+                                  reinterpret_cast<nn::pia::transport::Station*>(station));
+    if (reason != 0xff) {
+        self->m_reason = reason;
+        Unk_SetStep(self, Unk_16b8000, "ProcessJoinRequestJob::SendJoinRefused");
+        return 0;
+    }
+    if (Unk_27fb2d8->field_60 != nullptr) {
+        Unk_16b7e80_Players players;
+        Unk_165e060 result = Unk_169d670(Unk_16a56c0_get(Unk_Mesh<Unk_16a56c0>()),
+                                         reinterpret_cast<u64>(station), reinterpret_cast<Unk_169cfe0_Players*>(&players));
+        if (result.m_Value != 0) {
+            Unk_SetStep(self, Unk_16b7e40, "ProcessJoinRequestJob::InitialStep");
+            return 0;
+        }
+        if (!Unk_27fb2d8->field_60(reinterpret_cast<Unk_169cfe0_Players*>(&players))) {
+            self->m_reason = 1;
+            Unk_27fac38.Unk_Count();
+            Unk_SetStep(self, Unk_16b8000, "ProcessJoinRequestJob::SendJoinRefused");
+            return 0;
+        }
+    }
+    Unk_SetStep(self, reinterpret_cast<void (*)(void*)>(Unk_16b80a0), "ProcessJoinRequestJob::SendJoinResponse");
+    return 0;
+}
+
 // 0x71016b80a0
 // NON_MATCHING: the pointer to the first message's id is made after the loop's count, not before it.
 u64 Unk_16b80a0(void* a0) {
@@ -406,10 +484,10 @@ u64 Unk_16b80a0(void* a0) {
             void* sender = Unk_16a8380_get(Unk_Mesh<Unk_16a8380>());
             void* data = buffers[i];
             u32 size = sizes[i];
-            u64 mask =
-                static_cast<Unk_16af910_Self*>(Unk_16a7ec0_get(Unk_Mesh<Unk_16a7ec0>()))->vf3() & 0xffffffff;
+            Unk_16c1030_Id protocol =
+                static_cast<Unk_16af910_Self*>(Unk_16a7ec0_get(Unk_Mesh<Unk_16a7ec0>()))->vf3();
             Unk_165e060 result = Unk_16c0d50(sender, &self->m_acks[i], data, size,
-                                             &station->m_address, mask, self->m_deadline);
+                                             &station->m_address, protocol, self->m_deadline);
             if (result.m_Value != 0) {
                 // takes back those that were sent
                 for (int j = i; j > 0; j--) {

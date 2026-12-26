@@ -118,7 +118,7 @@ PKMN_OFFSET_ASSERT(Unk_16b8cb0_Self, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_16b8cb0_Self, field_fc, 0xfc);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 bool Unk_16a5480(void*, u8);
-void Unk_16a54e0(void*, u32);
+void Unk_16a54e0(void*, u8);
 void Unk_169bef0(void*);
 void Unk_16b5360(void*);
 Unk_16a1210_Local60_ Unk_16a1f80(void*, u64);
@@ -127,7 +127,8 @@ void Unk_16a1b90(void*);
 extern void* Unk_27fc2d8;
 extern void* Unk_27fb2d8;
 extern Unk_27fa890_Data_0* Unk_27fa890;
-u32 Unk_16b8dc0(void*, void*);
+struct Unk_16bcaa0_Job;
+u32 Unk_16b8dc0(Unk_16bcaa0_Job*, const u8*);
 void Unk_16b9050(void*, bool);
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_16b9170(void*);
@@ -209,7 +210,7 @@ u64 Unk_16a1210(void* a0) {
 // 0x71016b8cb0
 u32 Unk_16b8cb0(void* a0, void* a1, u32, bool a3) {
     Unk_16b8cb0_Self* self = static_cast<Unk_16b8cb0_Self*>(a0);
-    u32 r0 = Unk_16b8dc0(self, a1);
+    u32 r0 = Unk_16b8dc0(reinterpret_cast<Unk_16bcaa0_Job*>(self), static_cast<const u8*>(a1));
     if (r0 == 4) {
         u32 v0 = a3;
         Unk_16b9050(self, v0 != 0);

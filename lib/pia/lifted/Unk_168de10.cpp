@@ -314,7 +314,7 @@ u64 Unk_16a7c10(void*);
 bool Unk_16b7dc0(void*);
 struct Unk_16bcaa0_Job;
 void Unk_16bcaa0(Unk_16bcaa0_Job*);
-void Unk_16a5730(void*, u32, u32);
+void Unk_16a5730(void*, u32, u8);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_16a6900_call(void*, u32);
 extern Unk_27fac38_Data Unk_27fac38;

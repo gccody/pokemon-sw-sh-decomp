@@ -3,6 +3,10 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
+
+struct Unk_1655080;
+struct Unk_16c93a0_Self;
+namespace nn { namespace pia { class Unk_1652c70; } }
 #include <types.h>
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
@@ -107,7 +111,7 @@ struct Unk_245da58 {
 struct nn::pia::session::MeshLayerController {
     f64 vf5();
 };
-nn::pia::Unk_165e060 Unk_16c93a0(void*, u64, u32, u16, u16, u16, void*);
+nn::pia::Unk_165e060 Unk_16c93a0(Unk_16c93a0_Self*, Unk_1655080*, u32, u16, u16, u16, const nn::pia::Unk_1652c70*);
 bool Unk_15a0ba0(void*, nn::nex::ProtocolCallContext*, u32);
 void Unk_1655190_update(Unk_1655190*);
 void Unk_165c600_call(Unk_165c600*);
@@ -128,7 +132,7 @@ nn::pia::Unk_165e060 Unk_16d63e0(void* a0, u64 a1, u32 a2, u32 a3, u32 a4, u32 a
     Unk_16d63e0_Self_258* p0 = self->field_258;
     if (p0 != nullptr) {
         self->field_c8 = p0->vf12();
-        return Unk_16c93a0(self, a1, a2, static_cast<u16>(a3), static_cast<u16>(a4), static_cast<u16>(a5), a6);
+        return Unk_16c93a0(reinterpret_cast<Unk_16c93a0_Self*>(self), reinterpret_cast<Unk_1655080*>(a1), a2, static_cast<u16>(a3), static_cast<u16>(a4), static_cast<u16>(a5), static_cast<const nn::pia::Unk_1652c70*>(a6));
     }
     return nn::pia::Unk_165e060Value<0x10c08>();
 }

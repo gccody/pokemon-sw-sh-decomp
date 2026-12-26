@@ -63,15 +63,21 @@ s8 Unk_1749db0_get(const Unk_1749db0*);
 bool Unk_1653a70(void*);
 nn::pia::Unk_165e060 Unk_16d1f00(void*, u64, void*, u32, bool, u8);
 
+// A time, passed by value (it isn't trivially copied, as its place on the stack shows).
+struct Unk_16cd1a0_Time {
+    explicit Unk_16cd1a0_Time(u64 time) : field_0(time) {}
+    Unk_16cd1a0_Time(const Unk_16cd1a0_Time& other) : field_0(other.field_0) {}
+    u64 field_0;
+};
+
 // 0x71016d18c0
-void Unk_16d18c0(void* a0, u8 a1, void* a2, void* a3, u32 a4) {
+void Unk_16d18c0(void* a0, u8 a1, void* a2, Unk_16cd1a0_Time a3, u32 a4) {
     Unk_16d18c0_Self* self = static_cast<Unk_16d18c0_Self*>(a0);
-    u64* p3_ = static_cast<u64*>(a3);
     nn::pia::nex::NatProbeData l0;
     l0.field_8 = Unk_1749da0_get(reinterpret_cast<const Unk_1749da0*>(self->field_48));
     l0.field_18 = Unk_1749d90_get(reinterpret_cast<const Unk_1749d90*>(self->field_48));
     l0.field_c = a1;
-    l0.field_10 = *p3_;
+    l0.field_10 = a3.field_0;
     u32 l2[0x5];
     u32 l3;
     nn::pia::Unk_165e060 l1 = (&l0)->nn::pia::nex::NatProbeData::vf2(reinterpret_cast<u8*>(l2), &l3, 0x14);

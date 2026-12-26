@@ -65,7 +65,7 @@ struct Unk_174de50_Result {
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9(u32);
+    virtual void vf9(u8);
 };
 struct Unk_16a5730_Local40 {
     Unk_16a5730_Local40() {}
@@ -265,7 +265,7 @@ void* Unk_16a56d0(void* a0, u32 a1) {
 }
 
 // 0x71016a5730
-Unk_16a5730_Self_120* Unk_16a5730(void* a0, u32 a1, u32 a2) {
+Unk_16a5730_Self_120* Unk_16a5730(void* a0, u32 a1, u8 a2) {
     Unk_16a5730_Self* self = static_cast<Unk_16a5730_Self*>(a0);
     if (a1 == 0) {
         Unk_174de50_Result* r0 = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8));
@@ -274,7 +274,7 @@ Unk_16a5730_Self_120* Unk_16a5730(void* a0, u32 a1, u32 a2) {
     u64 l1;
     Unk_16a5730_Local40 l0;
     if (self->field_58 != 0) {
-        new (&l0) Unk_16a5730_Local40(Unk_174e000(Unk_27fc2d8, &l1, static_cast<u8>(a2)));
+        new (&l0) Unk_16a5730_Local40(Unk_174e000(Unk_27fc2d8, &l1, a2));
         reinterpret_cast<void (*)(u64, u64)>(self->field_58)(static_cast<u64>(a1), l1);
     }
     bool v1;

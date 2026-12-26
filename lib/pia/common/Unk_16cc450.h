@@ -59,11 +59,39 @@ public:
         m_List.Unk_16580c0(&m_List.m_Root, &entry->node);
         return &entry->data;
     }
+    // The same, but it's the first of those in use.
+    T* Unk_AddFirst() {
+        nn::pia::common::Unk_16580b0_node* node = m_Pool.Unk_16581f0();
+        Entry* entry =
+            node != nullptr
+                ? reinterpret_cast<Entry*>(reinterpret_cast<u64>(node) - static_cast<s64>(m_Pool.m_Offset))
+                : nullptr;
+        new (entry) Entry;
+        m_List.Unk_16580f0(&m_List.m_Root, &entry->node);
+        return &entry->data;
+    }
+    // Those in use, one after the other.
+    Entry* Unk_First() { return reinterpret_cast<Entry*>(m_List.m_Root.next); }
+    Entry* Unk_End() { return reinterpret_cast<Entry*>(&m_List.m_Root); }
+    static Entry* Unk_Next(Entry* entry) { return reinterpret_cast<Entry*>(entry->node.next); }
     // Gives an element back.
     void Unk_Remove(T* data) {
         Entry* entry = reinterpret_cast<Entry*>(reinterpret_cast<u64>(data) - offsetof(Entry, data));
         m_List.Unk_1658120(&entry->node);
         m_Pool.Unk_16580f0(&m_Pool.m_Root, ToNode(entry));
+    }
+    // The same, after destroying it.
+    void Unk_Destroy(T* data) {
+        Entry* entry = reinterpret_cast<Entry*>(reinterpret_cast<u64>(data) - offsetof(Entry, data));
+        data->~T();
+        m_List.Unk_1658120(&entry->node);
+        m_Pool.Unk_16580f0(&m_Pool.m_Root, ToNode(entry));
+    }
+    // Destroys an entry and returns the one after it.
+    Entry* Unk_Erase(Entry* entry) {
+        Entry* next = Unk_Next(entry);
+        Unk_Destroy(&entry->data);
+        return next;
     }
     nn::pia::common::Unk_16580b0_node* ToNode(void* entry) {
         return reinterpret_cast<nn::pia::common::Unk_16580b0_node*>(m_Pool.m_Offset + reinterpret_cast<u64>(entry));

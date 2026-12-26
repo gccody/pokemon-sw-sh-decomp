@@ -150,7 +150,8 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 u32 Unk_16c1140(void*, u64, u32);
 void* Unk_16a8380_get(const Unk_16a8380*);
 u32 Unk_165c9d0_get(const Unk_165c9d0*);
-nn::pia::Unk_165e060 Unk_16b7920(void*, u8, u8, void*, void*, void*);
+struct Unk_16b7920_Self;
+nn::pia::Unk_165e060 Unk_16b7920(Unk_16b7920_Self*, u8, u8, bool*, u32*, u32*);
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 void Unk_16b2750(void*, u32, u32);
 void Unk_16b7ab0(u64, u8, bool);
@@ -252,7 +253,7 @@ void Unk_16adb00(void*, void* a1) {
     u8 l1;
     u32 l2;
     u32 l3;
-    nn::pia::Unk_165e060 l0 = Unk_16b7920(p4, Unk_16a7ea0_get(reinterpret_cast<const Unk_16a7ea0*>(p3)), v1, &l1, &l2, &l3);
+    nn::pia::Unk_165e060 l0 = Unk_16b7920(static_cast<Unk_16b7920_Self*>(p4), Unk_16a7ea0_get(reinterpret_cast<const Unk_16a7ea0*>(p3)), v1, reinterpret_cast<bool*>(&l1), &l2, &l3);
     if (l0.m_Value != 0) {
         return;
     }

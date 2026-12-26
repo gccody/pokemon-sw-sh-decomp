@@ -58,9 +58,9 @@ extern void* Unk_27fc2d8;
 
 s32 Unk_171b0c0(u32, s32);
 s32 Unk_171b080(u32);
-bool Unk_173c950(void*, void*, bool, u32, bool);
+bool Unk_173c950(void*, Unk_16aa1b0_Packet*, bool, u32, bool);
 void* Unk_173c9c0(void*, u64, bool, bool);
-u64 Unk_173ca60(u64, void*, u32);
+u64 Unk_173ca60(u64, Unk_16aa1b0_Packet*, u32);
 void* Unk_173bb80(Unk_173bd40*);
 void Unk_173eb50_set(Unk_173eb50*, u64);
 void Unk_173eb60(void*, void*, u32, bool, bool);

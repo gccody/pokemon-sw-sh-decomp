@@ -31,6 +31,9 @@ namespace nn { namespace socket { u64 SendTo(s32, const void*, u64, nn::socket::
 void* Unk_165ba30_update(void*);
 namespace nn { namespace socket { u32 GetLastErrno(); }}
 nn::pia::Unk_165e060 Unk_165ad70(u32);
+nn::pia::Unk_165e060 Unk_165ae10(u32);
+void Unk_165b9e0(void*, void*);
+namespace nn { namespace socket { s64 RecvFrom(s32, void*, u64, nn::socket::MsgFlag, nn::socket::SockAddr*, u32*); }}
 
 // 0x710165b5f0
 nn::pia::Unk_165e060 Unk_165b5f0(void* a0, void* a1, s32 a2, void* a3, void* a4) {
@@ -58,4 +61,35 @@ nn::pia::Unk_165e060 Unk_165b5f0(void* a0, void* a1, s32 a2, void* a3, void* a4)
         return Unk_165ad70(r1);
     }
     return nn::pia::Unk_165e060Value<0x10c07>();
+}
+
+// What a receive that failed ends with. The socket may have been closed meanwhile.
+inline nn::pia::Unk_165e060 Unk_165b490_Error(const Unk_165b5f0_Self* self, const s32& socket) {
+    const u32 error = nn::socket::GetLastErrno();
+    if (error == 9) {
+        if (socket == self->field_0) return nn::pia::Unk_165e060Value<0x10c07>();
+        return nn::pia::Unk_165e060Value<0x2c09>();
+    }
+    return Unk_165ae10(error);
+}
+
+// 0x710165b490
+nn::pia::Unk_165e060 Unk_165b490(void* a0, u64 data, u32 size, void* from, u64 a4, void* received, u32 a6) {
+    Unk_165b5f0_Self* self = static_cast<Unk_165b5f0_Self*>(a0);
+    const s32 socket = self->field_0;
+    if (socket < 0) {
+        return nn::pia::Unk_165e060Value<0x10c07>();
+    }
+    Unk_165b5f0_S0 address;
+    Unk_165b950(&address);
+    u32 length = 0x10;
+    const s64 count = nn::socket::RecvFrom(socket, reinterpret_cast<void*>(data), static_cast<s32>(size), static_cast<nn::socket::MsgFlag>(0x80),
+                                           static_cast<nn::socket::SockAddr*>(Unk_165ba30_update(&address)), &length);
+    if (count < 0) {
+        return Unk_165b490_Error(self, socket);
+    }
+    if (count == 0) return nn::pia::Unk_165e060Value<0x2c09>();
+    if (from != nullptr) Unk_165b9e0(&address, from);
+    if (received != nullptr) *static_cast<u32*>(received) = count;
+    return nn::pia::Unk_165e060Value<0>();
 }

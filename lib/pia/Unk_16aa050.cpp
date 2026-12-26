@@ -134,3 +134,71 @@ void* Unk_16aa9d0(void* a0, void* data, u32 stations, u32 size, bool a, bool b, 
     Unk_16aa380(self, stations, total, limit, a, b, c, d);
     return self->field_fd8 == 0 ? nullptr : self->field_38;
 }
+
+// To the stations of a mask: packets that are for some of them are filled up,
+// and new ones are made for the others.
+// 0x71016aa380
+bool Unk_16aa380(void* a0, u32 stations, u32 total, u32 limit, bool a, bool b, bool c, bool d) {
+    auto* self = static_cast<Unk_16aa1b0_Self*>(a0);
+    if (stations == 0) return true;
+    Unk_16aa1b0_Ring* ring = self->field_30;
+    s32 i = ring->field_8;
+    if (b) i = ring->field_c;
+    while (stations != 0) {
+        Unk_16aa1b0_Packet* packet;
+        u32 part;
+        if (i == ring->field_c) {
+            const s32 last = Unk_171b0c0(stations, self->field_fe8);
+            part = stations;
+            if (last >= 0) part = stations & ~(~0u << (last + 1));
+            stations &= ~part;
+            const u32 count = Unk_171b080(part);
+            Unk_165fb30 address;
+            u8 station;
+            if (count == 1) {
+                station = Unk_171b080((part & -part) - 1);
+                if (Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))->Unk_174b020(&address, station).m_Value != 0) continue;
+            } else {
+                address.Unk_165fb70();
+                station = 0xfd;
+            }
+            bool ready = true;
+            u8 v0 = 0;
+            nn::pia::transport::Station* target = nullptr;
+            if (self->field_1038 <= 0x1f) {
+                if (station <= 0x1f) {
+                    target = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8))->vf9(station);
+                    if (target != nullptr && d) {
+                        v0 = target->field_78;
+                        if (v0 == 0) {
+                            target->vf3(Unk_173bb10_Event(0x4000000000));
+                            ready = false;
+                        }
+                    }
+                }
+            } else {
+                v0 = 1;
+            }
+            packet = ready ? static_cast<Unk_16aa1b0_Packet*>(Unk_173c9c0(self, reinterpret_cast<u64>(&address), b, c)) : nullptr;
+            if (packet == nullptr) return false;
+            const u16 id = target != nullptr ? target->field_58.Unk_17490f0() : 0;
+            packet->field_5ec = station;
+            packet->field_5f0 = part;
+            packet->field_e = id;
+            packet->field_d = v0;
+            self->field_1040 |= part;
+            i = i + 1 >= static_cast<s32>(ring->field_0->field_0) ? 0 : i + 1;
+        } else {
+            packet = ring->field_0->Unk_At(i);
+            i = i + 1 >= static_cast<s32>(ring->field_0->field_0) ? 0 : i + 1;
+            if (!Unk_173c950(self, packet, c, limit, d)) continue;
+            part = packet->field_5f0;
+            if (part == 0) continue;
+            if ((part & stations) != part) continue;
+            stations &= ~part;
+        }
+        const u64 place = Unk_173ca60(reinterpret_cast<u64>(self), packet, total);
+        Unk_173eed0(self->field_38, reinterpret_cast<u64>(packet), place, part, a, true, false);
+    }
+    return true;
+}
