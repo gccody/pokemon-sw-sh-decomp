@@ -113,6 +113,8 @@ public:
 
     static Entry* ToEntry(Unk_16580b0_node* node) { return reinterpret_cast<Entry*>(node); }
 
+    Unk_165e060 Unk_1734cc0(u16 capacity);  // makes the entries (32 at most)
+    void Unk_1734cc0_SetEntries(void* memory, u32 capacity);
     Unk_165e060 Unk_1734ed0_add(u64 id, u32 field_18, u32 field_0, bool field_9);
     Unk_165e060 Unk_1734fd0(u64 id);
     Data* Unk_17350a0(u64 id);
@@ -149,6 +151,9 @@ public:
     u8 _0[0x8];
     Unk_16580b0 m_List;
     Unk_16580b0 m_Pool;
+    Entry* m_Entries;
+    u32 m_Capacity;
+    u64* m_Memory;
 };
 PKMN_OFFSET_ASSERT(Unk_1734ed0::Data, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_1734ed0::Data, field_1c, 0x1c);
@@ -156,6 +161,9 @@ PKMN_SIZE_ASSERT(Unk_1734ed0::Data, 0x20);
 PKMN_SIZE_ASSERT(Unk_1734ed0::Entry, 0x30);
 PKMN_OFFSET_ASSERT(Unk_1734ed0, m_List, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1734ed0, m_Pool, 0x20);
+PKMN_OFFSET_ASSERT(Unk_1734ed0, m_Entries, 0x38);
+PKMN_OFFSET_ASSERT(Unk_1734ed0, m_Capacity, 0x40);
+PKMN_OFFSET_ASSERT(Unk_1734ed0, m_Memory, 0x48);
 
 }  // namespace common
 }  // namespace pia

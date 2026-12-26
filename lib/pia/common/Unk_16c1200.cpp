@@ -51,9 +51,24 @@ void Unk_16c1200::Unk_16c12f0() {
     }
 }
 
+// Every entry of the memory, put in the pool.
+inline void Unk_16c1390_Set(Unk_16c1200* self, void* memory, u32 capacity) {
+    if (memory == nullptr || capacity == 0) {
+        return;
+    }
+    self->m_Entries = static_cast<Unk_16c1200::Entry*>(memory);
+    self->m_Capacity = capacity;
+    for (u32 i = 0; i < capacity; i++) {
+        Unk_16c1200::Entry* entry = &self->m_Entries[i];
+        entry->node.prev = nullptr;
+        entry->node.next = nullptr;
+        self->m_Pool.Unk_16580c0(&self->m_Pool.m_Root,
+                                 reinterpret_cast<Unk_16580b0_node*>(
+                                     reinterpret_cast<uintptr_t>(entry) + self->m_Pool.m_Offset));
+    }
+}
+
 // 0x71016c1390
-// NON_MATCHING: block layout: the original keeps each return's result store in its own block and
-// puts the shared result copy last, after the success path; the same instructions otherwise.
 Unk_165e060 Unk_16c1200::Unk_16c1390(u32 capacity) {
     if (capacity == 0) {
         return Unk_165e060Value<0x10c07>();
@@ -61,27 +76,11 @@ Unk_165e060 Unk_16c1200::Unk_16c1390(u32 capacity) {
     if (m_Memory != nullptr) {
         return Unk_165e060Value<0x10c02>();
     }
-    u32 size = capacity * sizeof(Entry);
-    u32 count = size / sizeof(u64);
-    u64* memory = static_cast<u64*>(operator new(sizeof(u64) * count, Unk_1652bd0()));
-    if (memory != nullptr) {
-        for (size_t i = 0; i != count; i++) {
-            memory[i] = 0;
-        }
-    }
-    m_Memory = memory;
+    m_Memory = Unk_NewWordsOfSize(capacity * sizeof(Entry));
     if (m_Memory == nullptr) {
         return Unk_165e060Value<0x10c01>();
     }
-    m_Entries = reinterpret_cast<Entry*>(m_Memory);
-    m_Capacity = capacity;
-    for (u32 i = 0; i < capacity; i++) {
-        Entry* entry = &m_Entries[i];
-        entry->node.prev = nullptr;
-        entry->node.next = nullptr;
-        m_Pool.Unk_16580c0(&m_Pool.m_Root, reinterpret_cast<Unk_16580b0_node*>(
-                                               reinterpret_cast<uintptr_t>(entry) + m_Pool.m_Offset));
-    }
+    Unk_16c1390_Set(this, m_Memory, capacity);
     field_48 = capacity;
     return Unk_165e060Value<0>();
 }
@@ -94,8 +93,9 @@ void Unk_16c1200::Unk_16c1530() {
             Unk_16580b0_node* next = node->next;
             node->prev = nullptr;
             node->next = nullptr;
-            m_Pool.Unk_16580f0(&m_Pool.m_Root, reinterpret_cast<Unk_16580b0_node*>(
-                                                   reinterpret_cast<uintptr_t>(node) + m_Pool.m_Offset));
+            m_Pool.Unk_16580f0(&m_Pool.m_Root,
+                               reinterpret_cast<Unk_16580b0_node*>(
+                                   reinterpret_cast<uintptr_t>(node) + m_Pool.m_Offset));
             node = next;
         }
         m_List.Unk_16580b0_init();

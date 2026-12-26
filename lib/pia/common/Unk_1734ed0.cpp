@@ -1,4 +1,5 @@
 // Scope: common
+#include "pia/common/Unk_17162d0.h"
 #include "pia/common/Unk_1734ed0.h"
 
 // The reserved placement form (<new>; Pia builds without libc++'s headers).
@@ -9,6 +10,35 @@ inline void* operator new(size_t, void* where) noexcept {
 namespace nn {
 namespace pia {
 namespace common {
+
+// Every entry of the memory, put in the pool.
+inline void Unk_1734ed0::Unk_1734cc0_SetEntries(void* memory, u32 capacity) {
+    if (memory == nullptr || capacity == 0) {
+        return;
+    }
+    m_Entries = static_cast<Entry*>(memory);
+    m_Capacity = capacity;
+    for (u32 i = 0; i < capacity; i++) {
+        Entry* entry = &m_Entries[i];
+        entry->node.prev = nullptr;
+        entry->node.next = nullptr;
+        m_Pool.Unk_16580c0(&m_Pool.m_Root,
+                           reinterpret_cast<Unk_16580b0_node*>(reinterpret_cast<uintptr_t>(entry) +
+                                                               m_Pool.m_Offset));
+    }
+}
+
+// 0x7101734cc0
+Unk_165e060 Unk_1734ed0::Unk_1734cc0(u16 capacity) {
+    if (capacity == 0 || capacity > 32) {
+        return Unk_165e060Value<0x10c07>();
+    }
+    if (m_Memory == nullptr) {
+        m_Memory = Unk_NewWordsOfSize(capacity * sizeof(Entry));
+        Unk_1734cc0_SetEntries(m_Memory, capacity);
+    }
+    return Unk_165e060Value<0>();
+}
 
 // 0x7101734ed0
 // NON_MATCHING: the bool parameter's mask (`and #1`) is computed at entry instead of after the
@@ -53,7 +83,7 @@ Unk_165e060 Unk_1734ed0::Unk_1734fd0(u64 id) {
             entry->data.field_1f = false;
             m_List.Unk_1658120(&entry->node);
             m_Pool.Unk_16580f0(&m_Pool.m_Root, reinterpret_cast<Unk_16580b0_node*>(
-                                                    reinterpret_cast<u8*>(entry) + m_Pool.m_Offset));
+                                                   reinterpret_cast<u8*>(entry) + m_Pool.m_Offset));
             return Unk_165e060Value<0>();
         }
     }
