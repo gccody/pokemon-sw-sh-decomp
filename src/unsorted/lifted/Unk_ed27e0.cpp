@@ -6,7 +6,6 @@
 #include <new>
 
 struct Unk_59b060;
-struct Unk_69a210;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -436,7 +435,11 @@ extern u32 Unk_2771620;
 Unk_ed3840_Local220 Unk_6829a0(u64);
 void Unk_ee2510(void*, void*, u32);
 void Unk_682dd0(void*);
-void Unk_69a210_call(Unk_69a210*, u32, void*);
+struct Unk_611bd0_Fields;
+class Unk_23a20c8 {
+public:
+    void Unk_69a210(u32 arg1, const Unk_611bd0_Fields& record);
+};
 void Unk_63d820(void*, void*);
 void Unk_63b210(void*, void*, void*);
 void Unk_ed0a20(Unk_59b060*, u64, bool);
@@ -535,7 +538,8 @@ void Unk_ed3840(void* a0) {
         return;
     }
     Unk_ed3840_Local220 l1 = Unk_6829a0(v0);
-    Unk_69a210_call(static_cast<Unk_69a210*>(p1), 0, &l1);
+    reinterpret_cast<Unk_23a20c8*>(p1)->Unk_69a210(0,
+                                                   reinterpret_cast<const Unk_611bd0_Fields&>(l1));
     Unk_682dd0(&l1);
     self->field_1a0->vf13(0);
     if (self->field_198 == 0) {

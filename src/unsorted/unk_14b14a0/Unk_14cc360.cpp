@@ -8,7 +8,6 @@
 #include "unsorted/Unk_611bd0.h"
 
 void Unk_682dd0(void* self);
-void Unk_699f60(void* self, void* other);
 extern const u32 Unk_24436e0;
 extern u64* Unk_24ba4e0;
 
@@ -16,7 +15,8 @@ struct Unk_14cc360_Item {
     Unk_14cc360_Item() { ::new (static_cast<void*>(this)) Unk_611bd0_Fields(); }
     ~Unk_14cc360_Item() { Unk_682dd0(this); }
     Unk_14cc360_Item& operator=(const Unk_14cc360_Item& other) {
-        Unk_699f60(this, const_cast<Unk_14cc360_Item*>(&other));
+        reinterpret_cast<Unk_611bd0_Fields&>(*this) =
+            reinterpret_cast<const Unk_611bd0_Fields&>(other);
         return *this;
     }
     Unk_14cc360_Item& operator=(Unk_14cc360_Item&& other) {

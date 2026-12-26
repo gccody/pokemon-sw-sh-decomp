@@ -895,7 +895,7 @@ struct Unk_ed8aa0_Arg2_0_48 {
     virtual void vf3();
 };
 struct Unk_23a20c8 {
-    Unk_23a20c8(void*);
+    explicit Unk_23a20c8(const Unk_239a418_Ref<Unk_239a418>&);
     u64 _0[0x1];
     Unk_ed8aa0_Arg1* field_8;
     Unk_23a20c8* field_10;
@@ -1692,7 +1692,7 @@ Unk_23a20c8* Unk_ed8aa0(u64, void* a1, void* a2) {
     if (p0 != nullptr) {
         reinterpret_cast<Unk_ed8aa0_Arg2_0_48*>(&p0->field_48)->vf2();
     }
-    new (r1) Unk_23a20c8(&l0);
+    new (r1) Unk_23a20c8(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(l0));
     Unk_ed8aa0_Arg2_0* p1 = l0;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_ed8aa0_Arg2_0_48*>(&p1->field_48)->vf3();

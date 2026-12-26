@@ -11,11 +11,6 @@
 #include "gflib3/Unk_65f110.h"
 #include "unsorted/Unk_2771620.h"
 
-// The type 0x7102774000: its getter is out of line (0x71005eb880).
-struct Unk_2774000 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-
 // A listener: told the list's handle when it's added (slot 0, the reference
 // passed by value), run through slot 1. The name is the one the vector of
 // them has (src/gflib3/families/Unk_5ac520.cpp).
@@ -30,7 +25,7 @@ public:
 // claims Unk_239abd0
 class Unk_239abd0 : public Unk_239a458 {
 public:
-    const Unk_239a418_Type* vf_type() override { return Unk_2774000::Unk_GetType(); }
+    const Unk_239a418_Type* vf_type() override;
     virtual void vf6(Unk_5edec0* listener) = 0;
     virtual void vf7(Unk_5edec0* listener) = 0;
     virtual void vf8() = 0;
@@ -41,18 +36,25 @@ public:
 // claims Unk_239ac28
 class Unk_239ac28 : public Unk_239a498 {
 public:
-    const Unk_239a418_Type* vf_type() override { return Unk_2774000::Unk_GetType(); }
+    const Unk_239a418_Type* vf_type() override;
 };
 
-// Both through one class, as Unk_239a418's.
-class Unk_239ab90_Interfaces : public Unk_239abd0, public Unk_239ac28 {
+// Both through one class, as Unk_239a418's: the type 0x7102774000, whose getter
+// is out of line (0x71005eb880).
+class Unk_2774000 : public Unk_239abd0, public Unk_239ac28 {
 public:
-    static const Unk_239a418_Type* Unk_GetType() { return Unk_2774000::Unk_GetType(); }
+    static const Unk_239a418_Type* Unk_GetType();
 };
+inline const Unk_239a418_Type* Unk_239abd0::vf_type() {
+    return Unk_2774000::Unk_GetType();
+}
+inline const Unk_239a418_Type* Unk_239ac28::vf_type() {
+    return Unk_2774000::Unk_GetType();
+}
 
 // The abstract object, 0x60 bytes: its D0 is a trap.
 // claims Unk_239ab90
-class Unk_239ab90 : public Unk_239a418_Base, public Unk_239ab90_Interfaces {
+class Unk_239ab90 : public Unk_239a418_Base, public Unk_2774000 {
 public:
     Unk_239ab90();
     ~Unk_239ab90() override {}

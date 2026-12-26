@@ -12,7 +12,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a4c0.h"
-#include "gflib3/Unk_239a820.h"
+#include "gflib3/Unk_Callable.h"
 #include "gflib3/Unk_239aa40.h"
 #include "gflib3/Unk_239ad28.h"
 #include "gflib3/Unk_239b070.h"
@@ -144,7 +144,7 @@ public:
     void vf0(Unk_239a418_Ref<Unk_239a418_Handle> handle) override;
     void vf1() override;
 
-    Unk_239a820_Callable field_10;
+    Unk_Callable<> field_10;
     Unk_239a418_Ref<Unk_239a418_Handle> field_90;
 };
 PKMN_OFFSET_ASSERT(Unk_239a820, field_10, 0x10);

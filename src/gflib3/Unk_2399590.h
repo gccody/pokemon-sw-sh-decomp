@@ -176,6 +176,8 @@ public:
     // 0x71005d1970: adds a parent (if it isn't one yet), and itself to the
     // parent's children (if it isn't one yet).
     void Unk_5d1970(Unk_2399590* parent);
+    // 0x71005d1ea0: takes over a node to run after it.
+    void Unk_5d1ea0(Unk_239a418_Ref<Unk_2399590> node);
     // 0x71005d2270: links it to the nodes it was given (+0xc0 and +0xf0), or to
     // the registry's root and end.
     void Unk_5d2270(Unk_2399590* root, Unk_2399590* end);
