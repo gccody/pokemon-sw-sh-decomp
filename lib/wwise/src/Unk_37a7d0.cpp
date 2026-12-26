@@ -12,7 +12,8 @@ using Unk_38acc0_Array = Unk_Array<Unk_38acc0_Item*, Unk_PoolDefault, 1u>;
 
 void Unk_35b5d0(void* object);  // frees it
 void Unk_37a260(void* self, u64 from, void* to);
-u32 Unk_37fbd0(void* self, void* arg);
+struct Unk_380dd0_Params;
+u32 Unk_37fbd0(void* self, Unk_380dd0_Params* params);
 void Unk_3790e0(Unk_378d40_Array* self);
 void Unk_38acb0_set(void* self, Unk_38acb0_arg1* item);  // counts one more use
 void Unk_38acc0(Unk_38acc0_Array* self, Unk_38acc0_Item* item);  // and one less
@@ -73,5 +74,5 @@ u32 Unk_37a7d0(void* self, Unk_37a7d0_Arg* arg) {
     if (params.field_18.field_0 == nullptr)
         return 2;
     arg->field_88 = &params;
-    return Unk_37fbd0(self, arg);
+    return Unk_37fbd0(self, reinterpret_cast<Unk_380dd0_Params*>(arg));
 }
