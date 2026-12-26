@@ -19,7 +19,7 @@ bool Unk_812e90_check(const Unk_812e90* self);
 void Unk_812cf0_clearField10(Unk_812cf0* self);
 bool Unk_831030_check(const Unk_831030* self);
 // Variadic, like Unk_8150c0.
-void Unk_816500(void* que, u32 arg1, u16 id, ...);
+void Unk_816500(void* que, u16 arg1, u16 id, ...);
 void Unk_80dd60(void* self, const Unk_23acc98_Message* message);
 
 // Appends 0, 0xbf and `value` to the byte list.

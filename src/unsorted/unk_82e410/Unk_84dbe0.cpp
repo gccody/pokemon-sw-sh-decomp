@@ -3,7 +3,7 @@
 #include "unsorted/unk_82e410/Handler.h"
 
 struct Unk_811d90_Self;
-void Unk_816500(void* que, u32 arg1, u16 id, ...);
+void Unk_816500(void* que, u16 arg1, u16 id, ...);
 void Unk_8120c0(const Unk_811d90_Self* self, u16 id);
 void Unk_8120d0(const Unk_811d90_Self* self, u32 arg1, u32 arg2, u16 id);
 void Unk_80f3e0(void* self, u8 client, u16 id);

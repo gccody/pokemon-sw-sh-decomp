@@ -52,7 +52,10 @@ struct Unk_848570_Local68 {
 };
 PKMN_OFFSET_ASSERT(Unk_848570_Local68, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_848570_Local68, field_1, 0x1);
-void Unk_849aa0(void*, void*, void*);
+struct Unk_23ae060;
+struct Unk_849aa0_Arg;
+struct Unk_849aa0_Result;
+void Unk_849aa0(Unk_23ae060*, Unk_849aa0_Result*, const Unk_849aa0_Arg*);
 void* Unk_828d70_getField1320(const Unk_828d70*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 u8 Unk_7cb490(u8);
@@ -89,9 +92,10 @@ void Unk_848570(void* a0, void* a1, void* a2) {
     l0.field_0 = p0;
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x8) = v0;
     l0.field_10 = &l1;
-    Unk_849aa0(Unk_828d70_getField1320(static_cast<const Unk_828d70*>(
-                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
-               &l2, &l0);
+    Unk_849aa0(static_cast<Unk_23ae060*>(Unk_828d70_getField1320(static_cast<const Unk_828d70*>(
+                   Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),
+               reinterpret_cast<Unk_849aa0_Result*>(&l2),
+               reinterpret_cast<const Unk_849aa0_Arg*>(&l0));
     u8 v1 = l2.field_0;
     u8 v2 = l2.field_1;
     u8 v3 = l2.field_2;

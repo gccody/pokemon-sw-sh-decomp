@@ -82,7 +82,7 @@ static inline void Unk_8151d0_WriteAt(Unk_8151d0_Que* self, u16 pos, u16 id, con
 }
 
 // 0x7100816500
-void Unk_816500(void* que, u32 pos, u16 id, ...) {
+void Unk_816500(void* que, u16 pos, u16 id, ...) {
     if (id > 0xbc)
         return;
     va_list list;

@@ -12,13 +12,13 @@ inline u8 Unk_849740_Take(u32 most, u8 left) {
 }
 
 // 0x7100849740
-// Takes as many of a slot's points as `move` says and are left.
-bool Unk_849740(Unk_23acc98* self, Unk_7ee6b0* poke, u16 move, u32, u8 slot) {
+// Takes as many of a slot's points as `item` says and are left.
+u8 Unk_23ae060::Unk_849740(Unk_7ee6b0* poke, u16 item, s32, u8 slot) {
     if (Unk_7efe10(poke) <= slot)
         return false;
     u8 pokeId = Unk_7ee6b0_getField7d(poke);
     u8 left = Unk_7f0110(poke, slot);
-    u32 most = Unk_7f7ae0_call(move, 0x43);
+    u32 most = Unk_7f7ae0_call(item, 0x43);
     u8 value = Unk_849740_Take(most, left);
     if (value == 0)
         return false;
@@ -31,7 +31,7 @@ bool Unk_849740(Unk_23acc98* self, Unk_7ee6b0* poke, u16 move, u32, u8 slot) {
     Unk_SetMessage(arg.field_8, 2, 0x210);
     Unk_AddValue(arg.field_8, pokeId);
     Unk_AddValue(arg.field_8, Unk_7eff10(poke, slot));
-    Unk_84a7a0(Unk_7e0080_Getf00(Unk_23acc98_Holder(self)), result, arg);
+    Unk_84a7a0(Unk_7e0080_Getf00(Unk_23acc98_Holder(this)), result, arg);
     return true;
 }
 

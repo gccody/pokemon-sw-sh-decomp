@@ -13,7 +13,7 @@ PKMN_OFFSET_ASSERT(Unk_8373a0_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_8373a0_Self, field_8, 0x8);
 bool Unk_838620(const Unk_8383b0_Record*);
 u16 Unk_8384f0(const Unk_8383b0_Record*, u8);
-void Unk_816500(void*, u32, u16, ...);
+void Unk_816500(void*, u16, u16, ...);
 u8 Unk_8384e0_getField30(const Unk_8384e0*);
 void Unk_8374b0(u64, void*);
 
