@@ -394,37 +394,6 @@ u8 Unk_14f8030_getField1dc(const Unk_14f8030* self) {
     return self->field_1dc;
 }
 
-struct Unk_14f8840 {
-    u8 _0[0x10];
-    u32 field_10;
-    u8 _14[0x2c];
-    u32 field_40;
-    u8 _44[0x2c];
-    u32 field_70;
-    u8 _74[0x2c];
-    u32 field_a0;
-    u8 _a4[0x2c];
-    u32 field_d0;
-    u8 _d4[0x2c];
-    u32 field_100;
-};
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_14f8840, field_100, 0x100);
-
-// 0x71014f8840
-void Unk_14f8840_set(Unk_14f8840* self) {
-    self->field_10 = 0xffffffff;
-    self->field_40 = 0xffffffff;
-    self->field_70 = 0xffffffff;
-    self->field_a0 = 0xffffffff;
-    self->field_d0 = 0xffffffff;
-    self->field_100 = 0;
-}
-
 struct Unk_1500d10 {
     u8 _0[0x58];
     void* field_58;

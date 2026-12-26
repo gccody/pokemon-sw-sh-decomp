@@ -77,7 +77,8 @@ struct Unk_14d9790_Self_a8_2e8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_14d9790_Self_a8_2e8, field_48, 0x48);
-void Unk_14d9980(void*, u32);
+struct Unk_14d9980_Self;
+void Unk_14d9980(Unk_14d9980_Self*, u32);
 void Unk_14d9aa0(void*);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab440(u64, u64, f32);
@@ -87,7 +88,7 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 
 // 0x71014d9790
 void Unk_14d9790(u64 a0, u32 a1, u32 a2, u32 a3, bool a4) {
-    Unk_14d9980(reinterpret_cast<void*>(a0), a1);
+    Unk_14d9980(reinterpret_cast<Unk_14d9980_Self*>(a0), a1);
     reinterpret_cast<Unk_14d9790_Self*>(a0)->field_160 = a2;
     reinterpret_cast<Unk_14d9790_Self*>(a0)->field_168 = a1;
     reinterpret_cast<Unk_14d9790_Self*>(a0)->field_164 = a3;

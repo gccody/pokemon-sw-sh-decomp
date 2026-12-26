@@ -87,7 +87,8 @@ struct Unk_2445268 : Unk_2445268_0, Unk_2445268_48, Unk_2445268_50, Unk_2445268_
 PKMN_OFFSET_ASSERT(Unk_2445268, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_2445268, field_4e0, 0x4e0);
 PKMN_OFFSET_ASSERT(Unk_2445268, field_698, 0x698);
-void Unk_14f8040(void*);
+struct Unk_14f8040_Self;
+void Unk_14f8040(Unk_14f8040_Self*);
 void Unk_14f0160(void*);
 
 // 0x71014f18d0
@@ -103,6 +104,6 @@ bool Unk_2445268::vf32(u32 a0) {
     if (reinterpret_cast<bool (*)(void*)>(v0)(field_4e0)) {
         return true;
     }
-    Unk_14f8040(field_698);
+    Unk_14f8040(reinterpret_cast<Unk_14f8040_Self*>(field_698));
     return false;
 }
