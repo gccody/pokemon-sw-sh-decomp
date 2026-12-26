@@ -32,10 +32,10 @@ class Unk_bc7280 : public Unk_239a418 {};
 // it sign-extends the key to hash it.
 using Unk_c0a380_Map = Unk_2771620_Map<s32, Unk_239a418_Ref<Unk_bc7280>>;
 
-// Unk_23d9690's map at +0xf8 and its references from +0x638, which
+// Unk_23d9690's map at +0xf8, and its references from +0x638, which
 // Unk_c00060.h leaves unnamed.
 inline Unk_c0a380_Map& Unk_23d9690_MapF8(Unk_23d9690* object) {
-    return *reinterpret_cast<Unk_c0a380_Map*>(&object->_f8[0]);
+    return object->field_f8;
 }
 inline const Unk_239a418_Ref<Unk_239a418>& Unk_23d9690_Ref638(const Unk_23d9690* object,
                                                               s32 index) {

@@ -144,9 +144,9 @@ PKMN_OFFSET_ASSERT(Unk_bc7280, field_180, 0x180);
 // it sign-extends the key to hash it.
 using Unk_c0cdd0_Map = Unk_2771620_Map<s32, Unk_239a418_Ref<Unk_bc7280>>;
 
-// Unk_23d9690's map at +0xf8, which Unk_c00060.h leaves unnamed.
+// Unk_23d9690's map at +0xf8.
 inline Unk_c0cdd0_Map& Unk_23d9690_MapF8(Unk_23d9690* object) {
-    return *reinterpret_cast<Unk_c0cdd0_Map*>(&object->_f8[0]);
+    return object->field_f8;
 }
 
 // The object the command's key picks in the map at +0xf8 of what its handle
