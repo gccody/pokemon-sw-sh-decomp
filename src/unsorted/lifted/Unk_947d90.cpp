@@ -202,7 +202,8 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_98b080(void*, u64, u64, u64, u64);
+class Unk_239a418_Allocator;
+void Unk_98b080(void*, Unk_239a418_Allocator*, u64, u64, u64);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -293,7 +294,7 @@ void Unk_947d90(void* a0, void* a1, u32 a2) {
             p5 = r1;
             v3 = v2;
             v4 = 0xc157261277011d12;
-            Unk_98b080(p5, v3, 0xac6b1274261ea10, v4, v1);
+            Unk_98b080(p5, reinterpret_cast<Unk_239a418_Allocator*>(v3), 0xac6b1274261ea10, v4, v1);
         } else {
             if (a2 == 0x800000) {
                 u32 r2 = Unk_987e20(reinterpret_cast<u64>(self->field_3d0));
@@ -329,7 +330,8 @@ void Unk_947d90(void* a0, void* a1, u32 a2) {
                     self->field_bd0 = nullptr;
                 }
                 self->field_bd0 = r3;
-                Unk_98b080(r3, v5, 0xac6b1274261ea10, 0xf53dee04b9cca662, v1);
+                Unk_98b080(r3, reinterpret_cast<Unk_239a418_Allocator*>(v5), 0xac6b1274261ea10,
+                           0xf53dee04b9cca662, v1);
                 u32 r4 = Unk_987e20(reinterpret_cast<u64>(self->field_3d0));
                 self->field_bf4 = r4;
                 if (r4 == 0x10) {
@@ -368,7 +370,8 @@ void Unk_947d90(void* a0, void* a1, u32 a2) {
                 p5 = r5;
                 v3 = v8;
                 v4 = v6;
-                Unk_98b080(p5, v3, 0xac6b1274261ea10, v4, v1);
+                Unk_98b080(p5, reinterpret_cast<Unk_239a418_Allocator*>(v3), 0xac6b1274261ea10, v4,
+                           v1);
             }
         }
         return;
@@ -405,7 +408,8 @@ void Unk_947d90(void* a0, void* a1, u32 a2) {
         self->field_bd0 = nullptr;
     }
     self->field_bd0 = r7;
-    Unk_98b080(r7, v9, 0xac6b1274261ea10, 0x2c699c0b1880fff6, v1);
+    Unk_98b080(r7, reinterpret_cast<Unk_239a418_Allocator*>(v9), 0xac6b1274261ea10,
+               0x2c699c0b1880fff6, v1);
     u32 r8 = Unk_987e20(reinterpret_cast<u64>(self->field_3d0));
     self->field_bf4 = r8;
     if (r8 == 0x10) {
@@ -443,5 +447,5 @@ void Unk_947d90(void* a0, void* a1, u32 a2) {
     p5 = r9;
     v3 = v10;
     v4 = v6;
-    Unk_98b080(p5, v3, 0xac6b1274261ea10, v4, v1);
+    Unk_98b080(p5, reinterpret_cast<Unk_239a418_Allocator*>(v3), 0xac6b1274261ea10, v4, v1);
 }

@@ -32,6 +32,8 @@ void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_93b600(void*, void*, void*);
 
 // 0x7100938c90
+// NON_MATCHING: a1 is masked to its byte before the call to 0x71008cc930; the original passes it on
+// as it is.
 void Unk_938c90(u64 a0, u8 a1, u32 a2, bool) {
     reinterpret_cast<Unk_938c90_Self*>(a0)->field_20 = 0;
     void* p0 = reinterpret_cast<Unk_938c90_Self*>(a0)->field_28;
