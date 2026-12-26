@@ -211,7 +211,7 @@ struct Unk_f75ec0_Arg1 {
     virtual void vf23();
 };
 struct Unk_2406410 {
-    Unk_2406410(u32, u32, void*, u64, void*);
+    Unk_2406410(bool, bool, void*, u64, void*);
     u64 _0[0x1];
     Unk_f75ec0_Arg1* field_8;
     Unk_2406410* field_10;

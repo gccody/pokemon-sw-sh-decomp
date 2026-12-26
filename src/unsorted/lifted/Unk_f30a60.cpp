@@ -105,7 +105,7 @@ struct Unk_f35530_Arg3_0_48 {
     virtual void vf3();
 };
 struct Unk_2406410 {
-    Unk_2406410(u32, void*, u64, void*);
+    Unk_2406410(bool, void*, u64, void*);
     u64 _0[0x1];
     Unk_f35530_Arg1* field_8;
     Unk_2406410* field_10;

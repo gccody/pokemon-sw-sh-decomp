@@ -3,5 +3,8 @@
 
 #include <types.h>
 
+#include "unsorted/net_btl/Unk_2403e60.h"
+
 // 0x7100fd6250
-template void std::function<void(void*)>::swap(std::function<void(void*)>&);
+template void std::function<void(Unk_2403e60_Answer)>::swap(
+    std::function<void(Unk_2403e60_Answer)>&);

@@ -43,13 +43,6 @@ void Unk_115a250_call(Unk_115a250* self) {
     }
 }
 
-void Unk_115a2e0(void*, u64, u8, void*);
-
-// 0x710115a510
-void Unk_115a510_call(void* self, u8 value, void* arg2) {
-    Unk_115a2e0(self, 0, value, arg2);
-}
-
 struct Unk_115a6e0 {
     u8 _0[0x308];
     u64 field_308;

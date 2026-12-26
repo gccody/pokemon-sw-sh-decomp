@@ -411,8 +411,13 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 extern u32 Unk_2771620;
 void Unk_11716f0(void*, void*);
-void Unk_115a290(void*, u64, void*);
-void Unk_115a510_call(void*, u8, void*);
+// The camp's class (contents/pokecamp/source/Unk_241b228.cpp).
+struct Unk_115a2e0_Arg;
+class Unk_241b228 {
+public:
+    Unk_241b228(u64, const Unk_115a2e0_Arg&);
+    Unk_241b228(u8, const Unk_115a2e0_Arg&);
+};
 
 // 0x710118c330
 Unk_241c508* Unk_118c330(void* a0, void* a1, void* a2) {
@@ -573,7 +578,7 @@ Unk_1190770_Local48_0* Unk_1190770(void* a0, void* a1, void* a2, void* a3) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    Unk_115a290(r1, *p2_, a3);
+    new (r1) Unk_241b228(*p2_, *static_cast<Unk_115a2e0_Arg*>(a3));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x510;
@@ -610,7 +615,7 @@ Unk_1190ba0_Local48_0* Unk_1190ba0(void* a0, void* a1, void* a2, void* a3) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    Unk_115a290(r1, *p2_, a3);
+    new (r1) Unk_241b228(*p2_, *static_cast<Unk_115a2e0_Arg*>(a3));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x510;
@@ -647,7 +652,7 @@ Unk_11911d0_Local48_0* Unk_11911d0(void* a0, void* a1, void* a2, void* a3) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    Unk_115a510_call(r1, *p2_, a3);
+    new (r1) Unk_241b228(*p2_, *static_cast<Unk_115a2e0_Arg*>(a3));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x510;
