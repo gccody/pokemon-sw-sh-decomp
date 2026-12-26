@@ -1,0 +1,1028 @@
+{
+ "games": {
+  "sword": {
+   "functions": 104005,
+   "bytes": 24349728,
+   "matching_functions": 100718,
+   "matching_bytes": 19849000,
+   "minor_functions": 643,
+   "percent_bytes": 81.5163
+  },
+  "shield": {
+   "functions": 104005,
+   "bytes": 24349904,
+   "matching_functions": 100718,
+   "matching_bytes": 19849140,
+   "minor_functions": 643,
+   "percent_bytes": 81.5163
+  }
+ },
+ "scopes": {
+  "common": {
+   "functions": 103985,
+   "bytes": 24327336,
+   "matching_functions": 100703,
+   "matching_bytes": 19840944,
+   "minor_functions": 643,
+   "percent_bytes": 81.5582
+  },
+  "diverged": {
+   "functions": 17,
+   "bytes": 18692,
+   "matching_functions": 13,
+   "matching_bytes": 6688,
+   "minor_functions": 0,
+   "percent_bytes": 35.78
+  },
+  "common-data": {
+   "functions": 3,
+   "bytes": 3700,
+   "matching_functions": 2,
+   "matching_bytes": 1368,
+   "minor_functions": 0,
+   "percent_bytes": 36.973
+  }
+ },
+ "areas": {
+  "sword": {
+   "startup": {
+    "functions": 320,
+    "bytes": 66320,
+    "matching_functions": 310,
+    "matching_bytes": 54436,
+    "minor_functions": 0,
+    "percent_bytes": 82.0808
+   },
+   "physx": {
+    "functions": 8247,
+    "bytes": 3039340,
+    "matching_functions": 8247,
+    "matching_bytes": 3039340,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "wwise": {
+    "functions": 4179,
+    "bytes": 1070620,
+    "matching_functions": 3841,
+    "matching_bytes": 718544,
+    "minor_functions": 58,
+    "percent_bytes": 67.1148
+   },
+   "yebis": {
+    "functions": 5002,
+    "bytes": 1569188,
+    "matching_functions": 4765,
+    "matching_bytes": 1102168,
+    "minor_functions": 233,
+    "percent_bytes": 70.2381
+   },
+   "gflib3": {
+    "functions": 4587,
+    "bytes": 1044280,
+    "matching_functions": 4325,
+    "matching_bytes": 770692,
+    "minor_functions": 15,
+    "percent_bytes": 73.8013
+   },
+   "gflnet3": {
+    "functions": 1521,
+    "bytes": 257420,
+    "matching_functions": 1472,
+    "matching_bytes": 221816,
+    "minor_functions": 7,
+    "percent_bytes": 86.1689
+   },
+   "protobuf": {
+    "functions": 1622,
+    "bytes": 527580,
+    "matching_functions": 1622,
+    "matching_bytes": 527580,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/unk_761f70": {
+    "functions": 1080,
+    "bytes": 234592,
+    "matching_functions": 1040,
+    "matching_bytes": 196468,
+    "minor_functions": 3,
+    "percent_bytes": 83.7488
+   },
+   "game/bag": {
+    "functions": 610,
+    "bytes": 135628,
+    "matching_functions": 600,
+    "matching_bytes": 114784,
+    "minor_functions": 0,
+    "percent_bytes": 84.6315
+   },
+   "game/unk_7bf610": {
+    "functions": 51,
+    "bytes": 13828,
+    "matching_functions": 47,
+    "matching_bytes": 7368,
+    "minor_functions": 0,
+    "percent_bytes": 53.2832
+   },
+   "game/battle_engine": {
+    "functions": 2802,
+    "bytes": 420904,
+    "matching_functions": 2727,
+    "matching_bytes": 365860,
+    "minor_functions": 20,
+    "percent_bytes": 86.9224
+   },
+   "game/unk_82e410": {
+    "functions": 3174,
+    "bytes": 383708,
+    "matching_functions": 3149,
+    "matching_bytes": 365076,
+    "minor_functions": 7,
+    "percent_bytes": 95.1442
+   },
+   "game/battle_logic": {
+    "functions": 1487,
+    "bytes": 176692,
+    "matching_functions": 1464,
+    "matching_bytes": 164892,
+    "minor_functions": 3,
+    "percent_bytes": 93.3217
+   },
+   "game/unk_8bf520": {
+    "functions": 991,
+    "bytes": 184456,
+    "matching_functions": 945,
+    "matching_bytes": 136024,
+    "minor_functions": 6,
+    "percent_bytes": 73.7433
+   },
+   "game/battle_app": {
+    "functions": 1480,
+    "bytes": 436816,
+    "matching_functions": 1399,
+    "matching_bytes": 247608,
+    "minor_functions": 13,
+    "percent_bytes": 56.6847
+   },
+   "game/battle_scene": {
+    "functions": 2930,
+    "bytes": 1103700,
+    "matching_functions": 2832,
+    "matching_bytes": 928760,
+    "minor_functions": 8,
+    "percent_bytes": 84.1497
+   },
+   "game/blacklist": {
+    "functions": 177,
+    "bytes": 35256,
+    "matching_functions": 171,
+    "matching_bytes": 26120,
+    "minor_functions": 0,
+    "percent_bytes": 74.0867
+   },
+   "game/pokebox": {
+    "functions": 995,
+    "bytes": 262924,
+    "matching_functions": 960,
+    "matching_bytes": 204804,
+    "minor_functions": 11,
+    "percent_bytes": 77.8948
+   },
+   "game/unk_ab9140": {
+    "functions": 200,
+    "bytes": 32528,
+    "matching_functions": 194,
+    "matching_bytes": 28832,
+    "minor_functions": 1,
+    "percent_bytes": 88.6375
+   },
+   "game/btl_spot": {
+    "functions": 2422,
+    "bytes": 414148,
+    "matching_functions": 2354,
+    "matching_bytes": 275408,
+    "minor_functions": 3,
+    "percent_bytes": 66.4999
+   },
+   "game/unk_b2b110": {
+    "functions": 1959,
+    "bytes": 489184,
+    "matching_functions": 1909,
+    "matching_bytes": 412848,
+    "minor_functions": 6,
+    "percent_bytes": 84.3952
+   },
+   "game/comp_organize": {
+    "functions": 394,
+    "bytes": 80700,
+    "matching_functions": 391,
+    "matching_bytes": 75180,
+    "minor_functions": 1,
+    "percent_bytes": 93.1599
+   },
+   "game/unk_bba3d0": {
+    "functions": 11053,
+    "bytes": 2712172,
+    "matching_functions": 10609,
+    "matching_bytes": 1978980,
+    "minor_functions": 28,
+    "percent_bytes": 72.9666
+   },
+   "game/xmenu": {
+    "functions": 66,
+    "bytes": 12888,
+    "matching_functions": 66,
+    "matching_bytes": 12888,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/unk_e66990": {
+    "functions": 3504,
+    "bytes": 732532,
+    "matching_functions": 3406,
+    "matching_bytes": 601084,
+    "minor_functions": 6,
+    "percent_bytes": 82.0557
+   },
+   "game/live_comm": {
+    "functions": 376,
+    "bytes": 109096,
+    "matching_functions": 373,
+    "matching_bytes": 101260,
+    "minor_functions": 2,
+    "percent_bytes": 92.8173
+   },
+   "game/unk_f3b120": {
+    "functions": 37,
+    "bytes": 9628,
+    "matching_functions": 35,
+    "matching_bytes": 5036,
+    "minor_functions": 0,
+    "percent_bytes": 52.3058
+   },
+   "game/live_tournament": {
+    "functions": 497,
+    "bytes": 109120,
+    "matching_functions": 488,
+    "matching_bytes": 93756,
+    "minor_functions": 2,
+    "percent_bytes": 85.9201
+   },
+   "game/mystery": {
+    "functions": 1224,
+    "bytes": 245736,
+    "matching_functions": 1187,
+    "matching_bytes": 170696,
+    "minor_functions": 2,
+    "percent_bytes": 69.4632
+   },
+   "game/nesthole": {
+    "functions": 733,
+    "bytes": 108016,
+    "matching_functions": 714,
+    "matching_bytes": 71132,
+    "minor_functions": 1,
+    "percent_bytes": 65.8532
+   },
+   "game/unk_fb2de0": {
+    "functions": 192,
+    "bytes": 76508,
+    "matching_functions": 174,
+    "matching_bytes": 40316,
+    "minor_functions": 3,
+    "percent_bytes": 52.6951
+   },
+   "game/net_btl": {
+    "functions": 591,
+    "bytes": 69376,
+    "matching_functions": 583,
+    "matching_bytes": 56588,
+    "minor_functions": 0,
+    "percent_bytes": 81.5671
+   },
+   "game/unk_fd7eb0": {
+    "functions": 236,
+    "bytes": 44636,
+    "matching_functions": 222,
+    "matching_bytes": 25572,
+    "minor_functions": 1,
+    "percent_bytes": 57.2901
+   },
+   "game/net_contents/live": {
+    "functions": 398,
+    "bytes": 58572,
+    "matching_functions": 393,
+    "matching_bytes": 53996,
+    "minor_functions": 2,
+    "percent_bytes": 92.1874
+   },
+   "game/unk_ff22f0": {
+    "functions": 208,
+    "bytes": 26664,
+    "matching_functions": 202,
+    "matching_bytes": 17012,
+    "minor_functions": 0,
+    "percent_bytes": 63.8014
+   },
+   "game/net_contents/nbr": {
+    "functions": 1950,
+    "bytes": 290004,
+    "matching_functions": 1927,
+    "matching_bytes": 265668,
+    "minor_functions": 6,
+    "percent_bytes": 91.6084
+   },
+   "game/unk_10431f0": {
+    "functions": 1331,
+    "bytes": 223792,
+    "matching_functions": 1306,
+    "matching_bytes": 203112,
+    "minor_functions": 10,
+    "percent_bytes": 90.7593
+   },
+   "game/net_request": {
+    "functions": 3741,
+    "bytes": 533804,
+    "matching_functions": 3714,
+    "matching_bytes": 505528,
+    "minor_functions": 5,
+    "percent_bytes": 94.7029
+   },
+   "game/unk_1104c80": {
+    "functions": 172,
+    "bytes": 61196,
+    "matching_functions": 165,
+    "matching_bytes": 55996,
+    "minor_functions": 6,
+    "percent_bytes": 91.5027
+   },
+   "game/pokecamp": {
+    "functions": 7311,
+    "bytes": 1510640,
+    "matching_functions": 7076,
+    "matching_bytes": 1193104,
+    "minor_functions": 38,
+    "percent_bytes": 78.98
+   },
+   "game/unk_1290e40": {
+    "functions": 208,
+    "bytes": 52360,
+    "matching_functions": 197,
+    "matching_bytes": 39648,
+    "minor_functions": 0,
+    "percent_bytes": 75.7219
+   },
+   "game/pw": {
+    "functions": 457,
+    "bytes": 102636,
+    "matching_functions": 446,
+    "matching_bytes": 79240,
+    "minor_functions": 3,
+    "percent_bytes": 77.2049
+   },
+   "game/pokelist": {
+    "functions": 261,
+    "bytes": 71736,
+    "matching_functions": 249,
+    "matching_bytes": 53688,
+    "minor_functions": 8,
+    "percent_bytes": 74.8411
+   },
+   "game/unk_12c9b90": {
+    "functions": 18,
+    "bytes": 2876,
+    "matching_functions": 18,
+    "matching_bytes": 2876,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/status": {
+    "functions": 469,
+    "bytes": 138544,
+    "matching_functions": 449,
+    "matching_bytes": 106048,
+    "minor_functions": 4,
+    "percent_bytes": 76.5446
+   },
+   "game/unk_12ed1a0": {
+    "functions": 728,
+    "bytes": 205284,
+    "matching_functions": 677,
+    "matching_bytes": 131520,
+    "minor_functions": 11,
+    "percent_bytes": 64.0673
+   },
+   "game/regulation": {
+    "functions": 76,
+    "bytes": 12684,
+    "matching_functions": 74,
+    "matching_bytes": 9620,
+    "minor_functions": 0,
+    "percent_bytes": 75.8436
+   },
+   "game/rental_team": {
+    "functions": 593,
+    "bytes": 99920,
+    "matching_functions": 572,
+    "matching_bytes": 73052,
+    "minor_functions": 3,
+    "percent_bytes": 73.1105
+   },
+   "game/unk_133d350": {
+    "functions": 4505,
+    "bytes": 954188,
+    "matching_functions": 4400,
+    "matching_bytes": 829308,
+    "minor_functions": 10,
+    "percent_bytes": 86.9124
+   },
+   "game/btlteam_select": {
+    "functions": 265,
+    "bytes": 51844,
+    "matching_functions": 253,
+    "matching_bytes": 39128,
+    "minor_functions": 1,
+    "percent_bytes": 75.4726
+   },
+   "game/unk_143a7a0": {
+    "functions": 520,
+    "bytes": 106036,
+    "matching_functions": 495,
+    "matching_bytes": 75856,
+    "minor_functions": 0,
+    "percent_bytes": 71.538
+   },
+   "game/trainer_license": {
+    "functions": 1903,
+    "bytes": 361556,
+    "matching_functions": 1873,
+    "matching_bytes": 309380,
+    "minor_functions": 2,
+    "percent_bytes": 85.569
+   },
+   "game/unk_14b14a0": {
+    "functions": 1588,
+    "bytes": 340400,
+    "matching_functions": 1539,
+    "matching_bytes": 271736,
+    "minor_functions": 6,
+    "percent_bytes": 79.8284
+   },
+   "game/waza_remember": {
+    "functions": 153,
+    "bytes": 36680,
+    "matching_functions": 147,
+    "matching_bytes": 25408,
+    "minor_functions": 0,
+    "percent_bytes": 69.2694
+   },
+   "game/xmenu_net": {
+    "functions": 48,
+    "bytes": 15052,
+    "matching_functions": 47,
+    "matching_bytes": 14100,
+    "minor_functions": 0,
+    "percent_bytes": 93.6753
+   },
+   "game/unk_1514310": {
+    "functions": 153,
+    "bytes": 30628,
+    "matching_functions": 148,
+    "matching_bytes": 22868,
+    "minor_functions": 0,
+    "percent_bytes": 74.6637
+   },
+   "game/pokedex": {
+    "functions": 845,
+    "bytes": 174524,
+    "matching_functions": 829,
+    "matching_bytes": 148092,
+    "minor_functions": 1,
+    "percent_bytes": 84.8548
+   },
+   "lua": {
+    "functions": 517,
+    "bytes": 162000,
+    "matching_functions": 517,
+    "matching_bytes": 162000,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "middleware": {
+    "functions": 8881,
+    "bytes": 1906832,
+    "matching_functions": 8571,
+    "matching_bytes": 1590588,
+    "minor_functions": 70,
+    "percent_bytes": 83.4152
+   },
+   "libcurl": {
+    "functions": 395,
+    "bytes": 162384,
+    "matching_functions": 395,
+    "matching_bytes": 162384,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "middleware-nw": {
+    "functions": 1572,
+    "bytes": 447372,
+    "matching_functions": 1418,
+    "matching_bytes": 266128,
+    "minor_functions": 17,
+    "percent_bytes": 59.487
+   }
+  },
+  "shield": {
+   "startup": {
+    "functions": 320,
+    "bytes": 66320,
+    "matching_functions": 310,
+    "matching_bytes": 54436,
+    "minor_functions": 0,
+    "percent_bytes": 82.0808
+   },
+   "physx": {
+    "functions": 8247,
+    "bytes": 3039340,
+    "matching_functions": 8247,
+    "matching_bytes": 3039340,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "wwise": {
+    "functions": 4179,
+    "bytes": 1070620,
+    "matching_functions": 3841,
+    "matching_bytes": 718544,
+    "minor_functions": 58,
+    "percent_bytes": 67.1148
+   },
+   "yebis": {
+    "functions": 5002,
+    "bytes": 1569188,
+    "matching_functions": 4765,
+    "matching_bytes": 1102168,
+    "minor_functions": 233,
+    "percent_bytes": 70.2381
+   },
+   "gflib3": {
+    "functions": 4587,
+    "bytes": 1044280,
+    "matching_functions": 4325,
+    "matching_bytes": 770692,
+    "minor_functions": 15,
+    "percent_bytes": 73.8013
+   },
+   "gflnet3": {
+    "functions": 1521,
+    "bytes": 257420,
+    "matching_functions": 1472,
+    "matching_bytes": 221816,
+    "minor_functions": 7,
+    "percent_bytes": 86.1689
+   },
+   "protobuf": {
+    "functions": 1622,
+    "bytes": 527580,
+    "matching_functions": 1622,
+    "matching_bytes": 527580,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/unk_761f70": {
+    "functions": 1080,
+    "bytes": 234592,
+    "matching_functions": 1040,
+    "matching_bytes": 196468,
+    "minor_functions": 3,
+    "percent_bytes": 83.7488
+   },
+   "game/bag": {
+    "functions": 610,
+    "bytes": 135628,
+    "matching_functions": 600,
+    "matching_bytes": 114784,
+    "minor_functions": 0,
+    "percent_bytes": 84.6315
+   },
+   "game/unk_7bf610": {
+    "functions": 51,
+    "bytes": 13828,
+    "matching_functions": 47,
+    "matching_bytes": 7368,
+    "minor_functions": 0,
+    "percent_bytes": 53.2832
+   },
+   "game/battle_engine": {
+    "functions": 2802,
+    "bytes": 420904,
+    "matching_functions": 2727,
+    "matching_bytes": 365860,
+    "minor_functions": 20,
+    "percent_bytes": 86.9224
+   },
+   "game/unk_82e410": {
+    "functions": 3174,
+    "bytes": 383708,
+    "matching_functions": 3149,
+    "matching_bytes": 365076,
+    "minor_functions": 7,
+    "percent_bytes": 95.1442
+   },
+   "game/battle_logic": {
+    "functions": 1487,
+    "bytes": 176692,
+    "matching_functions": 1464,
+    "matching_bytes": 164892,
+    "minor_functions": 3,
+    "percent_bytes": 93.3217
+   },
+   "game/unk_8bf520": {
+    "functions": 991,
+    "bytes": 184456,
+    "matching_functions": 945,
+    "matching_bytes": 136024,
+    "minor_functions": 6,
+    "percent_bytes": 73.7433
+   },
+   "game/battle_app": {
+    "functions": 1480,
+    "bytes": 436816,
+    "matching_functions": 1399,
+    "matching_bytes": 247608,
+    "minor_functions": 13,
+    "percent_bytes": 56.6847
+   },
+   "game/battle_scene": {
+    "functions": 2930,
+    "bytes": 1103700,
+    "matching_functions": 2832,
+    "matching_bytes": 928760,
+    "minor_functions": 8,
+    "percent_bytes": 84.1497
+   },
+   "game/blacklist": {
+    "functions": 177,
+    "bytes": 35256,
+    "matching_functions": 171,
+    "matching_bytes": 26120,
+    "minor_functions": 0,
+    "percent_bytes": 74.0867
+   },
+   "game/pokebox": {
+    "functions": 995,
+    "bytes": 262924,
+    "matching_functions": 960,
+    "matching_bytes": 204804,
+    "minor_functions": 11,
+    "percent_bytes": 77.8948
+   },
+   "game/unk_ab9140": {
+    "functions": 200,
+    "bytes": 32528,
+    "matching_functions": 194,
+    "matching_bytes": 28832,
+    "minor_functions": 1,
+    "percent_bytes": 88.6375
+   },
+   "game/btl_spot": {
+    "functions": 2422,
+    "bytes": 414148,
+    "matching_functions": 2354,
+    "matching_bytes": 275408,
+    "minor_functions": 3,
+    "percent_bytes": 66.4999
+   },
+   "game/unk_b2b110": {
+    "functions": 1959,
+    "bytes": 489184,
+    "matching_functions": 1909,
+    "matching_bytes": 412848,
+    "minor_functions": 6,
+    "percent_bytes": 84.3952
+   },
+   "game/comp_organize": {
+    "functions": 394,
+    "bytes": 80700,
+    "matching_functions": 391,
+    "matching_bytes": 75180,
+    "minor_functions": 1,
+    "percent_bytes": 93.1599
+   },
+   "game/unk_bba3d0": {
+    "functions": 11053,
+    "bytes": 2712224,
+    "matching_functions": 10609,
+    "matching_bytes": 1979032,
+    "minor_functions": 28,
+    "percent_bytes": 72.9671
+   },
+   "game/xmenu": {
+    "functions": 66,
+    "bytes": 12888,
+    "matching_functions": 66,
+    "matching_bytes": 12888,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/unk_e66990": {
+    "functions": 3504,
+    "bytes": 732532,
+    "matching_functions": 3406,
+    "matching_bytes": 601084,
+    "minor_functions": 6,
+    "percent_bytes": 82.0557
+   },
+   "game/live_comm": {
+    "functions": 376,
+    "bytes": 109096,
+    "matching_functions": 373,
+    "matching_bytes": 101260,
+    "minor_functions": 2,
+    "percent_bytes": 92.8173
+   },
+   "game/unk_f3b120": {
+    "functions": 37,
+    "bytes": 9628,
+    "matching_functions": 35,
+    "matching_bytes": 5036,
+    "minor_functions": 0,
+    "percent_bytes": 52.3058
+   },
+   "game/live_tournament": {
+    "functions": 497,
+    "bytes": 109120,
+    "matching_functions": 488,
+    "matching_bytes": 93756,
+    "minor_functions": 2,
+    "percent_bytes": 85.9201
+   },
+   "game/mystery": {
+    "functions": 1224,
+    "bytes": 245736,
+    "matching_functions": 1187,
+    "matching_bytes": 170696,
+    "minor_functions": 2,
+    "percent_bytes": 69.4632
+   },
+   "game/nesthole": {
+    "functions": 733,
+    "bytes": 108016,
+    "matching_functions": 714,
+    "matching_bytes": 71132,
+    "minor_functions": 1,
+    "percent_bytes": 65.8532
+   },
+   "game/unk_fb2de0": {
+    "functions": 192,
+    "bytes": 76508,
+    "matching_functions": 174,
+    "matching_bytes": 40316,
+    "minor_functions": 3,
+    "percent_bytes": 52.6951
+   },
+   "game/net_btl": {
+    "functions": 591,
+    "bytes": 69376,
+    "matching_functions": 583,
+    "matching_bytes": 56588,
+    "minor_functions": 0,
+    "percent_bytes": 81.5671
+   },
+   "game/unk_fd7eb0": {
+    "functions": 236,
+    "bytes": 44636,
+    "matching_functions": 222,
+    "matching_bytes": 25572,
+    "minor_functions": 1,
+    "percent_bytes": 57.2901
+   },
+   "game/net_contents/live": {
+    "functions": 398,
+    "bytes": 58572,
+    "matching_functions": 393,
+    "matching_bytes": 53996,
+    "minor_functions": 2,
+    "percent_bytes": 92.1874
+   },
+   "game/unk_ff22f0": {
+    "functions": 208,
+    "bytes": 26664,
+    "matching_functions": 202,
+    "matching_bytes": 17012,
+    "minor_functions": 0,
+    "percent_bytes": 63.8014
+   },
+   "game/net_contents/nbr": {
+    "functions": 1950,
+    "bytes": 290004,
+    "matching_functions": 1927,
+    "matching_bytes": 265668,
+    "minor_functions": 6,
+    "percent_bytes": 91.6084
+   },
+   "game/unk_10431f0": {
+    "functions": 1331,
+    "bytes": 223800,
+    "matching_functions": 1306,
+    "matching_bytes": 203120,
+    "minor_functions": 10,
+    "percent_bytes": 90.7596
+   },
+   "game/net_request": {
+    "functions": 3741,
+    "bytes": 533804,
+    "matching_functions": 3714,
+    "matching_bytes": 505528,
+    "minor_functions": 5,
+    "percent_bytes": 94.7029
+   },
+   "game/unk_1104c80": {
+    "functions": 172,
+    "bytes": 61196,
+    "matching_functions": 165,
+    "matching_bytes": 55996,
+    "minor_functions": 6,
+    "percent_bytes": 91.5027
+   },
+   "game/pokecamp": {
+    "functions": 7311,
+    "bytes": 1510640,
+    "matching_functions": 7076,
+    "matching_bytes": 1193104,
+    "minor_functions": 38,
+    "percent_bytes": 78.98
+   },
+   "game/unk_1290e40": {
+    "functions": 208,
+    "bytes": 52360,
+    "matching_functions": 197,
+    "matching_bytes": 39648,
+    "minor_functions": 0,
+    "percent_bytes": 75.7219
+   },
+   "game/pw": {
+    "functions": 457,
+    "bytes": 102636,
+    "matching_functions": 446,
+    "matching_bytes": 79240,
+    "minor_functions": 3,
+    "percent_bytes": 77.2049
+   },
+   "game/pokelist": {
+    "functions": 261,
+    "bytes": 71736,
+    "matching_functions": 249,
+    "matching_bytes": 53688,
+    "minor_functions": 8,
+    "percent_bytes": 74.8411
+   },
+   "game/unk_12c9b90": {
+    "functions": 18,
+    "bytes": 2876,
+    "matching_functions": 18,
+    "matching_bytes": 2876,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "game/status": {
+    "functions": 469,
+    "bytes": 138544,
+    "matching_functions": 449,
+    "matching_bytes": 106048,
+    "minor_functions": 4,
+    "percent_bytes": 76.5446
+   },
+   "game/unk_12ed1a0": {
+    "functions": 728,
+    "bytes": 205284,
+    "matching_functions": 677,
+    "matching_bytes": 131520,
+    "minor_functions": 11,
+    "percent_bytes": 64.0673
+   },
+   "game/regulation": {
+    "functions": 76,
+    "bytes": 12684,
+    "matching_functions": 74,
+    "matching_bytes": 9620,
+    "minor_functions": 0,
+    "percent_bytes": 75.8436
+   },
+   "game/rental_team": {
+    "functions": 593,
+    "bytes": 99920,
+    "matching_functions": 572,
+    "matching_bytes": 73052,
+    "minor_functions": 3,
+    "percent_bytes": 73.1105
+   },
+   "game/unk_133d350": {
+    "functions": 4505,
+    "bytes": 954264,
+    "matching_functions": 4400,
+    "matching_bytes": 829384,
+    "minor_functions": 10,
+    "percent_bytes": 86.9135
+   },
+   "game/btlteam_select": {
+    "functions": 265,
+    "bytes": 51844,
+    "matching_functions": 253,
+    "matching_bytes": 39128,
+    "minor_functions": 1,
+    "percent_bytes": 75.4726
+   },
+   "game/unk_143a7a0": {
+    "functions": 520,
+    "bytes": 106072,
+    "matching_functions": 495,
+    "matching_bytes": 75856,
+    "minor_functions": 0,
+    "percent_bytes": 71.5137
+   },
+   "game/trainer_license": {
+    "functions": 1903,
+    "bytes": 361556,
+    "matching_functions": 1873,
+    "matching_bytes": 309380,
+    "minor_functions": 2,
+    "percent_bytes": 85.569
+   },
+   "game/unk_14b14a0": {
+    "functions": 1588,
+    "bytes": 340404,
+    "matching_functions": 1539,
+    "matching_bytes": 271740,
+    "minor_functions": 6,
+    "percent_bytes": 79.8287
+   },
+   "game/waza_remember": {
+    "functions": 153,
+    "bytes": 36680,
+    "matching_functions": 147,
+    "matching_bytes": 25408,
+    "minor_functions": 0,
+    "percent_bytes": 69.2694
+   },
+   "game/xmenu_net": {
+    "functions": 48,
+    "bytes": 15052,
+    "matching_functions": 47,
+    "matching_bytes": 14100,
+    "minor_functions": 0,
+    "percent_bytes": 93.6753
+   },
+   "game/unk_1514310": {
+    "functions": 153,
+    "bytes": 30628,
+    "matching_functions": 148,
+    "matching_bytes": 22868,
+    "minor_functions": 0,
+    "percent_bytes": 74.6637
+   },
+   "game/pokedex": {
+    "functions": 845,
+    "bytes": 174524,
+    "matching_functions": 829,
+    "matching_bytes": 148092,
+    "minor_functions": 1,
+    "percent_bytes": 84.8548
+   },
+   "lua": {
+    "functions": 517,
+    "bytes": 162000,
+    "matching_functions": 517,
+    "matching_bytes": 162000,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "middleware": {
+    "functions": 8881,
+    "bytes": 1906832,
+    "matching_functions": 8571,
+    "matching_bytes": 1590588,
+    "minor_functions": 70,
+    "percent_bytes": 83.4152
+   },
+   "libcurl": {
+    "functions": 395,
+    "bytes": 162384,
+    "matching_functions": 395,
+    "matching_bytes": 162384,
+    "minor_functions": 0,
+    "percent_bytes": 100.0
+   },
+   "middleware-nw": {
+    "functions": 1572,
+    "bytes": 447372,
+    "matching_functions": 1418,
+    "matching_bytes": 266128,
+    "minor_functions": 17,
+    "percent_bytes": 59.487
+   }
+  }
+ }
+}
