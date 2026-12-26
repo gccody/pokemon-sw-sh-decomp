@@ -1,5 +1,6 @@
 // Scope: common
-// Frees a place of a field of objects when none of them is in it any more.
+// Frees a place of a field of objects: when none of them is in it any more, and
+// the place an object was given.
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 
@@ -50,7 +51,7 @@ extern Unk_27d6158_Data* Unk_27d6158;
 
 // A place an object can take.
 struct Unk_d62240_Slot {
-    Unk_239a418_Ref<Unk_239a418> field_0;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
     u8 _8[0x28];
     u64 field_30;
     u64 field_38;
@@ -118,4 +119,22 @@ void Unk_d62240(Unk_d62240_Self* self, s32 a1) {
     self->field_50[a1].field_48 = 0;
     self->field_50[a1].field_50 = 10000.0f;
     self->field_50[a1].field_64 = false;
+}
+
+// Frees the place taken for the object of this handle.
+// 0x7100d62500
+void Unk_d62500(Unk_d62240_Self* self, Unk_239a418_Ref<Unk_239a418_Handle> object) {
+    for (s32 i = 0; i < 10; ++i) {
+        if (self->field_50[i].field_64 && self->field_50[i].field_0.m_ptr == object.m_ptr) {
+            Unk_d623c0(Unk_d623c0_Tag(), &self->field_50[i]);
+            self->field_50[i].field_0.Reset();
+            self->field_50[i].field_30 = 0;
+            self->field_50[i].field_38 = 0;
+            self->field_50[i].field_40 = 0;
+            self->field_50[i].field_48 = 0;
+            self->field_50[i].field_50 = 10000.0f;
+            self->field_50[i].field_64 = false;
+            return;
+        }
+    }
 }

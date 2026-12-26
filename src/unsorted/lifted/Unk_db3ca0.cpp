@@ -7,26 +7,6 @@
 #include "gflib3/Unk_5e2bc0.h"
 
 struct Unk_daf9b0_Self_88;
-struct Unk_daf9b0_Self {
-    u64 _0[0xc];
-    u32 field_60;
-    u8 _64[0x24];
-    Unk_daf9b0_Self_88* field_88;
-    u8 _90[0x20];
-    f32 field_b0;
-    f32 field_b4;
-    f32 field_b8;
-    u8 _bc[0x4];
-    f32 field_c0;
-    f32 field_c4;
-};
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_88, 0x88);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_b4, 0xb4);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_daf9b0_Self, field_c4, 0xc4);
 struct Unk_daf9b0_Self_88 {
     virtual void vf0();
     virtual void vf1();
@@ -238,12 +218,6 @@ struct Unk_23a8158 {
     virtual void vf7();
     Unk_23a8158() {}
 };
-void Unk_dafab0(void*);
-void Unk_dafc90(void*);
-void Unk_dafdb0(void*);
-extern u8 Unk_27dc3b0;
-extern u8 Unk_27d9bd0;
-extern f32 Unk_1f24ff0;
 inline Unk_239a418::~Unk_239a418() {
     Unk_db3ca0_Self_58* p0 = static_cast<Unk_23ef6a8*>(this)->field_58;
     if (p0 == nullptr) {
@@ -251,43 +225,6 @@ inline Unk_239a418::~Unk_239a418() {
     }
     reinterpret_cast<Unk_db3ca0_Self_58_48*>(&p0->field_48)->vf3();
     static_cast<Unk_23ef6a8*>(this)->field_58 = nullptr;
-}
-
-// 0x7100daf9b0
-void Unk_daf9b0(void* a0) {
-    Unk_daf9b0_Self* self = static_cast<Unk_daf9b0_Self*>(a0);
-    Unk_dafab0(self);
-    u32 v0 = self->field_60;
-    if (v0 != 3) {
-        if (v0 != 2) {
-            if (v0 != 1) {
-                return;
-            }
-            Unk_daf9b0_Self_88* p0 = self->field_88;
-            p0->vf53(&Unk_27dc3b0, p0->field_5a8 == 2);
-            return;
-        }
-        f32 v1 = self->field_b4;
-        f32 v2 = self->field_b8;
-        f32 v3 = self->field_c0;
-        f32 v4 = (v2 - v1) * v3;
-        f32 v5 = v1 + v4;
-        self->field_b0 = v5;
-        self->field_88->vf48(&Unk_27d9bd0, self->field_c4, v5, v4, v3);
-        Unk_daf9b0_Self_88* p1 = self->field_88;
-        bool v8;
-        if (p1->field_5a8 == 2) {
-            f32 v6 = self->field_c4;
-            f32 v7 = Unk_1f24ff0;
-            v8 = v6 < v7;
-        } else {
-            v8 = false;
-        }
-        p1->vf53(&Unk_27dc3b0, static_cast<bool>(static_cast<u64>(v8)));
-        Unk_dafc90(self);
-        return;
-    }
-    Unk_dafdb0(self);
 }
 
 // 0x7100db3ca0

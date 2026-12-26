@@ -2,7 +2,7 @@
 #include <arm_neon.h>
 #include <types.h>
 struct Unk_c9f940_Manager;
-struct Unk_c9f940_Tag;
+struct Unk_c9f940_Tag {};
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
@@ -143,9 +143,10 @@ inline bool Unk_db3a60_Contains(const float32x4_t& low,
                                 const float32x4_t& high,
                                 float32x4_t position) {
     float32x4_t distance = vminq_f32(position - low, high - position);
-    f32 x = vgetq_lane_f32(distance, 0), y = vgetq_lane_f32(distance, 1),
-        z = vgetq_lane_f32(distance, 2);
-    return y >= 0.0f && x >= 0.0f && z >= 0.0f;
+    bool inside = vgetq_lane_f32(distance, 0) >= 0.0f;
+    inside = inside && vgetq_lane_f32(distance, 1) >= 0.0f;
+    inside = inside && vgetq_lane_f32(distance, 2) >= 0.0f;
+    return inside;
 }
 
 // 0x7100db3a60
@@ -193,4 +194,22 @@ void Unk_db3a60(void* a0) {
         }
     }
     Unk_db3fe0(&l0);
+}
+
+// 0x7100db38b0
+bool Unk_db38b0(Unk_db3a60_Self* self) {
+    Unk_c9f940_Result* player =
+        Unk_c9f940(static_cast<Unk_c9f940_Manager*>(Unk_27d6158), Unk_c9f940_Tag());
+    for (Unk_c9f940_Result_208_0 **it = player->field_208, **end = player->field_210; it != end;
+         ++it) {
+        if (Unk_IsKind(reinterpret_cast<Unk_c9f940_Result_208_0_50*>(&(*it)->field_50)->vf0(),
+                       Unk_23ef868::Unk_GetType()))
+            return false;
+    }
+    float32x4_t position = player->field_b0;
+    f32 z = 0.0f;
+    position = vcombine_f32(vget_low_f32(position), float32x2_t{vgetq_lane_f32(position, 2), z});
+    return Unk_db3a60_Contains(self->field_10a0, self->field_10b0, position) ||
+           Unk_db3a60_Contains(self->field_10d0, self->field_10e0, position) ||
+           Unk_db3a60_Contains(self->field_1100, self->field_1110, position);
 }
