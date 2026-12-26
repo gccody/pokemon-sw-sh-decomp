@@ -574,7 +574,6 @@ struct Unk_115ef80_S0 {
     u8 _0[0x8];
 };
 void Unk_1157860(void*, void*);
-void Unk_115a2e0(void*, u64, u8, void*);
 u32 Unk_1061800_call(void*, u64);
 extern void* Unk_27d1048;
 extern Unk_115bb50_Local18_0* Unk_27ea710;
@@ -786,11 +785,6 @@ Unk_11580a0_Self_0* Unk_11580a0(void* a0) {
         return reinterpret_cast<Unk_11580a0_Self_0*>(r0);
     }
     return p31;
-}
-
-// 0x710115a290
-void Unk_115a290(void* a0, u64 a1, void* a2) {
-    Unk_115a2e0(a0, a1, static_cast<u8>(Unk_1061800_call(Unk_27d1048, a1)), a2);
 }
 
 // 0x710115bb50

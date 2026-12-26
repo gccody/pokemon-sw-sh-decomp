@@ -68,7 +68,8 @@ struct __attribute__((visibility("hidden"))) Unk_24044e0 {
     Unk_24044e0() {}
 };
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_fd3e30(void*);
+class Unk_2403e60;
+void Unk_fd3e30(Unk_2403e60*);
 
 // 0x7100fd50b0
 void Unk_fd50b0(void* a0) {
@@ -98,5 +99,5 @@ void Unk_fd50b0(void* a0) {
     l0.field_20 = &l0;
     (&l0)->swap(*static_cast<std::__1::function<void()>*>(p3));
     reinterpret_cast<std::function<bool()>*>(&l0)->~function();
-    Unk_fd3e30(self);
+    Unk_fd3e30(reinterpret_cast<Unk_2403e60*>(self));
 }

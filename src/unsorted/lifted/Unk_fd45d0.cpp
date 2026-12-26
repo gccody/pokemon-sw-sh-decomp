@@ -5,6 +5,7 @@
 #include <functional>
 #include <new>
 
+enum Unk_2403e60_Answer : u32 {};
 struct Unk_14e4140;
 struct Unk_23f4660;
 namespace std {
@@ -45,16 +46,16 @@ struct Unk_5cfaf0_Name {
 };
 struct Unk_fd45d0_Self;
 template <>
-struct alignas(16) std::__1::function<void(void*)> {
-    void swap(std::__1::function<void(void*)>&);
+struct alignas(16) std::__1::function<void(Unk_2403e60_Answer)> {
+    void swap(std::__1::function<void(Unk_2403e60_Answer)>&);
     u64 _0[0x1];
     Unk_fd45d0_Self* field_8;
     u8 _10[0x10];
-    std::__1::function<void(void*)>* field_20;
+    std::__1::function<void(Unk_2403e60_Answer)>* field_20;
     u8 _28[0x8];
 };
-PKMN_OFFSET_ASSERT(std::__1::function<void(void*)>, field_8, 0x8);
-PKMN_OFFSET_ASSERT(std::__1::function<void(void*)>, field_20, 0x20);
+PKMN_OFFSET_ASSERT(std::__1::function<void(Unk_2403e60_Answer)>, field_8, 0x8);
+PKMN_OFFSET_ASSERT(std::__1::function<void(Unk_2403e60_Answer)>, field_20, 0x20);
 struct Unk_fd45d0_Self {
     u64 _0[0xdf];
     u32 field_6f8;
@@ -104,12 +105,12 @@ bool Unk_fd45d0(void* a0, void* a1) {
             Unk_ea4760(static_cast<const void*>(a1), 0x8000000000)) {
             Unk_1502120((&Unk_2403f70)->Unk_5cfad0());
             Unk_eb8a80(self, 1);
-            std::__1::function<void(void*)> l0;
+            std::__1::function<void(Unk_2403e60_Answer)> l0;
             new (&l0) Unk_2403fd0;
             void* p0 = self->field_990;
             l0.field_8 = self;
             l0.field_20 = &l0;
-            (&l0)->swap(*static_cast<std::__1::function<void(void*)>*>(p0));
+            (&l0)->swap(*static_cast<std::__1::function<void(Unk_2403e60_Answer)>*>(p0));
             reinterpret_cast<std::function<void()>*>(&l0)->~function();
             self->field_6f8 = 2;
             v0 = true;

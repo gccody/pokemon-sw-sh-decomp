@@ -96,6 +96,7 @@ struct Unk_fb39c0_Source {
     u8 _0[0xc0];
     u32 field_c0;  // two numbers: the first in the low half
     u32 field_c4;  // a number of four digits, or -1
+    u8 field_c8;
 };
 class Unk_fb39c0_Parts : public Unk_239a418 {
 public:
@@ -165,6 +166,55 @@ Unk_14aad40_Part* Unk_7a3a10(const Unk_14aaec0_Parts* parts, const u64& key);
 extern const u64 Unk_1f29238[4] UNK_LOCAL;
 extern const u64 Unk_1f29258 UNK_LOCAL;
 extern const u64 Unk_1f29260[4] UNK_LOCAL;
+extern const u64 Unk_1f29110 UNK_LOCAL;
+extern const u64 Unk_1f292b8 UNK_LOCAL;
+extern const u64 Unk_1f292c0 UNK_LOCAL;
+extern const u64 Unk_1f292c8 UNK_LOCAL;
+extern const u64 Unk_1f292d0 UNK_LOCAL;
+extern const u64 Unk_1f292d8 UNK_LOCAL;
+extern const u64 Unk_1f292e0 UNK_LOCAL;
+extern const u64 Unk_1f292e8 UNK_LOCAL;
+extern const u64 Unk_1f292f0 UNK_LOCAL;
+extern const u64 Unk_1f292f8 UNK_LOCAL;
+extern const u64 Unk_1f29300 UNK_LOCAL;
+extern const u64 Unk_1f29308 UNK_LOCAL;
+extern const u64 Unk_1f29310 UNK_LOCAL;
+extern const u64 Unk_1f29318 UNK_LOCAL;
+extern const u64 Unk_1f29320 UNK_LOCAL;
+extern const u64 Unk_1f29328 UNK_LOCAL;
+
+struct Unk_14e62c0_Cell {
+    s32 field_0;
+    s32 field_4;
+};
+// Where the panel's four choices are in its list.
+struct Unk_2402a78_Choice {
+    Unk_14e62c0_Cell field_0;
+    u64 _8;
+};
+extern Unk_2402a78_Choice Unk_2402a78[4] UNK_LOCAL;
+
+// A pane of the panel that can be picked.
+struct Unk_fb4010_Pane {
+    u8 _0[0xf8];
+    u64 field_f8;
+    u8 _100[0x50];
+    Unk_add740_Callable field_150;
+};
+PKMN_OFFSET_ASSERT(Unk_fb4010_Pane, field_f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_fb4010_Pane, field_150, 0x150);
+
+void* Unk_e84190(Unk_23f4760* panes, const u64& key);
+Unk_fb4010_Pane* Unk_e83e60(Unk_23f4760* panes, const u64& key);
+void Unk_14e1a00(void* pane, bool);
+void Unk_14e6d90(u64 list, const Unk_14e62c0_Cell& cell, bool value);
+void Unk_14e6550(u64 list, void* cell, bool, bool);
+void Unk_fb79b0(void* captures) UNK_LOCAL;
+void Unk_fb7a10_update() UNK_LOCAL;
+struct Unk_fb7a20;
+void Unk_fb7a20_set(const Unk_fb7a20* self, Unk_fb7a20* value) UNK_LOCAL;
+struct Unk_fb7a30;
+void Unk_fb7a30_set(const Unk_fb7a30* self, Unk_fb7a30* value) UNK_LOCAL;
 
 struct Unk_fb7940_arg1 {
     u64 field_0;
@@ -420,5 +470,198 @@ void Unk_fb6730(void* a0, void* a1, u32 place) {
     }
     if (Unk_14aad40_Part* part = Unk_fb6730_Find(self, Unk_1f29238[place])) {
         part->field_58_0 = most != 0;
+    }
+}
+
+inline u64 Unk_fb4010_List(Unk_23f4760* panes) {
+    return reinterpret_cast<u64>(Unk_e84190(panes, Unk_1f29110));
+}
+
+// What a choice's callable captures: the panel, and the number it's given (0x7100fb79b0).
+struct Unk_fb4010_Captures {
+    Unk_fb39c0_Self* field_0;
+    u32 field_8;
+};
+
+inline void Unk_fb4010_Write(Unk_23f4760* panes,
+                             const u64& key,
+                             Unk_239a418_Ref<Unk_239a418> message,
+                             const u64& label) {
+    Unk_8f19b0(panes, key, message, label, 10);
+}
+
+inline void Unk_fb4010_Set(Unk_23f4760* panes, const u64& key, Unk_fb39c0_Self* self, u32 number) {
+    Unk_fb4010_Pane* pane = Unk_e83e60(panes, key);
+    Unk_add740_Callable made(nullptr);
+    made.Unk_TakeAll(Unk_fb4010_Captures{self, number}, Unk_fb79b0, Unk_fb7a10_update,
+                     Unk_fb7a20_set, Unk_fb7a30_set);
+    pane->field_150.Unk_Replace(pane->field_150.field_0.field_8, made);
+}
+
+inline void Unk_fb4010_Unset(Unk_23f4760* panes, const u64& key) {
+    Unk_e83e60(panes, key)->field_150.Unk_Clear();
+}
+
+// What the panel's four choices are in a state, and what each of them does.
+// 0x7100fb4010
+void Unk_fb4010(void* a0) {
+    Unk_fb39c0_Self* self = static_cast<Unk_fb39c0_Self*>(a0);
+    Unk_23f4760* panes = self->Unk_Panes();
+    Unk_fb5ed0(self);
+    if (self->field_6b4) {
+        switch (self->field_6ac) {
+            case 1:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f292e0, 10);
+                Unk_8f19b0(panes, Unk_1f292e8, self->field_6c0, Unk_1f292f0, 10);
+                Unk_8f19b0(panes, Unk_1f292f8, self->field_6c0, Unk_1f29300, 10);
+                Unk_8f19b0(panes, Unk_1f29308, self->field_6c0, Unk_1f29310, 10);
+                Unk_fb4010_Set(panes, Unk_1f292b8, self, 4);
+                Unk_fb4010_Set(panes, Unk_1f292c0, self, 3);
+                Unk_fb4010_Set(panes, Unk_1f292c8, self, 1);
+                Unk_fb4010_Set(panes, Unk_1f292d0, self, 0);
+                Unk_14e6550(Unk_fb4010_List(panes), &Unk_2402a78[0].field_0, true, false);
+                break;
+            case 2:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f29318, 10);
+                Unk_8f19b0(panes, Unk_1f292e8, self->field_6c0, Unk_1f29300, 10);
+                Unk_8f19b0(panes, Unk_1f292f8, self->field_6c0, Unk_1f29310, 10);
+                Unk_fb4010_Set(panes, Unk_1f292b8, self, 2);
+                Unk_fb4010_Set(panes, Unk_1f292c0, self, 1);
+                Unk_fb4010_Set(panes, Unk_1f292c8, self, 0);
+                Unk_fb4010_Unset(panes, Unk_1f292d0);
+                Unk_14e6550(Unk_fb4010_List(panes), &Unk_2402a78[1].field_0, true, false);
+                break;
+            case 3:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f29320, 10);
+                Unk_fb4010_Set(panes, Unk_1f292b8, self, 3);
+                Unk_fb4010_Unset(panes, Unk_1f292c0);
+                Unk_fb4010_Unset(panes, Unk_1f292c8);
+                Unk_fb4010_Unset(panes, Unk_1f292d0);
+                break;
+        }
+    } else {
+        switch (self->field_6ac) {
+            case 1:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f29328, 10);
+                Unk_8f19b0(panes, Unk_1f292e8, self->field_6c0, Unk_1f29310, 10);
+                Unk_fb4010_Set(panes, Unk_1f292b8, self, 5);
+                Unk_fb4010_Set(panes, Unk_1f292c0, self, 0);
+                Unk_fb4010_Set(panes, Unk_1f292c8, self, 0);
+                Unk_fb4010_Set(panes, Unk_1f292d0, self, 0);
+                Unk_14e6550(Unk_fb4010_List(panes), &Unk_2402a78[0].field_0, true, false);
+                break;
+            case 2:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f29318, 10);
+                Unk_8f19b0(panes, Unk_1f292e8, self->field_6c0, Unk_1f29300, 10);
+                Unk_8f19b0(panes, Unk_1f292f8, self->field_6c0, Unk_1f29310, 10);
+                Unk_fb4010_Set(panes, Unk_1f292b8, self, 2);
+                Unk_fb4010_Set(panes, Unk_1f292c0, self, 1);
+                Unk_fb4010_Set(panes, Unk_1f292c8, self, 0);
+                Unk_fb4010_Unset(panes, Unk_1f292d0);
+                Unk_14e6550(Unk_fb4010_List(panes), &Unk_2402a78[0].field_0, true, false);
+                break;
+            case 3:
+                Unk_8f19b0(panes, Unk_1f292d8, self->field_6c0, Unk_1f29318, 10);
+                Unk_8f19b0(panes, Unk_1f292e8, self->field_6c0, Unk_1f29300, 10);
+                Unk_8f19b0(panes, Unk_1f292f8, self->field_6c0, Unk_1f29310, 10);
+                Unk_fb4010_Unset(panes, Unk_1f292b8);
+                Unk_fb4010_Unset(panes, Unk_1f292c0);
+                Unk_fb4010_Unset(panes, Unk_1f292c8);
+                Unk_fb4010_Unset(panes, Unk_1f292d0);
+                Unk_14e6550(Unk_fb4010_List(panes), &Unk_2402a78[0].field_0, true, false);
+                break;
+        }
+    }
+}
+
+inline void Unk_fb5ed0_Show(u64 list,
+                            Unk_23f4760* panes,
+                            Unk_14e62c0_Cell& cell,
+                            const u64& key,
+                            bool used,
+                            bool shown,
+                            u64 buttons) {
+    Unk_14e6d90(list, cell, used);
+    Unk_fb4010_Pane* pane = Unk_e83e60(panes, key);
+    Unk_14e1a00(pane, used);
+    Unk_14e1a30(reinterpret_cast<u64>(pane), shown);
+    pane->field_f8 = buttons;
+}
+
+// Which of the panel's four choices can be picked in a state, and are shown.
+// 0x7100fb5ed0
+void Unk_fb5ed0(void* a0) {
+    Unk_fb39c0_Self* self = static_cast<Unk_fb39c0_Self*>(a0);
+    const u64 back = 0x2000000000000;
+    if (self->field_6b4) {
+        switch (self->field_6ac) {
+            case 1:
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, true, true, back);
+                break;
+            case 2:
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, true, true, back);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, false, false, 0);
+                break;
+            case 3: {
+                const u8 kind = self->field_5d0->field_c8;
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, kind == 1, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, false, false, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, false, false, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, false, false, 0);
+                Unk_14e6550(Unk_fb4010_List(self->Unk_Panes()), &Unk_2402a78[0].field_0, true,
+                            false);
+                break;
+            }
+        }
+    } else {
+        switch (self->field_6ac) {
+            case 1:
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, true, true, back);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, false, false, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, false, false, 0);
+                break;
+            case 2:
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, true, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, true, true, back);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, false, false, 0);
+                break;
+            case 3:
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[0].field_0, Unk_1f292b8, false, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[1].field_0, Unk_1f292c0, false, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[2].field_0, Unk_1f292c8, false, true, 0);
+                Unk_fb5ed0_Show(Unk_fb4010_List(self->Unk_Panes()), self->Unk_Panes(),
+                                Unk_2402a78[3].field_0, Unk_1f292d0, false, false, 0);
+                break;
+        }
     }
 }
