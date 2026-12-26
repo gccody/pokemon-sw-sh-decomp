@@ -4922,11 +4922,12 @@ struct Unk_bf3bf0 {
 };
 PKMN_OFFSET_ASSERT(Unk_bf3bf0, field_0, 0x0);
 
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 
 // 0x7100bf3bf0
 void Unk_bf3bf0_call(const Unk_bf3bf0* self) {
-    Unk_14bacd0(self->field_0->field_370);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_0->field_370));
 }
 
 // 0x7100bf3c00

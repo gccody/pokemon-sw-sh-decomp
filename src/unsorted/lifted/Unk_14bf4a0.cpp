@@ -863,7 +863,9 @@ void Unk_14c0fb0(void*, void*);
 void Unk_14c1660(void*);
 void Unk_14c1770(void*);
 void Unk_14c1830(void*);
-void Unk_14c1860(void*, void*);
+struct Unk_14c1860_Self;
+struct Unk_14c1860_Step;
+void Unk_14c1860(Unk_14c1860_Self*, Unk_14c1860_Step*);
 void Unk_14c1b80(void*);
 void Unk_14c1be0(void*, void*);
 void Unk_14c1d70(void*, void*);
@@ -895,7 +897,11 @@ extern const u32 Unk_1f36208[] __attribute__((visibility("hidden")));
 bool Unk_14beb30(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_14bed50(void*);
-void Unk_e7d190(void*, void*);
+class Unk_23f44d8;
+struct Unk_23f4660_Deleter {
+    template <class T>
+    void operator()(T* p) const;
+};
 extern u64 Unk_27f1710;
 Unk_239a418_Ref<Unk_14c5800_Local28_0> Unk_b33c60(const Unk_b33500_Self*,
                                                   Unk_239a418_Ref<Unk_239a418>);
@@ -1194,7 +1200,8 @@ void Unk_14c46d0(void* a0) {
     void* p3 = self->field_1b8;
     self->field_1b8 = nullptr;
     if (p3 != nullptr) {
-        Unk_e7d190(self->field_1c0, p3);
+        (*reinterpret_cast<const Unk_23f4660_Deleter*>(self->field_1c0))(
+            reinterpret_cast<Unk_23f44d8*>(p3));
     }
     Unk_14c46d0_Self_1b0* p4 = self->field_1b0;
     if (p4 != nullptr) {

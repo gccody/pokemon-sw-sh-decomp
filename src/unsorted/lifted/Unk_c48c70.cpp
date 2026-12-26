@@ -59,6 +59,7 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
+class Unk_239a418_Allocator;
 struct Unk_2442140;
 struct Unk_c48c70_Arg1 {
     virtual void vf0();
@@ -87,7 +88,7 @@ struct Unk_c48c70_Arg1 {
     virtual void vf23();
 };
 struct Unk_2442140 {
-    Unk_2442140(void*);
+    explicit Unk_2442140(Unk_239a418_Allocator* allocator);
     u64 _0[0x1];
     Unk_c48c70_Arg1* field_8;
     Unk_2442140* field_10;
@@ -159,7 +160,7 @@ Unk_c48c70_Return Unk_c48c70(void* a0, void* a1) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    new (r1) Unk_2442140(p1_);
+    new (r1) Unk_2442140(reinterpret_cast<Unk_239a418_Allocator*>(p1_));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0xb00;

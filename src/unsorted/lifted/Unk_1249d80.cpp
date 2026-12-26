@@ -358,7 +358,8 @@ struct Unk_12530e0_Self_0_80 {
 PKMN_OFFSET_ASSERT(Unk_12530e0_Self_0_80, field_630, 0x630);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e833a0(Unk_23f4760*, const char*);
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_1268b10(void*, u32);
 void Unk_1268750(void*, u32);
 void Unk_1268710(void*);
@@ -401,8 +402,8 @@ void Unk_1249d80(void* a0) {
 // 0x7101249dd0
 void Unk_1249dd0(void* a0) {
     Unk_1249dd0_Self* self = static_cast<Unk_1249dd0_Self*>(a0);
-    Unk_14bacd0(self->field_5d0);
-    Unk_14bacd0(self->field_9a0);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_5d0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_9a0));
 }
 
 // 0x7101249e00
@@ -548,17 +549,17 @@ void Unk_124a7f0(void* a0, u32 a1) {
 // 0x710124a870
 void Unk_124a870(void* a0) {
     Unk_124a870_Self* self = static_cast<Unk_124a870_Self*>(a0);
-    Unk_14bacd0(self->field_5e0);
-    Unk_14bacd0(self->field_9b0);
-    Unk_14bacd0(self->field_d80);
-    Unk_14bacd0(self->field_1150);
-    Unk_14bacd0(self->field_1520);
-    Unk_14bacd0(self->field_18f0);
-    Unk_14bacd0(self->field_1cc0);
-    Unk_14bacd0(self->field_2090);
-    Unk_14bacd0(self->field_2460);
-    Unk_14bacd0(self->field_2830);
-    Unk_14bacd0(self->field_2c00);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_5e0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_9b0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_d80));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_1150));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_1520));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_18f0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_1cc0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_2090));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_2460));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_2830));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_2c00));
 }
 
 // 0x710124ac00

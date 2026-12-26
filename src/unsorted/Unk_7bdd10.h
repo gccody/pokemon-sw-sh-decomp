@@ -40,3 +40,18 @@ struct Unk_7bdd10_Desc {
 };
 PKMN_OFFSET_ASSERT(Unk_7bdd10_Desc, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_7bdd10_Desc, field_50, 0x50);
+
+// How far a step is, and what comes of it: handed to what it starts (Unk_7be010.h).
+struct Unk_7bdd10_State {
+    u32 field_0 = 0;
+    bool field_4 = false;
+    u32 field_8[0x54] = {};
+    s32 field_158 = -1;
+    u32 field_15c;
+    u32 field_160 = 0;
+    u32 field_164 = 0;
+    bool field_168 = false;
+    bool field_169 = false;
+    u32 field_16c;
+};
+PKMN_SIZE_ASSERT(Unk_7bdd10_State, 0x170);

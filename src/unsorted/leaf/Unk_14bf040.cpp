@@ -443,11 +443,15 @@ struct Unk_14cc350 {
 };
 PKMN_OFFSET_ASSERT(Unk_14cc350, field_58, 0x58);
 
-void Unk_14cc360(void*, void*, void*);
+struct Unk_14cc360_Self;
+struct Unk_14cc360_Item;
+struct Unk_14cc360_Data;
+void Unk_14cc360(Unk_14cc360_Self*, const Unk_14cc360_Item*, Unk_14cc360_Data*);
 
 // 0x71014cc350
 void Unk_14cc350_call(const Unk_14cc350* self, void* value, void* arg2) {
-    Unk_14cc360(self->field_58, value, arg2);
+    Unk_14cc360(static_cast<Unk_14cc360_Self*>(self->field_58),
+                static_cast<const Unk_14cc360_Item*>(value), static_cast<Unk_14cc360_Data*>(arg2));
 }
 
 struct Unk_14cc490 {
@@ -456,11 +460,11 @@ struct Unk_14cc490 {
 };
 PKMN_OFFSET_ASSERT(Unk_14cc490, field_58, 0x58);
 
-void Unk_14cc4a0(void*, u32);
+void Unk_14cc4a0(Unk_14cc360_Self*, u32);
 
 // 0x71014cc490
 void Unk_14cc490_call(const Unk_14cc490* self, u64 value) {
-    Unk_14cc4a0(self->field_58, value);
+    Unk_14cc4a0(static_cast<Unk_14cc360_Self*>(self->field_58), value);
 }
 
 struct Unk_14cc6e0 {
@@ -502,9 +506,6 @@ void Unk_14cc8d0_call(const Unk_14cc8d0* self) {
     Unk_14cc8e0(self->field_58);
 }
 
-// 0x71014ce010
-void Unk_14ce010_update() {}
-
 struct Unk_14ce020 {
     u64 field_0;
     u64 field_8;
@@ -512,22 +513,12 @@ struct Unk_14ce020 {
 PKMN_OFFSET_ASSERT(Unk_14ce020, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_14ce020, field_8, 0x8);
 
-// 0x71014ce020
-void Unk_14ce020_set(const Unk_14ce020* self, Unk_14ce020* value) {
-    *value = *self;
-}
-
 struct Unk_14ce030 {
     u64 field_0;
     u64 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_14ce030, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_14ce030, field_8, 0x8);
-
-// 0x71014ce030
-void Unk_14ce030_set(const Unk_14ce030* self, Unk_14ce030* value) {
-    *value = *self;
-}
 
 // 0x71014ce060
 void Unk_14ce060_update() {}

@@ -295,7 +295,7 @@ struct Unk_24454f0_List;
 void Unk_14efbc0(Unk_24454f0_List*);
 bool Unk_14efd30(void*);
 void Unk_14efe40(Unk_24454f0_List*);
-void Unk_14f6790(f32, f32, void*);
+void Unk_14f6790(f32, f32, struct Unk_24454f0_Panes*);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 s32 Unk_14f58b0(const Unk_14f5fb0*, s32);
 void Unk_14f7e50(f32, void*, u32);
@@ -325,7 +325,7 @@ void Unk_14eef90(void* a0) {
             self->field_728 = 3;
             return;
         case 3:
-            Unk_14f6790(0.0f, 0.0f, self->field_6b8);
+            Unk_14f6790(0.0f, 0.0f, reinterpret_cast<Unk_24454f0_Panes*>(self->field_6b8));
             if (self->field_718->field_60 != 0) {
                 return;
             }

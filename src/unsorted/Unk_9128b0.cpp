@@ -6,30 +6,10 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
-#include "unsorted/Unk_236d3d8.h"
+#include "unsorted/Unk_23f44d8.h"
 #include "unsorted/Unk_23f4660.h"
 
 class Unk_790260_Owner;  // src/gflib3/Unk_790260.h
-
-// vtable 0x7102399f68.
-class Unk_2399f68 : public Unk_236d3d8 {};
-
-struct Unk_9128b0_Slot {
-    alignas(16) u8 field_0[0x80];
-    Unk_2399f68 field_80;
-};
-PKMN_SIZE_ASSERT(Unk_9128b0_Slot, 0x190);
-
-// vtable 0x71023f44d8.
-class Unk_23f44d8 {
-public:
-    virtual void vf0();
-
-    void* field_8 = nullptr;
-    Unk_9128b0_Slot field_10[8];
-    u32 field_c90 = 0;
-};
-PKMN_SIZE_ASSERT(Unk_23f44d8, 0xca0);
 
 struct Unk_9128b0_Entry {
     void* field_0 = nullptr;

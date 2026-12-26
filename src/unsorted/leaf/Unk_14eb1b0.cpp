@@ -18,12 +18,6 @@ PKMN_OFFSET_ASSERT(Unk_14eb1b0, field_0, 0x0);
 
 extern Unk_27f18b8_Data Unk_27f18b8 __attribute__((visibility("hidden")));
 
-// 0x71014eb1b0
-void Unk_14eb1b0_set(const Unk_14eb1b0* self) {
-    Unk_27f18b8.field_10 = self->field_0;
-    Unk_27f18b8.field_0 = 1;
-}
-
 struct Unk_14ee7c0_arg1 {
     u64 field_0;
 };

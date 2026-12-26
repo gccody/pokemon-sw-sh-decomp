@@ -987,7 +987,8 @@ void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 bool Unk_1047180(void*, void*);
 bool Unk_1308340(void*);
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 
 // 0x7100eaf660
 u32 Unk_eaf660() {
@@ -1815,7 +1816,7 @@ bool Unk_ec68f0(void* a0) {
 // 0x7100ec6ae0
 bool Unk_ec6ae0(void* a0) {
     Unk_ec6ae0_Self* self = static_cast<Unk_ec6ae0_Self*>(a0);
-    Unk_14bacd0(self->field_5e0);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_5e0));
     return false;
 }
 

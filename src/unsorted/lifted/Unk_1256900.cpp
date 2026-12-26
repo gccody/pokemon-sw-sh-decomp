@@ -104,7 +104,8 @@ void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_7863b0(Unk_7863b0_Accessor*, u32);
 u32 Unk_786420(const Unk_7863b0_Accessor*, u32);
 void Unk_786410(Unk_7863b0_Accessor*);
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_1259420(void*);
 bool Unk_1259240_getFieldb80(const Unk_1259240*);
 bool Unk_14ab2b0(u64, u64);
@@ -171,7 +172,7 @@ u32 Unk_12572f0(u32 a0) {
 // 0x7101258180
 bool Unk_1258180(void* a0) {
     Unk_1258180_Self* self = static_cast<Unk_1258180_Self*>(a0);
-    Unk_14bacd0(self->field_5f0);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_5f0));
     Unk_1259420(self->field_9e0);
     if (self->field_5f8 != 0) {
         return false;

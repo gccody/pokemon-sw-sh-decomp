@@ -90,7 +90,11 @@ struct Unk_23e9640 {
     }
 };
 u64 Unk_c71600(void*);
-void Unk_14df660(void*, void*);
+struct Unk_14df4b0_Self;
+class Unk_239a418_Handle;
+template <class T>
+class Unk_239a418_Ref2;
+void Unk_14df660(Unk_14df4b0_Self*, const Unk_239a418_Ref2<Unk_239a418_Handle>*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100d983d0
@@ -119,7 +123,8 @@ void Unk_d983d0(u64 a0, void* a1, void* a2) {
     Unk_d983d0_Local50 l0 = p1_->vf2();
     l1 = l0.field_0;
     if (Unk_c71600(p1_) != 0x84222645) {
-        Unk_14df660(p2_->field_630, &l1);
+        Unk_14df660(static_cast<Unk_14df4b0_Self*>(p2_->field_630),
+                    reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418_Handle>*>(&l1));
     }
     Unk_Release(l1);
 }

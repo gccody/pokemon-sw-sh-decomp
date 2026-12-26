@@ -239,14 +239,17 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_b334f0_Ask(Unk_239a418_Ref<Unk_b33500_Se
 
 // Asks the system for one of the two items, or for both.
 // 0x7100c34000
-// NON_MATCHING: the request's flags are stored in another order, and what is null is handed on by
-// its register.
 void Unk_c34000(void* a0, u32 a1) {
     Unk_c34fc0_Self* self = static_cast<Unk_c34fc0_Self*>(a0);
     Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
     Unk_b334e0_Pair place = {0, 0};
-    Unk_ea0fd0(reinterpret_cast<u64>(Unk_239a418_Ref<Unk_239a418>(Unk_24ba5a8->field_60).m_ptr),
-               &place);
+    {
+        Unk_239a418_Ref2<Unk_239a418> source(Unk_24ba5a8->field_60);
+        if (source.m_ptr != nullptr)
+            Unk_ea0fd0(reinterpret_cast<u64>(source.m_ptr), &place);
+        else
+            Unk_ea0fd0(0, &place);
+    }
     if (a1 <= 1) {
         Unk_b334e0_Arg arg(
             self->field_8,

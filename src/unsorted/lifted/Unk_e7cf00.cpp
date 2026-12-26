@@ -235,7 +235,8 @@ struct Unk_e85240_Self_198 {
     virtual void vf2();
     virtual void vf3(u64, u64, u64);
 };
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_1500e30(void*, void*);
 void Unk_1500d30(void*);
 u64 Unk_1500e20_call(const Unk_1500e20*);
@@ -315,33 +316,33 @@ u64 Unk_e83200(void* a0, void* a1) {
     Unk_e83200_Self* self = static_cast<Unk_e83200_Self*>(a0);
     void* p0 = self->field_3c8;
     if (p0 != nullptr && self->field_8c != 0) {
-        Unk_14bacd0(p0);
+        Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p0));
         if (self->field_8c >= 2) {
             u64 v0 = 1;
             do {
-                Unk_14bacd0(static_cast<Unk_Stride<0x3e0>*>(self->field_3c8) + v0);
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3e0>*>(self->field_3c8) + v0));
                 v0 = v0 + 1;
             } while (v0 < static_cast<u64>(self->field_8c));
         }
     }
     void* p1 = self->field_3e8;
     if (p1 != nullptr && self->field_98 != 0) {
-        Unk_14bacd0(p1);
+        Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p1));
         if (self->field_98 >= 2) {
             u64 v1 = 1;
             do {
-                Unk_14bacd0(static_cast<Unk_Stride<0x3d0>*>(self->field_3e8) + v1);
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(self->field_3e8) + v1));
                 v1 = v1 + 1;
             } while (v1 < static_cast<u64>(self->field_98));
         }
     }
     void* p2 = self->field_408;
     if (p2 != nullptr && self->field_9c != 0) {
-        Unk_14bacd0(p2);
+        Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p2));
         if (self->field_9c >= 2) {
             u64 v2 = 1;
             do {
-                Unk_14bacd0(static_cast<Unk_Stride<0x3d0>*>(self->field_408) + v2);
+                Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(self->field_408) + v2));
                 v2 = v2 + 1;
             } while (v2 < static_cast<u64>(self->field_9c));
         }
@@ -350,7 +351,7 @@ u64 Unk_e83200(void* a0, void* a1) {
     if (p3 != nullptr && p3->field_1a0 != 0) {
         u64 v3 = 0;
         do {
-            Unk_14bacd0(static_cast<Unk_Stride<0x3d0>*>(p3->field_180) + v3);
+            Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(static_cast<Unk_Stride<0x3d0>*>(p3->field_180) + v3));
             v3 = v3 + 1;
         } while (v3 < static_cast<u64>(p3->field_1a0));
     }

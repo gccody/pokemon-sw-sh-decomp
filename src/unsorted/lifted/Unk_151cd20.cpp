@@ -842,7 +842,8 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_151cb60(void*);
-void Unk_151d5d0(void*);
+struct Unk_151d5d0_Self;
+void Unk_151d5d0(Unk_151d5d0_Self*);
 u32 Unk_7c2af0(u8, bool);
 void Unk_76ba80(u64, u32, u32);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
@@ -991,7 +992,7 @@ void Unk_151fab0(void* a0) {
     if (p5 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    Unk_151d5d0(p5);
+    Unk_151d5d0(reinterpret_cast<Unk_151d5d0_Self*>(p5));
 }
 
 // 0x7101526ba0

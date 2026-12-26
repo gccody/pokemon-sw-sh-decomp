@@ -5,6 +5,7 @@
 #include <memory>
 
 #include "unsorted/Unk_131fb20_Array.h"
+#include "unsorted/Unk_14f5fb0.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/unk_14b14a0/Unk_2444570.h"
 
@@ -32,9 +33,29 @@ public:
     virtual void vf6();
     virtual ~Unk_24455a8() = default;
 
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
+    // The cell at a place, and a cell's place.
+    s32 Index(const Unk_14f5fb0_Pair& place) const {
+        if (field_1c != 0)
+            return place.field_0 * field_10 + place.field_4;
+        return place.field_0 + place.field_4 * field_c;
+    }
+    // The same, line by line.
+    s32 Index(s32 x, s32 y) const {
+        return (field_1c == 0 ? y : x) * (field_1c == 0 ? field_c : field_10) +
+               (field_1c == 0 ? x : y);
+    }
+    Unk_14f5fb0_Pair Place(s32 index) const {
+        if (field_1c != 0)
+            return Unk_14f5fb0_Pair(index / field_10, index % field_10);
+        return Unk_14f5fb0_Pair(index % field_c, index / field_c);
+    }
+
+    s32 field_8 = 0;   // the cell that's chosen
+    s32 field_c = 0;   // columns
+    s32 field_10 = 0;  // rows
+    u32 field_14 = 0;
+    u32 field_18 = 0;
+    u32 field_1c = 0;  // whether it's filled by columns
     std::unique_ptr<Unk_24455a8_Callback, Unk_23f4660_Deleter> field_20;
     std::unique_ptr<Unk_131fb20_Array<Unk_24455a8_Element>, Unk_23f4660_Deleter> field_40;
 };

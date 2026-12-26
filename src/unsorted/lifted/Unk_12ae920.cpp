@@ -97,7 +97,8 @@ struct Unk_12b2680_S1 {
     virtual void vf2();
     virtual void vf3(void*, u64, u64);
 };
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_12add20(Unk_242be70*, const void*);
 
 // 0x71012ae920
@@ -223,6 +224,6 @@ void Unk_12aeee0(void* a0, void* a1) {
 // 0x71012b2040
 void Unk_12b2040(void* a0, void* a1) {
     Unk_12b2040_Self* self = static_cast<Unk_12b2040_Self*>(a0);
-    Unk_14bacd0(self->field_6e0);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e0));
     Unk_12add20(reinterpret_cast<Unk_242be70*>(self), static_cast<const void*>(a1));
 }
