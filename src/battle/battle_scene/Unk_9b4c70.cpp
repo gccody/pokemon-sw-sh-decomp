@@ -25,6 +25,16 @@ void Unk_95a2a0(void* self, u32 arg1, bool arg2);
 void Unk_95ae30(void* self, const Unk_23f4660_Name* name, bool arg2);
 u8 Unk_981b70(Unk_23c4ef0_Poke* poke);
 Unk_23f4660_Name Unk_9b2290(const char* path);
+struct Unk_8a9060;
+u64 Unk_8a9060_getField58(const Unk_8a9060* self);
+struct Unk_7cb3f0;
+bool Unk_7cb3f0_call(const Unk_7cb3f0* self, u8 arg1, u8 arg2);
+struct Unk_7ca9e0;
+bool Unk_7ca9e0_get(const Unk_7ca9e0* self);
+struct Unk_7eef40;
+u32 Unk_7eef40_getField70(const Unk_7eef40* self);
+struct Unk_983f60;
+bool Unk_983f60_getField4b1(const Unk_983f60* self);
 Unk_23f4660_Name Unk_9b4f10(const char* path);
 bool Unk_97ef10(Unk_23c4ef0_Poke* poke);
 
@@ -39,6 +49,17 @@ struct Unk_9b4c70_Scene {
     u64 field_38;
 };
 PKMN_OFFSET_ASSERT(Unk_9b4c70_Scene, field_38, 0x38);
+
+struct Unk_9b6920_Poke {
+    u8 _0[0x33d];
+    u8 field_33d;
+};
+PKMN_OFFSET_ASSERT(Unk_9b6920_Poke, field_33d, 0x33d);
+struct Unk_9b18c0_Name {
+    u8 _0[0x8];
+    const char* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_9b18c0_Name, field_8, 0x8);
 
 class Unk_9b4c70_Self {
 public:
@@ -270,7 +291,7 @@ public:
     virtual void vf225();
     virtual void vf226();
     virtual u32 vf227(u32 arg1);
-    virtual void vf228();
+    virtual u8 vf228(u32 pos);
     virtual void vf229();
     virtual u32 vf230(u32 id);
     virtual bool vf231(u32 pos);
@@ -295,7 +316,7 @@ public:
     virtual void vf250();
     virtual void vf251();
     virtual void vf252();
-    virtual void vf253();
+    virtual const Unk_9b6920_Poke* vf253(u32 pos);
     virtual void vf254();
     virtual const Unk_763000* vf255(u32 pos);  // the Pokemon
     virtual void vf256();
@@ -309,20 +330,20 @@ public:
     virtual void vf264();
     virtual void vf265();
     virtual s32 vf266();
-    virtual void vf267();
+    virtual s32 vf267();
     virtual void vf268();
     virtual void vf269();
     virtual void vf270();
-    virtual void vf271();
+    virtual bool vf271();
     virtual void vf272();
-    virtual void vf273();
+    virtual bool vf273();
     virtual void vf274();
     virtual void vf275();
     virtual void vf276();
     virtual void vf277();
     virtual void vf278();
     virtual void vf279();
-    virtual void vf280();
+    virtual bool vf280(u8 arg1);
     virtual void vf281();
     virtual u8 vf282(u32 pos);
     virtual void vf283();
@@ -347,6 +368,32 @@ public:
     virtual void vf302();
     virtual void vf303();
     virtual bool vf304(u32 flags);
+    virtual void vf305();
+    virtual void vf306();
+    virtual void vf307();
+    virtual void vf308();
+    virtual void vf309();
+    virtual void vf310();
+    virtual void vf311();
+    virtual void vf312();
+    virtual void vf313();
+    virtual void vf314();
+    virtual void vf315();
+    virtual void vf316();
+    virtual void vf317();
+    virtual void vf318();
+    virtual void vf319();
+    virtual void vf320();
+    virtual void vf321();
+    virtual void vf322();
+    virtual void vf323();
+    virtual void vf324();
+    virtual void vf325();
+    virtual void vf326();
+    virtual void vf327();
+    virtual void vf328();
+    virtual void vf329();
+    virtual const Unk_9b18c0_Name* vf330();
 
     // The object at a position, none for 0xff (as Unk_23c4ef0_Owner::GetPoke).
     Unk_239a418_Ref<Unk_23c4ef0_Poke> GetPoke(u32 pos) const {
@@ -355,9 +402,17 @@ public:
         return field_548[pos];
     }
 
+    // The second object at a position.
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> GetSecond(u32 pos) const {
+        if (pos == 0xff)
+            return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
+        return field_580[pos];
+    }
+
     u8 _8[0x548 - 0x8];
     Unk_239a418_Ref<Unk_23c4ef0_Poke> field_548[7];
-    u8 _580[0x5c8 - 0x580];
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> field_580[7];
+    u8 _5b8[0x5c8 - 0x5b8];
     Unk_9b4c70_Scene* field_5c8;
     u8 _5d0[0x16f4 - 0x5d0];
     u32 field_16f4;
@@ -366,7 +421,7 @@ public:
     u32 field_1700;
     u32 field_1704[7];
     u32 field_1720;
-    u8 _1724[0x1728 - 0x1724];
+    u32 field_1724;
     u32 field_1728;
     u8 _172c[0x1730 - 0x172c];
     u8 field_1730;
@@ -375,11 +430,14 @@ public:
     u8 field_1733;
     u8 _1734[0x1740 - 0x1734];
     u32 field_1740;
-    u8 _1744[0x1764 - 0x1744];
+    u32 field_1744;
+    u8 _1748[0x1764 - 0x1748];
     bool field_1764;
     u8 _1765[0x1768 - 0x1765];
     u32 field_1768;
-    u8 _176c[0x1f74 - 0x176c];
+    u8 _176c[0x1f70 - 0x176c];
+    bool field_1f70;
+    u8 _1f71[0x1f74 - 0x1f71];
     u32 field_1f74;
     u8 _1f78[0x1f7c - 0x1f78];
     u32 field_1f7c;
@@ -418,6 +476,85 @@ static inline void Unk_Assign(Unk_23f4660_Name& name, Unk_23f4660_Name&& other) 
         object = other.field_0;
     }
     name.field_0 = object;
+}
+
+// 0x71009b18c0
+void Unk_9b18c0(void* a0, bool second) {
+    Unk_9b4c70_Self* self = static_cast<Unk_9b4c70_Self*>(a0);
+    Unk_9411c0(self);
+    self->field_16fc = 1;
+    self->field_1720 = 1;
+    self->field_1740 = Unk_763000_call(self->vf255(1));
+    const s32 kind = self->vf267();
+    if (kind == 1) {
+        self->field_1700 = 3;
+        self->field_1704[0] = 3;
+        self->field_1744 = Unk_763000_call(self->vf255(3));
+        if (self->vf271())
+            self->field_1724 = 3;
+    }
+    Unk_23f4660_Name name;
+    if (kind == 1) {
+        if (self->vf271()) {
+            const Unk_9b18c0_Name* key = self->vf330();
+            if (key != nullptr && Unk_5cfaf0_Name::Hash(key->field_8) == 0x19e9a8850160c7ae)
+                Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee409.bseq"));
+            else if (second)
+                Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee408.bseq"));
+            else
+                Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee402.bseq"));
+        } else if (second) {
+            Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee407.bseq"));
+        } else {
+            Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee401.bseq"));
+        }
+    } else if (second) {
+        Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee406.bseq"));
+    } else {
+        Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee400.bseq"));
+    }
+    Unk_95ae30(self, &name, false);
+    Unk_8ea710(Unk_98ab90(self->field_5c8->field_38) + 0x2f8, 1, self);
+}
+
+// 0x71009b1c00
+void Unk_9b1c00(void* a0) {
+    Unk_9b4c70_Self* self = static_cast<Unk_9b4c70_Self*>(a0);
+    Unk_23f4660_Name name;
+    Unk_9411c0(self);
+    switch (self->vf267()) {
+        case 0:
+            self->field_16fc = 0;
+            self->field_1740 = Unk_763000_call(self->vf255(0));
+            self->field_1720 = 0;
+            Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee403.bseq"));
+            if (u64 p = Unk_8a9060_getField58(reinterpret_cast<const Unk_8a9060*>(self)))
+                if (!Unk_7ca9e0_get(reinterpret_cast<const Unk_7ca9e0*>(p)))
+                    Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee420.bseq"));
+            break;
+        case 1:
+            self->field_16fc = 0;
+            self->field_1700 = 2;
+            self->field_1704[0] = 2;
+            self->field_1740 = Unk_763000_call(self->vf255(0));
+            self->field_1744 = Unk_763000_call(self->vf255(2));
+            self->field_1720 = 0;
+            if (self->vf273()) {
+                self->field_1724 = 2;
+                Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee405.bseq"));
+            } else {
+                Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee404.bseq"));
+            }
+            break;
+        case 2:
+            self->field_16fc = 0;
+            self->field_1740 = Unk_763000_call(self->vf255(0));
+            self->field_1720 = 0;
+            Unk_Assign(name, Unk_9b2290("bin/battle/waza/sequence/ee403.bseq"));
+            break;
+    }
+    Unk_95ae30(self, &name, false);
+    Unk_8ea710(Unk_98ab90(self->field_5c8->field_38) + 0x2f8, 2, self);
 }
 
 // 0x71009b4620
@@ -618,6 +755,37 @@ void Unk_9b5810(Unk_9b4c70_Self* self, u32 pos, u32 arg2, u16 effect) {
     self->field_16f4 = 0xff;
 }
 
+// 0x71009b5b90
+void Unk_9b5b90(Unk_9b4c70_Self* self, u32 pos, u32 arg2, u16 effect) {
+    if (Unk_27d6bc0 != 0x863) {
+        Unk_27d6bc0 = 0x863;
+    }
+    if (effect >= 0xeb) {
+        self->field_16f4 = 0xff;
+        return;
+    }
+    Unk_9411c0(self);
+    self->field_16fc = pos;
+    self->field_1700 = arg2;
+    self->field_1704[0] = arg2;
+    const u8 id = self->vf228(arg2);
+    u32 count = 1;
+    for (u32 i = 0; i < 7; i++) {
+        const u8 other = self->vf228(i);
+        if (other != 5 && id != other &&
+            Unk_7cb3f0_call(reinterpret_cast<const Unk_7cb3f0*>(
+                                Unk_8a9060_getField58(reinterpret_cast<const Unk_8a9060*>(self))),
+                            id, other)) {
+            self->field_1704[count] = i;
+            ++count;
+        }
+    }
+    self->field_16f4 = 0;
+    Unk_95a2a0(self, effect, false);
+    if (effect == 0x87)
+        self->field_1f70 = true;
+}
+
 // 0x71009b5a00
 bool Unk_9b5a00(Unk_9b4c70_Self* self) {
     if (Unk_27d6bc0 != 0x818) {
@@ -685,6 +853,53 @@ void Unk_9b6640(Unk_9b4c70_Self* self, u32 pos) {
     self->field_1700 = self->vf227(pos);
     self->field_1704[0] = self->vf227(pos);
     Unk_Show(self, 9, self->field_16fc);
+}
+
+static inline void Unk_ShowFor(Unk_9b4c70_Self* self, u32 id, u32 at, bool longer) {
+    self->field_1728 = id;
+    self->field_1730 = reinterpret_cast<Unk_9b4c70_Poke*>(self->GetPoke(at).m_ptr)->field_4a9;
+    if (!Unk_97ef10(self->GetPoke(at).m_ptr)) {
+        if (longer)
+            Unk_Set(self->field_16f4, 120);
+        else
+            Unk_Set(self->field_16f4, 100);
+    } else {
+        Unk_Set(self->field_16f4, 0);
+    }
+}
+
+// 0x71009b6920
+void Unk_9b6920(Unk_9b4c70_Self* self, u32 pos) {
+    if (Unk_27d6bc0 != 0x982) {
+        Unk_27d6bc0 = 0x982;
+    }
+    Unk_9411c0(self);
+    self->field_16fc = pos;
+    self->field_1700 = pos;
+    self->field_1704[0] = pos;
+    const Unk_9b6920_Poke* data = self->vf253(pos);
+    bool longer = false;
+    u16 effect = 7;
+    switch (static_cast<u16>(Unk_7eef40_getField70(reinterpret_cast<const Unk_7eef40*>(data)))) {
+        case 0x2a9:
+            effect = data->field_33d == 0 ? 0x1a : 0x19;
+            longer = true;
+            break;
+        case 0x2ea:
+            effect = data->field_33d == 1 ? 0x72 : 0x73;
+            break;
+        case 0x30a:
+            effect = 0x75;
+            longer = true;
+            break;
+        case 0x36b:
+            effect = data->field_33d == 1 ? 0xa9 : 0xe3;
+            break;
+    }
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = self->GetPoke(pos);
+    if (Unk_Holds(poke.m_ptr) && Unk_981b70(poke.m_ptr))
+        effect = Unk_95c030(reinterpret_cast<u64>(self), effect);
+    Unk_ShowFor(self, effect, pos, longer);
 }
 
 // 0x71009b6bb0
@@ -790,6 +1005,35 @@ bool Unk_9b7e50(Unk_9b4c70_Self* self) {
             break;
     }
     return false;
+}
+
+static inline bool Unk_Second(Unk_9b4c70_Self* self) {
+    return Unk_983f60_getField4b1(
+        reinterpret_cast<const Unk_983f60*>(self->GetSecond(self->field_1720).m_ptr));
+}
+
+// 0x71009b85f0
+void Unk_9b85f0(Unk_9b4c70_Self* self, u32 which) {
+    if (Unk_27d6bc0 != 0xd22) {
+        Unk_27d6bc0 = 0xd22;
+    }
+    u32 pos = self->vf227(which);
+    Unk_9411c0(self);
+    self->field_16fc = pos;
+    self->field_1700 = pos;
+    self->field_1704[0] = pos;
+    self->field_1720 = self->vf284(pos);
+    self->field_1740 = Unk_763000_call(self->vf255(pos));
+    self->field_1730 = reinterpret_cast<Unk_9b4c70_Poke*>(self->GetPoke(pos).m_ptr)->field_4a9;
+    self->field_1f80 = pos;
+    self->field_16f4 = 0;
+    u32 id = 0xc1;
+    if (self->vf280(self->vf282(pos)) && self->vf266() != 3) {
+        id = 0xdc;
+        if (!self->vf231(pos) && Unk_Second(self))
+            id = 0xc2;
+    }
+    Unk_Show(self, id, self->field_16fc);
 }
 
 // 0x71009b8910

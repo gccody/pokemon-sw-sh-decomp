@@ -770,10 +770,10 @@ struct Unk_7cb3f0 {
 PKMN_OFFSET_ASSERT(Unk_7cb3f0, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_7cb3f0, field_150, 0x150);
 
-void Unk_7faaa0(u32, u8, u32, u32);
+void Unk_7faaa0(u32, u8, u8, u8);
 
 // 0x71007cb3f0
-void Unk_7cb3f0_call(const Unk_7cb3f0* self, u32 value, u32 arg2) {
+void Unk_7cb3f0_call(const Unk_7cb3f0* self, u8 value, u8 arg2) {
     Unk_7faaa0(self->field_150, self->field_88->field_3a5, value, arg2);
 }
 

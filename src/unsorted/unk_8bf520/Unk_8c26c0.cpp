@@ -112,7 +112,7 @@ struct Unk_7cb3f0;
 struct Unk_7fe1f0;
 struct Unk_8c2040;
 struct Unk_7f0a90;
-bool Unk_7cb3f0_call(const Unk_7cb3f0* self, u32 value, u32 arg2);
+bool Unk_7cb3f0_call(const Unk_7cb3f0* self, u8 value, u8 arg2);
 void* Unk_7fe1f0_getField28(const Unk_7fe1f0* self);
 u8 Unk_8c2040_getField88(const Unk_8c2040* self);
 u16 Unk_7f0a90_getField344(const Unk_7f0a90* self);
