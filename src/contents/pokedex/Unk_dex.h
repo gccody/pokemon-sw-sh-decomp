@@ -46,8 +46,11 @@ public:
 PKMN_OFFSET_ASSERT(Unk_2447cf0_Parts, field_2e0, 0x2e0);
 
 // The Pokedex's details view (vtable 0x7102447cf0: "ViewDetails").
-class Unk_2447cf0 : public Unk_23f4660 {
+class alignas(16) Unk_2447cf0 : public Unk_23f4660 {
 public:
+    using Unk_23f4660::Unk_23f4660;
+    ~Unk_2447cf0() override;
+
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
         return &type;
@@ -113,20 +116,25 @@ public:
     }
     bool Unk_IsRegistered(s32 index) const;
 
-    u8 _5cb[0x5d4 - 0x5cb];
+    u32 field_5cc = 0;
+    bool field_5d0 = false;
     // The species shown, and the list of the Pokedex's 400.
-    u32 field_5d4;
-    const u32* field_5d8;
+    u32 field_5d4 = 0;
+    const u32* field_5d8 = nullptr;
     // The species' forms, how many, and the one shown.
-    Unk_2447cf0_Form field_5e0[256];
-    s16 field_9e0;
-    s16 field_9e2;
+    Unk_2447cf0_Form field_5e0[256] = {};
+    s16 field_9e0 = 0;
+    s16 field_9e2 = 0;
     // The languages it's registered in (-1 after the last).
-    u32 field_9e4[9];
-    u32 field_a08;
-    u8 _a0c[0xa24 - 0xa0c];
-    bool field_a24;
+    u32 field_9e4[9] = {};
+    u32 field_a08 = 0;
+    u64 field_a10 = 0;
+    u64 field_a18 = 0;
+    u32 field_a20 = 0;
+    bool field_a24 = false;
+    u16 field_a26[13] = {};
 };
+static_assert(sizeof(Unk_2447cf0) == 0xa40, "Unk_2447cf0");
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5d4, 0x5d4);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_2447cf0, field_9e2, 0x9e2);

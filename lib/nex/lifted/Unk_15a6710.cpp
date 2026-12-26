@@ -4,14 +4,11 @@
 #include <types.h>
 #include <new>
 #include <nn/nex/String.h>
+#include <nn/nex/qVector.h>
 #include <types.h>
 
 struct Unk_1634590;
 struct Unk_1634590_arg1;
-template <typename T>
-inline T* Unk_Temporary(T&& value) {
-    return &value;
-}
 struct Unk_15a6710_Self {
     u64 _0[0x2];
     u8 field_10[0x18];
@@ -57,14 +54,13 @@ struct Unk_2410b88 {
     virtual void vf3();
     Unk_2410b88() {}
 };
-void Unk_15a6b50(void*, u64, void*);
 void Unk_15bb6c0(nn::nex::String*, const char*);
 void Unk_1634590_set(Unk_1634590*, const Unk_1634590_arg1*);
 
 // 0x71015a6710
 void Unk_15a6710(void* a0) {
     Unk_15a6710_Self* self = static_cast<Unk_15a6710_Self*>(a0);
-    Unk_15a6b50(self->field_10, 6, Unk_Temporary(nn::nex::String("")));
+    reinterpret_cast<std::vector<nn::nex::String, nn::nex::MemAllocator<nn::nex::String>>*>(self->field_10)->assign(6, nn::nex::String(""));
     Unk_15bb6c0(reinterpret_cast<nn::nex::String*>(self->field_28), "");
     Unk_15bb6c0(reinterpret_cast<nn::nex::String*>(self->field_50), "");
     Unk_15bb6c0(reinterpret_cast<nn::nex::String*>(self->field_78), "");

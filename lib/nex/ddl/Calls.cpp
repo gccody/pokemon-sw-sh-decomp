@@ -68,6 +68,7 @@ void Unk_158e370(void*, void*);
 void Unk_158e480_update();
 void Unk_158e490_update();
 void Unk_158e510(void*, void*);
+void Unk_158e700(void*, void*);
 void Unk_158e610_update();
 void Unk_158e620(void*, void*);
 void Unk_158e800(void*, void*);
@@ -859,6 +860,53 @@ bool Unk_1579610(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ct
             Unk_1630ac0(ctx, arg7);
         }
         Unk_27f20d8.m_handlers[39] = reinterpret_cast<void (*)()>(Unk_158e510);
+        if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
+            return Unk_162f1a0(self, ctx, &msg);
+        }
+    }
+    return Unk_162f1a0(self, ctx, &msg);
+}
+
+// 0x7101579aa0
+bool Unk_1579aa0(nn::nex::ClientProtocol* self, nn::nex::ProtocolCallContext* ctx, const nn::nex::qVector<Unk_158f560>& arg2, const nn::nex::qVector<Unk_158ec60>& arg3, const nn::nex::qVector<Unk_240d0d8>& arg4, const bool& arg5, const bool& arg6, void* arg7, void* arg8) {
+    nn::nex::Message msg;
+    {
+        Unk_ScopedCoreLock lock;
+        msg.Unk_1630b10(self->m_protocolId, true);
+        if (!Unk_1630a20(&msg, ctx)) {
+            return false;
+        }
+        msg.Unk_1630a90(0x2c);
+        WriteContainer(&msg, arg2, Unk_158f560_write);
+        if (msg.m_error) {
+            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
+            return true;
+        }
+        WriteContainer(&msg, arg3, Unk_158ec60_write);
+        if (msg.m_error) {
+            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
+            return true;
+        }
+        WriteContainer(&msg, arg4, Unk_158c660_write);
+        if (msg.m_error) {
+            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
+            return true;
+        }
+        Unk_15c8ca0_write(&msg, arg5);
+        if (msg.m_error) {
+            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
+            return true;
+        }
+        Unk_15c8ca0_write(&msg, arg6);
+        if (msg.m_error) {
+            Unk_15c9360(ctx, Unk_15bbc10(0x8001000a));
+            return true;
+        }
+        if (ctx != nullptr) {
+            Unk_1630ac0(ctx, arg7);
+            Unk_1630ac0(ctx, arg8);
+        }
+        Unk_27f20d8.m_handlers[43] = reinterpret_cast<void (*)()>(Unk_158e700);
         if (!self->m_canDefer || !Unk_1630b90(self, 0x10)) {
             return Unk_162f1a0(self, ctx, &msg);
         }

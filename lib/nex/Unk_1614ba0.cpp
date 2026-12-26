@@ -8,3 +8,6 @@
 // 0x7101614c70: __construct_at_end
 // 0x7101614df0: std::__copy_unaligned
 template void std::vector<bool, nn::nex::MemAllocator<bool>>::reserve(size_t);
+
+// 0x71015f7b70
+template void std::vector<bool, nn::nex::MemAllocator<bool>>::resize(size_t, bool);
