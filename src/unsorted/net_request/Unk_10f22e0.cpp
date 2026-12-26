@@ -38,7 +38,8 @@ public:
     u8 field_60[1];
 };
 
-void* Unk_10f3120(void* factory, void* allocator);
+template <>
+Unk_24177c0* Unk_New::Create<Unk_24177c0>(Unk_239a418_Allocator* allocator);
 
 class Unk_2412328;
 
@@ -81,7 +82,7 @@ bool Unk_10f22e0(void* arg0, const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_C
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_c8;
     Unk_239a418_Ref<Unk_2417710> onDone = Unk_Make<Unk_2417710>(allocator, done);
     Unk_239a418_Ref<Unk_2413be8> onFailed = Unk_Make<Unk_2413be8>(allocator, failed);
-    Unk_239a418_Ref<Unk_24177c0> request(Unk_CreateWith<Unk_24177c0>(Unk_10f3120, allocator));
+    Unk_239a418_Ref<Unk_24177c0> request(Unk_New().Create<Unk_24177c0>(allocator));
     Unk_10f4660(request.m_ptr->field_60, arg0);
     Unk_239a418_Ref<Unk_6ce3d0_Base> task =
         Unk_OwnerOf(

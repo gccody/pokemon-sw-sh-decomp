@@ -292,6 +292,8 @@ struct Unk_12f8ff0 {
     Unk_12f8ff0_String field_0[7];
 };
 
+// 0x71012f8c90
+template Unk_12f8ff0& Unk_2771620_Map<u64, Unk_12f8ff0>::operator[](const u64&);
 // 0x71012f8ee0
 template void Unk_2771620_Map<u64, Unk_12f8ff0>::__table::rehash(size_t);
 // 0x71012f8ff0

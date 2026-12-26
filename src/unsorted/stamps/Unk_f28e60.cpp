@@ -124,7 +124,8 @@ struct Unk_14f1850;
 void Unk_14f1870(void* view, void* list);
 void Unk_14f1840_set(Unk_14f1840* view, u32 row, bool now);
 void Unk_14f1850_setField79c(Unk_14f1850* view, u32 row);
-void Unk_14edac0(void* view);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List* view);
 void Unk_f28970(Unk_f2a0d0_Stamps* self);
 void Unk_f28d40(Unk_f2a0d0_Stamps* self);
 
@@ -170,7 +171,7 @@ void Unk_f28580(void* a0, s32 number) {
     }
     Unk_14f1840_set(static_cast<Unk_14f1840*>(self->field_5f0), 0, false);
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(self->field_5f0), 0);
-    Unk_14edac0(self->field_5f0);
+    Unk_14edac0(static_cast<Unk_24454f0_List*>(self->field_5f0));
     if (state->field_108.field_119e4 == 0 && before != state->field_108.field_119e4)
         self->field_100.Unk_Start(0xead1085e4c3977b1, "anime_stamp_off");
     if (count == 0 && state->field_108.field_119e4 != 0)

@@ -67,6 +67,11 @@ struct Unk_ab3810_Self {
 PKMN_OFFSET_ASSERT(Unk_ab3810_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_ab3810_Self, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_ab3810_Self, field_4c0, 0x4c0);
+struct Unk_131dd20_Self : Unk_ab3810_Self {
+    u8 _4c8[0x109];
+    bool field_5d1;
+};
+PKMN_OFFSET_ASSERT(Unk_131dd20_Self, field_5d1, 0x5d1);
 struct Unk_ab3810_Self_4c0_58;
 struct Unk_ab3810_Self_4c0 {
     u64 _0[0xb];
@@ -238,4 +243,51 @@ void Unk_a9d7a0(void* a0) {
         Unk_67d450(reinterpret_cast<Unk_239a418*>(p7.m_ptr), &key, p6.m_ptr);
     }
     Unk_14ea4f0(view, 1, 0, Unk_239a418_Ref<Unk_239a418>(p6.m_ptr));
+}
+
+inline void Unk_131dd20_Set(const Unk_239a418_Ref<Unk_ab3810_Local48__0_60>& view,
+                            u64 key,
+                            const Unk_239a418_Ref<Unk_239a418>& target) {
+    Unk_67d450(reinterpret_cast<Unk_239a418*>(view.m_ptr), &key, target.m_ptr);
+}
+
+// 0x710131dd20
+void Unk_131dd20(void* a0, bool a1, bool a2) {
+    Unk_131dd20_Self* self = static_cast<Unk_131dd20_Self*>(a0);
+    Unk_2444f50* view;
+    if (self->field_4c0 != nullptr &&
+        Unk_239a418_Ref<Unk_ab3810_Self_4c0_58>(Unk_PartOf(self)).m_ptr != nullptr) {
+        view = Unk_FindPart<Unk_2444f50>(
+            reinterpret_cast<Unk_2444570*>(
+                Unk_239a418_Ref<Unk_ab3810_Self_4c0_58>(Unk_PartOf(self)).m_ptr),
+            0xe2c06acab97c29c2);
+    } else {
+        view = nullptr;
+    }
+    Unk_239a418_Ref<Unk_239a418> p6(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(
+        Unk_239a418_Ref<Unk_ab3810_Self_2b0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_ab3810_Self_2b0>&>(self->field_2b0))
+            .m_ptr->field_2e8));
+    Unk_239a418_Ref<Unk_ab3810_Local48__0_60> p7(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_ab3810_Local48__0_60>&>(
+            Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60));
+    Unk_14ea9a0(view, 0);
+    Unk_14ea9a0(view, 1);
+    Unk_14ea9a0(view, 2);
+    Unk_14ea9a0(view, 3);
+    Unk_14ea9a0(view, 4);
+    Unk_131dd20_Set(p7, 0x073413f6ba930650, p6);
+    Unk_14ea4f0(view, 0, 1, Unk_239a418_Ref<Unk_239a418>(p6.m_ptr));
+    u32 count = 1;
+    if (a1) {
+        Unk_131dd20_Set(p7, 0x073414f6ba930803, p6);
+        Unk_14ea4f0(view, 1, 0, Unk_239a418_Ref<Unk_239a418>(p6.m_ptr));
+        count = 2;
+    }
+    if (a2) {
+        Unk_131dd20_Set(p7, 0x073415f6ba9309b6, p6);
+        Unk_14ea4f0(view, count, 2, Unk_239a418_Ref<Unk_239a418>(p6.m_ptr));
+    }
+    self->field_5d1 = a2;
+    Unk_14e1a00(view, false);
 }

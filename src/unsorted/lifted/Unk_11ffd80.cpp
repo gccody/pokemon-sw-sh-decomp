@@ -68,7 +68,7 @@ struct Unk_1134fa0_Result_0 {
 PKMN_OFFSET_ASSERT(Unk_1134fa0_Result_0, field_48, 0x48);
 Unk_1134fa0_Result_0** Unk_1134fa0_getField710Ptr(Unk_1134fa0*);
 u32 Unk_110bec0(void*);
-Unk_11ffd80_Local58_ Unk_110c010(void*);
+Unk_11ffd80_Local58_ Unk_110c010(const void*);
 bool Unk_11ffb70(void*, void*, void*);
 void Unk_11397d0(Unk_1139f10_Self*, u32, u64);
 

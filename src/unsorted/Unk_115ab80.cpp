@@ -76,7 +76,7 @@ PKMN_OFFSET_ASSERT(Unk_27e9f48, field_370, 0x370);
 PKMN_OFFSET_ASSERT(Unk_27e9f48, field_3d0, 0x3d0);
 
 // Whether the callable takes the owner.
-inline bool Unk_Accepts(Unk_23d4470_Callable& callable, const Unk_239a418_Ref<Unk_27771c8>& owner) {
+inline bool Unk_Accepts(Unk_23d4470_Callable& callable, Unk_239a418_Ref<Unk_27771c8> owner) {
     Unk_239a418_Ref2<Unk_27771c8> copy(owner);
     return reinterpret_cast<bool (*)(void*, Unk_239a418_Ref2<Unk_27771c8>&)>(callable.field_0)(
         callable.field_20, copy);
@@ -84,8 +84,6 @@ inline bool Unk_Accepts(Unk_23d4470_Callable& callable, const Unk_239a418_Ref<Un
 
 // The first owner in the list at +0x340 that the callable takes (any, when
 // there's no callable).
-// NON_MATCHING: the answer's test isn't repeated on the way where the owner was
-// null (one `tbnz` short).
 // 0x710115ab80
 Unk_239a418_Ref<Unk_27771c8> Unk_115ab80(Unk_27e9f48* self, Unk_23d4470_Callable callable) {
     for (Unk_239a418_Ref2<Unk_239a418_Handle> handle : self->field_340) {
@@ -232,8 +230,6 @@ void Unk_115b300(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner) {
 }
 
 // Unk_115ab80 for the list at +0x370, with its lock held.
-// NON_MATCHING: the answer's test isn't repeated on the way where the owner was
-// null (one `tbnz` short).
 // 0x710115b4a0
 Unk_239a418_Ref<Unk_27771c8> Unk_115b4a0(Unk_27e9f48* self, Unk_23d4470_Callable callable) {
     Unk_115ab80_Guard guard(self->field_3d0);

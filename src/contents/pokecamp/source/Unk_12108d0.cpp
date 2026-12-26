@@ -54,6 +54,7 @@ public:
 };
 Unk_10786c0_Optional<Unk_1061830_Peers> Unk_1061830(void* self);
 u8 Unk_1061800_call(void* self, u64 peer);
+bool Unk_10617a0(u64 self);
 extern void* Unk_27d1048;
 
 // What the matching tells of what it receives.
@@ -169,4 +170,28 @@ void Unk_12108d0(Unk_2423640* self, const contents::pokecamp::pb::CookingMatchin
         }
         self->field_148[index].field_8 = Unk_12108d0_State(status);
     }
+}
+
+inline void Unk_1210b40_Dispose(Unk_23d4470_Callable& callable) {
+    if (void (*manager)(void*) = callable.field_8) {
+        callable.Clear();
+        manager(callable.field_20);
+    }
+}
+
+// NON_MATCHING: the search counts the peers left here; the original compares the two pointers.
+// 0x7101210b40: ends the matching, unless the peer's still in the session.
+void Unk_1210b40(void* object) {
+    Unk_2423640* self = static_cast<Unk_2423640*>(object);
+    Unk_1061830_Peers peers = Unk_1061830(Unk_27d1048).m_value;
+    if (Unk_10617a0(reinterpret_cast<u64>(Unk_27d1048))) {
+        const Unk_1061830_Iterator end = peers.end();
+        if (Unk_FindIf(peers.begin(), end,
+                       [self](u64 peer) { return Unk_1210040(self) == peer; }) != end)
+            return;
+    }
+    if (self->field_140 != 0)
+        self->field_70->vf5();
+    self->field_140 = 0;
+    Unk_1210b40_Dispose(self->field_1b0);
 }

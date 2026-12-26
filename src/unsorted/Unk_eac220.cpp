@@ -61,6 +61,17 @@ struct Unk_5cfaf0_Name {
     u64 field_10;
     void* field_18;
 };
+// A name's hash and characters, as a constant.
+struct Unk_5cfad0_Literal {
+    template <u64 N>
+    constexpr Unk_5cfad0_Literal(const char (&str)[N])
+        : field_0(Unk_5cfaf0_Name::Hash(str)), field_8(str), field_10(N - 1) {}
+    Unk_5cfaf0_Name Unk_5cfad0() const;
+
+    u64 field_0;
+    const char* field_8;
+    u64 field_10;
+};
 template <class T>
 inline void* Unk_AddressOf(const T& object) {
     return const_cast<T*>(&object);
@@ -219,4 +230,37 @@ label1:;
     reinterpret_cast<Unk_eac220_Local140_8_48*>(&p7->field_48)->vf3();
     l1.field_8 = nullptr;
     return v2;
+}
+
+// NON_MATCHING: the original has its 4 in the register before the test, for both ways.
+// 0x7101300ab0: the place of a name in the same list, 4 when it isn't there.
+s32 Unk_1300ab0() {
+    Unk_eac220_Local140 l1(Unk_1318f70(
+        Unk_24ba688,
+        Unk_AddressOf(Unk_130b6b0(
+            Unk_AddressOf(Unk_5cfad0_Literal("script/place_name.dat").Unk_5cfad0()), 0xa))));
+    s32 place = 4;
+    if (l1.field_8 != nullptr) {
+        u64 key = 0x12e69f21900c2e8;
+        s32 found = l1.field_8->Unk_5e7b30(reinterpret_cast<Unk_5cfaf0_Name&>(key));
+        place = found >= 0 ? found : 4;
+    }
+    new (&l1) Unk_236d658;
+    Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(&l1));
+    if (u64 v3 = l1.field_98) {
+        void* p5 = l1.field_b0;
+        memset(l1.field_90, 0, 0x20);
+        reinterpret_cast<void (*)(void*)>(v3)(p5);
+    }
+    if (u64 v4 = l1.field_18) {
+        void* p6 = l1.field_30;
+        memset(l1.field_10, 0, 0x20);
+        reinterpret_cast<void (*)(void*)>(v4)(p6);
+    }
+    Unk_239a660* p7 = l1.field_8;
+    if (p7 != nullptr) {
+        reinterpret_cast<Unk_eac220_Local140_8_48*>(&p7->field_48)->vf3();
+        l1.field_8 = nullptr;
+    }
+    return place;
 }

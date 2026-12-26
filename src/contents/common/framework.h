@@ -89,6 +89,9 @@ public:
         static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
         return &type;
     }
+
+    // 0x7100eb7570
+    void Unk_eb7570(u32, u32, const Unk_239a418_Ref<Unk_239a418>&);
 };
 
 // Functions of the views (Unk_23f4660).

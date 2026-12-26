@@ -90,8 +90,9 @@ inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_8e1ef0_Add(Unk_8e1ef0_Manager* se
     return static_cast<Unk_239a418_Ref<Unk_239a418_Handle>&&>(handle);
 }
 struct Unk_23f4e40;
+struct Unk_23fd518;
+struct Unk_f3b1b0_Arg;
 struct Unk_New {
-    Unk_23f4e40* Unk_f3cda0(void*, u64);
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
@@ -288,7 +289,10 @@ extern u32 Unk_2771620;
 
 // 0x7100f3b1b0
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_f3b1b0(void* a0, void* a1) {
-    Unk_23f4e40* r0 = Unk_New().Unk_f3cda0(Unk_24ba560->field_68, reinterpret_cast<u64>(a1));
+    Unk_23f4e40* r0 =
+        reinterpret_cast<Unk_23f4e40*>(Unk_New().Create<Unk_23fd518, const Unk_f3b1b0_Arg&>(
+            static_cast<Unk_239a418_Allocator*>(Unk_24ba560->field_68),
+            *static_cast<const Unk_f3b1b0_Arg*>(a1)));
     return Unk_8e1ef0_Add(static_cast<Unk_8e1ef0_Manager*>(a0), Unk_239a418_Ref<Unk_23f4e40>(r0));
 }
 

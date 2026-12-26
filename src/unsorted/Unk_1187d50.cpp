@@ -62,6 +62,8 @@ void Unk_112e750(Unk_241b710_Self* self, const Unk_11364d0_Vector& rotation);
 void Unk_112e920(Unk_239a418* self, const Unk_241c218_Pair& position);
 void Unk_1137090(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
 void Unk_1137360(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
+void Unk_11373f0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
+void Unk_1137b30(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
 void Unk_1137bd0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
 void Unk_1137dc0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner);
 
@@ -88,6 +90,15 @@ inline void Unk_1187d50_PlaceInFront(Unk_1187d50_Item* item) {
                 reinterpret_cast<const Unk_11364d0_Vector&>(turned));
     object = item->field_10;
     Hand(object, Unk_1136f20(object));
+}
+
+// The same, and then turned as the owner is.
+template <void (*Hand)(Unk_1139f10_Self*, const Unk_239a418_Ref<Unk_27771c8>&)>
+inline void Unk_1187d50_PlaceTurned(Unk_1187d50_Item* item) {
+    Unk_1187d50_PlaceInFront<Hand>(item);
+    Unk_11364d0_Vector rotation =
+        reinterpret_cast<const Unk_11364d0_Vector&>(Unk_1187d50_OwnerOf(item)->field_a0);
+    Unk_112e750(reinterpret_cast<Unk_241b710_Self*>(item->field_10), rotation);
 }
 
 // At random in the area, at least 600 from the camp's own object.
@@ -144,6 +155,27 @@ void Unk_1189380(void* a0, void* a1) {
     Unk_1187d50_Item* item = static_cast<Unk_1187d50_Item*>(a1);
     if (Unk_1187d50_HasOwner(item))
         Unk_1187d50_PlaceInFront<Unk_1137360>(item);
+    else
+        Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
+}
+
+// NON_MATCHING: the store of the random rotation comes after its address is taken (the original
+// has it before; in the functions above, with the same code, it's after).
+// 0x7101189720
+void Unk_1189720(void* a0, void* a1) {
+    Unk_1187d50_Item* item = static_cast<Unk_1187d50_Item*>(a1);
+    if (Unk_1187d50_HasOwner(item))
+        Unk_1187d50_PlaceTurned<Unk_11373f0>(item);
+    else
+        Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
+}
+
+// NON_MATCHING: as 0x7101189720.
+// 0x7101189b00
+void Unk_1189b00(void* a0, void* a1) {
+    Unk_1187d50_Item* item = static_cast<Unk_1187d50_Item*>(a1);
+    if (Unk_1187d50_HasOwner(item))
+        Unk_1187d50_PlaceTurned<Unk_1137b30>(item);
     else
         Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
 }

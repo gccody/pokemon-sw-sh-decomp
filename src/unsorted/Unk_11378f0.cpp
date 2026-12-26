@@ -22,20 +22,14 @@ bool Unk_1137490(Unk_1139f10_Self* self, u32 index, bool flag, f32 speed);
 void Unk_11378f0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> owner);
 
 // 0x71011373f0
-void Unk_11373f0(void* a0, void* a1) {
-    Unk_1139f10_Self* self = static_cast<Unk_1139f10_Self*>(a0);
-    const Unk_239a418_Ref<Unk_27771c8>& owner =
-        *static_cast<const Unk_239a418_Ref<Unk_27771c8>*>(a1);
+void Unk_11373f0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner) {
     self->field_508 = 1;
     Unk_1137490(self, 5, false, 0.0f);
     Unk_11378f0(self, owner);
 }
 
 // 0x7101137b30
-void Unk_1137b30(void* a0, void* a1) {
-    Unk_1139f10_Self* self = static_cast<Unk_1139f10_Self*>(a0);
-    const Unk_239a418_Ref<Unk_27771c8>& owner =
-        *static_cast<const Unk_239a418_Ref<Unk_27771c8>*>(a1);
+void Unk_1137b30(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& owner) {
     self->field_508 = 2;
     Unk_1137490(self, 5, false, 0.0f);
     Unk_11378f0(self, owner);
