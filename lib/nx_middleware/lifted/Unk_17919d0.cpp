@@ -1,11 +1,12 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
 #include <arm_neon.h>
 #include <types.h>
 
-inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
+inline void* operator new(decltype(sizeof(0)), void* place) noexcept {
+    return place;
+}
 
 struct Unk_1787a90;
 struct Unk_1787ac0_Buffer;
@@ -30,7 +31,10 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
-template <u32 N> struct Unk_Stride { u8 _0[N]; };
+template <u32 N>
+struct Unk_Stride {
+    u8 _0[N];
+};
 struct Unk_17919d0_Self {
     virtual void vf0();
     virtual void vf1();
@@ -717,15 +721,15 @@ struct Unk_17a6630_S1 {
 PKMN_OFFSET_ASSERT(Unk_17a6630_S1, field_8, 0x8);
 struct Unk_27f1520 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(nullptr);
-    return &type;
-}
+        static Unk_239a418_Type type(nullptr);
+        return &type;
+    }
 };
 struct Unk_27fd7f8 {
     static Unk_239a418_Type* Unk_GetType() {
-    static Unk_239a418_Type type(Unk_27f1520::Unk_GetType());
-    return &type;
-}
+        static Unk_239a418_Type type(Unk_27f1520::Unk_GetType());
+        return &type;
+    }
 };
 struct Unk_17ab100_Arg1 {
     Unk_17ab100_Arg1* field_0;
@@ -888,7 +892,11 @@ void Unk_1793100(Unk_1791a80_Alignment*);
 void Unk_17ab570(void*, void*, void*, bool);
 u16 Unk_17ac720_get(const Unk_17ac720*);
 void* Unk_17ac750(void*);
-namespace nn { namespace util { void SNPrintf(char*, u64, const char*, ...); }}
+namespace nn {
+namespace util {
+void SNPrintf(char*, u64, const char*, ...);
+}
+}  // namespace nn
 u32 Unk_1799aa0(void*, void*);
 void* Unk_1799a20(void*, void*, u32);
 u32 Unk_17b9050(void*, u32, u64, void*);
@@ -908,7 +916,8 @@ u64 Unk_178f920_get(const Unk_178f920*);
 void Unk_178fb40_set(Unk_178fb40*, u64);
 void Unk_178fd20_set(Unk_178fd20*, u64);
 void Unk_17ace50(void*, void*, u64);
-void Unk_17a1cf0(void*, void*);
+struct Unk_179cc10_List;
+void Unk_17a1cf0(Unk_179cc10_List*, Unk_179cc10_List*);
 extern u64 Unk_27fd798;
 extern u64 Unk_27fd788;
 void Unk_17b4a80_update(u64);
@@ -1005,7 +1014,8 @@ u64 Unk_17952e0(void* a0, void* a1) {
                 v2 = 0;
                 v3 = static_cast<u64>(-12);
                 for (;;) {
-                    if (static_cast<u8*>(Unk_17ac750(p1_)) + (v3 + 0xc) == reinterpret_cast<u8*>(p1->field_0)) {
+                    if (static_cast<u8*>(Unk_17ac750(p1_)) + (v3 + 0xc) ==
+                        reinterpret_cast<u8*>(p1->field_0)) {
                         break;
                     }
                     v4 = v2 + 1;
@@ -1027,7 +1037,7 @@ u64 Unk_17952e0(void* a0, void* a1) {
                 }
                 --self->field_38;
             }
-            label0:;
+        label0:;
             if (v1 + 1 >= v0) {
                 goto label1;
             }
@@ -1044,7 +1054,7 @@ u64 Unk_17952e0(void* a0, void* a1) {
         }
         --self->field_38;
     }
-    label1:;
+label1:;
     r1 = p1_->vf10();
     v11 = static_cast<u8>(static_cast<u32>(r1));
     if (static_cast<u8>(static_cast<u32>(r1)) != 0) {
@@ -1101,9 +1111,12 @@ bool Unk_1798200(void* a0, void* a1, u64 a2, u32 a3, u64 a4, void* a5) {
         l0.field_4 = false;
         void* p2 = &self->field_40;
         if (self->field_40 != 0x2e || self->field_41 != 0) {
-            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s/%s", static_cast<const char*>(p2), reinterpret_cast<const char*>(&l0), "__ArchiveShader.bnsh");
+            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s/%s",
+                               static_cast<const char*>(p2), reinterpret_cast<const char*>(&l0),
+                               "__ArchiveShader.bnsh");
         } else {
-            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s", reinterpret_cast<const char*>(&l0), "__ArchiveShader.bnsh");
+            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s",
+                               reinterpret_cast<const char*>(&l0), "__ArchiveShader.bnsh");
         }
         u32 r0 = Unk_1799aa0(self->field_8, &l1);
         if (r0 == static_cast<u32>(-1)) {
@@ -1127,9 +1140,12 @@ bool Unk_1798200(void* a0, void* a1, u64 a2, u32 a3, u64 a4, void* a5) {
         l0.field_4 = false;
         void* p5 = &self->field_40;
         if (self->field_40 != 0x2e || self->field_41 != 0) {
-            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s/%s", static_cast<const char*>(p5), reinterpret_cast<const char*>(&l0), "__ArchiveShader.bushvt");
+            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s/%s",
+                               static_cast<const char*>(p5), reinterpret_cast<const char*>(&l0),
+                               "__ArchiveShader.bushvt");
         } else {
-            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s", reinterpret_cast<const char*>(&l0), "__ArchiveShader.bushvt");
+            nn::util::SNPrintf(reinterpret_cast<char*>(&l1), 0xff, "%s/%s",
+                               reinterpret_cast<const char*>(&l0), "__ArchiveShader.bushvt");
         }
         u32 r2 = Unk_1799aa0(self->field_8, &l1);
         if (r2 == static_cast<u32>(-1)) {
@@ -1147,7 +1163,9 @@ bool Unk_1798200(void* a0, void* a1, u64 a2, u32 a3, u64 a4, void* a5) {
     if (Unk_17b9050(p4, a3, a4, a5) == static_cast<u32>(-1)) {
         return false;
     }
-    Unk_17b9040_call(a1, a2, reinterpret_cast<u64>(p1), reinterpret_cast<u64>(p4), self->field_d0, reinterpret_cast<u64>(p1) - self->field_c8 + self->field_d8, self->field_e0, 3);
+    Unk_17b9040_call(a1, a2, reinterpret_cast<u64>(p1), reinterpret_cast<u64>(p4), self->field_d0,
+                     reinterpret_cast<u64>(p1) - self->field_c8 + self->field_d8, self->field_e0,
+                     3);
     return true;
 }
 
@@ -1202,10 +1220,13 @@ void Unk_179bfb0(void* a0, void* a1) {
         return;
     }
     self->field_3b4 = 0;
-    Unk_1787bb0(reinterpret_cast<Unk_1787ac0_Buffer*>(self->field_200), static_cast<Unk_1791080_Device*>(a1));
-    Unk_1787bb0(reinterpret_cast<Unk_1787ac0_Buffer*>(self->field_1a8), static_cast<Unk_1791080_Device*>(a1));
+    Unk_1787bb0(reinterpret_cast<Unk_1787ac0_Buffer*>(self->field_200),
+                static_cast<Unk_1791080_Device*>(a1));
+    Unk_1787bb0(reinterpret_cast<Unk_1787ac0_Buffer*>(self->field_1a8),
+                static_cast<Unk_1791080_Device*>(a1));
     if (self->field_198 != 0) {
-        Unk_1789ca0(reinterpret_cast<Unk_1789c10_MemoryPool*>(self->field_88), static_cast<Unk_1791080_Device*>(a1));
+        Unk_1789ca0(reinterpret_cast<Unk_1789c10_MemoryPool*>(self->field_88),
+                    static_cast<Unk_1791080_Device*>(a1));
     }
     Unk_17b3dd0(self, a1, false);
     u64 v0 = self->field_58;
@@ -1239,43 +1260,80 @@ void Unk_179bfb0(void* a0, void* a1) {
     }
     Unk_179bfb0_Self_258* p2 = self->field_258;
     if (p2 != nullptr) {
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(p2), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_78), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_168), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_1e0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_258), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_2d0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_348), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_3c0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_438), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_4b0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_528), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_5a0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_618), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_690), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_708), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_780), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_7f8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_870), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_8e8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_960), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_9d8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_a50), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ac8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_b40), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_bb8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_c30), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ca8), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_d20), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_d98), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_e10), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_e88), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f00), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f78), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ff0), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_1068), static_cast<const Unk_1791080_Device*>(a1));
-        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_10e0), static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(p2),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_78),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_168),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_1e0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_258),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_2d0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_348),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_3c0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_438),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_4b0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_528),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_5a0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_618),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_690),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_708),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_780),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_7f8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_870),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_8e8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_960),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_9d8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_a50),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ac8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_b40),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_bb8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_c30),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ca8),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_d20),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_d98),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_e10),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_e88),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f00),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_f78),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_ff0),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_1068),
+                    static_cast<const Unk_1791080_Device*>(a1));
+        Unk_178e5b0(reinterpret_cast<Unk_178e500_Sampler*>(self->field_258->field_10e0),
+                    static_cast<const Unk_1791080_Device*>(a1));
         Unk_179cd30(reinterpret_cast<u64>(self->field_258));
         self->field_258 = nullptr;
     }
@@ -1371,49 +1429,76 @@ void Unk_17a1ed0(void* a0, void* a1, void* a2) {
                                                                 if (p1_->field_f != 0) {
                                                                     if (p1_->field_10 != 0) {
                                                                         if (p1_->field_11 != 0) {
-                                                                            if (p1_->field_12 != 0) {
-                                                                                if (p1_->field_13 != 0) {
-                                                                                    if (p1_->field_14 != 0) {
-                                                                                        if (p1_->field_15 != 0) {
-                                                                                            if (p1_->field_16 != 0) {
-                                                                                                if (p1_->field_17 != 0) {
-                                                                                                    if (p1_->field_18 != 0) {
-                                                                                                        if (p1_->field_19 != 0) {
-                                                                                                            if (p1_->field_1a != 0) {
-                                                                                                                if (p1_->field_1b != 0) {
-                                                                                                                    if (p1_->field_1c != 0) {
-                                                                                                                        if (p1_->field_1d != 0) {
-                                                                                                                            if (p1_->field_1e != 0) {
-                                                                                                                                v0 = p1_->field_1f != 0 ? 0x20 : 0x1f;
+                                                                            if (p1_->field_12 !=
+                                                                                0) {
+                                                                                if (p1_->field_13 !=
+                                                                                    0) {
+                                                                                    if (p1_->field_14 !=
+                                                                                        0) {
+                                                                                        if (p1_->field_15 !=
+                                                                                            0) {
+                                                                                            if (p1_->field_16 !=
+                                                                                                0) {
+                                                                                                if (p1_->field_17 !=
+                                                                                                    0) {
+                                                                                                    if (p1_->field_18 !=
+                                                                                                        0) {
+                                                                                                        if (p1_->field_19 !=
+                                                                                                            0) {
+                                                                                                            if (p1_->field_1a !=
+                                                                                                                0) {
+                                                                                                                if (p1_->field_1b !=
+                                                                                                                    0) {
+                                                                                                                    if (p1_->field_1c !=
+                                                                                                                        0) {
+                                                                                                                        if (p1_->field_1d !=
+                                                                                                                            0) {
+                                                                                                                            if (p1_->field_1e !=
+                                                                                                                                0) {
+                                                                                                                                v0 =
+                                                                                                                                    p1_->field_1f !=
+                                                                                                                                            0
+                                                                                                                                        ? 0x20
+                                                                                                                                        : 0x1f;
                                                                                                                             } else {
-                                                                                                                                v0 = 0x1e;
+                                                                                                                                v0 =
+                                                                                                                                    0x1e;
                                                                                                                             }
                                                                                                                         } else {
-                                                                                                                            v0 = 0x1d;
+                                                                                                                            v0 =
+                                                                                                                                0x1d;
                                                                                                                         }
                                                                                                                     } else {
-                                                                                                                        v0 = 0x1c;
+                                                                                                                        v0 =
+                                                                                                                            0x1c;
                                                                                                                     }
                                                                                                                 } else {
-                                                                                                                    v0 = 0x1b;
+                                                                                                                    v0 =
+                                                                                                                        0x1b;
                                                                                                                 }
                                                                                                             } else {
-                                                                                                                v0 = 0x1a;
+                                                                                                                v0 =
+                                                                                                                    0x1a;
                                                                                                             }
                                                                                                         } else {
-                                                                                                            v0 = 0x19;
+                                                                                                            v0 =
+                                                                                                                0x19;
                                                                                                         }
                                                                                                     } else {
-                                                                                                        v0 = 0x18;
+                                                                                                        v0 =
+                                                                                                            0x18;
                                                                                                     }
                                                                                                 } else {
-                                                                                                    v0 = 0x17;
+                                                                                                    v0 =
+                                                                                                        0x17;
                                                                                                 }
                                                                                             } else {
-                                                                                                v0 = 0x16;
+                                                                                                v0 =
+                                                                                                    0x16;
                                                                                             }
                                                                                         } else {
-                                                                                            v0 = 0x15;
+                                                                                            v0 =
+                                                                                                0x15;
                                                                                         }
                                                                                     } else {
                                                                                         v0 = 0x14;
@@ -1506,7 +1591,8 @@ void Unk_17a1ed0(void* a0, void* a1, void* a2) {
         }
     }
     self->field_10 = r0;
-    Unk_17a1cf0(self->field_18, a2);
+    Unk_17a1cf0(reinterpret_cast<Unk_179cc10_List*>(self->field_18),
+                static_cast<Unk_179cc10_List*>(a2));
 }
 
 // 0x71017a3550
@@ -1514,14 +1600,19 @@ void Unk_17a3550(void* a0, void* a1, u64 a2) {
     Unk_17a3550_Self* self = static_cast<Unk_17a3550_Self*>(a0);
     Unk_17a3550_Arg1* p1_ = static_cast<Unk_17a3550_Arg1*>(a1);
     self->field_0 = p1_->field_1c;
-    self->field_8 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_8));
+    self->field_8 =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_8));
     u16 v0 = p1_->field_10;
     self->field_10 = v0;
     self->field_12 = p1_->field_12;
-    self->field_18 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_c));
-    self->field_20 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_c + v0 * 0x18));
-    self->field_28 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_14));
-    self->field_30 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_18));
+    self->field_18 =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_c));
+    self->field_20 = reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) +
+                                           static_cast<u64>(p1_->field_c + v0 * 0x18));
+    self->field_28 =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_14));
+    self->field_30 =
+        reinterpret_cast<u64>(reinterpret_cast<u8*>(p1_) + static_cast<u64>(p1_->field_18));
     self->field_38 = a2;
 }
 
@@ -1550,7 +1641,9 @@ void Unk_17a6630(void* a0, u64 a1) {
             }
             Unk_17b4a80_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
             Unk_17b4a70_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
-            if (v0 + 1 >= (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) & 3)) {
+            if (v0 + 1 >=
+                (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) &
+                 3)) {
                 break;
             }
             v0 = v0 + 1;
@@ -1560,7 +1653,9 @@ void Unk_17a6630(void* a0, u64 a1) {
         if (r0 == nullptr) {
             Unk_17b4a80_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
             Unk_17b4a70_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
-            if (v0 + 1 >= (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) & 3)) {
+            if (v0 + 1 >=
+                (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) &
+                 3)) {
                 break;
             }
             v0 = v0 + 1;
@@ -1572,7 +1667,8 @@ void Unk_17a6630(void* a0, u64 a1) {
         Unk_179cd30(reinterpret_cast<u64>(p3));
         Unk_17b4a80_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
         Unk_17b4a70_update(reinterpret_cast<u64>(static_cast<u8*>(self->field_18) + v1));
-        if (v0 + 1 >= (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) & 3)) {
+        if (v0 + 1 >=
+            (static_cast<u64>(*reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x10)) & 3)) {
             break;
         }
         v0 = v0 + 1;
@@ -1625,7 +1721,8 @@ Unk_24938b8::Unk_24938b8(void* a0, u64, void* a2) : Unk_24937a0(0, 0, a0, a2) {
 // 0x71017b0fb0
 void Unk_17b0fb0(u64 a0, u32 a1, void* a2) {
     s32* p2_ = static_cast<s32*>(a2);
-    s32* p0 = &reinterpret_cast<s32*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0xe0)[static_cast<s32>(a1)];
+    s32* p0 = &reinterpret_cast<s32*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) +
+                                      0xe0)[static_cast<s32>(a1)];
     *p0 = *p2_;
 }
 
@@ -1654,7 +1751,9 @@ u64 Unk_17b2d10(void* a0, void* a1, u32 a2, u64 a3, void* a4, void* a5) {
     if (a1 != nullptr) {
         s64 v0 = static_cast<s64>(static_cast<s32>(a2));
         strncpy(static_cast<char*>(a1), static_cast<const char*>(p2), v0);
-        *reinterpret_cast<bool*>(reinterpret_cast<u8*>(reinterpret_cast<Unk_17b2d10_S0*>(static_cast<u8*>(a1) + v0)) - 0x1) = false;
+        *reinterpret_cast<bool*>(
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_17b2d10_S0*>(static_cast<u8*>(a1) + v0)) -
+            0x1) = false;
         return r2;
     }
     return r2;
@@ -1662,7 +1761,13 @@ u64 Unk_17b2d10(void* a0, void* a1, u32 a2, u64 a3, void* a4, void* a5) {
 
 // 0x71017b5dc0
 u8 Unk_17b5dc0(u64 a0, u32 a1) {
-    return reinterpret_cast<Unk_17b5dc0_S0*>(reinterpret_cast<u8*>(static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(a0)) + (static_cast<s32>(static_cast<s32>(a1) < 0 ? a1 + 7 : a1) >> 3)) + static_cast<s64>(static_cast<s32>(a1 - ((static_cast<s32>(a1) < 0 ? a1 + 3 : a1) & -4))))->field_e8;
+    return reinterpret_cast<Unk_17b5dc0_S0*>(
+               reinterpret_cast<u8*>(
+                   static_cast<Unk_Stride<0x4>*>(reinterpret_cast<void*>(a0)) +
+                   (static_cast<s32>(static_cast<s32>(a1) < 0 ? a1 + 7 : a1) >> 3)) +
+               static_cast<s64>(
+                   static_cast<s32>(a1 - ((static_cast<s32>(a1) < 0 ? a1 + 3 : a1) & -4))))
+        ->field_e8;
 }
 
 // 0x71017b9b80
@@ -1673,7 +1778,9 @@ Unk_17b9b80_Self_c* Unk_17b9b80(void* a0, void* a1) {
         Unk_17b9b80_Self_c* p0 = reinterpret_cast<Unk_17b9b80_Self_c*>(self->field_c);
         u32 v1 = 0;
         do {
-            if (strcmp(reinterpret_cast<const char*>(reinterpret_cast<u8*>(self) + static_cast<u64>(p0->field_0)), static_cast<const char*>(a1)) == 0) {
+            if (strcmp(reinterpret_cast<const char*>(reinterpret_cast<u8*>(self) +
+                                                     static_cast<u64>(p0->field_0)),
+                       static_cast<const char*>(a1)) == 0) {
                 return p0;
             }
             u32 v2 = v1 + 1;
@@ -1692,7 +1799,12 @@ Unk_17b9bf0_Self_c* Unk_17b9bf0(void* a0, void* a1) {
         u64 v0 = 0;
         do {
             Unk_17b9bf0_S0 l0;
-            Unk_17baf30(&l0, 0x47, reinterpret_cast<u64>(reinterpret_cast<u8*>(reinterpret_cast<Unk_17b9bf0_Self_c*>(self->field_c)) + static_cast<u64>(p0->field_0)), p0);
+            Unk_17baf30(
+                &l0, 0x47,
+                reinterpret_cast<u64>(
+                    reinterpret_cast<u8*>(reinterpret_cast<Unk_17b9bf0_Self_c*>(self->field_c)) +
+                    static_cast<u64>(p0->field_0)),
+                p0);
             if (strcmp(reinterpret_cast<const char*>(&l0), static_cast<const char*>(a1)) == 0) {
                 return p0;
             }
@@ -1706,7 +1818,8 @@ Unk_17b9bf0_Self_c* Unk_17b9bf0(void* a0, void* a1) {
 // 0x71017bbf80
 void Unk_17bbf80(u64 a0, u32 a1, void* a2) {
     s32* p2_ = static_cast<s32*>(a2);
-    s32* p0 = &reinterpret_cast<s32*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) + 0xe8)[static_cast<s32>(a1)];
+    s32* p0 = &reinterpret_cast<s32*>(reinterpret_cast<u8*>(reinterpret_cast<void*>(a0)) +
+                                      0xe8)[static_cast<s32>(a1)];
     *p0 = *p2_;
 }
 

@@ -29,7 +29,9 @@ struct Unk_17a5750_S0 {
     u64 _0[0x10];
 };
 bool Unk_17a5d70(void*, u64, void*, void*);
-bool Unk_17a5e40(void*, u64, void*);
+struct Unk_17a5e40_Material;
+struct Unk_17a5e40_Owner;
+bool Unk_17a5e40(Unk_17a5e40_Material*, u64, Unk_17a5e40_Owner*);
 bool Unk_17a60c0(void*, void*, void*, void*);
 Unk_17a5750_Self_20* Unk_179f4e0(void*, u64, u32, u64, void*);
 u16 Unk_17b9050(void*, u32, u64, void*);
@@ -44,7 +46,7 @@ void Unk_17a5750(void* a0, u64 a1, void* a2, void* a3) {
     if (Unk_17a5d70(self, a1, a2, p3_)) {
         return;
     }
-    if (Unk_17a5e40(self, a1, p3_)) {
+    if (Unk_17a5e40(reinterpret_cast<Unk_17a5e40_Material*>(self), a1, reinterpret_cast<Unk_17a5e40_Owner*>(p3_))) {
         return;
     }
     Unk_17a5750_S0 l1;
