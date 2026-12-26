@@ -69,6 +69,12 @@ struct Unk_1143200_Self_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1143200_Self_0, field_48, 0x48);
+class Unk_239a418;
+template <typename T>
+struct Unk_239a418_Ref {
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 struct Unk_1144140_Self_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -621,8 +627,8 @@ bool Unk_1143200(void* a0) {
 }
 
 // 0x7101144140
-bool Unk_1144140(void* a0) {
-    Unk_1144140_Self_0** self = static_cast<Unk_1144140_Self_0**>(a0);
+bool Unk_1144140(Unk_239a418_Ref<Unk_239a418> object) {
+    Unk_1144140_Self_0** self = reinterpret_cast<Unk_1144140_Self_0**>(&object);
     Unk_1144140_Self_0* p0 = *self;
     Unk_1144140_Self_0* l0;
     l0 = p0;
