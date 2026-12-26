@@ -74,8 +74,8 @@ public:
     virtual void vf37();
     virtual void vf38();
     virtual u32 vf39();
-    virtual void vf40();
-    virtual u32 vf41();
+    virtual void vf40(u8 value, u8 client, u32 index);
+    virtual bool vf41();
     virtual void vf42();
     virtual void vf43();
     virtual void vf44();
@@ -89,13 +89,13 @@ public:
     virtual void vf52();
     virtual u32 vf53();
     virtual void vf54();
-    virtual void vf55();
+    virtual void vf55(const void* message);
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
     virtual void vf59();
     virtual u32 vf60();
-    virtual u32 vf61();
+    virtual bool vf61();
     virtual u32 vf62();
     virtual void vf63();
     virtual void vf64();
@@ -300,7 +300,7 @@ public:
     virtual bool vf262();
     virtual const Unk_8a9b50_Info* vf263();
     virtual const Unk_8a9b50_Info* vf264(u8 index, u32 kind);
-    virtual void vf265(u64 value, u64 arg2);
+    virtual const Unk_8a9b50_Info* vf265(u8 side, u32 kind);
     virtual u32 vf266();
     virtual u32 vf267();
     virtual u8 vf268();
