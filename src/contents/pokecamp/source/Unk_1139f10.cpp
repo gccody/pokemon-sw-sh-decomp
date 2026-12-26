@@ -83,7 +83,7 @@ void Unk_1139f10(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& own
     Unk_241c218_Pair id;
     id.field_0 = 0x12835107bdaf3e07;
     id.field_8 = 0;
-    Unk_1160e20(self, id, 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 2);
     Unk_1144730(Unk_239a418_Ref<Unk_239a418>(self));
 }
 
@@ -93,7 +93,7 @@ void Unk_113a150(Unk_1139f10_Self* self) {
         Unk_241c218_Pair id;
         id.field_0 = 0x8bffe2ea729914db;
         id.field_8 = 0;
-        Unk_1160e20(self, id, 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 0);
     }
 }
 
@@ -113,7 +113,7 @@ void Unk_113a3d0(Unk_1139f10_Self* self,
                  const Unk_239a418_Ref<Unk_239a418>& target,
                  Unk_241c218_Pair id,
                  bool flag) {
-    Unk_1160e20(self, id, 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 0);
     self->field_4f8.Reset();
     self->SetState(2);
     self->field_838 = target;
@@ -146,7 +146,7 @@ void Unk_113a5e0(Unk_1139f10_Self* self) {
         Unk_241c218_Pair id;
         id.field_0 = 0x6fbb7f0511e358c8;
         id.field_8 = 0;
-        Unk_1160e20(self, id, 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 0);
     }
 }
 

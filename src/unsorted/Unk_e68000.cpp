@@ -57,7 +57,7 @@ UNK_LOCAL extern const u64 Unk_1f26038;
 UNK_LOCAL extern const u64 Unk_1f26040;
 UNK_LOCAL extern const u64 Unk_1f26048;
 
-void Unk_1311c60_call(Unk_1311c60* message, void* buffer, void* text);
+void Unk_1311c60_call(Unk_1311c60* message, void* buffer, Unk_239a418& text);
 u64 Unk_67bdb0_getField58(const Unk_67bdb0* text);
 u32 Unk_67bfc0(void* text);
 void Unk_685dd0_call(const Unk_685dd0* self, void*);
@@ -249,7 +249,8 @@ void Unk_e69bb0(Unk_e69bb0_Self* self, void* message) {
         Unk_23f4760* view = self->Panes();
         Unk_239a418_Ref<Unk_239a418> values =
             Unk_239a418_Ref2<Unk_e68000_Parts>(self->field_2b0).m_ptr->field_2e0;
-        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(values.m_ptr), text.m_ptr, message);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(values.m_ptr), text.m_ptr,
+                         *static_cast<Unk_239a418*>(message));
         const Unk_e69bb0_Panel* panel;
         const u64* name;
         f32 frame;

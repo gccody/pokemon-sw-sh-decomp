@@ -92,7 +92,8 @@ PKMN_OFFSET_ASSERT(Unk_1168d70_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_1168d70_Self, field_8, 0x8);
 bool Unk_113e990(const Unk_113e990_Flags*, s32);
 bool Unk_113e9c0_check(const Unk_113e9c0*, const Unk_113e9c0_arg1*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_11611d0(u64, bool);
 
 // 0x71011611a0
@@ -141,7 +142,7 @@ void Unk_1162de0(void* a0, void* a1) {
     } else {
         p2 = nullptr;
     }
-    Unk_1160e20(static_cast<Unk_239a418*>(p2), *static_cast<Unk_241c218_Pair*>(a1), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p2), *static_cast<Unk_241c218_Pair*>(a1), 0);
 }
 
 // 0x7101162f90

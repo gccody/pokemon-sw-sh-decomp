@@ -113,7 +113,8 @@ Unk_239a418_Ref<Unk_27771c8> Unk_1136f20(const Unk_1139f10_Self*);
 void Unk_1136250(Unk_239a418*);
 void Unk_116d920(void*, u32);
 void* Unk_11971b0(Unk_241b640*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 
 // 0x710119f6e0
 bool Unk_119f6e0(void* a0, void* a1) {
@@ -156,6 +157,7 @@ bool Unk_119f6e0(void* a0, void* a1) {
     Unk_119f6e0_Local40 l1;
     l1.field_0 = 0x1df5d48aa6b95258;
     l1.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(r1), *reinterpret_cast<Unk_241c218_Pair*>(&l1), 1);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r1), *reinterpret_cast<Unk_241c218_Pair*>(&l1),
+                1);
     return true;
 }

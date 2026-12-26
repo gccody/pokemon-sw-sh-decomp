@@ -83,7 +83,8 @@ void* Unk_1197110(Unk_241b640*);
 bool Unk_1163060(Unk_241b640*, u64);
 u64 Unk_1165dc0_get(const Unk_1165dc0*);
 void* Unk_1165de0(void*, u64);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 extern Unk_1f2da68_Data Unk_1f2da68;
 
 // 0x710119a750
@@ -117,7 +118,7 @@ Unk_119a750_Return Unk_119a750(void* a0, void* a1) {
                 Unk_119a750_Local38 l1;
                 l1.field_0 = 0x5e59bfb84891b4df;
                 l1.field_8 = 0;
-                Unk_1160e20(static_cast<Unk_239a418*>(r0),
+                Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r0),
                             *reinterpret_cast<Unk_241c218_Pair*>(&l1), 1);
                 p4 = l0.m_ptr;
                 u64 v7 = v6 + 1;

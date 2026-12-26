@@ -55,7 +55,8 @@ inline Unk_241c218_Pair Unk_1139190_Id(u64 value) {
 void Unk_11393a0(Unk_1139f10_Self* self) {
     if (Unk_11441c0(Unk_239a418_Ref<Unk_239a418>(self)))
         return;
-    if (!Unk_1160e20(self, Unk_1139190_Id(0x5d4ac55afe52e7c7), 0))
+    if (!Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), Unk_1139190_Id(0x5d4ac55afe52e7c7),
+                     0))
         return;
     if (Unk_27771c8* owner = Unk_1139900_TargetOwner(self).Get()) {
         Unk_27e9f48* child =
@@ -90,7 +91,7 @@ void Unk_1139610(Unk_1134fa0* object, Unk_239a418_Ref2<Unk_239a418> ref) {
     Unk_241c218_Pair pair;
     pair.field_0 = id;
     pair.field_8 = 0;
-    Unk_1160e20(self, pair, 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), pair, 0);
     Unk_1161430(self, 0xb1975cacecc2fae1);
 }
 

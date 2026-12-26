@@ -172,22 +172,9 @@ inline Unk_Rows Unk_MultiplyRows(const Unk_Rows& rows, const Unk_Rows& by) {
     return turned;
 }
 
-// The rotation of a matrix: four candidates, each with one component that can't be
-// zero, and the one whose component is the largest, made a unit again.
-inline float32x4_t Unk_RotationOf(const Unk_Rows& rows) {
-    const float32x4_t signX = {1.0f, -1.0f, -1.0f, 1.0f};
-    const float32x4_t signY = {-1.0f, 1.0f, -1.0f, 1.0f};
-    const float32x4_t signZ = {-1.0f, -1.0f, 1.0f, 1.0f};
-    float32x4_t trace = vmulq_laneq_f32(signX, rows.x, 0);
-    trace = vfmaq_laneq_f32(trace, signY, rows.y, 1);
-    trace = vfmaq_laneq_f32(trace, signZ, rows.z, 2);
-    trace = vaddq_f32(trace, vdupq_n_f32(1.0f));
-    float32x4_t left = vcombine_f32(vext_f32(vget_low_f32(rows.x), vget_low_f32(rows.z), 1),
-                                    float32x2_t{vgetq_lane_f32(rows.y, 2), 0.0f});
-    float32x4_t right = vcombine_f32(vzip1_f32(vget_low_f32(rows.y), vget_high_f32(rows.x)),
-                                     float32x2_t{vgetq_lane_f32(rows.z, 1), 0.0f});
-    float32x4_t sum = vaddq_f32(left, right);
-    float32x4_t difference = vsubq_f32(left, right);
+// A rotation from what its matrix adds up to: four candidates, each with one component that
+// can't be zero, and the one whose component is the largest, made a unit again.
+inline float32x4_t Unk_RotationOfSums(float32x4_t trace, float32x4_t sum, float32x4_t difference) {
     float32x4_t byX = Unk_Shuffle<0, 0, 1, 6>(sum, difference);
     byX = vsetq_lane_f32(vgetq_lane_f32(trace, 0), byX, 0);
     float32x4_t byY = Unk_Shuffle<0, 0, 2, 5>(sum, difference);
@@ -207,4 +194,39 @@ inline float32x4_t Unk_RotationOf(const Unk_Rows& rows) {
     more = vcgeq_f32(vdupq_laneq_f32(trace, 3), most);
     best = vbslq_f32(more, byW, best);
     return Unk_Normalize(best);
+}
+
+// The four squares of a rotation's components (four times each), from its matrix.
+inline float32x4_t Unk_SquaresOf(const Unk_Rows& rows) {
+    const float32x4_t signX = {1.0f, -1.0f, -1.0f, 1.0f};
+    const float32x4_t signY = {-1.0f, 1.0f, -1.0f, 1.0f};
+    const float32x4_t signZ = {-1.0f, -1.0f, 1.0f, 1.0f};
+    float32x4_t trace = vmulq_laneq_f32(signX, rows.x, 0);
+    trace = vfmaq_laneq_f32(trace, signY, rows.y, 1);
+    trace = vfmaq_laneq_f32(trace, signZ, rows.z, 2);
+    return vaddq_f32(trace, vdupq_n_f32(1.0f));
+}
+
+// The rotation of a matrix.
+inline float32x4_t Unk_RotationOf(const Unk_Rows& rows) {
+    float32x4_t trace = Unk_SquaresOf(rows);
+    float32x4_t left = vcombine_f32(vext_f32(vget_low_f32(rows.x), vget_low_f32(rows.z), 1),
+                                    float32x2_t{vgetq_lane_f32(rows.y, 2), 0.0f});
+    float32x4_t right = vcombine_f32(vzip1_f32(vget_low_f32(rows.y), vget_high_f32(rows.x)),
+                                     float32x2_t{vgetq_lane_f32(rows.z, 1), 0.0f});
+    float32x4_t sum = vaddq_f32(left, right);
+    float32x4_t difference = vsubq_f32(left, right);
+    return Unk_RotationOfSums(trace, sum, difference);
+}
+
+// The rotation that turns the axes to `x`, `y` and `z`.
+inline float32x4_t Unk_RotationOfAxes(float32x4_t x, float32x4_t y, float32x4_t z) {
+    float32x4_t trace = Unk_SquaresOf({x, y, z});
+    float32x4_t left = vcombine_f32(vext_f32(vget_low_f32(x), vget_low_f32(z), 1),
+                                    float32x2_t{vgetq_lane_f32(y, 2), 0.0f});
+    float32x4_t right = vcombine_f32(vzip1_f32(vget_low_f32(y), vget_high_f32(x)),
+                                     float32x2_t{vgetq_lane_f32(z, 1), 0.0f});
+    float32x4_t sum = vaddq_f32(right, left);
+    float32x4_t difference = vsubq_f32(left, right);
+    return Unk_RotationOfSums(trace, sum, difference);
 }

@@ -47,6 +47,7 @@ struct Unk_239a418 {
     Unk_239a418() {}
     Unk_239a418(const Unk_239a418&);
 };
+class Unk_27771c8;
 struct Unk_11d82e0_Self {
     u64 _0[0x12];
     u8 field_90[0x40];
@@ -57,9 +58,9 @@ PKMN_OFFSET_ASSERT(Unk_11d82e0_Self, field_d0, 0xd0);
 void Unk_11d8350(Unk_11d8350_Self*, const Unk_239a418_Ref<Unk_239a418>&, f32);
 
 // 0x71011d82e0
-void Unk_11d82e0(void* a0, void* a1) {
+void Unk_11d82e0(void* a0, Unk_239a418_Ref<Unk_27771c8> owner) {
     Unk_11d82e0_Self* self = static_cast<Unk_11d82e0_Self*>(a0);
-    Unk_239a418** p1_ = static_cast<Unk_239a418**>(a1);
+    Unk_239a418** p1_ = reinterpret_cast<Unk_239a418**>(&owner);
     Unk_11d8350(reinterpret_cast<Unk_11d8350_Self*>(self->field_90),
                 Unk_239a418_Ref<Unk_239a418>(*p1_), self->field_d0);
 }

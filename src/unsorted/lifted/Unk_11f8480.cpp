@@ -77,7 +77,8 @@ u64 GetCurrentThread();
 }  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_1137490(Unk_1139f10_Self*, u32, bool, f32);
 void Unk_11397d0(Unk_1139f10_Self*, u32, u64);
 
@@ -126,7 +127,8 @@ bool Unk_11f8480(void* a0) {
         Unk_11f8480_Local50 l0;
         l0.field_0 = 0x938e665d908d3199;
         l0.field_8 = 0;
-        Unk_1160e20(static_cast<Unk_239a418*>(p5), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p5),
+                    *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
         Unk_1137490(static_cast<Unk_1139f10_Self*>(self->field_78), 3, false, 1.1920929e-07f);
         Unk_11397d0(static_cast<Unk_1139f10_Self*>(self->field_78), 0x23, 1);
         return true;

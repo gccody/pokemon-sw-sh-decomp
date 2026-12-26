@@ -68,7 +68,7 @@ void Unk_1137120(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> owner) {
     Unk_241c218_Pair id;
     id.field_0 = 0x69ae793b87aefa81;
     id.field_8 = 0;
-    Unk_1160e20(self, id, 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 2);
     Unk_1144730(Unk_239a418_Ref<Unk_239a418>(self));
 }
 

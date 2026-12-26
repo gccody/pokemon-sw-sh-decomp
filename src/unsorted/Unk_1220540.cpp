@@ -172,7 +172,8 @@ void Unk_1220790(Unk_1127d00_Owner* owner, u64 hash, const Unk_1220790_Pair& pai
 // Whether the object is in the state the third callable waits for.
 bool Unk_113a690(Unk_239a418* self);
 // Hands a key and a word to the object.
-void Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self* self, const Unk_241c218_Pair& id, u32 arg);
 
 // The third callable holds nothing.
 struct Unk_1220ad0_Bound {};
@@ -184,7 +185,7 @@ void Unk_1220ad0(const Unk_1220ad0_Bound* bound, Unk_239a418** arg) {
         Unk_241c218_Pair id;
         id.field_0 = 0x44d86c6f774e203b;
         id.field_8 = 0;
-        Unk_1160e20(object, id, 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(object), id, 0);
     }
 }
 

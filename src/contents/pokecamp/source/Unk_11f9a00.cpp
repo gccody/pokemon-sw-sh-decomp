@@ -149,16 +149,24 @@ void Unk_115bfb0_set(Unk_115bfb0* self, bool value);
 inline float32x4_t Unk_11f9280_Facing(float32x4_t way) {
     const float32x4_t front = Unk_Normalize(way);
     const float32x4_t side = Unk_Cross(float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}, front);
-    Unk_Rows rows;
-    rows.x = side;
-    rows.y = Unk_Cross(vsubq_f32(vdupq_n_f32(0.0f), side), front);
-    rows.z = front;
-    return Unk_RotationOf(rows);
+    const float32x4_t back = vsubq_f32(vdupq_n_f32(0.0f), side);
+    return Unk_RotationOfAxes(side, Unk_Cross(back, front), front);
 }
 // The angle between two ways.
 inline f32 Unk_11f9280_Angle(float32x4_t a, float32x4_t b) {
     const f32 angle = acosf(Unk_Sum(vmulq_f32(a, b)));
     return std::isnan(angle) ? 0.0f : angle;
+}
+// A value of the camera, which is kept while it's read.
+inline void Unk_11f9280_Read(float32x4_t& to, Unk_239a418* camera, const float32x4_t& value) {
+    Unk_11f9a00_CameraRef held(camera);
+    to = value;
+}
+// The way from `target` to the camera.
+inline float32x4_t Unk_11f9280_WayTo(Unk_239a418* camera, float32x4_t target) {
+    const float32x4_t& place = reinterpret_cast<const Unk_11f9a00_Camera*>(camera)->field_b0;
+    Unk_11f9a00_CameraRef held(camera);
+    return vsubq_f32(vdupq_n_f32(0.0f), vsubq_f32(target, place));
 }
 inline void Unk_11f9280_Set(const Unk_11f9a00_Camp* camp, float32x4_t rotation) {
     Unk_11f9a00_CameraRef camera(camp->field_350);
@@ -166,22 +174,16 @@ inline void Unk_11f9280_Set(const Unk_11f9a00_Camp* camp, float32x4_t rotation) 
 }
 
 // 0x71011f9280: turns the camera to the Pokemon, by no more than an angle each time.
-// NON_MATCHING: for no camera, what's read of it (twice) is at a constant address; and the sum of
-// the matrix's parts has its operands the other way round.
 void Unk_11f9280(void* a0) {
     Unk_11f9a00_Self* self = static_cast<Unk_11f9a00_Self*>(a0);
     Unk_11f9a00_Camp* camp = Unk_11f9a00_CampOf(self);
+    Unk_239a418* camera = camp->field_350;
     float32x4_t from;
-    {
-        Unk_11f9a00_CameraRef camera(camp->field_350);
-        from = camera.Get()->field_a0;
-    }
+    Unk_11f9280_Read(from, camera, reinterpret_cast<const Unk_11f9a00_Camera*>(camera)->field_a0);
     const Unk_11f9a00_Object* object = self->field_98;
     const float32x4_t target =
         vaddq_f32(object->field_b0, Unk_Rotate(self->field_a0, object->field_a0));
-    const float32x4_t way =
-        vsubq_f32(vdupq_n_f32(0.0f),
-                  vsubq_f32(target, Unk_11f9a00_CameraRef(camp->field_350).Get()->field_b0));
+    const float32x4_t way = Unk_11f9280_WayTo(camp->field_350, target);
     const float32x4_t to = Unk_11f9280_Facing(way);
     const float32x4_t ahead = {0.0f, 0.0f, 1.0f, 0.0f};
     const f32 angle = Unk_11f9280_Angle(Unk_Rotate(ahead, from), Unk_Rotate(ahead, to));

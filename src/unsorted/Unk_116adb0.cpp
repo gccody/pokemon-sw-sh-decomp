@@ -12,10 +12,9 @@
 #include "unsorted/Unk_116adb0.h"
 
 struct Unk_762930;
-struct Unk_7670a0;
 u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762930* self);
-u32 Unk_7670a0_call(const Unk_7670a0* self);
+u32 Unk_7670a0_call(const Unk_762930* self);
 
 Unk_116adb0_String Unk_9fccc0(const char* path);
 
@@ -54,7 +53,7 @@ Unk_116adb0_Optional Unk_116adb0(void*, const Unk_239a418_Ref<Unk_239a418>& of, 
         Unk_239a418_Ref<Unk_239a418> pokemon = of;
         const s32 species = Unk_762930_call(reinterpret_cast<const Unk_762930*>(pokemon.m_ptr));
         const u16 form = Unk_762940_call(reinterpret_cast<const Unk_762930*>(pokemon.m_ptr));
-        const s32 sex = Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(pokemon.m_ptr));
+        const s32 sex = Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(pokemon.m_ptr));
         Unk_PutSpecies(name, species);
         Unk_PutForm(name + 5, kind <= 1 ? form : -1);
         Unk_PutSex(name + 8, (kind & 1) != 0 ? -1 : sex);

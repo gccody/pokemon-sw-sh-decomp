@@ -188,7 +188,8 @@ u32 Unk_110c320(void*);
 void** Unk_1134fa0_getField710Ptr(Unk_1134fa0*);
 void Unk_1137490(Unk_1139f10_Self*, u32, bool, f32);
 u32 Unk_110c3b0(void*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 bool Unk_11611a0(u64);
 void* Unk_11365c0_getField3e0Ptr(Unk_11365c0*);
 void Unk_11706e0(void*, void*);
@@ -208,7 +209,8 @@ bool Unk_11feed0(void* a0) {
                     1.1920929e-07f);
         l0.field_0 = 0x938e665d908d3199;
         l0.field_8 = 0;
-        Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0),
+                    *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
     }
     void* p1 = self->field_88;
     if (p1 == nullptr) {
@@ -221,7 +223,8 @@ bool Unk_11feed0(void* a0) {
                 1.1920929e-07f);
     l0.field_0 = 0x938e665d908d3199;
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p1), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p1), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                0);
     return true;
 }
 

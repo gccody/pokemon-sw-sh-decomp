@@ -28,6 +28,7 @@ void Unk_126f400(void* self, u64 first, u64 second, Unk_239a418_Ref2<Unk_239a418
 }
 
 // 0x710126f190
+// NON_MATCHING: with no picture, the second reference is stored as 0, not from the register.
 void Unk_126f190(void* self, bool allowed) {
     Unk_f498d0_Self* view = static_cast<Unk_f498d0_Self*>(self);
     Unk_239a418_Ref2<Unk_239a418> target(Unk_e7eb10(view->field_60->field_b0, 0).m_ptr->field_60);

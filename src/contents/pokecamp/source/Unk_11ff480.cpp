@@ -207,7 +207,8 @@ bool Unk_11fe790(Unk_11ff480_Self* self) {
                     case 4:
                         for (Unk_1139f10_Self* one : self->field_80) {
                             if (one != nullptr)
-                                Unk_1160e20(one, Unk_11fe790_Id(0x938e665d908d3199), 0);
+                                Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(one),
+                                            Unk_11fe790_Id(0x938e665d908d3199), 0);
                         }
                         done = true;
                         break;
@@ -229,7 +230,8 @@ bool Unk_11fe790(Unk_11ff480_Self* self) {
                     for (u32 i = 0; i < 2; ++i) {
                         Unk_1139f10_Self* one = self->field_80[i];
                         if (one != nullptr) {
-                            Unk_1160e20(one, Unk_11fe790_Id(0x938e665d908d3199), 0);
+                            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(one),
+                                        Unk_11fe790_Id(0x938e665d908d3199), 0);
                             Unk_11393a0(one);
                         }
                     }

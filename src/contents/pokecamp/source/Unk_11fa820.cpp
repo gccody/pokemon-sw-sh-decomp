@@ -367,7 +367,8 @@ bool Unk_11f9ce0(void* a0) {
                 reinterpret_cast<Unk_1139f10_Self*>(Unk_bf05e0(self->field_98, Unk_bf05e0_Arg()));
             if (Unk_113a640(pokemon) || self->field_658 >= 60.0f) {
                 if (!Unk_113a640(pokemon)) {
-                    Unk_1160e20(pokemon, Unk_11f9ce0_Id(0x44283abd19e14af5), 0);
+                    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(pokemon),
+                                Unk_11f9ce0_Id(0x44283abd19e14af5), 0);
                     Unk_116d920(Unk_11361a0_getField370Ptr(reinterpret_cast<Unk_11361a0*>(pokemon)),
                                 1);
                     Unk_1136140(pokemon);

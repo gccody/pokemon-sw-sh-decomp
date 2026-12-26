@@ -281,7 +281,8 @@ void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
 void Unk_11744a0(Unk_241c3c0*, u32);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 extern u8 Unk_1f07ae0;
 namespace nn {
 namespace os {
@@ -514,8 +515,8 @@ void Unk_1174350(u64 a0, u32 a1) {
         Unk_1174350_Local50 l0;
         l0.field_0 = 0x275dbcecced052c0;
         l0.field_8 = 0;
-        Unk_1160e20(reinterpret_cast<Unk_239a418*>(a0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
-                    0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(a0),
+                    *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
     }
     reinterpret_cast<Unk_1174350_Self*>(a0)->field_390 = 1;
     __atomic_exchange_n(&*&reinterpret_cast<Unk_1174350_Self*>(a0)->field_430, 0, __ATOMIC_RELEASE);
@@ -575,7 +576,8 @@ void Unk_1174910(Unk_241c3c0* a0, const Unk_241c218_Pair& a1) {
     Unk_1174910_Local50 l0;
     l0.field_0 = 0x701b88277b0a01ea;
     l0.field_8 = 0;
-    Unk_1160e20(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
+                *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
     self->field_380 =
         nn::os::ConvertToTimeSpan(nn::os::Tick{static_cast<s64>(nn::os::GetSystemTick())});
     Unk_1174910_Self_398* p0 = self->field_398;

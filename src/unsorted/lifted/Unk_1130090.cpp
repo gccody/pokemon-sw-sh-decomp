@@ -162,7 +162,8 @@ PKMN_OFFSET_ASSERT(Unk_113e410_Self_0, field_48, 0x48);
 void* Unk_110c890(void*);
 void Unk_116acd0(void*, void*, u32);
 Unk_113e2e0_Self_0_0* Unk_bf05e0(Unk_bc6eb0*, const Unk_bf05e0_Arg&);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_113e530();
 Unk_1169730_Result* Unk_1169730_getField90Ptr(Unk_1169730*);
@@ -201,7 +202,7 @@ bool Unk_113e2e0(void* a0, void* a1) {
             Unk_113e2e0_Self_0_0* p3 = **self;
             l0.field_0 = 0x8bffe2ea729914db;
             l0.field_8 = 0;
-            Unk_1160e20(reinterpret_cast<Unk_239a418*>(p3),
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p3),
                         *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
             Unk_113e2e0_Self_0_0* p4 = **self;
             Unk_113e2e0_Self_0_0_4f8* p5 = p4->field_4f8;

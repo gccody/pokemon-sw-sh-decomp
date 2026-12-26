@@ -162,7 +162,8 @@ bool Unk_11611a0(u64);
 bool Unk_1136920(Unk_11364d0_Self*, const void*);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 u32 Unk_1136910_getField368(const Unk_1136910*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 
 // 0x7101223a70
 bool Unk_1223a70(void* a0) {
@@ -280,5 +281,6 @@ void Unk_122cca0(void* a0, void* a1) {
     Unk_122cca0_Local30 l0;
     l0.field_0 = 0x6824ce2cf641660b;
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                2);
 }

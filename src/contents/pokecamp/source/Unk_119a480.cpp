@@ -163,7 +163,7 @@ Unk_1f2da68_Value Unk_119a480(void* a0, const Unk_23c1b18_Context& context) {
     if (Unk_119a480_Is(Unk_239a418_Ref<Unk_239a418>(Unk_1197110(static_cast<Unk_241b640*>(a0)))))
         return {0x9c891bc19384e7dd, 0};
     for (u64 i = 0; i < Unk_119a480_Count(target.m_ptr); ++i) {
-        Unk_1160e20(static_cast<Unk_239a418*>(Unk_1165de0(target.m_ptr, i)),
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(Unk_1165de0(target.m_ptr, i)),
                     Unk_119a480_Id(0x5e59bfb84891b4df), 1);
     }
     return Unk_1f2da68;
@@ -223,7 +223,7 @@ Unk_1f2da68_Value Unk_119af50(void* a0) {
     const bool tell = done && host;
     if (tell) {
         for (u64 i = 0; i < Unk_119a480_Count(target.m_ptr); ++i) {
-            Unk_1160e20(static_cast<Unk_239a418*>(Unk_1165de0(target.m_ptr, i)),
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(Unk_1165de0(target.m_ptr, i)),
                         Unk_119a480_Id(0x2e9553e24ac8ffca), 1);
         }
     }

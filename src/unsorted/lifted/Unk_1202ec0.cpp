@@ -43,7 +43,8 @@ void Unk_116f1c0_call(void*);
 void* Unk_11365d0_getField450Ptr(Unk_11365d0*);
 void Unk_11383d0(void*, u32);
 void Unk_113b050_clearField504(Unk_113b050*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_115c680(void*);
@@ -60,7 +61,8 @@ u64 Unk_1202ec0(void* a0) {
     Unk_239a418_Ref<Unk_27e9f48> l0;
     l0.m_ptr = reinterpret_cast<Unk_1202ec0_Local30_0*>(0x938e665d908d3199);
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                0);
     void* p1 = Unk_27ea710;
     Unk_1202ec0_Local30_0* p3;
     if (p1 != nullptr) {
