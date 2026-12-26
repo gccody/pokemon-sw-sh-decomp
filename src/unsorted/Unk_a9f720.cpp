@@ -160,7 +160,7 @@ struct Unk_ab0c80_Self;
 void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);
 u32 Unk_762d70_call(const Unk_762d70*);
 void* Unk_aac6b0_call(void*, u32, u32, u32);
-void Unk_aaf920(void*, u32, u32, u32);
+void Unk_aaf920(void*, u16, u32, u32);
 void Unk_aafb90_set(Unk_aafb90*, u32, u32, u8, u32);
 u64 Unk_ab1140(u64, u32);
 void Unk_aafb30(void*, void*, u32);

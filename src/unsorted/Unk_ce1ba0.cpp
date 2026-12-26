@@ -92,9 +92,7 @@ inline void Unk_EasePose(Unk_23e38a0_Pose& now,
 }
 
 // 0x7100ce1ba0
-// NON_MATCHING: `sub x20, x21, #0x80` (the target's address) is scheduled earlier
-void Unk_ce1ba0(void* a0) {
-    Unk_23e38a0* self = static_cast<Unk_23e38a0*>(a0);
+void Unk_ce1ba0(Unk_23e38a0* self) {
     if (!self->field_60)
         return;
     if (self->field_61) {

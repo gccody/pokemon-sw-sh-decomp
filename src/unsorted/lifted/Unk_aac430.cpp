@@ -791,7 +791,7 @@ void Unk_aaf5f0(u32 a0, u32 a1, void* a2, void* a3) {
 }
 
 // 0x7100aaf920
-void Unk_aaf920(void* a0, u32 a1, u32 a2, u32 a3) {
+void Unk_aaf920(void* a0, u16 a1, u32 a2, u32 a3) {
     Unk_aaf920_Self* self = static_cast<Unk_aaf920_Self*>(a0);
     Unk_aaf920_Self_668* p0;
     u32 v0;
@@ -806,7 +806,7 @@ void Unk_aaf920(void* a0, u32 a1, u32 a2, u32 a3) {
         p0 = reinterpret_cast<Unk_aaf920_Self_668*>(self->field_668);
         v0 = 0x60;
     }
-    if (static_cast<u16>(a1) == 0) {
+    if (a1 == 0) {
         Unk_14ab040(self->field_58, *reinterpret_cast<u64*>(p0), 0);
         if (a2 != 1) {
             return;

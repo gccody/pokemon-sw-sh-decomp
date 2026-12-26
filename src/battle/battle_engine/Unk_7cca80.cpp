@@ -82,9 +82,8 @@ u16 Unk_7ccd20(const Unk_7c2d80_Main* self, u8 client, u8 index) {
 }
 
 // 0x71007ccd60
-// NON_MATCHING: the original addresses the rule it reads after the same-side check with an
-// `add x8, x19, #0x150` and `ldr w8, [x8]`; this folds it into the load
-u32 Unk_7ccd60(const Unk_7c2d80_Main* self, u8 client) {
+u32 Unk_7ccd60(const void* a0, u8 client) {
+    const Unk_7c2d80_Main* self = static_cast<const Unk_7c2d80_Main*>(a0);
     u32 flags = self->field_88->field_a60;
     if ((client & 0xfe) == 2 && (flags & 0x1000))
         return 0x200;
