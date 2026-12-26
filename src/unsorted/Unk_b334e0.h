@@ -33,6 +33,10 @@ struct Unk_b334e0_Pair {
     u64 field_8;
 };
 
+// Four empty names.
+inline Unk_b334e0_Names Unk_b334e0_None() {
+    return {Unk_1f23098, Unk_1f23098, Unk_1f23098, Unk_1f23098};
+}
 struct Unk_b334e0_Arg {
     Unk_b334e0_Arg(Unk_239a418_Allocator* allocator,
                    const Unk_b334e0_Names& names,
@@ -48,6 +52,30 @@ struct Unk_b334e0_Arg {
           field_38(value_38),
           field_40(ref),
           field_48(pair) {
+        field_140 = 0;
+    }
+
+    // With no names, and what 0x7100c34000 asks for besides.
+    Unk_b334e0_Arg(Unk_239a418_Allocator* allocator,
+                   const u64& value,
+                   u32 value_38,
+                   Unk_239a418_Ref<Unk_239a418> ref,
+                   const Unk_b334e0_Pair& pair,
+                   u64* place,
+                   const Unk_b334e0_Names& names)
+        : field_0(0),
+          field_8(allocator),
+          field_10(names),
+          field_30(value),
+          field_38(value_38),
+          field_40(ref),
+          field_48(pair),
+          field_60(reinterpret_cast<u64>(place)),
+          field_78(false),
+          field_7a(true),
+          field_7b(true),
+          field_158(false),
+          field_159(false) {
         field_140 = 0;
     }
 

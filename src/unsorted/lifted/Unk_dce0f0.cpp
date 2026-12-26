@@ -431,8 +431,8 @@ void Unk_dcec40(void*);
 void Unk_dcec50_update();
 void Unk_dcec60_set(const Unk_dcec60*, Unk_dcec60_arg1*);
 void Unk_dcec70_set(const Unk_dcec70*, Unk_dcec70_arg1*);
-void* Unk_dce9d0(void*);
-void* Unk_dcf2b0(void*);
+void* Unk_dce9d0();
+void* Unk_dcf2b0();
 extern Unk_27d6158_Data_0* Unk_27d6158;
 void Unk_dd78e0(void*, void*);
 void Unk_dd2c30(void*);
@@ -556,7 +556,7 @@ void Unk_dd2b20(u64 a0) {
     Unk_27d6158_Data_0_b0_0** p3 = p1;
     do {
         void* r0 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p3)->field_50)->vf0();
-        void* r1 = Unk_dce9d0(r0);
+        void* r1 = Unk_dce9d0();
         if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), static_cast<Unk_239a418_Type*>(r1))) {
             if (!(*p3)->vf17()) {
                 (*p3)->vf16();
@@ -572,7 +572,7 @@ void Unk_dd2b20(u64 a0) {
             break;
         }
         void* r2 = reinterpret_cast<Unk_27d6158_Data_0_b0_0_50*>(&(*p6)->field_50)->vf0();
-        void* r3 = Unk_dcf2b0(r2);
+        void* r3 = Unk_dcf2b0();
         if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r2), static_cast<Unk_239a418_Type*>(r3))) {
             p6 = p6 + 1;
         } else {

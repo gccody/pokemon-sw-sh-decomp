@@ -5,8 +5,8 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_dce9d0(void* self);
-void Unk_dcf2b0(void* self);
+void Unk_dce9d0();
+void Unk_dcf2b0();
 void Unk_dcf560(void* self);
 void Unk_dd2a30(void* self);
 
@@ -142,7 +142,7 @@ public:
 
 // 0x7100dce290
 void Unk_23f0000::vf6() {
-    Unk_dce9d0(this);
+    Unk_dce9d0();
 }
 
 // 0x7100dce6d0
@@ -160,7 +160,7 @@ public:
 
 // 0x7100dce710
 void Unk_23f0260::vf5() {
-    Unk_dce9d0(this);
+    Unk_dce9d0();
 }
 
 class Unk_23f02a0 {
@@ -172,7 +172,7 @@ public:
 
 // 0x7100dce720
 void Unk_23f02a0::vf0() {
-    Unk_dce9d0(this);
+    Unk_dce9d0();
 }
 
 class Unk_23f02c8 {
@@ -254,7 +254,7 @@ public:
 
 // 0x7100dceff0
 void Unk_23f02c8::vf6() {
-    Unk_dcf2b0(this);
+    Unk_dcf2b0();
 }
 
 // 0x7100dcf240
@@ -272,7 +272,7 @@ public:
 
 // 0x7100dcf270
 void Unk_23f0528::vf5() {
-    Unk_dcf2b0(this);
+    Unk_dcf2b0();
 }
 
 class Unk_23f0568 {
@@ -284,7 +284,7 @@ public:
 
 // 0x7100dcf280
 void Unk_23f0568::vf0() {
-    Unk_dcf2b0(this);
+    Unk_dcf2b0();
 }
 
 class Unk_23f06c0 {
