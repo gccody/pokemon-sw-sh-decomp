@@ -2,6 +2,7 @@
 #include <types.h>
 struct Unk_2383c58_Item;
 struct Unk_2383cc0;
+struct Unk_3c44e0_Event;
 template <typename T>
 struct Unk_ArrayIterator {
     T* item;
@@ -62,7 +63,7 @@ struct Unk_3c3b10_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_3c3b10_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_3c3b10_Self, field_18, 0x18);
-void Unk_3c3020(Unk_2383cc0*, Unk_2383c58_Item*, u32*, u32, u32, bool);
+void Unk_3c3020(Unk_2383cc0*, Unk_2383c58_Item*, Unk_3c44e0_Event*, u32, bool, bool);
 
 // 0x71003c3b10
 void Unk_3c3b10(void* a0, void* a1, u32 a2, u8 a3) {
@@ -97,7 +98,7 @@ void Unk_3c3b10(void* a0, void* a1, u32 a2, u8 a3) {
                 Unk_3c3b10_Local44_ l0;
                 *reinterpret_cast<u32*>(&l0) = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(p3) + 0x28);
                 l0.field_0 = 0x80;
-                Unk_3c3020(reinterpret_cast<Unk_2383cc0*>(self), reinterpret_cast<Unk_2383c58_Item*>(p1_), reinterpret_cast<u32*>(&l0), v2, 1, false);
+                Unk_3c3020(reinterpret_cast<Unk_2383cc0*>(self), reinterpret_cast<Unk_2383c58_Item*>(p1_), reinterpret_cast<Unk_3c44e0_Event*>(&l0), v2, true, false);
             }
         }
         Unk_3c3b10_Self_10_10* p4 = p3->field_0;

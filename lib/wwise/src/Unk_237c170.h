@@ -465,6 +465,7 @@ struct Unk_2382098_60_Item {
 struct Unk_2382098_60 {
     u8 field_0;
     Unk_2382098_60_Item field_4[4];
+    u8 field_24;  // a bit for each
 };
 PKMN_SIZE_ASSERT(Unk_2382098_60_Item, 8);
 PKMN_OFFSET_ASSERT(Unk_2382098_60_Item, field_5, 5);

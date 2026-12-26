@@ -42,8 +42,8 @@ u32 Unk_3c47b0(Unk_3c44e0_T* self) {
 // 0x71003c4810: the constructor of a use
 void Unk_3c4810(Unk_3c44e0_Use* self, Unk_2383c58_Item* item, Unk_23837d0_Node* node) {
     self->field_8 = 1;
-    self->field_28 = 0;
-    self->field_29 = 0xff;
+    self->field_28.field_0 = 0;
+    self->field_28.field_1 = 0xff;
     self->field_10 = nullptr;
     self->field_18 = item;
     self->field_20 = node;

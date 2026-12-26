@@ -6,47 +6,20 @@
 struct Unk_3c2c10;
 void Unk_3c2c10_update(Unk_3c2c10* self);
 void Unk_3e28f0(void* self, void* events, u32 a2, u32 a3);
-void Unk_3c3020(Unk_2383cc0* self, Unk_2383c58_Item* item, u32* midi, u32 a3, u32 a4, bool a5);
 
-struct Unk_3e1750_Midi {
-    bool IsNoteOn() const { return field_0 == 0x90 && field_3 != 0; }
-    u8 field_0;
-    u8 field_1;
-    u8 field_2;
-    u8 field_3;
-};
 struct Unk_3e1750_Item {
     u8 _0[0x17c];
     u8 field_17c_0 : 1;
     u8 field_17c_1 : 1;
 };
 
-static inline Unk_Array<Unk_2383cc0_Entry>::Iterator Unk_2383cc0_Find(Unk_2383cc0* self,
-                                                                       Unk_23837d0_Node* key) {
-    auto it = self->field_10.Begin();
-    for (auto end = self->field_10.End(); it != end; ++it) {
-        if ((*it).key == key)
-            break;
-    }
-    return it;
-}
-static inline Unk_ListWithLast<Unk_3c44e0_Use>* Unk_2383cc0_Exists(Unk_2383cc0* self, Unk_23837d0_Node* key) {
-    auto it = Unk_2383cc0_Find(self, key);
-    return it != self->field_10.End() ? &(*it).item : nullptr;
-}
 static inline void Unk_DeleteEvent(Unk_3c2f40_Event* event) {
     int pool = Unk_237e820;
     event->~Unk_3c2f40_Event();
     Unk_3047c0(pool, event);
 }
-struct Unk_3e1750_Event {
-    Unk_2383c58_Item* field_0;
-    Unk_3e1750_Midi field_8;
-    u32 field_c;
-};
-
 // Whether both are the same controller of the same channel.
-static inline bool Unk_3e1750_Same(const Unk_3e1750_Event* a, const Unk_3e1750_Event* b) {
+static inline bool Unk_3e1750_Same(const Unk_3c2f40_Event* a, const Unk_3c2f40_Event* b) {
     return a->field_8.field_0 == 0xb0 && a->field_8.field_1 == b->field_8.field_1 && b->field_8.field_0 == 0xb0 &&
            a->field_8.field_2 == b->field_8.field_2;
 }
@@ -57,7 +30,7 @@ static inline bool Unk_3e1750_Same(const Unk_3e1750_Event* a, const Unk_3e1750_E
 void Unk_3e1750(Unk_2383cc0* self, Unk_3c2490_Pair* events, Unk_3c2f40_Event* event) {
     Unk_2383c58_Item* item = event->field_0;
     Unk_23837d0_Node* node = item->field_40;
-    Unk_ListWithLast<Unk_3c44e0_Use>* uses = Unk_2383cc0_Exists(self, node);
+    Unk_2383cc0_Uses* uses = self->field_10.Exists(node);
     if (uses != nullptr) {
         for (Unk_2383c58_Item *other = self->field_8.first, *next; other != nullptr; other = next) {
             next = other->next;
@@ -75,20 +48,20 @@ void Unk_3e1750(Unk_2383cc0* self, Unk_3c2490_Pair* events, Unk_3c2f40_Event* ev
                 }
             }
             for (u32 channel = 0; channel < 16; ++channel) {
-                Unk_3e1750_Midi midi;
+                Unk_3c44e0_Event midi;
                 midi.field_0 = 0xb0;
                 midi.field_1 = channel;
                 midi.field_2 = 0x40;
                 midi.field_3 = 0;
-                Unk_3c3020(self, other, reinterpret_cast<u32*>(&midi), event->field_c, 0, true);
+                Unk_3c3020(self, other, &midi, event->field_c, false, true);
             }
-            reinterpret_cast<u16*>(uses)[8] = 0;
+            uses->field_10 = 0;
             for (Unk_3c44e0_Use* use = uses->first; use != nullptr; use = use->next) {
-                const Unk_3e1750_Midi& started = *reinterpret_cast<const Unk_3e1750_Midi*>(&use->field_28);
-                if (use->field_18 == other && started.IsNoteOn() && !(use->field_30_0 & 4)) {
-                    Unk_3e1750_Midi midi = started;
+                const Unk_3c44e0_Event& started = use->field_28;
+                if (use->field_18 == other && started.IsStart() && !(use->field_30_0 & 4)) {
+                    Unk_3c44e0_Event midi = started;
                     midi.field_0 = 0x80;
-                    Unk_3c3020(self, other, reinterpret_cast<u32*>(&midi), event->field_c, 1, true);
+                    Unk_3c3020(self, other, &midi, event->field_c, true, true);
                 }
             }
             Unk_3c2c30(other);
@@ -102,9 +75,8 @@ void Unk_3e1750(Unk_2383cc0* self, Unk_3c2490_Pair* events, Unk_3c2f40_Event* ev
     while (!rest.IsEmpty()) {
         Unk_3c2f40_Event* first = rest.First();
         rest.RemoveFirst();
-        Unk_3e1750_Event* other = reinterpret_cast<Unk_3e1750_Event*>(first);
-        if (!Unk_3e1750_Same(reinterpret_cast<const Unk_3e1750_Event*>(event), other))
-            Unk_3c3020(self, item, reinterpret_cast<u32*>(&other->field_8), other->field_c, 0, true);
+        if (!Unk_3e1750_Same(event, first))
+            Unk_3c3020(self, item, &first->field_8, first->field_c, false, true);
         Unk_DeleteEvent(first);
     }
 }
