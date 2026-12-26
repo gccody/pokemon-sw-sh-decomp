@@ -63,7 +63,7 @@ void Unk_3c42a0(Unk_2383c58_Item* self, u32* value, u32 key) {
         static_cast<Unk_2383ce0_Entry*>(Unk_3045e0(Unk_237e820, sizeof(Unk_2383ce0_Entry)));
     if (entry == nullptr)
         return;
-    u32 first = *value;
+    Unk_3c44e0_Event first = *reinterpret_cast<Unk_3c44e0_Event*>(value);
     entry->next = nullptr;
     entry->field_0 = first;
     entry->field_4 = key;

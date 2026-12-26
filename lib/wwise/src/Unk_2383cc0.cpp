@@ -15,11 +15,10 @@ Unk_2383cc0::Unk_2383cc0() {
 }
 
 // 0x71003c2cd0
-// NON_MATCHING: the array's part is the original's. In the loop that empties
-// the list, the original goes on with the next item it saved and only
-// compares it with the list's first one (a trap when they differ); here the
-// first one, read again, is what goes on, and the trap's block is merged (8
-// bytes less).
+// NON_MATCHING: the array's part and the loop's order are the original's. At
+// the loop's end the original compares the first item, read again, with the
+// saved next one and goes on with the saved one; here the comparison lets it
+// go on with the one read (one `mov` less).
 Unk_2383cc0::~Unk_2383cc0() {
     Unk_2383cc0_SetVptr(this, Unk_2383cc0_Vtable);
     auto it = field_10.Begin();
@@ -30,14 +29,13 @@ Unk_2383cc0::~Unk_2383cc0() {
             ++it;
     }
     field_10.Term();
-    for (Unk_3c44e0_Use* p = field_20.first; p != nullptr;) {
-        Unk_3c44e0_Use* next = p->next;
-        Unk_3c44e0_T* object = p->field_10;
-        field_20.RemoveItem(p, nullptr);
+    for (Unk_3c44e0_Use *use = field_20.first, *next; use != nullptr; use = next) {
+        Unk_3c44e0_T* object = use->field_10;
+        next = use->next;
+        field_20.RemoveItem(use, nullptr);
         object->field_10 = nullptr;
-        Unk_3c5180(p);
-        Unk_3c4880(p);
-        p = next;
+        Unk_3c5180(use);
+        Unk_3c4880(use);
     }
 }
 
@@ -52,8 +50,6 @@ void Unk_3c2ee0(Unk_2383cc0* self, Unk_2383c58_Item* item) {
 }
 
 struct Unk_2383c58_T;
-void Unk_3c3020(Unk_2383cc0* self, Unk_2383c58_Item* item, u32* arg2, u32 arg3, u32 arg4,
-                bool arg5);
 void Unk_3c33f0(Unk_2383cc0* self, u32 count);
 
 // 0x71003c2f40 was named with the derived class: passes the events on, then
@@ -65,7 +61,7 @@ void Unk_3c2f40(Unk_2383c58_T* object, Unk_3c2490_Pair* events, u32 count) {
         events->RemoveFirst();
         if (!event->field_10_30 && event->field_10_31)
             Unk_2383cc0_vf1(self, events, event);
-        Unk_3c3020(self, event->field_0, &event->field_8, event->field_c, 0, true);
+        Unk_3c3020(self, event->field_0, &event->field_8, event->field_c, false, true);
         int pool = Unk_237e820;
         event->~Unk_3c2f40_Event();
         Unk_3047c0(pool, event);
@@ -87,8 +83,8 @@ void Unk_3c3e40(Unk_2383cc0* self, Unk_3c44e0_T* key) {
 }
 
 // The uses of a node, or the end of the array.
-static inline Unk_Array<Unk_2383cc0_Entry>::Iterator Unk_2383cc0_Find(Unk_2383cc0* self,
-                                                                       Unk_23837d0_Node* key) {
+typedef Unk_KeyArray<Unk_23837d0_Node*, Unk_2383cc0_Uses>::Iterator Unk_2383cc0_Iterator;
+static inline Unk_2383cc0_Iterator Unk_2383cc0_Find(Unk_2383cc0* self, Unk_23837d0_Node* key) {
     auto it = self->field_10.Begin();
     for (auto end = self->field_10.End(); it != end; ++it) {
         if ((*it).key == key)
