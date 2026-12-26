@@ -178,7 +178,7 @@ Unk_165e060 ProtocolManager::Unk_173dff0() {
 }
 
 // 0x710173e0c0
-Unk_165e060 ProtocolManager::Unk_173e0c0(Unk_173e0c0_arg1* arg) {
+Unk_165e060 ProtocolManager::Unk_173e0c0(const Unk_173e0c0_arg1& arg) {
     if (!field_28) {
         return Unk_165e060Value<0x10c08>();
     }
@@ -186,7 +186,7 @@ Unk_165e060 ProtocolManager::Unk_173e0c0(Unk_173e0c0_arg1* arg) {
     List::iterator end = m_List.end();
     for (List::iterator it = m_List.begin(); it != end; ++it) {
         Protocol* protocol = *it;
-        Unk_165e060 protocolResult = protocol->vf10(arg);
+        Unk_165e060 protocolResult = protocol->vf10(&arg);
         if (protocolResult.m_Value != 0 && result.m_Value == 0) {
             result = protocolResult;
         }

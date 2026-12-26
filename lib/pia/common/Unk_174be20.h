@@ -124,11 +124,14 @@ public:
 class Unk_1652c70 {
 public:
     Unk_1652c70();
+    Unk_1652c70(const Unk_1652c70& other);
     Unk_1652c70(u32 host, u16 port) {
         Unk_1652d50(host);
         field_18 = port;
     }
     virtual ~Unk_1652c70();
+
+    Unk_1652c70& operator=(const Unk_1652c70& other);  // copies both fields
 
     void Unk_1652d50(Unk_1652d50_Host host);  // sets the host (the first 4 of the 16 bytes)
     void Unk_1652fe0(Unk_23a2c98* out) const;  // writes itself as text

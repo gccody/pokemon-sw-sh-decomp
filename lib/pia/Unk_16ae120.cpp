@@ -82,7 +82,7 @@ struct Unk_16a8390;
 struct Unk_174de50;
 struct Unk_27fb2d8_Data {
     u8 _0[0x38];
-    void* field_38;  // the round trip times
+    struct Unk_16b7920_Self* field_38;  // the round trip times
 };
 extern void* Unk_27fb2d8;
 extern void* Unk_27fc2d8;
@@ -90,7 +90,8 @@ nn::pia::transport::StationManager* Unk_174de50_get(const Unk_174de50*);
 u8 Unk_16a7a50_get(const Unk_16a7a50*);
 u8 Unk_16a65e0(Unk_16a8390*);
 void* Unk_16a8380_get(const Unk_16a8380*);
-Unk_165e060 Unk_16b7920(void*, u8, u8, void*, void*, void*);
+struct Unk_16b7920_Self;
+Unk_165e060 Unk_16b7920(Unk_16b7920_Self*, u8, u8, bool*, u32*, u32*);
 u8 Unk_16a7ea0_get(const Unk_16a7ea0*);
 void Unk_165c9b0_set(Unk_165c9b0*, u32);
 void Unk_173ef20(u64 message, void* data, u32 at, u32 size);

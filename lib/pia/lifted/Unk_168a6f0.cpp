@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <pia/common/Unk_165e060.h>
+#include <pia/common/Unk_16c1030.h>
 
 inline void* operator new(decltype(sizeof(0)), void* place) noexcept { return place; }
 
@@ -1862,11 +1863,11 @@ nn::pia::Unk_165e060 Unk_16c0ab0(Unk_16c0ab0_arg0* a0, nn::pia::mesh::MeshPacket
 }
 
 // 0x71016c0d50
-nn::pia::Unk_165e060 Unk_16c0d50(void* a0, void* a1, void* a2, u32 a3, void* a4, u64 a5, u64 a6) {
+nn::pia::Unk_165e060 Unk_16c0d50(void* a0, void* a1, void* a2, u32 a3, void* a4, Unk_16c1030_Id a5, u64 a6) {
     Unk_16c0d50_Self* self = static_cast<Unk_16c0d50_Self*>(a0);
     u32 l0;
     l0 = 0;
-    nn::pia::Unk_165e060 l1 = Unk_16c0e00(self, a1, a2, a3, a5 & 0xffffffff, true, a6, &l0);
+    nn::pia::Unk_165e060 l1 = Unk_16c0e00(self, a1, a2, a3, a5.m_Value, true, a6, &l0);
     if (l1.m_Value != 0) {
         return l1;
     }

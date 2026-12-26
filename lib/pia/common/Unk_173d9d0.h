@@ -80,7 +80,7 @@ public:
     virtual Unk_165e060 vf7(u64 arg);
     virtual void vf8();
     virtual Unk_165e060 vf9();
-    virtual Unk_165e060 vf10(Unk_173e0c0_arg1* arg);
+    virtual Unk_165e060 vf10(const Unk_173e0c0_arg1* arg);
     virtual bool vf11();
     virtual u64 vf12();
     virtual void vf13(u64 value);
@@ -107,7 +107,7 @@ public:
     Unk_165e060 Unk_173de60();
     void Unk_173df80();
     Unk_165e060 Unk_173dff0();
-    Unk_165e060 Unk_173e0c0(Unk_173e0c0_arg1* arg);
+    Unk_165e060 Unk_173e0c0(const Unk_173e0c0_arg1& arg);
     bool Unk_173e1e0(u8 type) const;  // the type isn't in field_29
 
     void* field_8;

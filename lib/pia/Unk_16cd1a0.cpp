@@ -86,8 +86,15 @@ inline u64 Unk_16cd1a0_After(s32 milliseconds) {
     return now.field_0 + ticks;
 }
 
+// A time, passed by value (it isn't trivially copied, as its place on the stack shows).
+struct Unk_16cd1a0_Time {
+    explicit Unk_16cd1a0_Time(u64 time) : field_0(time) {}
+    Unk_16cd1a0_Time(const Unk_16cd1a0_Time& other) : field_0(other.field_0) {}
+    u64 field_0;
+};
+
 // 0x71016cd1a0
-void Unk_16cd1a0(void* a0, void* a1, void* a2, u8 a3) {
+void Unk_16cd1a0(void* a0, void* a1, Unk_16cd1a0_Time a2, u8 a3) {
     typedef Unk_16cc450_Pool<Unk_16cd1a0_Item> Pool;
     Unk_16cd1a0_Self* self = static_cast<Unk_16cd1a0_Self*>(a0);
     Unk_16cd1a0_Item* item = Unk_16cd1a0_Find(self, a1);
@@ -99,8 +106,8 @@ void Unk_16cd1a0(void* a0, void* a1, void* a2, u8 a3) {
     Unk_16ccb50(self, item->field_8);
     Unk_165c600 time = {0};
     Unk_165c600_call(&time);
-    if (*static_cast<u64*>(a2) != 0) {
-                Unk_16cdd10(item, &time, a2);
+    if (a2.field_0 != 0) {
+                Unk_16cdd10(item, &time, &a2);
     }
     item->field_88 = time;
     u64 deadline = Unk_16cd1a0_After(Unk_245c94c);

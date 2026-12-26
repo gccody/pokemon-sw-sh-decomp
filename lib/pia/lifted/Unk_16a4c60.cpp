@@ -151,7 +151,7 @@ void Unk_16c1160(void*, u32);
 struct Unk_1655080;
 void Unk_1655290(Unk_1655080*);
 bool Unk_16a5480(void*, u8);
-void Unk_16a54e0(void*, u32);
+void Unk_16a54e0(void*, u8);
 void Unk_1749400_set(Unk_1749400*, u64, u8);
 
 // 0x71016a4c60
@@ -243,7 +243,7 @@ void Unk_16b5b50(void*, u32 a1) {
     if (!Unk_16a5480(Unk_27fb2d8, a1)) {
         return;
     }
-    Unk_16a54e0(Unk_27fb2d8, static_cast<u64>(a1));
+    Unk_16a54e0(Unk_27fb2d8, a1);
     Unk_174de50_Result* r0 = Unk_174de50_get(static_cast<const Unk_174de50*>(Unk_27fc2d8));
     Unk_16b5b50_Result1* r1 = r0->vf9(a1);
     if (r1 == nullptr) {

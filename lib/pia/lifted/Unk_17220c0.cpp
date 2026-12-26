@@ -1107,9 +1107,10 @@ Unk_2460698::Unk_2460698() : nn::pia::transport::PacketHandler(), field_30(0) {
     field_1030 = 0;
 }
 
+struct Unk_16aa1b0_Packet;
 // 0x710173ca60
-void Unk_173ca60(u64, void* a1, u32 a2) {
-    static_cast<u32*>(static_cast<nn::pia::Unk_1660390*>(a1)->Unk_1660540(a2))[(a2 >> 2) - 1] = 0;
+void Unk_173ca60(u64, Unk_16aa1b0_Packet* a1, u32 a2) {
+    static_cast<u32*>(reinterpret_cast<nn::pia::Unk_1660390*>(a1)->Unk_1660540(a2))[(a2 >> 2) - 1] = 0;
 }
 
 // 0x710173cf60

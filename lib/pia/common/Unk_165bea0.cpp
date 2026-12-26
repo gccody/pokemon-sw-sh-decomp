@@ -3,9 +3,16 @@
 // of characters.
 #include "pia/common/Unk_23a2c98.h"
 
+#include <stdarg.h>
 #include <string.h>
 
 struct Unk_165c080_arg0;
+
+namespace nn {
+namespace util {
+int VSNPrintf(char* to, size_t size, const char* format, va_list args);
+}  // namespace util
+}  // namespace nn
 
 // The size of the UTF-8 character that starts with `first`, 0 if none does.
 inline s32 Unk_165c200_Size(char first) {
@@ -78,4 +85,41 @@ u32 Unk_165c080(const Unk_165c080_arg0* self) {
 // 0x710165c200
 u32 Unk_165c200(const char* text, u32 length) {
     return Unk_165c200_Count(text, length);
+}
+
+// Formats into an empty string, which is cut to a quarter of its buffer in
+// characters. Returns how many there are, or -1.
+// 0x710165c2c0
+s32 Unk_165c2c0(Unk_23a2c98* self, const char* format, va_list args) {
+    char* text = self->field_8;
+    if (text == nullptr) return -1;
+    if (self->field_10 == 0) return -1;
+    if (self->field_14 != 0) return -1;
+    if (self->field_18 != 0) return -1;
+    s32 length = nn::util::VSNPrintf(text, self->field_10, format, args);
+    self->field_18 = 1;
+    if (length < 0 || length >= static_cast<s32>(self->field_10)) {
+        text[self->field_10 - 1] = '\0';
+        length = self->field_10 - 1;
+    }
+    self->field_14 = length;
+    u32 count = Unk_165c080_Count(*self);
+    const u32 most = self->field_10 / 4;
+    if (count >= most) {
+        count = 0;
+        u32 place = 0;
+        while (count < most - 1) {
+            if (text[place] == '\0') break;
+            const s32 size = Unk_165c200_Size(text[place]);
+            u32 step = 1;
+            if (size != 0) {
+                step = size;
+                ++count;
+            }
+            place += step;
+        }
+        text[place] = '\0';
+        self->field_14 = place;
+    }
+    return count;
 }

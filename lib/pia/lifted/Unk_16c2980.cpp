@@ -84,7 +84,7 @@ struct Unk_16c2da0_Arg1 {
     u8 field_39;
 };
 PKMN_OFFSET_ASSERT(Unk_16c2da0_Arg1, field_39, 0x39);
-void Unk_16a54e0(void*, u32);
+void Unk_16a54e0(void*, u8);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 Unk_174de60_Result* Unk_174de60_get(const Unk_174de60*);
 void Unk_169de40(void*, u64);

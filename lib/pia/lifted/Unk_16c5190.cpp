@@ -67,7 +67,10 @@ struct Unk_16c8b60_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_16c8b60_Self, field_90, 0x90);
 u64 Unk_1749d80_get(const Unk_1749d80*);
-nn::pia::Unk_165e060 Unk_16ca0f0(void*, void*, void*, bool, bool, bool, void*);
+struct Unk_1655190;
+struct Unk_16c93a0_Self;
+namespace nn { namespace pia { namespace transport { class StationLocation; } } }
+nn::pia::Unk_165e060 Unk_16ca0f0(Unk_16c93a0_Self*, nn::pia::transport::StationLocation*, Unk_1655190*, bool, bool, bool, bool*);
 
 // 0x71016c5190
 u64 Unk_16c5190(u64 a0, u32 a1) {
@@ -134,7 +137,7 @@ nn::pia::Unk_165e060 Unk_16c8b60(void* a0, void* a1, void* a2, u32 a3, bool a4, 
     Unk_16c8b60_Self* self = static_cast<Unk_16c8b60_Self*>(a0);
     void* p0 = self->field_90;
     if (p0 != nullptr) {
-        return Unk_16ca0f0(p0, a1, a2, (a3 & 1) != 0, (a4 & 1) != 0, a5 == 0xfe, a6);
+        return Unk_16ca0f0(static_cast<Unk_16c93a0_Self*>(p0), static_cast<nn::pia::transport::StationLocation*>(a1), static_cast<Unk_1655190*>(a2), (a3 & 1) != 0, (a4 & 1) != 0, a5 == 0xfe, static_cast<bool*>(a6));
     }
     return nn::pia::Unk_165e060Value<0x10c08>();
 }

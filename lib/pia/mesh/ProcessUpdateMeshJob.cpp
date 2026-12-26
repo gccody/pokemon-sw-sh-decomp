@@ -187,6 +187,13 @@ struct Unk_16bcaa0_Job {
         m_PartVersion = version;
         m_PartCount = count;
     }
+    // nothing is known of the new list's stations yet
+    void Unk_StartList() {
+        for (size_t i = 0; i < m_MaxStations; ++i) {
+            field_d8[i] = 0;
+        }
+        field_e0 = Unk_27fa890->m_Now;
+    }
     // cancels what runs
     void Unk_ResetContexts() {
         for (size_t i = 0; i < m_MaxStations; ++i) {
@@ -435,4 +442,73 @@ void Unk_16bcaa0(Unk_16bcaa0_Job* self) {
     memset(self->m_ContextIndex, 0xff, sizeof(self->m_ContextIndex));
     self->m_TimeLimit = 0;
     self->field_f6 = 0;
+}
+
+// 0x71016b8dc0: the first message with the mesh's stations, taken as it is. The results are those of
+// 0x71016bc3e0.
+u32 Unk_16b8dc0(Unk_16bcaa0_Job* self, const u8* message) {
+    u8 count = message[1];
+    u8 field2 = message[2];
+    u32 version = Unk_165c9d0_get(reinterpret_cast<const Unk_165c9d0*>(message + 4));
+    if (count > self->m_MaxStations) {
+        return 0;
+    }
+    switch (message[8]) {
+    case 1:
+        if (self->m_PartGot[0] || self->m_PartGot[1]) {
+            if (version < self->m_PartVersion) {
+                return 2;
+            }
+            self->Unk_ResetParts();
+        }
+        for (u16 i = 0; i < count; ++i) {
+            const u8* data = message + (0xc + i * 0x40u);
+            u8 index = data[0x3e];
+            self->m_Locations[i].vf3(data);
+            self->m_Indices[i] = index;
+        }
+        break;
+    case 2: {
+        u8 part = message[9];
+        if (self->m_PartGot[0] || self->m_PartGot[1]) {
+            if (!(self->m_PartStationCount == count && self->field_cc == field2 &&
+                  self->m_PartVersion == version && self->m_PartCount == 2)) {
+                if (self->m_PartVersion >= version) {
+                    return 2;
+                }
+                self->Unk_SetParts(count, field2, version, 2);
+                self->m_PartGot[0] = false;
+                self->m_PartGot[1] = false;
+            }
+            if (self->m_PartGot[part]) {
+                return 1;
+            }
+        } else {
+            self->Unk_SetParts(count, field2, version, 2);
+        }
+        u8 partCount = message[0xa];
+        u8 first = message[0xb];
+        for (u16 i = 0; i < partCount; ++i) {
+            StationLocation& location = self->m_Locations[first + i];
+            const u8* data = message + (0xc + i * 0x40u);
+            location.vf3(data);
+            self->m_Indices[first + i] = data[0x3e];
+        }
+        self->m_PartGot[part] = true;
+        if (!(self->m_PartGot[0] && self->m_PartGot[1])) {
+            return 1;
+        }
+        self->m_StationCount = self->m_PartStationCount;
+        self->m_Version = self->m_PartVersion;
+        self->Unk_ResetParts();
+        self->Unk_StartList();
+        return 4;
+    }
+    default:
+        return 0;
+    }
+    self->m_Version = version;
+    self->m_StationCount = count;
+    self->Unk_StartList();
+    return 4;
 }

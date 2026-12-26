@@ -203,7 +203,6 @@ bool Unk_1749dc0_check(const Unk_1749dc0*);
 Unk_16cebf0_Result* Unk_16cebf0(void*, void*);
 void Unk_165c600_call(Unk_165c600*);
 void Unk_16d00e0(void*, void*, bool);
-void Unk_16d2250(void*, void*);
 
 // 0x71016cbc20
 void Unk_16cbc20(void* a0) {
@@ -382,12 +381,6 @@ void Unk_16d0310(void* a0, void* a1) {
         r1->field_90 = static_cast<u32>(static_cast<s64>(v2) / *Unk_165c6b0());
     }
     Unk_16d00e0(self, a1, v1);
-}
-
-// 0x71016d2210
-void Unk_16d2210(void* a0, void* a1) {
-    nn::pia::Unk_165e060 l0(*static_cast<nn::pia::Unk_165e060*>(a0));
-    Unk_16d2250(a1, &l0);
 }
 
 // 0x71016d2310

@@ -626,10 +626,11 @@ u32 Unk_1738a30(void* a0) {
     return v0;
 }
 
+struct Unk_16aa1b0_Packet;
 // 0x710173c950
-bool Unk_173c950(void* a0, void* a1, bool a2, u32 a3, bool a4) {
+bool Unk_173c950(void* a0, Unk_16aa1b0_Packet* a1, bool a2, u32 a3, bool a4) {
     Unk_173c950_Self* self = static_cast<Unk_173c950_Self*>(a0);
-    Unk_173c950_Arg1* p1_ = static_cast<Unk_173c950_Arg1*>(a1);
+    Unk_173c950_Arg1* p1_ = reinterpret_cast<Unk_173c950_Arg1*>(a1);
     if (p1_->field_621 != 0) {
         return false;
     }

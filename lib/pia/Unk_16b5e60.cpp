@@ -11,7 +11,7 @@ Unk_16b5e60_Manager* Unk_174de50_get(const Unk_174de50* self);
 u8 Unk_16a7ea0_get(const Unk_16a7ea0* self);
 bool Unk_16a8340_get(const Unk_16a8340* self);
 bool Unk_16a5480(void* mesh, u8 index);
-void Unk_16a78a0(void* mesh, u32 index);
+void Unk_16a78a0(void* mesh, u8 index);
 void Unk_16bd460(void* table);
 extern Unk_174de50* Unk_27fc2d8;
 

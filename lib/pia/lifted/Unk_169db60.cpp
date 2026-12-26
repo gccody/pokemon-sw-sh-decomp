@@ -229,7 +229,7 @@ PKMN_OFFSET_ASSERT(Unk_16c03f0_Self, field_5dc, 0x5dc);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
 bool Unk_16a5480(void*, u8);
-void Unk_16a54e0(void*, u32);
+void Unk_16a54e0(void*, u8);
 void Unk_169bef0(void*);
 void Unk_16b5360(void*);
 extern void* Unk_27fc2d8;
