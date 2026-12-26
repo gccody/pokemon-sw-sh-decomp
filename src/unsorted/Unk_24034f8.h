@@ -22,11 +22,12 @@ struct Unk_24034f8_5f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_24034f8_5f0, field_58, 0x58);
 
-// One of its four slots: a callable, after 0x10 bytes nothing here initialises.
+// One of its four slots: how what the callable is called with gets shown (0-3), and the
+// callable. Nothing here initialises the first 0x10 bytes.
 struct Unk_24034f8_Slot {
-    u64 field_0;
+    u32 field_0;
     u64 field_8;
-    std::function<void()> field_10;
+    std::function<void(Unk_239a418_Ref<Unk_239a418>)> field_10;
 };
 static_assert(sizeof(Unk_24034f8_Slot) == 0x40, "Unk_24034f8_Slot");
 PKMN_OFFSET_ASSERT(Unk_24034f8_Slot, field_10, 0x10);

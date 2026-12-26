@@ -373,6 +373,45 @@ void Unk_f902d0(void* a0) {
     }
 }
 
+// Shows an entry's record.
+inline void Unk_f91530_Show(Unk_23ff530* view, const Unk_23ff5e0* entry) {
+    auto& to = view->field_88;
+    const bool has = to.field_0;
+    Unk_f88960_Data* value = &to.field_8;
+    const Unk_f88960_Data& from = entry->field_70;
+    if (has) {
+        *value = from;
+    } else {
+        new (value) Unk_f88960_Data(from);
+        to.field_0 = true;
+    }
+}
+
+// Shows the record that the list's cursor is at, if there's one: what a callable that captures
+// the state does.
+// 0x7100f91530
+// NON_MATCHING: the entry's reference is let go of through x0 (the original keeps the pointer in
+// the register it had).
+void Unk_f91530(void* a0) {
+    Unk_f88960_Self* self = *static_cast<Unk_f88960_Self**>(a0);
+    Unk_239a418_Ref<Unk_239a418_Handle> handle =
+        Unk_LockHandle<Unk_23ff530>(self->field_88).m_ptr->Unk_Handle();
+    u32 index = self->field_1e0->field_640;
+    Unk_239a418_Ref<Unk_239a418_Handle> item =
+        Unk_f68da0(Unk_LockHandle<Unk_23ff690>(handle).m_ptr, index);
+    {
+        Unk_239a418_Ref<Unk_23ff5e0> entry = Unk_LockHandle<Unk_23ff5e0>(item);
+        const Unk_23ff5e0* data = entry.m_ptr;
+        if (data != nullptr && data->field_68) {
+            Unk_f91530_Show(Unk_LockHandle<Unk_23ff530>(self->field_88).m_ptr, data);
+            Unk_f67de0_call(reinterpret_cast<const Unk_f67de0*>(
+                                Unk_LockHandle<Unk_23ff530>(self->field_88).m_ptr),
+                            index);
+        }
+    }
+    Unk_f89e70(self, 0);
+}
+
 struct Unk_f7c400_Self {
     u8 _0[0x98];
     void* field_98;

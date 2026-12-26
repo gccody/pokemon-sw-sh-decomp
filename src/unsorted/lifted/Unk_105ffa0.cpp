@@ -10,7 +10,8 @@ struct Unk_105ffa0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_105ffa0_Self, field_70, 0x70);
 bool Unk_6ae870_call(const Unk_6ae870*);
-void Unk_1060c30(void*);
+struct Unk_105f5b0_Self;
+void Unk_1060c30(Unk_105f5b0_Self*);
 void Unk_1060da0(void*);
 void Unk_1060e90(void*);
 void Unk_105f830(void*);
@@ -27,7 +28,7 @@ void Unk_105ffa0(void* a0) {
         return;
     }
     if (Unk_6ae870_call(static_cast<const Unk_6ae870*>(Unk_24ba170))) {
-        Unk_1060c30(p0);
+        Unk_1060c30(static_cast<Unk_105f5b0_Self*>(p0));
         Unk_1060da0(p0);
         Unk_1060e90(p0);
         return;

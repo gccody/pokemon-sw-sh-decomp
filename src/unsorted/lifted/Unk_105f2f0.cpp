@@ -218,7 +218,9 @@ Unk_105f2f0_Local168 Unk_10774d0();
 void Unk_784f40_call(void*, void*);
 void Unk_136b870_call(const Unk_136b870*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
-bool Unk_105f5b0(void*, void*, void*);
+struct Unk_105f5b0_Data;
+struct Unk_105f5b0_Target;
+bool Unk_105f5b0(void*, const Unk_105f5b0_Data&, const Unk_105f5b0_Target&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -306,7 +308,8 @@ bool Unk_105f2f0(void* a0, void* a1, void* a2, void* a3, u64 a4, void* a5) {
             Unk_105f2f0_Localef0 l2;
             l2.field_0 = p6;
             l2.field_8 = self->field_60;
-            bool r1 = Unk_105f5b0(p5, &l1, &l2);
+            bool r1 = Unk_105f5b0(p5, reinterpret_cast<const Unk_105f5b0_Data&>(l1),
+                                  reinterpret_cast<const Unk_105f5b0_Target&>(l2));
             Unk_Release(l2.field_0);
             if (r1) {
                 self->field_1f8 = a4;

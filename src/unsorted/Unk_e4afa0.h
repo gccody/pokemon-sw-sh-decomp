@@ -16,9 +16,9 @@ struct Unk_e4afa0_Value {
 };
 
 struct Unk_e4afa0_Item {
-    Unk_e4afa0_Item(Unk_10783c0_Optional<Unk_1075f10_Value> a,
-                    Unk_10783c0_Optional<Unk_106fa30_Return> b,
-                    Unk_10783c0_Optional<Unk_106dcb0_Return> d) {
+    Unk_e4afa0_Item(const Unk_10783c0_Optional<Unk_1075f10_Value>& a,
+                    const Unk_10783c0_Optional<Unk_106fa30_Return>& b,
+                    const Unk_10783c0_Optional<Unk_106dcb0_Return>& d) {
         Unk_10783c0_Take(&field_110, d);
         Unk_10783c0_Take(&field_b0, b);
         Unk_10783c0_Take(&field_0, a);
