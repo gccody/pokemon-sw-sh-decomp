@@ -47,22 +47,29 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 
 // 0x7100f0d460
-void Unk_f0d460(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, bool a6, bool a7) {
+void Unk_f0d460(void* a0,
+                void* a1,
+                void* a2,
+                const u64* a3,
+                const u64* a4,
+                const u64* a5,
+                bool a6,
+                bool a7) {
     Unk_f0d460_Self* self = static_cast<Unk_f0d460_Self*>(a0);
     Unk_f0d460_Arg1* p1_ = static_cast<Unk_f0d460_Arg1*>(a1);
     Unk_f0d460_Arg2* p2_ = static_cast<Unk_f0d460_Arg2*>(a2);
     void* p0 = self->field_60;
     bool v0 = a6;
     bool v1 = a7;
-    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a3),
+    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), const_cast<u64*>(a3),
                static_cast<Unk_239a418*>(self->field_78));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p0, self->field_78);
     void* p1 = self->field_68;
-    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a4),
+    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), const_cast<u64*>(a4),
                static_cast<Unk_239a418*>(self->field_78));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p1, self->field_78);
     void* p2 = self->field_70;
-    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), static_cast<u64*>(a5),
+    Unk_67d450(static_cast<Unk_239a418*>(self->field_80), const_cast<u64*>(a5),
                static_cast<Unk_239a418*>(self->field_78));
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_88), p2, self->field_78);
     void* p3 = self->field_60;

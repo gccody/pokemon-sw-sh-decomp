@@ -5,13 +5,34 @@
 // class is known.
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_12b1550.h"
+#include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_23fb4d0.h"
+#include "unsorted/Unk_add740_Callable.h"
+#include "unsorted/Unk_d0c0.h"
 
 // Placeholders: the signatures are what the calls pass.
 struct Unk_7847d0;
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 void Unk_14ab040(u64 parts, const u64& pane, bool visible);
 void Unk_f0fea0(void* self, u64 pane, void* text);
+
+bool Unk_1502120(const Unk_5cfaf0_Name& name);
+void Unk_e83540(Unk_23f4760* self, const u64& key, const Unk_23d4470_Callable& callable);
+
+struct Unk_14aaec0_Parts;
+void* Unk_14aad40(const Unk_14aaec0_Parts* parts, const u64& key);
+void Unk_e833a0(Unk_23f4760* self, const char* name);
+
+// A pane of the layout.
+struct Unk_f0f610_Pane {
+    void Unk_Show() {
+        if (!(field_58 & 1))
+            field_58 |= 1;
+    }
+
+    u8 _0[0x58];
+    u8 field_58;
+};
 
 // The party.
 class Unk_f0f610_Party : public Unk_239a418 {
@@ -30,21 +51,31 @@ struct Unk_f0f610_Icon {
 class Unk_f0f610_View : public Unk_239a418 {
 public:
     void Unk_f0f610();
+    Unk_f0f610_Pane* Unk_FindPane(const u64& key) {
+        return static_cast<Unk_f0f610_Pane*>(
+            Unk_14aad40(reinterpret_cast<const Unk_14aaec0_Parts*>(field_2b0.m_ptr), key));
+    }
     void Unk_SetText(u64 pane, u64 text) { Unk_f0fea0(this, reinterpret_cast<u64>(&pane), &text); }
 
-    u8 _60[0x250];
+    Unk_23f4760* Unk_Layout() { return reinterpret_cast<Unk_23f4760*>(field_100); }
+
+    u8 _60[0xa0];
+    u64 field_100[0x36];
     Unk_239a418_Ref<Unk_239a418> field_2b0;
     u8 _2b8[0x210];
     Unk_f0f610_Icon* field_4c8;
     u8 _4d0[0x100];
     Unk_f0f610_Party* field_5d0;
     Unk_239a418* field_5d8;
-    u8 _5e0[0xb8];
+    u8 _5e0[0x90];
+    bool field_670;
+    u8 _671[0x27];
     Unk_239a418_Ref<Unk_23fb4d0> field_698[6];
 };
 PKMN_OFFSET_ASSERT(Unk_f0f610_View, field_2b0, 0x2b0);
 PKMN_OFFSET_ASSERT(Unk_f0f610_View, field_4c8, 0x4c8);
 PKMN_OFFSET_ASSERT(Unk_f0f610_View, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_f0f610_View, field_670, 0x670);
 PKMN_OFFSET_ASSERT(Unk_f0f610_View, field_698, 0x698);
 
 inline u32 Unk_Count(const Unk_f0f610_Party* party) {
@@ -88,4 +119,49 @@ void Unk_f0f610_View::Unk_f0f610() {
     Unk_SetText(root.Pane("T_ParamName_03"), 0xb53592d09c76a1f8);
     Unk_SetText(root.Pane("T_ParamName_04"), 0xb53593d09c76a3ab);
     Unk_SetText(root.Pane("T_ParamName_05"), 0xb53590d09c769e92);
+}
+
+// What's run once the levels' window is in: it stays. The four functions are this file's own.
+#pragma GCC visibility push(hidden)
+struct Unk_f102a0_Shown {
+    Unk_f0f610_View* field_0;
+};
+
+// 0x7100f11390
+bool Unk_f11390(Unk_f102a0_Shown* self) {
+    Unk_e833a0(self->field_0->Unk_Layout(), "anime_add_in");
+    return true;
+}
+
+// 0x7100f113c0
+void Unk_f113c0_update() {}
+
+// 0x7100f113d0
+void Unk_f113d0_set(const Unk_f102a0_Shown* self, Unk_f102a0_Shown* value) {
+    *value = *self;
+}
+
+// 0x7100f113e0
+void Unk_f113e0_set(const Unk_f102a0_Shown* self, Unk_f102a0_Shown* value) {
+    *value = *self;
+}
+
+#pragma GCC visibility pop
+
+// Plays an animation; the callable is run at its end.
+inline void Unk_PlayThen(Unk_23f4760* layout, const u64& key, Unk_add740_Callable callable) {
+    Unk_e83540(layout, key, reinterpret_cast<const Unk_23d4470_Callable&>(callable));
+}
+
+// Shows the levels' window: plays its animation, and the sound.
+// 0x7100f102a0
+void Unk_f102a0(void* a0) {
+    Unk_f0f610_View* self = static_cast<Unk_f0f610_View*>(a0);
+    Unk_23f4760* layout = self->Unk_Layout();
+    self->Unk_FindPane(0xae2ef70c0f9e873e)->Unk_Show();
+    const Unk_add740_Callable shown = Unk_add740_Callable::Unk_Of(
+        self, Unk_f11390, Unk_f113c0_update, Unk_f113d0_set, Unk_f113e0_set);
+    Unk_PlayThen(layout, 0x87b70e51b082a953, shown);
+    self->field_670 = true;
+    Unk_1502120(Unk_5cfad0_Literal("Play_UI_common_lv_up_window").Unk_5cfad0());
 }

@@ -457,11 +457,6 @@ struct Unk_f11160_S0 {
     void* field_128;
 };
 PKMN_OFFSET_ASSERT(Unk_f11160_S0, field_128, 0x128);
-struct Unk_f11390_Self_0 {
-    u8 _0[0x100];
-    u8 field_100[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_f11390_Self_0, field_100, 0x100);
 struct Unk_f16750_Result;
 struct Unk_f16750_Self_0_68_60_38;
 struct Unk_f16750_Self_0_68_60 {
@@ -1020,13 +1015,6 @@ void Unk_f11160(void* a0) {
         v0 = v0 + 1;
     } while (v0 < static_cast<u64>(
                       Unk_7847d0_getField88(static_cast<const Unk_7847d0*>(self->field_5d0))));
-}
-
-// 0x7100f11390
-bool Unk_f11390(void* a0) {
-    Unk_f11390_Self_0** self = static_cast<Unk_f11390_Self_0**>(a0);
-    Unk_e833a0(reinterpret_cast<Unk_23f4760*>((*self)->field_100), "anime_add_in");
-    return true;
 }
 
 // 0x7100f16750
