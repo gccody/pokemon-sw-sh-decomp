@@ -35,7 +35,6 @@ void Unk_3d17f0(void* self);
 void Unk_3d4310(void* self);
 void Unk_3d5890(void* self);
 void Unk_3e1e50(void* self);
-void Unk_3f2f50(void* self);
 void Unk_3f4d70(void* self);
 void Unk_3f8a70(void* self);
 void Unk_3fa180(void* self);
@@ -295,12 +294,6 @@ void Unk_3de1b0(void* self) {
 // 0x71003e1fd0
 void Unk_3e1fd0(void* self) {
     Unk_3e1e50(self);
-    operator delete(self);
-}
-
-// 0x71003f3220
-void Unk_3f3220(void* self) {
-    Unk_3f2f50(self);
     operator delete(self);
 }
 
