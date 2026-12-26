@@ -1,15 +1,17 @@
 // Scope: common
 //
 // The object a scene step looks up by a reference it keeps. The steps that use
-// it (0x710098afc0, 0x71009ae520) have to be in this file: that's how clang knows
+// it (0x710098afc0, 0x710098bb20, 0x71009ae520) have to be in this file: that's how clang knows
 // that the lookup doesn't keep the address of its result.
+#include <arm_neon.h>
+
+#include "contents/common/cast.h"
+#include "contents/common/framework.h"
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_LockHandle.h"
-
-// The type of 0x7100b4a5e0's class.
-struct Unk_2399bf0 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
+#include "unsorted/Unk_1106320.h"
+#include "unsorted/Unk_59a180_Names.h"
+#include "unsorted/Unk_b99000_Call.h"
 
 inline const Unk_239a418_Type* Unk_b4a5e0() {
     static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
@@ -220,4 +222,695 @@ void Unk_9ae520(Unk_9ae520_Self* self) {
         }
         Unk_970170(self);
     }
+}
+
+// The type of the object 0x710098c1b0 looks up, and its base's.
+struct Unk_2399d08 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
+};
+class Unk_239ca40 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399d08::Unk_GetType());
+        return &type;
+    }
+};
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b33800(const Unk_b33500_Self*,
+                                               Unk_239a418_Ref<Unk_239a418>);
+
+// 0x710098c1b0
+Unk_239a418_Ref<Unk_239ca40> Unk_98c1b0(void* a0) {
+    Unk_98cf50_Self* self = static_cast<Unk_98cf50_Self*>(a0);
+    Unk_239a418_Ref<Unk_239a418> owner(self->field_3b0->field_528);
+    return Unk_LockHandle<Unk_239ca40>(
+        Unk_b33800(reinterpret_cast<const Unk_b33500_Self*>(owner.m_ptr), self->field_4a8).m_ptr);
+}
+
+class Unk_239bd80 : public Unk_239a418 {};
+class Unk_23f78b8 : public Unk_239a418 {};
+
+// How a picture is shown.
+struct Unk_98bb20_Shown : Unk_239a418 {
+    u8 _60[0x10];
+    f32 field_70;  // its scale
+    u8 field_74;
+    u8 _75[0xb];
+    f32 field_80;
+};
+PKMN_OFFSET_ASSERT(Unk_98bb20_Shown, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Shown, field_80, 0x80);
+
+class Unk_242ead8 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
+
+    u8 _60[0x270 - 0x60];
+    Unk_239a418_Ref2<Unk_98bb20_Shown> field_270;
+    u8 _278[0x390 - 0x278];
+    bool field_390;
+    u8 _391[0x1f];
+    bool field_3b0;
+};
+PKMN_OFFSET_ASSERT(Unk_242ead8, field_270, 0x270);
+PKMN_OFFSET_ASSERT(Unk_242ead8, field_390, 0x390);
+PKMN_OFFSET_ASSERT(Unk_242ead8, field_3b0, 0x3b0);
+
+struct Unk_ee72b0_Owner;
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_b33bf0(const Unk_b33500_Self*,
+                                               Unk_239a418_Ref<Unk_239a418>);
+void Unk_12f2b90(Unk_242ead8*, Unk_239a418_Ref<Unk_239bd80>, u32);
+void Unk_12f2c40(Unk_242ead8*, Unk_239a418_Ref<Unk_23f78b8>, u32);
+void* Unk_98c3e0(void*);
+void Unk_98c760(void*);
+void Unk_671d00(void*, u32);
+f32 Unk_671e80(void*, u32);
+u8 Unk_6721f0(void*);
+void Unk_618d40(u64, u32);
+void Unk_618e70(void*, f32);
+void Unk_ee74b0(const Unk_ee72b0_Owner*, const Unk_239a418_Ref<Unk_239a418>&);
+void Unk_957620(void* owner, void* kind, u64 node);
+bool Unk_1106220(void* node);
+struct Unk_11061d0;
+void Unk_11061d0_set(Unk_11061d0*);
+
+struct Unk_24ba5a8_Data {
+    u8 _0[0x88];
+    Unk_239a418_Ref<Unk_239a418> field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data, field_88, 0x88);
+extern Unk_24ba5a8_Data* Unk_24ba5a8;
+
+struct Unk_98b660_Motions {
+    u8 _0[0x3e8];
+    Unk_239a418_Ref<Unk_239a418> field_3e8;
+};
+PKMN_OFFSET_ASSERT(Unk_98b660_Motions, field_3e8, 0x3e8);
+
+struct Unk_98bb20_Scene {
+    u8 _0[0x3f8];
+    Unk_239a418_Ref<Unk_239bd80> field_3f8;
+    Unk_239a418_Ref<Unk_23f78b8> field_400;
+    u8 _408[0x528 - 0x408];
+    Unk_239a418_Ref<Unk_239a418> field_528;
+    u8 _530[0x1e18 - 0x530];
+    Unk_98b660_Motions* field_1e18;
+};
+PKMN_OFFSET_ASSERT(Unk_98bb20_Scene, field_1e18, 0x1e18);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Scene, field_3f8, 0x3f8);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Scene, field_528, 0x528);
+
+// A node made in place by the constructor at 0x71011061d0.
+struct Unk_98bb20_Node {
+    Unk_98bb20_Node() { Unk_11061d0_set(reinterpret_cast<Unk_11061d0*>(node)); }
+    Unk_1106320_Node& Get() { return *reinterpret_cast<Unk_1106320_Node*>(node); }
+    alignas(8) u8 node[sizeof(Unk_1106320_Node)];
+};
+
+// Which picture it is.
+struct Unk_98bb20_Kind {
+    s32 field_0;  // the species
+    u8 _4[0x10];
+    u32 field_14;
+
+    bool Unk_Plain() const { return field_14 == 0 || (field_14 == 2 && field_0 == 0x37a); }
+};
+
+struct Unk_98bb20_Self {
+    void Unk_Settle() {
+        if (!field_4b4)
+            Unk_618e70(Unk_98c1b0(this).m_ptr, -30.0f);
+    }
+    // How far the picture is shown.
+    void Unk_Show(f32 value) {
+        field_4c0 = value;
+        Unk_239a418_Ref<Unk_97dfd0_T> model = Unk_98cf50(this);
+        if (model.m_ptr != nullptr)
+            Unk_59a4f0_setField40c(reinterpret_cast<Unk_59a4f0*>(model.m_ptr), field_4c0);
+    }
+
+    u8 _0[0x3b0];
+    Unk_98bb20_Scene* field_3b0;
+    u8 _3b8[0x28];
+    float32x4_t field_3e0;
+    u8 _3f0[0x10];
+    float32x4_t field_400;  // the scale
+    u8 _410[0x4a8 - 0x410];
+    Unk_239a418_Ref<Unk_239a418> field_4a8;
+    u8 _4b0[0x4];
+    u8 field_4b4;
+    f32 field_4b8;
+    f32 field_4bc;
+    f32 field_4c0;
+    u8 _4c4[0x4];
+    Unk_98bb20_Kind field_4c8;
+    u8 _4e0[0x8];
+    Unk_239a418_Ref<Unk_242ead8> field_4e8;
+};
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_3e0, 0x3e0);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_400, 0x400);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_4a8, 0x4a8);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_4b4, 0x4b4);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_4c8, 0x4c8);
+PKMN_OFFSET_ASSERT(Unk_98bb20_Self, field_4e8, 0x4e8);
+
+inline float32x4_t Unk_98bb20_Up(f32 y) {
+    return vsetq_lane_f32(y, vdupq_n_f32(0.0f), 1);
+}
+
+inline Unk_239a418_Ref<Unk_239bd80> Unk_98bb20_EnvOf(Unk_239a418_Ref<Unk_239bd80> env) {
+    return static_cast<Unk_239a418_Ref<Unk_239bd80>&&>(env);
+}
+
+// Gives a scene the object.
+inline void Unk_98bb20_Add(Unk_239a418* scene, Unk_239a418_Ref<Unk_239ca40> model) {
+    Unk_ee74b0(reinterpret_cast<const Unk_ee72b0_Owner*>(scene),
+               reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(model));
+}
+
+// Gets a battle position's picture ready: how big it is, how it's lit, and what the tables have
+// for its scale.
+// 0x710098bb20
+void Unk_98bb20(void* a0) {
+    Unk_98bb20_Self* self = static_cast<Unk_98bb20_Self*>(a0);
+    if (void* size = Unk_98c3e0(self)) {
+        Unk_671d00(size, 0);
+        self->field_4b8 = Unk_671e80(size, 1);
+        const f32 width = Unk_671e80(size, 0);
+        const f32 scale = self->field_4b8 / width;
+        float32x4_t v = vdupq_n_f32(0.0f);
+        v = vsetq_lane_f32(scale, v, 0);
+        v = vsetq_lane_f32(scale, v, 1);
+        v = vsetq_lane_f32(scale, v, 2);
+        self->field_400 = v;
+        self->field_4b4 = Unk_6721f0(size);
+    }
+    Unk_618d40(reinterpret_cast<u64>(Unk_98c1b0(self).m_ptr), 0x40);
+    Unk_98bb20_Add(Unk_239a418_Ref<Unk_239a418>(Unk_24ba5a8->field_88).m_ptr, Unk_98c1b0(self));
+    const u64 kind = reinterpret_cast<u64>(self) + 0x4c8;  // field_4c8's address
+    if (__builtin_expect(self->field_4c8.Unk_Plain(), 1)) {
+        self->Unk_Show(1.0f);
+        self->Unk_Settle();
+    } else {
+        self->field_4e8 = Unk_LockHandle<Unk_242ead8>(
+            Unk_b33bf0(reinterpret_cast<const Unk_b33500_Self*>(
+                           Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528).m_ptr),
+                       self->field_4a8)
+                .m_ptr);
+        Unk_12f2b90(self->field_4e8.m_ptr, Unk_98bb20_EnvOf(self->field_3b0->field_3f8), 0x4f);
+        Unk_12f2c40(self->field_4e8.m_ptr, self->field_3b0->field_400, 0x4f);
+        self->field_4e8.m_ptr->field_390 = false;
+        self->field_4e8.m_ptr->field_3b0 = false;
+        self->Unk_Show(0.5f);
+        self->field_400 *=
+            Unk_239a418_Ref2<Unk_98bb20_Shown>(self->field_4e8.m_ptr->field_270).m_ptr->field_70;
+        self->field_4b4 =
+            Unk_239a418_Ref2<Unk_98bb20_Shown>(self->field_4e8.m_ptr->field_270).m_ptr->field_74;
+        self->field_3e0 = Unk_98bb20_Up(
+            Unk_239a418_Ref2<Unk_98bb20_Shown>(self->field_4e8.m_ptr->field_270).m_ptr->field_80);
+        self->Unk_Settle();
+    }
+    Unk_98c760(self);
+    Unk_98bb20_Node node;
+    Unk_957620(self->field_3b0, reinterpret_cast<void*>(kind), reinterpret_cast<u64>(&node));
+    if (Unk_1106220(&node)) {
+        if (node.Get().Unk_11063e0("adjustScale").Unk_11067c0(0.0f) != -1.0f)
+            self->field_4b8 = node.Get().Unk_11063e0("adjustScale").Unk_11067c0(0.0f);
+        if (node.Get().Unk_11063e0("camAdjustScale").Unk_11067c0(0.0f) != -1.0f)
+            self->field_4bc = node.Get().Unk_11063e0("camAdjustScale").Unk_11067c0(0.0f);
+    }
+}
+
+class Unk_23cf990 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
+        return &type;
+    }
+};
+struct Unk_619060_0;
+void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
+Unk_239a418_Ref<Unk_239a418> Unk_b33c60(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
+Unk_239a418_Ref<Unk_239a418> Unk_c51540(void* model, void* motion, u32);
+void Unk_6194a0(Unk_619060_0*, u32);
+void Unk_b46d30(void*, u32);
+void Unk_b46e30(Unk_23cf990*, Unk_23f78b8*);
+void Unk_b46b30(void*, u32);
+
+// What the callable does with each part: gives it the motion (0x710098df10). Its class is a
+// lambda's (src/unsorted/clone/Unk_98de90.cpp).
+class __attribute__((visibility("hidden"))) Unk_23c28e8 {
+public:
+    explicit Unk_23c28e8(Unk_239a418_Ref<Unk_239a418>* motion) : field_8(motion) {}
+    virtual ~Unk_23c28e8();
+    virtual Unk_23c28e8* vf2();
+    virtual void vf3(Unk_23c28e8* p);
+    virtual void vf4();
+    virtual void vf5();
+
+    Unk_239a418_Ref<Unk_239a418>* field_8;
+};
+
+// The scene's virtual functions used here.
+class Unk_98b660_Scene {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual void vf192();
+    virtual void vf193();
+    virtual void vf194();
+    virtual void vf195();
+    virtual void vf196();
+    virtual void vf197();
+    virtual void vf198();
+    virtual void vf199();
+    virtual void vf200();
+    virtual void vf201();
+    virtual void vf202();
+    virtual void vf203();
+    virtual void vf204();
+    virtual void vf205();
+    virtual void vf206();
+    virtual void vf207();
+    virtual void vf208();
+    virtual void vf209();
+    virtual void vf210();
+    virtual void vf211();
+    virtual void vf212();
+    virtual void vf213();
+    virtual void vf214();
+    virtual void vf215();
+    virtual void vf216();
+    virtual void vf217();
+    virtual void vf218();
+    virtual void vf219();
+    virtual void vf220();
+    virtual void vf221();
+    virtual void vf222();
+    virtual void vf223();
+    virtual void vf224();
+    virtual void vf225();
+    virtual void vf226();
+    virtual void vf227();
+    virtual void vf228();
+    virtual void vf229();
+    virtual void vf230();
+    virtual bool vf231(u32 position);
+};
+class Unk_98b660_Object {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual bool vf50();
+    virtual void vf51(bool shown);
+};
+
+struct Unk_98b660_Self {
+    u8 _0[0x3b0];
+    Unk_98bb20_Scene* field_3b0;
+    u32 field_3b8;
+    u8 _3bc[0x4a8 - 0x3bc];
+    Unk_239a418_Ref<Unk_239a418> field_4a8;  // the object's handle
+    u32 field_4b0;
+    u8 _4b4[0x4dc - 0x4b4];
+    u32 field_4dc;
+    u8 _4e0[0x18];
+    bool field_4f8;
+    bool field_4f9;
+};
+PKMN_OFFSET_ASSERT(Unk_98b660_Self, field_3b8, 0x3b8);
+PKMN_OFFSET_ASSERT(Unk_98b660_Self, field_4a8, 0x4a8);
+PKMN_OFFSET_ASSERT(Unk_98b660_Self, field_4dc, 0x4dc);
+PKMN_OFFSET_ASSERT(Unk_98b660_Self, field_4f8, 0x4f8);
+
+inline bool Unk_98b660_Alive(const Unk_239a418_Ref<Unk_239a418>& weak) {
+    return weak.m_ptr != nullptr && reinterpret_cast<Unk_239a418_Handle*>(weak.m_ptr)
+                                            ->field_54.load(std::memory_order_acquire) != 0;
+}
+inline const Unk_b33500_Self* Unk_98b660_System(const Unk_239a418_Ref<Unk_239a418>& system) {
+    return reinterpret_cast<const Unk_b33500_Self*>(system.m_ptr);
+}
+struct Unk_98b660_Part {
+    u8 _0[0x58];
+    Unk_239a418* field_58;
+};
+inline Unk_239a418_Ref<Unk_239a418> Unk_98b660_HandleOf(Unk_239bd80* object) {
+    Unk_239a418_Ref<Unk_239a418> handle(reinterpret_cast<Unk_98b660_Part*>(object)->field_58);
+    return std::move(handle);
+}
+
+inline Unk_239a418_Ref<Unk_239a418> Unk_98b660_Play(Unk_239a418_Ref<Unk_239ca40> model,
+                                                    Unk_239a418_Ref<Unk_239a418> motion,
+                                                    u32 value) {
+    return Unk_c51540(&model, &motion, value);
+}
+
+// 0x710098b660
+void Unk_98b660(void* a0, bool shown, bool moving) {
+    Unk_98b660_Self* self = static_cast<Unk_98b660_Self*>(a0);
+    if (!Unk_98b660_Alive(self->field_4a8))
+        return;
+    Unk_b33760(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+               self->field_4a8,
+               Unk_98b660_HandleOf(Unk_239a418_Ref<Unk_239bd80>(self->field_3b0->field_3f8).m_ptr));
+    Unk_239a418_Ref<Unk_239a418> motion = self->field_3b0->field_1e18->field_3e8;
+    if (self->field_4b0 == 2) {
+        Unk_98bb20(self);
+        if (self->field_4dc != 0) {
+            Unk_98b660_Play(Unk_98c1b0(self), motion, 2);
+            const u32 look =
+                reinterpret_cast<Unk_98b660_Scene*>(self->field_3b0)->vf231(self->field_3b8) ? 8
+                                                                                             : 9;
+            Unk_6194a0(reinterpret_cast<Unk_619060_0*>(Unk_98c1b0(self).m_ptr), look);
+            moving = false;
+        }
+    } else {
+        Unk_23cf990* object = Unk_DynamicCast<Unk_23cf990>(Unk_HandleObject(
+            Unk_b33c60(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+                       self->field_4a8)));
+        if (object != nullptr) {
+            Unk_b46d30(object, 0x40);
+            Unk_b46e30(object,
+                       Unk_239a418_Ref2<Unk_23f78b8>(self->field_3b0->field_400.m_ptr).m_ptr);
+            Unk_b46b30(object, 1);
+        }
+        Unk_b99000_ForEach(self->field_4a8, Unk_b99000_Holder<Unk_23c28e8>(&motion));
+    }
+    self->field_4f8 = true;
+    if (reinterpret_cast<Unk_98b660_Object*>(self)->vf50())
+        self->field_4f9 = moving;
+    reinterpret_cast<Unk_98b660_Object*>(self)->vf51(shown);
+}
+
+// 0x710097cdf0
+// Whether the shown model has one motion, by its name's hash.
+bool Unk_97cdf0(void* self) {
+    const Unk_239a418_Ref<Unk_97dfd0_T> model = Unk_97dfd0(self);
+    if (model.m_ptr == nullptr)
+        return false;
+    const Unk_23c1f90 file = Unk_59a180(model.m_ptr);
+    const Unk_59a180_Names* names = Unk_59a180_TableOf(file)->field_10();
+    return names != nullptr && Unk_59a180_Has(names->field_4(), 0x5a5a3e452eb74895);
+}
+
+inline u32 Unk_97dd80_Of(const Unk_59a180_NameList* list) {
+    for (auto i = list->begin(), last = list->end(); i != last; ++i) {
+        switch (Unk_112dd40_Hash((*i)->field_4()->c_str())) {
+            case 0x0651f9584568d63f:
+                return 1;
+            case 0x46140f6b4f704a5a:
+                return 2;
+        }
+    }
+    return 0;
+}
+
+struct Unk_97dd80_Self {
+    u8 _0[0x4e0];
+    u32 field_4e0;
+};
+PKMN_OFFSET_ASSERT(Unk_97dd80_Self, field_4e0, 0x4e0);
+
+// 0x710097dd80
+// Which kind of motions the shown model has.
+u32 Unk_97dd80(void* self) {
+    const Unk_23c1f90 file = Unk_59a180(Unk_97dfd0(self).m_ptr);
+    const Unk_59a180_Names* names = Unk_59a180_TableOf(file)->field_10();
+    if (names == nullptr)
+        return 1;
+    const u32 kind = Unk_97dd80_Of(names->field_4());
+    switch (static_cast<Unk_97dd80_Self*>(self)->field_4e0) {
+        case 0x32:
+        case 0x33:
+            return 3;
+    }
+    return kind;
+}
+
+inline u32 Unk_982a10_Of(const Unk_59a180_NameList* list) {
+    u32 kind = 0;
+    for (auto i = list->begin(), last = list->end(); i != last; ++i) {
+        switch (Unk_112dd40_Hash((*i)->field_4()->c_str())) {
+            case 0xae8a1c398a6cdded:
+                kind = 1;
+                break;
+            case 0xa573df39852876bc:
+                return 2;
+        }
+    }
+    return kind;
+}
+
+struct Unk_23c4ef0_Poke;
+
+// 0x7100982a10
+u32 Unk_982a10(Unk_23c4ef0_Poke* self) {
+    const Unk_23c1f90 file = Unk_59a180(Unk_97dfd0(self).m_ptr);
+    const Unk_59a180_Names* names = Unk_59a180_TableOf(file)->field_10();
+    if (names == nullptr)
+        return 0;
+    return Unk_982a10_Of(names->field_4());
 }

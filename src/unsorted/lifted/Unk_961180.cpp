@@ -890,7 +890,8 @@ void Unk_9877e0_set(const Unk_9877e0*, Unk_9877e0_arg1*) __attribute__((visibili
 void Unk_ede190_call(const Unk_ede190*, u64, u64);
 extern u32 Unk_2771620;
 void Unk_947d00(u64, void*);
-void Unk_987fa0(void*, void*, u32, bool);
+struct Unk_23c2378;
+void Unk_987fa0(Unk_23c2378*, void*, u32, bool);
 void Unk_ee74b0(const Unk_ee72b0_Owner*, const Unk_239a418_Ref<Unk_239a418>&);
 void Unk_974a00(void*, void*);
 namespace nn {
