@@ -7,6 +7,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_112dd40.h"
 #include "unsorted/Unk_24ba6f8_Queue.h"
 #include "unsorted/Unk_5e7640.h"
 
@@ -165,6 +166,63 @@ void Unk_7f47e0(void* a0,
                 u64 a6,
                 void* a7,
                 void* a8);
+
+namespace pkmn {
+u8 GetVersion();
+}
+
+struct Unk_d79aa0_Self {
+    u8 _0[0x110];
+    void* field_110;  // the table of the story's battles
+    u64 field_118;    // which one
+    u32 field_120;
+    u8 _124[0x13f - 0x124];
+    bool field_13f;
+    u8 _140[0x145 - 0x140];
+    bool field_145;
+};
+PKMN_OFFSET_ASSERT(Unk_d79aa0_Self, field_13f, 0x13f);
+PKMN_OFFSET_ASSERT(Unk_d79aa0_Self, field_145, 0x145);
+struct Unk_d79aa0_Entry {
+    u64 field_0[8];
+    u32 field_40;  // what kind of battle it is
+    u32 field_44;
+    u64 field_48[4];
+};
+PKMN_SIZE_ASSERT(Unk_d79aa0_Entry, 0x68);
+struct Unk_24ba4e0_Data {
+    u8 _0[0x1b8];
+    Unk_239a418_Ref<Unk_239a418> field_1b8;
+};
+extern Unk_24ba4e0_Data* Unk_24ba4e0;
+class Unk_23e36f8 : public Unk_239a418 {};
+extern template Unk_23e36f8* Unk_New::Create<Unk_23e36f8>(Unk_239a418_Allocator*);
+void* Unk_de96f0(void* table, void* name);
+u32 Unk_135a760(void* save, u64 name);
+void Unk_cdd6b0(void* self);
+void Unk_cddd90(void* self, void* entry);
+void Unk_7f59c0(void* a0, Unk_239a418_Handle& a1, u64 a2, void* a3, void* a4);
+void Unk_7f5a90(void* a0, Unk_239a418_Handle& a1, u64 a2, void* a3, void* a4);
+void Unk_7f5b60(void* a0, Unk_239a418_Handle& a1, void* a2, u32 a3, void* a4, void* a5);
+void Unk_7f5d30(void* a0,
+                Unk_239a418_Handle& a1,
+                void* a2,
+                Unk_23a7be8& a3,
+                Unk_23a7be8& a4,
+                u32 a5,
+                void* a6,
+                void* a7);
+void Unk_7f5f60(void* a0, Unk_239a418_Handle& a1, u64 a2, u32 a3, void* a4, void* a5);
+void Unk_7f6110(void* a0, Unk_239a418_Handle& a1, void* a2, void* a3, void* a4);
+void Unk_7f62c0(void* a0,
+                Unk_239a418_Handle& a1,
+                void* a2,
+                u32 a3,
+                u32 a4,
+                u32 a5,
+                void* a6,
+                void* a7);
+void Unk_7f64d0(void* a0, Unk_239a418_Handle& a1, Unk_23a7be8* a2, void* a3, void* a4);
 
 namespace {
 
@@ -445,4 +503,186 @@ void Unk_d78de0(Unk_d74aa0_Request* request, void* a1, bool flag) {
     if (flag)
         queue->field_a60 |= 0x2000000;
     queue->field_a60 |= 0x8000000;
+}
+
+namespace {
+
+// The save's work values, once there's a player.
+inline Unk_239a418_Ref<Unk_239a418> Work() {
+    Unk_239a418_Ref<Unk_24ba5a8_Field90> player = Unk_24ba5a8->field_90;
+    return Unk_24ba4e0->field_1b8;
+}
+
+inline const Unk_d79aa0_Entry& Entry(void* table, const Unk_112dd40& name) {
+    return *static_cast<Unk_d79aa0_Entry*>(Unk_de96f0(table, const_cast<Unk_112dd40*>(&name)));
+}
+
+inline u32 Friend() {
+    Unk_239a418_Ref<Unk_239a418> work = Work();
+    switch (Unk_135a760(work.m_ptr, 0xc0af8f3b3677602d)) {
+        case 2:
+            return 0x9b;
+        case 1:
+            return 0x9a;
+        default:
+            return 0x99;
+    }
+}
+
+inline u32 Rival() {
+    Unk_239a418_Ref<Unk_239a418> work = Work();
+    switch (Unk_135a760(work.m_ptr, 0xc0af8f3b3677602d)) {
+        case 0:
+            return 0xe4;
+        case 1:
+            return 0xe5;
+        case 2:
+            return 0xe6;
+        default:
+            return 0x99;
+    }
+}
+
+inline u32 VersionKind() {
+    switch (pkmn::GetVersion()) {
+        case 0x2c:
+            return 0xda;
+        case 0x2d:
+            return 0x120;
+        default:
+            return 0xda;
+    }
+}
+
+inline Unk_239a418_Ref<Unk_23e36f8> Maker(Unk_239a418_Allocator* allocator) {
+    return Unk_239a418_Ref<Unk_23e36f8>(Unk_New().Create<Unk_23e36f8>(allocator));
+}
+
+}  // namespace
+
+// 0x7100d79aa0: a battle of the story's, by what its entry in the table says
+// it is.
+void Unk_d79aa0(void* a0,
+                const Unk_239a4c0_Ref<Unk_23a7be8>& party,
+                void* stage,
+                const u64& music) {
+    Unk_d79aa0_Self* self = static_cast<Unk_d79aa0_Self*>(a0);
+    Unk_24ba5a8_Data* data = Unk_24ba5a8;
+    Unk_239a418_Allocator* allocator = Unk_24ba560->field_68;
+    const Unk_d79aa0_Entry* entry =
+        static_cast<Unk_d79aa0_Entry*>(Unk_de96f0(self->field_110, &self->field_118));
+    switch (entry->field_40) {
+        case 4: {
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f5a90(queue, *handle.Get(), reinterpret_cast<u64>(party.m_ptr), stage, allocator);
+            break;
+        }
+        case 5: {
+            const u32 kind = Friend();
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f5b60(queue, *handle.Get(), party.m_ptr, kind, stage, allocator);
+            break;
+        }
+        case 6: {
+            const u32 kind = Friend();
+            Unk_d79aa0_Entry entry0 = Entry(self->field_110, "JK_K");
+            Unk_239a418_Ref<Unk_23e36f8> maker0 = Maker(allocator);
+            Unk_cdd6b0(maker0.m_ptr);
+            Unk_cddd90(maker0.m_ptr, &entry0);
+            Unk_239a4c0_Ref<Unk_23a7be8> party0(
+                Unk_New().Create<Unk_23a7be8>(allocator, allocator));
+            Unk_cde050(maker0.m_ptr, allocator, Unk_239a4c0_Ref<Unk_23a7be8>(party0.m_ptr));
+            Unk_d79aa0_Entry entry1 = Entry(self->field_110, "JK_T");
+            Unk_239a418_Ref<Unk_23e36f8> maker1 = Maker(allocator);
+            Unk_cdd6b0(maker1.m_ptr);
+            Unk_cddd90(maker1.m_ptr, &entry1);
+            Unk_239a4c0_Ref<Unk_23a7be8> party1(
+                Unk_New().Create<Unk_23a7be8>(allocator, allocator));
+            Unk_cde050(maker1.m_ptr, allocator, Unk_239a4c0_Ref<Unk_23a7be8>(party1.m_ptr));
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f5d30(queue, *handle.Get(), party.m_ptr, *party0.m_ptr, *party1.m_ptr, kind, stage,
+                       allocator);
+            break;
+        }
+        case 7: {
+            {
+                void* queue = &Unk_24ba6f8->field_50;
+                Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+                Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+                Unk_7f59c0(queue, *handle.Get(), reinterpret_cast<u64>(party.m_ptr), stage,
+                           allocator);
+            }
+            self->field_13f = true;
+            break;
+        }
+        case 8: {
+            Unk_239a418_Ref<Unk_239a418> work = Work();
+            u32 kind = Unk_135a760(work.m_ptr, 0x125ec4ca02dd636a);
+            {
+                void* queue = &Unk_24ba6f8->field_50;
+                Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+                Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+                Unk_7f5f60(queue, *handle.Get(), reinterpret_cast<u64>(party.m_ptr), kind, stage,
+                           allocator);
+            }
+            self->field_145 = true;
+            break;
+        }
+        case 9: {
+            const u32 kind = Rival();
+            const u32 other = VersionKind();
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f62c0(queue, *handle.Get(), party.m_ptr, kind, 0xd9, other, stage, allocator);
+            break;
+        }
+        case 10: {
+            const u32 kind = Rival();
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f62c0(queue, *handle.Get(), party.m_ptr, kind, 0xd9, 0xdb, stage, allocator);
+            break;
+        }
+        case 11: {
+            const u32 kind = Rival();
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f62c0(queue, *handle.Get(), party.m_ptr, kind, 0xd9, 0xdc, stage, allocator);
+            break;
+        }
+        case 12: {
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f6110(queue, *handle.Get(), party.m_ptr, stage, allocator);
+            break;
+        }
+        case 13: {
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f64d0(queue, *handle.Get(), party.m_ptr, stage, allocator);
+            break;
+        }
+        default: {
+            void* queue = &Unk_24ba6f8->field_50;
+            Unk_239a418_Ref<Unk_24ba5a8_Field90> field_90 = data->field_90;
+            Unk_239a418_Ref<Unk_239a418_Handle> handle = field_90.Get()->m_handle;
+            Unk_7f47e0(queue, data, *handle.Get(), party.m_ptr, stage, 0, music, allocator,
+                       allocator);
+            break;
+        }
+    }
+    Unk_24ba6f8->field_50.field_acc = self->field_120;
+    if (entry->field_40 == 1)
+        Unk_24ba6f8->field_50.field_a60 |= 0x10000000;
 }

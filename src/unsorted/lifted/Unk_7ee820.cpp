@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 
+class Unk_239a418_Handle;
 struct Unk_763dc0;
 struct Unk_7ee6b0;
 struct Unk_7fc740;
@@ -1025,14 +1026,14 @@ Unk_7f4580_Self_3e8* Unk_7f4580(void* a0) {
 }
 
 // 0x71007f59c0
-void Unk_7f59c0(void* a0, u64 a1, u64 a2, void* a3, void* a4) {
+void Unk_7f59c0(void* a0, Unk_239a418_Handle& a1, u64 a2, void* a3, void* a4) {
     Unk_7f59c0_Self* self = static_cast<Unk_7f59c0_Self*>(a0);
     void* p0 = Unk_24ba5a8;
     memset(self, 0, 0xce0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x2f3) = 0xa;
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, p0, a3, a4);
-    Unk_7f4000(self, a1, a4);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a1), a4);
     Unk_7f5210(reinterpret_cast<u64>(self), 1, a2, a4);
     Unk_e87fe0(0xfc7cc7e3b9d636d7, self->field_310);
     self->field_a6c = 3;
@@ -1042,14 +1043,14 @@ void Unk_7f59c0(void* a0, u64 a1, u64 a2, void* a3, void* a4) {
 }
 
 // 0x71007f5a90
-void Unk_7f5a90(void* a0, u64 a1, u64 a2, void* a3, void* a4) {
+void Unk_7f5a90(void* a0, Unk_239a418_Handle& a1, u64 a2, void* a3, void* a4) {
     Unk_7f5a90_Self* self = static_cast<Unk_7f5a90_Self*>(a0);
     void* p0 = Unk_24ba5a8;
     memset(self, 0, 0xce0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x2f3) = 0xa;
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, p0, a3, a4);
-    Unk_7f4000(self, a1, a4);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a1), a4);
     Unk_7f5210(reinterpret_cast<u64>(self), 1, a2, a4);
     Unk_e87fe0(0x577523398c3198d9, self->field_310);
     u32 v0 = self->field_a60;

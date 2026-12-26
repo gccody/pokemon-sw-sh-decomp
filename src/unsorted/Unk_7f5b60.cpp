@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+class Unk_239a418_Handle;
 struct Unk_762930;
 struct Unk_762940;
 struct Unk_7f5b60_Self {
@@ -107,7 +108,7 @@ void Unk_76ca40(void*, void*, u32);
 extern void* Unk_24ba5a8;
 
 // 0x71007f5b60
-void Unk_7f5b60(void* a0, u64 a1, void* a2, u32 a3, void* a4, void* a5) {
+void Unk_7f5b60(void* a0, Unk_239a418_Handle& a1, void* a2, u32 a3, void* a4, void* a5) {
     Unk_7f5b60_Self* self = static_cast<Unk_7f5b60_Self*>(a0);
     Unk_7f5b60_Arg2* p2_ = static_cast<Unk_7f5b60_Arg2*>(a2);
     void* p0 = Unk_24ba5a8;
@@ -116,7 +117,7 @@ void Unk_7f5b60(void* a0, u64 a1, void* a2, u32 a3, void* a4, void* a5) {
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, p0, a4, a5);
     Unk_e87fe0(0x577520398c3193c0, self->field_310);
-    Unk_7f4000(self, a1, a5);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a1), a5);
     Unk_7f4210(self, 1, a3, a5);
     Unk_7f5210(reinterpret_cast<u64>(self), 4, reinterpret_cast<u64>(p2_), a5);
     self->field_0 = 0x200000000;
