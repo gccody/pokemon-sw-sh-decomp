@@ -437,7 +437,9 @@ struct Unk_5cacf0_Arg1_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5cacf0_Arg1_0, field_48, 0x48);
-void Unk_59c570(void*);
+struct Unk_59c570 {
+    ~Unk_59c570();
+};
 void Unk_5bf9a0(void*);
 void Unk_5bf810(void*);
 namespace nn {
@@ -502,7 +504,7 @@ void Unk_59c410(void* a0) {
     if (p1 != p0) {
         Unk_59c410_Self_0* p2 = p1;
         do {
-            Unk_59c570(reinterpret_cast<u8*>(p2) - 0xb0);
+            reinterpret_cast<Unk_59c570*>(reinterpret_cast<u8*>(p2) - 0xb0)->~Unk_59c570();
             new (reinterpret_cast<u8*>(p2) - 0x1f0) Unk_236d3d8;
             Unk_59c410_Self_0_m1e8* p3 =
                 *reinterpret_cast<Unk_59c410_Self_0_m1e8**>(reinterpret_cast<u8*>(p2) - 0x1e8);
