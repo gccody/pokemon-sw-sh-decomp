@@ -59,11 +59,6 @@ struct Unk_5eee60_Self {
     Unk_5eee60_Self_148* field_148;
 };
 PKMN_OFFSET_ASSERT(Unk_5eee60_Self, field_148, 0x148);
-namespace nn {
-namespace oe {
-u32 GetPerformanceMode();
-}
-}  // namespace nn
 void Unk_5f4fb0(void*, void*);
 
 // 0x71005eb4b0
@@ -102,15 +97,6 @@ u64 Unk_5eb6a0(u64 a0, u64 a1) {
     }
     u64 v0 = reinterpret_cast<Unk_5eb6a0_S0*>(a0 + (a1 << 5))->field_10;
     return v0;
-}
-
-// 0x71005ee080
-void Unk_5ee080(void* a0) {
-    void** self = static_cast<void**>(a0);
-    void* p0 = *self;
-    u32 v0 = nn::oe::GetPerformanceMode() == 1;
-    *reinterpret_cast<u32*>(static_cast<u8*>(p0) + 0x85a8) = v0;
-    *reinterpret_cast<u32*>(static_cast<u8*>(p0) + 0x85b8) = v0;
 }
 
 // 0x71005ee450

@@ -133,32 +133,6 @@ struct Unk_5e8b30_Self_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5e8b30_Self_58, field_48, 0x48);
-struct Unk_27740e0_Data_0 {
-    u64 _0[0x17];
-    u8 field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_27740e0_Data_0, field_b8, 0xb8);
-struct Unk_2773fe8_Data_0_8 {
-    virtual void vf0();
-};
-struct Unk_2773fe8_Data_0_10;
-struct Unk_2773fe8_Data_0 {
-    u64 _0[0x1];
-    Unk_2773fe8_Data_0_8* field_8;
-    Unk_2773fe8_Data_0_10* field_10;
-    u64 field_18;
-    u64 field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_2773fe8_Data_0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2773fe8_Data_0, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_2773fe8_Data_0, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_2773fe8_Data_0, field_20, 0x20);
-struct Unk_2773fe8_Data_0_10 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u64, u64, u64);
-};
 namespace nn {
 namespace fs {
 u64 WriteFile(nn::fs::FileHandle, s64, const void*, u64, const nn::fs::WriteOption&);
@@ -174,13 +148,7 @@ namespace fs {
 void CloseFile(nn::fs::FileHandle);
 }
 }  // namespace nn
-namespace nv {
-void FinalizeGraphics();
-}
-extern "C" void free(void*);
-extern Unk_27740e0_Data_0* Unk_27740e0 __attribute__((visibility("hidden")));
-extern Unk_2773fe8_Data_0* Unk_2773fe8;
-extern void* Unk_27740e8 __attribute__((visibility("hidden")));
+namespace nv {}
 inline Unk_239a418::~Unk_239a418() {
     Unk_5e8b30_Self_58* p0 = static_cast<Unk_239a720*>(this)->field_58;
     if (p0 == nullptr) {
@@ -240,22 +208,4 @@ Unk_239a720::~Unk_239a720() {
     }
     field_80 = nullptr;
     field_88 = 0;
-}
-
-// 0x71005e9700
-void Unk_5e9700(void*) {
-    nv::FinalizeGraphics();
-    Unk_27740e0_Data_0* p0 = Unk_27740e0;
-    if (p0 != nullptr) {
-        p0->field_b8 = 1;
-        Unk_2773fe8_Data_0* p1 = Unk_2773fe8;
-        p1->field_8->vf0();
-        p1->field_8 = nullptr;
-        p1->field_10->vf3(p1->field_18, p1->field_20, 8);
-        p1->field_18 = 0;
-        p1->field_20 = 0;
-        p1->field_10 = nullptr;
-    }
-    free(Unk_27740e8);
-    Unk_27740e8 = nullptr;
 }
