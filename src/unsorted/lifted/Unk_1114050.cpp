@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+struct Unk_1114050_Arg;
 struct Unk_5c83e0;
 struct Unk_5c83f0;
 namespace nn {
@@ -57,7 +58,7 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
 struct Unk_2418a20 : Unk_239a418 {
     virtual void vf6();
     void vf0();
-    Unk_2418a20(void*);
+    Unk_2418a20(Unk_1114050_Arg&);
     u64 field_60;
     bool field_68;
     u8 _69[0x23];
@@ -380,7 +381,7 @@ bool Unk_5c8300(void*, void*);
 void Unk_5c83f0_call(const Unk_5c83f0*, void*);
 
 // 0x7101114050
-Unk_2418a20::Unk_2418a20(void* a0) : Unk_239a418() {
+Unk_2418a20::Unk_2418a20(Unk_1114050_Arg& a0) : Unk_239a418() {
     field_60 = 0;
     field_68 = false;
     field_8c = 0;
@@ -441,8 +442,8 @@ Unk_2418a20::Unk_2418a20(void* a0) : Unk_239a418() {
     Unk_5cf8c0(reinterpret_cast<nn::os::LightEventType*>(field_174),
                static_cast<nn::os::EventClearMode>(1), false);
     field_180 = 0;
-    Unk_1114250(this, a0);
-    Unk_1114480(this, a0);
+    Unk_1114250(this, &a0);
+    Unk_1114480(this, &a0);
 }
 
 // 0x7101115800

@@ -26,6 +26,8 @@ u8 Unk_768fa0(void* self);
 struct Unk_11157b0;
 u32 Unk_11157b0_getField6c(const Unk_11157b0* self);
 bool Unk_11157c0(u32 kind, u8 type1, u8 type2);
+struct Unk_ead0f0_Random;
+f32 Unk_ead150(Unk_ead0f0_Random*, f32);
 struct Unk_1148c40;
 u32 Unk_1148c40_getField60(const Unk_1148c40* self);
 class Unk_2418a20 : public Unk_239a418 {};
@@ -79,10 +81,15 @@ struct Unk_110d070_Closure {
     const Unk_1108a80_Self* const& other;
 };
 
+// A motion, and a word that's always 0.
+struct Unk_110d070_Motion {
+    u32 kind;
+    u32 field_4;
+};
+
 struct Unk_110d070_Result {
     u64 name;
-    u32 kind;
-    u32 field_c;
+    Unk_110d070_Motion motion;
     s64 count;
     u32 field_18;
     bool field_1c;
@@ -96,7 +103,7 @@ struct Unk_110d070_Optional {
     Unk_110d070_Result value;
 };
 
-inline u64 Unk_110d070_Hash(const char* name) {
+constexpr u64 Unk_110d070_Hash(const char* name) {
     u64 hash = 0xcbf29ce484222645;
     for (; *name != '\0'; ++name)
         hash = (hash ^ static_cast<u8>(*name)) * 0x100000001b3;
@@ -186,7 +193,7 @@ Unk_110d070_Optional Unk_110d070_Pick(const Unk_110d070_Closure& closure,
     }
     u32 field_18 = Unk_2418a00[row->field_7c];
     return Unk_110d070_Optional(
-        Unk_110d070_Result{Unk_110d070_Hash(row->field_18), motion, 0, count, field_18, false});
+        Unk_110d070_Result{Unk_110d070_Hash(row->field_18), {motion, 0}, count, field_18, false});
 }
 
 }  // namespace
@@ -362,6 +369,76 @@ inline Unk_110da00 (&Unk_1113920())[7] {
         {{255, 255}, {0, 255}, {0, 255}, "msg_pokecamp_poke9talk_07", {{8, 3}}, 1, 2},
     };
     return table;
+}
+
+inline f32 Unk_110c010_Random() {
+    return Unk_ead150(reinterpret_cast<Unk_ead0f0_Random*>(Unk_24ba5a8->field_98), 1.0f);
+}
+
+// How likely the object is to do it, by the first or second value: the first row whose value it
+// has.
+struct Unk_1f2b6c0_Row {
+    u32 field_0;
+    f32 field_4[2];
+};
+const Unk_1f2b6c0_Row Unk_1f2b6c0[] = {
+    {255, {0.05f, 0.06f}}, {220, {0.04f, 0.05f}}, {180, {0.03f, 0.04f}}, {130, {0.02f, 0.03f}},
+    {80, {0.01f, 0.02f}},  {30, {0.0f, 0.0f}},    {1, {0.0f, 0.0f}},     {0, {0.0f, 0.0f}},
+};
+
+// 0x710110c3e0
+bool Unk_110c3e0(const void* a0, u32 kind) {
+    const Unk_1108a80_Self* self = static_cast<const Unk_1108a80_Self*>(a0);
+    u32 value = 0;
+    switch (kind) {
+        case 0:
+            value = Unk_767720_call(static_cast<const Unk_767720*>(self->field_58));
+            break;
+        case 1:
+            value = Unk_767870_call(static_cast<const Unk_767870*>(self->field_58));
+            break;
+    }
+    for (const Unk_1f2b6c0_Row& row : Unk_1f2b6c0) {
+        if (value >= row.field_0) {
+            const f32 chance = row.field_4[static_cast<s32>(kind)];
+            return Unk_110c010_Random() < chance;
+        }
+    }
+    return false;
+}
+
+// The names (their hashes) of what's said by the third value: two for each of its ranges.
+constexpr u64 Unk_1f2b680[4][2] = {
+    {Unk_110d070_Hash("msg_pokecamp_poke0talk_00"), Unk_110d070_Hash("msg_pokecamp_poke0talk_01")},
+    {Unk_110d070_Hash("msg_pokecamp_poke0talk_02"), Unk_110d070_Hash("msg_pokecamp_poke0talk_03")},
+    {Unk_110d070_Hash("msg_pokecamp_poke0talk_04"), Unk_110d070_Hash("msg_pokecamp_poke0talk_05")},
+    {Unk_110d070_Hash("msg_pokecamp_poke0talk_06"), Unk_110d070_Hash("msg_pokecamp_poke0talk_07")},
+};
+
+// The motion if the object has it, or 0x23.
+inline Unk_110d070_Motion Unk_110c010_Motion(const Unk_1108a80_Self* self, u32 motion) {
+    return self->Has(motion) ? Unk_110d070_Motion{motion, 0} : Unk_110d070_Motion{0x23, 0};
+}
+inline Unk_110d070_Result Unk_110c010_Say(const Unk_1108a80_Self* self,
+                                          u32 range,
+                                          u32 motion,
+                                          u32 field_18) {
+    const u64 name = Unk_1f2b680[range][Unk_110c010_Random() < 0.5f ? 0 : 1];
+    return Unk_110d070_Result{name, Unk_110c010_Motion(self, motion), 1, field_18, false};
+}
+
+// 0x710110c010
+Unk_110d070_Optional Unk_110c010(const void* a0) {
+    const Unk_1108a80_Self* self = static_cast<const Unk_1108a80_Self*>(a0);
+    if (Unk_763020_call(static_cast<const Unk_763020*>(self->field_58)) == 0)
+        return Unk_110d070_Optional(Unk_110c010_Say(self, 0, 0x2b, 3));
+    if (Unk_763020_call(static_cast<const Unk_763020*>(self->field_58)) < 50)
+        return Unk_110d070_Optional(Unk_110c010_Say(self, 1, 0x2a, 3));
+    if (Unk_763020_call(static_cast<const Unk_763020*>(self->field_58)) < 150)
+        return Unk_110d070_Optional(Unk_110c010_Say(self, 2, 0x22, 3));
+    if (Unk_763020_call(static_cast<const Unk_763020*>(self->field_58)) >= 250)
+        return Unk_110d070_Optional(Unk_110c010_Say(self, 3, 0x22, 1));
+    return Unk_110d070_Optional();
 }
 
 // 0x71011101f0

@@ -750,3 +750,127 @@ void Unk_f89880(void* a0) {
     self->field_80 = 0;
     self->vf17(0);
 }
+
+class Unk_f7d0f0_Self {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17(u32);
+
+    void* field_8;
+    u8 _10[0x50];
+    Unk_f749a0_Self_60* field_60;
+    Unk_f749a0_Self_68* field_68;
+    u8 _70[0x8];
+    u32 field_78;
+    u8 _7c[0x1c];
+    Unk_f749a0_Self_88* field_98;
+    Unk_f749a0_Self_90* field_a0;
+    u8 _a8[0x8];
+    u8 field_b0[0x90];
+    u8 field_140[0x90];
+    u8 field_1d0[0xb0];
+    Unk_f89880_View* field_280;
+    Unk_f89880_View* field_288;
+    Unk_23f6118* field_290;
+    Unk_2400078* field_298;
+};
+PKMN_OFFSET_ASSERT(Unk_f7d0f0_Self, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_f7d0f0_Self, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_f7d0f0_Self, field_140, 0x140);
+PKMN_OFFSET_ASSERT(Unk_f7d0f0_Self, field_1d0, 0x1d0);
+PKMN_OFFSET_ASSERT(Unk_f7d0f0_Self, field_298, 0x298);
+void Unk_f7e5f0(void*, void*);
+void Unk_f67d40(void*);
+struct Unk_23ff530;
+inline void Unk_Open(void* menu, Unk_239a418_Ref<Unk_f749a0_Self_90> page) {
+    Unk_f7e5f0(menu, &page);
+}
+// The object a weak reference's handle leads to, or null.
+template <typename T, typename H>
+inline Unk_239a418_Ref<T> Unk_LockHandle(H* handle) {
+    return handle != nullptr ? Unk_Lock<T>(reinterpret_cast<Unk_239a418_Handle*>(handle))
+                             : Unk_239a418_Ref<T>();
+}
+
+// 0x7100f7d0f0
+void Unk_f7d0f0(void* a0) {
+    Unk_f7d0f0_Self* self = static_cast<Unk_f7d0f0_Self*>(a0);
+    Unk_2400078* r0 =
+        Unk_New().Create<Unk_2400078>(static_cast<Unk_239a418_Allocator*>(self->field_8));
+    if (r0 != nullptr) {
+        reinterpret_cast<Unk_f749a0_Self_148_48*>(&r0->field_48)->vf2();
+    }
+    Unk_2400078* p0 = self->field_298;
+    if (p0 != nullptr) {
+        reinterpret_cast<Unk_f749a0_Self_148_48*>(&p0->field_48)->vf3();
+        self->field_298 = nullptr;
+    }
+    Unk_f749a0_Self_68* p1 = self->field_68;
+    self->field_298 = r0;
+    Unk_f749a0_S0* p3;
+    if (p1 != nullptr) {
+        Unk_f749a0_Self_68_60* p2 = p1->field_60;
+        if (p2 != nullptr) {
+            void* r1 = p2->vf0();
+            if (!Unk_IsKind(static_cast<Unk_239a418_Type*>(r1), Unk_23ff000::Unk_GetType())) {
+                p3 = nullptr;
+            } else {
+                p3 = reinterpret_cast<Unk_f749a0_S0*>(reinterpret_cast<u64>(p2) - 0x50);
+            }
+        } else {
+            p3 = nullptr;
+        }
+    } else {
+        p3 = nullptr;
+    }
+    Unk_Assign(self->field_98,
+               Unk_239a418_Ref<Unk_f749a0_Self_88>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_88>&>(p3->field_60)));
+    Unk_Assign(self->field_a0,
+               Unk_239a418_Ref<Unk_f749a0_Self_90>(
+                   reinterpret_cast<const Unk_239a418_Ref<Unk_f749a0_Self_90>&>(p3->field_68)));
+    Unk_f749a0_Self_60_60* p8 = self->field_60->field_60;
+    Unk_239a418_Type* r2 = p8->vf0();
+    Unk_239a418_Type* p9 = Unk_23f41d0::Unk_GetType();
+    Unk_239a418_Type* p10 = r2;
+    for (;;) {
+        if (p10 == p9) {
+            break;
+        }
+        Unk_239a418_Type* p11 = p10->field_0;
+        p10 = p11;
+    }
+    Unk_a7bb80_Views* p12 = p8->field_4f8;
+    Unk_f6c9f0(reinterpret_cast<Unk_23ff8e0**>(self->field_b0),
+               reinterpret_cast<Unk_f6c9f0_Views*>(p12));
+    Unk_f89880_View* cursor = Unk_FindView<Unk_2400128>(p12, 0x53ffffdf53d3dd19);
+    self->field_280 = Unk_FindView<Unk_2400560>(p12, 0xe5924411f3ea6de6);
+    self->field_288 = Unk_FindView<Unk_2400900>(p12, 0xd0d556050ed178d0);
+    Unk_23f6118* bar = p12->Unk_a7bb80<Unk_23f6118>(Unk_5cfaf0_Name("optionbar"));
+    self->field_290 = bar;
+    Unk_Open(self->field_140, Unk_239a418_Ref<Unk_f749a0_Self_90>(self->field_a0));
+    Unk_Open(self->field_1d0, Unk_239a418_Ref<Unk_f749a0_Self_90>(self->field_a0), cursor,
+             self->field_290);
+    self->vf11();
+    Unk_f67d40(Unk_LockHandle<Unk_23ff530>(self->field_98).m_ptr);
+    Unk_f657c0(Unk_LockHandle<Unk_23ff1c0>(self->field_a0).m_ptr, 2);
+    Unk_eb7730(reinterpret_cast<u64>(self->field_290));
+    self->field_78 = 0;
+    self->vf17(0);
+}

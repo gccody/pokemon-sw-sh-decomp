@@ -25,6 +25,9 @@ struct Unk_f37470_arg1;
 struct Unk_f37480;
 struct Unk_f37480_arg1;
 
+// The view's list, as Unk_14edac0 knows it.
+struct Unk_24454f0_List : Unk_f36040_List {};
+
 struct Unk_f36040_Self {
     u8 _0[0x8];
     Unk_239a418_Allocator* field_8;
@@ -36,7 +39,7 @@ struct Unk_f36040_Self {
     u8 _2b8[0x5d8 - 0x2b8];
     u64 field_5d8;
     u64 field_5e0;
-    Unk_f36040_List* field_5e8;
+    Unk_24454f0_List* field_5e8;
     Unk_239a418_Ref<Unk_7a4ba0_List> field_5f0;
     u8 _5f8[0x600 - 0x5f8];
     Unk_1106320_Node field_600;
@@ -60,7 +63,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data, field_1e8, 0x1e8);
 extern Unk_24ba4e0_Data* Unk_24ba4e0;
 
 u32 Unk_136b770_getField12c(const Unk_136b770*);
-void Unk_14edac0(void*);
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_14eead0(void*, u32, u32);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
@@ -84,8 +87,8 @@ UNK_LOCAL void Unk_f37480_set(const Unk_f37480*, Unk_f37480_arg1*);
 void Unk_f36040(void* a0) {
     Unk_f36040_Self* self = static_cast<Unk_f36040_Self*>(a0);
     void* view = self->field_100;
-    Unk_f36040_List* list =
-        reinterpret_cast<Unk_f36040_List*>(Unk_e84250_Find(view, 0x970ffa262cc5f8b1));
+    Unk_24454f0_List* list =
+        reinterpret_cast<Unk_24454f0_List*>(Unk_e84250_Find(view, 0x970ffa262cc5f8b1));
     self->field_5e8 = list;
     const Unk_add740_Callable::Dispose movedOld = list->field_0.field_0.field_1c0.field_0.field_8;
     Unk_add740_Callable moved;

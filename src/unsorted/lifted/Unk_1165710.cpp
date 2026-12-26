@@ -81,7 +81,13 @@ u64 GetCurrentThread();
 }  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
-Unk_1165710_Self_78* Unk_11685c0(void*, void*, void*);
+class Unk_239a418;
+class Unk_239a418_Allocator;
+class Unk_241bdb0;
+struct Unk_New {
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator*, Args&&...);
+};
 class Unk_1168430_Group;
 class Unk_1139f10_Self;
 struct Unk_241c218_Pair {
@@ -131,7 +137,9 @@ void Unk_1165710(void* a0, u64 a1, u64 a2, void* a3, void* a4) {
     Unk_1165710_S0 l1;
     Unk_1165710_Self* l0;
     l0 = self;
-    Unk_1165710_Self_78* r1 = Unk_11685c0(&l1, p3, &l0);
+    Unk_1165710_Self_78* r1 =
+        reinterpret_cast<Unk_1165710_Self_78*>(reinterpret_cast<Unk_New*>(&l1)->Create<Unk_241bdb0>(
+            reinterpret_cast<Unk_239a418_Allocator*>(p3), reinterpret_cast<Unk_239a418*&>(l0)));
     if (r1 != nullptr) {
         reinterpret_cast<Unk_1165710_Self_78_48*>(&r1->field_48)->vf2();
     }

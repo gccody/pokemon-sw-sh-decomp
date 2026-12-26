@@ -263,9 +263,6 @@ Unk_1079290_Callable* Unk_240cd38::vf11() {
     return target != nullptr ? target : &field_40;
 }
 
-// NON_MATCHING: block placement. The original gives case 2's last
-// `return 0` an epilogue of its own (and case 4's call); this build shares
-// the epilogue of case 5's return. The instructions are otherwise the same.
 // 0x7101079620
 u32 Unk_240cd38::vf3() {
     Unk_1079290_Callable* target = vf11();
@@ -306,14 +303,14 @@ u32 Unk_240cd38::vf3() {
             if (Unk_6ae7f0_call(static_cast<const Unk_6ae7f0*>(system)))
                 field_14 = 3;
             break;
-        case 3:
-            target->vf1(Unk_1079290_Result(0));
-            return 1;
         case 4:
             target->vf2();
             return 1;
         case 5:
             target->vf1(Unk_1079290_Result(1));
+            return 1;
+        case 3:
+            target->vf1(Unk_1079290_Result(0));
             return 1;
     }
     return 0;

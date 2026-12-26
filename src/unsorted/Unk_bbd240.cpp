@@ -1,39 +1,12 @@
 // Scope: common
-#include <initializer_list>
+#include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_bbd240.h"
 
 class Unk_1311c60;
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 void Unk_1311c60_call(Unk_1311c60* self, void* pane, void* object);
-
-// What the two functions fill in: a pane with its state, and the panes in it.
-struct Unk_bbd240_State {
-    void* field_0;
-    void* field_8;
-    bool field_10;
-    bool field_11;
-    bool field_12;
-};
-PKMN_OFFSET_ASSERT(Unk_bbd240_State, field_12, 0x12);
-struct Unk_bbd240_Panes {
-    // The members' values are written first, then the pointers cleared.
-    Unk_bbd240_Panes() {
-        for (void*& pane : field_0)
-            pane = nullptr;
-    }
-    void Unk_Set(std::initializer_list<void*> list) {
-        u32 count = 0;
-        for (void* pane : list)
-            field_0[count++] = pane;
-    }
-    void* field_0[7];
-    bool field_38 = true;
-    u16 field_3a = 0xffff;
-    u16 field_3c = 0;
-};
-PKMN_OFFSET_ASSERT(Unk_bbd240_Panes, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_bbd240_Panes, field_3a, 0x3a);
 
 struct Unk_bbd240_Self {
     void Unk_SetText(void* pane, u64* key) {

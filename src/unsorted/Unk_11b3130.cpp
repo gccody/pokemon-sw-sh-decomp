@@ -1,10 +1,11 @@
 // Scope: common
 // Unk_241f068 (vtable 0x710241f078), a class on Unk_27d8f98 that turns a
 // camera by the controller's motion sensor (its functions, 0x71011b1e90 to
-// 0x71011b2fc0, read nn::hid's SixAxisSensorState): its destructor. Its vf_type is
+// 0x71011b2fc0, read nn::hid's SixAxisSensorState): its constructor and destructor. Its vf_type is
 // src/unsorted/types/Unk_11b3380.cpp's. Placeholder names: rename once the class is known.
 #include <types.h>
 
+#include "gflib3/Unk_1f07ae0.h"
 #include "unsorted/Unk_1163f80_Bases.h"
 #include "unsorted/Unk_11af770.h"
 
@@ -78,6 +79,24 @@ PKMN_OFFSET_ASSERT(Unk_241f068, field_e0, 0xe0);
 PKMN_OFFSET_ASSERT(Unk_241f068, field_e8, 0xe8);
 PKMN_OFFSET_ASSERT(Unk_241f068, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_241f068, field_150, 0x150);
+
+// 0x71011b1dd0
+Unk_241f068::Unk_241f068()
+    : Unk_27d8f98(5),
+      field_90(),
+      field_b0(Unk_ConstantAs<Unk_241c218_Vec>(Unk_1f07bd0)),
+      field_c0(Unk_ConstantAs<Unk_241c218_Vec>(Unk_1f07bd0)),
+      field_d0(Unk_ConstantAs<Unk_241c218_Vec>(Unk_1f07bd0)),
+      field_e0(0),
+      field_e1(0),
+      field_e4(0),
+      field_e8(0),
+      field_ec(0),
+      field_f0(Unk_2771620_AlignedAllocator<Unk_11afaf0, 16>(field_8)),
+      field_154(0) {
+    field_f0.resize(90);
+    field_150 = 0;
+}
 
 // 0x71011b3130
 // 0x71011b3370

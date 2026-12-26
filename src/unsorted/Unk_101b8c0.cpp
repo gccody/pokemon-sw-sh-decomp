@@ -87,7 +87,7 @@ inline u16 Unk_24084e8_Crc(const void* data, u64 size) {
     return crc;
 }
 
-inline bool Unk_101b8c0_IsKind(const Unk_24084e8* file, u32 kind) {
+inline bool Unk_101b8c0_IsKind(const Unk_24084e8* file, const u32& kind) {
     if (file == nullptr)
         return false;
     const Unk_24084e8_Header* header = file->field_60.get();
@@ -134,7 +134,6 @@ inline void Unk_101b9e0_Put(Unk_101b8c0_Self* self,
     Unk_101b9e0_Swap(self->field_0[index], file);
 }
 
-// NON_MATCHING: the function's end stands after the test of the size, not last.
 // 0x710101b9e0
 // Makes a file of `data` and puts it where the one of its kind is, or in the first
 // slot that's free.
@@ -162,7 +161,7 @@ Unk_101b9e0_Result Unk_101b9e0(void* a0, void* allocator, void* data, u64 size) 
         Unk_101b9e0_Put(self, index, file);
         return Unk_101b9e0_Result(kind);
     }
-    for (u64 i = 0; i < 4; ++i) {
+    for (u32 i = 0; i < 4; ++i) {
         if (self->field_0[i].m_ptr == nullptr) {
             Unk_101b9e0_Put(self, i, file);
             return Unk_101b9e0_Result(kind);
