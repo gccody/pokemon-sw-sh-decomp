@@ -18,6 +18,10 @@ public:
             m_engaged = true;
         }
     }
+    explicit Unk_10786c0_Optional(T&& value) : m_engaged(false) {
+        ::new (&m_value) T(static_cast<T&&>(value));
+        m_engaged = true;
+    }
     ~Unk_10786c0_Optional() { Reset(); }
 
     void Reset() {

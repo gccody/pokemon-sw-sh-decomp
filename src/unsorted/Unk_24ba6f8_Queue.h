@@ -6,6 +6,7 @@
 
 #include "gflib3/Unk_239a4c0.h"
 #include "unsorted/Unk_d0c0.h"
+#include "unsorted/Unk_d77d50_Stage.h"
 
 class Unk_2432540;
 class Unk_2432458;
@@ -38,30 +39,90 @@ inline Unk_239a4c0_Ref<Unk_23a7be8>::Unk_239a4c0_Ref(const Unk_239a4c0_Ref& othe
         static_cast<Unk_239a4f8*>(other.m_ptr)->vf3();
 }
 
+struct Unk_24ba6f8_Pair {
+    Unk_24ba6f8_Pair() : field_0(0), field_4(0) {}
+    Unk_24ba6f8_Pair& operator=(const Unk_24ba6f8_Pair& other) {
+        field_0 = other.field_0;
+        field_4 = other.field_4;
+        return *this;
+    }
+    u16 field_0;
+    u32 field_4;
+};
+struct Unk_24ba6f8_Times {
+    Unk_24ba6f8_Times() : field_0(0), field_4(0), field_5(0), field_6(0), field_7(0), field_8(0) {}
+    u32 field_0;
+    u8 field_4;
+    u8 field_5;
+    u8 field_6;
+    u8 field_7;
+    u8 field_8;
+    u8 field_9;
+    u8 field_a;
+    u32 field_c;
+    u32 field_10;
+    u32 field_14;
+    u32 field_18;
+};
+PKMN_SIZE_ASSERT(Unk_24ba6f8_Times, 0x1c);
+// A battle's rules.
+struct Unk_24ba6f8_Rules {
+    u8 field_0 = 0;
+    u8 field_1 = 0;
+    Unk_24ba6f8_Pair field_4[48];
+    Unk_24ba6f8_Times field_184;
+    bool field_1a0;
+    bool field_1a1 = false;
+};
+PKMN_SIZE_ASSERT(Unk_24ba6f8_Rules, 0x1a4);
+
+// 0x120 bytes of a side's, copied by a copy constructor.
+struct Unk_24ba6f8_Side {
+    Unk_24ba6f8_Side() {}
+    Unk_24ba6f8_Side(const Unk_24ba6f8_Side& other) : field_0(other.field_0) {}
+    struct Data {
+        alignas(16) u8 _0[0x120];
+    } field_0;
+};
+
+// The music (0x7100e87fe0 sets it).
+struct Unk_24ba6f8_Music {
+    Unk_8a9570_Name field_0;
+    Unk_5cfaf0_Name field_20 = "";
+    Unk_8a9570_Name field_40;
+    u32 field_60 = static_cast<u32>(-1);
+};
+
 struct Unk_24ba6f8_Queue {
+    Unk_24ba6f8_Queue();
+    Unk_24ba6f8_Queue(Unk_24ba6f8_Queue&&) = default;
+    ~Unk_24ba6f8_Queue();
+
     struct Unk_3a8 {
+        Unk_3a8() {
+            field_c = 0xffff;
+            field_8 = -1;
+        }
         Unk_239a418_Ref<Unk_239a418> field_0;
-        s32 field_8 = -1;
-        u16 field_c = 0xffff;
+        s32 field_8;
+        u16 field_c;
     };
 
     u32 field_0;
     u32 field_4;
-    u8 field_8[0x1a4];  // the rules
-    u8 _1ac[0x4];
-    u8 field_1b0[0x160];  // the stage
-    u8 field_310[0x20];   // the music (0x7100e87fe0)
-    Unk_5cfaf0_Name field_330;
-    u8 _350[0x3a4 - 0x350];
+    Unk_24ba6f8_Rules field_8;
+    Unk_d77d50_Stage field_1b0;
+    Unk_24ba6f8_Music field_310;
+    u32 field_378[11] = {};
     u8 field_3a4;
     u8 field_3a5;
     u8 field_3a6;
     u8 field_3a7;
     Unk_3a8 field_3a8[5];
-    u8 _3f8;
+    u8 field_3f8;
     u8 field_3f9;
     Unk_239a4c0_Ref<Unk_23a7be8> field_400[5];
-    u8 _428[0x9d0 - 0x428];
+    Unk_24ba6f8_Side field_430[5];
     Unk_239a418_Ref<Unk_2432540> field_9d0[5];
     u16 field_9f8[5];
     Unk_239a418_Ref<Unk_239a418> field_a08[5];
@@ -103,7 +164,7 @@ struct Unk_24ba6f8_Queue {
     u8 _cd0[0x8];
     u64 field_cd8;
 };
-PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_330, 0x330);
+PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_310, 0x310);
 PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_3a8, 0x3a8);
 PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_3f9, 0x3f9);
 PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_400, 0x400);
