@@ -200,7 +200,7 @@ struct Unk_a611a0_S7 {
 };
 void Unk_140b690(u64, void*, u32);
 void Unk_140bd40(void*, void*, u32);
-void Unk_98b660(void*, u32, u32);
+void Unk_98b660(void*, bool, bool);
 void Unk_a6c210_call(const Unk_a6c210*) __attribute__((visibility("hidden")));
 void Unk_a6c220_call(Unk_a6c220*) __attribute__((visibility("hidden")));
 void Unk_a6c260_call(const Unk_a6c260*, Unk_a6c260_arg1*) __attribute__((visibility("hidden")));
@@ -236,7 +236,7 @@ void Unk_a611a0(void* a0, Unk_23c4ef0_Owner* a1, const u64* a2) {
     void** p3 = &p2[v0];
     void** p4 = p2;
     while (p4 != p3) {
-        Unk_98b660(*p4, 0, 0);
+        Unk_98b660(*p4, false, false);
         if (l0 >= 1) {
             Unk_23d4470_Callable l8(
                 &Unk_a6c210_call, &Unk_a6c220_call, &Unk_a6c260_call, &Unk_a6c280_set,

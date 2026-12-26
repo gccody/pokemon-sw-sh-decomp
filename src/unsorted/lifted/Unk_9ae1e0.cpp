@@ -249,7 +249,8 @@ struct Unk_9ae1e0_Local48_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_9ae1e0_Local48_8, field_48, 0x48);
 Unk_23f4660_Name Unk_957ef0(u64, u32);
-void Unk_987fa0(void*, void*, u32, bool);
+struct Unk_23c2378;
+void Unk_987fa0(Unk_23c2378*, void*, u32, bool);
 extern void* Unk_24ba738;
 
 // 0x71009ae1e0
@@ -266,7 +267,7 @@ u64 Unk_9ae1e0(void* a0) {
         void* p4 = p0->field_600;
         Unk_Load<true>(p0->field_600, Unk_239a528_Load<Unk_96a5a0_File>, Unk_24ba738, 0, &l1, 0, v0,
                        reinterpret_cast<u64>(&l0));
-        Unk_987fa0(p0->field_710, p4, 2, false);
+        Unk_987fa0(reinterpret_cast<Unk_23c2378*>(p0->field_710), p4, 2, false);
         p0->field_710->vf51(0);
         Unk_Drop(reinterpret_cast<Unk_AnyHolder*>(p0->field_4f0));
     }

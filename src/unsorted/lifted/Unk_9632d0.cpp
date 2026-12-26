@@ -353,7 +353,8 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba6d8_Data_0* Unk_24ba6d8;
 extern u32 Unk_2771620;
 u64 Unk_c67c60(void*, void*, u64);
-void Unk_987fa0(void*, void*, u32, bool);
+struct Unk_23c2378;
+void Unk_987fa0(Unk_23c2378*, void*, u32, bool);
 
 // 0x71009632d0
 void Unk_9632d0(void* a0) {
@@ -424,10 +425,10 @@ u64 Unk_965ae0(void* a0, void* a1, u64 a2) {
 void Unk_96a4d0(void* a0) {
     Unk_96a4d0_Self_0** self = static_cast<Unk_96a4d0_Self_0**>(a0);
     Unk_96a4d0_Self_0* p0 = *self;
-    Unk_987fa0(p0->field_800, p0->field_6f0, 3, false);
+    Unk_987fa0(reinterpret_cast<Unk_23c2378*>(p0->field_800), p0->field_6f0, 3, false);
     p0->field_800->vf51(0);
     p0->field_800->field_3f0 = float32x4_t{2e+01f, 2e+01f, 1.0f, 0.0f};
-    Unk_987fa0(p0->field_808, p0->field_6f0, 3, true);
+    Unk_987fa0(reinterpret_cast<Unk_23c2378*>(p0->field_808), p0->field_6f0, 3, true);
     p0->field_808->vf51(0);
     p0->field_808->field_3f0 = float32x4_t{2e+01f, 2e+01f, 1.0f, 0.0f};
 }
