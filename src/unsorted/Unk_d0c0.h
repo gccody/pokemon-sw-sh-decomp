@@ -15,6 +15,8 @@
 // interface (Unk_239a4f8::vf3 and vf4).
 #include <cstddef>
 
+#include <utility>
+
 #include <types.h>
 
 #include "gflib3/Unk_239a4c0.h"
@@ -37,6 +39,28 @@ public:
     u64 field_68;
 };
 static_assert(sizeof(Unk_2399470) == 0x70, "Unk_2399470");
+
+// A reference to a name's string object, when it's assigned: the other's is held first, then
+// swapped in, and the old one goes with the temporary (0x71015052d0).
+struct Unk_5cfaf0_String {
+    explicit Unk_5cfaf0_String(Unk_2399470* string) : m_ptr(string) {
+        if (m_ptr)
+            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+    }
+    ~Unk_5cfaf0_String() {
+        if (m_ptr) {
+            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
+            m_ptr = nullptr;
+        }
+    }
+    Unk_5cfaf0_String& operator=(const Unk_5cfaf0_String& other) {
+        Unk_5cfaf0_String held(other.m_ptr);
+        std::swap(m_ptr, held.m_ptr);
+        return *this;
+    }
+
+    Unk_2399470* m_ptr;
+};
 
 // A hashed name, 0x20 bytes: its 64-bit FNV-1a hash (from 0xcbf29ce484222645,
 // Game Freak's basis), its characters and their count, and the string object
@@ -91,13 +115,8 @@ public:
         field_0 = other.field_0;
         field_8 = other.field_8;
         field_10 = other.field_10;
-        Unk_2399470* string = other.field_18;
-        if (string)
-            static_cast<Unk_239a4f8*>(string)->vf3();
-        Unk_2399470* old = field_18;
-        field_18 = string;
-        if (old)
-            static_cast<Unk_239a4f8*>(old)->vf4();
+        reinterpret_cast<Unk_5cfaf0_String&>(field_18) =
+            reinterpret_cast<const Unk_5cfaf0_String&>(other.field_18);
         return *this;
     }
 

@@ -13,6 +13,11 @@
 #include "unsorted/Unk_59a180_Names.h"
 #include "unsorted/Unk_b99000_Call.h"
 
+// The type of 0x7100b4a5e0's class.
+struct Unk_2399bf0 {
+    static const Unk_239a418_Type* Unk_GetType();
+};
+
 inline const Unk_239a418_Type* Unk_b4a5e0() {
     static Unk_239a418_Type type(Unk_2399bf0::Unk_GetType());
     return &type;
