@@ -6,16 +6,21 @@
 // A filter: 0xb0 bytes with its memory at the end.
 struct Unk_2384190_Filter {
     u8 _0[0xa0];
-    void* field_a0;
+    f32* field_a0;
     u32 field_a8;  // bytes
 };
 PKMN_SIZE_ASSERT(Unk_2384190_Filter, 0xb0);
 
 struct Unk_2384190_State {
-    u8 _0[0xc];
-    bool field_c;
-    u8 _d[3];
+    void* field_0;
+    u16 field_8;  // samples
+    bool field_a;
+    bool field_b;
+    bool field_c;  // its memory is empty
+    bool field_d;
+    bool field_e;
 };
+PKMN_OFFSET_ASSERT(Unk_2384190_State, field_e, 0xe);
 PKMN_SIZE_ASSERT(Unk_2384190_State, 0x10);
 
 // The two filters (the function at 0x71003cd300 that the table of functions
@@ -30,6 +35,12 @@ struct Unk_2384190 {
     Unk_2384190_State field_180;
 };
 PKMN_SIZE_ASSERT(Unk_2384190, 0x190);
+
+// The same with how many channels there are.
+struct Unk_3cd330_T : Unk_2384190 {
+    u32 field_190;
+};
+PKMN_OFFSET_ASSERT(Unk_3cd330_T, field_190, 0x190);
 
 // What 0x71003cd530 is given.
 struct Unk_3cd530_Arg {
