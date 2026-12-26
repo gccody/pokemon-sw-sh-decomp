@@ -314,32 +314,32 @@ void Unk_23c4ef0_Owner::Unk_9626a0(const u64* a0) {
 }
 
 // 0x7100965d30
-void Unk_965d30(void* a0) {
-    if (static_cast<Unk_23c4ef0_Owner*>(a0)->field_b98 == 0) {
+void Unk_965d30(Unk_23c4ef0_Owner* a0) {
+    if (a0->field_b98 == 0) {
         return;
     }
-    Unk_965d30_Self_ba0* p0 = static_cast<Unk_23c4ef0_Owner*>(a0)->field_ba0;
+    Unk_965d30_Self_ba0* p0 = a0->field_ba0;
     if (p0 != nullptr) {
         p0->vf51(0);
     }
-    Unk_965d30_Self_ba8* p1 = static_cast<Unk_23c4ef0_Owner*>(a0)->field_ba8;
+    Unk_965d30_Self_ba8* p1 = a0->field_ba8;
     if (p1 != nullptr) {
         p1->vf51(0);
     }
-    Unk_965d30_Self_bb0* p2 = static_cast<Unk_23c4ef0_Owner*>(a0)->field_bb0;
+    Unk_965d30_Self_bb0* p2 = a0->field_bb0;
     if (p2 != nullptr) {
         p2->vf51(0);
     }
-    Unk_965d30_Self_bb8* p3 = static_cast<Unk_23c4ef0_Owner*>(a0)->field_bb8;
+    Unk_965d30_Self_bb8* p3 = a0->field_bb8;
     if (p3 != nullptr) {
         p3->vf51(0);
     }
-    Unk_965d30_Self_bc0* p4 = static_cast<Unk_23c4ef0_Owner*>(a0)->field_bc0;
+    Unk_965d30_Self_bc0* p4 = a0->field_bc0;
     if (p4 != nullptr) {
         p4->vf51(0);
     }
-    if (static_cast<Unk_23c4ef0_Owner*>(a0)->field_b98 == 0) {
+    if (a0->field_b98 == 0) {
         return;
     }
-    static_cast<Unk_23c4ef0_Owner*>(a0)->Unk_965790(true, 2);
+    a0->Unk_965790(true, 2);
 }

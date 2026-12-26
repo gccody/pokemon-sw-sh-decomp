@@ -40,6 +40,8 @@ template void Unk_2771620_ItemVector<Unk_1332440>::__push_back_slow_path<Unk_133
 // 0x7101435000
 template void Unk_2771620_ItemVector<Unk_1332440>::__push_back_slow_path<const Unk_1332440&>(
     const Unk_1332440&);
+// 0x71014344e0
+template void Unk_2771620_ItemVector<Unk_1332440>::reserve(size_t);
 
 struct Unk_13a8730 {
     Unk_5cf0f0_Name field_0;

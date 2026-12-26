@@ -5,6 +5,14 @@
 #include <types.h>
 #include <new>
 
+struct Unk_239a418;
+// A reference passed by value: the caller makes it and lets it go.
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -279,9 +287,9 @@ bool Unk_102ceb0(void* a0) {
 }
 
 // 0x710102da40
-Unk_102da40_Arg1_0* Unk_102da40(void* a0, void* a1) {
+Unk_102da40_Arg1_0* Unk_102da40(void* a0, Unk_239a418_Ref<Unk_239a418> a1) {
     Unk_102da40_Self* self = static_cast<Unk_102da40_Self*>(a0);
-    Unk_102da40_Arg1_0** p1_ = static_cast<Unk_102da40_Arg1_0**>(a1);
+    Unk_102da40_Arg1_0** p1_ = reinterpret_cast<Unk_102da40_Arg1_0**>(&a1);
     void* p0 = self->field_120;
     Unk_102da40_Arg1_0* p1 = *p1_;
     Unk_102da40_Arg1_0* l0;

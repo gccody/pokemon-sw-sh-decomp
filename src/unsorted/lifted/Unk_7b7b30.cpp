@@ -117,7 +117,7 @@ namespace detail {
 }  // namespace nn
 void Unk_1315270(void*, u32, u32, u32);
 void Unk_1313580(void*, u32, void*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_7a7d00(u64, u32, void*, bool);
 void Unk_7a3180(void*, u32);
 void Unk_7a0060(void*, bool);

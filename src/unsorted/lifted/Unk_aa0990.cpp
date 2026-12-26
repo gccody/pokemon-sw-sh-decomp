@@ -5,6 +5,7 @@
 
 struct Unk_1354890;
 struct Unk_14e6d50;
+struct Unk_239a418;
 struct Unk_23f4760;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -291,9 +292,9 @@ bool Unk_aaaa60(void* a0, bool a1) {
 }
 
 // 0x7100aaac40
-void Unk_aaac40(void* a0, void* a1, void* a2, void* a3, void* a4) {
+void Unk_aaac40(void* a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2, void* a3, void* a4) {
     Unk_aaac40_Self* self = static_cast<Unk_aaac40_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
+    void** p1_ = reinterpret_cast<void**>(&a1);
     u32* p2_ = static_cast<u32*>(a2);
     u32* p3_ = static_cast<u32*>(a3);
     u32* p4_ = static_cast<u32*>(a4);

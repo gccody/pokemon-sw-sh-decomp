@@ -230,9 +230,8 @@ void Unk_8cc930(void* a0, u32 a1, u32 a2) {
 }
 
 // 0x71008cd030
-void Unk_8cd030(void* a0, u32 a1, u64 a2) {
-    Unk_1452ee0(Unk_27d17f8.field_18, a1, static_cast<u8>(static_cast<u32>(a2)),
-                Unk_27d17f8.field_98);
+void Unk_8cd030(void* a0, u32 a1, u32 a2) {
+    Unk_1452ee0(Unk_27d17f8.field_18, a1, static_cast<u8>(a2), Unk_27d17f8.field_98);
     Unk_8cb080(0, 0);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(Unk_27d17f8.field_10), a0, Unk_27d17f8.field_18);
 }

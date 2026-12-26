@@ -3234,8 +3234,8 @@ void Unk_97eea0(void* a0, u32 a1, u32 a2) {
 }
 
 // 0x710097ef10
-bool Unk_97ef10(void* a0) {
-    Unk_97ef10_Self* self = static_cast<Unk_97ef10_Self*>(a0);
+bool Unk_97ef10(Unk_23c4ef0_Poke* a0) {
+    Unk_97ef10_Self* self = reinterpret_cast<Unk_97ef10_Self*>(a0);
     if (self->vf53() && self->field_4a8 != 0) {
         return true;
     }

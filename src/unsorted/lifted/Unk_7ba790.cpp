@@ -89,7 +89,7 @@ void Unk_1315270(void*, u32, u32, u32);
 u32 Unk_7a21c0(void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 void Unk_eb8a30(void*, u32);
 void Unk_7aab50(void*);

@@ -813,7 +813,8 @@ void Unk_7c04f0(void*);
 void Unk_7c18e0(u64);
 void Unk_eac750(void*);
 void Unk_ea2a00(void*, void*);
-void Unk_e9ed70(void*, void*);
+struct Unk_e9ed70_Self;
+void Unk_e9ed70(Unk_e9ed70_Self*, void*);
 void Unk_791670(void*, void*, u32, u32);
 void Unk_c44530(u64, u32);
 void Unk_ea9fb0(void*);
@@ -1001,7 +1002,7 @@ void Unk_3760(void* a0) {
     Unk_24ba5a8_Data_0* p23 = Unk_24ba5a8;
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(
         p23 == nullptr ? nullptr : static_cast<void*>(p23->field_48)));
-    Unk_e9ed70(Unk_24ba5a8, p1);
+    Unk_e9ed70(reinterpret_cast<Unk_e9ed70_Self*>(Unk_24ba5a8), p1);
     Unk_23f5bf8* r6 = Unk_New().Create<Unk_23f5bf8>(static_cast<Unk_239a418_Allocator*>(p1));
     Unk_23f5bf8* p24 = Unk_24ba618;
     Unk_24ba618 = r6;

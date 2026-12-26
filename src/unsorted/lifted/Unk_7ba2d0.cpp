@@ -141,7 +141,7 @@ void Unk_7a2140(void*, bool);
 bool Unk_786bd0_check(const Unk_786bd0*);
 bool Unk_786d60_check(const Unk_786d60*);
 void Unk_1315270(void*, u32, u32, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_7aaa60(void*);

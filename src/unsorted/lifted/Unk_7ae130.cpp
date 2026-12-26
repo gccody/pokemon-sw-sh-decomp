@@ -103,7 +103,7 @@ void Unk_1313580(void*, u32, void*);
 void Unk_1314fd0(void*, u32, u32);
 u32 Unk_7aeb50(void*);
 void Unk_7a7b40(void*, u64, bool);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 extern Unk_23a9318_Data Unk_23a9318;
 extern u64 Unk_23a9380;
 extern u64 Unk_23a9378;

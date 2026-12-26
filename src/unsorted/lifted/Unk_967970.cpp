@@ -1062,10 +1062,18 @@ bool Unk_97b940(void* a0) {
     return true;
 }
 
+struct Unk_23c4ef0_Poke;
+// A name whose copy shares its objects (src/battle/battle_scene/Unk_9fbf90.cpp).
+struct Unk_980240_Name {
+    Unk_980240_Name(const Unk_980240_Name& other);
+    ~Unk_980240_Name();
+    u64 _0[6];
+};
+
 // 0x7100980240
-Unk_980240_Self* Unk_980240(void* a0, void* a1, void* a2) {
-    Unk_980240_Self* self = static_cast<Unk_980240_Self*>(a0);
-    Unk_980240_Arg2* p2_ = static_cast<Unk_980240_Arg2*>(a2);
+Unk_980240_Self* Unk_980240(Unk_23c4ef0_Poke* a0, Unk_980240_Name a1, Unk_980240_Name a2) {
+    Unk_980240_Self* self = reinterpret_cast<Unk_980240_Self*>(a0);
+    Unk_980240_Arg2* p2_ = reinterpret_cast<Unk_980240_Arg2*>(&a2);
     u32 v0 = self->field_590;
     if (v0 >= 0x10) {
         abort();
@@ -1073,7 +1081,7 @@ Unk_980240_Self* Unk_980240(void* a0, void* a1, void* a2) {
     Unk_980240_Self_3b0* p0 = self->field_3b0;
     void* p1 = reinterpret_cast<Unk_980240_S0*>(reinterpret_cast<u8*>(p0) + 0xa0)[v0].field_18;
     if (p2_->field_18 != 0) {
-        return Unk_c1ef00(p0->field_508, reinterpret_cast<u64>(p2_), a1, p1, 1);
+        return Unk_c1ef00(p0->field_508, reinterpret_cast<u64>(p2_), &a1, p1, 1);
     }
     u32 v1 = self->field_4c0;
     Unk_980240_Local60 l0;
@@ -1090,7 +1098,7 @@ Unk_980240_Self* Unk_980240(void* a0, void* a1, void* a2) {
         new (&l0) Unk_980240_Local60(Unk_9804a0("bin/chara/data/"));
         p3 = p4;
     }
-    Unk_c1eef0_call(p3, reinterpret_cast<u64>(a1), reinterpret_cast<u64>(&l0), p1);
+    Unk_c1eef0_call(p3, reinterpret_cast<u64>(&a1), reinterpret_cast<u64>(&l0), p1);
     if (l0.field_18 != 0) {
         Unk_980240_Local60_0* p5 = l0.field_0;
         if (p5 != nullptr) {

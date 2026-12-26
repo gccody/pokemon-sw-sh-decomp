@@ -104,7 +104,7 @@ void Unk_7ae130(void*);
 void Unk_7ae310(void*);
 void Unk_7ae4a0(void*);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_7ae5b0(void*);
 void Unk_eb8a30(void*, u32);
 extern u64 Unk_23a9390;

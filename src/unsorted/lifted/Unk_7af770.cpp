@@ -160,7 +160,7 @@ u16 Unk_762d70_call(const Unk_762d70*);
 u32 Unk_eb8ea0_get(const Unk_eb8ea0*);
 void Unk_7af8d0(void*);
 void Unk_7a33c0(void*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_eb8a30(void*, u32);
 Unk_239a418_Ref<void> Unk_7a79d0(u64, u32);
 void Unk_14d5750(void*);

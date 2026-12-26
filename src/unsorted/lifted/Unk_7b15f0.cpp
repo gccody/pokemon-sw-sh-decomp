@@ -145,7 +145,7 @@ void Unk_7b1a40(void*, u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_7b1b50(void*);
 bool Unk_d633b0();
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 class Unk_2432458;
 void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_12fac60(void*, void*);

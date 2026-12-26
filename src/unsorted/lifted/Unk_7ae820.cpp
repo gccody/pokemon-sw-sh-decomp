@@ -351,7 +351,7 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_12ffe00(void*, void*, bool, u32);
 bool Unk_767e40(void*, void*, u16, void*, void*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_7a2140(void*, bool);
 extern void* Unk_24ba5a8;
 extern Unk_24ba560_Data_0* Unk_24ba560;

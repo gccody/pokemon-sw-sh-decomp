@@ -48,11 +48,12 @@ void Unk_98a510(u64 scene) {
     Unk_8ec6f0(reinterpret_cast<Unk_8ec680*>(Unk_98a420_Sub470(scene)));
 }
 
-void Unk_938ab0(void* self, u64 arg1, u32 arg2, u32 arg3);
+struct Unk_938fa0_Self;
+void Unk_938ab0(Unk_938fa0_Self* self, u64 arg1, bool arg2, u32 arg3);
 
 // 0x710098a530
 void Unk_23c4ef0_Scene::Unk_98a530(u64 arg1, bool arg2) {
-    Unk_938ab0(Unk_98a420_Sub58(this), arg1, arg2, 0);
+    Unk_938ab0(reinterpret_cast<Unk_938fa0_Self*>(Unk_98a420_Sub58(this)), arg1, arg2, 0);
 }
 
 struct Unk_939230_Self;

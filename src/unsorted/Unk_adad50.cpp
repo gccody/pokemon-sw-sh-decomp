@@ -22,13 +22,11 @@ struct Unk_23f4760_View {
 PKMN_OFFSET_ASSERT(Unk_23f4760_View, field_1b0, 0x1b0);
 
 // 0x7100adaea0
-// NON_MATCHING: scheduling: the store of field_10's reference after its add
-// (at +0x94 in the original) sinks to just before field_0's store.
 void Unk_23c9ec8::Unk_adaea0(const Unk_ec3340_Name& name) {
     Unk_2443e50_Desc desc;
     desc.field_8 = Unk_239a418_Ref<Unk_239a418>(
         reinterpret_cast<const Unk_23f4760_View*>(&field_100)->field_1b0);
-    desc.field_10 = Unk_239a418_Ref<Unk_239a418>(field_5e0);
+    desc.field_10 = field_5e0;
     desc.field_0 = field_8;
     desc.field_20[0] = 0x243241e1fbeefbd8;
     desc.field_20[1] = 0x243242e1fbeefd8b;
