@@ -6,6 +6,7 @@
 #include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
+class Unk_2399348;
 class Unk_2399fa8;
 
 struct Unk_11069b0_String;
@@ -138,11 +139,7 @@ struct Unk_cacf60_Self_68 {
 };
 PKMN_OFFSET_ASSERT(Unk_cacf60_Self_68, field_48, 0x48);
 struct Unk_caeb90_Self_68;
-struct Unk_caeb90_Local38 {
-    Unk_caeb90_Local38() {}
-    Unk_caeb90_Local38(const Unk_caeb90_Local38&);
-    Unk_caeb90_Self_68* field_0;
-};
+using Unk_caeb90_Local38 = Unk_239a418_Ref<Unk_239a360>;
 PKMN_OFFSET_ASSERT(Unk_caeb90_Local38, field_0, 0x0);
 struct Unk_caeb90_Self_68_48 {
     virtual void vf0();
@@ -172,7 +169,6 @@ struct Unk_caeb90_Self_68 {
 PKMN_OFFSET_ASSERT(Unk_caeb90_Self_68, field_48, 0x48);
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
 extern void* Unk_24ba738;
-Unk_caeb90_Local38 Unk_c745f0(void*, u32, void*, u32, u64, u64);
 
 // 0x7100cacf60
 bool Unk_cacf60(void* a0, void* a1, u64 a2, u64 a3, bool a4) {
@@ -205,13 +201,15 @@ bool Unk_caeb90(void* a0, void* a1, u64 a2, u64 a3, bool a4) {
     {
         Unk_23f4660_Name l0 = Unk_8c2c10(*static_cast<Unk_11069b0_String*>(a1));
         if (a4) {
-            if (!Unk_Load<false>(self->field_60, Unk_c745f0, Unk_24ba738, 1, &l0, 0, a2, a3)) {
+            if (!Unk_Load<false>(self->field_60, Unk_239a528_Load<Unk_2399348>, Unk_24ba738, 1, &l0,
+                                 0, a2, a3)) {
                 v0 = false;
                 self->field_290 = v0;
                 return v0;
             }
         } else {
-            if (!Unk_Load<true>(self->field_60, Unk_c745f0, Unk_24ba738, 0, &l0, 0, a2, a3)) {
+            if (!Unk_Load<true>(self->field_60, Unk_239a528_Load<Unk_2399348>, Unk_24ba738, 0, &l0,
+                                0, a2, a3)) {
                 v0 = false;
                 self->field_290 = v0;
                 return v0;

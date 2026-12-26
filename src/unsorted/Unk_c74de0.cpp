@@ -64,3 +64,10 @@ PKMN_SIZE_ASSERT(Unk_2399348, 0x270);
 template Unk_2399348* Unk_New::Create<Unk_2399348>(Unk_239a418_Allocator*,
                                                    const Unk_5e5840_Key&,
                                                    Unk_239a418_Allocator*&);
+
+// 0x7100c745f0
+template Unk_239a418_Ref<Unk_239a360> Unk_239a528::Load<Unk_2399348>(u32,
+                                                                     const Unk_5e5840_Key&,
+                                                                     s32,
+                                                                     Unk_239a418_Allocator*,
+                                                                     const Unk_239a360_Weak*);
