@@ -737,18 +737,19 @@ struct Unk_f17a80 {
 };
 PKMN_OFFSET_ASSERT(Unk_f17a80, field_50, 0x50);
 
-void Unk_f17d20(void*);
-void Unk_f17ad0(void*);
+struct Unk_f17ad0_Self;
+void Unk_f17d20(Unk_f17ad0_Self*);
+void Unk_f17ad0(Unk_f17ad0_Self*);
 
 // 0x7100f17a80
 void Unk_f17a80_call(Unk_f17a80* self) {
     if (self->field_50 >= 0x1e) {
-        Unk_f17ad0(self);
-        Unk_f17d20(self);
+        Unk_f17ad0(reinterpret_cast<Unk_f17ad0_Self*>(self));
+        Unk_f17d20(reinterpret_cast<Unk_f17ad0_Self*>(self));
         return;
     }
     self->field_50 = self->field_50 + 1;
-    Unk_f17d20(self);
+    Unk_f17d20(reinterpret_cast<Unk_f17ad0_Self*>(self));
 }
 
 struct Unk_27e0fcc_Data {

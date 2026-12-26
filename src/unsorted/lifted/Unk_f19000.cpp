@@ -77,7 +77,8 @@ bool Unk_106dfe0(const Unk_106dcb0_Return&, const Unk_106dcb0_Return&);
 void Unk_106dc30_set(Unk_106dc30*);
 Unk_106bb20_Result* Unk_106bb20_getField60Ptr(Unk_106bb20*);
 Unk_f19000_Local78_ Unk_1064970(void*, void*);
-void Unk_f18630(void*, void*, bool);
+struct Unk_f17ad0_Self;
+void Unk_f18630(Unk_f17ad0_Self*, void*, bool);
 Unk_106bb10_Result* Unk_106bb10();
 Unk_106bb40_Result* Unk_106bb40_getField120Ptr(Unk_106bb40*);
 Unk_106bb50_Result* Unk_106bb50_getField180Ptr(Unk_106bb50*);
@@ -139,7 +140,7 @@ void Unk_f19000(void* a0) {
                 p9 = l2.field_0;
             }
             if (p9 != nullptr) {
-                Unk_f18630(self, p9, false);
+                Unk_f18630(reinterpret_cast<Unk_f17ad0_Self*>(self), p9, false);
             }
             p8 = static_cast<u8*>(p8) + 0x28;
         } while (p8 != p7);
@@ -161,7 +162,7 @@ void Unk_f19000(void* a0) {
                 p14 = l3.field_0;
             }
             if (p14 != nullptr) {
-                Unk_f18630(self, p14, false);
+                Unk_f18630(reinterpret_cast<Unk_f17ad0_Self*>(self), p14, false);
             }
             p13 = static_cast<u8*>(p13) + 0x28;
         } while (p13 != p12);
@@ -183,7 +184,7 @@ void Unk_f19000(void* a0) {
                 p19 = l4.field_0;
             }
             if (p19 != nullptr) {
-                Unk_f18630(self, p19, false);
+                Unk_f18630(reinterpret_cast<Unk_f17ad0_Self*>(self), p19, false);
             }
             p18 = static_cast<u8*>(p18) + 0x28;
         } while (p18 != p17);

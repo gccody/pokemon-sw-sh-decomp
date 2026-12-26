@@ -142,11 +142,6 @@ struct Unk_e55a20;
 template void Unk_2771620_Vector<Unk_e55a20*>::__push_back_slow_path<Unk_e55a20* const&>(
     Unk_e55a20* const&);
 
-// 0x7100f1d5c0
-struct Unk_f1d5c0;
-template void Unk_2771620_Vector<Unk_f1d5c0*>::__push_back_slow_path<Unk_f1d5c0* const&>(
-    Unk_f1d5c0* const&);
-
 // 0x7100f961a0
 struct Unk_f961a0;
 template void Unk_2771620_Vector<Unk_f961a0*>::__push_back_slow_path<Unk_f961a0* const&>(
