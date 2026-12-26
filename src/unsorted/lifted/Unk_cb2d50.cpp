@@ -68,7 +68,8 @@ bool Unk_61a530(Unk_239a498*);
 void Unk_cdd740(void*, u32, void*);
 void Unk_cdde60(void*, void*);
 void Unk_cde2f0(void*, void*, void*, bool);
-void Unk_cdfeb0(u64, void*);
+struct Unk_cdfeb0_Arg;
+void Unk_cdfeb0(void*, Unk_cdfeb0_Arg*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100cb2d50
@@ -104,7 +105,7 @@ bool Unk_cb2d50(void* a0, void* a1, void* a2) {
                 void* p5 = self->field_68;
                 l1.field_0 = p1_->field_14;
                 Unk_cde2f0(p5, a2, &l1, false);
-                Unk_cdfeb0(reinterpret_cast<u64>(self->field_68), a2);
+                Unk_cdfeb0(self->field_68, static_cast<Unk_cdfeb0_Arg*>(a2));
                 return true;
             }
             p3 = p3 + 1;
@@ -118,6 +119,6 @@ bool Unk_cb2d50(void* a0, void* a1, void* a2) {
     void* p6 = self->field_68;
     l1.field_0 = p1_->field_14;
     Unk_cde2f0(p6, a2, &l1, false);
-    Unk_cdfeb0(reinterpret_cast<u64>(self->field_68), a2);
+    Unk_cdfeb0(self->field_68, static_cast<Unk_cdfeb0_Arg*>(a2));
     return true;
 }

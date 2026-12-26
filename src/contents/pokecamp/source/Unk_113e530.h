@@ -47,7 +47,7 @@ Unk_239a418_Ref<T> Unk_113e530() {
 // with `args`), which it then holds.
 template <class T, class... Args>
 Unk_239a418_Ref<T> Unk_113edb0(Unk_239a418_Allocator* allocator, Args&&... args) {
-    Unk_239a418_Ref<T> object = Unk_113e530<T>();
+    Unk_239a418_Ref<T> object = Unk_113e530_Instance<T>().Lock();
     if (object.m_ptr == nullptr) {
         object = Unk_239a418_Ref<T>(Unk_New().Create<T>(allocator, std::forward<Args>(args)...));
         Unk_113e530_Instance<T>().m_handle = object.m_ptr->vf2();

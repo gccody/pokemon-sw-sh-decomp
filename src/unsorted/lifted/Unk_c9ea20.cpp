@@ -144,7 +144,7 @@ struct Unk_c9ea20_Self_140 {
 };
 PKMN_OFFSET_ASSERT(Unk_c9ea20_Self_140, field_48, 0x48);
 void Unk_c9c9b0(void*, bool);
-void Unk_c9e0d0(void*, u32);
+void Unk_c9e0d0(void*, bool);
 extern Unk_23e0878_Data Unk_23e0878;
 extern Unk_5cfad0_Literal Unk_23e0a20 __attribute__((visibility("hidden")));
 
@@ -194,7 +194,7 @@ void Unk_c9ea20(void* a0) {
         }
     }
     Unk_c9c9b0(self, true);
-    Unk_c9e0d0(self, 1);
+    Unk_c9e0d0(self, true);
     Unk_c9ea20_Self_140* p4 = self->field_140;
     self->field_130 = 0;
     self->field_138 = 0;

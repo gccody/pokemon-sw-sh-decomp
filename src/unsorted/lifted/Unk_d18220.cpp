@@ -81,6 +81,7 @@ struct Unk_d18220_Self {
     void* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_d18220_Self, field_8, 0x8);
+struct Unk_c9a520_Args;
 struct Unk_23e0920;
 struct Unk_d18370_Arg1 {
     virtual void vf0();
@@ -117,7 +118,7 @@ struct Unk_23e0920 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    Unk_23e0920(void*);
+    Unk_23e0920(const Unk_c9a520_Args&);
     Unk_d18370_Arg1* field_8;
     Unk_23e0920* field_10;
     u64 field_18;
@@ -208,7 +209,7 @@ Unk_23e0920* Unk_d18370(void* a0, void* a1, u64 a2, void* a3) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    new (r1) Unk_23e0920(a3);
+    new (r1) Unk_23e0920(*static_cast<const Unk_c9a520_Args*>(a3));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x160;

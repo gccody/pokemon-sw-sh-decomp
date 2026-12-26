@@ -6,6 +6,12 @@
 #include <new>
 
 struct Unk_239a418;
+// A counted reference, passed by value: the caller releases it.
+template <class T>
+struct Unk_239a418_Ref {
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 struct Unk_239a418_Allocator;
 struct Unk_67bdb0;
 namespace nn {
@@ -346,9 +352,9 @@ Unk_e768a0_Result* Unk_e768a0(void* a0) {
 }
 
 // 0x7100e78520
-u64 Unk_e78520(void* a0, void* a1) {
+u64 Unk_e78520(void* a0, Unk_239a418_Ref<Unk_239a418> a1) {
     Unk_e78520_Self* self = static_cast<Unk_e78520_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
+    void** p1_ = reinterpret_cast<void**>(&a1);
     Unk_e78520_Self* p0;
     if (self != nullptr) {
         u32 v0 = self->field_0;

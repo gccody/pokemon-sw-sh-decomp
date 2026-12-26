@@ -148,7 +148,7 @@ struct Unk_23991b0 {
 Unk_c9f940_Result* Unk_c9f940(Unk_c9f940_Manager*, const Unk_c9f940_Tag&);
 void Unk_c6ccb0(Unk_23dcdd0*, const u64&, bool, bool, bool);
 void Unk_d10e30(void*, void*, u32, f32);
-void Unk_d11010(void*, u32);
+void Unk_d11010(void*, bool);
 extern void* Unk_27d6158;
 extern u8 Unk_1f07ae0;
 
@@ -216,5 +216,5 @@ void Unk_d10c30(void* a0) {
         p3->field_10 = false;
     }
     Unk_d10e30(r0, &Unk_1f07ae0, 0x122, self->field_550);
-    Unk_d11010(r0, 0);
+    Unk_d11010(r0, false);
 }

@@ -118,8 +118,6 @@ void Unk_2432ae0::Unk_1379170(u32 species, u32 field_8, u8 field_c, u32 form, u3
 
 // 0x71013794f0: what Unk_1379170 recorded for a species (false when it has
 // no entry). Species 869's form is split into its two form numbers.
-// NON_MATCHING: the original stores *second in each branch (a str in each)
-// where this stores it once after them, so the branches become csels.
 bool Unk_13794f0(Unk_2432ae0* self,
                  u32 species,
                  u32* field_8,
@@ -130,9 +128,9 @@ bool Unk_13794f0(Unk_2432ae0* self,
     Unk_1378600_Entry* entry = reinterpret_cast<Unk_1378600_Entry*>(self->Unk_GetEntry(species));
     if (entry == nullptr)
         return false;
-    u16 value = entry->field_20_15;
+    u32 value = entry->field_20_15;
     if (species == 869) {
-        *second = value % 7;
+        *second = static_cast<u16>(value % 7);
         value /= 7;
     } else {
         *second = 0;

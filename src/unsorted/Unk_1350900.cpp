@@ -109,3 +109,41 @@ u32 Unk_1350ab0(void* a0, void* allocator, bool all) {
     Unk_1350900_Ref made = Unk_1350ab0_Make(static_cast<Unk_239a418_Allocator*>(allocator));
     return Unk_1350ab0_Count(self, Unk_1350900_Ref(made.m_ptr), all);
 }
+
+// 0x7101350e00
+u32 Unk_1350e00(void* a0, void* object) {
+    Unk_1350ab0_Self* self = static_cast<Unk_1350ab0_Self*>(a0);
+    if (self->field_50a60 == 0)
+        return 0;
+    const u32 all = Unk_1354700(self->field_50a60) * 30;
+    return all - Unk_1350ab0_Count(
+                     self, Unk_1350900_Ref(static_cast<Unk_1350900_Ref*>(object)->m_ptr), true);
+}
+
+u32 Unk_13533f0(void*);
+void Unk_13546e0(void*, u32);
+
+// 0x7101351670
+u32 Unk_1351670(void* a0, void* a1) {
+    Unk_1350ab0_Self* self = static_cast<Unk_1350ab0_Self*>(a0);
+    const Unk_1350900_Ref& object = *static_cast<const Unk_1350900_Ref*>(a1);
+    if (self->field_50a60 == 0)
+        return 32;
+    const u32 open = Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
+    if (open > 30)
+        return open;
+    u32 box = 0;
+    for (; box < 32; ++box) {
+        if (Unk_1350900(reinterpret_cast<u64>(self), box, Unk_ByValue(object), true) == 0)
+            break;
+    }
+    if (box >= open) {
+        if (box >= 24)
+            Unk_13546e0(reinterpret_cast<void*>(self->field_50a60), 32);
+        else if (box >= 16)
+            Unk_13546e0(reinterpret_cast<void*>(self->field_50a60), 24);
+        else
+            Unk_13546e0(reinterpret_cast<void*>(self->field_50a60), 16);
+    }
+    return Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
+}

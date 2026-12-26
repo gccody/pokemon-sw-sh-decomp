@@ -41,18 +41,6 @@ struct Unk_d7c9a0_Return {
     Unk_d7c9a0_Return() {}
     Unk_d7c9a0_Return(const Unk_d7c9a0_Return&);
 };
-struct Unk_27e9d10 {
-    static inline Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_239a418_GetType());
-        return &type;
-    }
-};
-struct Unk_2418be8 {
-    static inline Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27e9d10::Unk_GetType());
-        return &type;
-    }
-};
 Unk_d7c9a0_Return Unk_d7c3d0(void*, void*);
 
 // 0x7100d7c9a0
@@ -65,9 +53,4 @@ Unk_d7c9a0_Return Unk_d7c9a0(void* a0, void* a1) {
     l0.field_20 = 0;
     *reinterpret_cast<Unk_Block2<0x4a>*>(l0.field_28) = *static_cast<Unk_Block2<0x4a>*>(a1);
     return Unk_d7c3d0(a0, &l0);
-}
-
-// 0x7100d7ded0
-Unk_239a418_Type* Unk_d7ded0() {
-    return Unk_2418be8::Unk_GetType();
 }

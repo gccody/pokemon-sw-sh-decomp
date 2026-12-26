@@ -139,7 +139,8 @@ struct Unk_23e86b0 {
         return &type;
     }
 };
-Unk_13f5410_Local20 Unk_13f6370(u32, u32, u64, u32, void*);
+struct Unk_13f6370_Values;
+Unk_13f5410_Local20 Unk_13f6370(u32, u32, u32, bool, Unk_13f6370_Values*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -152,8 +153,9 @@ extern u32 Unk_2771620;
 u8 Unk_13f5410(void*, void* a1) {
     Unk_13f5410_Arg1* p1_ = static_cast<Unk_13f5410_Arg1*>(a1);
     Unk_13f5410_Local18 l1;
-    Unk_13f5410_Local20 l0 = Unk_13f6370(p1_->field_8, p1_->field_10,
-                                         static_cast<u64>(p1_->field_18), p1_->field_20 != 0, &l1);
+    Unk_13f5410_Local20 l0 =
+        Unk_13f6370(p1_->field_8, p1_->field_10, static_cast<u32>(p1_->field_18),
+                    p1_->field_20 != 0, reinterpret_cast<Unk_13f6370_Values*>(&l1));
     Unk_13f5410_Local20_0* p0 = l0.field_0;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_13f5410_Local20_0_48*>(&p0->field_48)->vf3();
