@@ -279,9 +279,6 @@ struct Unk_24ba4e0_Data_0_228 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_228, field_48, 0x48);
-struct Unk_a96450_S0 {
-    u64 _0[0x8];
-};
 struct Unk_a96870_Self {
     u32 _0[0x1a1];
     u32 field_684;
@@ -845,68 +842,6 @@ void Unk_23c81e8::Unk_a94960(bool a0) {
         return;
     }
     Unk_14e1a30(Unk_e84310(reinterpret_cast<Unk_23f4760*>(field_100), 0x24b1606b667538d3), a0 & 1);
-}
-
-// 0x7100a96450
-u32 Unk_a96450(void*, u64 a1) {
-    Unk_a96450_S0 l0;
-    Unk_24ba5a8_Data_0_90* p0;
-    Unk_24ba4e0_Data_0_228* p1;
-    u32 r0;
-    u32 v0;
-    u64 v1;
-    u32 v2;
-label0:;
-    p0 = Unk_24ba5a8->field_90;
-    if (p0 != nullptr) {
-    label1:;
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf2();
-    }
-label2:;
-    p1 = Unk_24ba4e0->field_228;
-    if (p1 != nullptr) {
-    label3:;
-        reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf2();
-    }
-label4:;
-    r0 = Unk_13533f0(p1);
-    if (p1 != nullptr) {
-    label5:;
-        reinterpret_cast<Unk_24ba4e0_Data_0_228_48*>(&p1->field_48)->vf3();
-    }
-label6:;
-    if (p0 != nullptr) {
-    label7:;
-        reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
-    }
-label8:;
-    if (r0 != 0) {
-    label9:;
-        v0 = 0;
-        for (;;) {
-        label10:;
-            snprintf(reinterpret_cast<char*>(&l0), 0x40, "button_box_%02d_%02d", r0, v0);
-            v1 = Unk_Hash(reinterpret_cast<const char*>(&l0));
-        label11:;
-            if (v1 == a1) {
-            label12:;
-                return v0;
-            }
-        label13:;
-            v2 = v0 + 1;
-            if (v2 >= r0) {
-                break;
-            }
-        label14:;
-            v0 = v2;
-        }
-    label15:;
-    label16:;
-        return static_cast<u32>(-1);
-    }
-label17:;
-label18:;
-    return static_cast<u32>(-1);
 }
 
 // 0x7100a96870

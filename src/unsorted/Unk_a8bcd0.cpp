@@ -191,3 +191,30 @@ void Unk_a8bcd0(void* a0) {
                                         Unk_a92000(&maker, allocator, count, allocator)));
     }
 }
+
+struct Unk_ab34d0_Self {
+    u64 _0;
+    void* field_8;
+    u8 _10[0x5c8];
+    Unk_a8bcd0_Self_5f0* field_5d8;
+};
+PKMN_OFFSET_ASSERT(Unk_ab34d0_Self, field_5d8, 0x5d8);
+Unk_a8bcd0_Self_5f0* Unk_ab4670(void*, Unk_239a418_Allocator*, u32&, Unk_239a418_Allocator*&);
+
+// Makes the list for so many entries.
+static inline Unk_239a418_Ref<Unk_a8bcd0_Self_5f0>
+Unk_ab34d0_Make(Unk_239a418_Allocator* allocator, u32& count, Unk_239a418_Allocator*& entries) {
+    Unk_New maker;
+    return Unk_239a418_Ref<Unk_a8bcd0_Self_5f0>(Unk_ab4670(&maker, allocator, count, entries));
+}
+
+// 0x7100ab34d0
+// Makes the list of the box app's search menu: twenty entries.
+void Unk_ab34d0(void* a0) {
+    Unk_ab34d0_Self* self = static_cast<Unk_ab34d0_Self*>(a0);
+    Unk_239a418_Allocator* allocator = static_cast<Unk_239a418_Allocator*>(self->field_8);
+    u32 count = 0x14;
+    Unk_Assign(self->field_5d8, Unk_ab34d0_Make(allocator, count, allocator));
+    for (u32 i = 0; i <= 0x13; ++i)
+        Unk_a8bcd0_Add(self->field_5d8, i);
+}
