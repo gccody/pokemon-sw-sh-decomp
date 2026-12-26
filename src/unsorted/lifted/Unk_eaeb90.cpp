@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 struct Unk_1362000;
 struct Unk_24ba4e0_Data_0_200_48 {
     virtual void vf0();
@@ -27,7 +29,7 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern void* Unk_24ba588;
 
 // 0x7100eaeb90
-void Unk_eaeb90(u64, void* a1) {
+void Unk_eaeb90(u64, Unk_239a418_Ref2<Unk_239a418>) {
     Unk_24ba4e0_Data_0_200* p0 = Unk_24ba4e0->field_200;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_200_48*>(&p0->field_48)->vf2();

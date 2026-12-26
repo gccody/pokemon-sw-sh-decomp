@@ -145,9 +145,9 @@ struct Unk_d32cc0_Self_58 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d32cc0_Self_58, field_48, 0x48);
-struct Unk_23dc940_State;
+struct Unk_2433620;
 struct Unk_23dc940 {
-    void vf35(Unk_239a418_Ref<Unk_23dc940_State>);
+    void vf35(Unk_239a418_Ref<Unk_2433620>);
     u64 _0[0xcb];
     u64 field_658;
     u64 field_660;
@@ -168,7 +168,7 @@ PKMN_OFFSET_ASSERT(Unk_23dc940, field_680, 0x680);
 PKMN_OFFSET_ASSERT(Unk_23dc940, field_688, 0x688);
 PKMN_OFFSET_ASSERT(Unk_23dc940, field_690, 0x690);
 PKMN_OFFSET_ASSERT(Unk_23dc940, field_698, 0x698);
-struct Unk_23dc940_State {
+struct Unk_2433620 {
     u64 _0[0x14];
     u64 field_a0;
     u64 field_a8;
@@ -180,15 +180,15 @@ struct Unk_23dc940_State {
     u64 field_d8;
     u64 field_e0;
 };
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_a8, 0xa8);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_d0, 0xd0);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_d8, 0xd8);
-PKMN_OFFSET_ASSERT(Unk_23dc940_State, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_c8, 0xc8);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_2433620, field_e0, 0xe0);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
 Unk_d23430_Local38 Unk_b33c60(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -243,9 +243,9 @@ Unk_23e9280::~Unk_23e9280() {
 
 // 0x7100d36670
 void Unk_d36670(void* a0, void* a1) {
-    Unk_23dc940_State** p1_ = static_cast<Unk_23dc940_State**>(a1);
-    static_cast<Unk_23dc940*>(a0)->vf35(Unk_239a418_Ref<Unk_23dc940_State>(*p1_));
-    Unk_23dc940_State* p0 = *p1_;
+    Unk_2433620** p1_ = static_cast<Unk_2433620**>(a1);
+    static_cast<Unk_23dc940*>(a0)->vf35(Unk_239a418_Ref<Unk_2433620>(*p1_));
+    Unk_2433620* p0 = *p1_;
     static_cast<Unk_23dc940*>(a0)->field_658 = p0->field_a0;
     static_cast<Unk_23dc940*>(a0)->field_660 = p0->field_a8;
     static_cast<Unk_23dc940*>(a0)->field_668 = p0->field_b0;

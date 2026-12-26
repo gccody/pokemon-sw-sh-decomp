@@ -70,9 +70,9 @@ inline void Unk_SavePlace(const Unk_cf00e0_Self* self, Unk_cf00e0_Saved* saved) 
 }
 
 // 0x7100cf00e0
-Unk_239a418_Ref<Unk_23dc940_State> Unk_cf00e0(void* a0, void* a1) {
+Unk_239a418_Ref<Unk_2433620> Unk_cf00e0(void* a0, void* a1) {
     Unk_cf00e0_Self* self = static_cast<Unk_cf00e0_Self*>(a0);
-    Unk_239a418_Ref<Unk_23dc940_State> state =
+    Unk_239a418_Ref<Unk_2433620> state =
         static_cast<Unk_23dc940*>(a0)->Unk_23dc940::vf34(static_cast<Unk_239a418_Allocator*>(a1));
     Unk_cf00e0_Saved* saved = reinterpret_cast<Unk_cf00e0_Saved*>(state.m_ptr->field_a0);
     saved->field_0 = self->field_188;

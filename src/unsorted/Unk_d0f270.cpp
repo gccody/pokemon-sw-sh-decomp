@@ -66,7 +66,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23991b0, field_160, 0x160);
 
-// What the object keeps in its state (Unk_23dc940_State's field_a0): its
+// What the object keeps in its state (Unk_2433620's field_a0): its
 // values as halfwords (field_518 to field_544, its two arrays), field_568 and
 // field_562, then field_574 and field_570.
 struct Unk_d0f270_Values {
@@ -125,8 +125,8 @@ public:
                       Unk_ccb8c0_Arg* arg);
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d0f270_Object() override {}
-    Unk_239a418_Ref<Unk_23dc940_State> vf34(Unk_239a418_Allocator* allocator) override;
-    void vf35(Unk_239a418_Ref<Unk_23dc940_State> state) override;
+    Unk_239a418_Ref<Unk_2433620> vf34(Unk_239a418_Allocator* allocator) override;
+    void vf35(Unk_239a418_Ref<Unk_2433620> state) override;
     virtual bool vf69();
 
     // Called from 0x7100d4aaf0.
@@ -280,8 +280,8 @@ void Unk_d0f270_Object::Unk_d0fad0() {
 }
 
 // 0x7100d0fc00: the base's state, with the object's values.
-Unk_239a418_Ref<Unk_23dc940_State> Unk_d0f270_Object::vf34(Unk_239a418_Allocator* allocator) {
-    Unk_239a418_Ref<Unk_23dc940_State> state = Unk_23df130::vf34(allocator);
+Unk_239a418_Ref<Unk_2433620> Unk_d0f270_Object::vf34(Unk_239a418_Allocator* allocator) {
+    Unk_239a418_Ref<Unk_2433620> state = Unk_23df130::vf34(allocator);
     Unk_d0f270_Saved* saved = reinterpret_cast<Unk_d0f270_Saved*>(state.m_ptr->field_a0);
     saved->field_54 = field_570;
     saved->field_50 = field_574;
@@ -291,7 +291,7 @@ Unk_239a418_Ref<Unk_23dc940_State> Unk_d0f270_Object::vf34(Unk_239a418_Allocator
 
 // 0x7100d0fd40: the base's, then its values back from the state: the
 // constructor's first (the state doesn't keep field_548 and field_54c).
-void Unk_d0f270_Object::vf35(Unk_239a418_Ref<Unk_23dc940_State> state) {
+void Unk_d0f270_Object::vf35(Unk_239a418_Ref<Unk_2433620> state) {
     Unk_23df130::vf35(state);
     const Unk_d0f270_Saved* saved =
         reinterpret_cast<const Unk_d0f270_Saved*>(state.m_ptr->field_a0);

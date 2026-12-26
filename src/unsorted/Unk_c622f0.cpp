@@ -50,18 +50,14 @@ Unk_23dc940::Unk_23dc940(Unk_239a418_Allocator* allocator,
       field_200(allocator),
       field_238(0x1000001),
       field_280(1),
-      field_290(0),
-      field_298(0),
+      field_290(),
       field_2a0(0),
       field_2b0(0),
       field_2b8(0),
-      field_2c0(0),
-      field_310(0),
-      field_318(0),
-      field_320(0),
-      field_328(0),
-      field_330(0),
-      field_338(0) {
+      field_2c0(nullptr),
+      field_310(),
+      field_320(),
+      field_330() {
     Unk_23c1a68_Vec& scale = field_1b0;
     Unk_23c1a68_Vec& position = field_1d0;
     field_340 = 1;

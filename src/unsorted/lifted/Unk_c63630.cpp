@@ -6,20 +6,20 @@
 #include <types.h>
 #include <new>
 
-struct Unk_23dc940_State;
+struct Unk_2433620;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_c63630_Arg1_0;
 template <>
-struct Unk_239a418_Ref<Unk_23dc940_State> {
+struct Unk_239a418_Ref<Unk_2433620> {
     Unk_239a418_Ref() {}
     Unk_239a418_Ref(const Unk_239a418_Ref&);
     ~Unk_239a418_Ref();
     Unk_c63630_Arg1_0* m_ptr;
 };
-PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_23dc940_State>, m_ptr, 0x0);
+PKMN_OFFSET_ASSERT(Unk_239a418_Ref<Unk_2433620>, m_ptr, 0x0);
 struct Unk_23dc940 {
-    void vf35(Unk_239a418_Ref<Unk_23dc940_State>);
+    void vf35(Unk_239a418_Ref<Unk_2433620>);
     u64 _0[0x14];
     float32x4_t field_a0;
     float32x4_t field_b0;
@@ -110,7 +110,7 @@ inline Unk_23dcc30_Base::Unk_23dcc30_Base(u64 a0) : Unk_2399bf0(5) {
 }
 
 // 0x7100c63630
-void Unk_23dc940::vf35(Unk_239a418_Ref<Unk_23dc940_State> a0) {
+void Unk_23dc940::vf35(Unk_239a418_Ref<Unk_2433620> a0) {
     float32x4_t v0 = a0.m_ptr->field_70;
     field_c0 = 1;
     field_b0 = v0;

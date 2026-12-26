@@ -7,12 +7,14 @@
 
 #include <vector>
 
+#include "unsorted/Unk_2399140.h"
 #include "unsorted/Unk_23c1a68.h"
 
 // What the classes on it are made from (src/unsorted/Unk_23e14a8.h): the owner's
 // field_78 and a table of a serialized buffer (unsorted/Unk_Table.h).
 struct Unk_ccb8c0_Field78;
 struct Unk_Table;
+struct Unk_23dc940_2c0;
 
 // What an object keeps of its owner's field_78: its first two members.
 struct Unk_23dc940_Owner {
@@ -34,44 +36,35 @@ public:
 };
 static_assert(sizeof(Unk_23c1a48) == 0x38, "Unk_23c1a48");
 
-// A member of Unk_23dc940 with a destructor of its own, out of line
-// (0x71005c6850, empty; its constructor is 0x71005c6830).
-class Unk_2399140 {
-public:
-    Unk_2399140();
-    virtual ~Unk_2399140();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-
-    u8 field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u64 field_30;
-    u64 field_38;
-};
-static_assert(sizeof(Unk_2399140) == 0x40, "Unk_2399140");
-
 // What an object's slot 34 makes (0x7100c634b0: gflib3's object, 0x120 bytes
 // and 16-byte aligned, from the allocator it's given) and slot 35 takes back
 // (0x7100c63630): the object's field_1a0 and its vectors (field_b0, then
 // field_d0, then field_a0). Each class on Unk_23dc940 keeps its own values in
 // field_a0, which starts zeroed.
-class Unk_23dc940_State : public Unk_239a418 {
+class Unk_2433620 : public Unk_239a418 {
 public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_239a418_GetType());
+        return &type;
+    }
+
+    Unk_2433620(u64 value,
+                const Unk_23c1a68_Vec& position,
+                const Unk_23c1a68_Vec& scale,
+                const Unk_23c1a68_Vec& rotation)
+        : field_60(value), field_70(position), field_80(scale), field_90(rotation), field_a0() {}
+    ~Unk_2433620() override;
+    const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
+
     u64 field_60;
     Unk_23c1a68_Vec field_70;
     Unk_23c1a68_Vec field_80;
     Unk_23c1a68_Vec field_90;
     u8 field_a0[0x80];
 };
-static_assert(sizeof(Unk_23dc940_State) == 0x120, "Unk_23dc940_State");
-static_assert(__builtin_offsetof(Unk_23dc940_State, field_70) == 0x70,
-              "Unk_23dc940_State::field_70");
-static_assert(__builtin_offsetof(Unk_23dc940_State, field_a0) == 0xa0,
-              "Unk_23dc940_State::field_a0");
+static_assert(sizeof(Unk_2433620) == 0x120, "Unk_2433620");
+static_assert(__builtin_offsetof(Unk_2433620, field_70) == 0x70, "Unk_2433620::field_70");
+static_assert(__builtin_offsetof(Unk_2433620, field_a0) == 0xa0, "Unk_2433620::field_a0");
 
 // 0x390 bytes, constructed by 0x7100c622f0.
 class Unk_23dc940 : public Unk_23c1a68 {
@@ -94,7 +87,7 @@ public:
     ~Unk_23dc940() override {}
     // Overrides the interfaces' type getter (slot 6 of the primary vtable).
     const Unk_239a418_Type* vf_type() override;
-    virtual void vf7() {}
+    virtual void vf7(const u64&) {}
     virtual void vf8() {}
     virtual u32 vf9() { return 0; }
     // Its key function (0x7100c628b0): the functions before it are inline.
@@ -131,9 +124,9 @@ public:
     virtual void vf30();
     virtual bool vf31();
     virtual void vf32();
-    virtual u32 vf33() { return 0; }
-    virtual Unk_239a418_Ref<Unk_23dc940_State> vf34(Unk_239a418_Allocator* allocator);
-    virtual void vf35(Unk_239a418_Ref<Unk_23dc940_State> state);
+    virtual bool vf33() { return false; }
+    virtual Unk_239a418_Ref<Unk_2433620> vf34(Unk_239a418_Allocator* allocator);
+    virtual void vf35(Unk_239a418_Ref<Unk_2433620> state);
     virtual u32 vf36() { return 0; }
     virtual void vf37() {}
     virtual f32 vf38() { return 0; }
@@ -167,22 +160,19 @@ public:
     Unk_2399140 field_240;
     u8 field_280;
     u64 field_288;
-    u64 field_290;
-    u64 field_298;
-    u32 field_2a0;
+    Unk_23c1a68_Vec field_290;
+    f32 field_2a0;
     u64 field_2a8;
     u64 field_2b0;
     u64 field_2b8;
-    u64 field_2c0;
+    Unk_23dc940_2c0* field_2c0;
     std::vector<u64, Unk_23c1a68_Allocator<u64>> field_2c8;
     u64 field_2f8;
     Unk_23c1a68_Vec field_300;
-    u64 field_310;
-    u64 field_318;
-    u64 field_320;
-    u64 field_328;
-    u64 field_330;
-    u64 field_338;
+    // Its position before the last one, its last one and the way between them (vf19).
+    Unk_23c1a68_Vec field_310;
+    Unk_23c1a68_Vec field_320;
+    Unk_23c1a68_Vec field_330;
     u8 field_340;
     u64 field_348;
     u64 field_350;

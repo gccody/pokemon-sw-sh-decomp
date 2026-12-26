@@ -3,6 +3,8 @@
 #include <flatbuffers/flatbuffers.h>
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
 // The tables that Unk_23e8ee0 (Unk_d250d0.cpp) and others write with
 // flatbuffers, with the functions flatc generates to make one: the fields in
 // their order, added from the largest to the smallest. Placeholder names, by
@@ -345,14 +347,12 @@ inline flatbuffers::Offset<Unk_da0960_Table> Unk_da0960(
 // The hash of an empty string (64-bit FNV-1's start).
 constexpr u64 Unk_d2ac00_kEmpty = 0xcbf29ce484222645;
 
-class Unk_239a418_Allocator;
-
-// A name: its hash and its characters.
+// A name: its hash, its characters and their count, and a reference.
 struct Unk_d250d0_Name {
     u64 field_0;
     const char* field_8;
     u64 field_10;
-    void* field_18;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_18;
 };
 PKMN_SIZE_ASSERT(Unk_d250d0_Name, 0x20);
 
