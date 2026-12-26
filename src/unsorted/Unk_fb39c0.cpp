@@ -105,13 +105,20 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_fb39c0_Parts, field_2e0, 0x2e0);
 
+struct Unk_fb39c0_Gauge {
+    u8 _0[0x18];
+    Unk_14aad40_Part* field_18;
+    u8 _20[0x3c0];
+};
+static_assert(sizeof(Unk_fb39c0_Gauge) == 0x3e0, "Unk_fb39c0_Gauge");
+
 struct Unk_fb39c0_Self {
     u8 _0[0x100];
     u8 field_100[0x1b0];
     Unk_239a418_Ref<Unk_fb39c0_Parts> field_2b0;
     u8 _2b8[0x208];
     u64 field_4c0;
-    void* field_4c8;
+    Unk_fb39c0_Gauge* field_4c8;  // the Pokemon's own, then its moves'
     u8 _4d0[0x68];
     Unk_239a418_Ref<Unk_239a418> field_538;
     u8 _540[0x90];
@@ -153,6 +160,11 @@ void Unk_fb5740(void* self, u32 place, u32 always) UNK_LOCAL;
 void Unk_fb5c80(void* self, u32 always) UNK_LOCAL;
 void Unk_fb5ed0(void* self) UNK_LOCAL;
 void Unk_fb64b0(void* shown, void* source) UNK_LOCAL;
+void Unk_fb6890(void* panes, u64 key, void* message, void* label, u32 place, u32 number) UNK_LOCAL;
+Unk_14aad40_Part* Unk_7a3a10(const Unk_14aaec0_Parts* parts, const u64& key);
+extern const u64 Unk_1f29238[4] UNK_LOCAL;
+extern const u64 Unk_1f29258 UNK_LOCAL;
+extern const u64 Unk_1f29260[4] UNK_LOCAL;
 
 struct Unk_fb7940_arg1 {
     u64 field_0;
@@ -369,4 +381,44 @@ void Unk_fb50a0(void* a0, u32 always) {
     }
     Unk_fb64b0(self->field_5d8, self->field_5d0);
     self->field_6b0 = self->field_6ac;
+}
+
+// Finds a part by its name's hash, unless the name is empty.
+inline Unk_14aad40_Part* Unk_fb6730_Take(void* parts, u64 key) {
+    return Unk_7a3a10(static_cast<const Unk_14aaec0_Parts*>(parts), key);
+}
+inline Unk_14aad40_Part* Unk_fb6730_Find(Unk_fb39c0_Self* self, u64 key) {
+    if (key == 0 || key == 0xcbf29ce484222645) {
+        return nullptr;
+    }
+    return Unk_fb6730_Take(self->field_2b0.m_ptr, key);
+}
+
+inline void Unk_fb6730_Write(Unk_23f4760* panes,
+                             const u64& key,
+                             Unk_239a418_Ref<Unk_239a418> message,
+                             const u64& label,
+                             u32 number) {
+    Unk_fb6890(panes, reinterpret_cast<u64>(&key), &message, const_cast<u64*>(&label), 0, number);
+}
+
+// Shows a move's points, or hides them where there are none.
+// 0x7100fb6730
+void Unk_fb6730(void* a0, void* a1, u32 place) {
+    Unk_fb39c0_Self* self = static_cast<Unk_fb39c0_Self*>(a0);
+    u32* points = static_cast<u32*>(a1);
+    const u32 most = points[0];
+    Unk_fb39c0_Gauge* gauge = &self->field_4c8[place + 1];
+    if (most != 0) {
+        Unk_23f4760* panes = self->Unk_Panes();
+        Unk_14bbd10(gauge, points);
+        Unk_fb6730_Write(panes, Unk_1f29238[place], self->field_6c0, Unk_1f29258, points[0]);
+        Unk_fb39c0_Play(panes, Unk_1f29260[place]);
+    }
+    if (Unk_14aad40_Part* part = gauge->field_18) {
+        part->field_58_0 = most != 0;
+    }
+    if (Unk_14aad40_Part* part = Unk_fb6730_Find(self, Unk_1f29238[place])) {
+        part->field_58_0 = most != 0;
+    }
 }
