@@ -16,11 +16,14 @@ public:
     u64 field_f8;
     Unk_24450e8_Name field_100;
     Unk_24450e8_Name field_120;
-    u8 _140[0x10];
+    u8 _140[0x1];
+    bool field_141;
+    u8 _142[0xe];
     Unk_add740_Callable field_150;
 };
 PKMN_OFFSET_ASSERT(Unk_e83e60_Object, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_e83e60_Object, field_120, 0x120);
+PKMN_OFFSET_ASSERT(Unk_e83e60_Object, field_141, 0x141);
 PKMN_OFFSET_ASSERT(Unk_e83e60_Object, field_150, 0x150);
 
 // What holds a message file.
