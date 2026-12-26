@@ -9,6 +9,10 @@
 struct Unk_2399d08_Fieldc0;
 template <typename>
 struct Unk_239a418_Ref;
+class Unk_239a418_Handle;
+template <class T>
+class Unk_5cb100_Array;
+using Unk_5cc6b0_Array = Unk_5cb100_Array<Unk_239a418_Ref<Unk_239a418_Handle>>;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -356,7 +360,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 u64 Unk_65d700();
 void Unk_65ccf0(Unk_2399d08_Fieldc0*);
 extern u32 Unk_2771620;
-void Unk_5cc6b0(u64, void*, void*);
+void Unk_5cc6b0(void*, Unk_5cc6b0_Array*, Unk_5cc6b0_Array*);
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -504,7 +508,8 @@ Unk_5bb840_Return Unk_5bb840(void* a0) {
 void Unk_5c7eb0(void* a0) {
     Unk_5c7eb0_Self* self = static_cast<Unk_5c7eb0_Self*>(a0);
     self->field_110 = false;
-    Unk_5cc6b0(reinterpret_cast<u64>(self->field_108), self->field_a8, self->field_e8);
+    Unk_5cc6b0(self->field_108, static_cast<Unk_5cc6b0_Array*>(self->field_a8),
+               reinterpret_cast<Unk_5cc6b0_Array*>(self->field_e8));
     Unk_5c7eb0_Self_e8* p0 = self->field_e8;
     u64 v0 = p0->field_48;
     if (v0 == 0) {

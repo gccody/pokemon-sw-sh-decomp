@@ -45,7 +45,7 @@ Unk_60f390_Result* Unk_60f390(void* self, u64 arg1, void* name);
 void Unk_60f440(void* self, u64 arg1, void* list);
 void Unk_611290(void* self, void* list);
 
-void Unk_63af60(void* a0, void* allocator);
+void Unk_63af60(Unk_640c00_Item* item, Unk_239a418_Allocator* allocator);
 void Unk_63b210(void* self, void* index, void* id);
 void Unk_63ca40(void* self, void* target, u32 mode);
 void Unk_63cd70(void* self, void* target);

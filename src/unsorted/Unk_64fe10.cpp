@@ -2,7 +2,13 @@
 // The calls that play a model's motions (src/unsorted/Unk_64e0a0.h).
 #include "unsorted/Unk_64e0a0.h"
 
-void Unk_650270(void*, void*, u64, void*, bool, u64);
+class Unk_5e20_Path;
+void Unk_650270(Unk_64e0a0_Player* player,
+                Unk_64e0a0_Model* model,
+                const void* root,
+                const Unk_5e20_Path& directory,
+                bool byTrack,
+                Unk_239a418_Allocator* allocator);
 
 // 0x710064fe10
 void Unk_64fe10(Unk_64e0a0_Player* player, Unk_64e0a0_Model* model, const void* root) {
@@ -36,6 +42,6 @@ void Unk_650800_call(Unk_64e0a0_Player* player,
                      Unk_64e0a0_Model* model,
                      const void* root,
                      Unk_239a418_Allocator* allocator) {
-    Unk_650270(player, model, reinterpret_cast<u64>(root), model->field_108->field_60, true,
-               reinterpret_cast<u64>(allocator));
+    Unk_650270(player, model, root,
+               reinterpret_cast<const Unk_5e20_Path&>(model->field_108->field_60), true, allocator);
 }

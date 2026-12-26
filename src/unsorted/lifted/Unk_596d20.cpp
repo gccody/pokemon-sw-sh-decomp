@@ -1,8 +1,18 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <arm_neon.h>
 #include <stdlib.h>
 #include <types.h>
+
+class Unk_239a418_Handle;
+template <class T>
+class Unk_239a418_Ref;
+template <class T>
+class Unk_5cb100_Array;
+struct Unk_5cd0c0_Filter;
+using Unk_5cc6b0_Weak = Unk_239a418_Ref<Unk_239a418_Handle>;
+using Unk_5cc6b0_Array = Unk_5cb100_Array<Unk_5cc6b0_Weak>;
 
 struct Unk_23982a8;
 struct Unk_2399d08_Fieldc0;
@@ -889,8 +899,8 @@ u64 Unk_5c26a0(void*, void*);
 void Unk_5c5b60(void*, void*);
 void Unk_5a0650(Unk_5a0610_Object*, f32);
 void Unk_5c6a10(void*);
-void Unk_5ccd00(u64, u32, u64, void*, u64);
-void Unk_5cd0c0(u64, void*, void*, void*, u64);
+bool Unk_5ccd00(void*, u32, Unk_5cc6b0_Array*, const Unk_5cc6b0_Weak&, float32x4_t*);
+bool Unk_5cd0c0(void*, Unk_5cc6b0_Array*, const Unk_5cc6b0_Weak&, Unk_5cd0c0_Filter*, float32x4_t*);
 
 // 0x7100596d20
 void Unk_596d20(u64 a0) {
@@ -1509,11 +1519,14 @@ void Unk_5c6e30(void* a0) {
 // 0x71005c81e0
 void Unk_5c81e0(void* a0, u32 a1, void* a2, u64 a3) {
     Unk_5c81e0_Self* self = static_cast<Unk_5c81e0_Self*>(a0);
-    Unk_5ccd00(reinterpret_cast<u64>(self->field_108), a1, self->field_a8, a2, a3);
+    Unk_5ccd00(self->field_108, a1, reinterpret_cast<Unk_5cc6b0_Array*>(self->field_a8),
+               *static_cast<const Unk_5cc6b0_Weak*>(a2), reinterpret_cast<float32x4_t*>(a3));
 }
 
 // 0x71005c8200
 void Unk_5c8200(void* a0, void* a1, void* a2, u64 a3) {
     Unk_5c8200_Self* self = static_cast<Unk_5c8200_Self*>(a0);
-    Unk_5cd0c0(reinterpret_cast<u64>(self->field_108), self->field_a8, a1, a2, a3);
+    Unk_5cd0c0(self->field_108, static_cast<Unk_5cc6b0_Array*>(self->field_a8),
+               *static_cast<const Unk_5cc6b0_Weak*>(a1), static_cast<Unk_5cd0c0_Filter*>(a2),
+               reinterpret_cast<float32x4_t*>(a3));
 }

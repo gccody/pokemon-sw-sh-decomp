@@ -55,7 +55,7 @@ public:
     f32 field_100;
     f32 field_104;
     f32 field_108;
-    u8 field_10c[0x34];  // not seen yet
+    Unk_5cbe20_Value field_110[3];
     Unk_5cbe20_Value field_140;
     u64 field_150;
     Unk_5cbe20_Value field_160[2];
@@ -73,6 +73,7 @@ PKMN_OFFSET_ASSERT(Unk_5cbe20, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_f0, 0xf0);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_100, 0x100);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_108, 0x108);
+PKMN_OFFSET_ASSERT(Unk_5cbe20, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_150, 0x150);
 PKMN_OFFSET_ASSERT(Unk_5cbe20, field_160, 0x160);

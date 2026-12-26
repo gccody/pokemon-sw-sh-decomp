@@ -11,6 +11,7 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_239c490.h"
 #include "unsorted/Unk_2771620.h"
@@ -19,6 +20,7 @@
 // Up to N objects in place, and their number.
 template <class T, size_t N>
 struct Unk_640c00_Array {
+    Unk_640c00_Array() : field_n(0) {}
     Unk_640c00_Array(const Unk_640c00_Array& other) {
         field_n = other.field_n;
         if (field_n > N)
@@ -55,6 +57,19 @@ struct Unk_239e4b0_Matrix {
 
 // What a shape is drawn with.
 struct Unk_640c00_Item {
+    Unk_640c00_Item()
+        : field_5f0(4),
+          field_608(0),
+          field_60c(0),
+          field_610(1),
+          field_614(1280),
+          field_616(720),
+          field_620(Unk_ConstantAs<Unk_239e4b0_Matrix>(Unk_1f07b90)),
+          field_660(Unk_ConstantAs<Unk_239e4b0_Matrix>(Unk_1f07b90)),
+          field_6a0(0xffffffff),
+          field_6a4(0),
+          field_6a8(1.0f) {}
+
     void Unk_SetSize(const u16& width, const u16& height) {
         field_614 = width;
         field_616 = height;
@@ -166,6 +181,7 @@ struct Unk_63ecc0 {
 
 class Unk_239e4b0 {
 public:
+    Unk_239e4b0();
     virtual ~Unk_239e4b0();
 
     // Draws with an entry of the shapes' vertices and indices.
