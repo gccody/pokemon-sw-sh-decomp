@@ -1,8 +1,10 @@
 // Scope: common
 //
-// The panel of a view with four states: what it plays from one state to the next.
+// The panel of a Pokemon in a view, with four states: what it shows, and what it plays from one
+// state to the next.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_e84250_Node.h"
 
@@ -18,34 +20,139 @@ void Unk_14e1a30(u64 pane, bool shown);
 extern const u64 Unk_1f29030 UNK_LOCAL;
 extern const u64 Unk_1f29038 UNK_LOCAL;
 extern const u64 Unk_1f290e8 UNK_LOCAL;
+extern const u64 Unk_1f29040 UNK_LOCAL;
+extern const u64 Unk_1f29048 UNK_LOCAL;
+extern const u64 Unk_1f29050 UNK_LOCAL;
+extern const u64 Unk_1f29058 UNK_LOCAL;
+extern const u64 Unk_1f29088 UNK_LOCAL;
+extern const u64 Unk_1f29090 UNK_LOCAL;
+extern const u64 Unk_1f29098 UNK_LOCAL;
+extern const u64 Unk_1f290a0 UNK_LOCAL;
+extern const u64 Unk_1f290a8 UNK_LOCAL;
+extern const u64 Unk_1f290b0 UNK_LOCAL;
+extern const u64 Unk_1f290b8 UNK_LOCAL;
+extern const u64 Unk_1f290c0 UNK_LOCAL;
+extern const u64 Unk_1f290c8 UNK_LOCAL;
+extern const u64 Unk_1f290d0 UNK_LOCAL;
+extern const u64 Unk_1f290d8 UNK_LOCAL;
+extern const u64 Unk_1f290e0 UNK_LOCAL;
+extern const u64 Unk_1f29060[5] UNK_LOCAL;
 extern const u64 Unk_1f290f0 UNK_LOCAL;
 extern const u64 Unk_1f290f8 UNK_LOCAL;
 extern const u64 Unk_1f29100 UNK_LOCAL;
 extern const u64 Unk_1f29108 UNK_LOCAL;
+extern const u64 Unk_1f29118[4] UNK_LOCAL;
+extern const u64 Unk_1f29138[4] UNK_LOCAL;
+extern const u64 Unk_1f29158[4] UNK_LOCAL;
+extern const u64 Unk_1f29178 UNK_LOCAL;
+extern const u64 Unk_1f29180 UNK_LOCAL;
 extern const u64 Unk_1f292a8 UNK_LOCAL;
+
+struct Unk_14aaec0_Parts;
+struct Unk_14aad40_Part {
+    u8 _0[0x58];
+    u8 field_58_0 : 1;
+};
+Unk_14aad40_Part* Unk_14aad40(const Unk_14aaec0_Parts* parts, const u64& key);
+void Unk_14bbd10(void* text, void* value);
+void* Unk_8f3180(void* parts, void* key);
+void Unk_14d6920(void* icons, u8 type, u32, void* part, u32, u32);
+void Unk_e83930(Unk_23f4760* panes, const u64& key, f32 value);
+void Unk_8f19b0(void* panes,
+                const u64& pane,
+                Unk_239a418_Ref<Unk_239a418> message,
+                const u64& label,
+                u32);
+void Unk_e83c60(u64 panes, void* part);
+void Unk_1500c40(u64);
+struct Unk_14abe00_Parts;
+void Unk_67d450(Unk_239a418* message, u64* label, Unk_239a418* texts);
+void Unk_1315b90(void* text, u32 place, u32 number, u32 width, u32, u32);
+void Unk_14ac370(Unk_14abe00_Parts* parts, u64 pane, u32);
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
+
+// What the panel shows of a Pokemon.
+struct Unk_fb3c00_Info {
+    bool field_0;
+    bool field_1;
+    u32 field_4[7];
+    u8 field_20;  // its two types
+    u8 field_21;
+    u8 field_22;
+    u32 field_24;
+    u8 field_28;
+    u32 field_2c;
+};
+PKMN_OFFSET_ASSERT(Unk_fb3c00_Info, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_fb3c00_Info, field_2c, 0x2c);
+
+struct Unk_fb39c0_Source {
+    u8 _0[0xc0];
+    u32 field_c0;  // two numbers: the first in the low half
+    u32 field_c4;  // a number of four digits, or -1
+};
+class Unk_fb39c0_Parts : public Unk_239a418 {
+public:
+    u8 _60[0x280];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Parts, field_2e0, 0x2e0);
 
 struct Unk_fb39c0_Self {
     u8 _0[0x100];
-    u8 field_100[0x5ac];
+    u8 field_100[0x1b0];
+    Unk_239a418_Ref<Unk_fb39c0_Parts> field_2b0;
+    u8 _2b8[0x208];
+    u64 field_4c0;
+    void* field_4c8;
+    u8 _4d0[0x68];
+    Unk_239a418_Ref<Unk_239a418> field_538;
+    u8 _540[0x90];
+    Unk_fb39c0_Source* field_5d0;
+    u8 field_5d8[0xd0];
+    u32 field_6a8;
     u32 field_6ac;
-    u8 _6b0[4];
+    u32 field_6b0;
     bool field_6b4;
     bool field_6b5;
     bool field_6b6;
-    u8 _6b7[0x29];
+    u8 _6b7[9];
+    Unk_239a418_Ref<Unk_239a418> field_6c0;
+    Unk_14aad40_Part* field_6c8;
+    Unk_14aad40_Part* field_6d0;
+    Unk_14aad40_Part* field_6d8;
     bool field_6e0;
     bool field_6e1;
     bool field_6e2;
 
     Unk_23f4760* Unk_Panes() { return reinterpret_cast<Unk_23f4760*>(field_100); }
 };
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_538, 0x538);
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_6a8, 0x6a8);
 PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_6ac, 0x6ac);
+PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_6c0, 0x6c0);
 PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_6b4, 0x6b4);
 PKMN_OFFSET_ASSERT(Unk_fb39c0_Self, field_6e0, 0x6e0);
 
 bool Unk_fb78a0(void* self) UNK_LOCAL;
 void Unk_fb7930_update() UNK_LOCAL;
 void Unk_fb4010(void* self) UNK_LOCAL;
+void Unk_fb50a0(void* self, u32 always) UNK_LOCAL;
+bool Unk_fb55e0(void* source, void* shown, void* changes) UNK_LOCAL;
+void Unk_fb5740(void* self, u32 place, u32 always) UNK_LOCAL;
+void Unk_fb5c80(void* self, u32 always) UNK_LOCAL;
+void Unk_fb5ed0(void* self) UNK_LOCAL;
+void Unk_fb64b0(void* shown, void* source) UNK_LOCAL;
 
 struct Unk_fb7940_arg1 {
     u64 field_0;
@@ -124,4 +231,142 @@ void Unk_fb39c0(void* a0, u32 state) {
     self->field_6b6 = false;
     Unk_fb4010(self);
     Unk_e82ef0(panes, true);
+}
+
+inline Unk_14aad40_Part* Unk_fb3c00_Part(Unk_fb39c0_Self* self, const u64& key) {
+    return Unk_14aad40(reinterpret_cast<const Unk_14aaec0_Parts*>(self->field_2b0.m_ptr), key);
+}
+
+inline Unk_239a418_Ref<Unk_239a418> Unk_fb3c00_Icons(Unk_fb39c0_Self* self) {
+    if (self->field_538.m_ptr == nullptr) {
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    return self->field_538;
+}
+
+// Takes over what a Pokemon's panel shows.
+// 0x7100fb3c00
+void Unk_fb3c00(void* a0, void* a1, u64 a2) {
+    Unk_fb39c0_Self* self = static_cast<Unk_fb39c0_Self*>(a0);
+    Unk_fb3c00_Info* info = static_cast<Unk_fb3c00_Info*>(a1);
+    Unk_23f4760* panes = self->Unk_Panes();
+    self->field_5d0 = reinterpret_cast<Unk_fb39c0_Source*>(a2);
+    self->field_6a8 = info->field_2c;
+    self->field_6b4 = info->field_0;
+    Unk_fb39c0_Play(panes, info->field_0 ? Unk_1f29030 : Unk_1f29038);
+    Unk_fb39c0_Play(panes, info->field_1 ? Unk_1f29040 : Unk_1f29048);
+    if (self->field_4c8 == nullptr) {
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    Unk_14bbd10(self->field_4c8, info->field_4);
+    {
+        const Unk_239a418_Ref<Unk_239a418> icons = Unk_fb3c00_Icons(self);
+        void* first = Unk_8f3180(self->field_2b0.m_ptr, const_cast<u64*>(&Unk_1f29050));
+        Unk_14d6920(icons.m_ptr, info->field_20, 1, first, 0, 0);
+        Unk_14aad40_Part* second = static_cast<Unk_14aad40_Part*>(
+            Unk_8f3180(self->field_2b0.m_ptr, const_cast<u64*>(&Unk_1f29058)));
+        if (info->field_20 != info->field_21) {
+            second->field_58_0 = true;
+            Unk_14d6920(icons.m_ptr, info->field_21, 1, second, 0, 0);
+        } else {
+            second->field_58_0 = false;
+        }
+    }
+    for (u32 i = 0; i < 5; ++i) {
+        Unk_14aad40_Part* part = Unk_fb3c00_Part(self, Unk_1f29060[i]);
+        part->field_58_0 = i <= info->field_28;
+    }
+    Unk_e83930(panes, Unk_1f29088, info->field_22);
+    const u32 kind = info->field_24;
+    Unk_8f19b0(panes, Unk_1f29090, self->field_6c0, Unk_1f29098, 10);
+    Unk_8f19b0(panes, Unk_1f290a0, self->field_6c0, info->field_24 == 2 ? Unk_1f290a8 : Unk_1f290b0,
+               10);
+    Unk_fb3c00_Part(self, Unk_1f290b8)->field_58_0 = kind != 0;
+    Unk_8f19b0(panes, Unk_1f290c0, self->field_6c0, Unk_1f290c8, 10);
+    Unk_8f19b0(panes, Unk_1f290d0, self->field_6c0, Unk_1f290d8, 10);
+    Unk_e83c60(reinterpret_cast<u64>(panes), Unk_fb3c00_Part(self, Unk_1f290e0));
+    Unk_fb4010(self);
+    Unk_fb50a0(self, 1);
+    self->field_6b5 = false;
+    self->field_6b6 = false;
+    if (self->field_4c0 != 0) {
+        Unk_1500c40(self->field_4c0);
+    }
+}
+
+// What has changed.
+struct Unk_fb50a0_Changes {
+    bool field_0;
+    bool field_1;
+    bool field_2;
+    bool field_3;
+};
+
+inline void Unk_fb50a0_Show(Unk_fb39c0_Self* self, const u64& key, bool shown) {
+    Unk_14aad40_Part* part = Unk_fb3c00_Part(self, key);
+    if (part == nullptr) {
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    part->field_58_0 = shown;
+}
+
+// Shows what has changed since the last time, or all of it if told to.
+// 0x7100fb50a0
+void Unk_fb50a0(void* a0, u32 always) {
+    Unk_fb39c0_Self* self = static_cast<Unk_fb39c0_Self*>(a0);
+    if (self->field_5d0 == nullptr) {
+        return;
+    }
+    const bool forced = always == 1;
+    Unk_fb50a0_Changes changes = {};
+    const bool moved = Unk_fb55e0(self->field_5d0, self->field_5d8, &changes);
+    const bool other = self->field_6ac != self->field_6b0;
+    Unk_fb5740(self, 0, always);
+    Unk_fb5740(self, 1, always);
+    Unk_fb5740(self, 2, always);
+    Unk_fb5740(self, 3, always);
+    Unk_fb5c80(self, always);
+    const bool all = forced | other;
+    if (all || changes.field_3) {
+        Unk_fb5ed0(self);
+    }
+    if (moved || all) {
+        for (u32 i = 0; i < 4; ++i) {
+            Unk_fb50a0_Show(self, Unk_1f29118[i], true);
+            Unk_fb50a0_Show(self, Unk_1f29138[i], true);
+            if (i != 0) {
+                Unk_fb50a0_Show(self, Unk_1f29158[i], false);
+            }
+        }
+    }
+    if (all || changes.field_2) {
+        const u32 number = self->field_5d0->field_c4;
+        if (self->field_6b4) {
+            Unk_23f4760* panes = self->Unk_Panes();
+            Unk_14aad40_Part*& part = self->field_6c8;
+            Unk_239a418_Ref2<Unk_fb39c0_Parts> parts(self->field_2b0);
+            Unk_239a418_Ref<Unk_239a418> digits = parts.Get()->field_2e0;
+            if (number != static_cast<u32>(-1)) {
+                Unk_1315b90(digits.m_ptr, 0, number / 1000 % 10, 1, 2, 1);
+                Unk_1315b90(digits.m_ptr, 1, number / 100 % 10, 1, 2, 1);
+                Unk_1315b90(digits.m_ptr, 2, number / 10 % 10, 1, 2, 1);
+                Unk_1315b90(digits.m_ptr, 3, number % 10, 1, 2, 1);
+                Unk_239a418* message = self->field_6c0.m_ptr;
+                Unk_67d450(message, const_cast<u64*>(&Unk_1f29178),
+                           Unk_239a418_Ref2<Unk_239a418>(parts.Get()->field_2e8).Get());
+                Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.Get()),
+                            reinterpret_cast<u64>(&Unk_1f29180), 10);
+                Unk_e83c60(reinterpret_cast<u64>(panes), part);
+            }
+            part->field_58_0 = number != static_cast<u32>(-1);
+            self->field_6d0->field_58_0 = false;
+        } else {
+            const bool has = number != static_cast<u32>(-1);
+            const bool own = self->field_6ac == 1;
+            self->field_6d0->field_58_0 = has && own;
+            self->field_6c8->field_58_0 = false;
+        }
+    }
+    Unk_fb64b0(self->field_5d8, self->field_5d0);
+    self->field_6b0 = self->field_6ac;
 }
