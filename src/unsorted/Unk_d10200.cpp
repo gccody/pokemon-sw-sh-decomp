@@ -16,10 +16,8 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_239a418.h"
-
-// The scale (1, 1, 1, 0) a transform is reset to.
-extern const Unk_23c1a68_Vec Unk_1f07bd0;
 
 // Unk_23dcdd0's functions on the elements of its field_448 whose first word
 // is the name given (0x7100c6cf50 and 0x7100c6d400, not decompiled): the
@@ -120,7 +118,7 @@ Unk_d10200_Object::Unk_d10200_Object(Unk_239a418_Allocator* allocator,
       field_550(0.0f),
       field_554(0.0f),
       field_560(),
-      field_570(Unk_1f07bd0),
+      field_570(Unk_ConstantAs<Unk_23c1a68_Vec>(Unk_1f07bd0)),
       field_580(false),
       field_584(0) {
     const Unk_ccb8c0_Arg* table = arg->GetPointer<Unk_ccb8c0_Arg>(4);

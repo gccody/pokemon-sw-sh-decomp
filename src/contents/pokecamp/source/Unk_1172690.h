@@ -160,10 +160,6 @@ struct Unk_241c218_Vec {
 };
 PKMN_SIZE_ASSERT(Unk_241c218_Vec, 0x10);
 
-// The rotation (0, 0, 0, 1) and the scale (1, 1, 1, 0) a transform is reset to.
-extern const Unk_241c218_Vec Unk_1f07bd0;
-extern const Unk_241c218_Vec Unk_1f07af0;
-
 struct Unk_241c218_Self {
     u8 _0[0x68];
     Unk_239a418_Ref<Unk_239a418_Handle> field_68;

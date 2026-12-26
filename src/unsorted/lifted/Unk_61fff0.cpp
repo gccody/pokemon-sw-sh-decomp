@@ -6,6 +6,9 @@
 #include <new>
 
 #include "gflib3/Unk_5e2bc0.h"
+struct Unk_239bfa0_Kind {
+    u32 field_0;
+};
 
 struct Unk_239a418_Handle;
 struct Unk_239a498;
@@ -873,7 +876,7 @@ struct Unk_633fe0_Arg1 {
 };
 struct Unk_633fe0_Local38_0_58;
 struct Unk_239dbe0 {
-    Unk_239dbe0(u32);
+    Unk_239dbe0(Unk_239bfa0_Kind);
     u8 _0[0x8];
     Unk_633fe0_Arg1* field_8;
     Unk_239dbe0* field_10;
@@ -2112,7 +2115,7 @@ Unk_239dbe0* Unk_633fe0(void* a0, void* a1, void* a2) {
     if (r1 == nullptr) {
         p1_->vf23();
     }
-    new (r1) Unk_239dbe0(*p2_);
+    new (r1) Unk_239dbe0(*reinterpret_cast<Unk_239bfa0_Kind*>(p2_));
     r1->field_8 = p1_;
     r1->field_10 = r1;
     r1->field_18 = 0x150;
