@@ -8,7 +8,7 @@ struct Unk_76a5c0_Result {
     u8 field_278;
 };
 PKMN_OFFSET_ASSERT(Unk_76a5c0_Result, field_278, 0x278);
-u32 Unk_76c560(u32, u32);
+u32 Unk_76c560(u32, u16);
 struct Unk_23a0ed0;
 bool Unk_67d080(Unk_23a0ed0*, u32, void*);
 extern u8 Unk_2779b80 __attribute__((visibility("hidden")));

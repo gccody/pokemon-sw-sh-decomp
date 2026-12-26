@@ -11,6 +11,8 @@
 #include <cstring>
 #include <random>
 
+#include <flatbuffers/flatbuffers.h>
+
 #include "unsorted/Unk_13630d0.h"
 #include "unsorted/Unk_1364030.h"
 #include "unsorted/Unk_136c4d0.h"
@@ -78,10 +80,74 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_e913f0_Manager, field_3b0, 0x3b0);
 
+// What the lookups by an area's name read of a document's data.
+struct Unk_AreaName : flatbuffers::Table {
+    u64 field_6() const { return GetField<u64>(6, 0); }
+};
+struct Unk_Area : flatbuffers::Table {
+    const Unk_AreaName* field_4() const { return GetPointer<const Unk_AreaName*>(4); }
+};
+struct Unk_Document : flatbuffers::Table {
+    using Areas = flatbuffers::Vector<flatbuffers::Offset<Unk_Area>>;
+    const Areas* field_4() const { return GetPointer<const Areas*>(4); }
+    bool field_3e() const { return GetField<u8>(0x3e, 0) != 0; }
+};
+
+struct Unk_24ba5a8_Type {
+    u8 _0[0x90];
+    Unk_239a418_Ref<Unk_e913f0_Manager> field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_90, 0x90);
+extern Unk_24ba5a8_Type* Unk_24ba5a8;
+u64 Unk_d25c50();  // the place's name, hashed
+
+static inline bool Unk_HasArea(const Unk_Document* document, u64 name) {
+    const auto* areas = document->field_4();
+    for (auto area = areas->begin(); area != areas->end(); ++area) {
+        if ((*area)->field_4()->field_6() == name)
+            return true;
+    }
+    return false;
+}
+
+// The flag of the first document with an area of this name.
+static inline bool Unk_FlagOf(const Unk_e913f0_Manager* manager, u64 name) {
+    for (const auto& entry : manager->field_3b0) {
+        const auto* document =
+            reinterpret_cast<const Unk_Document*>(manager->Unk_Root(entry.first));
+        if (Unk_HasArea(document, name))
+            return document->field_3e();
+    }
+    return false;
+}
+
+// 0x7100d62b60: the flag of the document that has the place we're at.
+bool Unk_d62b60() {
+    const u64 name = Unk_d25c50();
+    Unk_239a418_Ref<Unk_e913f0_Manager> manager = Unk_24ba5a8->field_90;
+    return Unk_FlagOf(manager.m_ptr, name);
+}
+
+// 0x7100e905e0: the area `a1` names in any document, and the document's key.
+void* Unk_e905e0(void* a0, void* a1, void* a2) {
+    const auto* self = static_cast<const Unk_e913f0_Manager*>(a0);
+    for (const auto& entry : self->field_3b0) {
+        const u64 name = *static_cast<const u64*>(a1);
+        const auto* document =
+            reinterpret_cast<const Unk_Document*>(self->Unk_Root(entry.second.field_0));
+        const auto* areas = document->field_4();
+        for (auto area = areas->begin(); area != areas->end(); ++area) {
+            if (name == (*area)->field_4()->field_6()) {
+                *static_cast<u64*>(a2) = entry.second.field_0;
+                return const_cast<Unk_Area*>(*area);
+            }
+        }
+    }
+    return nullptr;
+}
+
 struct Unk_e90cc0_Self;
 Unk_5cfaf0_Name Unk_e90cc0(const Unk_e90cc0_Self* self, const Unk_5cfaf0_Name& name);
-// The area `a1` names in any document, and the document's key.
-void* Unk_e905e0(void* a0, void* a1, void* a2);
 // The quaternion of three angles, in radians.
 float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
 
