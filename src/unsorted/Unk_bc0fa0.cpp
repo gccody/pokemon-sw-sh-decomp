@@ -19,7 +19,7 @@
 #include "unsorted/unk_133d350/Unk_13a4f20.h"
 
 Unk_d0c0_String Unk_76d200(const char* a, const char* b);
-void Unk_c160c0(void* self, void* pair);
+void Unk_c160c0(void* self, void* pair, void* params);
 void Unk_c17320(void* self, void* params);
 
 struct Unk_bc80f0 {
@@ -120,7 +120,7 @@ void Unk_bc0fa0(void* a0, void* a1, void* a2) {
     const Unk_bc0fa0_Demo& demo = *static_cast<const Unk_bc0fa0_Demo*>(a1);
     const Unk_13a4f20& params = *static_cast<const Unk_13a4f20*>(a2);
     Unk_bc0fa0_Pair pair = {self->field_2b8.m_ptr->field_80, self->field_2b8.m_ptr->field_78};
-    Unk_c160c0(self->field_2b8.m_ptr, &pair);
+    Unk_c160c0(self->field_2b8.m_ptr, &pair, a2);
     Unk_c17320(self->field_2b8.m_ptr, a2);
     if (demo.field_50.field_0 != 0x83d72eaa5aa1a7bb) {
         char path[0x100];
