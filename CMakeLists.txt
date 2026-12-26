@@ -269,13 +269,24 @@ pkmn_library_settings(lib/curl
 # memset(..., 16)). Its containers are libc++'s (RTTI
 # std::__1::list<nn::nex::URLProbe, nn::nex::MemAllocator<...>>), so libc++
 # 7.0.1's headers come first; lib/nex/include holds the reconstructed headers,
-# lib/rapidjson the headers of RapidJSON 1.1.0, which it reads JSON with.
+# lib/rapidjson the headers of RapidJSON 1.1.0, which it reads JSON with, and
+# lib/wslay/lib/includes those of the wslay it links.
 pkmn_library_settings(lib/nex
   EVIDENCE "docs/compiler.md, section NEX 4.6.8"
   DEFINES _GNU_SOURCE _LIBCPP_HAS_MUSL_LIBC _LIBCPP_HAS_THREAD_API_PTHREAD
   OPTIONS -fstrict-aliasing -fno-builtin
-  INCLUDES lib/nex/include lib/rapidjson
+  INCLUDES lib/nex/include lib/rapidjson lib/wslay/lib/includes
   SYSTEM_INCLUDES include/libcxx)
+
+# wslay, the WebSocket library inside NEX's web socket client: NEX's own flags
+# (with clang's builtins or the global -fno-strict-aliasing its functions have
+# other sizes), and the config.h that upstream's sources include, which is
+# reconstructed from the binary (lib/wslay/README.md).
+pkmn_library_settings(lib/wslay
+  EVIDENCE "docs/compiler.md, section wslay"
+  DEFINES HAVE_CONFIG_H
+  OPTIONS -fstrict-aliasing -fno-builtin
+  INCLUDES lib/wslay/lib lib/wslay/lib/includes)
 
 # FreeType 2.8.1, which YEBIS's SiGfx links: the game's clang 7.0.x and global
 # flags, FreeType's default ftoption.h, and FT2_BUILD_LIBRARY, which its own

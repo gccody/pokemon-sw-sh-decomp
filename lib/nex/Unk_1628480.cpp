@@ -1,12 +1,11 @@
 // Scope: common
 #include <algorithm>
 #include <nn/nex/InstanceTable.h>
+#include <wslay/wslay.h>
 
 struct Unk_15bb700;
 void Unk_15bb7c0_peek(const Unk_15bb700* self, void* out, size_t size);
 void Unk_15bb850_skip(Unk_15bb700* self, size_t size);
-struct Unk_162bf70;
-void Unk_162bf70_set(Unk_162bf70* self, u32 value);
 extern "C" int curl_easy_recv(void* handle, void* buffer, size_t size, size_t* read);
 struct Unk_1628480_58 {
     void* field_0;
@@ -35,16 +34,16 @@ s64 Unk_1628480(void* a0, void* error, void* out, size_t size) {
     } else {
         int code = curl_easy_recv(handle->field_0, out, size, &read);
         if (code == 81) {
-            Unk_162bf70_set(static_cast<Unk_162bf70*>(error), -401);
+            wslay_event_set_error(static_cast<wslay_event_context_ptr>(error), WSLAY_ERR_WOULDBLOCK);
             return -1;
         }
         if (code != 0) {
-            Unk_162bf70_set(static_cast<Unk_162bf70*>(error), -400);
+            wslay_event_set_error(static_cast<wslay_event_context_ptr>(error), WSLAY_ERR_CALLBACK_FAILURE);
             return -1;
         }
     }
     if (read == 0) {
-        Unk_162bf70_set(static_cast<Unk_162bf70*>(error), -400);
+        wslay_event_set_error(static_cast<wslay_event_context_ptr>(error), WSLAY_ERR_CALLBACK_FAILURE);
         return -1;
     }
     return read;

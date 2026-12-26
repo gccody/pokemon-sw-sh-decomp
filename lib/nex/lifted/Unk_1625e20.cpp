@@ -4,11 +4,8 @@
 #include <types.h>
 #include <new>
 #include <types.h>
+#include <wslay/wslay.h>
 
-struct Unk_162c010;
-struct Unk_162c030;
-struct Unk_162cca0;
-struct Unk_162ccc0;
 namespace nn { namespace nex { struct Buffer; } }
 namespace nn { namespace nex { struct ByteStream; } }
 namespace nn { namespace nex { struct CriticalSection; } }
@@ -300,54 +297,6 @@ struct Unk_2453ee8 {
 struct nn::nex::ObjectThreadRoot {
     ~ObjectThreadRoot();
 };
-struct Unk_162af60_Self_0 {
-    u64 _0[0x2];
-    bool field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_162af60_Self_0, field_10, 0x10);
-struct Unk_162bab0_Self {
-    u8 _0[0x2];
-    u8 field_2;
-    u8 _3[0x1];
-    u32 field_4;
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_162bab0_Self, field_2, 0x2);
-PKMN_OFFSET_ASSERT(Unk_162bab0_Self, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_162bab0_Self, field_8, 0x8);
-struct Unk_162c040_Arg3_0 {
-    u64 _0[0x219];
-    u64 field_10c8;
-};
-PKMN_OFFSET_ASSERT(Unk_162c040_Arg3_0, field_10c8, 0x10c8);
-struct Unk_162c040_Arg3 {
-    Unk_162c040_Arg3_0* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_162c040_Arg3, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_162c040_Arg3, field_8, 0x8);
-struct Unk_162c060_Arg3_0 {
-    u64 _0[0x218];
-    u64 field_10c0;
-};
-PKMN_OFFSET_ASSERT(Unk_162c060_Arg3_0, field_10c0, 0x10c0);
-struct Unk_162c060_Arg3 {
-    Unk_162c060_Arg3_0* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_162c060_Arg3, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_162c060_Arg3, field_8, 0x8);
-struct Unk_162c080_Arg2_0 {
-    u64 _0[0x21a];
-    u64 field_10d0;
-};
-PKMN_OFFSET_ASSERT(Unk_162c080_Arg2_0, field_10d0, 0x10d0);
-struct Unk_162c080_Arg2 {
-    Unk_162c080_Arg2_0* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_162c080_Arg2, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_162c080_Arg2, field_8, 0x8);
 struct Unk_27f9000_Data {
     u64 _0[0xc3];
     u64 field_618;
@@ -362,11 +311,6 @@ struct Unk_27f9610_Data {
 PKMN_OFFSET_ASSERT(Unk_27f9610_Data, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_27f9610_Data, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_27f9610_Data, field_10, 0x10);
-struct Unk_162cb50_Self_0 {
-    u64 _0[0x1];
-    Unk_162cb50_Self_0* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_162cb50_Self_0, field_8, 0x8);
 struct Unk_162d790_Arg1 {
     u64 _0[0x2];
     u64 field_10;
@@ -387,17 +331,7 @@ void Unk_1628480(void*, void*, void*, u64);
 void Unk_1628770(void*, void*, void*, u64, u32);
 extern "C" char* strncpy(char*, const char*, unsigned long);
 extern "C" unsigned long strlen(const char*);
-void Unk_162ab80(void*, u32, void*, u64);
-u32 Unk_162bf90(void*);
-void Unk_162bb20(void*);
-u32 Unk_162c030_get(const Unk_162c030*);
-void Unk_162c010_get(const Unk_162c010*);
 u32 Unk_1617770(s32);
-u32 Unk_162adb0(void*, void*, u64);
-void* Unk_162ccc0_check(const Unk_162ccc0*);
-u64* Unk_162cca0_get(const Unk_162cca0*);
-void Unk_162cae0(u64);
-void Unk_162cc70(void*);
 extern "C" void* malloc(unsigned long);
 extern Unk_27f9000_Data Unk_27f9000 __attribute__((visibility("hidden")));
 extern Unk_27f9610_Data Unk_27f9610 __attribute__((visibility("hidden")));
@@ -553,23 +487,23 @@ void Unk_162a130(void* a0, u32 a1, void* a2) {
     strncpy(reinterpret_cast<char*>(&l0), static_cast<const char*>(a2), 0x80);
     void* p0 = self->field_68;
     u64 r0 = strlen(static_cast<const char*>(a2));
-    Unk_162ab80(p0, a1, a2, r0);
+    wslay_event_queue_close(static_cast<wslay_event_context_ptr>(p0), a1, static_cast<const u8*>(a2), r0);
     reinterpret_cast<Unk_162a130_Self_e8*>(&self->field_e8)->vf2();
     u32 v1 = self->field_0;
     if (v1 == 0) {
         void* p1 = self->field_68;
-        u32 r1 = Unk_162bf90(p1);
+        u32 r1 = wslay_event_want_write(static_cast<wslay_event_context_ptr>(p1));
         void* p2 = self->field_68;
         if (r1 != 0) {
-            Unk_162bb20(p2);
+            wslay_event_send(static_cast<wslay_event_context_ptr>(p2));
             void* p3 = self->field_68;
-            u32 r2 = Unk_162c030_get(static_cast<const Unk_162c030*>(p3));
+            u32 r2 = wslay_event_get_close_sent(static_cast<wslay_event_context_ptr>(p3));
             if (r2 != 0) {
                 self->field_d9 = 1;
                 self->field_0 = 3;
             }
         } else {
-            Unk_162c010_get(static_cast<const Unk_162c010*>(p2));
+            wslay_event_get_write_enabled(static_cast<wslay_event_context_ptr>(p2));
         }
     }
     reinterpret_cast<Unk_162a130_Self_e8*>(&self->field_e8)->vf4();
@@ -635,97 +569,6 @@ void Unk_162a900(void* a0) {
 void Unk_162aa80(void* a0) {
     static_cast<nn::nex::ObjectThreadRoot*>(a0)->~ObjectThreadRoot();
     Unk_15b6e10(a0);
-}
-
-// 0x710162af60
-void Unk_162af60(void* a0, void* a1, u64 a2) {
-    Unk_162af60_Self_0** self = static_cast<Unk_162af60_Self_0**>(a0);
-    if (Unk_162adb0(self, a1, a2) != 0) {
-        return;
-    }
-    (*self)->field_10 = false;
-}
-
-// 0x710162bab0
-void* Unk_162bab0(void* a0) {
-    Unk_162bab0_Self* self = static_cast<Unk_162bab0_Self*>(a0);
-    self->field_4 = 0;
-    self->field_2 = -1;
-    void* p0 = self->field_8;
-    void* p1;
-    if (p0 == nullptr) {
-        p1 = p0;
-    } else {
-        void* r0;
-        for (;;) {
-            r0 = Unk_162ccc0_check(static_cast<const Unk_162ccc0*>(self->field_8));
-            if (static_cast<u32>(reinterpret_cast<u64>(r0)) != 0) {
-                break;
-            }
-            u64* r1 = Unk_162cca0_get(static_cast<const Unk_162cca0*>(self->field_8));
-            if (r1 != nullptr) {
-                Unk_162cae0(*r1);
-                Unk_162cae0(reinterpret_cast<u64>(r1));
-            }
-            Unk_162cc70(self->field_8);
-        }
-        p1 = r0;
-    }
-    return p1;
-}
-
-// 0x710162c040
-void Unk_162c040(u64 a0, u64 a1, u32 a2, void* a3) {
-    Unk_162c040_Arg3* p3_ = static_cast<Unk_162c040_Arg3*>(a3);
-    Unk_162c040_Arg3_0* p0 = p3_->field_0;
-    reinterpret_cast<void (*)(void*, u64, u64, u32, u64)>(p0->field_10c8)(p0, a0, a1, a2, p3_->field_8);
-}
-
-// 0x710162c060
-void Unk_162c060(u64 a0, u64 a1, u32 a2, void* a3) {
-    Unk_162c060_Arg3* p3_ = static_cast<Unk_162c060_Arg3*>(a3);
-    Unk_162c060_Arg3_0* p0 = p3_->field_0;
-    reinterpret_cast<void (*)(void*, u64, u64, u32, u64)>(p0->field_10c0)(p0, a0, a1, a2, p3_->field_8);
-}
-
-// 0x710162c080
-void Unk_162c080(u64 a0, u64 a1, void* a2) {
-    Unk_162c080_Arg2* p2_ = static_cast<Unk_162c080_Arg2*>(a2);
-    Unk_162c080_Arg2_0* p0 = p2_->field_0;
-    reinterpret_cast<void (*)(void*, u64, u64, u64)>(p0->field_10d0)(p0, a0, a1, p2_->field_8);
-}
-
-// 0x710162cac0
-void Unk_162cac0(u64 a0) {
-    u64 v0 = Unk_27f9000.field_618;
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(u64)>(v0)(a0);
-        return;
-    }
-    malloc(a0);
-}
-
-// 0x710162cb00
-void Unk_162cb00(u64 a0, u64 a1) {
-    Unk_27f9610.field_8 = a0;
-    Unk_27f9610.field_10 = a1;
-    Unk_27f9610.field_0 = a0 != 0;
-}
-
-// 0x710162cb50
-void Unk_162cb50(void* a0) {
-    Unk_162cb50_Self_0** self = static_cast<Unk_162cb50_Self_0**>(a0);
-    if (self == nullptr) {
-        return;
-    }
-    Unk_162cb50_Self_0* p0 = *self;
-    Unk_162cb50_Self_0* p1 = p0;
-    while (p1 != nullptr) {
-        Unk_162cb50_Self_0* p2 = p1->field_8;
-        Unk_162cae0(reinterpret_cast<u64>(p1));
-        p1 = p2;
-    }
-    Unk_162cae0(reinterpret_cast<u64>(self));
 }
 
 // 0x710162d790

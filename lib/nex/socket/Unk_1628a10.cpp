@@ -16,7 +16,7 @@ class Context;
 }  // namespace nn
 
 // 0x71016283c0: ends the thread and frees what the last connection had.
-void* Unk_16283c0(void* self);
+void Unk_16283c0(void* self);
 // 0x71015bca70: the string's length.
 u64 Unk_15bca70(const nn::nex::String* self);
 // 0x71015bc5d0: whether the two texts are equal.
@@ -35,10 +35,6 @@ s32 Unk_162a710(void*, nn::ssl::Context* context, Unk_162a710_Arg2* a2);
 struct Unk_162a700;
 void Unk_162a700_update(Unk_162a700* self, u32 value);
 
-struct Unk_162af60_Arg {
-    u64 field_0[8];
-};
-u32 Unk_162af60(void* self, void* a1, u64 a2);
 
 // 0x7101629440: sends the request.
 bool Unk_1629440(void* self);
@@ -75,8 +71,8 @@ bool Unk_1628a10_Self::Unk_1628a10(const nn::nex::String& url, const nn::nex::St
     if (!field_58->Unk_1628e50(&options)) {
         return false;
     }
-    Unk_162af60_Arg arg = {};
-    if (Unk_162af60(&field_68, &arg, reinterpret_cast<u64>(this)) != 0) {
+    wslay_event_callbacks arg = {};
+    if (wslay_event_context_client_init(&field_68, &arg, this) != 0) {
         return false;
     }
     field_60 = new Unk_1628a10_Request(protocol);

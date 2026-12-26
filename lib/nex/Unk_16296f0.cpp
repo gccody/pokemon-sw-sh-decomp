@@ -1,16 +1,12 @@
 // Scope: common
 // NEX: a connection starts: its callbacks, its times, and what waited to be sent.
 #include <types.h>
+#include <wslay/wslay.h>
 
-struct Unk_162ad70;
 struct Unk_15bb700;
-struct Unk_162ad70_arg1 {
-    void* _0[8];
-};
-void Unk_162ad70_set(Unk_162ad70* self, const Unk_162ad70_arg1* value);
 void Unk_15bb700_write(Unk_15bb700* self, const void* data, size_t size);
 u32 Unk_162a330(void* self, size_t data, size_t size, void* sent);
-extern const Unk_162ad70_arg1 Unk_2453cf8 __attribute__((visibility("hidden")));
+extern const wslay_event_callbacks Unk_2453cf8 __attribute__((visibility("hidden")));
 
 struct Unk_Time {
     Unk_Time(u64 value) : m_value(value) {}
@@ -50,7 +46,7 @@ struct Unk_16296f0_Self {
     u8 _4[0x54];
     u8* field_58;
     u8 _60[8];
-    Unk_162ad70* field_68;
+    wslay_event_context_ptr field_68;
     u64 field_70;
     u8 _78[8];
     u64 field_80;
@@ -67,8 +63,8 @@ PKMN_OFFSET_ASSERT(Unk_16296f0_Self, field_e8, 0xe8);
 void Unk_16296f0(void* a0, const void* data, size_t size) {
     Unk_16296f0_Self* self = static_cast<Unk_16296f0_Self*>(a0);
     self->field_e8.Enter();
-    Unk_162ad70_arg1 callbacks = Unk_2453cf8;
-    Unk_162ad70_set(self->field_68, &callbacks);
+    wslay_event_callbacks callbacks = Unk_2453cf8;
+    wslay_event_config_set_callbacks(self->field_68, &callbacks);
     const Unk_Time now = Unk_Now();
     const Unk_Time last = now + self->field_88 * 5;
     const Unk_Time next = now + self->field_88;
