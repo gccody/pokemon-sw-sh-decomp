@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7d30c0_Self;
 struct Unk_7c2d80_Main;
 struct Unk_7ee6b0;
 struct Unk_8aac00;
@@ -181,16 +182,16 @@ bool Unk_7d6db0(void*, void*);
 u32 Unk_7cab80(const Unk_7c2d80_Main*);
 void Unk_8aabb0(void*, u32, u32);
 void Unk_8aac00_setField2(Unk_8aac00*, u8);
-void Unk_7d4640(void*, void*);
+bool Unk_7d4640(Unk_7d30c0_Self*, u32*);
 bool Unk_8ac590(u64, u32);
-void Unk_7d4810(void*, void*);
+bool Unk_7d4810(Unk_7d30c0_Self*, u32*);
 void Unk_850520(void*, u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-void Unk_7d5420(void*, void*);
+bool Unk_7d5420(Unk_7d30c0_Self*, u32*);
 
 // 0x71007d6030
-bool Unk_7d6030(void* a0, void* a1) {
-    Unk_7d6030_Self* self = static_cast<Unk_7d6030_Self*>(a0);
+bool Unk_7d6030(Unk_7d30c0_Self* a0, u32* a1) {
+    Unk_7d6030_Self* self = reinterpret_cast<Unk_7d6030_Self*>(a0);
     u32* p1_ = static_cast<u32*>(a1);
     u32 v0 = *p1_;
     u64 v1;

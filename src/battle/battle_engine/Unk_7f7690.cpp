@@ -113,7 +113,7 @@ bool Unk_7f7a80(u8 index, s32 divisor) {
 }
 
 // 0x71007f7b00
-bool Unk_7f7b00(u32 arg) {
+bool Unk_7f7b00(u16 arg) {
     return Unk_785c80(Unk_27cecf0, arg, 0x12) == 5;
 }
 

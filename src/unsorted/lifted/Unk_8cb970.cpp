@@ -345,7 +345,7 @@ void Unk_8cb970(void* a0, void* a1) {
 }
 
 // 0x71008cb490
-void Unk_8cb490(void* a0, u64, void* a2) {
+void Unk_8cb490(void* a0, u32, void* a2) {
     u32* p2_ = static_cast<u32*>(a2);
     u32 v0 = *p2_;
     u32 v1;

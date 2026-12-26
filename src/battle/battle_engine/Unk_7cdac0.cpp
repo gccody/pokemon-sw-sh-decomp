@@ -439,8 +439,9 @@ u8 Unk_7cb4b0(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId);
 u8 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position);
 void Unk_7dfb80(Unk_7cdac0_Self* self, const Unk_7dcde0_Data* data);
 // Declared as src/unsorted/leaf/Unk_7ce130.cpp declares them (the step as a void*).
-bool Unk_7d8d00(void* self, void* seq, bool arg2);
-bool Unk_7d8960(void* self, void* seq, u32 arg2);
+struct Unk_7d30c0_Self;
+bool Unk_7d8d00(Unk_7d30c0_Self* self, u32* step, bool shown);
+bool Unk_7d8960(Unk_7d30c0_Self* self, u32* step, bool shown);
 Unk_7cdac0_Ref Unk_7cd0c0(const Unk_7c2d80_Main* self, u8 client);
 void Unk_8ac140(Unk_239a418* self, u8 pokeId, u16 arg2);
 void Unk_8ac060(Unk_239a418* self, u8 pokeId);
@@ -884,14 +885,14 @@ bool Unk_7dee70(Unk_7cdac0_Self* self, u32*, const u32* args) {
 // 0x71007d29a0
 bool Unk_7d29a0(Unk_7cdac0_Self* self, u32* seq, const u32*) {
     if (Unk_7cdac0_GetView(self) != nullptr)
-        return Unk_7d8d00(self, seq, 1);
+        return Unk_7d8d00(reinterpret_cast<Unk_7d30c0_Self*>(self), seq, true);
     return true;
 }
 
 // 0x71007d2d40
 bool Unk_7d2d40(Unk_7cdac0_Self* self, u32* seq, const u32*) {
     if (Unk_7cdac0_GetView(self) != nullptr)
-        return Unk_7d8960(self, seq, 1);
+        return Unk_7d8960(reinterpret_cast<Unk_7d30c0_Self*>(self), seq, true);
     return true;
 }
 

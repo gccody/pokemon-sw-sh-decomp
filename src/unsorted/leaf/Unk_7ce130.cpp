@@ -222,18 +222,19 @@ void Unk_7d0c10_set(Unk_7d0c10* self) {
     self->field_2b5 = self->field_2b5 | 0x40;
 }
 
-void Unk_7d82c0(void*, void*, bool);
+struct Unk_7d30c0_Self;
+bool Unk_7d82c0(Unk_7d30c0_Self*, u32*, bool);
 
 // 0x71007d1c90
 void Unk_7d1c90_call(void* self, void* value) {
-    Unk_7d82c0(self, value, 0);
+    Unk_7d82c0(static_cast<Unk_7d30c0_Self*>(self), static_cast<u32*>(value), 0);
 }
 
-void Unk_7d82c0(void*, void*, bool);
+bool Unk_7d82c0(Unk_7d30c0_Self*, u32*, bool);
 
 // 0x71007d1ec0
 void Unk_7d1ec0_call(void* self, void* value) {
-    Unk_7d82c0(self, value, 1);
+    Unk_7d82c0(static_cast<Unk_7d30c0_Self*>(self), static_cast<u32*>(value), 1);
 }
 
 // 0x71007d23f0
@@ -241,11 +242,11 @@ u32 Unk_7d23f0_get() {
     return 1;
 }
 
-void Unk_7d8d00(void*, void*, bool);
+bool Unk_7d8d00(Unk_7d30c0_Self*, u32*, bool);
 
 // 0x71007d2990
 void Unk_7d2990_call(void* self, void* value) {
-    Unk_7d8d00(self, value, 0);
+    Unk_7d8d00(static_cast<Unk_7d30c0_Self*>(self), static_cast<u32*>(value), 0);
 }
 
 struct Unk_7d2c20_358 {
@@ -486,11 +487,11 @@ u32 Unk_7d2c20_call(const Unk_7d2c20* self) {
     return 1;
 }
 
-void Unk_7d8960(void*, void*, u32);
+bool Unk_7d8960(Unk_7d30c0_Self*, u32*, bool);
 
 // 0x71007d2d30
 void Unk_7d2d30_call(void* self, void* value) {
-    Unk_7d8960(self, value, 0);
+    Unk_7d8960(static_cast<Unk_7d30c0_Self*>(self), static_cast<u32*>(value), 0);
 }
 
 struct Unk_7d3a50 {
@@ -802,11 +803,14 @@ u64 Unk_7dfdc0_getField230(const Unk_7dfdc0* self) {
     return self->field_230;
 }
 
-void Unk_7d64a0(void*, u64, u32, u64);
+struct Unk_7d30c0_Self;
+struct Unk_7ee6b0;
+bool Unk_7d64a0(Unk_7d30c0_Self*, Unk_7ee6b0*, u32, void*);
 
 // 0x71007dfdd0
-void Unk_7dfdd0_call(void* self, u64 value, u32 arg2) {
-    Unk_7d64a0(self, value, arg2, 0);
+bool Unk_7dfdd0_call(void* self, u64 poke, u32 move) {
+    return Unk_7d64a0(static_cast<Unk_7d30c0_Self*>(self), reinterpret_cast<Unk_7ee6b0*>(poke),
+                      move, nullptr);
 }
 
 struct Unk_27cebd0_Data {

@@ -4,19 +4,6 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
-// Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_7d1790(void* self);
-
-class Unk_23aa928 {
-public:
-    virtual void vf0();
-};
-
-// 0x71007d1eb0
-void Unk_23aa928::vf0() {
-    Unk_7d1790(this);
-}
-
 class Unk_23ac1a8 {
 public:
     virtual void vf0();

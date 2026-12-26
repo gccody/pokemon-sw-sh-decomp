@@ -1,5 +1,7 @@
 // Scope: common
 #include <types.h>
+
+struct Unk_7d30c0_Self;
 #include <new>
 struct Unk_7ecc90_Con;
 struct Unk_7fe1d0;
@@ -107,7 +109,7 @@ void Unk_850560_clearField0(Unk_850560*);
 bool Unk_7d44c0(void*, void*, void*);
 void* Unk_7ed6f0(const Unk_7ecc90_Con*, u8, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
-void Unk_7d4640(void*, void*);
+bool Unk_7d4640(Unk_7d30c0_Self*, u32*);
 
 static inline void Unk_7d4110_Init(Unk_8a7fc0* a, Unk_8a8030* b, u8 n, u8 id, u64 party, u8 count) {
     new (a) Unk_8a7fc0(id, party, count);

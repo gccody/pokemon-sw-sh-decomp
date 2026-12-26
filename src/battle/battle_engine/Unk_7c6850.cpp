@@ -453,6 +453,32 @@ const Unk_894ff0_Packet* Unk_895550_getField220Ptr(Unk_895550* self);
 bool Unk_8ad930_check(const Unk_8ad930* self);
 bool Unk_8ad940_check(const Unk_8ad940* self);
 
+// A client's party in the setup, and where its members are.
+struct Unk_7c78c0_Members {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual Unk_239a418* vf11(u32 index);
+};
+struct Unk_7c78c0_Party {
+    Unk_7c78c0_Members* field_0;
+    u8 field_8[8];
+};
+PKMN_SIZE_ASSERT(Unk_7c78c0_Party, 0x10);
+
+u32 Unk_764b40(Unk_239a418* self);
+u32 Unk_7670a0_call(const Unk_762930* self);
+bool Unk_767950(void* self, u32 arg1);
+u32 Unk_804810(u32 client);
+void Unk_8ac010(u64 self, u8 index, u8 pokeId, u32 species, u16 form, u32 arg5, u8 arg6, bool arg7);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_7c75b0(void* self, u64 setup, u32 arg2);
 void Unk_7c7690(void* self, void* setup);
@@ -597,6 +623,99 @@ void Unk_7c7440(void* self, u8 client) {
         Unk_7c9650_Set(main, to, main->field_60, setup->field_9d0[side]);
     else if (setup->field_a08[side].m_ptr != nullptr)
         Unk_7c6f10(main, to, Unk_7c6850_ByValue(setup->field_a08[side]));
+}
+
+// 0x71007c6cb0
+// Sets the clients up: each as the setup has it, or the player's own and the three others.
+void Unk_7c6cb0(void* self, void* arg1) {
+    Unk_7c2d80_Main* main = static_cast<Unk_7c2d80_Main*>(self);
+    const Unk_7c2d80_Setup* setup = static_cast<const Unk_7c2d80_Setup*>(arg1);
+    if (main->field_88->field_3a7 == 1) {
+        for (u32 i = 0; i < 5; ++i) {
+            if (Unk_7faf80(main->field_150, main->field_88->field_3a5, i))
+                Unk_7c7440(main, i);
+        }
+    } else {
+        Unk_7c9650_Set(main, &main->field_1e8[0], main->field_60,
+                       reinterpret_cast<const Unk_239a418_Ref2<Unk_2432540>&>(main->field_140));
+        if (setup->field_a08[1].m_ptr != nullptr)
+            Unk_7c6f10(main, &main->field_1e8[1], Unk_7c6850_ByValue(setup->field_a08[1]));
+        if (setup->field_a08[3].m_ptr != nullptr)
+            Unk_7c6f10(main, &main->field_1e8[3], Unk_7c6850_ByValue(setup->field_a08[3]));
+        if (setup->field_a08[2].m_ptr != nullptr)
+            Unk_7c6f10(main, &main->field_1e8[2], Unk_7c6850_ByValue(setup->field_a08[2]));
+    }
+}
+
+static inline void Unk_7c78c0_Show(const Unk_239a418_Ref2<Unk_239a418>& shown,
+                                   u8 index,
+                                   u8 pokeId,
+                                   u32 species,
+                                   u16 form,
+                                   u32 arg5,
+                                   u8 arg6,
+                                   bool arg7) {
+    Unk_8ac010(reinterpret_cast<u64>(shown.m_ptr), index, pokeId, species, form, arg5, arg6, arg7);
+}
+
+// 0x71007c78c0
+// Shows a client's party: each member, and where it is.
+void Unk_7c78c0(Unk_7c2d80_Main*,
+                Unk_239a418_Ref2<Unk_239a418> shown,
+                u8 client,
+                const Unk_7c78c0_Party* party) {
+    for (u32 i = 0; i < 6; ++i) {
+        u8 pokeId = 0x1f;
+        if (static_cast<s8>(party->field_8[i]) >= 0) {
+            const u32 first = Unk_804810(client);
+            pokeId = party->field_8[i] + first;
+        }
+        Unk_239a418_Ref2<Unk_239a418> poke(party->field_0->vf11(i));
+        const u32 species = Unk_767950(poke.m_ptr, 2)
+                                ? 0x37b
+                                : Unk_762930_call(reinterpret_cast<const Unk_762930*>(poke.m_ptr));
+        Unk_7c78c0_Show(shown, i, pokeId, species,
+                        Unk_762940_call(reinterpret_cast<const Unk_762930*>(poke.m_ptr)),
+                        Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(poke.m_ptr)),
+                        Unk_764b40(poke.m_ptr),
+                        Unk_762d70_call(reinterpret_cast<const Unk_762d70*>(poke.m_ptr)));
+    }
+}
+
+// 0x71007c7690
+void Unk_7c7690(void* self, void* arg1) {
+    Unk_7c2d80_Main* main = static_cast<Unk_7c2d80_Main*>(self);
+    const Unk_7c78c0_Party* parties =
+        reinterpret_cast<const Unk_7c78c0_Party*>(static_cast<const u8*>(arg1) + 0x3a8);
+    for (u32 i = 0; i < 5; ++i) {
+        if (parties[i].field_0 != nullptr)
+            Unk_7c78c0(main,
+                       reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418>&>(main->field_418[i]),
+                       i, &parties[i]);
+    }
+}
+
+// The party of who's at a place.
+static inline const Unk_7c2d80_Ref& Unk_7c7a10_Party(const Unk_7c2d80_Setup* setup, u8 side) {
+    return setup->field_400[side];
+}
+
+// 0x71007c7a10
+// Hands each client its party: which one it is depends on where the client is to the player's.
+void Unk_7c7a10(void* self, void* arg1) {
+    Unk_7c2d80_Main* main = static_cast<Unk_7c2d80_Main*>(self);
+    const Unk_7c2d80_Setup* setup = static_cast<const Unk_7c2d80_Setup*>(arg1);
+    const u64 id = reinterpret_cast<u64>(main);
+    const u8 side0 = Unk_7c7440_Side(main, main->field_174, 0);
+    const u8 side1 = Unk_7c7440_Side(main, main->field_174, 1);
+    Unk_7c9ca0(id, 0, Unk_7c6850_ByValue(Unk_7c7a10_Party(setup, side0)));
+    Unk_7c9ca0(id, 1, Unk_7c6850_ByValue(Unk_7c7a10_Party(setup, side1)));
+    const u8 side2 = Unk_7c7440_Side(main, main->field_174, 2);
+    const u8 side3 = Unk_7c7440_Side(main, main->field_174, 3);
+    if (Unk_7c7a10_Party(setup, side2).m_ptr != nullptr)
+        Unk_7c9ca0(id, 2, Unk_7c6850_ByValue(Unk_7c7a10_Party(setup, side2)));
+    if (Unk_7c7a10_Party(setup, side3).m_ptr != nullptr)
+        Unk_7c9ca0(id, 3, Unk_7c6850_ByValue(Unk_7c7a10_Party(setup, side3)));
 }
 
 // 0x71007c8500
