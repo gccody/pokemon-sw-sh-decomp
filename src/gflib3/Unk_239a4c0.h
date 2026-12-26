@@ -41,8 +41,8 @@ public:
             static_cast<Unk_239a4f8*>(ptr)->vf3();
     }
     Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other) : m_ptr(other.m_ptr) {
-        if (m_ptr)
-            static_cast<Unk_239a4f8*>(m_ptr)->vf3();
+        if (other.m_ptr)
+            static_cast<Unk_239a4f8*>(other.m_ptr)->vf3();
     }
     Unk_239a4c0_Ref(Unk_239a4c0_Ref&& other) : m_ptr(other.Release()) {}
     ~Unk_239a4c0_Ref() {

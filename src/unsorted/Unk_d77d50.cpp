@@ -7,6 +7,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_24ba6f8_Queue.h"
 #include "unsorted/Unk_5e7640.h"
 
 struct Unk_d738b0_Request {
@@ -24,19 +25,6 @@ struct Unk_d74aa0_Request {
     u64 field_0;
     u32 field_8;
 };
-
-// The battle's setup, as far as these functions change it.
-struct Unk_24ba6f8_Queue {
-    u8 _0[0x330];
-    Unk_5cfaf0_Name field_330;
-    u8 _350[0xa60 - 0x350];
-    u32 field_a60;
-    u8 _a64[0xacc - 0xa64];
-    s32 field_acc;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_330, 0x330);
-PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_a60, 0xa60);
-PKMN_OFFSET_ASSERT(Unk_24ba6f8_Queue, field_acc, 0xacc);
 
 struct Unk_8e1ef0_Steps {
     u8 _0[0x68];
@@ -118,14 +106,6 @@ void Unk_7f4c30(void* a0,
 void Unk_7f6c00(void* a0, u64 a1, void* a2, void* a3, u32 a4, void* a5);
 Unk_5cfaf0_Name Unk_ca4e30(Unk_d789d0_Target& a0);
 
-class Unk_23a7be8 : public Unk_239a418 {
-public:
-    explicit Unk_23a7be8(Unk_239a418_Allocator* allocator);
-
-    u8 _60[0x90 - 0x60];
-};
-PKMN_SIZE_ASSERT(Unk_23a7be8, 0x90);
-
 struct Unk_d783e0_Request {
     u8 _0[0x280];
     u64 field_280;
@@ -172,10 +152,10 @@ struct Unk_24ba6f8_Data {
     Unk_24ba6f8_Queue field_50;
 };
 extern Unk_24ba6f8_Data* Unk_24ba6f8;
-void Unk_cde050(void* a0, void* a1, Unk_239a418_Ref<Unk_23a7be8> a2);
+void Unk_cde050(void* a0, void* a1, Unk_239a4c0_Ref<Unk_23a7be8> a2);
 u64 Unk_d28d20(void* a0);
 bool Unk_d465d0(void* a0, s32 a1);
-void Unk_d79aa0(void* a0, const Unk_239a418_Ref<Unk_23a7be8>& a1, void* a2, const u64& a3);
+void Unk_d79aa0(void* a0, const Unk_239a4c0_Ref<Unk_23a7be8>& a1, void* a2, const u64& a3);
 void Unk_7f47e0(void* a0,
                 void* a1,
                 Unk_239a418_Handle& a2,
@@ -386,7 +366,7 @@ void Unk_d783e0(void* a0, void* a1) {
     Unk_d783e0_Request** request = static_cast<Unk_d783e0_Request**>(a1);
     Unk_24ba5a8_Data* data = Unk_24ba5a8;
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_68;
-    Unk_239a418_Ref<Unk_23a7be8> object(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
+    Unk_239a4c0_Ref<Unk_23a7be8> object(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     Unk_cde050(*request, allocator, object);
     Unk_d77d50_Stage stage;
     stage.Unk_Clear();
