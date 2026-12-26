@@ -28,8 +28,12 @@ static inline Unk_3c44e0_Use* Unk_NewUse(Unk_2383c58_Item* item, Unk_23837d0_Nod
 // 0x71003c3020: something happens to an item at a time: a use of its node goes
 // into the node's list, by time. An end needs a use that it ends, one of the
 // same item if `same`.
-void Unk_3c3020(Unk_2383cc0* self, Unk_2383c58_Item* item, Unk_3c44e0_Event* event, u32 time,
-                bool same, bool a5) {
+void Unk_3c3020(Unk_2383cc0* self,
+                Unk_2383c58_Item* item,
+                Unk_3c44e0_Event* event,
+                u32 time,
+                bool same,
+                bool a5) {
     if (item->field_18.field_14 != 0)
         Unk_38f8d0(Unk_24bbc08, item->field_18.field_14, event);
     Unk_2383cc0_Uses* uses = self->field_10.Exists(item->field_40);
@@ -115,7 +119,11 @@ void Unk_3c33f0(Unk_2383cc0* self, u32 count) {
 
 struct Unk_3c3c90_Key {
     Unk_3c3c90_Key()
-        : field_0(nullptr), field_8(0), field_10(0), field_18(0xff), field_20(0xff),
+        : field_0(nullptr),
+          field_8(0),
+          field_10(0),
+          field_18(0xff),
+          field_20(0xff),
           field_28(nullptr) {}
 
     Unk_23837d0_Object* field_0;
@@ -144,14 +152,14 @@ void Unk_3c3c90(Unk_2383cc0*, Unk_2383cc0_Uses* uses, Unk_3c44e0_Use* use) {
     u8 channel = use->field_28.field_1;
     u8 note;
     switch (kind) {
-    case 0x80:
-    case 0x90:
-    case 0xa0:
-        note = use->field_28.field_2;
-        break;
-    default:
-        note = 0xff;
-        break;
+        case 0x80:
+        case 0x90:
+        case 0xa0:
+            note = use->field_28.field_2;
+            break;
+        default:
+            note = 0xff;
+            break;
     }
     u32 id = item->field_3c;
     Unk_3c3c90_Key key;

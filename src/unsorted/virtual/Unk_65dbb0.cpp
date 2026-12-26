@@ -8,14 +8,16 @@
 void Unk_3044f0(void* self);
 void Unk_305c10(void* self);
 void Unk_32efa0();
-void Unk_32f750(void* self);
+struct Unk_24bbc30_T;
+struct Unk_3689f0_Settings;
+void Unk_32f750();
 
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_305410(u64);
 void Unk_305720(u64);
 void Unk_305c00(u64);
-void Unk_32efb0(u64, u64);
-void Unk_32f6f0(u64);
+u32 Unk_32efb0(Unk_24bbc30_T* settings, Unk_3689f0_Settings* platform);
+void Unk_32f6f0(Unk_24bbc30_T* settings);
 void Unk_32fdc0(u64);
 void Unk_32fdd0(u32);
 void Unk_32fe00(u64, u64);
@@ -249,12 +251,13 @@ void Unk_23a0a88::vf3() {
 
 // 0x7100679d70
 void Unk_23a0a88::vf4(u64 value, u64 arg2) {
-    Unk_32efb0(value, arg2);
+    Unk_32efb0(reinterpret_cast<Unk_24bbc30_T*>(value),
+               reinterpret_cast<Unk_3689f0_Settings*>(arg2));
 }
 
 // 0x7100679d80
 void Unk_23a0a88::vf5(u64 value) {
-    Unk_32f6f0(value);
+    Unk_32f6f0(reinterpret_cast<Unk_24bbc30_T*>(value));
 }
 
 // 0x7100679d90
@@ -264,7 +267,7 @@ void Unk_23a0a88::vf6(u64 value) {
 
 // 0x7100679da0
 void Unk_23a0a88::vf7() {
-    Unk_32f750(this);
+    Unk_32f750();
 }
 
 // 0x7100679db0
