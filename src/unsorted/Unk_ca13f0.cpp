@@ -86,7 +86,10 @@ struct Unk_ca13f0_Self_70 {
     virtual void vf0();
     virtual void vf1();
     virtual Unk_239a418_Ref<void> vf2();
+    u64 _8[0x9];
+    u64 field_50;
 };
+PKMN_OFFSET_ASSERT(Unk_ca13f0_Self_70, field_50, 0x50);
 struct Unk_ca13f0_Local48__0;
 struct Unk_ca13f0_Local48_ {
     Unk_ca13f0_Local48_() {}
@@ -157,4 +160,150 @@ bool Unk_ca13f0(void* a0) {
         return true;
     }
     return false;
+}
+
+// The type 0x71013b1ba0 tests for.
+class Unk_23ea898 : public Unk_ca13f0_Self_70 {
+public:
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual bool vf63();
+};
+class Unk_239a498;
+template <class T>
+bool Unk_61a530(Unk_239a498* object);
+bool Unk_d23d00(void* handle, u32 kind);
+bool Unk_d24480(void* handle);
+
+inline Unk_23ea898* Unk_ca1b20_Cast(Unk_ca13f0_Self_70* object) {
+    return Unk_61a530<Unk_23ea898>(reinterpret_cast<Unk_239a498*>(&object->field_50))
+               ? static_cast<Unk_23ea898*>(object)
+               : nullptr;
+}
+
+// 0x7100ca1b20
+bool Unk_ca1b20(void* a0) {
+    Unk_ca13f0_Self* self = static_cast<Unk_ca13f0_Self*>(a0);
+    Unk_23ea898* object = Unk_ca1b20_Cast(self->field_70);
+    if (object == nullptr) {
+        self->field_e0 = 0;
+        return true;
+    }
+    if (!Unk_d23d00(Unk_Ptr(Unk_239a418_Ref<Unk_239a418_Held>(self->field_70->vf2())), 0) &&
+        object->vf63()) {
+        self->field_e0 = 0;
+        return true;
+    }
+    Unk_239a418_Ref<void> l0 = self->field_70->vf2();
+    Unk_239a418_Ref<Unk_ca13f0_Local48__0> l3 = Unk_d231e0(Unk_Ptr(Unk_239a418_Ref<void>(l0)));
+    if (Unk_ca13f0_IsAlive(l3) &&
+        Unk_59b2e0_getField402(reinterpret_cast<const Unk_59b2e0*>(Unk_ca13f0_Lock(l3).m_ptr)))
+        return false;
+    const bool over = self->field_e0++ > 0x3c;
+    if (over)
+        self->field_e0 = 0;
+    return over;
+}
+
+struct Unk_59b250_Model;
+struct Unk_5b9220_Motion {
+    u64 field_0;
+};
+Unk_5b9220_Motion Unk_59b250(Unk_59b250_Model* model);
+const u64* Unk_5b92f0(const Unk_5b9220_Motion& motion);
+struct Unk_5cfaf0_Name {
+    ~Unk_5cfaf0_Name() { Unk_Release(field_18); }
+    u64 field_0;
+    const char* field_8;
+    u64 field_10;
+    void* field_18;
+};
+struct Unk_5cfad0_Literal {
+    Unk_5cfaf0_Name Unk_5cfad0() const;
+    u64 field_0;
+    const char* field_8;
+    u64 field_10;
+};
+bool Unk_d237f0(void* handle, void* name);
+bool Unk_d23a70(void* handle, void* name);
+// 0x71023e0c98: "turn".
+extern const Unk_5cfad0_Literal Unk_23e0c98 __attribute__((visibility("hidden")));
+
+// 0x7100ca1f00
+bool Unk_ca1f00(void* a0) {
+    Unk_ca13f0_Self* self = static_cast<Unk_ca13f0_Self*>(a0);
+    Unk_239a418_Ref<void> l0 = self->field_70->vf2();
+    if (Unk_d24480(Unk_Ptr(Unk_239a418_Ref<void>(l0)))) {
+        Unk_239a418_Ref<Unk_ca13f0_Local48__0> l3 = Unk_d231e0(Unk_Ptr(Unk_239a418_Ref<void>(l0)));
+        if (Unk_ca13f0_IsAlive(l3)) {
+            const Unk_5b9220_Motion motion =
+                Unk_59b250(reinterpret_cast<Unk_59b250_Model*>(Unk_ca13f0_Lock(l3).m_ptr));
+            if (*Unk_5b92f0(motion) == 0x2183a1da081cfd3a)
+                return true;
+        }
+    } else {
+        const Unk_5cfad0_Literal turn = Unk_23e0c98;
+        if (Unk_d237f0(Unk_Ptr(Unk_239a418_Ref<void>(l0)), Unk_Ptr(turn.Unk_5cfad0())) ||
+            Unk_d23a70(Unk_Ptr(Unk_239a418_Ref<void>(l0)), Unk_Ptr(turn.Unk_5cfad0())))
+            return true;
+    }
+    return self->field_e0++ > 0x3c;
 }

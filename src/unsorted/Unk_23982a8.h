@@ -13,6 +13,7 @@
 #include "gflib3/Unk_5db1b0.h"
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23c1a68.h"
+#include "unsorted/Unk_23c1f90.h"
 #include "unsorted/Unk_23c9470.h"
 #include "unsorted/Unk_23d4470.h"
 #include "unsorted/Unk_2771620.h"
@@ -39,22 +40,6 @@ void Unk_59c410(void* self);
 void Unk_59c6a0(void* self);
 void Unk_5e0bd0(void* self);
 void Unk_59bcb0(void* self);
-class Unk_23c1f90 {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    ~Unk_23c1f90() {
-        if (field_8.m_ptr)
-            Unk_5e2bc0(field_8.m_ptr, this);
-        Unk_239a418* object = field_8.m_ptr;
-        field_8.m_ptr = nullptr;
-        if (object)
-            static_cast<Unk_239a458*>(object)->vf5();
-    }
-    Unk_239a418_Ref<Unk_239a418> field_8;
-    Unk_23d4470_Callable field_10;
-    Unk_23d4470_Callable field_90;
-};
 struct Unk_59c410_Part {
     ~Unk_59c410_Part() { Unk_59c410(this); }
     u64 _0[6];
