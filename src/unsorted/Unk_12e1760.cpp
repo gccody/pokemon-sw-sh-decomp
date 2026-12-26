@@ -10,7 +10,7 @@ void Unk_63bec0_set(Unk_63bec0* self, const Unk_63bec0_arg1* value);
 struct Unk_63bf10;
 struct Unk_63bf10_arg1;
 void Unk_63bf10_set(Unk_63bf10* self, const Unk_63bf10_arg1* value);
-void Unk_63d1b0(void* self, void* index);
+void Unk_63d1b0(void* self, const u32* index);
 
 // A colour's four bytes in a word.
 inline u32 Unk_12e1760_Pack(u8 r, u8 g, u8 b, u8 a) {
