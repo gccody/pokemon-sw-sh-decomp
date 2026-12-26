@@ -7,6 +7,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_239e4b0.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
 
@@ -56,49 +57,6 @@ PKMN_OFFSET_ASSERT(Unk_64f560_Item, field_130, 0x130);
 // 0x710064fac0 ~ __split_buffer<Unk_64f560_Item, ::~__split_buffer
 template void std::vector<Unk_64f560_Item, Unk_2771620_Allocator<Unk_64f560_Item>>::
     __push_back_slow_path<const Unk_64f560_Item&>(const Unk_64f560_Item&);
-
-// Up to N objects in place, and their number.
-template <class T, size_t N>
-struct Unk_640c00_Array {
-    Unk_640c00_Array(const Unk_640c00_Array& other) {
-        field_n = other.field_n;
-        if (field_n > N)
-            abort();
-        const T* from = other.Unk_Data();
-        T* to = Unk_Data();
-        for (size_t n = other.field_n; n-- != 0;) {
-            ::new (static_cast<void*>(to)) T(*from);
-            ++from;
-            ++to;
-        }
-    }
-    ~Unk_640c00_Array() {
-        T* p = Unk_Data();
-        for (size_t n = field_n; n-- != 0;) {
-            p->~T();
-            ++p;
-        }
-    }
-
-    T* Unk_Data() { return reinterpret_cast<T*>(field_0); }
-    const T* Unk_Data() const { return reinterpret_cast<const T*>(field_0); }
-
-    alignas(T) u8 field_0[N * sizeof(T)];
-    size_t field_n;
-};
-
-struct Unk_640c00_Item {
-    Unk_640c00_Array<Unk_611bd0_Record, 3> field_0;
-    Unk_239a418_Ref2<Unk_239a418> field_5e0;
-    Unk_239a418_Ref2<Unk_239a418> field_5e8;
-    u32 field_5f0;
-    Unk_239a418_Ref2<Unk_239a418> field_5f8;
-    Unk_239a418_Ref2<Unk_239a418> field_600;
-    u32 field_608[41];
-};
-PKMN_SIZE_ASSERT(Unk_640c00_Item, 0x6b0);
-PKMN_OFFSET_ASSERT(Unk_640c00_Item, field_5e0, 0x5e0);
-PKMN_OFFSET_ASSERT(Unk_640c00_Item, field_608, 0x608);
 
 // 0x7100640c00
 // NON_MATCHING: 0x7100640e70 computes the two arguments of the records' copy

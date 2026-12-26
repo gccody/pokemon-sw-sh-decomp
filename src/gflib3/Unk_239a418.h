@@ -12,6 +12,7 @@
 // Its D0 deletes nothing: the family's operator delete is empty, an object
 // is freed by vf3 (destroy, then hand the memory back to its allocator).
 #include <atomic>
+#include <utility>
 
 #include <types.h>
 
@@ -27,7 +28,9 @@ class Unk_239a418_Ref {
 public:
     Unk_239a418_Ref() : m_ptr(nullptr) {}
     // Holds `ptr`, adding a reference.
-    explicit Unk_239a418_Ref(T* ptr);
+    // Not explicit: Unk_New::Create hands constructors that take a reference a bare pointer
+    // (0x71006227d0).
+    Unk_239a418_Ref(T* ptr);
     Unk_239a418_Ref(const Unk_239a418_Ref& other);
     // Takes over the other's reference. Not noexcept: a vector that grows
     // copies its references (adding one each, then dropping the old ones).
@@ -87,6 +90,11 @@ public:
     }
     // The object, as a pointer (as Unk_239a418_Ref::Get).
     T* Get() const { return m_ptr; }
+    // Lets go of the object: cleared first, then released.
+    void Reset();
+    // Assigning a copy swaps with one, unlike Unk_239a418_Ref: the address assigned to is worked
+    // out before the reference is added (0x71006105d0; not in 0x7100f1fc50, which has the other).
+    void Swap(Unk_239a418_Ref2& other) { std::swap(m_ptr, other.m_ptr); }
 
     T* m_ptr;
 };
@@ -391,6 +399,14 @@ void Unk_239a418_Ref<T>::Reset() {
 }
 
 template <class T>
+void Unk_239a418_Ref2<T>::Reset() {
+    T* p = m_ptr;
+    m_ptr = nullptr;
+    if (p)
+        static_cast<Unk_239a458*>(p)->vf5();
+}
+
+template <class T>
 Unk_239a418_Ref<T>& Unk_239a418_Ref<T>::operator=(Unk_239a418_Ref&& other) {
     if (m_ptr) {
         static_cast<Unk_239a458*>(m_ptr)->vf5();
@@ -424,12 +440,6 @@ Unk_239a418_Ref2<T>& Unk_239a418_Ref2<T>::operator=(Unk_239a418_Ref2&& other) {
 
 template <class T>
 Unk_239a418_Ref2<T>& Unk_239a418_Ref2<T>::operator=(const Unk_239a418_Ref2& other) {
-    T* p = other.m_ptr;
-    if (p)
-        static_cast<Unk_239a458*>(p)->vf4();
-    T* old = m_ptr;
-    m_ptr = p;
-    if (old)
-        static_cast<Unk_239a458*>(old)->vf5();
+    Unk_239a418_Ref2(other).Swap(*this);
     return *this;
 }

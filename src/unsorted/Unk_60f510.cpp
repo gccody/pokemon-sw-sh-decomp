@@ -6,6 +6,8 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_239d4d8.h"
+#include "gflib3/Unk_239e4b0.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_60fa90.h"
 #include "unsorted/Unk_611bd0.h"
@@ -60,75 +62,18 @@ std::vector<Unk_61f120_Item, Unk_2771620_Allocator<Unk_61f120_Item>>::__swap_out
 template void std::vector<Unk_62d890_Item, Unk_2771620_Allocator<Unk_62d890_Item>>::__append(
     size_type);
 
-// Four floats that are copied as one, and only by the constructor.
-struct alignas(16) Unk_6301a0_Vector {
-    struct alignas(16) Fields {
-        f32 field_0;
-        f32 field_4;
-        f32 field_8;
-        f32 field_c;
-    };
-
-    Unk_6301a0_Vector() {}
-    Unk_6301a0_Vector(const Unk_6301a0_Vector& other) : field_0(other.field_0) {}
-
-    Fields field_0;
-};
-
-struct Unk_6301a0_Item {
-    Unk_6301a0_Vector field_0;
-    Unk_6301a0_Vector field_10;
-    Unk_5cf0f0_Name field_20;
-    void* field_40 = nullptr;
-    u32 field_48 = 0;
-    bool field_4c = false;
-    void* field_50 = nullptr;
-    s32 field_58 = -1;
-};
-PKMN_SIZE_ASSERT(Unk_6301a0_Item, 0x60);
-PKMN_OFFSET_ASSERT(Unk_6301a0_Item, field_58, 0x58);
-
 // 0x71006301a0
 template void
 std::vector<Unk_6301a0_Item, Unk_2771620_Allocator<Unk_6301a0_Item>>::__emplace_back_slow_path<>();
-
-struct Unk_630ea0_T {
-    u64 field_0;
-};
-struct alignas(16) Unk_630ac0_Item {
-    u64 field_0;
-    u32 field_8;
-    std::vector<Unk_630ea0_T, Unk_2771620_Allocator<Unk_630ea0_T>> field_10;
-    Unk_6301a0_Vector field_40;
-    Unk_6301a0_Vector field_50;
-};
-PKMN_SIZE_ASSERT(Unk_630ac0_Item, 0x60);
-PKMN_OFFSET_ASSERT(Unk_630ac0_Item, field_40, 0x40);
 
 // 0x7100630ac0
 // 0x7100630dd0 ~ vector<Unk_630ac0_Item, __construct_at_end
 template void std::vector<Unk_630ac0_Item, Unk_2771620_Allocator<Unk_630ac0_Item>>::__append(
     size_type);
 
-struct Unk_63f450_Item {
-    u32 field_0 = 4;
-    Unk_239a418_Ref2<Unk_239a418> field_8;
-    Unk_239a418_Ref2<Unk_239a418> field_10;
-};
-PKMN_SIZE_ASSERT(Unk_63f450_Item, 0x18);
-
 // 0x710063f450
 template void std::vector<Unk_63f450_Item, Unk_2771620_Allocator<Unk_63f450_Item>>::__append(
     size_type);
-
-struct Unk_6408c0_Item {
-    Unk_6408c0_Item() : field_0(), field_110(0) {}
-    Unk_6408c0_Item(const Unk_236d2e8& a, const u32& n) : field_0(a), field_110(n) {}
-
-    Unk_236d2e8 field_0;
-    u32 field_110;
-};
-PKMN_SIZE_ASSERT(Unk_6408c0_Item, 0x120);
 
 // 0x710063feb0
 template void std::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>::__append(
@@ -141,7 +86,7 @@ std::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>::__swap_out
 
 // 0x71006408c0
 template void std::vector<Unk_6408c0_Item, Unk_2771620_Allocator<Unk_6408c0_Item>>::
-    __emplace_back_slow_path<Unk_236d2e8&, u32&>(Unk_236d2e8&, u32&);
+    __emplace_back_slow_path<const Unk_236d2e8&, const u32&>(const Unk_236d2e8&, const u32&);
 
 // 0x7100640450
 template void std::vector<Unk_611bd0_Record, Unk_2771620_Allocator<Unk_611bd0_Record>>::

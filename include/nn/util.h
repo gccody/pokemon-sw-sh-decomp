@@ -54,8 +54,11 @@ struct Unk_AtanSample {
 extern const Unk_AtanSample AtanSampleTable[];
 }  // namespace detail
 
+class BinaryBlockHeader;
 class BinaryFileHeader {
 public:
+    // _ZN2nn4util16BinaryFileHeader13GetFirstBlockEv
+    BinaryBlockHeader* GetFirstBlock() noexcept;
     // _ZNK2nn4util16BinaryFileHeader12GetAlignmentEv
     size_t GetAlignment() const noexcept;
 };

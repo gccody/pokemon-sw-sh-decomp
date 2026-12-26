@@ -61,6 +61,12 @@ public:
         return *this;
     }
 
+    // Assigning a copy swaps with one, as Unk_239a418_Ref2's does.
+    Unk_239a4c0_Ref& operator=(const Unk_239a4c0_Ref& other) {
+        Unk_239a4c0_Ref(other).Swap(*this);
+        return *this;
+    }
+
     // The object, as a pointer (as Unk_239a418_Ref::Get).
     T* Get() const { return m_ptr; }
     // Lets go of the object: cleared first, then released.

@@ -96,14 +96,18 @@ inline Unk_Rows Unk_RowsOfAngles(float32x4_t angles) {
     float32x4_t along = vmulq_f32(vcombine_f32(float32x2_t{sinY, sinY}, float32x2_t{1.0f, 0.0f}),
                                   vcombine_f32(float32x2_t{cosZ, sinZ}, float32x2_t{cosY, 0.0f}));
     float32x4_t across = vcombine_f32(float32x2_t{sinZ, cosZ}, float32x2_t{0.0f, 0.0f});
-    float32x4_t y =
-        vmulq_f32(vmulq_laneq_f32(across, of.cos, 0), float32x4_t{-1.0f, 1.0f, 0.0f, 0.0f});
-    float32x4_t z =
-        vmulq_f32(vmulq_laneq_f32(across, of.sin, 0), float32x4_t{1.0f, -1.0f, 0.0f, 0.0f});
+    float32x4_t alongY = vmulq_laneq_f32(along, of.sin, 0);
+    float32x4_t y = vaddq_f32(
+        vmulq_f32(vmulq_laneq_f32(across, of.cos, 0), float32x4_t{-1.0f, 1.0f, 0.0f, 0.0f}),
+        alongY);
+    float32x4_t alongZ = vmulq_laneq_f32(along, of.cos, 0);
+    float32x4_t z = vaddq_f32(
+        vmulq_f32(vmulq_laneq_f32(across, of.sin, 0), float32x4_t{1.0f, -1.0f, 0.0f, 0.0f}),
+        alongZ);
     Unk_Rows rows;
     rows.x = x;
-    rows.y = vaddq_f32(y, vmulq_laneq_f32(along, of.sin, 0));
-    rows.z = vaddq_f32(z, vmulq_laneq_f32(along, of.cos, 0));
+    rows.y = y;
+    rows.z = z;
     return rows;
 }
 

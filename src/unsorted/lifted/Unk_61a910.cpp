@@ -59,8 +59,9 @@ struct Unk_61a910_Self_8 {
     virtual void vf22();
     virtual void vf23();
 };
+struct Unk_5cf0f0_Name;
 struct Unk_239c738 {
-    Unk_239c738(void*, u64);
+    Unk_239c738(const Unk_5cf0f0_Name&, u64);
     u64 _0[0x1];
     Unk_61a910_Self_8* field_8;
     Unk_239c738* field_10;
@@ -127,7 +128,7 @@ Unk_61a910_Return Unk_61a910(void* a0, void* a1) {
     if (r1 == nullptr) {
         p0->vf23();
     }
-    new (r1) Unk_239c738(p1_, v3);
+    new (r1) Unk_239c738(*reinterpret_cast<const Unk_5cf0f0_Name*>(p1_), v3);
     r1->field_8 = p0;
     r1->field_10 = r1;
     r1->field_18 = 0x8f0;
