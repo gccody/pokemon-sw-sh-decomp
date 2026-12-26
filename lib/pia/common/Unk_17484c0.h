@@ -114,7 +114,8 @@ public:
     virtual void vf13(u64 value);
 
     PacketWriter* field_8;
-    u8 _10[0x28 - 0x10];
+    void* field_10;  // its messages' readers
+    u8 _18[0x28 - 0x18];
     u32 field_28;
     u64 field_30;
     u8 field_38;  // this station's index (0xfd: none)
