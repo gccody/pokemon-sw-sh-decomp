@@ -202,6 +202,82 @@ void Unk_b5e040(Unk_b5e040_Self* self_, Unk_b60780_Self* owner) {
         Unk_b60780_Tell(owner, Unk_23d2148_Handle(self->field_80.Get()));
 }
 
+class Unk_23d0ab8 : public Unk_239a418 {};
+u64* Unk_b73f00(u64 self, u32 arg1);
+bool Unk_12f9fc0(void* a, void* b);
+void Unk_b61ba0(Unk_23d08c0* self, Unk_23d08c0_List wanted, Unk_23d08c0_Slot* slots, u32 count);
+void Unk_b61e40(Unk_23d08c0* self, Unk_23d08c0_List wanted, Unk_23d08c0_Slot* slots, u32 count);
+void Unk_b62060(Unk_23d08c0* self,
+                const Unk_23d08c0_Wanted* wanted,
+                Unk_23d08c0_Slot* slots,
+                u32 count);
+void Unk_b62290(Unk_23d08c0* self,
+                const Unk_23d08c0_Wanted* wanted,
+                Unk_23d08c0_Slot* slots,
+                u32 count);
+
+static inline Unk_239a418_Ref<Unk_23d0ab8> Unk_b617d0_Lock(const Unk_23d08c0* self) {
+    return self->field_1f8.Get() != nullptr ? Unk_Lock<Unk_23d0ab8>(self->field_1f8.Get())
+                                            : Unk_239a418_Ref<Unk_23d0ab8>();
+}
+// Whether two of them want the same.
+static inline bool Unk_b617d0_Same(Unk_23d08c0_Wanted& a, Unk_23d08c0_Wanted& b) {
+    if (a.field_8 != b.field_8)
+        return false;
+    switch (a.field_8) {
+        case 2:
+        case 3:
+            return Unk_12f9fc0(&a.field_30, &b.field_30);
+        case 4:
+        case 5:
+            return a.field_10[0] == b.field_10[0] && a.field_10[1] == b.field_10[1] &&
+                   a.field_10[2] == b.field_10[2] && a.field_10[3] == b.field_10[3];
+    }
+    return false;
+}
+
+static inline void Unk_b617d0_Ignore(Unk_23d08c0_List) {}
+
+// Marks each thing once, lets go of what nobody wants and loads what is missing.
+// 0x7100b617d0
+void Unk_b617d0(void* a0, void* a1) {
+    Unk_23d08c0* self = static_cast<Unk_23d08c0*>(a0);
+    Unk_23d08c0_List& wanted = *static_cast<Unk_23d08c0_List*>(a1);
+    const u64 name = *Unk_b73f00(reinterpret_cast<u64>(Unk_b617d0_Lock(self).Get()), 0x18);
+    for (u32 i = 0; i < wanted.size(); ++i) {
+        Unk_23d08c0_Wanted& it = wanted[i];
+        it.field_58 = true;
+        it.field_50 = name;
+        for (u32 j = 0; j < i; ++j) {
+            if (Unk_b617d0_Same(it, wanted[j]))
+                it.field_58 = false;
+        }
+    }
+    Unk_b617d0_Ignore(wanted);
+    Unk_b61ba0(self, wanted, self->field_310, 28);
+    Unk_b61ba0(self, wanted, self->field_4d0, 8);
+    Unk_b61e40(self, wanted, self->field_550, 28);
+    Unk_b61e40(self, wanted, self->field_710, 7);
+    for (Unk_23d08c0_Wanted& it : wanted) {
+        if (!it.field_58)
+            continue;
+        switch (it.field_8) {
+            case 2:
+                Unk_b62060(self, &it, self->field_310, 28);
+                break;
+            case 3:
+                Unk_b62060(self, &it, self->field_4d0, 8);
+                break;
+            case 4:
+                Unk_b62290(self, &it, self->field_550, 28);
+                break;
+            case 5:
+                Unk_b62290(self, &it, self->field_710, 7);
+                break;
+        }
+    }
+}
+
 static inline bool Unk_b61ba0_Check(const Unk_b61ba0_Pair& pair, u32 kind, Unk_23d2148_Handle h) {
     return Unk_b794e0_check(
         reinterpret_cast<const Unk_b794e0*>(Unk_Lock<Unk_23d10c8>(h.Get()).Get()),
@@ -220,10 +296,7 @@ static inline void Unk_b61ba0_Tell(Unk_23d08c0* self, Unk_23d2148_Handle h) {
 // NON_MATCHING: the same instructions, but how many slots there are is kept on the stack where the
 // original keeps the slots there (0.781).
 // 0x7100b61ba0
-void Unk_b61ba0(Unk_23d08c0* self,
-                std::vector<Unk_23d08c0_Wanted>* wanted,
-                Unk_23d08c0_Slot* slots,
-                u32 count) {
+void Unk_b61ba0(Unk_23d08c0* self, Unk_23d08c0_List wanted, Unk_23d08c0_Slot* slots, u32 count) {
     for (u32 i = 0; i < count; ++i) {
         Unk_23d08c0_Slot& slot = slots[i];
         if (slot.field_0.Get() == nullptr)
@@ -232,7 +305,7 @@ void Unk_b61ba0(Unk_23d08c0* self,
         if (!Unk_23d2148_IsAlive(handle))
             continue;
         bool found = false;
-        for (Unk_23d08c0_Wanted& it : *wanted) {
+        for (Unk_23d08c0_Wanted& it : wanted) {
             if ((it.field_8 == 2 || it.field_8 == 3) && it.field_58 &&
                 Unk_b61ba0_IsFor(Unk_12f6d30(&it.field_30), it, handle)) {
                 it.field_58 = false;
@@ -331,10 +404,7 @@ bool Unk_b5d850(Unk_23cf668* loaded, Unk_23d08c0* self, const u64* names, const 
 }
 
 // 0x7100b61e40
-void Unk_b61e40(Unk_23d08c0* self,
-                std::vector<Unk_23d08c0_Wanted>* wanted,
-                Unk_23d08c0_Slot* slots,
-                u32 count) {
+void Unk_b61e40(Unk_23d08c0* self, Unk_23d08c0_List wanted, Unk_23d08c0_Slot* slots, u32 count) {
     for (u32 i = 0; i < count; ++i) {
         Unk_23d08c0_Slot& slot = slots[i];
         if (slot.field_0.Get() == nullptr)
@@ -343,7 +413,7 @@ void Unk_b61e40(Unk_23d08c0* self,
         if (!Unk_23d2148_IsAlive(handle))
             continue;
         bool found = false;
-        for (Unk_23d08c0_Wanted& it : *wanted) {
+        for (Unk_23d08c0_Wanted& it : wanted) {
             if ((it.field_8 == 4 || it.field_8 == 5) && it.field_58 &&
                 Unk_b5d850(Unk_23d2148_Cast<Unk_23cf668>(handle), self, it.field_10,
                            &it.field_50)) {

@@ -94,14 +94,14 @@ void Unk_b1e110_call(const Unk_b1e110* self, const Unk_b1e110_Arg* arg) {
 // 0x18-byte elements at +0x10). Its constructor and destructor are out of line.
 struct Unk_ac15f0_Arg;
 
-class Unk_ac15f0 : public Unk_239a418 {
+class Unk_23c8e30 : public Unk_239a418 {
 public:
-    explicit Unk_ac15f0(const Unk_ac15f0_Arg& arg);  // 0x7100ac15f0
-    ~Unk_ac15f0() override;
+    explicit Unk_23c8e30(const Unk_ac15f0_Arg& arg);  // 0x7100ac15f0
+    ~Unk_23c8e30() override;
 
     u8 _60[0x48];
 };
-static_assert(sizeof(Unk_ac15f0) == 0xa8, "Unk_ac15f0");
+static_assert(sizeof(Unk_23c8e30) == 0xa8, "Unk_23c8e30");
 
 // The battle spot's state class (src/contents/btl_spot/source/state/
 // Unk_afb530.cpp), as far as it's used here: its type getter, out of line
@@ -140,7 +140,7 @@ PKMN_OFFSET_ASSERT(Unk_b1ddc0_Target, field_a0, 0xa0);
 struct Unk_b1ddc0 {
     Unk_b1ddc0_Target* field_0;
     u32 field_8;
-    Unk_239a418_Ref<Unk_ac15f0>* field_10;
+    Unk_239a418_Ref<Unk_23c8e30>* field_10;
     Unk_239a418_Handle* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_b1ddc0, field_8, 0x8);
@@ -173,8 +173,8 @@ void Unk_b1ddc0_call(const Unk_b1ddc0* self, const Unk_ac15f0_Arg& arg) {
                     owner = Unk_ac4880(&ref);
                 }
                 if (owner != nullptr && owner->field_8 != nullptr) {
-                    Unk_ac15f0* made = Unk_New().Create<Unk_ac15f0>(owner->field_8, arg);
-                    Unk_239a418_Ref<Unk_ac15f0>* out;
+                    Unk_23c8e30* made = Unk_New().Create<Unk_23c8e30>(owner->field_8, arg);
+                    Unk_239a418_Ref<Unk_23c8e30>* out;
                     bool isNull;
                     if (made != nullptr) {
                         static_cast<Unk_239a458*>(made)->vf4();
@@ -185,7 +185,7 @@ void Unk_b1ddc0_call(const Unk_b1ddc0* self, const Unk_ac15f0_Arg& arg) {
                         out = self->field_10;
                         isNull = true;
                     }
-                    Unk_ac15f0* old = out->m_ptr;
+                    Unk_23c8e30* old = out->m_ptr;
                     out->m_ptr = made;
                     if (old != nullptr)
                         static_cast<Unk_239a458*>(old)->vf5();

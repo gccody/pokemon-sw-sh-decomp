@@ -89,6 +89,39 @@ struct Unk_23d08c0_Wanted {
 PKMN_OFFSET_ASSERT(Unk_23d08c0_Wanted, field_44, 0x44);
 PKMN_SIZE_ASSERT(Unk_23d08c0_Wanted, 0x60);
 
+struct Unk_23d08c0_ListAllocator {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64 size, u32 alignment);
+    virtual void vf3(void* data, u64 size, u32 alignment);
+};
+void Unk_b6c3d0(void* self, void* from);
+// The things to have ready, passed by value.
+struct Unk_23d08c0_List {
+    Unk_23d08c0_List(const Unk_23d08c0_List& other) {
+        Unk_b6c3d0(this, const_cast<Unk_23d08c0_List*>(&other));
+    }
+    ~Unk_23d08c0_List() {
+        if (field_0 != nullptr) {
+            field_8 = field_0;
+            field_18->vf3(field_0, reinterpret_cast<u64>(field_10) - reinterpret_cast<u64>(field_0),
+                          8);
+        }
+    }
+    size_t size() const { return field_8 - field_0; }
+    Unk_23d08c0_Wanted& operator[](size_t i) { return field_0[i]; }
+    Unk_23d08c0_Wanted* begin() { return field_0; }
+    Unk_23d08c0_Wanted* end() { return field_8; }
+
+    Unk_23d08c0_Wanted* field_0;
+    Unk_23d08c0_Wanted* field_8;
+    Unk_23d08c0_Wanted* field_10;
+    Unk_23d08c0_ListAllocator* field_18;
+    u64 field_20;
+    u32 field_28;
+};
+PKMN_SIZE_ASSERT(Unk_23d08c0_List, 0x30);
+
 struct Unk_b6bd90_Resource;
 class Unk_23d08c0 : public Unk_239a418 {
 public:

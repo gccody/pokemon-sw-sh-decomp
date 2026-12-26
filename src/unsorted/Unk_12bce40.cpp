@@ -6,6 +6,7 @@
 #include <types.h>
 
 #include "unsorted/Unk_24450e8.h"
+#include "unsorted/Unk_91ed00.h"
 
 struct Unk_12d5c40;
 struct Unk_12d5c40_arg1;
@@ -189,6 +190,39 @@ void Unk_79f3d0(void* a0) {
     Unk_14ea4f0(reinterpret_cast<Unk_2444f50*>(self->field_5e0), 1, 3, self->field_5d0);
     Unk_67d450(data.m_ptr, Unk_AddressOf(u64(0x1aeb0c926f1fa755)), self->field_5d0.m_ptr);
     Unk_14ea4f0(reinterpret_cast<Unk_2444f50*>(self->field_5e0), 0, 2, self->field_5d0);
+}
+
+struct Unk_7aa420_Self {
+    u64 _0;
+    Unk_239a418_Allocator* field_8;
+    u8 _10[0x50];
+    Unk_1509f90_Scene* field_60;
+    u8 _68[0x568];
+    Unk_239a418_Ref<Unk_23a0e68> field_5d0;
+    u8 _5d8[0x60];
+    Unk_12bce40_Node* field_638;
+};
+PKMN_OFFSET_ASSERT(Unk_7aa420_Self, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_7aa420_Self, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_7aa420_Self, field_638, 0x638);
+
+// 0x71007aa420
+void Unk_7aa420(void* a0) {
+    Unk_7aa420_Self* self = static_cast<Unk_7aa420_Self*>(a0);
+    self->field_5d0 =
+        Unk_239a418_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x30));
+    self->field_638 = Unk_12bce40_Find(a0, 0xe2c06acab97c29c2);
+    for (u32 i = 0; i < 5; ++i)
+        Unk_14ea9a0(reinterpret_cast<Unk_2444f50*>(self->field_638), i);
+    Unk_239a418_Ref<Unk_239a418> data =
+        reinterpret_cast<const Unk_1509f90_Owner*>(Unk_e7eb10(self->field_60->field_b0, 0).m_ptr)
+            ->field_60;
+    Unk_67d450(data.m_ptr, Unk_AddressOf(u64(0x99153d925b5e71a3)), self->field_5d0.m_ptr);
+    Unk_14ea4f0(reinterpret_cast<Unk_2444f50*>(self->field_638), 0, 1,
+                Unk_239a418_Ref<Unk_239a418>(self->field_5d0.m_ptr));
+    Unk_67d450(data.m_ptr, Unk_AddressOf(u64(0x34ecf4b93e7611b7)), self->field_5d0.m_ptr);
+    Unk_14ea4f0(reinterpret_cast<Unk_2444f50*>(self->field_638), 1, 0,
+                Unk_239a418_Ref<Unk_239a418>(self->field_5d0.m_ptr));
 }
 
 struct Unk_12d3990_Data {
