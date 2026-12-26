@@ -41,14 +41,6 @@ void Unk_69a3e0_call(Unk_69a3e0* self) {
     }
 }
 
-
-
-
-
-
-
-
-
 struct Unk_69bde0 {
     u8 _0[0x50];
     void* field_50;

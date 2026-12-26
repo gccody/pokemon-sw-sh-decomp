@@ -105,11 +105,11 @@ public:
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void vf50();
+    virtual void vf50(const Unk_5cfaf0_Name& name, bool value);
     virtual void vf51();
     virtual void vf52();
     virtual void vf53(const Unk_5cfaf0_Name&, bool);
-    virtual void vf54();
+    virtual void vf54(const Unk_5cfaf0_Name& name);
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();

@@ -17,6 +17,8 @@ struct Unk_d34b00_Table : flatbuffers::Table {
     const void* field_8() const { return GetPointer<const void*>(8); }
 };
 
+struct Unk_ccb8c0_Field78;
+struct Unk_Table;
 struct Unk_23df930_0 {
     virtual void vf0();
     virtual void vf1();
@@ -85,7 +87,9 @@ struct Unk_23df930_50 {
 };
 struct Unk_23df930 : Unk_23df930_0, Unk_23df930_48, Unk_23df930_50 {
     void vf0();
-    Unk_23df930(void* allocator, void* owner, void* table);
+    Unk_23df930(Unk_239a418_Allocator* allocator,
+                Unk_ccb8c0_Field78& owner,
+                const Unk_Table* table);
     u8 _58[0x338];
 };
 
@@ -137,9 +141,10 @@ public:
 struct Unk_23e9640_Base : Unk_23df930 {
     void vf0();
     Unk_23e9640_Base(void* allocator, void* owner, void* table)
-        : Unk_23df930(allocator,
-                      owner,
-                      const_cast<void*>(static_cast<const Unk_d34b00_Table*>(table)->field_4())) {}
+        : Unk_23df930(static_cast<Unk_239a418_Allocator*>(allocator),
+                      *static_cast<Unk_ccb8c0_Field78*>(owner),
+                      static_cast<const Unk_Table*>(
+                          static_cast<const Unk_d34b00_Table*>(table)->field_4())) {}
 
     Unk_d34b00_Object* field_390;
     u8 _398[0x48];

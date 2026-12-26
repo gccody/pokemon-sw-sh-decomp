@@ -249,10 +249,6 @@ u64 Unk_67f540_getField60(const Unk_67f540* self) {
     return self->field_60;
 }
 
-
-
-
-
 struct Unk_67fb20 {
     u64 field_0;
 };
@@ -553,16 +549,6 @@ PKMN_OFFSET_ASSERT(Unk_6861e0, field_0, 0x0);
 void Unk_6861e0_set(const Unk_6861e0* self, Unk_6861e0_arg1* value) {
     value->field_0 = self->field_0;
 }
-
-
-
-
-
-
-
-
-
-
 
 struct Unk_686dd0 {
     void* field_0;

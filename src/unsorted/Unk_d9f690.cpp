@@ -7,8 +7,10 @@ class Unk_23de150 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
 };
+struct Unk_ce9be0_Value;
 class Unk_23e7b38 : public Unk_239a418 {
 public:
+    void Unk_d0dfd0(const Unk_ce9be0_Value& value);
     static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_23de150::Unk_GetType());
         return &type;
@@ -62,7 +64,6 @@ PKMN_OFFSET_ASSERT(Unk_d9f690_Arg, field_3c, 0x3c);
 
 void Unk_cab130(void*);
 Unk_ca90d0_Return Unk_ca90d0(void*);
-void Unk_d0dfd0(void*, void*);
 void Unk_caba10(void*, void*);
 float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
 void Unk_d9fc20(Unk_d9fa10_Self*);
@@ -109,7 +110,7 @@ static void Unk_Place(void* owner, const Unk_239a418_Ref<Unk_239a418_Handle>& ha
     arg.field_10 = float32x4_t{947.0f, 219.0f, 836.0f, 0.0f};
     arg.field_20 = -0.174532935f;
     arg.field_24 = -0.157079637f;
-    Unk_d0dfd0(object, &arg);
+    object->Unk_d0dfd0(reinterpret_cast<const Unk_ce9be0_Value&>(arg));
     arg.field_0 = float32x4_t{1155.0f, 235.0f, 865.0f, 0.0f};
     arg.field_10 = float32x4_t{1145.0f, 229.0f, 827.0f, 0.0f};
     arg.field_20 = 0.260054052f;

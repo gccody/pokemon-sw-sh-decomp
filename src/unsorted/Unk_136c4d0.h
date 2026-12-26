@@ -20,6 +20,8 @@ PKMN_SIZE_ASSERT(Unk_136c4d0_Key, 0x8);
 // An entry of the table. The magic key 0x0cf9069c673b98d1 in field_0 marks
 // the entries the setter of field_a60 updates.
 struct Unk_136c4d0_Entry {
+    bool Unk_Is(u64 key) const { return field_0.field_0 == key; }
+
     Unk_136c4d0_Key field_0;
     u64 field_8;
     u8 field_10;
@@ -69,6 +71,10 @@ public:
     bool Unk_136c910(const int& index);
     u32 Unk_136c940(const int& index);
     u32 Unk_136c960(const int& index);
+
+    const Unk_136c4d0_Entry& Unk_GetEntry(const int& index) const {
+        return field_60.field_0[index];
+    }
 
     Unk_136c4d0_T field_60;
 };
