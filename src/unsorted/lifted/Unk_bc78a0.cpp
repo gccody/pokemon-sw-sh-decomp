@@ -590,7 +590,9 @@ struct Unk_23d9bd0 : Unk_23d9bd0_0, Unk_23d9bd0_48, Unk_23d9bd0_50 {
     ~Unk_23d9bd0();
     Unk_23d9bd0() {}
 };
-void Unk_59c570(void*);
+struct Unk_59c570 {
+    ~Unk_59c570();
+};
 
 // 0x7100bc78a0
 u64 Unk_bc78a0(void* a0) {
@@ -653,7 +655,7 @@ u64 Unk_bc78a0(void* a0) {
 u64 Unk_bf6f70(void* a0) {
     Unk_bf6f70_Self* self = static_cast<Unk_bf6f70_Self*>(a0);
     new (self) Unk_23d7420;
-    Unk_59c570(self->field_1d0);
+    reinterpret_cast<Unk_59c570*>(self->field_1d0)->~Unk_59c570();
     new (reinterpret_cast<u8*>(self) + 0x90) Unk_236d3d8;
     Unk_bf6f70_Self_98* p0 = self->field_98;
     if (p0 != nullptr) {

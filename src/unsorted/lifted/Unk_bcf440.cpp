@@ -571,7 +571,11 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_59e480(void*, void*, u64);
+class Unk_239a418_Allocator;
+class Unk_59e480 {
+public:
+    Unk_59e480(Unk_239a418_Allocator* allocator, void* model);
+};
 extern u32 Unk_2771620;
 Unk_ed29e0_Result* Unk_ed29e0_get(const Unk_ed29e0*);
 void Unk_ed3e60(void*, u32);
@@ -788,7 +792,8 @@ Unk_2399bf0* Unk_New::Unk_bf6e20(void* a0, void* a1) {
             if (!v1) {
                 reinterpret_cast<Unk_bf6e20_Arg2_0_48*>(&p1->field_48)->vf2();
             }
-            Unk_59e480(r1->field_80, r1->field_8, reinterpret_cast<u64>(p1));
+            new (r1->field_80)
+                Unk_59e480(reinterpret_cast<Unk_239a418_Allocator*>(r1->field_8), p1);
             if (p1 != nullptr) {
                 reinterpret_cast<Unk_bf6e20_Arg2_0_48*>(&p1->field_48)->vf3();
             }
