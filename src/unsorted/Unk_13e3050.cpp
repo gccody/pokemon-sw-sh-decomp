@@ -155,8 +155,7 @@ public:
 
     // Destroys the last `n` scripts.
     void DestroyLast(u64 n) {
-        Unk_2435e88_Ref* last = field_b0.m_data + field_b0.m_size;
-        DestroyN(last - n, n);
+        DestroyN(field_b0.m_data + (field_b0.m_size - n), n);
         field_b0.m_size -= n;
     }
 
@@ -255,8 +254,6 @@ Unk_239a418_Ref<Unk_2435f38> Unk_13e3740(Unk_239a418* object, const Unk_5cfaf0_N
     return script;
 }
 
-// NON_MATCHING: register allocation: the array's data and size swap registers (x8/x9),
-// so the two paths that update the size aren't kept apart.
 // 0x71013e39a0: drops the scripts of that name, but those in states 1, 2 and 4.
 void Unk_2435e88::Unk_13e39a0(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;
@@ -276,8 +273,6 @@ void Unk_2435e88::Unk_13e39a0(const Unk_5cfaf0_Name& name) {
           end());
 }
 
-// NON_MATCHING: register allocation: the array's data and size swap registers (x8/x9),
-// so the two paths that update the size aren't kept apart.
 // 0x71013e3b40: drops the scripts of that name.
 void Unk_2435e88::Unk_13e3b40(const Unk_5cfaf0_Name& name) {
     u64 hash = name.field_0;

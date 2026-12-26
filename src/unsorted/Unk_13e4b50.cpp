@@ -16,13 +16,14 @@ void Unk_1307dd0_call(void* self, void* value, bool arg2);
 struct Unk_13083a0;
 bool Unk_13083a0_check(const Unk_13083a0* self);
 
-// NON_MATCHING: two things. The hash and Unk_New's temporary are in each
-// other's stack slots: the original's making the resource is an inline
-// helper's, whose allocas the inliner puts first (a helper returning the new
-// Ref gives the original's slots). And the entry's release at the end tests
-// the resource again in the original, where clang keeps a flag from its null
-// path. The rest matches: the resource is returned in place (NRVO, as its
-// scope has no other return) and Create<Unk_242f498> is called (0x7100c4ac70).
+// The resource, made and named: loaded too, if `load`.
+static inline Unk_239a418_Ref<Unk_242f498> Unk_Make(Unk_239a418_Allocator* allocator,
+                                                    const Unk_5cfaf0_Name& name,
+                                                    bool load) {
+    Unk_239a418_Ref<Unk_242f498> resource(Unk_New().Create<Unk_242f498>(allocator));
+    Unk_1307dd0_call(resource.m_ptr, const_cast<Unk_5cfaf0_Name*>(&name), load);
+    return resource;
+}
 // 0x71013e4b60
 Unk_239a418_Ref<Unk_242f498> Unk_13e4b60(Unk_13e4b50_Cache* cache,
                                          Unk_239a418_Allocator* allocator,
@@ -33,10 +34,12 @@ Unk_239a418_Ref<Unk_242f498> Unk_13e4b60(Unk_13e4b50_Cache* cache,
     Unk_13e4b50_Map& map = cache->field_60;
     auto it = map.find(hash);
     if (it == map.end()) {
-        Unk_239a418_Ref<Unk_242f498> resource(Unk_New().Create<Unk_242f498>(allocator));
-        Unk_1307dd0_call(resource.m_ptr, const_cast<Unk_5cfaf0_Name*>(&name), load);
-        Unk_13e4b50_Entry entry(resource, 1, keep);
-        map[hash] = entry;
+        Unk_239a418_Ref<Unk_242f498> resource = Unk_Make(allocator, name, load);
+        Unk_239a418_Ref<Unk_239a418> held(resource.m_ptr);
+        Unk_13e4b50_Entry& entry = map[hash];
+        entry.field_0 = reinterpret_cast<const Unk_239a418_Ref<Unk_242f498>&>(held);
+        entry.field_8 = 1;
+        entry.field_c = keep;
         return resource;
     }
     ++it->second.field_8;

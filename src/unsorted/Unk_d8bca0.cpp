@@ -37,8 +37,6 @@ s32 Unk_d8c690(void* self, void* args);
 void Unk_caadc0(Unk_249f330_Type* self, bool a1, bool a2);
 void Unk_ca7390(u64 self, bool a1);
 
-// NON_MATCHING: the function's end comes after the first call of the second switch in the original,
-// and before it here (the test of field_58 is laid out the other way round).
 // 0x7100d8bca0
 void Unk_d8bca0(Unk_d8bca0_Self* self) {
     if (self->field_58 == 2)
@@ -74,7 +72,13 @@ void Unk_d8bca0(Unk_d8bca0_Self* self) {
                 Unk_caadc0(Unk_27d6178, false, true);
                 break;
         }
-        if (result != 2 && result != 6)
-            Unk_ca7390(reinterpret_cast<u64>(Unk_27d6178), false);
+        switch (result) {
+            case 2:
+            case 6:
+                break;
+            default:
+                Unk_ca7390(reinterpret_cast<u64>(Unk_27d6178), false);
+                break;
+        }
     }
 }

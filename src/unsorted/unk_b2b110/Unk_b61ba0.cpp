@@ -236,6 +236,7 @@ static inline bool Unk_b617d0_Same(Unk_23d08c0_Wanted& a, Unk_23d08c0_Wanted& b)
     return false;
 }
 
+// The original copies the list for something that does nothing with it, and destroys the copy.
 static inline void Unk_b617d0_Ignore(Unk_23d08c0_List) {}
 
 // Marks each thing once, lets go of what nobody wants and loads what is missing.

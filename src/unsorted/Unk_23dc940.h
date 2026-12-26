@@ -5,6 +5,7 @@
 // from theirs. Placeholder names: rename once the classes are known.
 #include <arm_neon.h>
 
+#include <cstring>
 #include <vector>
 
 #include "unsorted/Unk_2399140.h"
@@ -53,6 +54,15 @@ public:
                 const Unk_23c1a68_Vec& scale,
                 const Unk_23c1a68_Vec& rotation)
         : field_60(value), field_70(position), field_80(scale), field_90(rotation), field_a0() {}
+    // With the class's own values too.
+    Unk_2433620(u64 value,
+                Unk_23c1a68_Vec position,
+                Unk_23c1a68_Vec scale,
+                Unk_23c1a68_Vec rotation,
+                const u64 (&values)[0x10])
+        : field_60(value), field_70(position), field_80(scale), field_90(rotation) {
+        std::memcpy(field_a0, values, sizeof(field_a0));
+    }
     ~Unk_2433620() override;
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
