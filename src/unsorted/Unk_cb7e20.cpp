@@ -19,3 +19,6 @@ template void Unk_ccd600_Vector::__push_back_slow_path<const Unk_ccd600_Item&>(
 // 0x7100cdc7f0
 template void Unk_cdc7f0_Vector::__push_back_slow_path<const Unk_cdc7f0_Item&>(
     const Unk_cdc7f0_Item&);
+
+// 0x7100cc5c00
+template void Unk_ccd600_Vector::shrink_to_fit();
