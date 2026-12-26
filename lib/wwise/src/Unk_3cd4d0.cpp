@@ -30,7 +30,7 @@ void Unk_3cd530(Unk_2384190* self, Unk_3cd530_Arg* arg) {
 struct Unk_3cd470_Alloc {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void* vf2(size_t size);
     virtual void vf3(void* memory);
 };
 extern u8 Unk_2380d10;
@@ -50,4 +50,41 @@ void Unk_3cd470(void* object) {
         Unk_3cd470_GetAlloc()->vf3(self->field_c0.field_a0);
         self->field_c0.field_a0 = nullptr;
     }
+}
+
+extern u16 Unk_2382e7c;  // samples of a buffer
+
+static inline void Unk_3cd330_InitState(Unk_2384190_State* state) {
+    state->field_0 = nullptr;
+    state->field_8 = Unk_2382e7c;
+    state->field_e = true;
+    state->field_a = false;
+    state->field_b = true;
+    state->field_c = true;
+    state->field_d = true;
+}
+
+static inline u32 Unk_3cd330_InitFilter(Unk_2384190_Filter* filter, u32 channels) {
+    u32 size = (channels & 0xff) * 16;
+    filter->field_a8 = size;
+    filter->field_a0 = static_cast<f32*>(Unk_3cd470_GetAlloc()->vf2(size));
+    if (filter->field_a0 == nullptr)
+        return 2;
+    memset(filter->field_a0, 0, filter->field_a8);
+    return 1;
+}
+
+// 0x71003cd330: the memory of the filters for a number of channels
+u32 Unk_3cd330(Unk_3cd330_T* self, u32 channels) {
+    self->field_190 = channels;
+    Unk_3cd330_InitState(&self->field_170);
+    Unk_3cd330_InitState(&self->field_180);
+    u32 result = Unk_3cd330_InitFilter(&self->field_10, channels);
+    if (result == 1) {
+        result = Unk_3cd330_InitFilter(&self->field_c0, channels);
+        if (result == 1)
+            return 1;
+    }
+    Unk_3cd470(self);
+    return result;
 }
