@@ -5,10 +5,12 @@
 // that the lookup doesn't keep the address of its result.
 #include <arm_neon.h>
 
+#include "battle/battle_scene/Unk_23c4ef0_Turn.h"
 #include "contents/common/cast.h"
 #include "contents/common/framework.h"
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_LockHandle.h"
+#include "gflib3/Unk_Random128.h"
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_59a180_Names.h"
 #include "unsorted/Unk_b99000_Call.h"
@@ -309,7 +311,9 @@ struct Unk_24ba5a8_Data {
     Unk_239a418_Ref<Unk_239a418> field_88;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data, field_88, 0x88);
-extern Unk_24ba5a8_Data* Unk_24ba5a8;
+inline Unk_24ba5a8_Data* Unk_24ba5a8_Get() {
+    return reinterpret_cast<Unk_24ba5a8_Data*>(Unk_24ba5a8);
+}
 
 struct Unk_98b660_Motions {
     u8 _0[0x3e8];
@@ -416,7 +420,8 @@ void Unk_98bb20(void* a0) {
         self->field_4b4 = Unk_6721f0(size);
     }
     Unk_618d40(reinterpret_cast<u64>(Unk_98c1b0(self).m_ptr), 0x40);
-    Unk_98bb20_Add(Unk_239a418_Ref<Unk_239a418>(Unk_24ba5a8->field_88).m_ptr, Unk_98c1b0(self));
+    Unk_98bb20_Add(Unk_239a418_Ref<Unk_239a418>(Unk_24ba5a8_Get()->field_88).m_ptr,
+                   Unk_98c1b0(self));
     const u64 kind = reinterpret_cast<u64>(self) + 0x4c8;  // field_4c8's address
     if (__builtin_expect(self->field_4c8.Unk_Plain(), 1)) {
         self->Unk_Show(1.0f);
@@ -771,6 +776,8 @@ public:
     virtual void vf49();
     virtual bool vf50();
     virtual void vf51(bool shown);
+    virtual void vf52();
+    virtual bool vf53();
 };
 
 struct Unk_98b660_Self {
@@ -918,4 +925,300 @@ u32 Unk_982a10(Unk_23c4ef0_Poke* self) {
     if (names == nullptr)
         return 0;
     return Unk_982a10_Of(names->field_4());
+}
+
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_97e1a0(const Unk_239a418_Ref2<Unk_239a418_Handle>&);
+
+struct Unk_984790_Self {
+    u8 _0[0x3b0];
+    Unk_98bb20_Scene* field_3b0;
+    u8 _3b8[0x4d1 - 0x3b8];
+    bool field_4d1;
+    u8 _4d2[0x508 - 0x4d2];
+    Unk_239a418_Ref<Unk_239a418> field_508;  // a handle
+};
+PKMN_OFFSET_ASSERT(Unk_984790_Self, field_4d1, 0x4d1);
+PKMN_OFFSET_ASSERT(Unk_984790_Self, field_508, 0x508);
+
+inline void Unk_984790_Add(Unk_239a418* scene, Unk_239a418_Ref<Unk_239a418_Handle> shown) {
+    Unk_ee74b0(reinterpret_cast<const Unk_ee72b0_Owner*>(scene),
+               reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(shown));
+}
+
+// 0x7100984790
+void Unk_984790(Unk_23c4ef0_Poke* poke) {
+    Unk_984790_Self* self = reinterpret_cast<Unk_984790_Self*>(poke);
+    if (!Unk_98b660_Alive(self->field_508))
+        return;
+    Unk_b33760(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+               self->field_508,
+               Unk_98b660_HandleOf(Unk_239a418_Ref<Unk_239bd80>(self->field_3b0->field_3f8).m_ptr));
+    Unk_239a418_Ref<Unk_239a418_Handle> shown =
+        Unk_97e1a0(reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418_Handle>&>(
+            static_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(Unk_b33800(
+                Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+                self->field_508))));
+    Unk_984790_Add(Unk_239a418_Ref<Unk_239a418>(Unk_24ba5a8_Get()->field_88).m_ptr, shown);
+    self->field_4d1 = true;
+}
+
+struct Unk_969be0_Result;
+void* Unk_969be0(void* self, void* key);
+void Unk_9aedd0(void* self, u64 name, u32 value);
+void Unk_9af1f0(void* self, u32 value);
+
+// Nothing sets what it's passed.
+struct Unk_9aeb30_Key {
+    void* field_0;
+};
+struct Unk_9aeb30_Entry {
+    u8 _0[0x3e8];
+    Unk_239a418_Ref<Unk_239a418> field_3e8;  // a motion
+};
+PKMN_OFFSET_ASSERT(Unk_9aeb30_Entry, field_3e8, 0x3e8);
+struct Unk_9aeb30_Scene {
+    u8 _0[0x5b8];
+    void* field_5b8;
+};
+PKMN_OFFSET_ASSERT(Unk_9aeb30_Scene, field_5b8, 0x5b8);
+
+class Unk_9aeb30_Object : public Unk_98b660_Object {
+public:
+    u8 _8[0x3b0 - 0x8];
+    Unk_98bb20_Scene* field_3b0;
+    u8 _3b8[0x4b0 - 0x3b8];
+    Unk_239a418_Ref<Unk_239a418> field_4b0;  // a handle
+    bool field_4b8;
+};
+PKMN_OFFSET_ASSERT(Unk_9aeb30_Object, field_4b0, 0x4b0);
+
+inline Unk_9aeb30_Entry* Unk_9aeb30_Find(Unk_98bb20_Scene* scene) {
+    Unk_9aeb30_Key key;
+    return static_cast<Unk_9aeb30_Entry*>(
+        Unk_969be0(reinterpret_cast<Unk_9aeb30_Scene*>(scene)->field_5b8, &key));
+}
+
+// 0x71009aefc0
+Unk_239a418_Ref<Unk_239ca40> Unk_9aefc0(void* a0) {
+    Unk_9af780_Self* self = static_cast<Unk_9af780_Self*>(a0);
+    Unk_239a418_Ref<Unk_239a418> owner(self->field_3b0->field_528);
+    return Unk_LockHandle<Unk_239ca40>(
+        Unk_b33800(reinterpret_cast<const Unk_b33500_Self*>(owner.m_ptr), self->field_4b0).m_ptr);
+}
+
+inline Unk_239a418_Ref<Unk_239a418> Unk_9aeb30_Motion2(Unk_9aeb30_Entry* entry) {
+    return entry->field_3e8;
+}
+inline Unk_239a418_Ref<Unk_239a418> Unk_9aeb30_Motion(Unk_9aeb30_Entry* entry) {
+    Unk_239a418_Ref<Unk_239a418> motion(entry->field_3e8);
+    return std::move(motion);
+}
+
+// 0x7100c51540 takes both references by value.
+typedef Unk_239a418_Ref<Unk_239a418> Unk_9aeb30_Play(Unk_239a418_Ref<Unk_239ca40> model,
+                                                     Unk_239a418_Ref<Unk_239a418> motion,
+                                                     u32);
+
+// 0x71009aeb30
+void Unk_9aeb30(void* a0, u64) {
+    Unk_9aeb30_Object* self = static_cast<Unk_9aeb30_Object*>(a0);
+    if (!Unk_98b660_Alive(self->field_4b0))
+        return;
+    Unk_b33760(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+               self->field_4b0,
+               Unk_98b660_HandleOf(Unk_239a418_Ref<Unk_239bd80>(self->field_3b0->field_3f8).m_ptr));
+    Unk_9aeb30_Entry* entry = Unk_9aeb30_Find(self->field_3b0);
+    Unk_9aedd0(self,
+               reinterpret_cast<u64>(&static_cast<const Unk_5cfaf0_Name&>(
+                   Unk_5cfad0_Literal("ba_drone_move").Unk_5cfad0())),
+               1);
+    Unk_618d40(reinterpret_cast<u64>(Unk_9aefc0(self).m_ptr), 0x40);
+    reinterpret_cast<Unk_9aeb30_Play*>(Unk_c51540)(Unk_9aefc0(self), Unk_9aeb30_Motion(entry), 1);
+    Unk_9af1f0(self, 0);
+    Unk_6194a0(reinterpret_cast<Unk_619060_0*>(Unk_9aefc0(self).m_ptr), 1);
+    self->field_4b8 = true;
+    self->vf51(false);
+}
+
+struct Unk_59a520;
+void Unk_59a520_set(Unk_59a520* self, bool value);
+void Unk_b46f20(void* self, u64 name, u32 value);
+void Unk_b96730(void* system, void* handle);
+
+inline void Unk_9af950_Restart(Unk_239a418_Ref<Unk_239a418> system,
+                               Unk_239a418_Ref<Unk_239a418> handle) {
+    Unk_b96730(&system, &handle);
+}
+
+inline const Unk_5cfaf0_Name& Unk_9af950_Name(const Unk_5cfaf0_Name& name) {
+    return name;
+}
+
+// 0x71009af950
+// Gives the model another motion, one of four, or hides it.
+void Unk_9af950(void* a0, bool restart) {
+    Unk_9aeb30_Object* self = static_cast<Unk_9aeb30_Object*>(a0);
+    Unk_239a418_Ref<Unk_239a418> handle =
+        Unk_b33c60(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+                   self->field_4b0);
+    if (restart)
+        Unk_9af950_Restart(self->field_3b0->field_528, self->field_4b0);
+    if (!self->vf53())
+        self->vf51(true);
+    const u32 kind = Unk_RandomUpTo(4);
+    if (kind == 4) {
+        self->vf51(false);
+        return;
+    }
+    const u32 motion = kind + 1;
+    Unk_b46f20(
+        Unk_LockHandle<Unk_23cf990>(reinterpret_cast<Unk_239a418_Handle*>(handle.m_ptr)).m_ptr,
+        reinterpret_cast<u64>(&Unk_9af950_Name("ba_drone_move")), motion);
+    Unk_59a520_set(reinterpret_cast<Unk_59a520*>(Unk_9af780(self).m_ptr), true);
+}
+
+class Unk_23982a8;
+void Unk_59a5a0(Unk_23982a8*);
+void Unk_59a5c0(Unk_23982a8*, f32);
+struct Unk_59a650;
+struct Unk_59a650_arg1;
+void Unk_59a650_set(const Unk_59a650*, const Unk_59a650_arg1*);
+struct Unk_5b9220_Motion;
+const Unk_5cfaf0_Name& Unk_5b9220(const Unk_5b9220_Motion& motion);
+bool Unk_9516b0(void*, u32);
+
+// Where the object is put, and the angle it's turned by.
+struct Unk_27d6a00_Data {
+    float32x4_t field_0;
+    float32x4_t field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_27d6a00_Data, field_10, 0x10);
+extern Unk_27d6a00_Data Unk_27d6a00 __attribute__((visibility("hidden")));
+
+// An object with a position.
+class Unk_982660_Placed : public Unk_239a418 {
+public:
+    u8 _60[0x80];
+    float32x4_t field_e0;
+};
+PKMN_OFFSET_ASSERT(Unk_982660_Placed, field_e0, 0xe0);
+
+struct Unk_982660_Place {
+    u8 _0[0x270];
+    Unk_239a418_Ref<Unk_982660_Placed> field_270;
+};
+PKMN_OFFSET_ASSERT(Unk_982660_Place, field_270, 0x270);
+
+class Unk_982660_Self {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual bool vf50();
+
+    u8 _8[0x3a8];
+    void* field_3b0;
+    u32 field_3b8;
+    u8 _3bc[0x104];
+    s32 field_4c0;
+    u8 _4c4[0x1c];
+    s32 field_4e0;
+    u8 _4e4[0x10];
+    s32 field_4f4;
+    u8 _4f8[0x58];
+    Unk_982660_Place* field_550;
+};
+PKMN_OFFSET_ASSERT(Unk_982660_Self, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_982660_Self, field_4e0, 0x4e0);
+PKMN_OFFSET_ASSERT(Unk_982660_Self, field_4f4, 0x4f4);
+PKMN_OFFSET_ASSERT(Unk_982660_Self, field_550, 0x550);
+
+inline float32x4_t Unk_982660_At(Unk_239a418_Ref<Unk_982660_Placed> object) {
+    return object.m_ptr->field_e0;
+}
+
+constexpr u64 kUnk_982660_WaitA = Unk_5cfaf0_Name::Hash("ba10_waitA01");
+constexpr u64 kUnk_982660_WaitB = Unk_5cfaf0_Name::Hash("ba10_waitB01");
+
+inline void Unk_982660_Set(Unk_97dfd0_T* object, const float32x4_t& at) {
+    Unk_59a650_set(reinterpret_cast<const Unk_59a650*>(object),
+                   reinterpret_cast<const Unk_59a650_arg1*>(&at));
+}
+
+// 0x7100982660
+// In two motions, the names' hashes above, sets the object's vector from another object's
+// position; in every other one calls 0x710059a5c0 with 2.
+void Unk_982660(void* a0, void* a1) {
+    Unk_982660_Self* self = static_cast<Unk_982660_Self*>(a0);
+    const Unk_5b9220_Motion& motion = *static_cast<const Unk_5b9220_Motion*>(a1);
+    if (!self->vf50())
+        return;
+    if (self->field_4c0 != 2)
+        return;
+    if (self->field_4e0 == 0x37a && self->field_4f4 == 2)
+        return;
+    if (self->field_550 == nullptr)
+        return;
+    if ((Unk_5b9220(motion).field_0 == kUnk_982660_WaitA ||
+         Unk_5b9220(motion).field_0 == kUnk_982660_WaitB) &&
+        !Unk_9516b0(self->field_3b0, self->field_3b8)) {
+        Unk_59a5a0(reinterpret_cast<Unk_23982a8*>(Unk_97dfd0(self).m_ptr));
+        float32x4_t position = Unk_982660_At(self->field_550->field_270.m_ptr);
+        if (reinterpret_cast<Unk_98b660_Scene*>(self->field_3b0)->vf231(self->field_3b8)) {
+            position = vsetq_lane_f32(-vgetq_lane_f32(position, 2), position, 2);
+            position = vsetq_lane_f32(0.0f, position, 3);
+        }
+        Unk_982660_Set(Unk_97dfd0(self).m_ptr,
+                       Unk_23c4ef0_Turned(position, -vgetq_lane_f32(Unk_27d6a00.field_10, 1)) +
+                           Unk_27d6a00.field_0);
+        return;
+    }
+    Unk_59a5c0(reinterpret_cast<Unk_23982a8*>(Unk_97dfd0(self).m_ptr), 2.0f);
 }

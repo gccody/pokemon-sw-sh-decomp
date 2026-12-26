@@ -12,12 +12,13 @@ public:
     ~Unk_23c0158() override;
 };
 struct Unk_New {
-    void* Unk_93f010(void*, void*, void*, void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
 };
 // A new T, held. Inline: the Unk_New that the factory is called on is this helper's.
 template <class T, class... Args>
 inline Unk_239a418_Ref<T> Unk_790260_Make(Unk_239a418_Allocator* allocator, Args&&... args) {
-    return Unk_239a418_Ref<T>(static_cast<T*>(Unk_New().Unk_93f010(allocator, &args...)));
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(allocator, static_cast<Args&&>(args)...));
 }
 
 // 0x710093ee90

@@ -55,9 +55,9 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
-    void* Unk_915af0(void*, void*, void*);
 };
 struct Unk_239a418;
+struct Unk_23f6ba8;
 struct Unk_e7c160_New_Other {
     virtual void vf0();
     virtual void vf1();
@@ -95,21 +95,6 @@ inline Unk_239a418_Ref<T> Unk_e7c160_New(void* self) {
 template <typename T>
 inline Unk_239a418_Ref<Unk_239a418> Unk_e7c160_Next(void* self) {
     return Unk_e7c160_New<T>(self);
-}
-inline Unk_239a418_Ref<void> Unk_915af0_Make(void* allocator,
-                                             Unk_239a418_Ref<Unk_239a418> a,
-                                             Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<void>(static_cast<void*>(Unk_New().Unk_915af0(allocator, &a, &b)));
-}
-inline Unk_239a418_Ref<void> Unk_915af0_From(void* allocator, Unk_e7c160_New_Self* self) {
-    Unk_239a418_Ref<void> made = Unk_915af0_Make(allocator, self->vf2(), Unk_e7c160_New_Get(self));
-    return static_cast<Unk_239a418_Ref<void>&&>(made);
-}
-inline Unk_239a418_Ref<void> Unk_915af0_New(void* self) {
-    return Unk_915af0_From(Unk_e7c160(self), static_cast<Unk_e7c160_New_Self*>(self));
-}
-inline Unk_239a418_Ref<Unk_239a418> Unk_915af0_Next(void* self) {
-    return Unk_915af0_New(self);
 }
 struct Unk_90d550_Arg1_50 {
     virtual void* vf0();
@@ -244,7 +229,7 @@ Unk_90d550_Return Unk_90d550(void* a0, void* a1) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     if (p1->field_8c != 0) {
-        void* r2 = Unk_915af0_New(self).Release();
+        void* r2 = Unk_e7c160_New<Unk_23f6ba8>(self).Release();
         {
             const char* l1;
             l1 = "SysMessageView";
