@@ -4,7 +4,6 @@
 #include <types.h>
 
 struct Unk_239a418_Allocator;
-struct Unk_cb1610;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -70,51 +69,8 @@ struct Unk_d8bb60_Self_68 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d8bb60_Self_68, field_48, 0x48);
-struct Unk_d90b20_Arg1_0_90_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_d90b20_Arg1_0_90_790_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_27d6158_Data_0_b0_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual bool vf17();
-    u8 _8[0x48];
-    u8 field_50[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0_b0_0, field_50, 0x50);
 struct Unk_d90b20_Local70;
-struct Unk_2399140 {
-    Unk_d90b20_Local70 Unk_5c68f0() const;
-};
 struct Unk_d90b20_Arg1_0_90;
-struct Unk_d90b20_Arg1_0 {
-    u64 _0[0x12];
-    Unk_d90b20_Arg1_0_90* field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_d90b20_Arg1_0, field_90, 0x90);
 struct Unk_d90b20_Arg1_0_90_790;
 struct Unk_d90b20_Arg1_0_90 {
     u64 _0[0x9];
@@ -124,23 +80,11 @@ struct Unk_d90b20_Arg1_0_90 {
 };
 PKMN_OFFSET_ASSERT(Unk_d90b20_Arg1_0_90, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_d90b20_Arg1_0_90, field_790, 0x790);
-struct Unk_27d6158_Data_0 {
-    u64 _0[0x16];
-    Unk_27d6158_Data_0_b0_0** field_b0;
-    Unk_27d6158_Data_0_b0_0** field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0, field_b8, 0xb8);
 struct Unk_d90b20_Arg1_0_90_790 {
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_d90b20_Arg1_0_90_790, field_48, 0x48);
-struct Unk_d28d20_Result {
-    u64 _0[0x48];
-    u8 field_240[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_d28d20_Result, field_240, 0x240);
 struct Unk_d90b20_Local70 {
     u64 _0[0x4];
     u8 field_20[0x10];
@@ -169,11 +113,6 @@ struct Unk_23dea98 {
 };
 extern Unk_d8bb60_Self_60* Unk_24ba5a8;
 extern Unk_27e06c0_Data_0* Unk_27e06c0;
-Unk_d28d20_Result* Unk_d28d20(void*);
-bool Unk_cb2e60();
-bool Unk_cb1840(void*, void*);
-void Unk_cb1610_set(Unk_cb1610*, bool);
-extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100d8bb60
 Unk_23ee5c8* Unk_d8bb60(void* a0, void* a1) {
@@ -211,56 +150,6 @@ Unk_23ee5c8* Unk_d8bb60(void* a0, void* a1) {
     }
     self->field_130 = r0;
     return p4;
-}
-
-// 0x7100d90b20
-bool Unk_d90b20(void*, void* a1) {
-    Unk_d90b20_Arg1_0** p1_ = static_cast<Unk_d90b20_Arg1_0**>(a1);
-    Unk_d90b20_Arg1_0_90* p0 = (*p1_)->field_90;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_d90b20_Arg1_0_90_48*>(&p0->field_48)->vf2();
-    }
-    Unk_d90b20_Arg1_0_90_790* p1 = p0->field_790;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_d90b20_Arg1_0_90_790_48*>(&p1->field_48)->vf2();
-    }
-    Unk_27d6158_Data_0* p2 = Unk_27d6158;
-    Unk_27d6158_Data_0_b0_0** p3 = p2->field_b0;
-    Unk_27d6158_Data_0_b0_0** p4 = p2->field_b8;
-    Unk_d28d20_Result* p6;
-    if (p3 != p4) {
-        Unk_27d6158_Data_0_b0_0** p5 = p3;
-        for (;;) {
-            Unk_d28d20_Result* r0 = Unk_d28d20((*p5)->field_50);
-            if (r0 != nullptr) {
-                if (!(*p5)->vf17()) {
-                    p6 = r0;
-                    break;
-                }
-            }
-            if (p4 == p5 + 1) {
-                p6 = nullptr;
-                break;
-            }
-            p5 = p5 + 1;
-        }
-    } else {
-        p6 = nullptr;
-    }
-    if (Unk_cb2e60()) {
-        Unk_d90b20_Local70 l0 = reinterpret_cast<Unk_2399140*>(p6->field_240)->Unk_5c68f0();
-        if (Unk_cb1840(p1, l0.field_20)) {
-            Unk_cb1610_set(reinterpret_cast<Unk_cb1610*>(p1), false);
-        }
-    }
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_d90b20_Arg1_0_90_790_48*>(&p1->field_48)->vf3();
-    }
-    if (p0 == nullptr) {
-        return false;
-    }
-    reinterpret_cast<Unk_d90b20_Arg1_0_90_48*>(&p0->field_48)->vf3();
-    return false;
 }
 
 // 0x7100d920c0

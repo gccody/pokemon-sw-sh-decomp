@@ -26,7 +26,8 @@ PKMN_OFFSET_ASSERT(Unk_27d6178_Data, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_27d6178_Data, field_68, 0x68);
 extern Unk_27d6178_Data* Unk_27d6178;
 
-void Unk_d36aa0(void*);
+class Unk_d36aa0_Self;
+void Unk_d36aa0(Unk_d36aa0_Self*);
 
 // 0x7100d4c1e0
 void Unk_d4c1e0() {
@@ -34,7 +35,8 @@ void Unk_d4c1e0() {
     if (data->field_68)
         return;
     Unk_239a418_Ref<Unk_239a418_Handle> handle(data->field_50);
-    Unk_d36aa0((handle.m_ptr != nullptr ? Unk_Lock<Unk_23e9640>(handle.m_ptr)
-                                        : Unk_239a418_Ref<Unk_23e9640>())
-                   .m_ptr);
+    Unk_d36aa0(reinterpret_cast<Unk_d36aa0_Self*>((handle.m_ptr != nullptr
+                                                       ? Unk_Lock<Unk_23e9640>(handle.m_ptr)
+                                                       : Unk_239a418_Ref<Unk_23e9640>())
+                                                      .m_ptr));
 }

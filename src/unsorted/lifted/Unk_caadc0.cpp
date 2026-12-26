@@ -155,7 +155,8 @@ Unk_caadc0_Local38_ Unk_c9dcd0(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 Unk_caadc0_Local38__ Unk_946e90(void*);
-void Unk_d36aa0(void*);
+class Unk_d36aa0_Self;
+void Unk_d36aa0(Unk_d36aa0_Self*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x7100caadc0
@@ -197,7 +198,7 @@ u64 Unk_caadc0(Unk_249f330_Type* a0, bool a1, bool a2) {
     Unk_caadc0_Local38__ l2 = Unk_946e90(self->field_50);
     Unk_caadc0_Local38___0* p6 = l2.field_0;
     if (p6 != nullptr) {
-        Unk_d36aa0(p6);
+        Unk_d36aa0(reinterpret_cast<Unk_d36aa0_Self*>(p6));
     }
     Unk_caadc0_Self_d60* p7 = self->field_d60;
     self->field_d60 = nullptr;

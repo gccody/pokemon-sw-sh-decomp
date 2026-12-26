@@ -62,6 +62,17 @@ public:
             ++handle->field_54;
         }
     }
+    ~Unk_ee72b0_190_Ref() {
+        Unk_ee72b0_190* object = m_ptr;
+        if (object != nullptr) {
+            Unk_239a418_Handle* handle = object->m_handle.m_ptr;
+            if (--handle->field_54 == 0) {
+                handle->field_60 = nullptr;
+                object->vf3();
+            }
+            m_ptr = nullptr;
+        }
+    }
 
     Unk_ee72b0_190* m_ptr;
 };

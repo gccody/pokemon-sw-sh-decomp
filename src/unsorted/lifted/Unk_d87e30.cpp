@@ -92,7 +92,8 @@ struct Unk_d88550_Self {
 PKMN_OFFSET_ASSERT(Unk_d88550_Self, field_340, 0x340);
 void Unk_d86bc0();
 void Unk_d85f40(u64);
-void Unk_d8bca0(void*);
+struct Unk_d8bca0_Self;
+void Unk_d8bca0(Unk_d8bca0_Self*);
 void Unk_d860a0(void*);
 
 // 0x7100d87e30
@@ -150,6 +151,6 @@ void Unk_d87ec0(void* a0) {
 // 0x7100d88550
 void Unk_d88550(void* a0) {
     Unk_d88550_Self* self = static_cast<Unk_d88550_Self*>(a0);
-    Unk_d8bca0(self->field_340);
+    Unk_d8bca0(static_cast<Unk_d8bca0_Self*>(self->field_340));
     Unk_d860a0(self);
 }
