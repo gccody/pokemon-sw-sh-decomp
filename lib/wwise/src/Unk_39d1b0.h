@@ -127,7 +127,7 @@ struct Unk_3bd6b0 {
 struct Unk_3bdd90_Params;
 Unk_3bd6b0* Unk_3bdd90(Unk_3bdca0* self, Unk_3bdd90_Params* params, bool paused, u32 kind);
 void Unk_3be1a0(u64, void*, void*);
-void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
+void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
 extern void* Unk_24bbbe8;
 
 // A change of a parameter's value over time, for one key.

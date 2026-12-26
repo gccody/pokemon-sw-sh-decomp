@@ -113,7 +113,7 @@ struct Unk_341ba0_Self;
 struct Unk_341ba0_Data;
 struct Unk_341cd0;
 struct Unk_341d00;
-struct Unk_393270;
+struct Unk_3921b0_Self;
 
 // An action that plays (0x503), as far as it is set up here.
 struct Unk_35e470_Play {
@@ -244,7 +244,7 @@ void Unk_341cd0_set(Unk_341cd0* play, u32 a1);
 void Unk_341d00_set(Unk_341d00* play);
 void Unk_35b5d0(void* a0);
 u32 Unk_37f2f0(void* node);
-u32 Unk_393270_get(const Unk_393270* node);
+u32 Unk_393270_get(const Unk_3921b0_Self* node);
 
 extern void* Unk_24bbbb8;
 
@@ -257,7 +257,7 @@ void Unk_35e470(void* a0) {
     if (self->field_320_0 != 4 || self->field_31c == 0)
         return;
     Unk_35e470_Node* node = Unk_3351b0(Unk_24bbbb8, self->field_31c, 0);
-    if (node != nullptr && node->vf17() == 2 && Unk_393270_get(reinterpret_cast<Unk_393270*>(node)) == 5) {
+    if (node != nullptr && node->vf17() == 2 && Unk_393270_get(reinterpret_cast<Unk_3921b0_Self*>(node)) == 5) {
         node->vf3();
         return;
     }

@@ -48,7 +48,7 @@ PKMN_SIZE_ASSERT(Unk_2383758, 0x48);
 void Unk_3b1c90_set(Unk_3b2610_Values* self);
 u32 Unk_3b4740(void* a0, u32 a1, void* a2);
 void Unk_3b1f90(Unk_2380c68* a0);
-void Unk_3be290(void* self, void* change, u64 prop, u32 a3, u32 a4, u32 a5, f32 a6);
+void Unk_3be290(void* self, void* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
 void Unk_3be1a0(u64 a0, void* a1, void* a2);
 extern void* Unk_24bbbe8;
 extern void* Unk_24bbbd0;
@@ -90,7 +90,7 @@ void Unk_3b1f90(Unk_2380c68* a0) {
                 Unk_PropValue16* found = group->field_20.FindProp(id);
                 if (found != nullptr) {
                     if (found->field_8 != nullptr)
-                        Unk_3be290(Unk_24bbbe8, found->field_8, id, 0, 4, 0, value);
+                        Unk_3be290(Unk_24bbbe8, found->field_8, id, value, 0, 4, 0);
                     else
                         found->field_0 = value;
                 } else {

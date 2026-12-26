@@ -17,7 +17,7 @@ struct Unk_34f0f0_Self {
     virtual void vf8();
     virtual void vf9();
     // Not the type of vf11: the two calls below aren't one in the original.
-    virtual u32 vf10();
+    virtual u32 vf10(void* arg1);
     virtual void vf11();
 
     u8 _8[0x58];
@@ -35,9 +35,9 @@ PKMN_OFFSET_ASSERT(Unk_34f0f0_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_34f0f0_Self, field_88, 0x88);
 
 // 0x710034f0f0
-bool Unk_34f0f0(Unk_34f0f0_Self* self) {
+bool Unk_34f0f0(Unk_34f0f0_Self* self, void* arg1) {
     if (!self->field_154_5)
-        self->vf10();
+        self->vf10(arg1);
     else if (self->field_154_9)
         self->vf11();
     return Unk_FromDecibels(self->field_60) * self->field_64 * Unk_FromDecibels(self->field_88) <=

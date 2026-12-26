@@ -3,6 +3,7 @@
 // the objects that refer to them (Unk_362360_T), kept in a list each.
 // Placeholder names.
 #include <string.h>
+#include "Unk_2380d10.h"
 #include "Unk_Indexed.h"
 #include "Unk_KeyArray.h"
 
@@ -299,4 +300,3 @@ inline void Unk_362360_List::RemoveItem(Unk_362360_T* item, Unk_362360_T* prev) 
 
 // The allocators the plugins and their parameters are created with.
 extern u8 Unk_2380d00;
-extern u8 Unk_2380d10;

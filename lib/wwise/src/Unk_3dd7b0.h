@@ -23,18 +23,36 @@ struct Unk_3dd7b0_Node {
 
 // A playing context.
 struct Unk_3dd7b0_Ctx {
-    u8 _0[0xa];
-    u8 field_a_0 : 4;
-    u8 field_a_4 : 1;
-    u8 _b[0x1d];
+    u8 _0[8];
+    union {
+        u32 field_8;
+        struct {
+            u8 _8[2];
+            u8 field_a_0 : 4;
+            u8 field_a_4 : 1;
+        };
+    };
+    u8 _c[0x1c];
     Unk_3dd7b0_Node* field_28;
-    u8 _30[0x13c];
+    u8 _30[0x54];
+    f32 field_84;  // how far each of the two filters is closed, in percent
+    f32 field_88;
+    u8 _8c[4];
+    f32 field_90;
+    u8 field_94_0 : 1;
+    u8 _95[0x67];
+    u16 field_fc;  // no effect is used when it is set
+    u8 _fe[0x3a];
+    f32 field_138;
+    u8 _13c[0x30];
     u16 field_16c;
-    u8 _16e[0x6a];
+    u8 _16e[0x46];
+    f32 field_1b4;
+    u8 _1b8[0x20];
     u32 field_1d8;
     u8 _1dc[0x1c];
     const u8* field_1f8;
-    u8 _200[8];
+    void* field_200;  // what plays it
     u32 field_208;
     u32 field_20c;
     u16 field_210_0 : 6;
@@ -66,6 +84,8 @@ struct Unk_3dd7b0_Ctx {
     u8* field_290;  // the data of the sound
     u32 field_298;  // and how much of it there is
     u32 field_29c;
+    u8 _2a0[0x18];
+    u32 field_2b8;  // how often it still plays
 
     // Where to go to is known (or there is nowhere to go to any more).
     void SetSeek(u32 position) {
@@ -76,30 +96,73 @@ struct Unk_3dd7b0_Ctx {
     }
     void ResetSeek() { SetSeek(0); }
 };
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_84, 0x84);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_138, 0x138);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1b4, 0x1b4);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1d8, 0x1d8);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_208, 0x208);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_214, 0x214);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_268, 0x268);
 PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_288, 0x288);
-PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_29c, 0x29c);
+PKMN_OFFSET_ASSERT(Unk_3dd7b0_Ctx, field_2b8, 0x2b8);
 
-// Samples and what was done to get them: 0x38 bytes.
-struct Unk_3dd7b0_Buffer {
+// Something at a sample: 0x20 bytes.
+struct Unk_3dd7b0_Marker {
+    u64 field_0;
+    u32 field_8;  // the sample
+    struct {
+        u64 field_0;
+        u64 field_8;
+    } field_10;
+};
+PKMN_SIZE_ASSERT(Unk_3dd7b0_Marker, 0x20);
+
+// Samples and what is at them.
+struct Unk_390440 {
     void* field_0;
     u32 field_8;
     u32 field_c;  // state
     u16 field_10;  // how many samples a channel has room for
     u16 field_12;  // and how many it has
-    u16 field_14;
+    u16 field_14;  // how many markers
     u8 _16[2];
-    u64 field_18;
+    union {
+        u64 field_18;
+        Unk_3dd7b0_Marker* field_18_items;
+    };
+};
+PKMN_SIZE_ASSERT(Unk_390440, 0x20);
+
+// Where samples are in the sound.
+struct Unk_3dd7b0_Place {
+    u32 field_20;
+    f32 field_24;
+    u32 field_28;
+    u32 field_2c;
+};
+
+// With what was done to get them: 0x38 bytes.
+struct Unk_3dd7b0_Buffer : Unk_390440 {
     u32 field_20;
     f32 field_24;
     u32 field_28;
     u32 field_2c;
     u32 field_30;  // result
     bool field_34;
+
+    // The order its first users have (Unk_3db3f0, Unk_3ddc60, Unk_348ab0).
+    Unk_3dd7b0_Buffer() {
+        field_8 = 0;
+        field_c = 0x2b;
+        field_10 = 0;
+        field_12 = 0;
+        field_0 = nullptr;
+        field_14 = 0;
+        field_18 = 0;
+    }
+
+    Unk_3dd7b0_Place& Place() { return reinterpret_cast<Unk_3dd7b0_Place&>(field_20); }
 
     // No samples (what they were is not changed).
     void Clear() {
@@ -129,6 +192,12 @@ struct Unk_3dd7b0_Buffer {
 };
 PKMN_SIZE_ASSERT(Unk_3dd7b0_Buffer, 0x38);
 
+// Levels that a source has besides its context's.
+struct Unk_3dd7b0_Levels {
+    f32 field_0;
+    f32 field_4;
+};
+
 struct Unk_3dd7b0_T {
     virtual void vf0();
     virtual void vf1();
@@ -149,7 +218,7 @@ struct Unk_3dd7b0_T {
     virtual void vf16();
     virtual bool vf17(void* arg1);
     virtual bool vf18(void* arg1);
-    virtual void vf19();
+    virtual bool vf19();
     virtual void vf20();
     virtual void vf21();
     virtual void vf22();
@@ -165,7 +234,7 @@ struct Unk_3dd7b0_T {
     virtual u16 vf32();
 
     u64 field_8;
-    u64 field_10;
+    Unk_3dd7b0_Levels* field_10;
     Unk_3dd7b0_Ctx* field_18;
     u8 field_20_0 : 1;
     u8 field_20_1 : 1;

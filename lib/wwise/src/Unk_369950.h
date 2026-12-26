@@ -119,7 +119,8 @@ struct Unk_369950_T {
     u64 field_60;
     Unk_362360_T field_68;
     u64 field_c8;
-    u64 field_d0;
+    f32 field_d0;
+    f32 field_d4;
     u64 _d8;
     void** field_e0;
     u64 field_e8;

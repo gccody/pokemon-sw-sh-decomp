@@ -20,7 +20,7 @@ struct Unk_3bdd90_Params {
 };
 
 void* Unk_3bdd90(Unk_3bdca0* self, Unk_3bdd90_Params* params, bool paused, u32 kind);
-void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
+void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
 extern void* Unk_24bbbe8;
 
 class Unk_38c410_Self {
@@ -89,5 +89,5 @@ void Unk_38c410(void* a0, bool paused, u64 id, u64 time, u32) {
         self->vf5(params.field_8, 1, params.field_14);
         return;
     }
-    Unk_3be290(Unk_24bbbe8, change, id, static_cast<u32>(time), static_cast<u32>(time >> 32), 0, to);
+    Unk_3be290(Unk_24bbbe8, change, id, to, static_cast<u32>(time), static_cast<u32>(time >> 32), 0);
 }

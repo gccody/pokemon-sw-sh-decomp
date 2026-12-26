@@ -27,8 +27,8 @@ void Unk_341ba0(Unk_341ba0_Self*, u32, Unk_341ba0_Data*, u32*);
 void Unk_341c80(void*, void*);
 u32 Unk_37f340(Unk_37f340_Self*, Unk_37f340_Arg*, u32, Unk_37f340_Obj*);
 void* Unk_35b580();
-struct Unk_393270;
-u32 Unk_393270_get(const Unk_393270*);
+struct Unk_3921b0_Self;
+u32 Unk_393270_get(const Unk_3921b0_Self*);
 void Unk_37a260(void*, u64, void*);
 
 inline void Unk_SetUpItem(void* self, Unk_380dd0_Params* params, Unk_37f220_Obj* item) {
@@ -42,7 +42,7 @@ inline void Unk_SetUpItem(void* self, Unk_380dd0_Params* params, Unk_37f220_Obj*
 }
 inline s32 Unk_Round(f64 value) { return static_cast<s32>(value + (value > 0.0 ? 0.5 : -0.5)); }
 
-inline f32 Unk_TimeOf(void* node, const Unk_393980_Key& key) { return Unk_393280(node, const_cast<Unk_393980_Key*>(&key)); }
+inline f32 Unk_TimeOf(Unk_3921b0_Self* node, const Unk_393980_Key& key) { return Unk_393280(node, const_cast<Unk_393980_Key*>(&key)); }
 
 struct Unk_37f080_Self { u8 _0[0x10]; u32 field_10; };
 
@@ -99,7 +99,7 @@ static inline u32 Unk_37fbd0_Next(void* self, Unk_380dd0_Params* params) {
                 params->field_38.SetLast(index);
                 nodeId = node->field_10;
                 node->vf3();
-                mode = Unk_393270_get(reinterpret_cast<const Unk_393270*>(entry.field_0));
+                mode = Unk_393270_get(entry.field_0);
                 time = Unk_TimeOf(entry.field_0, Unk_393980_Key(params->field_10, params->field_34));
                 if (nodeId != 0) {
                     Unk_37f220_Obj* item = Unk_37f220(params->field_88, params, nodeId);

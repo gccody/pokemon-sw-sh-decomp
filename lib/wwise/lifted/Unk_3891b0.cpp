@@ -935,7 +935,7 @@ extern Unk_24bbbc0_Data_0* Unk_24bbbc0;
 void Unk_389a70(void*, u32);
 void Unk_389ed0(void*, u32);
 void Unk_38c410(void*, bool, u64, u64, u32);
-void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
+void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
 extern void* Unk_24bbbe8;
 u32 Unk_3680c0(u32, Unk_3be850_Ctx*);
 void Unk_3be230(Unk_3bdca0*, Unk_3bd6b0*);
@@ -1158,7 +1158,7 @@ void Unk_38c1a0(Unk_3c44e0_Ctx* a0, Unk_23837d0_Transition* a1) {
     if ((self->field_26a & 0x78) != 0) {
         void* p0 = self->field_1e8;
         if (p0 != nullptr) {
-            Unk_3be290(Unk_24bbbe8, p0, 0x4000000, 0, 4, 0, 0.0f);
+            Unk_3be290(Unk_24bbbe8, p0, 0x4000000, 0.0f, 0, 4, 0);
             return;
         }
         self->vf19(1);

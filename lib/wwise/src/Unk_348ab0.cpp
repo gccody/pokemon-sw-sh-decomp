@@ -66,15 +66,10 @@ u32 Unk_348ab0(u8* dest, const void* source, u32 size, u32 formatAt, u32 dataAt,
     if (Unk_3ddce0(codec, source, size) == 1) {
         s16* begin = reinterpret_cast<s16*>(dest + dataAt);
         s16* out = begin;
-        Unk_3dd7b0_Buffer buffer;
+        u32 state;
         do {
-            buffer.field_0 = nullptr;
-            buffer.field_8 = 0;
-            buffer.field_c = 0x2b;
+            Unk_3dd7b0_Buffer buffer;
             buffer.field_10 = Unk_2382e78;
-            buffer.field_12 = 0;
-            buffer.field_14 = 0;
-            buffer.field_18 = 0;
             buffer.field_34 = false;
             buffer.field_30 = 0x2b;
             codec->vf12(&buffer);
@@ -84,8 +79,9 @@ u32 Unk_348ab0(u8* dest, const void* source, u32 size, u32 formatAt, u32 dataAt,
                 nn::os::LockMutex(&Unk_24bbc90);
             }
             codec->vf3();
-        } while (buffer.field_30 == 0x2d);
-        if (buffer.field_30 == 0x11)
+            state = buffer.field_30;
+        } while (state == 0x2d);
+        if (state == 0x11)
             result = 1;
         data[-1].field_4 = static_cast<u32>(reinterpret_cast<u8*>(out) -
                                             reinterpret_cast<u8*>(begin));

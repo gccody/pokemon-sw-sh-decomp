@@ -1,7 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
-#include <types.h>
+#include "wwise/src/Unk_2384980.h"
 
 struct Unk_24df148_Bus;
 struct Unk_3e0020_Plugin;
@@ -67,7 +67,7 @@ PKMN_OFFSET_ASSERT(Unk_3d4be0_Self, field_344, 0x344);
 PKMN_OFFSET_ASSERT(Unk_3d4be0_Self, field_348, 0x348);
 struct Unk_3d4be0_Local38 {
     u32 field_0;
-    u32 field_4;
+    Unk_24df148_Config field_4;
 };
 PKMN_OFFSET_ASSERT(Unk_3d4be0_Local38, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3d4be0_Local38, field_4, 0x4);
@@ -89,7 +89,7 @@ struct Unk_3d4be0_Self_328_60 {
 };
 struct Unk_3d4be0_Arg1_0 {
     u64 _0[0x1];
-    u32 field_8;
+    Unk_24df148_Config field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_3d4be0_Arg1_0, field_8, 0x8);
 struct Unk_3d4be0_Self_70 {
@@ -129,8 +129,7 @@ PKMN_OFFSET_ASSERT(Unk_3d6d70_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_3d6d70_Self, field_5f, 0x5f);
 Unk_3c9ae0_Self* Unk_3c99e0(void*, void**, Unk_3e0020_Plugin*);
 void Unk_3d45f0(Unk_24df148_Bus*, u32);
-Unk_3d4be0_Arg1_0* Unk_3d4e00(void*);
-void Unk_3d05f0(void*, void*, u64, f32, bool, u64, void*, void*);
+Unk_3d4be0_Arg1_0* Unk_3d4e00(Unk_24df148_Bus*);
 void Unk_3d5090(void*, void*, f32);
 void Unk_357cb0(void*, u32, u64, u64);
 extern void* Unk_24bbc20;
@@ -182,7 +181,7 @@ bool Unk_3c9ae0(void* a0, void* a1, void* a2) {
 void Unk_3d4be0(void* a0, void* a1) {
     Unk_3d4be0_Self* self = static_cast<Unk_3d4be0_Self*>(a0);
     Unk_3d4be0_Arg1_0** p1_ = static_cast<Unk_3d4be0_Arg1_0**>(a1);
-    u8 l0;
+    bool l0;
     bool l1;
     Unk_3d4be0_Local38 l2;
     u8 v0;
@@ -194,14 +193,14 @@ void Unk_3d4be0(void* a0, void* a1) {
     f32 v1;
     f32 v2;
     f32 v3;
-    u32 v4;
+    Unk_24df148_Config v4;
     bool v5;
     Unk_3d4be0_Arg1_0* r1;
     void* p4;
     f32 v6;
     f32 v7;
     f32 v8;
-    u32 v9;
+    Unk_24df148_Config v9;
     Unk_3d4be0_Self_a8* p5;
     void* p6;
     Unk_3d4be0_Self_70* p7;
@@ -217,7 +216,7 @@ void Unk_3d4be0(void* a0, void* a1) {
         label0:;
         if (p2 != nullptr) {
             p2->vf11(self->field_88);
-            r0 = Unk_3d4e00(self);
+            r0 = Unk_3d4e00(reinterpret_cast<Unk_24df148_Bus*>(self));
             *p1_ = r0;
             if (self->field_348 == 1) {
                 self->field_342 = self->field_340;
@@ -233,18 +232,18 @@ void Unk_3d4be0(void* a0, void* a1) {
                 }
                 self->field_b0 = v3;
                 self->field_b4 = v1;
-                l0 = 1;
+                l0 = true;
                 l1 = false;
                 v4 = r0->field_8;
                 l2.field_0 = 0;
                 l2.field_4 = v4;
-                Unk_3d05f0(self, p3, static_cast<u64>(v4), 1.0f, false, reinterpret_cast<u64>(&l1), &l0, (self->field_b8 & 2) == 0 ? nullptr : &l2);
+                Unk_3d05f0(reinterpret_cast<Unk_2384980_T*>(self), p3, v4, 1.0f, false, &l1, &l0, (self->field_b8 & 2) == 0 ? nullptr : &l2);
                 self->field_60 |= 4;
             }
             self->field_328->field_60->vf12(*p1_);
             v5 = true;
         } else {
-            r1 = Unk_3d4e00(self);
+            r1 = Unk_3d4e00(reinterpret_cast<Unk_24df148_Bus*>(self));
             *p1_ = r1;
             if (self->field_348 == 1) {
                 self->field_342 = self->field_340;
@@ -260,12 +259,12 @@ void Unk_3d4be0(void* a0, void* a1) {
                 }
                 self->field_b0 = v8;
                 self->field_b4 = v6;
-                l0 = 1;
+                l0 = true;
                 l1 = false;
                 v9 = r1->field_8;
                 l2.field_0 = 0;
                 l2.field_4 = v9;
-                Unk_3d05f0(self, p4, static_cast<u64>(v9), 1.0f, false, reinterpret_cast<u64>(&l1), &l0, (self->field_b8 & 2) == 0 ? nullptr : &l2);
+                Unk_3d05f0(reinterpret_cast<Unk_2384980_T*>(self), p4, v9, 1.0f, false, &l1, &l0, (self->field_b8 & 2) == 0 ? nullptr : &l2);
                 self->field_60 |= 4;
                 v5 = false;
             } else {

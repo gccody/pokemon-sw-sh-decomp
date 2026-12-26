@@ -157,7 +157,7 @@ struct Unk_NodeA {
     virtual void vf40();
     virtual void vf41(void* a1, void* a2, bool a3);
     virtual void vf42();
-    virtual void vf43(f32 a1, u32 a2, void* a3, u32 a4, u32 a5, u32 a6);
+    virtual void vf43(u32 a1, void* a2, u32 a3, f32 a4, u32 a5, u32 a6);
     virtual void vf44();
     virtual void vf45(void* a1, u32 a2, u32 a3);
     virtual void vf46(void* a1, u32 a2, u32 a3);

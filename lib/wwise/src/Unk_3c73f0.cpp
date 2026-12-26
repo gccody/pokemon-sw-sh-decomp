@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+struct Unk_24df148_Bus;
 struct Unk_24df148_Ctx;
 struct Unk_3c73f0_Local40 {
     u64 field_0;
@@ -24,7 +25,7 @@ void Unk_3d0b30(void*, void*, u32);
 extern u32 Unk_2382e78;
 
 // 0x71003c73f0
-u32 Unk_3c73f0(void* a0, u64 a1, u64 a2, void* a3) {
+u32 Unk_3c73f0(Unk_24df148_Bus* a0, u64 a1, u64 a2, void* a3) {
     Unk_3c73f0_Arg3* p3_ = static_cast<Unk_3c73f0_Arg3*>(a3);
     Unk_3c73f0_Local40 l0;
     l0.field_0 = a1;

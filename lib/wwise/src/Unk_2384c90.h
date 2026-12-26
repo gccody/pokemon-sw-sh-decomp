@@ -2,6 +2,7 @@
 // An effect between a source and what plays it (vtable 0x7102384c90): what
 // it gets its samples from, an effect and the samples of the effect.
 // Written from the executable. Placeholder names.
+#include "Unk_2380d10.h"
 #include "Unk_24df148.h"
 
 // What it gets its samples from.
@@ -76,7 +77,6 @@ PKMN_OFFSET_ASSERT(Unk_2384c90_T, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_2384c90_T, field_98, 0x98);
 
 struct Unk_362360_T;
-extern void* Unk_2380d10;
 extern void* const Unk_2380be8[8];
 extern void* Unk_2384c90_Vtable[];
 

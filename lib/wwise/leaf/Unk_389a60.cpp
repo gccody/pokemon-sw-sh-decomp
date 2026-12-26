@@ -300,14 +300,14 @@ u32 Unk_390540_call(Unk_390540* self) {
     return 1;
 }
 
-struct Unk_393270 {
+struct Unk_3921b0_Self {
     u8 _0[0xfc];
     u8 field_fc;
 };
-PKMN_OFFSET_ASSERT(Unk_393270, field_fc, 0xfc);
+PKMN_OFFSET_ASSERT(Unk_3921b0_Self, field_fc, 0xfc);
 
 // 0x7100393270
-u32 Unk_393270_get(const Unk_393270* self) {
+u32 Unk_393270_get(const Unk_3921b0_Self* self) {
     return self->field_fc & 0xf;
 }
 

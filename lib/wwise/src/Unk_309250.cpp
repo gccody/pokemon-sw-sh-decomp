@@ -65,7 +65,7 @@ PKMN_OFFSET_ASSERT(Unk_309250_Params, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_309250_Params, field_21, 0x21);
 PKMN_OFFSET_ASSERT(Unk_309250_Params, field_22, 0x22);
 
-void Unk_3be290(void*, void*, u64, u32, u32, u32, f32);
+void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
 void Unk_3be1a0(u64, void*, void*);
 void* Unk_3bdd90(Unk_3bdca0*, Unk_3bdd90_Params*, bool, u32);
 extern void* Unk_24bbbe8;
@@ -80,7 +80,7 @@ void Unk_309250(Unk_305720_Obj* a0, void* a1, s32 a2) {
         if (p0 != nullptr) {
             void* p1 = Unk_24bbbe8;
             if (v1 != 0) {
-                Unk_3be290(p1, p0, 0x2000000, v1, p1_->field_4, 0, 0.0f);
+                Unk_3be290(p1, p0, 0x2000000, 0.0f, v1, p1_->field_4, 0);
                 return;
             }
             Unk_3be1a0(reinterpret_cast<u64>(p1), p0, self->field_28);
