@@ -123,11 +123,8 @@ inline std::unique_ptr<T[], Unk_23c9470_ArrayDeleter> Unk_MakeArray(
         p, Unk_23c9470_ArrayDeleter{allocator, n * sizeof(T), alignof(T)});
 }
 
-// NON_MATCHING: the array's deleter loads its alignment with a pre-indexed load; the original loads
-// it with an offset and makes its address apart (one instruction moved, the same size).
 // 0x7101339b40
-void Unk_1339b40(void* a0, void* a1) {
-    Unk_1339b40_Entry* self = static_cast<Unk_1339b40_Entry*>(a0);
+void Unk_1339b40(Unk_1339b40_Entry* self, void* a1) {
     const Unk_1339b40_Arg* arg = static_cast<const Unk_1339b40_Arg*>(a1);
     self->field_18 = *arg;
     Unk_13396b0_View* view = self->field_10;

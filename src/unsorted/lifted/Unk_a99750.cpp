@@ -28,7 +28,7 @@ void* Unk_ab1140(u64, u32);
 void* Unk_aac6b0_call(void*, u32, u32, u32);
 u32 Unk_762d70_call(const Unk_762d70*);
 Unk_aafbb0_Result* Unk_aafbb0_getField690Ptr(Unk_aafbb0*);
-void Unk_aaf920(void*, u32, u32, u32);
+void Unk_aaf920(void*, u16, u32, u32);
 bool Unk_aa8470(void*, u32, u32, u32);
 struct Unk_ab0c80_Self;
 void Unk_ab2d40(Unk_ab0c80_Self*, u32, u32, u32, bool);

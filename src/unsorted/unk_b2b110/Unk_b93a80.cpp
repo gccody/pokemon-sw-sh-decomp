@@ -59,11 +59,9 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_b93a80_LockOwner(const Unk_23d214
 
 // Has the owner make the object that plays its side's animation, and tells the
 // other fifteen.
-// NON_MATCHING: the loop's index starts at the first id's offset in the
-// original (`mov w26, #0x2ef`, on `self`); here `self + 0x2ef` is a register of
-// its own.
 // 0x7100b93a80
-void Unk_b93a80(Unk_23d2148* self, bool start, u64 a2, u64 a3, u64 a4, bool flag) {
+void Unk_b93a80(void* a0, bool start, u64 a2, u64 a3, u64 a4, bool flag) {
+    Unk_23d2148* self = static_cast<Unk_23d2148*>(a0);
     if (self->field_88.field_10 != 0)
         return;
     self->field_610 = a2;

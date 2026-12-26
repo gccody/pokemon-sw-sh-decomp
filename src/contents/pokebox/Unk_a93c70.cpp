@@ -57,7 +57,7 @@ u32 Unk_1354890_getField56e(const Unk_1354890* self);
 void Unk_13547b0(void* self, u32 box);
 u16 Unk_762d70_call(const Unk_762d70* self);
 const u8* Unk_ab1140(u64 self, u32 arg1);
-void Unk_aaf920(void* self, u32 item, u32 arg2, u32 arg3);
+void Unk_aaf920(void* self, u16 item, u32 arg2, u32 arg3);
 
 // The game's data (0x71024ba4e0), and its field (0x71024ba5a8).
 struct Unk_24ba4e0_Type {

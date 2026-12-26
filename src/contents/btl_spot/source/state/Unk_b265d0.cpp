@@ -122,13 +122,9 @@ using Unk_b26a80_Closure = Unk_b2a070_Capture<Unk_23ce3d0, 2>;
 using Unk_b26c30_Closure = Unk_b2a070_Capture<Unk_23ce3d0, 3>;
 
 // The values came: kept by the object.
-// NON_MATCHING: the two inlined map::at walks (std::__tree::__find_equal):
-// the original keeps &root (the map's +8) from its first load (`ldr x8,
-// [x19, #0x10]!`) and starts both walks from it, with the loops laid out
-// rotated the other way; here it's recomputed in each and the walks are 28
-// bytes longer. The packing of the two values and everything else match.
 // 0x7100b265d0
-void Unk_b265d0_call(const Unk_b265d0_Closure* self, const Unk_b265d0_arg1* arg) {
+void Unk_b265d0_call(const Unk_b265d0_Closure* self, void* a1) {
+    const Unk_b265d0_arg1* arg = static_cast<const Unk_b265d0_arg1*>(a1);
     Unk_23ce3d0* state = self->m_state;
     if (!self->Alive())
         return;
