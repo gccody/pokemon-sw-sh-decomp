@@ -53,6 +53,11 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_23cf278, 0x60);
 
+struct Unk_23cf2b8_Pair {
+    u64 field_0 = 0;
+    u64 field_8 = 0;
+};
+
 class Unk_23cf2b8 : public Unk_23cf648 {
 public:
     Unk_23cf2b8() { field_8 = 16; }
@@ -66,8 +71,7 @@ public:
     u64 field_48 = Unk_1f23098;
     u64 field_50 = Unk_1f230a0;
     Unk_239a418_Ref2<Unk_239a418> field_58;
-    u64 field_60 = 0;
-    u64 field_68 = 0;
+    Unk_23cf2b8_Pair field_60;
     Unk_239a418_Ref2<Unk_239a418> field_70;
     bool field_78 = true;
     Unk_23cf278 field_80[6];

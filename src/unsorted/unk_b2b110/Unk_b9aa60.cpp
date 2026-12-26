@@ -89,7 +89,7 @@ public:
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual void vf16();
+    virtual void vf16(void* allocator);
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
@@ -99,20 +99,35 @@ public:
     virtual void vf23();
     virtual void vf24();
     virtual void vf25(const Unk_b9aa60_Callable& callable);
-    u8 _8[0x68];
+    u8 _8[0x60];
+    void* field_68;
     Unk_23d2148_Handle field_70;
-    u8 _78[0x20];
+    u8 _78[4];
+    bool field_7c;
+    bool field_7d;
+    u8 _7e[0x12];
+    s32 field_90;
+    u32 field_94;
     u32 field_98;
     u8 _9c[0x14];
     Unk_b9eb00_Item field_b0;
-    u8 _c0[0x28];
+    u8 _c0[0x10];
+    Unk_23d2148_Handle field_d0;
+    Unk_23d2148_Handle field_d8;
+    Unk_23d2148_Handle field_e0;
     Unk_23d2148_Handle field_e8;
     void* field_f0;
-    u8 _f8[0x28];
+    Unk_23d2148_Handle field_f8;
+    Unk_23d2148_Handle field_100;
+    u8 _108[0x18];
     bool field_120;
     u8 _121[0x1b4];
     bool field_2d5;
 };
+PKMN_OFFSET_ASSERT(Unk_b9aa60_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_b9aa60_Self, field_94, 0x94);
+PKMN_OFFSET_ASSERT(Unk_b9aa60_Self, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_b9aa60_Self, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_b9aa60_Self, field_2d5, 0x2d5);
 // The owner, locked, with the test of its type out of line.
 static inline Unk_239a418_Ref<Unk_23d08c0> Unk_b9aa60_LockOwner(const Unk_23d2148_Handle& h) {
@@ -135,10 +150,13 @@ static inline Unk_239a418_Ref<Unk_23d08c0> Unk_b9aa60_LockOwner(const Unk_23d214
     return Unk_239a418_Ref<Unk_23d08c0>();
 }
 // What field_e8 has: a Unk_23d1448, by its type's getter.
-struct Unk_b9e7a0_Object : Unk_239a418 {
+// What it is on has the number.
+struct Unk_b9e7a0_Base : Unk_239a418 {
+    u32 Unk_Get70() const { return field_70; }
     u8 _60[0x10];
     u32 field_70;
 };
+struct Unk_b9e7a0_Object : Unk_b9e7a0_Base {};
 PKMN_OFFSET_ASSERT(Unk_b9e7a0_Object, field_70, 0x70);
 static inline Unk_239a418_Ref<Unk_b9e7a0_Object> Unk_b9e7a0_Lock(const Unk_23d2148_Handle& h) {
     if (h.Get() == nullptr)
@@ -188,8 +206,6 @@ void Unk_b9aa60(Unk_b9aa60_Self* self) {
 }
 
 // Tells the parts, and the owner to end the object unless told to keep it.
-// NON_MATCHING: the original leaves out the failed ways out of the lock's loop
-// (the null they give is read at once); here they're kept.
 // 0x7100b9e7a0
 void Unk_b9e7a0(void* a0, u32 a1) {
     Unk_b9aa60_Self* self = static_cast<Unk_b9aa60_Self*>(a0);
@@ -198,7 +214,7 @@ void Unk_b9e7a0(void* a0, u32 a1) {
         return;
     Unk_b9e7a0_Tell(Unk_b9aa60_LockOwner(self->field_70).Get(),
                     Unk_23d2148_Handle(self->field_e8.Get()),
-                    Unk_b9e7a0_Lock(self->field_e8).Get()->field_70);
+                    Unk_b9e7a0_Lock(self->field_e8).Get()->Unk_Get70());
     self->field_e8.Reset();
     self->field_98 = 0;
 }
@@ -268,4 +284,68 @@ void Unk_b9eb00(Unk_b9aa60_Self* self, bool start, u64 a2, u64 a3, u64 a4, bool 
         }
     }
     self->field_120 = false;
+}
+
+class Unk_23d1560 : public Unk_239a418 {
+public:
+    u8 _60[0x98];
+    void* field_f8;
+};
+PKMN_OFFSET_ASSERT(Unk_23d1560, field_f8, 0xf8);
+template <class T>
+Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
+extern template Unk_239a418_Ref<Unk_23d1560> Unk_Lock<Unk_23d1560>(Unk_239a418_Handle*);
+
+static inline Unk_239a418_Ref<Unk_23d1560> Unk_b9a3f0_Lock(Unk_239a418_Handle* handle) {
+    if (handle == nullptr)
+        return Unk_239a418_Ref<Unk_23d1560>();
+    return Unk_Lock<Unk_23d1560>(handle);
+}
+
+void Unk_b9a810(void*);
+
+// What it does each frame: starts once all it loads is there, or counts down
+// to its end.
+// 0x7100b9a3f0
+void Unk_b9a3f0(Unk_b9aa60_Self* self) {
+    switch (self->field_94) {
+        case 2: {
+            bool ready = Unk_b659b0(Unk_b9aa60_LockOwner(self->field_70).Get(), self->field_d0);
+            if (Unk_23d2148_IsAlive(self->field_e0)) {
+                const bool other =
+                    Unk_b659b0(Unk_b9aa60_LockOwner(self->field_70).Get(), self->field_e0);
+                ready &= other;
+            }
+            if (Unk_23d2148_IsAlive(self->field_d8)) {
+                const bool other =
+                    Unk_b659b0(Unk_b9aa60_LockOwner(self->field_70).Get(), self->field_d8);
+                ready &= other;
+            }
+            if (Unk_23d2148_IsAlive(self->field_f8)) {
+                const bool other = Unk_b9a3f0_Lock(self->field_f8.Get()).Get()->field_f8 == nullptr;
+                ready &= other;
+            }
+            if (Unk_23d2148_IsAlive(self->field_100)) {
+                const bool other =
+                    Unk_b9a3f0_Lock(self->field_100.Get()).Get()->field_f8 == nullptr;
+                ready &= other;
+            }
+            if (!ready)
+                break;
+            Unk_b9a810(self);
+            self->field_94 = 3;
+            if (self->field_7d)
+                self->vf12();
+            else if (self->field_7c)
+                self->vf16(self->field_68);
+            break;
+        }
+        case 6:
+            if (self->field_90 <= 0)
+                self->field_94 = 0;
+            else
+                --self->field_90;
+            break;
+    }
+    Unk_b9aa60(self);
 }

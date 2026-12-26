@@ -745,7 +745,9 @@ extern Unk_24ba760_Data_0* Unk_24ba760;
 void Unk_b78b00(void*, void*);
 bool Unk_7c2db0(void*, u32);
 void Unk_b7aa40(void*, u32);
-void Unk_b7de60(void*);
+struct Unk_23d1328 {
+    ~Unk_23d1328();
+};
 void Unk_b7c720(void*);
 void Unk_b7eae0(void*);
 struct Unk_b7ecd0_Arg1;
@@ -757,7 +759,9 @@ struct Unk_b80190_Self;
 struct Unk_b80190_Arg;
 void Unk_b80190(Unk_b80190_Self*, const Unk_b80190_Arg*);
 void Unk_7c2d90_set(Unk_7c2d90*, u64);
-void Unk_b81c50(void*, void*);
+struct Unk_b81c50_Self;
+struct Unk_b81c50_Settings;
+void Unk_b81c50(Unk_b81c50_Self* self, const Unk_b81c50_Settings* settings);
 void Unk_b819c0(void*);
 
 // 0x7100b75660
@@ -1077,7 +1081,7 @@ void Unk_b7aca0(void* a0) {
     void* p0 = self->field_148;
     self->field_148 = nullptr;
     if (p0 != nullptr) {
-        Unk_b7de60(p0);
+        reinterpret_cast<Unk_23d1328*>(p0)->~Unk_23d1328();
         Unk_b7aca0_Self_150* p1 = self->field_150;
         p1->vf3(p0, self->field_158, self->field_160);
     }
@@ -1170,12 +1174,6 @@ u64 Unk_b7d410(void* a0, u32 a1) {
         return v1;
     }
     abort();
-}
-
-// 0x7100b7e180
-void Unk_b7e180(void* a0) {
-    Unk_b7de60(a0);
-    operator delete(a0);
 }
 
 // 0x7100b7e370
@@ -1385,7 +1383,8 @@ void Unk_b81c10(void* a0, void* a1) {
     if (self->field_78 != 0) {
         return;
     }
-    Unk_b81c50(self, a1);
+    Unk_b81c50(reinterpret_cast<Unk_b81c50_Self*>(self),
+               reinterpret_cast<const Unk_b81c50_Settings*>(a1));
     self->field_78 = 1;
 }
 

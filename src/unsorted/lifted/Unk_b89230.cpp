@@ -474,7 +474,9 @@ void Unk_671d00(void*, u32);
 void* Unk_b8af50(void*, void*, void*);
 Unk_b89230_Local38_0* Unk_b8b050(void*, void*, void*);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-void Unk_b7de60(void*);
+struct Unk_23d1328 {
+    ~Unk_23d1328();
+};
 void Unk_b99140(void*, void*) __attribute__((visibility("hidden")));
 void Unk_b99170_update() __attribute__((visibility("hidden")));
 void Unk_b99180_update() __attribute__((visibility("hidden")));
@@ -572,7 +574,7 @@ Unk_23d2138::~Unk_23d2138() {
     void* p8 = field_288;
     field_288 = nullptr;
     if (p8 != nullptr) {
-        Unk_b7de60(p8);
+        reinterpret_cast<Unk_23d1328*>(p8)->~Unk_23d1328();
         field_290->vf3(p8, field_298, field_2a0);
     }
 }

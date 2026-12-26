@@ -6,6 +6,7 @@
 #include <functional>
 
 #include "unsorted/unk_b2b110/Unk_23d2148.h"
+#include "unsorted/unk_b2b110/Unk_b45040_Parts.h"
 
 struct Unk_b60780_Self;
 void Unk_b60780(Unk_b60780_Self* owner,
@@ -25,27 +26,8 @@ void Unk_59a7b0_call(const Unk_59a7b0*);
 void Unk_b8e8a0(Unk_23d2148* self);
 void Unk_b934f0(Unk_23d2148* self, bool on);
 
-static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_LockOwner(Unk_239a418_Handle* handle) {
-    s32 count = handle->field_54.load(std::memory_order_relaxed);
-    if (count == 0)
-        return Unk_239a418_Ref<Unk_23d08c0>();
-    do {
-        if (!Unk_b94160(const_cast<void*>(static_cast<const void*>(handle->field_58))))
-            return Unk_239a418_Ref<Unk_23d08c0>();
-        if (handle->field_54.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
-            Unk_239a418_Ref<Unk_23d08c0> result;
-            result.m_ptr =
-                static_cast<Unk_23d08c0*>(reinterpret_cast<Unk_239a498*>(handle->field_60));
-            return result;
-        }
-    } while (count != 0);
-    return Unk_239a418_Ref<Unk_23d08c0>();
-}
 static inline void Unk_23d2148_Tell(Unk_23d08c0* p, Unk_23d2148_Handle h, u32 value) {
     Unk_b60780(reinterpret_cast<Unk_b60780_Self*>(p), false, Unk_23d2148_Handle(h.Get()), value);
-}
-static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_OwnerOf(const Unk_23d2148_Handle& h) {
-    return h.Get() != nullptr ? Unk_23d2148_LockOwner(h.Get()) : Unk_239a418_Ref<Unk_23d08c0>();
 }
 static inline Unk_239a418_Ref<Unk_23d0eb0> Unk_23d2148_Lock(const Unk_23d2148_Handle& h) {
     return h.Get() != nullptr ? Unk_Lock<Unk_23d0eb0>(h.Get()) : Unk_239a418_Ref<Unk_23d0eb0>();
@@ -102,6 +84,149 @@ void Unk_b8e8a0(Unk_23d2148* self) {
     if (Unk_23d2148_IsAlive(self->field_2c8))
         Unk_23d2148_Tell(Unk_23d2148_OwnerOf(self->field_70).Get(),
                          Unk_23d2148_Handle(self->field_2c8.Get()), self->field_78);
+}
+
+struct Unk_59a510;
+struct Unk_59a520;
+void Unk_59a510_set(Unk_59a510* self, bool value);
+void Unk_59a520_set(Unk_59a520* self, bool value);
+Unk_23d2148_Id* Unk_b364c0(void* self, u32 kind);
+void Unk_b7c630(void* entry);
+void Unk_b90450(void* self);
+void Unk_b921c0(Unk_23d2148* self, const char* number);
+void Unk_b91cd0(Unk_23d2148* self);
+bool Unk_b9e220(void* self, void* allocator, u64 view);
+void Unk_b9e520(void* self, void* handle, void* target);
+void Unk_ee1580(void* self, void* parts);
+
+// A weak reference: takes over the handle it's given.
+struct Unk_b8ee70_Weak {
+    Unk_b8ee70_Weak(Unk_23d2148_Handle&& handle)
+        : m_handle(static_cast<Unk_23d2148_Handle&&>(handle)) {}
+
+    Unk_23d2148_Handle m_handle;
+};
+static inline void Unk_b8ee70_Attach(Unk_23d2728* view,
+                                     Unk_b8ee70_Weak model,
+                                     Unk_239ca40* target) {
+    Unk_b9e520(view, &model, target);
+}
+
+// Whether it's one that is being made.
+static inline bool Unk_b8ee70_IsNew(u32 state) {
+    return state == 1 || state == 3;
+}
+// Which of the sixteen one is.
+static inline bool Unk_b8ee70_IsWorn(int i) {
+    switch (i) {
+        case 1:
+        case 7:
+        case 12:
+        case 15:
+            return true;
+        default:
+            return false;
+    }
+}
+static inline bool Unk_b8ee70_IsFace(int i) {
+    return i >= 3 && i <= 5;
+}
+static inline bool Unk_b8ee70_IsLast(int i) {
+    return i == 15;
+}
+static inline bool Unk_b8ee70_AreReady(Unk_23d2148* self) {
+    bool all = true;
+    for (int i = 0; i < 16; ++i) {
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object =
+            Unk_b7c540(Unk_b7d410(self->field_270, self->field_2dc[i].id));
+        if (object.Get() != nullptr)
+            all &= object.Get()->vf16(object.Get()->field_68);
+    }
+    return all;
+}
+
+// Puts what was loaded for the sixteen in its place, once all of it is there.
+// 0x7100b8ee70
+bool Unk_b8ee70(Unk_23d2148* self) {
+    if (self->field_3a4.state == 5)
+        return true;
+    if (self->field_3a4.state != 3 || !Unk_b8ee70_AreReady(self))
+        return false;
+    for (int i = 0; i < 16; ++i) {
+        void* entry = Unk_b7d410(self->field_270, self->field_2dc[i].id);
+        Unk_239a418_Ref<Unk_b7c4f0_Object> object = Unk_b7c540(entry);
+        const u32 state = self->field_5b0[i];
+        if (state == 0)
+            continue;
+        Unk_b7c630(entry);
+        if (!Unk_b8ee70_IsNew(state))
+            continue;
+        if (object.Get() == nullptr)
+            continue;
+        Unk_239a418_Ref<Unk_23d2728> view(Unk_23d2148_As<Unk_23d2728>(*object.Get()));
+        Unk_b8ee70_Attach(
+            view.Get(),
+            Unk_23d2148_LockIn<Unk_23c1a68>(self->field_118.Get()->field_68).Get()->vf2(),
+            self->field_118.Get());
+        if (self->field_c8 == *Unk_b364c0(self->field_a0, 0x20)) {
+            if (Unk_b8ee70_IsWorn(i) || Unk_b8ee70_IsFace(i))
+                Unk_b9e220(view.Get(), object.Get()->field_68, 0);
+        } else if (Unk_b8ee70_IsFace(i)) {
+            if (Unk_23d2148_IsAlive(self->field_e8)) {
+                void* shown = Unk_Lock<Unk_23d0eb0>(self->field_e8.Get()).Get()->vf19();
+                Unk_b9e220(view.Get(), object.Get()->field_68, reinterpret_cast<u64>(shown));
+            }
+        }
+        const bool isFace = Unk_b8ee70_IsFace(i);
+        if (isFace || Unk_b8ee70_IsLast(i)) {
+            Unk_23d2148_Handle handle = view.Get()->vf26();
+            if (Unk_23d2148_IsAlive(handle)) {
+                Unk_59a510_set(
+                    reinterpret_cast<Unk_59a510*>(Unk_23d2148_LockIn<Unk_23982a8>(handle).Get()),
+                    false);
+                Unk_59a520_set(
+                    reinterpret_cast<Unk_59a520*>(Unk_23d2148_LockIn<Unk_23982a8>(handle).Get()),
+                    false);
+            }
+        }
+        switch (i) {
+            case 5: {
+                Unk_23d2148_Handle handle = view.Get()->vf26();
+                if (Unk_23d2148_IsAlive(handle)) {
+                    if (Unk_23cfd38* face = self->vf45())
+                        face->Unk_b49680(
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(handle));
+                }
+                break;
+            }
+            case 3: {
+                Unk_23d2148_Handle handle = view.Get()->vf26();
+                if (Unk_23d2148_IsAlive(handle)) {
+                    if (Unk_23cfd38* face = self->vf45())
+                        face->Unk_b49780(
+                            reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(handle));
+                }
+                break;
+            }
+        }
+        if (Unk_b8ee70_IsWorn(i) || isFace) {
+            Unk_b45040_Parts parts;
+            Unk_b45040(view.Get(), &parts);
+            parts.field_22 = false;
+            Unk_ee1580(Unk_23d2148_Cast<Unk_23f7e30>(self->vf27()), &parts);
+        }
+    }
+    for (u32& state : self->field_5b0)
+        state = 0;
+    if (self->field_80 == 1)
+        Unk_23d2148_SetObjects(self, self->field_88.field_0);
+    Unk_b90450(self);
+    Unk_b921c0(self, reinterpret_cast<const char*>(&self->field_1d8) + 1);
+    Unk_b91cd0(self);
+    if (self->field_620 != nullptr)
+        self->field_620(self->field_640);
+    self->field_3a4.state = 5;
+    return true;
 }
 
 // 0x7100b8fa70
@@ -331,7 +456,7 @@ void Unk_b92c00(Unk_23d2148* self) {
         Unk_23d2350_Setup setup;
         setup.field_0 = self->field_2dc[i].field_0;
         setup.field_4 = self->field_2dc[i].field_8;
-        setup.field_8 = self->field_1e0[i];
+        setup.field_8 = reinterpret_cast<void*>(self->field_1d8.field_8[i]);
         setup.field_10 = Unk_b92c00_Source(self, i);
         Unk_b92c00_Make(self, i, entry, setup);
     }

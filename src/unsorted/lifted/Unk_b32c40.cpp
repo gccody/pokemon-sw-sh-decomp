@@ -365,7 +365,9 @@ namespace detail {
 }  // namespace nn
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 extern u8 Unk_1f23090 __attribute__((visibility("hidden")));
-void Unk_b7de60(void*);
+struct Unk_23d1328 {
+    ~Unk_23d1328();
+};
 void Unk_5cf8d0(nn::os::LightEventType*);
 
 // 0x7100b32c40
@@ -503,7 +505,7 @@ void Unk_b34150(void* a0) {
         void* p13 = p11->field_8;
         p11->field_8 = nullptr;
         if (p13 != nullptr) {
-            Unk_b7de60(p13);
+            reinterpret_cast<Unk_23d1328*>(p13)->~Unk_23d1328();
             p11->field_10->vf3(p13, p11->field_18, p11->field_20);
         }
         self->field_88->vf3(p11, self->field_90, self->field_98);
@@ -520,7 +522,7 @@ void Unk_b34150(void* a0) {
             void* p16 = p14->field_8;
             p14->field_8 = nullptr;
             if (p16 != nullptr) {
-                Unk_b7de60(p16);
+                reinterpret_cast<Unk_23d1328*>(p16)->~Unk_23d1328();
                 p14->field_10->vf3(p16, p14->field_18, p14->field_20);
             }
             self->field_88->vf3(p14, self->field_90, self->field_98);
