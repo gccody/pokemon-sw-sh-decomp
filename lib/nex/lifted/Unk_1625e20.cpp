@@ -565,12 +565,6 @@ void Unk_162a900(void* a0) {
     Unk_15b6e10(self);
 }
 
-// 0x710162aa80
-void Unk_162aa80(void* a0) {
-    static_cast<nn::nex::ObjectThreadRoot*>(a0)->~ObjectThreadRoot();
-    Unk_15b6e10(a0);
-}
-
 // 0x710162d790
 void Unk_162d790_write(nn::nex::ByteStream* a0, const nn::nex::Buffer& a1) {
     u64 v0 = reinterpret_cast<Unk_162d790_Arg1*>(const_cast<nn::nex::Buffer*>(&a1))->field_18;

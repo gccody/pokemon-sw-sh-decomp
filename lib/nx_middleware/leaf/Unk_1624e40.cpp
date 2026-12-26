@@ -17,11 +17,14 @@ void Unk_1624fc0_call(void* self, u64 value, u64 arg2, void* arg3) {
     Unk_1624fe0(arg3, self, value, arg2);
 }
 
-void Unk_1625150(void*, void*, u64, u64);
+namespace nn { namespace nex { class CurlHttpConnection {
+public:
+    u64 Unk_1625150(const char*, u64, u64);
+}; }}
 
 // 0x7101625130
 void Unk_1625130_call(void* self, u64 value, u64 arg2, void* arg3) {
-    Unk_1625150(arg3, self, value, arg2);
+    static_cast<nn::nex::CurlHttpConnection*>(arg3)->Unk_1625150(static_cast<const char*>(self), value, arg2);
 }
 
 struct Unk_162a700 {

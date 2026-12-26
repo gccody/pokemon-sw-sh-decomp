@@ -76,3 +76,27 @@ s32 Unk_15b17e0() {
     }
     return Unk_27f2650.field_8;
 }
+
+// A gathering that keeps the name of its type.
+struct Unk_15b2930_Data {
+    u8 _0[0xa0];
+    nn::nex::String m_name;
+};
+PKMN_OFFSET_ASSERT(Unk_15b2930_Data, m_name, 0xa0);
+
+// 0x71015b2930: a new gathering by its type's name. A type that isn't known
+// gives a DynamicGathering.
+void* Unk_15b2930(void*, void* typeName) {
+    const nn::nex::String& name = *static_cast<nn::nex::String*>(typeName);
+    Unk_15b2f20* model = Unk_FindModel(name);
+    if (model != nullptr) {
+        return model->vf2();
+    }
+    model = Unk_FindModel(nn::nex::String("DynamicGathering"));
+    if (model == nullptr) {
+        return nullptr;
+    }
+    auto* data = reinterpret_cast<Unk_15b2930_Data*>(model->vf2());
+    data->m_name = name;
+    return data;
+}

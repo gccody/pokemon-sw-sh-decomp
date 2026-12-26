@@ -159,6 +159,11 @@ inline void Unk_GetDigest(Unk_15eff30_Digest* digest, u64 key, u64 keySize, u64 
     digest->m_size = sizeof(digest->m_data);
 }
 
+// A time in microseconds as milliseconds after a start.
+inline u32 Unk_GetTime(u32 start, s64 passed) {
+    return static_cast<s32>(passed / 1000) + start;
+}
+
 bool Unk_15effe0(void* self, Unk_15eff30_Packet* packet);
 bool Unk_15f0320(void* self, Unk_15eff30_Packet* packet, ByteStream* stream, const void* key, u64 keySize);
 
@@ -170,7 +175,7 @@ bool Unk_15eff30(Unk_15eff30_Self* self, Unk_15eff30_Packet* packet, ByteStream*
             return false;
         }
     }
-    packet->m_Time = self->m_StartTime + static_cast<s32>((Unk_27f3570 - self->m_Start) / 1000);
+    packet->m_Time = Unk_GetTime(self->m_StartTime, Unk_27f3570 - self->m_Start);
     return Unk_15f0320(self, packet, stream, self->m_Key, self->m_KeySize);
 }
 

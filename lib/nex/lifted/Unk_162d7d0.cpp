@@ -3,20 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_15baaf0;
 namespace nn { namespace nex { struct Buffer; } }
 namespace nn { namespace nex { struct ByteStream; } }
-struct Unk_162aab0_Self {
-    u64 _0[0xb];
-    u64 field_58;
-    s64 field_60;
-    u64 field_68;
-    u64 field_70;
-};
-PKMN_OFFSET_ASSERT(Unk_162aab0_Self, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_162aab0_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_162aab0_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_162aab0_Self, field_70, 0x70);
 struct Unk_162d7d0_Arg1 {
     u64 _0[0x3];
     u64 field_18;
@@ -50,28 +38,8 @@ struct Unk_162d7d0_Self_10 {
     u64 field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_162d7d0_Self_10, field_18, 0x18);
-void Unk_15baaf0_set(Unk_15baaf0*);
 Unk_15de370_Result* Unk_15de370(void*);
 void Unk_15c3ee0(nn::nex::Buffer*, void*, u64, u64);
-
-// 0x710162aab0
-void Unk_162aab0(void* a0) {
-    Unk_162aab0_Self* self = static_cast<Unk_162aab0_Self*>(a0);
-    u64 v0 = self->field_58;
-    s64 v1 = self->field_60;
-    u64 v2 = self->field_68;
-    u64 v3 = self->field_70;
-    Unk_15baaf0_set(reinterpret_cast<Unk_15baaf0*>(self));
-    void** p0 = reinterpret_cast<void**>(static_cast<u8*>(reinterpret_cast<void*>(v2)) + (v1 >> 1));
-    u64 v4;
-    if (!(static_cast<u32>(v1) & 1)) {
-        v4 = v0;
-    } else {
-        u64 v5 = *reinterpret_cast<u64*>(static_cast<u8*>(*p0) + v0);
-        v4 = v5;
-    }
-    reinterpret_cast<void (*)(void*, u64)>(v4)(p0, v3);
-}
 
 // 0x710162d7d0
 void Unk_162d7d0_read(nn::nex::ByteStream* a0, nn::nex::Buffer& a1) {

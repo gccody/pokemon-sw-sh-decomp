@@ -24,7 +24,8 @@ struct Unk_27f9608_Data_0 {
 };
 struct Unk_15bbc10;
 struct Unk_1627540_Local70;
-struct Unk_2453b88 {
+namespace nn { namespace nex {
+struct CurlHttpConnection {
     virtual void vf0();
     virtual void vf1();
     virtual Unk_15bbc10 vf2(void*, u32);
@@ -36,14 +37,15 @@ struct Unk_2453b88 {
     virtual void vf8();
     virtual void vf9();
     virtual Unk_1627540_Local70 vf10();
-    Unk_2453b88();
+    CurlHttpConnection();
 };
+}}
 struct Unk_1627540_Self_100;
 struct Unk_1627540_Self {
     u64 _0[0x14];
     u32 field_a0;
     u8 _a4[0x4];
-    Unk_2453b88* field_a8;
+    nn::nex::CurlHttpConnection* field_a8;
     u8 field_b0[0x28];
     u32 field_d8;
     u8 _dc[0x24];
@@ -120,7 +122,7 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-Unk_2453b88* Unk_15b6dc0(u64);
+nn::nex::CurlHttpConnection* Unk_15b6dc0(u64);
 void Unk_15ba6a0(const nn::nex::String&, char**);
 void Unk_15ba780(char*);
 u64 Unk_15c5e40(void*, u32);
@@ -163,9 +165,9 @@ Unk_15bbc10 Unk_1627540(void* a0) {
         p0->vf2();
     }
     ++Unk_27f9600;
-    Unk_2453b88* r0 = Unk_15b6dc0(0x2e0);
+    nn::nex::CurlHttpConnection* r0 = Unk_15b6dc0(0x2e0);
     if (r0 != nullptr) {
-        new (r0) Unk_2453b88();
+        new (r0) nn::nex::CurlHttpConnection();
     }
     void* p1 = self->field_b0;
     self->field_a8 = r0;
