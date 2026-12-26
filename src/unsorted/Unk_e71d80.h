@@ -24,15 +24,28 @@ public:
     virtual void vf2();
 };
 
+// What keeps the view and its +0x100 member (0x7100e7f7f0 is its function).
+class Unk_23f3690_Base : public Unk_23bd320 {
+public:
+    Unk_23f3690_Base(Unk_23f3728* view, Unk_23f4760* body) : field_8(view), field_10(body) {}
+
+    Unk_23f3728* field_8;
+    Unk_23f4760* field_10;
+};
+
+// One of the four parts of what the view makes (src/unsorted/Unk_e6f7f0.cpp).
+class Unk_23f36b8;
+using Unk_23f36b8_Ptr = std::unique_ptr<Unk_23f36b8, Unk_23f4660_Deleter>;
+
 // What the view makes (vtable 0x71023f3690), 0x98 bytes: it keeps the view
 // (+0x8) and its +0x100 member (+0x10).
-class Unk_23f3690 : public Unk_23bd320 {
+class Unk_23f3690 : public Unk_23f3690_Base {
 public:
-    // 0x7100e6f7f0, not written here.
+    // 0x7100e6f7f0 (src/unsorted/Unk_e6f7f0.cpp)
     Unk_23f3690(Unk_23f3728* view, Unk_23f4760* body);
     ~Unk_23f3690() override;
 
-    u8 _8[0x90];
+    Unk_23f36b8_Ptr field_18[4];
 };
 static_assert(sizeof(Unk_23f3690) == 0x98, "Unk_23f3690");
 

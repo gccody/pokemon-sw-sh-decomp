@@ -69,11 +69,3 @@ public:
 
 // 0x7100e6bc10
 void Unk_23f31e8::vf22() {}
-
-class Unk_23f34d0 {
-public:
-    virtual ~Unk_23f34d0();
-};
-
-// 0x7100e6cb70, 0x7100e6cb80
-Unk_23f34d0::~Unk_23f34d0() {}

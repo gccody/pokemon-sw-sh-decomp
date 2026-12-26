@@ -212,3 +212,37 @@ void Unk_983150(void* a0, void* a1, void* a2) {
     Unk_b46720(r1, reinterpret_cast<u64>(&l1));
     reinterpret_cast<std::function<void()>*>(&l1)->~function();
 }
+
+template <class T>
+struct Unk_59bee0_Tag {};
+class Unk_27771c8;
+class Unk_23f7d18;
+template <class T>
+T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
+struct Unk_9875c0;
+struct Unk_9875c0_arg1;
+struct Unk_9875e0;
+struct Unk_9875e0_arg1;
+void Unk_9875a0(void*) __attribute__((visibility("hidden")));
+void Unk_9875b0_update() __attribute__((visibility("hidden")));
+void Unk_9875c0_set(const Unk_9875c0*, Unk_9875c0_arg1*) __attribute__((visibility("hidden")));
+void Unk_9875e0_set(const Unk_9875e0*, Unk_9875e0_arg1*) __attribute__((visibility("hidden")));
+
+struct Unk_987500_Self {
+    u8 _0[0x8];
+    void* field_8;
+    const float32x4_t* field_10;
+};
+
+// 0x7100987500
+// NON_MATCHING: the callable's four functions are stored in another order (the third first).
+void Unk_987500(Unk_987500_Self* self, Unk_27771c8* const* owner) {
+    if (*owner == nullptr)
+        return;
+    Unk_23f7d18* object = Unk_59bee0(*owner, Unk_59bee0_Tag<Unk_23f7d18>());
+    if (object == nullptr)
+        return;
+    Unk_Callable80 callable(Unk_983150_Capture0{*self->field_10}, Unk_9875a0, Unk_9875b0_update,
+                            Unk_9875c0_set, Unk_9875e0_set);
+    Unk_ede170(object, self->field_8, &callable);
+}

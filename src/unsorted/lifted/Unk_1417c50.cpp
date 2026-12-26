@@ -512,7 +512,12 @@ void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, void*);
 void Unk_ec0370(void*, u32);
 Unk_14219a0_Local38 Unk_1421a90(void*, void*, void*, void*);
-Unk_1422e70_Self_78* Unk_14233f0(void*, void*);
+struct Unk_5cfaf0_Name;
+struct Unk_23f64b0;
+struct Unk_a7bb80_Views {
+    template <class T0>
+    T0* Unk_a7bb80(const Unk_5cfaf0_Name&);
+};
 void Unk_ebc960(void*, void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_eb6230(Unk_e807f0*, u32);
@@ -760,7 +765,9 @@ void Unk_1422e70(void* a0) {
         l0.field_8 = reinterpret_cast<u64>("TipsView");
         l0.field_10 = 8;
         l0.field_18 = nullptr;
-        Unk_1422e70_Self_78* r1 = Unk_14233f0(p5, &l0);
+        Unk_1422e70_Self_78* r1 = reinterpret_cast<Unk_1422e70_Self_78*>(
+            static_cast<Unk_a7bb80_Views*>(p5)->Unk_a7bb80<Unk_23f64b0>(
+                reinterpret_cast<const Unk_5cfaf0_Name&>(l0)));
         Unk_1422e70_Local40_18* p6 = l0.field_18;
         if (p6 != nullptr) {
             reinterpret_cast<Unk_1422e70_Local40_18_48*>(&p6->field_48)->vf3();

@@ -16,6 +16,9 @@ public:
         return &type;
     }
 
+    Unk_239bb58() = default;
+    // 0x7100600a30
+    Unk_239bb58(u32 a1, bool a2);
     ~Unk_239bb58() override;
     // Overrides the interfaces' type getter, so it also gets slot 6 of the
     // primary vtable.

@@ -47,6 +47,27 @@ struct Unk_5ca410_Value {
     U&& value;
 };
 
+// Destroys the elements made so far unless they're let go: they always are.
+template <class T>
+class Unk_5ca410_Made {
+public:
+    explicit Unk_5ca410_Made(T* p) : m_p(p), m_n(0) {}
+    ~Unk_5ca410_Made() {
+        if (!m_p)
+            return;
+        while (m_n--) {
+            m_p->~T();
+            ++m_p;
+        }
+    }
+    void Unk_Add(u64 n) { m_n += n; }
+    void Unk_Release() { m_p = nullptr; }
+
+private:
+    T* m_p;
+    u64 m_n;
+};
+
 template <class T>
 class Unk_5ca410_Array {
 public:
@@ -59,11 +80,17 @@ public:
                                                    u64 n,
                                                    P values) {
         T* finish = start;
+        T* before = start;
+        Unk_5ca410_Made<T> made(start);
         T* const old = m_data;
-        if (old)
+        if (old) {
             finish = Unk_Move(m_data, pos, finish);
+            made.Unk_Add(finish - before);
+            before = finish;
+        }
         values.Unk_Put(m_allocator, finish, n);
         finish += n;
+        made.Unk_Add(finish - before);
         if (old) {
             finish = Unk_Move(pos, old + m_size, finish);
             Unk_Destroy(old, m_size);
@@ -74,6 +101,7 @@ public:
         m_data = start;
         m_size = finish - start;
         m_capacity = capacity;
+        made.Unk_Release();
     }
 
 private:

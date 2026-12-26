@@ -97,3 +97,51 @@ bool Unk_eac410(u16 a0, void* a1, void* a2) {
     Unk_67d080(static_cast<Unk_23a0ed0*>(r0), v1, *p2_);
     return true;
 }
+
+u32 Unk_eac220(void* name);
+
+// References to two objects: one that keeps the pointer it was made of, and one that clears it when
+// it goes.
+struct Unk_eac0c0_Ref {
+    Unk_eac0c0_Ref(const Unk_eac0c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    ~Unk_eac0c0_Ref() {
+        if (m_ptr != nullptr)
+            Unk_CountOf(m_ptr)->vf3();
+    }
+
+    void* m_ptr;
+};
+
+struct Unk_eac0c0_Ref2 {
+    explicit Unk_eac0c0_Ref2(const Unk_eac0c0_Ref& other) : m_ptr(other.m_ptr) {
+        if (other.m_ptr != nullptr)
+            Unk_CountOf(other.m_ptr)->vf2();
+    }
+    ~Unk_eac0c0_Ref2() { Unk_23f4660_Name::Release(m_ptr); }
+
+    void* m_ptr;
+};
+
+struct Unk_eac0c0_Self {
+    Unk_eac0c0_Ref field_0;
+    Unk_eac0c0_Ref field_8;
+    u64 field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_eac0c0_Self, field_10, 0x10);
+
+static inline bool Unk_eac0c0_Do(Unk_eac0c0_Ref a0, Unk_eac0c0_Ref a1, u64& name) {
+    const u16 value = Unk_eac220(&name);
+    Unk_eac0c0_Ref2 to(a0);
+    Unk_eac0c0_Ref2 with(a1);
+    return Unk_eac410(value, &to, &with);
+}
+
+// 0x7100eac0c0
+void Unk_eac0c0(void* a0) {
+    Unk_eac0c0_Self* self = static_cast<Unk_eac0c0_Self*>(a0);
+    if (self->field_10 != 0xcbf29ce484222645)
+        Unk_eac0c0_Do(self->field_0, self->field_8, self->field_10);
+}

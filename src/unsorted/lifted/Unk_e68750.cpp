@@ -532,69 +532,6 @@ void Unk_e68750(void* a0) {
     reinterpret_cast<Unk_e68750_Self_68_2b0_2e0_48*>(&p10->field_48)->vf3();
 }
 
-// 0x7100e69320
-Unk_e69320_Self_10* Unk_e69320(void* a0) {
-    Unk_e69320_Self* self = static_cast<Unk_e69320_Self*>(a0);
-    new (self) Unk_23f3010;
-    Unk_e69320_Self_68* p0 = self->field_68;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_68_48*>(&p0->field_48)->vf3();
-        self->field_68 = nullptr;
-    }
-    Unk_e69320_Self_60* p1 = self->field_60;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_60_48*>(&p1->field_48)->vf3();
-        self->field_60 = nullptr;
-    }
-    Unk_e69320_Self_58* p2 = self->field_58;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_58_48*>(&p2->field_48)->vf3();
-        self->field_58 = nullptr;
-    }
-    Unk_e69320_Self_50* p3 = self->field_50;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_50_48*>(&p3->field_48)->vf3();
-        self->field_50 = nullptr;
-    }
-    Unk_e69320_Self_48* p4 = self->field_48;
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_48_48*>(&p4->field_48)->vf3();
-        self->field_48 = nullptr;
-    }
-    Unk_e69320_Self_40* p5 = self->field_40;
-    if (p5 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_40_48*>(&p5->field_48)->vf3();
-        self->field_40 = nullptr;
-    }
-    Unk_e69320_Self_38* p6 = self->field_38;
-    if (p6 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_38_48*>(&p6->field_48)->vf3();
-        self->field_38 = nullptr;
-    }
-    Unk_e69320_Self_30* p7 = self->field_30;
-    if (p7 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_30_48*>(&p7->field_48)->vf3();
-        self->field_30 = nullptr;
-    }
-    Unk_e69320_Self_20* p8 = self->field_20;
-    if (p8 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_20_48*>(&p8->field_48)->vf3();
-        self->field_20 = nullptr;
-    }
-    Unk_e69320_Self_18* p9 = self->field_18;
-    if (p9 != nullptr) {
-        reinterpret_cast<Unk_e69320_Self_18_48*>(&p9->field_48)->vf3();
-        self->field_18 = nullptr;
-    }
-    Unk_e69320_Self_10* p10 = self->field_10;
-    if (p10 != nullptr) {
-        u64 r0 = reinterpret_cast<Unk_e69320_Self_10_48*>(&p10->field_48)->vf3();
-        self->field_10 = nullptr;
-        return reinterpret_cast<Unk_e69320_Self_10*>(r0);
-    }
-    return p10;
-}
-
 // 0x7100e6a220
 Unk_14aad40_Result* Unk_e6a220(void* a0, void* a1) {
     Unk_14aad40_Result* r0 =
