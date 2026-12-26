@@ -60,7 +60,9 @@ struct Unk_7ee6b0_Core {
     u16 field_12;  // max HP
     u16 field_14;  // HP
     u16 field_16;
-    u8 _18[0x1d - 0x18];
+    u8 _18[0x1a - 0x18];
+    u16 field_1a;
+    u8 _1c;
     u8 field_1d;  // id
     u8 _1e[0x27 - 0x1e];
     u8 field_27_0 : 5;
@@ -88,7 +90,9 @@ struct Unk_7ee6b0 {
     u8 _248[0x270 - 0x248];
     u8 field_270;
     u8 field_271;
-    u8 _272[0x299 - 0x272];
+    u8 _272;
+    u8 field_273;
+    u8 _274[0x299 - 0x274];
     u8 field_299;
     u8 _29a[0x2a0 - 0x29a];
     u16 field_2a0;
@@ -126,32 +130,35 @@ struct Unk_7ee6b0 {
     u16 field_33a;
     u8 field_33c;  // number of moves
     u8 field_33d;
-    u8 _33e;
+    u8 field_33e;
     u8 field_33f;
     u8 field_340;
     u8 field_341;
     u8 field_342;
     u8 _343[0x344 - 0x343];
     u16 field_344;
-    u8 _346[0x348 - 0x346];
+    u16 field_346;
     u16 field_348;
     u8 field_34a;
     u8 _34b;
     u32 field_34c;
     u32 field_350;
-    u8 _354[0x358 - 0x354];
+    u32 field_354;
     u8 field_358[4];  // bit flags
     u8 field_35c[4];
     u8 field_360[1];
-    u8 field_361[3];
-    u8 _364[0x368 - 0x364];
+    u8 field_361[6];
+    u8 _367;
     u32 field_368[4];
     Unk_7ee6b0_Turn field_378[3];
     u8 field_450[3];
     u8 field_453;
-    u8 _454[0x456 - 0x454];
+    u8 field_454;
+    u8 _455;
     u16 field_456;
-    u8 _458[0x460 - 0x458];
+    u32 field_458;
+    u8 field_45c;
+    u8 _45d[0x460 - 0x45d];
     Unk_7ee6b0_Field* field_460;
 };
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_60, 0x60);
@@ -165,9 +172,11 @@ PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_450, 0x450);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_378, 0x378);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_34c, 0x34c);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_2c4, 0x2c4);
+PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_273, 0x273);
+PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_458, 0x458);
 
 void Unk_765b00(void* party, u8 slot, u8 pp);
-u8 Unk_780ca0(u32 move, u32 arg);
+u8 Unk_780ca0(u32 move, u8 arg);
 // Declared as src/unsorted/leaf/Unk_7ed7d0.cpp declares it.
 u32 Unk_7eef50(void* self, u32 value);
 

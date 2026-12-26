@@ -682,7 +682,8 @@ struct Unk_7f2960 {
 PKMN_OFFSET_ASSERT(Unk_7f2960, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_7f2960, field_87, 0x87);
 
-void Unk_7ee410(void*, void*, bool);
+struct Unk_7ee6b0;
+u32 Unk_7ee410(Unk_7ee6b0*, void*, bool);
 void Unk_7ee310(void*, bool, bool, bool, bool);
 void Unk_7ee930(void*);
 
@@ -693,7 +694,7 @@ void Unk_7f2960_call(Unk_7f2960* self) {
         Unk_7ee930(self);
         return;
     }
-    Unk_7ee410(self, self->field_60, 0);
+    Unk_7ee410(reinterpret_cast<Unk_7ee6b0*>(self), self->field_60, false);
 }
 
 struct Unk_7f29c0 {
