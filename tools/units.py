@@ -111,7 +111,7 @@ GENERATED_DIRS = (
 )
 # Directories of vendored code compiled from upstream source: not scanned for address comments.
 UNSCANNED_DIRS = ("lib/physx", "lib/yebis", "lib/protobuf", "lib/lua", "lib/curl", "lib/freetype",
-                  "lib/zlib", "lib/miniz", "lib/sol", "lib/tlsf")
+                  "lib/zlib", "lib/miniz", "lib/sol", "lib/tlsf", "lib/wslay/lib")
 SOURCE_SUFFIXES = (".cpp", ".cc", ".c", ".h", ".hpp", ".inl")
 SIDECAR = ROOT / ".swarm" / "sidecar.json"
 

@@ -3473,6 +3473,39 @@ The vtables of the inline classes the executable keeps (`String`'s, at
   a structure through a call, the calls that write their header inline).
 - **`Buffer`'s declaration** (the unions above).
 
+## wslay
+
+**Result: NEX's web socket client links wslay 1.0.1-DEV, built like NEX itself
+(clang 7.0.x `-O3`, `-fstrict-aliasing`, `-fno-builtin`). All of its functions
+in the executable match in both games, in `lib/wslay`.**
+
+- **What shows it's wslay.** The block Sword `0x710162ab80`-`0x710162ccd0`
+  (Shield +0xa0) returns wslay's error codes (-302 when a message can't be
+  queued, -300 for a close reason over 123 bytes, -400, -401, -500) and has its
+  UTF-8 decoder's table and its structs (`wslay_event_context` with a 4096-byte
+  buffer, `wslay_frame_context` of 0x10a0 bytes). Its functions are those of
+  `wslay_event.c`, `wslay_frame.c`, `wslay_net.c` and `wslay_queue.c`, each in
+  the source's order.
+- **Which version.** `wslay_event_byte_chunk_init`, inlined into
+  `wslay_event_recv` (`0x710162b120`), frees the chunk and returns
+  `WSLAY_ERR_NOMEM` when its data can't be allocated. Upstream has that since
+  commit `d047b1e2b6` (2015-08-17), after 1.0.0. Upstream's next change to the
+  library, `6255a1e` (RSV1 for extensions), isn't there: received frames with
+  any RSV bit are refused, and no `allowed_rsv_bits` is in the context. The
+  library's sources are the same in between, so the exact commit isn't known.
+- **Flags.** NEX's (section "NEX 4.6.8"). With clang's builtins the 2-byte
+  `memcpy`s are expanded and five functions have other sizes
+  (`wslay_event_queue_close` 188 bytes instead of 204, ...). With the global
+  `-fno-strict-aliasing`, `wslay_event_recv`, `wslay_event_send` and
+  `wslay_frame_recv` differ. `assert` is compiled out (`NDEBUG`).
+- **NEX's changes.** Between the four TUs' functions lie some that aren't
+  wslay's. `0x710162c0a0` and `0x710162c0b0` (after `wslay_event.c`'s) are what
+  wslay calls for `htons`/`ntohs` and `ntohl`. `0x710162cac0` and `0x710162cae0`
+  (before `wslay_queue.c`'s) are what it calls for `malloc` and `free`; they
+  read the pair that `0x710162cb00` stores. `lib/wslay/lib/config.h` maps the
+  names. `struct wslay_event_callbacks` has an eighth member that
+  `wslay_event_recv` calls before each frame (`lib/wslay/README.md`).
+
 ## Pia 5.18.0
 
 **Result: Pia, Nintendo's networking middleware, was built with clang 7.0.x

@@ -2,9 +2,8 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <wslay/wslay.h>
 
-struct Unk_162c010;
-struct Unk_162c030;
 struct Unk_162a440_Self_e8 {
     virtual void vf0();
     virtual void vf1();
@@ -30,10 +29,6 @@ struct Unk_27f9000_Data {
     u64 field_620;
 };
 PKMN_OFFSET_ASSERT(Unk_27f9000_Data, field_620, 0x620);
-u32 Unk_162bf90(void*);
-void Unk_162bb20(void*);
-u32 Unk_162c030_get(const Unk_162c030*);
-u32 Unk_162c010_get(const Unk_162c010*);
 extern "C" void free(void*);
 extern Unk_27f9000_Data Unk_27f9000 __attribute__((visibility("hidden")));
 
@@ -47,12 +42,12 @@ u32 Unk_162a440(void* a0) {
         v1 = 4;
     } else {
         void* p0 = self->field_68;
-        u32 r0 = Unk_162bf90(p0);
+        u32 r0 = wslay_event_want_write(static_cast<wslay_event_context_ptr>(p0));
         void* p1 = self->field_68;
         if (r0 != 0) {
-            Unk_162bb20(p1);
+            wslay_event_send(static_cast<wslay_event_context_ptr>(p1));
             void* p2 = self->field_68;
-            u32 r1 = Unk_162c030_get(static_cast<const Unk_162c030*>(p2));
+            u32 r1 = wslay_event_get_close_sent(static_cast<wslay_event_context_ptr>(p2));
             if (r1 != 0) {
                 self->field_d9 = 1;
                 self->field_0 = 3;
@@ -61,20 +56,10 @@ u32 Unk_162a440(void* a0) {
                 v1 = 0;
             }
         } else {
-            u32 r2 = Unk_162c010_get(static_cast<const Unk_162c010*>(p1));
+            u32 r2 = wslay_event_get_write_enabled(static_cast<wslay_event_context_ptr>(p1));
             v1 = (r2 == 0) << 2;
         }
     }
     reinterpret_cast<Unk_162a440_Self_e8*>(&self->field_e8)->vf4();
     return v1;
-}
-
-// 0x710162cae0
-void Unk_162cae0(u64 a0) {
-    u64 v0 = Unk_27f9000.field_620;
-    if (v0 != 0) {
-        reinterpret_cast<void (*)(u64)>(v0)(a0);
-        return;
-    }
-    free(reinterpret_cast<void*>(a0));
 }

@@ -54,8 +54,3 @@ bool Unk_1628980(void*, void* a1, u64 a2) {
     } while (v0 != 0);
     return false;
 }
-
-// 0x710162c0a0
-u32 Unk_162c0a0(u32 a0) {
-    return __builtin_bswap16(static_cast<u16>(a0));
-}

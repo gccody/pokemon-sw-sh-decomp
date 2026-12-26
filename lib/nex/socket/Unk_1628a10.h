@@ -24,6 +24,7 @@ void Unk_15bb850_skip(Unk_15bb700* self, size_t size);
 #include <nn/nex/ObjectThread.h>
 #include <nn/nex/String.h>
 #include <nn/nex/qVector.h>
+#include <wslay/wslay.h>
 
 // How to connect: 0x7101628e50 gives each to libcurl.
 struct Unk_1628a10_Options {
@@ -132,7 +133,7 @@ public:
     nn::nex::String field_30;
     Unk_1628e50_Self* field_58;
     Unk_1628a10_Request* field_60;
-    void* field_68;  // wslay's context
+    wslay_event_context_ptr field_68;
     u64 field_70;
     u64 field_78;
     u64 field_80;
