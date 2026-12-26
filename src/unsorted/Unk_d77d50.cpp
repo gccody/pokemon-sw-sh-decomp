@@ -357,7 +357,7 @@ void Unk_d789d0(void* a0, u64* a1) {
                &target.m_ptr->field_78, &stage, flag, allocator);
     {
         Unk_5cfaf0_Name name = Unk_ca4e30(*target.Get());
-        queue->field_330.Unk_Take(name);
+        queue->field_310.field_20.Unk_Take(name);
     }
     SetOptions(queue, 2);
 }
