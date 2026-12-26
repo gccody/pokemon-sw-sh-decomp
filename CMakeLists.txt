@@ -104,6 +104,14 @@ pkmn_library_settings(src/gflib3
   DEFINES _GNU_SOURCE _LIBCPP_HAS_MUSL_LIBC _LIBCPP_HAS_THREAD_API_PTHREAD
   SYSTEM_INCLUDES include/libcxx)
 
+# gflib3's Lua machine is the other TU that instantiates sol2, so it's built as
+# C++14 like src/field/content: its instances have sol2's own basic_string_view
+# too.
+pkmn_library_settings(src/gflib3/lua
+  EVIDENCE "docs/compiler.md, section sol2"
+  OPTIONS $<$<COMPILE_LANGUAGE:CXX>:-std=c++14>
+  INCLUDES lib/lua)
+
 # The game code that isn't placed in a directory yet is built the same way: it
 # includes gflib3's headers (std::atomic in its reference-counted object) and
 # instantiates libc++ like the rest of Game Freak's code.

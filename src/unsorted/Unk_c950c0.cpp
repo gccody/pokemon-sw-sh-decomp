@@ -6,6 +6,7 @@
 #include <memory>
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_65da00.h"
+#include "gflib3/lua/Unk_65b490.h"
 #include "unsorted/Unk_2771620.h"
 // Frees what field_170 owns: as Unk_23f4660_Deleter, with an assignment of its own.
 struct Unk_c950c0_Deleter {
@@ -30,17 +31,6 @@ struct Unk_c950c0_Deleter {
     u64 field_10;
 };
 
-void Unk_65b6a0(void* self);
-class Unk_65b490 {
-public:
-    Unk_65b490(Unk_239a418_Allocator* allocator, void* arg);
-    ~Unk_65b490() { Unk_65b6a0(this); }
-    u64 field_0;
-    Unk_239a418_Allocator* field_8;
-    void* field_10;
-    u8 _18[0x28];
-};
-void Unk_65b820(void*, void*);
 struct Unk_c950c0_Callable {
     template <class A>
     void operator()(A a) {
@@ -57,7 +47,7 @@ struct Unk_c950c0_Self {
     u8 _1d0[0x68];
     Unk_239a418_Allocator* field_238;
     u8 _240[0x48];
-    void* field_288;
+    Unk_239a418_Allocator* field_288;
 };
 PKMN_OFFSET_ASSERT(Unk_c950c0_Self, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_c950c0_Self, field_190, 0x190);
@@ -68,7 +58,7 @@ PKMN_OFFSET_ASSERT(Unk_c950c0_Self, field_288, 0x288);
 void Unk_c950c0(void* a0) {
     Unk_c950c0_Self* self = static_cast<Unk_c950c0_Self*>(a0);
     Unk_239a418_Allocator* a = self->field_238;
-    void* arg = self->field_288;
+    Unk_239a418_Allocator* arg = self->field_288;
     void* p = a->vf2(0x40, 8);
     Unk_65b490* o;
     {
@@ -82,5 +72,5 @@ void Unk_c950c0(void* a0) {
         Unk_65da00_Scope scope(object->field_8, false, true);
         self->field_190(object->field_10);
     }
-    Unk_65b820(self->field_170.get(), self->field_60);
+    self->field_170->Unk_65b820(*reinterpret_cast<const Unk_65b820_Holder*>(self->field_60));
 }

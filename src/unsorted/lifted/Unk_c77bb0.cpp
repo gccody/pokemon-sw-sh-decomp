@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+#include "gflib3/lua/Unk_65b490.h"
 
 struct Unk_239a418;
 
@@ -585,7 +586,6 @@ void Unk_c70dd0(Unk_23dc940*,
 Unk_c8ab10_Self_5d0* Unk_68da30_call(const Unk_68da30*);
 void Unk_c8dd80(void*, void*, void*, f32);
 bool Unk_c8a780(void*, void*, void*, void*, void*, u64, u64);
-void Unk_65b6a0(void*);
 void Unk_c950c0(void*);
 
 // 0x7100c77bb0
@@ -1039,7 +1039,7 @@ void Unk_c95200(void* a0) {
     void* p0 = self->field_170;
     self->field_170 = nullptr;
     if (p0 != nullptr) {
-        Unk_65b6a0(p0);
+        static_cast<Unk_65b490*>(p0)->~Unk_65b490();
         Unk_c95200_Self_178* p1 = self->field_178;
         p1->vf3(p0, self->field_180, self->field_188);
     }

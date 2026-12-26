@@ -121,23 +121,6 @@ inline Unk_239a418_Ref<T> Unk_LockAs(void* handle) {
 struct Unk_Vector {
     float32x4_t value;
 };
-struct Unk_65c240_Self {
-    u8 field_0;
-    u8 _1[0xf];
-    void* field_10;
-    u8 field_18;
-    u8 _19[0xf];
-    void* field_28;
-    u8 field_30;
-    u8 _31[0xf];
-    void* field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_65c240_Self, field_40, 0x40);
 struct Unk_660cc0_Self_90;
 struct Unk_660cc0_Self_98;
 struct Unk_660cc0_Self_b0;
@@ -625,21 +608,6 @@ extern u8 Unk_23a0610;
 extern u8 Unk_23a0630;
 void Unk_330d50(u32, u64, u32, u64, u64, u32, u64, u32);
 void Unk_331390(const char*, u64, u32, u64, u64, u32, u64, u32);
-
-// 0x710065c240
-void Unk_65c240(void* a0) {
-    Unk_65c240_Self* self = static_cast<Unk_65c240_Self*>(a0);
-    if (self->field_30 & 1) {
-        operator delete(self->field_40);
-    }
-    if (self->field_18 & 1) {
-        operator delete(self->field_28);
-    }
-    if (!(self->field_0 & 1)) {
-        return;
-    }
-    operator delete(self->field_10);
-}
 
 // 0x7100660cc0
 void Unk_660cc0(void* a0) {
