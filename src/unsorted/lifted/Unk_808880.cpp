@@ -34,8 +34,8 @@ void Unk_7e94d0(Unk_7e8a20*);
 void Unk_7e9610(Unk_7e8a20*, u16, u32);
 void Unk_7e98a0(Unk_7e8a20*, u16, void*);
 void Unk_7e9680(Unk_7e8a20*, u16, u32);
-void Unk_7e8f60_call(void*, u64);
-u32 Unk_7e9830(void*, u16);
+void Unk_7e8f60_call(Unk_7e8a20*, u32);
+u32 Unk_7e9830(Unk_7e8a20*, u16);
 void Unk_7e9510(Unk_7e8a20*);
 
 // 0x7100808880
@@ -75,10 +75,10 @@ void Unk_808880(void* a0,
     Unk_7e9680(static_cast<Unk_7e8a20*>(self->field_10), 0x59, 0);
     Unk_7e9680(static_cast<Unk_7e8a20*>(self->field_10), 0x75, 0);
     Unk_7e9680(static_cast<Unk_7e8a20*>(self->field_10), 0x76, 0);
-    Unk_7e8f60_call(self->field_10, static_cast<u64>(a5));
-    *p6_ = Unk_7e9830(self->field_10, 0x47) != 0;
-    *p7_ = Unk_7e9830(self->field_10, 0x59) != 0;
-    *reinterpret_cast<bool*>(a8) = Unk_7e9830(self->field_10, 0x75) != 0;
-    *reinterpret_cast<bool*>(a9) = Unk_7e9830(self->field_10, 0x76) != 0;
+    Unk_7e8f60_call(static_cast<Unk_7e8a20*>(self->field_10), static_cast<u64>(a5));
+    *p6_ = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x47) != 0;
+    *p7_ = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x59) != 0;
+    *reinterpret_cast<bool*>(a8) = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x75) != 0;
+    *reinterpret_cast<bool*>(a9) = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_10), 0x76) != 0;
     Unk_7e9510(static_cast<Unk_7e8a20*>(self->field_10));
 }

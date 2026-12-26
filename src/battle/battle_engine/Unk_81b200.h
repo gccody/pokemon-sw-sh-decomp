@@ -20,7 +20,7 @@ struct Unk_819600_Self {
     const void* field_18;
     const Unk_7e0080* field_20;
     const Unk_82b4f0* field_28;
-    void* field_30;
+    Unk_7e8a20* field_30;
     u8 _38[0x40 - 0x38];
     void* field_40;
 };

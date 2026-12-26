@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
 
+struct Unk_7f1d20_Self;
 struct Unk_7ee6b0;
 struct Unk_767160;
 struct Unk_7f2380_Ref_48 {
@@ -53,7 +54,7 @@ PKMN_OFFSET_ASSERT(Unk_7f2380_Self, field_33d, 0x33d);
 bool Unk_7692e0(void*);
 void Unk_768270(void* pokemon, u16 form, void* arg2);
 void Unk_7ee6d0(void*, bool, bool, bool);
-void Unk_7f1d20(void*);
+void Unk_7f1d20(Unk_7f1d20_Self*);
 u16 Unk_7f7b60(u32, u32, u32);
 u16 Unk_767160_call(const Unk_767160*);
 void Unk_769330(void*, bool);
@@ -66,7 +67,7 @@ void Unk_7f2380(Unk_7ee6b0* a0, u32 a1, bool a2) {
     bool b = Unk_7692e0(p.field_0);
     Unk_768270(p.field_0, static_cast<u8>(a1), nullptr);
     Unk_7ee6d0(self, true, true, self->field_298);
-    Unk_7f1d20(self);
+    Unk_7f1d20(reinterpret_cast<Unk_7f1d20_Self*>(self));
     u16 v = Unk_7f7b60(self->field_70, self->field_33d, 0x22);
     self->field_33a = v == 0 ? 1 : v;
     if (static_cast<u8>(a1) == 0 && self->field_70 == 0x1ec) {

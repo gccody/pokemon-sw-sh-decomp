@@ -16,7 +16,7 @@ void Unk_812570(void* self, u8 id, u32 value);
 void Unk_812ec0(Unk_830590_Info* self);
 struct Unk_804630_Flow;
 void Unk_808230(Unk_804630_Flow* self, const Unk_7ee6b0* object, const Unk_7ee6b0* arg2, u32 arg3);
-void Unk_804ad0(void* self,
+void Unk_804ad0(Unk_804630_Flow* self,
                 u32 arg1,
                 u32 arg2,
                 u32 arg3,
@@ -42,7 +42,8 @@ void Unk_830590(Unk_23acff8* self, Unk_23acc98_Result& /*result*/, const Unk_830
                static_cast<const Unk_7ee6b0*>(object), static_cast<const Unk_7ee6b0*>(arg2), arg3);
     Unk_812ec0(&info);
     u32 n = arg.field_10;
-    Unk_804ad0(Unk_23acc98_Field38(self), n, n, n, 0, object, &value);
+    Unk_804ad0(static_cast<Unk_804630_Flow*>(Unk_23acc98_Field38(self)), n, n, n, 0, object,
+               &value);
     u8 kind = arg.field_0->field_6;
     a.field_11 = 0x1f;
     a.field_10 = kind;

@@ -2881,7 +2881,7 @@ void Unk_7cd750(void* a0) {
 }
 
 // 0x71007cd8b0
-void Unk_7cd8b0(void* a0, u32 a1) {
+void Unk_7cd8b0(void* a0, u8 a1) {
     Unk_7cd8b0_Self* self = static_cast<Unk_7cd8b0_Self*>(a0);
     Unk_7cd8b0_Self_88* p0 = self->field_88;
     if (self->field_150 == 2) {

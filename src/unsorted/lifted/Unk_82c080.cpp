@@ -31,7 +31,7 @@ void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 void Unk_804200(Unk_804200_Iterator*, void*, void*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 bool Unk_804480(Unk_804200_Iterator*, void**);
-bool Unk_82ad00_call(const Unk_82ad00*, u32, u32);
+bool Unk_82ad00_call(const Unk_82ad00*, u8, u8);
 void Unk_82c210(Unk_23acd98*, Unk_23acc98_Result&, const Unk_82c210_Arg&);
 void* Unk_828570_getField2c0(const Unk_828570*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);

@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7e8a20;
 struct Unk_7e9ba0;
 struct Unk_7ee800;
 struct Unk_7f8cf0;
@@ -50,7 +51,7 @@ u32 Unk_819690_call(const Unk_819690*);
 u64 Unk_7f87c0(u8, u8, u16);
 void Unk_819d00(const Unk_819600_Self*, const Unk_836520_Arg&);
 void Unk_8196b0_call(const Unk_8196b0*, u32, u32);
-u32 Unk_7e9830(void*, u16);
+u32 Unk_7e9830(Unk_7e8a20*, u16);
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0*);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
@@ -118,11 +119,11 @@ void Unk_86c4b0(void* a0, u8 a1) {
 // 0x710086c990
 void Unk_86c990(void* a0, u8 a1) {
     Unk_86c990_Self* self = static_cast<Unk_86c990_Self*>(a0);
-    u32 r0 = Unk_7e9830(self->field_30, 3);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 3);
     if (r0 != a1) {
         return;
     }
-    u32 r1 = Unk_7e9830(self->field_30, 0x12);
+    u32 r1 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r1 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }

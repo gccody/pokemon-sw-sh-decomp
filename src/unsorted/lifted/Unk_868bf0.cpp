@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7e8a20;
 struct Unk_7e8c60;
 struct Unk_7e9b00_Node;
 struct Unk_7e9ba0;
@@ -456,7 +457,7 @@ u64* Unk_819680_call(const Unk_819680*, u32);
 u64 Unk_7f8820(u8, u16);
 bool Unk_81c2b0(const Unk_819600_Self*, u32);
 u64 Unk_7f8810(u8);
-u32 Unk_7e9830(void*, u16);
+u32 Unk_7e9830(Unk_7e8a20*, u16);
 void Unk_86d3e0(void*, u8);
 u32 Unk_7ef6a0(const Unk_7ee6b0*);
 void Unk_819660_call(const Unk_819660*, u32, u32);
@@ -1126,10 +1127,10 @@ void Unk_86c3c0(void* a0, u8 a1) {
 // 0x710086d150
 void Unk_86d150(void* a0, u8 a1) {
     Unk_86d150_Self* self = static_cast<Unk_86d150_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }
@@ -1139,10 +1140,10 @@ void Unk_86d150(void* a0, u8 a1) {
 // 0x710086d1d0
 void Unk_86d1d0(void* a0, u8 a1) {
     Unk_86d1d0_Self* self = static_cast<Unk_86d1d0_Self*>(a0);
-    if (Unk_7e9830(self->field_30, 2) != a1) {
+    if (Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 2) != a1) {
         return;
     }
-    u32 r0 = Unk_7e9830(self->field_30, 0x12);
+    u32 r0 = Unk_7e9830(static_cast<Unk_7e8a20*>(self->field_30), 0x12);
     if (r0 != Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40))) {
         return;
     }

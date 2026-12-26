@@ -12,7 +12,7 @@ void Unk_7c5070(void*, u32);
 bool Unk_7cce80(void*, u8, u8);
 
 // 0x7100829970
-void Unk_829970(void* a0, u32 a1) {
+void Unk_829970(void* a0, u8 a1) {
     u8 r0 = Unk_7cb490(static_cast<u8>(a1));
     u32 v0 = r0;
     u8 r1 = Unk_7cb850_getField174(

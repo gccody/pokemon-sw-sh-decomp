@@ -20,7 +20,7 @@ void Unk_804200(Unk_804200_Iterator*, void*, void*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 bool Unk_804480(Unk_804200_Iterator*, void**);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-bool Unk_82ad00_call(const Unk_82ad00*, u32, u32);
+bool Unk_82ad00_call(const Unk_82ad00*, u8, u8);
 void Unk_82e2d0(void*, void*, void*);
 bool Unk_82ad60_call(const Unk_82ad60*, void*);
 void Unk_82e210(void*, void*, void*);

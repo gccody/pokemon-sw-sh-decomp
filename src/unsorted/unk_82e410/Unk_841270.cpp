@@ -8,7 +8,7 @@ struct Unk_82ad00;
 bool Unk_7f0670(const Unk_7ee6b0* poke, u32 type);
 bool Unk_7ebab0(u16 move);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
-bool Unk_82ad00_call(const Unk_82ad00* self, u32 pokeId, u32 otherId);
+bool Unk_82ad00_call(const Unk_82ad00* self, u8 pokeId, u8 otherId);
 
 struct Unk_841270_Move {
     u32 field_0;

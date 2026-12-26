@@ -9,7 +9,8 @@
 #include "unsorted/unk_82e410/Unk_880840.h"
 
 // The battle Pokemon and its accessors.
-u32 Unk_7e9830(void* self, u16 label);
+struct Unk_7e8a20;
+u32 Unk_7e9830(Unk_7e8a20* self, u16 label);
 struct Unk_7e9ba0;
 u16 Unk_7e9ba0_getField38(const Unk_7e9ba0* self);
 bool Unk_7ef2b0_call(void* self);

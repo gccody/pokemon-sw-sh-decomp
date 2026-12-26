@@ -23,7 +23,7 @@ void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_80f9c0(const Unk_811d90_Self*, u8, u8);
 
 // 0x71008297c0
-void Unk_8297c0(void* a0, void* a1, u32 a2) {
+void Unk_8297c0(void* a0, void* a1, u8 a2) {
     Unk_802870(static_cast<Unk_802660_Self*>(a1), static_cast<u8>(a2));
     Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0));
     u32 r0 = Unk_7cb490(static_cast<u8>(a2));

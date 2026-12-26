@@ -4,7 +4,7 @@
 #include <types.h>
 
 s32 Unk_7f9ac0(u32 kind, u8 a1, u8 a2);
-u32 Unk_7f9e20(u32 kind, u8 a1, u32 a2, u32 a3);
+u32 Unk_7f9e20(u32 kind, u8 a1, u8 a2, u32 a3);
 
 static inline u32 Unk_7f9c70_Convert(u32 kind, s32 rank) {
     static const u8 kFirst[] = {0, 1, 2, 2, 2};

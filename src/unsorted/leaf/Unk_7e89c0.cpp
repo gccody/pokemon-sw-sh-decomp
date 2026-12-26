@@ -5,6 +5,7 @@
 
 #include "gflib3/Unk_239a418.h"
 
+struct Unk_7e8a20;
 struct Unk_7e89c0 {
     u8 field_0;
     u8 _1[0x3];
@@ -117,7 +118,7 @@ void Unk_7e8c60_call(const Unk_7e8c60* self) {
 void Unk_7e8f70(void*, u32, u32, bool);
 
 // 0x71007e8f60
-void Unk_7e8f60_call(void* self, u64 value) {
+void Unk_7e8f60_call(Unk_7e8a20* self, u32 value) {
     Unk_7e8f70(self, value, 9, 1);
 }
 
