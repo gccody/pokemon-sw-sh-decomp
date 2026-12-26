@@ -3,10 +3,12 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-void Unk_8ecf40(void*, void*, u32);
+struct Unk_8ecf40_Self;
+void Unk_8ecf40(Unk_8ecf40_Self*, void*, u32);
 
 // 0x71008ed2e0
-void Unk_8ed2e0_call(void* self, void* value) {
+void Unk_8ed2e0_call(void* self_, void* value) {
+    Unk_8ecf40_Self* self = static_cast<Unk_8ecf40_Self*>(self_);
     Unk_8ecf40(self, value, 0);
     Unk_8ecf40(self, value, 1);
     Unk_8ecf40(self, value, 2);

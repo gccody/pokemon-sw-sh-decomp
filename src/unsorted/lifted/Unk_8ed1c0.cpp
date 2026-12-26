@@ -320,7 +320,7 @@ namespace detail {
 }  // namespace nn
 
 // 0x71008ed1c0
-bool Unk_8ed1c0(void* a0, void* a1, u64 a2) {
+bool Unk_8ed1c0(void* a0, void* a1, u32 a2) {
     Unk_8ed1c0_Self* self = static_cast<Unk_8ed1c0_Self*>(a0);
     Unk_8ed1c0_Arg1* p1_ = static_cast<Unk_8ed1c0_Arg1*>(a1);
     self->field_10 = nullptr;
@@ -329,9 +329,9 @@ bool Unk_8ed1c0(void* a0, void* a1, u64 a2) {
     self->field_20 = nullptr;
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x28) = 5;
     self->field_0 = p1_;
-    self->field_8 = static_cast<u32>(a2);
+    self->field_8 = a2;
     if (p1_ != nullptr) {
-        u8 r0 = p1_->vf228(static_cast<u32>(a2));
+        u8 r0 = p1_->vf228(a2);
         if (r0 == 5) {
             return false;
         }

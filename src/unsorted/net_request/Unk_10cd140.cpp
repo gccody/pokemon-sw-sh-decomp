@@ -260,7 +260,7 @@ bool Unk_10cdf00(const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_Callable& fai
 }
 
 // 0x71010ce600
-bool Unk_10ce600(const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_Callable& failed) {
+bool Unk_10ce600(const Unk_6ce3d0_Callable& done, const Unk_6ce3d0_Callable& failed, f64) {
     Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
     if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_60.m_ptr != nullptr)
         return false;
