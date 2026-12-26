@@ -156,7 +156,11 @@ public:
     u64 field_1f0;
     u64 field_1f8;
     Unk_23c1a48 field_200;
-    u64 field_238;
+    bool field_238;
+    bool field_239;
+    bool field_23a;
+    bool field_23b;
+    u32 field_23c;
     Unk_2399140 field_240;
     u8 field_280;
     u64 field_288;

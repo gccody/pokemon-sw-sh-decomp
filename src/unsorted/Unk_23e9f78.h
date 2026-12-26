@@ -3,23 +3,13 @@
 // controllers on 0x7100d1b3c0 follow, and where on it they stop. Placeholder
 // names: rename once the classes are known.
 #include <arm_neon.h>
+#include <nn/os.h>
 #include <types.h>
 
 #include <array>
 #include <vector>
 
 #include "gflib3/Unk_Lock.h"
-
-namespace nn {
-namespace diag {
-namespace detail {
-[[noreturn]] void AbortImpl(const char* condition,
-                            const char* function,
-                            const char* file,
-                            s32 line);
-}
-}  // namespace diag
-}  // namespace nn
 
 struct Unk_23e9f78_Point {
     float32x4_t field_0;
@@ -49,11 +39,14 @@ public:
     u8 _60[0x398 - 0x60];
     s32 field_398;
     Unk_23e9f78_Points field_3a0;
-    u8 _3c0[0x428 - 0x3c0];
+    u8 _3c0[0x420 - 0x3c0];
+    f32 field_420;  // how long it is
+    s32 field_424;
     bool field_428;
 };
 PKMN_OFFSET_ASSERT(Unk_23e9f78, field_398, 0x398);
 PKMN_OFFSET_ASSERT(Unk_23e9f78, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_23e9f78, field_420, 0x420);
 PKMN_OFFSET_ASSERT(Unk_23e9f78, field_428, 0x428);
 
 // 0x7100d1b060
@@ -81,6 +74,9 @@ inline s32 Unk_FindStop(const std::array<T, 25>& stops, s32 count, const s32& po
     }
     return -1;
 }
+
+class Unk_23dc940;
+struct Unk_59a520;
 
 // What the controllers that follow a path share.
 class Unk_23e9f78_Follower {
@@ -122,17 +118,32 @@ public:
     s32 field_64;
     u8 _68[2];
     bool field_6a;
-    u8 _6b[0x1d];
+    Unk_23dc940* field_70;  // the object it moves, and turns
+    Unk_23dc940* field_78;
+    Unk_59a520* field_80;
     Unk_239a418_Handle* field_88;
     s32 field_90;
     f32 field_94;
     f32 field_98;   // how far along the path
     bool field_9c;  // whether it goes back
-    u8 _9d[0x13];
+    u8 _9d;
+    bool field_9e;
+    bool field_9f;
+    float32x4_t field_a0;
     float32x4_t field_b0;
+    float32x4_t field_c0;  // to the side of its way
+    f32 field_d0;          // how far it turns at once, in degrees
+    bool field_d4;
+    u8 field_d5;
+    u8 field_d6;
+    f32 field_d8;
+    u32 field_dc;
 };
 PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_6a, 0x6a);
+PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_23e9f78_Follower, field_d8, 0xd8);
+PKMN_SIZE_ASSERT(Unk_23e9f78_Follower, 0xe0);
