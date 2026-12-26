@@ -34,9 +34,14 @@ PKMN_OFFSET_ASSERT(Unk_be96d0_Data, field_2c8, 0x2c8);
 // The command's fields used here.
 class Unk_be98d0_Self : public Unk_239a418 {
 public:
-    Unk_239a418_Ref<Unk_be96d0_Item> Unk_Current() const {
-        Unk_239a418_Ref<Unk_23d9690> object = Unk_Lock<Unk_23d9690>(field_90);
-        return reinterpret_cast<Unk_be96d0_Data*>(object.m_ptr)
+    // What its handle locks to, or none.
+    Unk_239a418_Ref<Unk_23d9690> Unk_Owner() const {
+        return field_90 != nullptr ? Unk_Lock<Unk_23d9690>(field_90)
+                                   : Unk_239a418_Ref<Unk_23d9690>();
+    }
+    // The item of its number in that.
+    const Unk_239a418_Ref<Unk_be96d0_Item>& Unk_Current(const Unk_23d9690* owner) const {
+        return reinterpret_cast<const Unk_be96d0_Data*>(owner)
             ->field_2c8[static_cast<u8>(field_378 - 30)];
     }
 
@@ -83,20 +88,16 @@ void Unk_be97c0(Unk_be98d0_Self* self, Unk_239a418_Ref<Unk_be96d0_Item> item) {
 }
 
 // 0x7100be96d0
-// NON_MATCHING: the locked object's pointer is read once and kept for the release where the item
-// is null; the original reads it again on both paths.
 void Unk_be96d0(void* command, u64 value) {
     Unk_be98d0_Self* self = static_cast<Unk_be98d0_Self*>(command);
-    Unk_239a418_Ref<Unk_be96d0_Item> item = self->Unk_Current();
+    Unk_239a418_Ref<Unk_be96d0_Item> item(self->Unk_Current(self->Unk_Owner().m_ptr));
     item.m_ptr->vf11(value);
     Unk_be97c0(self, item);
 }
 
 // 0x7100be98d0
-// NON_MATCHING: the locked object's pointer is read once and kept for the release where the item
-// is null; the original reads it again on both paths.
 void Unk_be98d0(Unk_be98d0_Self* self, const Unk_239a418_Ref2<Unk_239a418>& value) {
-    Unk_239a418_Ref<Unk_be96d0_Item> item = self->Unk_Current();
+    Unk_239a418_Ref<Unk_be96d0_Item> item(self->Unk_Current(self->Unk_Owner().m_ptr));
     item.m_ptr->vf10(value.m_ptr);
     Unk_be97c0(self, item);
 }

@@ -42,7 +42,7 @@ inline Unk_bc7280* Unk_bceeb0_Object(Unk_bceeb0_Self* self) {
     Unk_239a418_Ref<Unk_23d9690> locked = self->field_90.m_ptr != nullptr
                                               ? Unk_Lock<Unk_23d9690>(self->field_90.m_ptr)
                                               : Unk_239a418_Ref<Unk_23d9690>();
-    return reinterpret_cast<Unk_c0a380_Map*>(&locked.m_ptr->_f8[0])
+    return reinterpret_cast<Unk_c0a380_Map*>(&locked.m_ptr->field_f8)
         ->operator[](self->field_60)
         .m_ptr;
 }

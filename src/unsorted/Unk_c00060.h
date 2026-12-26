@@ -76,6 +76,8 @@ inline s32& Unk_23d4470_State(Unk_23d4470* command) {
 // The mapped type of the map at Unk_23d9690's +0xa0 (its __rehash is
 // 0x7100bc6eb0): a reference-counted object.
 class Unk_bc6eb0 : public Unk_239a418 {};
+// The one at +0xf8: each file that uses it defines the fields it needs.
+class Unk_bc7280;
 
 // Locked out of line (src/unsorted/locks/Unk_bca8b0.cpp). Its map's key is
 // signed: its operator[] (0x7100bc2290) sign-extends it to hash it.
@@ -86,14 +88,20 @@ public:
         return &type;
     }
 
-    u8 _60[0xa0 - sizeof(Unk_239a418)];
+    u8 _60[0x90 - sizeof(Unk_239a418)];
+    Unk_239a418_Allocator* field_90;
+    u64 field_98;
     Unk_2771620_Map<s32, Unk_239a418_Ref<Unk_bc6eb0>> field_a0;
-    u8 _f8[0x598 - 0xf8];
+    // Locked and looked up by the commands' functions (0x7100c02350): its
+    // operator[] is 0x7100bc2530.
+    Unk_2771620_Map<s32, Unk_239a418_Ref<Unk_bc7280>> field_f8;
+    u8 _150[0x598 - 0x150];
     // How many there are isn't known.
     Unk_239a418_Ref<Unk_239a418> field_598[1];
 };
+PKMN_OFFSET_ASSERT(Unk_23d9690, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_23d9690, _f8, 0xf8);
+PKMN_OFFSET_ASSERT(Unk_23d9690, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_598, 0x598);
 
 extern template Unk_239a418_Ref<Unk_23d9690> Unk_Lock<Unk_23d9690>(Unk_239a418_Handle*);

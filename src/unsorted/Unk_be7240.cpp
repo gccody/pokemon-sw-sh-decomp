@@ -77,27 +77,26 @@ inline Unk_bc7280* Unk_ObjectOf(const Unk_23d4470* command) {
     Unk_239a418_Handle* handle = command->field_90.m_ptr;
     Unk_239a418_Ref<Unk_23d9690> demo =
         handle != nullptr ? Unk_Lock<Unk_23d9690>(handle) : Unk_239a418_Ref<Unk_23d9690>();
-    return reinterpret_cast<Unk_2771620_Map<s32, Unk_239a418_Ref<Unk_bc7280>>&>(
-               demo.m_ptr->_f8)[command->field_60]
-        .m_ptr;
+    return demo.m_ptr->field_f8[command->field_60].m_ptr;
 }
 
-// NON_MATCHING: the original computes the count's address of each command found
-// again to drop the reference, here the one it was added through is kept (17
-// instructions fewer: the ends of the first two aren't shared).
+// The commands it finds are kept as what they're based on.
 // 0x7100be7240
 Unk_239a418_Ref<Unk_23cf990> Unk_be7240(void* a0) {
     const Unk_23d4470* self = static_cast<Unk_23d4470*>(a0);
     Unk_239a418_Ref<Unk_23d7e00> any = Unk_bcc4e0(Unk_ObjectOf(self));
     if (any.m_ptr != nullptr)
         return Unk_LockOf<Unk_23cf990>(any.m_ptr->vf9());
-    Unk_239a418_Ref<Unk_23d8e98> first = Unk_ObjectOf(self)->Unk_Find<Unk_23d8e98>();
+    Unk_239a418_Ref<Unk_23d7e00> first;
+    first.m_ptr = Unk_ObjectOf(self)->Unk_Find<Unk_23d8e98>().Release();
     if (first.m_ptr != nullptr)
         return Unk_LockOf<Unk_23cf990>(first.m_ptr->vf9());
-    Unk_239a418_Ref<Unk_23d8db0> second = Unk_ObjectOf(self)->Unk_Find<Unk_23d8db0>();
+    Unk_239a418_Ref<Unk_23d7e00> second;
+    second.m_ptr = Unk_ObjectOf(self)->Unk_Find<Unk_23d8db0>().Release();
     if (second.m_ptr != nullptr)
         return Unk_LockOf<Unk_23cf990>(second.m_ptr->vf9());
-    Unk_239a418_Ref<Unk_23d9048> third = Unk_ObjectOf(self)->Unk_Find<Unk_23d9048>();
+    Unk_239a418_Ref<Unk_23d7e00> third;
+    third.m_ptr = Unk_ObjectOf(self)->Unk_Find<Unk_23d9048>().Release();
     if (third.m_ptr != nullptr)
         return Unk_LockOf<Unk_23cf990>(third.m_ptr->vf9());
     return Unk_239a418_Ref<Unk_23cf990>();
