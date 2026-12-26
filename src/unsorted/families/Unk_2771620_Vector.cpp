@@ -1,7 +1,8 @@
 // Scope: common
 // Members of vectors on Unk_2771620's allocator that Game Freak's code (game,
 // gflib3, gflnet3) instantiates out of line, for elements that are trivially
-// copyable: the code depends only on the element's size and alignment. Each
+// copyable: the code depends only on the element's size and alignment (and, where one is
+// assigned, on its last member). Each
 // element type is a placeholder of that size and alignment, named after the
 // function (the vectors' users aren't decompiled, so which of them share an
 // element type isn't known).
@@ -9,6 +10,7 @@
 #include <vector>
 
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_d6a8a0.h"
 
 template <class T>
 using Unk_2771620_Vector = std::vector<T, Unk_2771620_Allocator<T>>;
@@ -122,9 +124,6 @@ struct alignas(4) Unk_d5c500 {
 struct alignas(16) Unk_d68980 {
     u8 _0[0x30];
 };
-struct alignas(16) Unk_d6a8a0 {
-    u8 _0[0x30];
-};
 struct alignas(8) Unk_dd24c0 {
     u8 _0[0x8];
 };
@@ -141,7 +140,10 @@ struct alignas(8) Unk_e53300 {
     u8 _0[0x28];
 };
 struct alignas(16) Unk_e56440 {
-    u8 _0[0x30];
+    Unk_e56440();  // it isn't an aggregate: assigning one leaves its padding
+
+    u64 field_0[4];
+    f32 field_20;
 };
 struct Unk_ee06d0 {
     s32 field_0;
@@ -308,6 +310,10 @@ template void Unk_2771620_Vector<Unk_d5c500>::__push_back_slow_path<const Unk_d5
     const Unk_d5c500&);
 // 0x7100d68980
 template void Unk_2771620_Vector<Unk_d68980>::reserve(size_t);
+// 0x7100d69e00
+template Unk_2771620_Vector<Unk_d6a8a0>::iterator Unk_2771620_Vector<Unk_d6a8a0>::insert(
+    const_iterator,
+    const Unk_d6a8a0&);
 // 0x7100d6a8a0
 template Unk_d6a8a0* Unk_2771620_Vector<Unk_d6a8a0>::__swap_out_circular_buffer(
     std::__split_buffer<Unk_d6a8a0, Unk_2771620_Allocator<Unk_d6a8a0>&>&,
@@ -320,6 +326,10 @@ template void Unk_2771620_Vector<Unk_dd26e0>::__append(size_t);
 template void Unk_2771620_Vector<Unk_ddaaa0>::__append(size_t);
 // 0x7100e4bb70
 template void Unk_2771620_Vector<Unk_e4bb70>::reserve(size_t);
+// 0x7100e51f10
+template Unk_2771620_Vector<Unk_e56440>::iterator Unk_2771620_Vector<Unk_e56440>::insert(
+    const_iterator,
+    const Unk_e56440&);
 // 0x7100e53300
 template void Unk_2771620_Vector<Unk_e53300>::__push_back_slow_path<const Unk_e53300&>(
     const Unk_e53300&);

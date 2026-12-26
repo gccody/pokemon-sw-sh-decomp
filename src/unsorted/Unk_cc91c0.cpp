@@ -3,55 +3,9 @@
 #include <string.h>
 #include <types.h>
 #include <new>
-struct Unk_17e9010_Result;
-struct Unk_239a418_Handle;
+#include "gflib3/Unk_LockHandle.h"
+#include "unsorted/Unk_cc9900.h"
 struct Unk_b4c080;
-template <typename>
-struct Unk_239a418_Ref;
-namespace nn {
-namespace os {
-struct TlsSlot {
-    u32 _innerValue;
-};
-}  // namespace os
-}  // namespace nn
-struct Unk_239a418_Count {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
-    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
-}
-template <typename T>
-struct Unk_239a418_Ref {
-    Unk_239a418_Ref() : m_ptr(nullptr) {}
-    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
-        if (ptr != nullptr)
-            Unk_CountOf(ptr)->vf2();
-    }
-    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
-        if (other.m_ptr != nullptr)
-            Unk_CountOf(other.m_ptr)->vf2();
-    }
-    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
-    template <typename U>
-    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
-    T* Get() const { return m_ptr; }
-    T* Release() {
-        T* ptr = m_ptr;
-        m_ptr = nullptr;
-        return ptr;
-    }
-    ~Unk_239a418_Ref() {
-        if (m_ptr != nullptr) {
-            Unk_CountOf(m_ptr)->vf3();
-            m_ptr = nullptr;
-        }
-    }
-    T* m_ptr;
-};
 template <u32 N>
 struct Unk_Block {
     u32 words[N / 4];
@@ -208,56 +162,27 @@ PKMN_OFFSET_ASSERT(Unk_cc91c0_Self_368, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_cc91c0_Self_368, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_cc91c0_Self_368, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_cc91c0_Self_368, field_60, 0x60);
-struct Unk_24ba5a8_Data_0_78;
+class Unk_24ba5a8_Data_0_78;
 struct Unk_24ba5a8_Data_0 {
     u64 _0[0xf];
     Unk_24ba5a8_Data_0_78* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_78, 0x78);
-struct Unk_24ba5a8_Data_0_78 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_78, field_48, 0x48);
-struct Unk_23d08c0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_23d08c0, field_48, 0x48);
+class Unk_24ba5a8_Data_0_78 : public Unk_236d378, public Unk_239a458 {};
+class Unk_23d08c0 : public Unk_236d378, public Unk_239a458 {};
 struct Unk_cc91c0_Local78_0 {
     u64 _0[0x9];
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_cc91c0_Local78_0, field_48, 0x48);
-extern u32 Unk_2771620;
-void Unk_cdc7f0(void*, void*);
+// 0x7100cdc7f0
+extern template void Unk_cdc7f0_Vector::__push_back_slow_path<const Unk_cdc7f0_Item&>(
+    const Unk_cdc7f0_Item&);
 Unk_cc91c0_Local78 Unk_b4c080_call(const Unk_b4c080*);
-template <class T0>
-Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void Unk_b6c3d0(void*, void*);
 void Unk_b617d0(void*, void*);
-namespace nn {
-namespace os {
-Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
-}
-}  // namespace nn
 extern Unk_27e06c8_Data_0* Unk_27e06c8;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-struct Unk_2771620_Scope {
-    struct Stack {
-        void* items[16];
-        u64 count;
-    };
-    explicit Unk_2771620_Scope(void* allocator)
-        : m_stack(reinterpret_cast<Stack*>(nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620}))) {
-        if (m_stack->count >= 16)
-            abort();
-        m_stack->items[m_stack->count] = allocator;
-        m_stack->count++;
-    }
-    ~Unk_2771620_Scope() { m_stack->count--; }
-    Stack* m_stack;
-};
 
 inline Unk_cc91c0_Local78::~Unk_cc91c0_Local78() {
     if (field_0 != nullptr) {
@@ -308,28 +233,8 @@ void Unk_cc91c0(void* a0) {
             v0 = false;
         }
         if (!v0) {
-            Unk_cc91c0_Local70_0* p4 = l0.field_8;
-            if (p4 != l0.field_10) {
-                {
-                    Unk_2771620_Scope s0(l0.field_18);
-                    *reinterpret_cast<Unk_Block<0x30>*>(p4) =
-                        *reinterpret_cast<Unk_Block<0x30>*>(p3);
-                    p4->field_30 = p3->field_30;
-                    p4->field_34 = p3->field_34;
-                    p4->field_38 = p3->field_38;
-                    p4->field_3c = p3->field_3c;
-                    p4->field_3d = p3->field_3d;
-                    p4->field_40 = p3->field_40;
-                    p4->field_44 = p3->field_44;
-                    p4->field_48 = p3->field_48;
-                    u64 v1 = p3->field_50;
-                    p4->field_58 = p3->field_58;
-                    p4->field_50 = v1;
-                }
-                ++l0.field_8;
-            } else {
-                Unk_cdc7f0(&l0, p3);
-            }
+            reinterpret_cast<Unk_cdc7f0_Vector&>(l0).push_back(
+                reinterpret_cast<const Unk_cdc7f0_Item&>(*p3));
         }
         p3 = p3 + 1;
     } while (p1 != p3);
