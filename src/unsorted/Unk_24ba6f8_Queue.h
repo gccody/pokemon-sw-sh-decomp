@@ -21,7 +21,7 @@ public:
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void vf10();
+    virtual Unk_239a418* vf10(u32 index);  // a Pokemon
     virtual Unk_239a418* vf11(u32 index);  // a member
     virtual bool vf12();
     virtual void vf13(Unk_23a7be8* other);
