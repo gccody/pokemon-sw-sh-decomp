@@ -2270,7 +2270,7 @@ inline void Unk_SetText(Unk_239a418* target, u64 key, Unk_239a418* message) {
 }  // namespace
 
 // 0x7100a9cb40
-// Fills in the guide of the buttons while blocks of slots are moved.
+// Fills in the guide of the buttons for a cell when field_5cc is 2.
 void Unk_a9cb40(void* a0, void* a1) {
     Unk_View* self = static_cast<Unk_View*>(a0);
     const Unk_14e6d50_Pair* cell = static_cast<const Unk_14e6d50_Pair*>(a1);
@@ -2315,7 +2315,7 @@ void Unk_a9cb40(void* a0, void* a1) {
 }
 
 // 0x7100a9d070
-// Fills in the guide of the buttons in the other modes.
+// Fills in the guide of the buttons for a cell when field_5cc is over 2.
 void Unk_a9d070(void* a0, void* a1) {
     Unk_View* self = static_cast<Unk_View*>(a0);
     const Unk_14e6d50_Pair* cell = static_cast<const Unk_14e6d50_Pair*>(a1);
@@ -2355,7 +2355,7 @@ void Unk_a9d070(void* a0, void* a1) {
 }
 
 // 0x7100a9c4c0
-// Fills in the guide of the buttons while several slots are chosen.
+// Fills in the guide of the buttons for a cell when field_5cc is 1.
 // NON_MATCHING: which button takes the last line is decided by the same comparisons, but the
 // original folds the one that never does and the pokemon flag into one test and keeps the flag's
 // `and`.
