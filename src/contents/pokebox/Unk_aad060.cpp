@@ -568,3 +568,46 @@ void Unk_aad520(void* a0,
                 self->field_60->vf8(fromIndex, count);
     }
 }
+
+// Whether another one of the team can fight.
+static inline bool Unk_aaf040_HasOther(Unk_aac6c0_Self* self, u32 index) {
+    const u32 count = Unk_aac6c0_Count(self);
+    for (u32 i = 0; i < count; ++i) {
+        if (index == i)
+            continue;
+        void* object = Unk_aac6c0_InTeam(self, i);
+        if (Unk_765520(object) != 0 && !Unk_767950(object, 2))
+            return true;
+    }
+    return false;
+}
+
+// Why one of them can't be taken away, 0 when it can.
+// 0x7100aaf040
+u32 Unk_aaf040(void* a0, u32 kind, u32 box, u32 index, bool a4) {
+    Unk_aac6c0_Self* self = static_cast<Unk_aac6c0_Self*>(a0);
+    if (kind == 1 && (box != 0 || !Unk_aaf040_HasOther(self, index)))
+        return 4;
+    void* object;
+    if (kind != 0) {
+        object = Unk_aac6c0(self, kind, box, index);
+    } else {
+        if (Unk_1353bb0(Unk_aac6c0_Teams(self), box, index))
+            return 2;
+        if (Unk_aad060(reinterpret_cast<u64>(self), kind, box, index))
+            return 3;
+        object = Unk_aac6c0_InBox(self, box, index);
+    }
+    if (a4) {
+        if (Unk_767950(object, 1))
+            return 6;
+    } else {
+        if (Unk_767950(object, 2))
+            return 1;
+    }
+    const u32 species = Unk_762930_call(static_cast<const Unk_762930*>(object));
+    if ((species == 0x286 || species == 0x320) &&
+        Unk_762940_call(static_cast<const Unk_762930*>(object)) != 0)
+        return 5;
+    return 0;
+}

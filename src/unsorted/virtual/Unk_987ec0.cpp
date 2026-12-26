@@ -369,17 +369,6 @@ PKMN_OFFSET_ASSERT(Unk_23c3730, field_80, 0x80);
 // 0x710099e830: its key function
 Unk_23c3730::~Unk_23c3730() {}
 
-class Unk_23c37e8 : public Unk_23c44f8 {
-public:
-    ~Unk_23c37e8() override;
-    void vf7(s32) override;
-    Unk_239a418_Ref<Unk_239a418> field_80;
-};
-PKMN_OFFSET_ASSERT(Unk_23c37e8, field_80, 0x80);
-
-// 0x710099edd0: its key function
-Unk_23c37e8::~Unk_23c37e8() {}
-
 class Unk_23c38a0 : public Unk_23c44f8 {
 public:
     ~Unk_23c38a0() override;

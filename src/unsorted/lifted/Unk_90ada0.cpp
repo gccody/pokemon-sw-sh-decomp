@@ -319,8 +319,8 @@ struct Unk_90ada0_S1 {
 struct Unk_90ada0_S0 {
     u64 _0[0x6e];
     Unk_90ada0_S1* field_370;
-    u8 field_378;
-    u8 field_379;
+    bool field_378;
+    bool field_379;
     bool field_37a;
     u8 _37b[0xd];
     u8 field_388;
@@ -385,7 +385,7 @@ namespace detail {
 }  // namespace nn
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_916d90(u64, u32, u32);
-void Unk_916fc0(void*, u32, u8);
+void Unk_916fc0(void*, u32, bool);
 void Unk_8fac20_call(const Unk_8fac20*, u32, u32);
 void Unk_8fac50(void*, u32, bool);
 void Unk_9063c0(void*, void*, u32, u8);
@@ -416,7 +416,7 @@ void Unk_90ada0(void* a0) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
     Unk_90ada0_S1* p3 = p2->field_370;
-    if (p2->field_378 != 0 || p2->field_379 != 0 || p2->field_37a != 0) {
+    if (p2->field_378 || p2->field_379 || p2->field_37a) {
         u32 v0 = p3->vf276();
         u32 v1 = p3->vf278(0);
         u32 r2 = p3->vf173();
@@ -428,32 +428,29 @@ void Unk_90ada0(void* a0) {
         p2->field_be0 = r3;
         p2->field_be4 = r5;
         Unk_e806b0(static_cast<Unk_23f4660*>(self->field_748), true, true);
-        if (p2->field_378 != 0) {
+        if (p2->field_378) {
             Unk_916d90(reinterpret_cast<u64>(self->field_748), 3, r2);
         }
-        if (p2->field_379 != 0) {
+        if (p2->field_379) {
             Unk_916d90(reinterpret_cast<u64>(self->field_748), 0, r4);
         }
-        if (p2->field_37a != 0) {
+        if (p2->field_37a) {
             Unk_916d90(reinterpret_cast<u64>(self->field_748), 1, r3);
-            if (p2->field_37a != 0) {
+            if (p2->field_37a) {
                 Unk_916d90(reinterpret_cast<u64>(self->field_748), 2, r5);
             }
         }
-        u8 v2 = p2->field_378;
-        Unk_916fc0(self->field_748, 3, v2);
-        u8 v3 = p2->field_379;
-        Unk_916fc0(self->field_748, 0, v3);
-        u8 v4 = p2->field_37a;
-        Unk_916fc0(self->field_748, 1, v4);
+        Unk_916fc0(self->field_748, 3, p2->field_378);
+        Unk_916fc0(self->field_748, 0, p2->field_379);
+        Unk_916fc0(self->field_748, 1, p2->field_37a);
         Unk_916fc0(self->field_748, 2, p2->field_37a);
-        u8 v5 = p2->field_37a;
+        bool v5 = p2->field_37a;
         bool v6;
         if (v5 != 0) {
             Unk_8fac20_call(static_cast<const Unk_8fac20*>(self->field_750), 0, r3);
-            if (p2->field_37a != 0) {
+            if (p2->field_37a) {
                 Unk_8fac20_call(static_cast<const Unk_8fac20*>(self->field_750), 1, r5);
-                v6 = p2->field_37a != 0;
+                v6 = p2->field_37a;
             } else {
                 v6 = false;
             }

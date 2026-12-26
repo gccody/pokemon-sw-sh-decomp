@@ -80,7 +80,7 @@ struct Unk_a6a3c0_Arg1 {
     virtual void vf23();
 };
 struct Unk_23c37e8 {
-    Unk_23c37e8(void*, f32, f32, f32, f32, f32, f32, u32, u32, f32, f32, f32, f32, f32);
+    Unk_23c37e8(void*, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, u32, u32);
     u64 _0[0x1];
     Unk_a6a3c0_Arg1* field_8;
     Unk_23c37e8* field_10;
@@ -174,8 +174,8 @@ Unk_23c37e8* Unk_New::Unk_a6a3c0(void* a0,
             f32 v8 = *reinterpret_cast<f32*>(a10);
             f32 v9 = *reinterpret_cast<f32*>(a11);
             f32 v10 = *reinterpret_cast<f32*>(a12);
-            new (r0) Unk_23c37e8(&l0, v0, v1, v2, v3, v5, v4, *reinterpret_cast<u32*>(a13),
-                                 *reinterpret_cast<u32*>(a14), v6, v7, v8, v9, v10);
+            new (r0) Unk_23c37e8(&l0, v0, v1, v2, v3, v5, v4, v6, v7, v8, v9, v10,
+                                 *reinterpret_cast<u32*>(a13), *reinterpret_cast<u32*>(a14));
         }
         r0->field_8 = p1_;
         r0->field_10 = r0;
