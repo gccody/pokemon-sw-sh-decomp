@@ -158,7 +158,8 @@ void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_12add20(Unk_242be70*, const void*);
 
 // 0x71012b2d50
@@ -314,16 +315,16 @@ void Unk_12b6ef0(void* a0) {
 // 0x71012b7460
 void Unk_12b7460(void* a0, void* a1) {
     Unk_12b7460_Self* self = static_cast<Unk_12b7460_Self*>(a0);
-    Unk_14bacd0(self->field_708);
-    Unk_14bacd0(self->field_6e8);
-    Unk_14bacd0(self->field_6e8->field_3d0);
-    Unk_14bacd0(self->field_6e8->field_7a0);
-    Unk_14bacd0(self->field_6e8->field_b70);
-    Unk_14bacd0(self->field_6e8->field_f40);
-    Unk_14bacd0(self->field_6e8->field_1310);
-    Unk_14bacd0(self->field_6e8->field_16e0);
-    Unk_14bacd0(self->field_6e8->field_1ab0);
-    Unk_14bacd0(self->field_6e8->field_1e80);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_708));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_3d0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_7a0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_b70));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_f40));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_1310));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_16e0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_1ab0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_6e8->field_1e80));
     Unk_12add20(reinterpret_cast<Unk_242be70*>(self), static_cast<const void*>(a1));
 }
 

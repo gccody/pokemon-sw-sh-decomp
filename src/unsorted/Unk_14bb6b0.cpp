@@ -12,6 +12,7 @@
 #include "unsorted/Unk_12adc20.h"
 #include "unsorted/Unk_14bb6b0.h"
 #include "unsorted/Unk_5dd790.h"
+#include "unsorted/Unk_5dd790_Holder.h"
 #include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_d0c0.h"
 
@@ -49,10 +50,7 @@ class Unk_239b5e8;
 struct Unk_14ba9a0_Slot {
     Unk_14ba9a0_Heap* field_0;
     u64 field_8;
-    void* field_10;
-    Unk_239a418_Ref<Unk_239a418> field_18;
-    Unk_14ba9a0_Callable field_20;
-    Unk_14ba9a0_Callable field_a0;
+    Unk_5dd790_Holder field_10;
     u32 field_120;
     void* field_128;
     Unk_14ba9a0_Heap* field_130;
@@ -65,16 +63,19 @@ struct Unk_14ba9a0_Slot {
 PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_14ba9a0_Slot, field_150, 0x150);
 PKMN_SIZE_ASSERT(Unk_14ba9a0_Slot, 0x160);
+struct Unk_14bb010_Object;
 void Unk_682dd0(void* data);
 void Unk_14bb280(void* slot);
+void Unk_14bb010(Unk_14bb010_Object* slot, const Unk_23f4660_Name* path, u32 frame);
 
 // Loads the file at the path into the slot.
 inline void Unk_Load(Unk_14ba9a0_Slot* self, void* path, u64 heap) {
-    self->field_18 = Unk_239a528_Load<Unk_239b5e8>(Unk_24ba738, 0, path, 0, heap, 0);
-    Unk_239a418_Ref<Unk_5dd790_File> file(static_cast<Unk_5dd790_File*>(self->field_18.m_ptr));
+    self->field_10.field_8 = Unk_239a528_Load<Unk_239b5e8>(Unk_24ba738, 0, path, 0, heap, 0);
+    Unk_239a418_Ref<Unk_5dd790_File> file(
+        static_cast<Unk_5dd790_File*>(self->field_10.field_8.m_ptr));
     if (file.m_ptr) {
-        if (self->field_20.field_0 || self->field_a0.field_0)
-            Unk_5e2930(file.m_ptr, &self->field_10, true);
+        if (self->field_10.field_10.field_0.field_0 || self->field_10.field_90.field_0.field_0)
+            Unk_5e2930(file.m_ptr, &self->field_10.field_0, true);
         Unk_5e26a0(file.m_ptr);
     }
 }
@@ -108,12 +109,31 @@ struct Unk_14ba820_Pane {
     u8 : 3;
     u8 field_58_4 : 1;
 };
+// The path's hash, or what stands for it if there's no name.
+struct Unk_14bacd0_Hash {
+    u64 field_0;
+};
+inline const Unk_14bacd0_Hash& Unk_HashOf(const Unk_23f4660_Name& path) {
+    return path.field_18 ? reinterpret_cast<const Unk_14bacd0_Hash&>(path.field_8)
+                         : reinterpret_cast<const Unk_14bacd0_Hash&>(path.field_0);
+}
+
+// The same with the name's hash taken first: the two uses differ in this.
+inline const Unk_14bacd0_Hash& Unk_HashOf2(const Unk_23f4660_Name& path) {
+    const Unk_14bacd0_Hash& hash = reinterpret_cast<const Unk_14bacd0_Hash&>(path.field_8);
+    return path.field_18 ? hash : reinterpret_cast<const Unk_14bacd0_Hash&>(path.field_0);
+}
+
 struct Unk_14ba820_Icon {
     bool Unk_Shows(const Unk_14bb6b0_Path& path, u32 frame) const {
         if (field_8 == 2)
             return false;
         const Unk_14ba9a0_Slot& slot = field_30[field_2f0];
         return path.Unk_Key() == slot.field_8 && slot.field_120 == frame;
+    }
+    // Whether there's a picture that's only been noted.
+    bool Unk_HasNext() const {
+        return field_2f8.field_28 != 0 || Unk_HashOf(field_2f8).field_0 != 0;
     }
     bool Unk_Take() {
         if (!field_3c0)
@@ -131,12 +151,14 @@ struct Unk_14ba820_Icon {
     u8 field_2f0;
     u8 field_2f1;
     u8 _2f2[6];
-    Unk_14bb6b0_Path field_2f8;
+    Unk_23f4660_Name field_2f8;
     u32 field_328;
+    u8 field_32c;
     void* field_330;
     u32 field_338;
     Unk_add740_Callable field_340;
     bool field_3c0;
+    bool field_3c1;
     u32 field_3c4;
     bool field_3c8;
     f32 field_3cc;
@@ -221,10 +243,10 @@ void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
             self->field_130->vf3(data, self->field_138, self->field_140);
         }
     }
-    if (self->field_18.m_ptr) {
-        Unk_5e2bc0(self->field_18.m_ptr, &self->field_10);
-        Unk_239a418* old = self->field_18.m_ptr;
-        self->field_18.m_ptr = nullptr;
+    if (self->field_10.field_8.m_ptr) {
+        Unk_5e2bc0(self->field_10.field_8.m_ptr, &self->field_10);
+        Unk_239a418* old = self->field_10.field_8.m_ptr;
+        self->field_10.field_8.m_ptr = nullptr;
         if (old)
             static_cast<Unk_239a458*>(old)->vf5();
         self->field_8 = 0;
@@ -233,6 +255,85 @@ void Unk_14ba9a0(void* a0, void* a1, u32 frame) {
     self->field_8 = path->Unk_Key();
     self->field_120 = frame;
     Unk_14bb280(self);
+}
+
+void Unk_14bab40(void* a0);
+
+inline const Unk_5dd790_File* Unk_FileOf(const Unk_14ba9a0_Slot& slot) {
+    return reinterpret_cast<const Unk_239a418_Ref<Unk_5dd790_File>&>(slot.field_10.field_8).m_ptr;
+}
+// Lets go of the holder's file, which forgets the holder.
+inline void Unk_Leave(Unk_5dd790_Holder& holder) {
+    Unk_5e2bc0(holder.field_8.m_ptr, &holder);
+    Unk_239a418* old = holder.field_8.m_ptr;
+    holder.field_8.m_ptr = nullptr;
+    if (old)
+        static_cast<Unk_239a458*>(old)->vf5();
+}
+// Lets go of the slot's picture and its file.
+inline void Unk_Unload(Unk_14ba9a0_Slot& slot) {
+    if (slot.field_150 != -1) {
+        slot.field_150 = -1;
+        void* data = slot.field_128;
+        slot.field_128 = nullptr;
+        if (data != nullptr) {
+            Unk_682dd0(data);
+            slot.field_130->vf3(data, slot.field_138, slot.field_140);
+        }
+    }
+    if (Unk_FileOf(slot)) {
+        Unk_Leave(slot.field_10);
+        slot.field_8 = 0;
+    }
+}
+
+// 0x71014bacd0: the icon's step, while a picture that was only noted is loaded and shown.
+void Unk_14bacd0(Unk_14ba820_Icon* self) {
+    switch (self->field_8) {
+        case 0: {
+            if (!self->Unk_HasNext())
+                return;
+            Unk_14bb010(reinterpret_cast<Unk_14bb010_Object*>(&self->field_30[self->field_2f1]),
+                        &self->field_2f8, self->field_328);
+            self->field_2f8.Reset();
+            self->field_328 = 0;
+            self->field_8 = 1;
+            return;
+        }
+        case 1:
+            if (self->field_2f8.field_28 != 0 || Unk_HashOf2(self->field_2f8).field_0 != 0) {
+                if (self->field_3c1) {
+                    self->field_8 = 2;
+                    return;
+                }
+                Unk_Unload(self->field_30[self->field_2f1]);
+            } else {
+                Unk_14ba9a0_Slot& slot = self->field_30[self->field_2f0];
+                const Unk_5dd790_File* file = Unk_FileOf(slot);
+                if (!file || !file->field_170)
+                    return;
+                if (slot.field_150 == -1)
+                    Unk_14bb280(&slot);
+                Unk_14bab40(self);
+            }
+            self->field_8 = 3;
+            return;
+        case 2: {
+            Unk_14ba9a0_Slot& slot = self->field_30[self->field_2f1];
+            const Unk_5dd790_File* file = Unk_FileOf(slot);
+            if (file && !file->field_170)
+                return;
+            Unk_Unload(slot);
+        }
+        case 3:
+            self->field_8 = 4;
+            self->field_32c = 1;
+            return;
+        case 4:
+            if (--self->field_32c == 0)
+                self->field_8 = 0;
+            return;
+    }
 }
 
 void Unk_14bb6b0(void* path, void* frame, u16 item);

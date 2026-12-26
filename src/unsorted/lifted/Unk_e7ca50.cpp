@@ -141,7 +141,11 @@ struct Unk_e7ca50_Self_2b8 {
 };
 PKMN_OFFSET_ASSERT(Unk_e7ca50_Self_2b8, field_48, 0x48);
 void Unk_e7cf00(void*);
-void Unk_e7d190(void*, void*);
+class Unk_23f44d8;
+struct Unk_23f4660_Deleter {
+    template <class T>
+    void operator()(T* p) const;
+};
 
 // 0x7100e7ca50
 Unk_23f41d0::~Unk_23f41d0() {
@@ -182,6 +186,7 @@ Unk_23f41d0::~Unk_23f41d0() {
     void* p4 = field_98;
     field_98 = nullptr;
     if (p4 != nullptr) {
-        Unk_e7d190(field_a0, p4);
+        (*reinterpret_cast<const Unk_23f4660_Deleter*>(field_a0))(
+            reinterpret_cast<Unk_23f44d8*>(p4));
     }
 }

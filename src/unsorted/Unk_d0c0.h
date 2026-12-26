@@ -76,6 +76,8 @@ public:
         return hash;
     }
 
+    constexpr Unk_5cfaf0_Name()
+        : field_0(0xcbf29ce484222645), field_8(""), field_10(0), field_18(nullptr) {}
     template <size_t N>
     constexpr Unk_5cfaf0_Name(const char (&str)[N])
         : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}

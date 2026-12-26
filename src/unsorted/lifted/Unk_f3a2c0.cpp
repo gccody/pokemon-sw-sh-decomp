@@ -29,7 +29,8 @@ struct Unk_f3a2c0_Self_90 {
 };
 PKMN_OFFSET_ASSERT(Unk_f3a2c0_Self_90, field_5e0, 0x5e0);
 PKMN_OFFSET_ASSERT(Unk_f3a2c0_Self_90, field_630, 0x630);
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_f3a4b0(void*);
 void Unk_f3a5a0(void*);
 void Unk_f3a9a0(void*);
@@ -49,7 +50,7 @@ void Unk_f269e0(void*, u32);
 // 0x7100f3a2c0
 bool Unk_f3a2c0(void* a0) {
     Unk_f3a2c0_Self* self = static_cast<Unk_f3a2c0_Self*>(a0);
-    Unk_14bacd0(self->field_90->field_630);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_90->field_630));
     u32 v0 = self->field_7c;
     switch (v0) {
         case 0:

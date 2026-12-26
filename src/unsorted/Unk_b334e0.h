@@ -37,6 +37,22 @@ struct Unk_b334e0_Pair {
 inline Unk_b334e0_Names Unk_b334e0_None() {
     return {Unk_1f23098, Unk_1f23098, Unk_1f23098, Unk_1f23098};
 }
+struct Unk_b334e0_Options {
+    Unk_b334e0_Options() {}
+    // The word is set after the flags.
+    explicit Unk_b334e0_Options(u64 value) { field_18 = value; }
+
+    u32 field_0 = 0;
+    u64 field_8 = 0;
+    u64 field_10 = 0;
+    u64 field_18 = 0;
+    bool field_20 = true;
+    bool field_21 = false;
+    bool field_22 = false;
+    bool field_23 = false;
+};
+PKMN_SIZE_ASSERT(Unk_b334e0_Options, 0x28);
+
 struct Unk_b334e0_Arg {
     Unk_b334e0_Arg(Unk_239a418_Allocator* allocator,
                    const Unk_b334e0_Names& names,
@@ -70,13 +86,21 @@ struct Unk_b334e0_Arg {
           field_38(value_38),
           field_40(ref),
           field_48(pair),
-          field_60(reinterpret_cast<u64>(place)),
-          field_78(false),
-          field_7a(true),
-          field_7b(true),
-          field_158(false),
-          field_159(false) {
+          field_58(0) {
+        field_58.field_8 = reinterpret_cast<u64>(place);
+        field_58.field_10 = 0;
         field_140 = 0;
+        field_148 = 0;
+        field_150 = 0;
+        field_15a = true;
+        field_15b = true;
+        field_15c = true;
+        field_15d = true;
+        field_58.field_20 = false;
+        field_58.field_22 = true;
+        field_58.field_23 = true;
+        field_158 = false;
+        field_159 = false;
     }
 
     u32 field_0;
@@ -87,14 +111,7 @@ struct Unk_b334e0_Arg {
     u32 field_38;
     Unk_239a418_Ref<Unk_239a418> field_40;
     Unk_b334e0_Pair field_48;
-    u32 field_58 = 0;
-    u64 field_60 = 0;
-    u64 field_68 = 0;
-    u64 field_70 = 0;
-    bool field_78 = true;
-    bool field_79 = false;
-    bool field_7a = false;
-    bool field_7b = false;
+    Unk_b334e0_Options field_58;
     Unk_b334e0_Name field_80[24];
     u64 field_140;
     u64 field_148 = 0;
@@ -113,7 +130,6 @@ PKMN_SIZE_ASSERT(Unk_b334e0_Arg, 0x168);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_b334e0_Arg, field_158, 0x158);

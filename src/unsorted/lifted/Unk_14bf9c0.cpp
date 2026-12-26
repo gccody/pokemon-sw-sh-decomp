@@ -1382,7 +1382,11 @@ PKMN_OFFSET_ASSERT(Unk_14dbff0_Self, field_10, 0x10);
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_14c93e0_call(const Unk_14c93e0*);
 bool Unk_e7e5e0(void*);
-void Unk_e7d190(void*, void*);
+class Unk_23f44d8;
+struct Unk_23f4660_Deleter {
+    template <class T>
+    void operator()(T* p) const;
+};
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_14c46d0(void*);
 void Unk_14c5580(void*, void*);
@@ -1397,7 +1401,8 @@ Unk_14c7020_Return_0_8* Unk_14c7b20(void*, void*, void*);
 void Unk_658110(void*, void*);
 void Unk_6580f0_set(Unk_6580f0*, bool);
 extern u32 Unk_2771620;
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 void Unk_14bab00(void*);
 void Unk_14bb180(void*);
 void Unk_14ba4c0(void*);
@@ -1622,7 +1627,8 @@ bool Unk_14c1b80(void* a0) {
     if (p1 == nullptr) {
         return true;
     }
-    Unk_e7d190(self->field_1c0, p1);
+    (*reinterpret_cast<const Unk_23f4660_Deleter*>(self->field_1c0))(
+        reinterpret_cast<Unk_23f44d8*>(p1));
     return true;
 }
 
@@ -1855,9 +1861,9 @@ void Unk_14c7aa0(void* a0) {
 void Unk_14c9710(void* a0) {
     Unk_14c9710_Self* self = static_cast<Unk_14c9710_Self*>(a0);
     Unk_14c9710_Self_58* p0 = self->field_58;
-    Unk_14bacd0(p0->field_90);
-    Unk_14bacd0(p0->field_460);
-    Unk_14bacd0(p0->field_830);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p0->field_90));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p0->field_460));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(p0->field_830));
 }
 
 // 0x71014c9a60
@@ -1899,16 +1905,16 @@ void Unk_14cacb0(void* a0) {
 // 0x71014cae70
 void Unk_14cae70(void* a0) {
     Unk_14cae70_Self* self = static_cast<Unk_14cae70_Self*>(a0);
-    Unk_14bacd0(self->field_e8);
-    Unk_14bacd0(self->field_e8->field_3e0);
-    Unk_14bacd0(self->field_e8->field_7c0);
-    Unk_14bacd0(self->field_e8->field_ba0);
-    Unk_14bacd0(self->field_e8->field_f80);
-    Unk_14bacd0(self->field_e8->field_1360);
-    Unk_14bacd0(self->field_110);
-    Unk_14bacd0(self->field_b80);
-    Unk_14bacd0(self->field_f90);
-    Unk_14bacd0(self->field_1360);
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8->field_3e0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8->field_7c0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8->field_ba0));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8->field_f80));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_e8->field_1360));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_110));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_b80));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_f90));
+    Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_1360));
     Unk_14ccc80(self);
 }
 

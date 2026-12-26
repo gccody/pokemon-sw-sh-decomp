@@ -57,6 +57,10 @@ public:
         field_d0 = 0;
     }
 
+    // Something the text asks for, by number: a callable's to answer when there's one, or a
+    // sound's.
+    bool Unk_14a8c00(u16 number);
+
     void* field_68;
     void* field_70;
     u32 field_78;
@@ -79,7 +83,7 @@ public:
     Unk_5cfaf0_Name field_200 = "";
     Unk_23d4470_Callable field_220;
     Unk_23f2df0_1e0 field_2a0;
-    u32 field_380 = 0;
+    u32 field_380 = 0;  // the sound's
 };
 PKMN_OFFSET_ASSERT(Unk_2441f08, field_a8, 0xa8);
 PKMN_OFFSET_ASSERT(Unk_2441f08, field_220, 0x220);
@@ -126,4 +130,48 @@ void Unk_2441f08::vf16() {
             }
             break;
     }
+}
+
+static const Unk_5cfad0_Literal Unk_2442060("Play_UI_common_register");
+static const Unk_5cfad0_Literal Unk_2442078("Play_UI_common_item_get");
+// Plays a sound by its name; whether one still plays.
+u32 Unk_1502120(const Unk_5cfaf0_Name& name);
+bool Unk_1502160_call(u32 sound);
+
+inline bool Unk_14a8c00_Ask(Unk_23d4470_Callable& callable, u16 number) {
+    return reinterpret_cast<bool (*)(void*, const u16&)>(callable.field_0)(callable.field_20,
+                                                                           number);
+}
+
+// Plays a sound, and keeps its name.
+inline void Unk_14a8c00_Play(Unk_2441f08* self, Unk_5cfaf0_Name name) {
+    self->field_200 = name;
+    self->field_380 = Unk_1502120(name);
+}
+
+// 0x71014a8c00 (Shield 0x71014a8c90)
+bool Unk_2441f08::Unk_14a8c00(u16 number) {
+    if (field_220.field_0 != 0)
+        return Unk_14a8c00_Ask(field_220, number);
+    switch (number) {
+        case 0:
+        case 1:
+            return Unk_1502160_call(field_380);
+        case 3:
+            Unk_14a8c00_Play(this, "Play_UI_common_waza_forget");
+            break;
+        case 4:
+            Unk_14a8c00_Play(this, "Play_me_or_st_waza_get");
+            break;
+        case 5:
+            Unk_14a8c00_Play(this, "Play_me_or_lvup");
+            break;
+        case 6:
+            Unk_14a8c00_Play(this, Unk_2442060.Unk_5cfad0());
+            break;
+        case 7:
+            Unk_14a8c00_Play(this, Unk_2442078.Unk_5cfad0());
+            break;
+    }
+    return false;
 }

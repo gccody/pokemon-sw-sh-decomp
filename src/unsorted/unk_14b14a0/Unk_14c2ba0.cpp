@@ -32,8 +32,8 @@ struct Unk_14c8ee0_Entry {
     u32 field_c = 0;
 };
 struct Unk_14c8f40_Entry {
-    u8 field_0;
-    u8 field_1[7];
+    u8 field_0 = 0;
+    u32 field_4 = 0;
 };
 struct Unk_14c8ee0_Self;
 struct Unk_14c8f40_Self;
@@ -394,6 +394,8 @@ PKMN_OFFSET_ASSERT(Unk_14c2ba0_Self, field_666, 0x666);
 PKMN_OFFSET_ASSERT(Unk_14c2ba0_Self, field_66c, 0x66c);
 PKMN_OFFSET_ASSERT(Unk_14c2ba0_Self, field_672, 0x672);
 
+class Unk_236d3f8;
+struct Unk_14c51b0;
 struct Unk_14c54f0;
 struct Unk_14c57f0;
 struct Unk_14c59f0;
@@ -411,6 +413,13 @@ void Unk_14d3f20_set(const Unk_14d3f20* self, bool value);
 void Unk_c54b90(u64 self, u32 set, u64 a2, void* name);
 bool Unk_c545c0(u64 self, u32 set);
 void Unk_14c3c10(Unk_14c2ba0_Self* self);
+void Unk_14c9710(void* self);
+bool Unk_e807e0(u64 view);
+void Unk_e7f2e0(void* image, const Unk_236d3f8* messages);
+void Unk_e7f400(void* image);
+void Unk_14c51b0_call(const Unk_14c51b0* self);
+void Unk_14c41b0(void* self);
+void Unk_14c4340(struct Unk_14bf050_Self* self);
 void Unk_14c3d80(Unk_14c2ba0_Self* self, void* input);
 void Unk_14c3f90(Unk_14c2ba0_Self* self, void* input);
 u32 Unk_14bdcd0(u8, u32);
@@ -461,6 +470,56 @@ inline void Unk_Begin(Unk_14c2ba0_Self* self) {
 }
 
 }  // namespace
+
+// Hands on the entry of that number in the settings, or the last there is.
+inline void Unk_Put8ee0(Unk_14c2ba0_Self* self, u32 id) {
+    Unk_14c8ee0_Entry entry;
+    u8 count = self->field_50->field_e0;
+    for (u32 i = 0; i < count; ++i) {
+        entry = Unk_14c8ee0(reinterpret_cast<const Unk_14c8ee0_Self*>(self->field_50), i);
+        if (entry.field_0 == id)
+            break;
+    }
+    Unk_14c56c0(self->field_110, entry.field_4, entry.field_8, entry.field_c);
+}
+inline void Unk_Put8f40(Unk_14c2ba0_Self* self, u32 id) {
+    Unk_14c8f40_Entry entry;
+    u8 count = self->field_50->field_e1;
+    for (u32 i = 0; i < count; ++i) {
+        entry = Unk_14c8f40(reinterpret_cast<const Unk_14c8f40_Self*>(self->field_50), i);
+        if (entry.field_0 == id)
+            break;
+    }
+    Unk_14c57a0(self->field_110, entry.field_4);
+}
+
+// 0x71014bf300
+void Unk_14bf300(void* a0) {
+    Unk_14c2ba0_Self* self = static_cast<Unk_14c2ba0_Self*>(a0);
+    if (self->field_158.m_ptr != nullptr)
+        Unk_14c9710(self->field_158.m_ptr);
+    if (self->field_160[10] != nullptr && (Unk_e807e0(reinterpret_cast<u64>(self->field_1e0)) ||
+                                           Unk_e807e0(reinterpret_cast<u64>(self->field_1d8)))) {
+        Unk_e7f2e0(self->field_160[10], nullptr);
+        Unk_e7f400(self->field_160[10]);
+    }
+    if (self->field_110 != nullptr)
+        Unk_14c51b0_call(static_cast<const Unk_14c51b0*>(self->field_110));
+    Unk_14c41b0(self);
+    if (self->field_5c0.hasValue) {
+        u32 id = self->field_5c0.value;
+        Unk_Put8ee0(self, id);
+        self->field_141 = id;
+        self->field_5c0 = {};
+    }
+    if (self->field_5d0.hasValue) {
+        u32 id = self->field_5d0.value;
+        Unk_Put8f40(self, id);
+        self->field_140 = id;
+        self->field_5d0 = {};
+    }
+    Unk_14c4340(reinterpret_cast<Unk_14bf050_Self*>(self));
+}
 
 // NON_MATCHING: the copy of the description's padding is on the other side of the frame, and one
 // constant is made in another order.
@@ -594,38 +653,20 @@ u32 Unk_14c2650(void* a0, void* a1) {
     return 0;
 }
 
-// NON_MATCHING: the original turns the loop once more (the count's test comes last).
 // 0x71014c2ba0
 u32 Unk_14c2ba0(void* a0) {
     Unk_14c2ba0_Self* self = static_cast<Unk_14c2ba0_Self*>(a0);
     u8 id = self->field_564;
-    u8 count = self->field_50->field_e0;
-    Unk_14c8ee0_Entry entry;
-    for (u32 i = 0; i < count; ++i) {
-        entry = Unk_14c8ee0(reinterpret_cast<const Unk_14c8ee0_Self*>(self->field_50), i);
-        if (entry.field_0 == id) {
-            break;
-        }
-    }
-    Unk_14c56c0(self->field_110, entry.field_4, entry.field_8, entry.field_c);
+    Unk_Put8ee0(self, id);
     self->field_141 = id;
     return 1;
 }
 
-// NON_MATCHING: as Unk_14c2ba0.
 // 0x71014c2c40
 u32 Unk_14c2c40(void* a0) {
     Unk_14c2ba0_Self* self = static_cast<Unk_14c2ba0_Self*>(a0);
     u8 id = self->field_565;
-    u8 count = self->field_50->field_e1;
-    Unk_14c8f40_Entry entry = {};
-    for (u32 i = 0; i < count; ++i) {
-        entry = Unk_14c8f40(reinterpret_cast<const Unk_14c8f40_Self*>(self->field_50), i);
-        if (entry.field_0 == id) {
-            break;
-        }
-    }
-    Unk_14c57a0(self->field_110, entry.field_1[3]);
+    Unk_Put8f40(self, id);
     self->field_140 = id;
     return 1;
 }

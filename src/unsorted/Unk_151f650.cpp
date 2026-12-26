@@ -171,7 +171,8 @@ void Unk_151c670(Unk_151c7e0_Self*, u32);
 Unk_1449270_Result* Unk_1449270(u64, u32);
 void Unk_1518e00(void*);
 void Unk_15295a0(void*);
-void Unk_151d5d0(void*);
+struct Unk_151d5d0_Self;
+void Unk_151d5d0(Unk_151d5d0_Self*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x710151f650
@@ -307,5 +308,5 @@ void Unk_151f650(void* a0) {
     if (p18 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    Unk_151d5d0(p18);
+    Unk_151d5d0(reinterpret_cast<Unk_151d5d0_Self*>(p18));
 }

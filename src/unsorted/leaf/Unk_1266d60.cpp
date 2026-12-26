@@ -27,12 +27,13 @@ struct Unk_1267a90 {
 };
 PKMN_OFFSET_ASSERT(Unk_1267a90, field_650, 0x650);
 
-void Unk_14bacd0(void*);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 
 // 0x7101267a90
 void Unk_1267a90_call(const Unk_1267a90* self) {
     if (self->field_650 != nullptr) {
-        Unk_14bacd0(self->field_650);
+        Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(self->field_650));
     }
 }
 

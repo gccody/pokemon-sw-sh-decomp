@@ -146,7 +146,8 @@ inline void Unk_f31870_Leave(Unk_f324d0_State* self) {
 
 struct Unk_13a11f0;
 bool Unk_13a11f0_check(const Unk_13a11f0* timer);
-void Unk_14bacd0(void* row);
+struct Unk_14ba820_Icon;
+void Unk_14bacd0(Unk_14ba820_Icon*);
 bool Unk_f2db90(void* stamps);
 bool Unk_f2ded0(void* stamps);
 void Unk_f2de00(void* view, bool, bool);
@@ -398,7 +399,7 @@ bool Unk_f2e260(void* a0) {
     Unk_ff4640(self->field_f0.m_ptr);
     Unk_ff75a0(self->field_f8.m_ptr);
     for (Unk_23fc690::Row& row : self->field_90->field_740)
-        Unk_14bacd0(&row);
+        Unk_14bacd0(reinterpret_cast<Unk_14ba820_Icon*>(&row));
     if (--self->field_cc == 0) {
         self->field_cc = 150;
         Unk_f2a0d0_Stamps* stamps = &Unk_24ba708->field_108;

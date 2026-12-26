@@ -84,6 +84,10 @@ struct Unk_24454f0_Rect {
     f32 field_8;
     f32 field_c;
 
+    // One of that size elsewhere.
+    Unk_24454f0_Rect At(const Unk_24454f0_Vector& place) const {
+        return {place.m_value[0], place.m_value[1], field_8, field_c};
+    }
     bool Meets(const Unk_24454f0_Rect& other) const {
         return __builtin_fabsf(field_0 - other.field_0) < field_8 * 0.5f + other.field_8 * 0.5f &&
                __builtin_fabsf(field_4 - other.field_4) < field_c * 0.5f + other.field_c * 0.5f;
@@ -100,11 +104,21 @@ public:
     virtual void vf4(u32 row);                                   // and leaves it
 };
 
+// A row that slides from one place to another.
+struct Unk_24454f0_Slide {
+    u32 field_0;  // the row
+    Unk_24454f0_Vector field_10;
+    Unk_24454f0_Vector field_20;  // where it was
+};
+
 // The panes that show the rows, scrolled together.
 struct Unk_24454f0_Panes {
     u64 field_0;
     Unk_24454f0_Rect field_8;  // the pane they're in
     Unk_24454f0_Items* field_18;
+    u8 _20[0x80];
+    Unk_24454f0_Slide* field_a0;  // the rows that slide
+    u64 field_a8;
 
     // What's seen when it's scrolled that far.
     Unk_24454f0_Rect Window(f32 x, f32 y) const {
@@ -125,6 +139,7 @@ struct Unk_14f5490_Self;
 class Unk_24454f0_List : public Unk_2444570 {
 public:
     virtual Unk_24454f0_Vector2 vf27(u32 row);  // where the row is
+    virtual u32 vf28();
 
     u8 field_a0[0x10];
     Unk_14efe40_Source* field_b0;
@@ -173,7 +188,8 @@ public:
     u8 _7a1;
     bool field_7a2;
     u32 field_7a4;
-    u8 _7a8[0x10];
+    u64 field_7a8;  // the buttons that go left and right
+    u64 field_7b0;
     u32 field_7b8;  // the row that's put in
     Unk_24454f0_Vector field_7c0;
     Unk_24454f0_Vector field_7d0;
