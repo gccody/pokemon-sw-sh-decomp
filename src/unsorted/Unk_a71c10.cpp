@@ -71,7 +71,8 @@ void Unk_14f1870(void*, void*);
 void Unk_14f1860_set(Unk_14f1860*, bool);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 
 inline void Unk_a71c10_SetData(Unk_a71c10_Object* object, Unk_239a418_Ref<Unk_7a4ba0_List> data) {
     Unk_14f1870(object, &data);
@@ -99,7 +100,7 @@ void Unk_a71c10(void* a0) {
     Unk_14f1860_set(reinterpret_cast<Unk_14f1860*>(object), false);
     Unk_14f1840_set(reinterpret_cast<Unk_14f1840*>(object), 0, false);
     Unk_14f1850_setField79c(reinterpret_cast<Unk_14f1850*>(object), 0);
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
     object->vf10();
 }
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
@@ -133,6 +134,6 @@ void Unk_a728d0(void* a0) {
     Unk_14f1860_set(reinterpret_cast<Unk_14f1860*>(object), true);
     Unk_14f1840_set(reinterpret_cast<Unk_14f1840*>(object), cursor, true);
     Unk_14f1850_setField79c(reinterpret_cast<Unk_14f1850*>(object), first);
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
     object->vf10();
 }

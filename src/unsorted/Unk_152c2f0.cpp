@@ -67,7 +67,8 @@ void Unk_152fd90_set(const Unk_152fd90*, Unk_152fd90*);
 void Unk_152fdb0_set(const Unk_152fdb0*, Unk_152fdb0*);
 void Unk_152cec0(void*, u32, u64, u32);
 void Unk_152cfc0(void*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_152c750(void*, u32, u64, u64);
 extern const u64 Unk_1f368f0[] __attribute__((visibility("hidden")));
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -167,7 +168,7 @@ void Unk_152c2f0(void* a0) {
     object->field_c0.Assign(object->field_c0.field_0.field_8, callback1);
     object->field_1c0.Assign(object->field_1c0.field_0.field_8, callback2);
     object->field_7a2 = true;
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
     u32 kind =
         reinterpret_cast<Unk_2432ae0*>(Unk_239a418_Ref2<Unk_239a418>(Unk_24ba4e0->field_1f8).m_ptr)
             ->Unk_1379ef0();

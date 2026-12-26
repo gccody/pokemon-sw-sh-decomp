@@ -48,7 +48,8 @@ void Unk_a92a60_update();
 void Unk_a92a70_set(const Unk_a92a70*, Unk_a92a70*);
 void Unk_a92a90_set(const Unk_a92a90*, Unk_a92a90*);
 void Unk_a8e1f0(void*, u32, u64, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_a8e6d0(void*, u32, u64, u64);
 
 inline void Unk_a8c620_SetData(Unk_a8c620_Object* object, Unk_239a418_Ref<Unk_239a418> data) {
@@ -76,6 +77,6 @@ void Unk_a8c620(void* a0, bool a1) {
                                   Unk_a92a70_set, Unk_a92a90_set);
     slot0.Assign(old0, callback0);
     object->field_c0.Assign(object->field_c0.field_0.field_8, callback1);
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
     Unk_a8e6d0(self, 0, 0x7c9b0cb1f86179bd, 0x7dc9fc953a6a55f2);
 }

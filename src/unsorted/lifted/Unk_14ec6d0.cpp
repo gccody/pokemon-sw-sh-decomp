@@ -200,7 +200,8 @@ void Unk_1502120(const Unk_5cfaf0_Name&);
 u64* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 struct Unk_239a418;
 void Unk_14e9160(Unk_239a418*, void*, bool);
-void Unk_14f1490(void*);
+struct Unk_24454f0_List;
+void Unk_14f1490(Unk_24454f0_List*);
 bool Unk_14f1690(void*);
 void Unk_1501aa0(u64, void*);
 void Unk_15015a0(Unk_239a418*, bool);
@@ -304,7 +305,7 @@ bool Unk_14f1db0(void* a0, u32 a1, bool a2) {
         return true;
     }
     if (a1 == 0) {
-        Unk_14f1490(self);
+        Unk_14f1490(reinterpret_cast<Unk_24454f0_List*>(self));
         return true;
     }
     if (!Unk_14f1690(self)) {

@@ -61,7 +61,8 @@ PKMN_OFFSET_ASSERT(Unk_f8d330_Self, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_f8d330_Self, field_620, 0x620);
 PKMN_OFFSET_ASSERT(Unk_f8d330_Self, field_638, 0x638);
 
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 
 // 0x7100f70e90
 void Unk_f70e90(void* a0) {
@@ -75,7 +76,7 @@ void Unk_f70e90(void* a0) {
     for (u32 i = 0; i < count; ++i)
         self->field_630->field_a0.Add(Unk_f70e90_Entry{0, false});
     if (static_cast<u32>(self->field_630->field_a0.m_size) != 0)
-        Unk_14edac0(self->field_628);
+        Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_628));
 }
 
 // 0x7100f8d330
@@ -90,5 +91,5 @@ void Unk_f8d330(void* a0) {
     for (u32 i = 0; i < count; ++i)
         self->field_620->field_a0.Add(Unk_f70e90_Entry{0, false});
     if (static_cast<u32>(self->field_620->field_a0.m_size) != 0)
-        Unk_14edac0(self->field_618);
+        Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_618));
 }

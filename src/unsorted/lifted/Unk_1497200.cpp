@@ -672,7 +672,8 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_14f1870(void*, void*);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern const u64 Unk_1f35a08[] __attribute__((visibility("hidden")));
@@ -905,7 +906,7 @@ void Unk_149e510(void* a0, u32 a1, bool a2) {
     Unk_14f1850_setField79c(
         static_cast<Unk_14f1850*>(self->field_5e8),
         reinterpret_cast<Unk_149e510_S1*>(reinterpret_cast<u8*>(self) + 0x870)[v0].field_2c);
-    Unk_14edac0(self->field_5e8);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_5e8));
     Unk_149e510_S1* p1 =
         &reinterpret_cast<Unk_149e510_S1*>(reinterpret_cast<u8*>(self) + 0x870)[v0];
 }

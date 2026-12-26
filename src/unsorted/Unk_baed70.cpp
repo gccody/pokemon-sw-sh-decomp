@@ -83,7 +83,8 @@ void Unk_14f1870(void*, void*);
 void Unk_14e1a00(void*, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_baeb10(u64, u32);
 
 struct Unk_baed70_Item {
@@ -131,7 +132,7 @@ void Unk_baed70(void* a0) {
     Unk_14f1850_setField79c(static_cast<Unk_14f1850*>(r1), v4);
     u32 v5 = self->field_810;
     Unk_14f1840_set(static_cast<Unk_14f1840*>(r1), v5, false);
-    Unk_14edac0(r0);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(r0));
     u32 v6 = self->field_810;
     u32 v7 = self->field_804;
     Unk_baeb10(reinterpret_cast<u64>(self), v7 + v6);

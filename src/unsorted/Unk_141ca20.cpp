@@ -38,7 +38,8 @@ void Unk_14f1870(void*, void*);
 void Unk_14f1860_set(Unk_14f1860*, bool);
 void Unk_14f1840_set(Unk_14f1840*, u32, bool);
 void Unk_14f1850_setField79c(Unk_14f1850*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 
 // The view's list.
 class Unk_141ca20_List : public Unk_2444570 {
@@ -159,7 +160,7 @@ void Unk_141ca20(void* a0) {
         Unk_14f1860_set(reinterpret_cast<Unk_14f1860*>(self->field_620), false);
         Unk_14f1840_set(reinterpret_cast<Unk_14f1840*>(self->field_620), 0, false);
         Unk_14f1850_setField79c(reinterpret_cast<Unk_14f1850*>(self->field_620), 0);
-        Unk_14edac0(self->field_620);
+        Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_620));
         self->field_620->vf10();
         Unk_14e1a30(reinterpret_cast<u64>(self->field_620), true);
     }

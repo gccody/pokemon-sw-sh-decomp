@@ -263,7 +263,8 @@ Unk_12b5560_S0 Unk_7a4ba0(void*, void*, u64, void*);
 void* Unk_e84250(void*, void*);
 void Unk_14f1870(void*, void*);
 void Unk_14e1a00(void*, bool);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 extern u32 Unk_2771620;
 void Unk_14eea30(void*);
 inline Unk_242be70::~Unk_242be70() {
@@ -355,7 +356,7 @@ void Unk_12b5560(void* a0) {
                         Unk_14f1870(r2, &l4);
                     }
                     Unk_14e1a00(r2, 1);
-                    Unk_14edac0(r2);
+                    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(r2));
                     return;
                 }
                 v8 = v9;
@@ -371,7 +372,7 @@ void Unk_12b5560(void* a0) {
         Unk_14f1870(r3, &l5);
     }
     Unk_14e1a00(r3, 1);
-    Unk_14edac0(r3);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(r3));
 }
 
 // 0x71012b5740

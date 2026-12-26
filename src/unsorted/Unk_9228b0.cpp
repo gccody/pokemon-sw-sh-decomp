@@ -26,7 +26,8 @@ struct Unk_9228b0_Self {
 PKMN_OFFSET_ASSERT(Unk_9228b0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_9228b0_Self, field_a8, 0xa8);
 void Unk_923650(void*, void*);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 void Unk_14eead0(void*, u32, u32);
 
 template <u32 N>
@@ -68,6 +69,6 @@ void Unk_9228b0(void* a0, void* a1) {
     if (self->field_a8->field_e8 == 0) {
         return;
     }
-    Unk_14edac0(self->field_a0);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_a0));
     Unk_14eead0(self->field_a0, 0, 0);
 }

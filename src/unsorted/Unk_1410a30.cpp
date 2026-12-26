@@ -64,7 +64,8 @@ void Unk_14f1870(void*, void*);
 void Unk_14e1a00(void*, bool);
 void Unk_14f1ef0_set(Unk_14f1ef0*, u64, u64);
 void Unk_14f1860_set(Unk_14f1860*, bool);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 
 inline void Unk_1410a30_SetData(Unk_1410a30_Object* object, Unk_239a418_Ref<Unk_7a4ba0_List> data) {
     Unk_14f1870(object, &data);
@@ -91,5 +92,5 @@ void Unk_1410a30(void* a0) {
     Unk_14e1a00(object, true);
     Unk_14f1ef0_set(reinterpret_cast<Unk_14f1ef0*>(object), 0x40, 0x80);
     Unk_14f1860_set(reinterpret_cast<Unk_14f1860*>(object), false);
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
 }

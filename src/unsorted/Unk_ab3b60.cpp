@@ -69,7 +69,8 @@ void Unk_ab4880_set(const Unk_ab4880*, Unk_ab4880*);
 void Unk_ab48a0_set(const Unk_ab48a0*, Unk_ab48a0*);
 void Unk_ab3f30(void*, u32, u64, bool);
 void Unk_ab4130_set(Unk_ab4130*, u32);
-void Unk_14edac0(void*);
+struct Unk_24454f0_List;
+void Unk_14edac0(Unk_24454f0_List*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -150,5 +151,5 @@ void Unk_ab3b60(void* a0) {
     object->field_c0.Assign(object->field_c0.field_0.field_8, callback1);
     object->field_1c0.Assign(object->field_1c0.field_0.field_8, callback2);
     object->field_7a2 = true;
-    Unk_14edac0(object);
+    Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(object));
 }

@@ -2,6 +2,7 @@
 //
 // A list whose rows are partly gone closes up.
 // Placeholder names: rename once the classes are known.
+#include "gflib3/Unk_New.h"
 #include "unsorted/unk_14b14a0/Unk_24454f0.h"
 
 // 0x71014efe40
