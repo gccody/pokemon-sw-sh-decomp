@@ -29,16 +29,36 @@ u64 Unk_6ddd70(void*, u64, u64, void*);
 struct Unk_6ddde0;
 void Unk_6ddde0_update(Unk_6ddde0*);
 
-template <class T>
-using Unk_6dde00_Ptr = std::unique_ptr<T, Unk_23f4660_Deleter>;
+// What frees the buffers. Like Unk_23f4660_Deleter, which the context has, but
+// it reads the size and the alignment first.
+struct Unk_6dde00_Deleter {
+    template <class T>
+    void operator()(T* p) const {
+        p->~T();
+        u64 size = field_8;
+        u64 alignment = field_10;
+        field_0->vf3(reinterpret_cast<u64>(p), size, alignment);
+    }
 
-inline Unk_6dde00_Ptr<nn::ssl::Context> Unk_6dde00_MakeContext(Unk_239a418_Allocator* heap) {
-    void* p = heap->vf2(sizeof(nn::ssl::Context), alignof(nn::ssl::Context));
+    Unk_239a418_Allocator* field_0;
+    u64 field_8;
+    u64 field_10;
+};
+
+template <class T, class D>
+inline std::unique_ptr<T, D> Unk_6dde00_Make(Unk_239a418_Allocator* heap) {
+    void* p = heap->vf2(sizeof(T), alignof(T));
     Unk_2771620_Scope scope(heap);
-    return Unk_6dde00_Ptr<nn::ssl::Context>(
-        new (p) nn::ssl::Context(),
-        Unk_23f4660_Deleter{heap, sizeof(nn::ssl::Context), alignof(nn::ssl::Context)});
+    return std::unique_ptr<T, D>(new (p) T(), D{heap, sizeof(T), alignof(T)});
 }
+
+// Where the callbacks put what arrives, and where what is sent comes from.
+struct Unk_6dde00_ReplyBuffer {
+    u8 field_0[0x100000];
+};
+struct Unk_6dde00_BodyBuffer {
+    u8 field_0[0x8000];
+};
 
 // What the callbacks write to and read from.
 struct Unk_6dde00_Reply {
@@ -53,15 +73,17 @@ struct Unk_6dde00_Body {
 };
 
 struct Unk_6dde00 {
+    Unk_6dde00(Unk_239a418_Allocator* heap);
+
     void* field_0 = nullptr;
     s32 field_8 = 0;
     void* field_10 = nullptr;
-    Unk_6dde00_Ptr<u8[]> field_18;
-    Unk_6dde00_Ptr<u8[]> field_38;
+    std::unique_ptr<Unk_6dde00_ReplyBuffer, Unk_6dde00_Deleter> field_18;
+    std::unique_ptr<Unk_6dde00_BodyBuffer, Unk_6dde00_Deleter> field_38;
     Unk_6dde00_Reply field_58;
     Unk_6dde00_Body field_68;
     Unk_239a418_Allocator* field_88;
-    Unk_6dde00_Ptr<nn::ssl::Context> field_90;
+    std::unique_ptr<nn::ssl::Context, Unk_23f4660_Deleter> field_90;
     u32 field_b0 = 0;
     s64 field_b8 = 0;
 };
@@ -74,10 +96,18 @@ PKMN_OFFSET_ASSERT(Unk_6dde00, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_6dde00, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_6dde00, field_b8, 0xb8);
 
+// 0x71006dde00
+Unk_6dde00::Unk_6dde00(Unk_239a418_Allocator* heap) : field_58(), field_68(), field_88(heap) {
+    field_18 = Unk_6dde00_Make<Unk_6dde00_ReplyBuffer, Unk_6dde00_Deleter>(field_88);
+    memset(field_18->field_0, 0, sizeof(field_18->field_0));
+    field_38 = Unk_6dde00_Make<Unk_6dde00_BodyBuffer, Unk_6dde00_Deleter>(field_88);
+    memset(field_38->field_0, 0, sizeof(field_38->field_0));
+}
+
 // 0x71006de320
 void Unk_6de320(void* a0, void* a1, u64 a2) {
     Unk_6dde00* self = static_cast<Unk_6dde00*>(a0);
-    self->field_68.field_8 = self->field_38.get();
+    self->field_68.field_8 = self->field_38->field_0;
     if (a2 != 0) {
         memcpy(self->field_68.field_8, a1, a2);
     } else {
@@ -104,7 +134,7 @@ bool Unk_6de3f0(void* a0, void* a1) {
         return true;
     }
     bool created = false;
-    self->field_90 = Unk_6dde00_MakeContext(self->field_88);
+    self->field_90 = Unk_6dde00_Make<nn::ssl::Context, Unk_23f4660_Deleter>(self->field_88);
     if (self->field_90 != nullptr) {
         self->field_b0 = self->field_90->Create(static_cast<nn::ssl::Context::SslVersion>(1));
         if (self->field_b0 == 0) {

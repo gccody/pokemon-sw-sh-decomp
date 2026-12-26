@@ -16,8 +16,16 @@
 template <class T>
 class Unk_bb0bd0_Allocator {
 public:
+    using value_type = T;
+
     explicit Unk_bb0bd0_Allocator(Unk_239a418_Allocator* allocator)
         : field_0(allocator), field_8(~0ull / sizeof(T)) {}
+    Unk_bb0bd0_Allocator(const Unk_bb0bd0_Allocator& other)
+        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10) {}
+    // The same for another type: `field_8` stays (0x71006d8380).
+    template <class U>
+    Unk_bb0bd0_Allocator(const Unk_bb0bd0_Allocator<U>& other)
+        : field_0(other.field_0), field_8(other.field_8), field_10(other.field_10) {}
 
     T* allocate(u64 n) { return static_cast<T*>(field_0->vf2(n * sizeof(T), alignof(T))); }
     // Copies `value` into `p` with the allocator current.
@@ -29,6 +37,13 @@ public:
     void construct(T* p, T&& value) {
         Unk_2771620_Scope scope(field_0);
         ::new (p) T(std::move(value));
+    }
+    // Makes any other class with the allocator current (the standard library's
+    // containers' elements).
+    template <class U, class... Args>
+    void construct(U* p, Args&&... args) {
+        Unk_2771620_Scope scope(field_0);
+        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
     }
     void deallocate(T* p, u64 n) {
         field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), alignof(T));
