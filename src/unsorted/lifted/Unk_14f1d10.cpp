@@ -47,7 +47,8 @@ struct Unk_5cfad0_Literal {
 };
 bool Unk_14f1230(void*);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
-void Unk_14f0f20(void*);
+struct Unk_24454f0_List;
+void Unk_14f0f20(Unk_24454f0_List*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_24454b8 __attribute__((visibility("hidden")));
 
@@ -63,7 +64,7 @@ bool Unk_14f1d10(void* a0, u32 a1) {
         self->field_7b8 = static_cast<u32>(-1);
         return true;
     }
-    Unk_14f0f20(self);
+    Unk_14f0f20(reinterpret_cast<Unk_24454f0_List*>(self));
     Unk_1502120((&Unk_24454b8)->Unk_5cfad0());
     return true;
 }

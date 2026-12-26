@@ -269,7 +269,9 @@ struct Unk_24455f0 : Unk_24455f0_Parent {
     u32 field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_24455f0, field_68, 0x68);
-void Unk_14f4620(void*, u64, void*, void*);
+struct Unk_14f4620_Grid;
+struct Unk_14f5fb0_Pair;
+void Unk_14f4620(const Unk_14f4620_Grid*, u64, Unk_14f5fb0_Pair*, Unk_14f5fb0_Pair*);
 void Unk_14e65e0(void*, u32, u32, bool);
 u64 Unk_14f4510(void*, u32);
 void Unk_14e9160(Unk_239a418*, void*, bool);
@@ -341,7 +343,8 @@ void Unk_14e71e0(void* a0, void* a1, u32 a2) {
     *reinterpret_cast<u64*>(&l0) = 0;
     Unk_14e71e0_Self_408* p0 = self->field_408;
     u64 v0 = p1_->field_60;
-    Unk_14f4620(p0, v0, &l0, nullptr);
+    Unk_14f4620(reinterpret_cast<const Unk_14f4620_Grid*>(p0), v0,
+                reinterpret_cast<Unk_14f5fb0_Pair*>(&l0), nullptr);
     u32 v1 = l0.field_0;
     if (v1 == static_cast<u32>(-1)) {
         return;

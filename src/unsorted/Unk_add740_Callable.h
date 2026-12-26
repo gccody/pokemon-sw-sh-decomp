@@ -152,6 +152,9 @@ public:
         Unk_HoldAll(Unk_Vacate(field_0.field_8), captures, invoke, dispose, copy, move);
     }
 
+    // Lets go of what it holds.
+    void Unk_Clear() { Unk_Vacate(field_0.field_8); }
+
     // Holds a copy of the other's instead of its own, which `dispose` disposes of.
     void Assign(Dispose dispose, const Unk_add740_Callable& other) {
         Unk_Drop(dispose);

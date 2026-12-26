@@ -1918,9 +1918,10 @@ void Unk_14e2410(Unk_24446c0_View*);
 void Unk_14ee480(void*, u32, u32);
 bool Unk_14f7e40_hasField1b8(const Unk_14f7e40*);
 void Unk_14e1b60_set(Unk_14e1b60*, bool);
-void Unk_14f19d0(void*, u32);
+struct Unk_24454f0_List;
+void Unk_14f19d0(Unk_24454f0_List*, u32);
 bool Unk_14f1230(void*);
-void Unk_14f0f20(void*);
+void Unk_14f0f20(Unk_24454f0_List*);
 void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_24454b8 __attribute__((visibility("hidden")));
 void Unk_14f4890(void*, void*, void*);
@@ -2075,7 +2076,7 @@ Unk_14f1870_Self_b0* Unk_14f1870(void* a0, void* a1) {
 
 // 0x71014f1bf0
 bool Unk_14f1bf0(u64 a0, u32 a1) {
-    Unk_14f19d0(reinterpret_cast<void*>(a0 - 0xa8), a1);
+    Unk_14f19d0(reinterpret_cast<Unk_24454f0_List*>(a0 - 0xa8), a1);
     return true;
 }
 
@@ -2102,7 +2103,7 @@ bool Unk_14f1c70(void* a0, u32 a1) {
         self->field_7b8 = static_cast<u32>(-1);
         return true;
     }
-    Unk_14f0f20(self);
+    Unk_14f0f20(reinterpret_cast<Unk_24454f0_List*>(self));
     Unk_14f1c70_Local40 l0 = (&Unk_24454b8)->Unk_5cfad0();
     Unk_1502120(*reinterpret_cast<Unk_5cfaf0_Name*>(&l0));
     Unk_14f1c70_Local40_18* p0 = l0.field_18;

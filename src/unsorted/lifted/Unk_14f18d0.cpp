@@ -89,12 +89,13 @@ PKMN_OFFSET_ASSERT(Unk_2445268, field_4e0, 0x4e0);
 PKMN_OFFSET_ASSERT(Unk_2445268, field_698, 0x698);
 struct Unk_14f8040_Self;
 void Unk_14f8040(Unk_14f8040_Self*);
-void Unk_14f0160(void*);
+struct Unk_24454f0_List;
+void Unk_14f0160(Unk_24454f0_List*);
 
 // 0x71014f18d0
 bool Unk_2445268::vf32(u32 a0) {
     if (a0 == 0) {
-        Unk_14f0160(this);
+        Unk_14f0160(reinterpret_cast<Unk_24454f0_List*>(this));
         return true;
     }
     u64 v0 = field_4c0;

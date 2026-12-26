@@ -128,14 +128,20 @@ public:
 
     u8 field_a0[0x10];
     Unk_14efe40_Source* field_b0;
-    u8 _b8[0x108];
+    u8 _b8[0x8];
+    Unk_add740_Callable field_c0;  // told of a row that's picked up or put down
+    u8 _140[0x80];
     Unk_add740_Callable field_1c0;  // told of another first row
     u8 _240[0x180];
     Unk_add740_Callable field_3c0;  // told that it scrolls
-    u8 _440[0x200];
-    u32 field_640;  // whether it scrolls sideways
-    u8 _644[0xc];
-    u64 field_650;  // the pane the rows are in
+    u8 _440[0x80];
+    Unk_add740_Callable field_4c0;  // the step that comes next
+    u8 _540[0x80];
+    Unk_add740_Callable field_5c0;  // asked whether it may go there
+    u32 field_640;                  // whether it scrolls sideways
+    u32 field_644;                  // how: by lines or by pages
+    u64 field_648;                  // the pane in front of the others
+    u64 field_650;                  // the pane the rows are in
     Unk_14f5fb0_Pair field_658;
     u8 _660[0x8];
     f32 field_668;  // the size of a cell
@@ -145,9 +151,13 @@ public:
     u8 _6a0[0x18];
     Unk_24454f0_Panes* field_6b8;
     u8 _6c0[0x18];
-    u8 field_6d8[0x24];
+    u8 field_6d8[0x20];
+    u32 field_6f8;               // what's asked of it
     Unk_14f5fb0_Pair field_6fc;  // which way it's to go
-    u8 _704[0x14];
+    u32 field_704;               // what's done with the direction: pressed, held, let go of
+    Unk_14f5fb0_Pair field_708;
+    bool field_710;
+    u8 _711[0x7];
     Unk_23c4ef0_List* field_718;
     u64 field_720;  // the cursor's pane
     u8 _728[0x8];
@@ -166,12 +176,25 @@ public:
     u8 _7a8[0x10];
     u32 field_7b8;  // the row that's put in
     Unk_24454f0_Vector field_7c0;
-    u8 _7d0[0x2c];
+    Unk_24454f0_Vector field_7d0;
+    u32 field_7e0;
+    f32 field_7e4;  // the speed it glides with, its loss and what's added, for each line
+    f32 field_7e8;
+    f32 field_7ec;
+    u32 field_7f0;
+    u32 field_7f4;
+    u8 _7f8[0x4];
     u32 field_7fc;  // how long a line takes
-    u8 _800[0x18];
+    u8 _800[0x4];
+    s32 field_804;  // how far a row that's picked up is from its place
+    s32 field_808;
+    u8 _80c[0xc];
     Unk_5cfaf0_Name field_818;  // the sound of the cursor
     bool field_838;
-    u8 _839[0x13];
+    u8 _839[0x3];
+    u32 field_83c;  // the step
+    Unk_14f5fb0_Pair field_840;
+    u32 field_848;
     bool field_84c;
     bool field_84d;
 
@@ -183,9 +206,31 @@ public:
     }
     Unk_24454f0_Vector2 Scrolled() const { return ScrolledBy(field_750->field_10); }
 
+    void TellPicked(u64 name, u32 row, u32 kind) {
+        reinterpret_cast<void (*)(void*, const u32*, const u64*, const u32*)>(
+            field_c0.field_0.field_0)(field_c0.field_20, &row, &name, &kind);
+    }
+    // Shows or hides the pane of the row that's picked up.
+    void ShowPicked(bool shown) {
+        if (field_7b8 != static_cast<u32>(-1)) {
+            Unk_14f76f0* entry = Entry(static_cast<u32>(-1));
+            if (entry != nullptr) {
+                Unk_14e1a30(Pane(entry->field_0), shown);
+                if (field_c0.field_0) {
+                    u32 row = field_7b8;
+                    TellPicked(entry->field_0, row, entry->field_10);
+                }
+            }
+        }
+    }
     void Tell(u64 name, u32 row, u32 kind) {
         reinterpret_cast<void (*)(void*, const u32*, const u64*, const u32*)>(
             field_1c0.field_0.field_0)(field_1c0.field_20, &row, &name, &kind);
+    }
+
+    bool MayGo(const u32& row, const Unk_14f5fb0_Pair& way) {
+        return reinterpret_cast<bool (*)(void*, const u32*, const Unk_14f5fb0_Pair*)>(
+            field_5c0.field_0.field_0)(field_5c0.field_20, &row, &way);
     }
 
     // Where the row is on the screen.
