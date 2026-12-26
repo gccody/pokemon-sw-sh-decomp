@@ -76,15 +76,27 @@ extern NvnProc Unk_27fc760;  // nvnQueueGetTotalCommandMemoryUsed
 extern NvnProc Unk_27fc768;  // nvnQueueGetTotalControlMemoryUsed
 extern NvnProc Unk_27fc770;  // nvnQueueGetTotalComputeMemoryUsed
 extern NvnProc Unk_27fc778;  // nvnQueueResetMemoryUsageCounts
-extern NvnProc Unk_27fc780;  // nvnQueueBuilderSetDevice
-extern NvnProc Unk_27fc788;  // nvnQueueBuilderSetDefaults
+extern void (*Unk_27fc780)(void* builder, void* device);  // nvnQueueBuilderSetDevice
+inline void nvnQueueBuilderSetDevice(void* builder, void* device) {
+    Unk_27fc780(builder, device);
+}
+extern void (*Unk_27fc788)(void* builder);  // nvnQueueBuilderSetDefaults
+inline void nvnQueueBuilderSetDefaults(void* builder) {
+    Unk_27fc788(builder);
+}
 extern NvnProc Unk_27fc790;  // nvnQueueBuilderSetFlags
-extern NvnProc Unk_27fc798;  // nvnQueueBuilderSetCommandMemorySize
+extern void (*Unk_27fc798)(void* builder, size_t size);  // nvnQueueBuilderSetCommandMemorySize
+inline void nvnQueueBuilderSetCommandMemorySize(void* builder, size_t size) {
+    Unk_27fc798(builder, size);
+}
 extern NvnProc Unk_27fc7a0;  // nvnQueueBuilderSetComputeMemorySize
 extern NvnProc Unk_27fc7a8;  // nvnQueueBuilderSetControlMemorySize
 extern NvnProc Unk_27fc7b0;  // nvnQueueBuilderGetQueueMemorySize
 extern NvnProc Unk_27fc7b8;  // nvnQueueBuilderSetQueueMemory
-extern NvnProc Unk_27fc7c0;  // nvnQueueBuilderSetCommandFlushThreshold
+extern void (*Unk_27fc7c0)(void* builder, size_t threshold);  // nvnQueueBuilderSetCommandFlushThreshold
+inline void nvnQueueBuilderSetCommandFlushThreshold(void* builder, size_t threshold) {
+    Unk_27fc7c0(builder, threshold);
+}
 extern NvnProc Unk_27fc7c8;  // nvnQueueBuilderSetQueuePriority
 extern NvnProc Unk_27fc7d0;  // nvnQueueBuilderGetQueuePriority
 extern NvnProc Unk_27fc7d8;  // nvnQueueBuilderGetDevice
@@ -95,8 +107,14 @@ extern NvnProc Unk_27fc7f8;  // nvnQueueBuilderGetControlMemorySize
 extern NvnProc Unk_27fc800;  // nvnQueueBuilderGetCommandFlushThreshold
 extern NvnProc Unk_27fc808;  // nvnQueueBuilderGetMemorySize
 extern NvnProc Unk_27fc810;  // nvnQueueBuilderGetMemory
-extern NvnProc Unk_27fc818;  // nvnQueueInitialize
-extern NvnProc Unk_27fc820;  // nvnQueueFinalize
+extern NvnBoolean (*Unk_27fc818)(void* queue, const void* builder);  // nvnQueueInitialize
+inline NvnBoolean nvnQueueInitialize(void* queue, const void* builder) {
+    return Unk_27fc818(queue, builder);
+}
+extern void (*Unk_27fc820)(void* queue);  // nvnQueueFinalize
+inline void nvnQueueFinalize(void* queue) {
+    Unk_27fc820(queue);
+}
 extern NvnProc Unk_27fc828;  // nvnQueueSetDebugLabel
 extern void (*Unk_27fc830)(void* queue, int count, const u64* handles);  // nvnQueueSubmitCommands
 inline void nvnQueueSubmitCommands(void* queue, int count, const u64* handles) {
