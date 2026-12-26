@@ -4,41 +4,10 @@
 #include <types.h>
 
 struct Unk_3358b0_T;
-struct Unk_368b00;
 namespace nn { namespace os { enum EventClearMode : s32; } }
 namespace nn { namespace os { struct EventType; } }
 namespace nn { namespace os { struct MutexType; } }
 namespace nn { namespace os { struct SystemEventType; } }
-struct Unk_32f6f0_Self {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u32 field_18;
-    bool field_1c;
-    u8 _1d[0x3];
-    u64 field_20;
-    u64 field_28;
-    u8 field_30[0x10];
-    u32 field_40;
-    u16 field_44;
-    u8 _46[0x2];
-    u64 field_48;
-    u64 field_50;
-    u64 field_58;
-};
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_1c, 0x1c);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_44, 0x44);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_32f6f0_Self, field_58, 0x58);
 struct Unk_3316c0_Arg4 {
     u32 field_0;
     u8 _4[0x4];
@@ -195,7 +164,6 @@ struct Unk_24bbc30_Data {
     u32 field_24;
 };
 PKMN_OFFSET_ASSERT(Unk_24bbc30_Data, field_24, 0x24);
-void Unk_333930(Unk_368b00*);
 void Unk_336010(Unk_3358b0_T*, bool);
 extern void* Unk_24bbbc0;
 u32 Unk_32fe20(u64, void*);
@@ -217,23 +185,6 @@ extern Unk_24bcb80_Data Unk_24bcb80;
 extern Unk_24bbc30_Data Unk_24bbc30;
 extern u8 Unk_24bbd88;
 extern Unk_237e948 Unk_24bbde0;
-
-// 0x710032f6f0
-void Unk_32f6f0(u64 a0) {
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_0 = 0;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_8 = 0x1000000000000ff;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_10 = 0x400003f800000;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_18 = static_cast<u32>(-1);
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_20 = 0x40000000001;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_28 = 0x1000000040000;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_44 = 0x101;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_50 = 0;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_58 = 0;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_1c = false;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_40 = 0x3e8;
-    reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_48 = 0;
-    Unk_333930(reinterpret_cast<Unk_368b00*>(reinterpret_cast<Unk_32f6f0_Self*>(a0)->field_30));
-}
 
 // 0x710032fdd0
 void Unk_32fdd0(u32 a0) {

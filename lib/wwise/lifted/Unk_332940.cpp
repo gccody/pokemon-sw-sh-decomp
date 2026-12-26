@@ -34,11 +34,6 @@ extern u32 Unk_2381488;
 extern Unk_24bbbc0_Data_0* Unk_24bbbc0;
 void Unk_35ead0(u32, u32, void* (*)(void*), void* (*)(void*));
 
-// 0x710032efa0
-u8 Unk_32efa0() {
-    return Unk_24bbd70;
-}
-
 // 0x7100332940
 u32 Unk_332940(u32 a0, u64 a1, u32 a2, u32 a3, u32 a4, void* a5, u32 a6) {
     if (a6 != 0) {
