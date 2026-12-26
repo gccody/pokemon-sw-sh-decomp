@@ -288,6 +288,13 @@ pkmn_library_settings(lib/wslay
   OPTIONS -fstrict-aliasing -fno-builtin
   INCLUDES lib/wslay/lib lib/wslay/lib/includes)
 
+# KISS FFT 1.3.0, in Game Freak's granular pitch effect for Wwise: the game's
+# compiler and global flags, and fast math. Its six functions only match with
+# the whole of -ffast-math (docs/compiler.md, "KISS FFT 1.3.0").
+pkmn_library_settings(lib/kissfft
+  EVIDENCE "docs/compiler.md, section KISS FFT 1.3.0"
+  OPTIONS -ffast-math)
+
 # FreeType 2.8.1, which YEBIS's SiGfx links: the game's clang 7.0.x and global
 # flags, FreeType's default ftoption.h, and FT2_BUILD_LIBRARY, which its own
 # build defines for the library's TUs. lib/freetype/nx holds the module list

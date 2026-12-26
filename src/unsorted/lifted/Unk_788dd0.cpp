@@ -1,13 +1,14 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <kissfft/kiss_fftr.h>
 #include <types.h>
 
 struct Unk_788dd0_Self {
     u32 field_0;
     u8 _4[0x4];
-    s64 field_8;
-    s64 field_10;
+    kiss_fftr_cfg field_8;
+    kiss_fftr_cfg field_10;
     void* field_18;
     void* field_20;
     void* field_28;
@@ -38,7 +39,6 @@ struct Unk_788dd0_Arg1 {
     Unk_788dd0_Arg1_8* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_788dd0_Arg1, field_8, 0x8);
-u64 Unk_78dd70(u32, u32, void*, void*);
 extern "C" void* memset(void*, int, unsigned long);
 
 // 0x7100788dd0
@@ -50,9 +50,9 @@ u32 Unk_788dd0(void* a0, void* a1, u32 a2) {
     }
     u64 l0;
     l0 = 0;
-    u64 r0 = Unk_78dd70(a2, 0, nullptr, &l0);
+    kiss_fftr_cfg r0 = kiss_fftr_alloc(a2, 0, nullptr, &l0);
     self->field_8 = r0;
-    if (r0 == 0) {
+    if (r0 == nullptr) {
         Unk_788dd0_Arg1_8* p0 = p1_->field_8;
         u64 v0;
         void* p1;
@@ -69,11 +69,11 @@ u32 Unk_788dd0(void* a0, void* a1, u32 a2) {
         }
         memset(p1, 0, v0 & 0xffffffff);
         self->field_18 = p1;
-        self->field_8 = Unk_78dd70(a2, 0, p1, &l0);
+        self->field_8 = kiss_fftr_alloc(a2, 0, p1, &l0);
     }
     u64 l1;
     l1 = 0;
-    self->field_10 = Unk_78dd70(a2, 1, nullptr, &l1);
+    self->field_10 = kiss_fftr_alloc(a2, 1, nullptr, &l1);
     if (self->field_20 == nullptr) {
         u64 v1 = l1;
         Unk_788dd0_Arg1_8* p2 = p1_->field_8;
@@ -90,7 +90,7 @@ u32 Unk_788dd0(void* a0, void* a1, u32 a2) {
         }
         memset(p3, 0, v1 & 0xffffffff);
         self->field_20 = p3;
-        self->field_10 = Unk_78dd70(a2, 1, p3, &l1);
+        self->field_10 = kiss_fftr_alloc(a2, 1, p3, &l1);
     }
     Unk_788dd0_Arg1_8* p4 = p1_->field_8;
     void* p5;

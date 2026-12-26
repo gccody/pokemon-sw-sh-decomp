@@ -2713,6 +2713,40 @@ python tools/compiler_sweep.py --compiler toolchain/candidates/clang-7.0.1 --var
 diff <(tr -d '\r' < toolchain/candidates/download/miniz/miniz.c) lib/miniz/miniz.c   # the 3 YEBIS lines
 ```
 
+## KISS FFT 1.3.0
+
+**Result: the granular pitch effect that Game Freak wrote for Wwise
+(`CGFGranularFX` in its messages) uses KISS FFT 1.3.0 (mborgerding/kissfft, tag
+`v130`), built with clang 7.0.1 `-O3`, the game's global flags and
+`-ffast-math`. All 6 of its functions in the executable (3,800 bytes) match, in
+both games, in `lib/kissfft`.**
+
+`kiss_fftr_alloc`, `kiss_fftr` and `kiss_fftri` (`0x710078dd70`-`0x710078e1c8`)
+and `kiss_fft_alloc`, `kf_work` and `kiss_fft` (`0x710078e1d0`-`0x710078ec70`)
+are its two TUs, at the same addresses in both games, right after the effect's
+own code (`0x7100788a10`-`0x710078dd6c`). `Real FFT optimization must be even.`
+is `kiss_fftr_alloc`'s message, written with a direct `fprintf(stderr, ...)`:
+131.1.0 sends it through a logging macro of its own, and its `kf_work` checks
+the scratch buffer's allocation, which this one doesn't.
+
+Which functions match, callee names aside, for each set of flags on top of the
+global ones (`kiss_fft` has no float code and always matches):
+
+| Flags | `kiss_fftr_alloc` | `kiss_fftr` | `kiss_fftri` | `kiss_fft_alloc` | `kf_work` |
+|---|---|---|---|---|---|
+| none | | | | | |
+| `-freciprocal-math -fno-math-errno` | | | | | |
+| `-funsafe-math-optimizations -fno-math-errno` | yes | | | | |
+| `-ffast-math -O2` | | yes | yes | | |
+| **`-ffast-math`** | **yes** | **yes** | **yes** | **yes** | **yes** |
+
+Whether the TUs were compiled as C or as C++ can't be told: both give the same
+code.
+
+The other functions of `kiss_fft.c` (`kiss_fft_stride`, which is inlined in
+`kiss_fft`, `kiss_fft_cleanup` and `kiss_fft_next_fast_size`) aren't in the
+executable.
+
 ## FlatBuffers
 
 **Result: Game Freak's code writes tables with the header-only
