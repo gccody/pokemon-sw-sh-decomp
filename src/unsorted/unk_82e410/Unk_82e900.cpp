@@ -11,7 +11,7 @@ struct Unk_819c80_Out {
     u8 field_0;
     u8 _1[0xf];
 };
-void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
+void Unk_82c6b0(void* self, Unk_819c80_Out* out, const Unk_85cfe0_Arg* in);
 
 inline void Unk_Add(Unk_85cfe0_Arg& arg, u8 pokeId) {
     arg.field_8[arg.field_26] = pokeId;

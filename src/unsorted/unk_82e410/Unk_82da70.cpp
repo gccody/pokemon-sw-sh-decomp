@@ -21,45 +21,7 @@ struct Unk_819c80_Out {
 };
 PKMN_SIZE_ASSERT(Unk_819c80_Out, 0x10);
 
-// What Unk_82db80 passes to Unk_82c6b0.
-struct Unk_82db80_Param {
-    u8 field_0;
-    u32 field_4;
-    u8 field_8;
-    u8 field_9;
-    u16 field_a;
-    u32 field_c;
-    u64 field_10;
-    u64 field_18;
-    u32 field_20;
-    u16 field_24;
-    u8 field_26;
-    u8 _27;
-    u8 field_28[4];
-    Unk_23acc98_Message field_2c;
-
-    Unk_82db80_Param()
-        : field_0(0x1f),
-          field_4(0x2d),
-          field_8(0),
-          field_9(0),
-          field_a(0),
-          field_c(0),
-          field_10(0),
-          field_18(0),
-          field_20(0),
-          field_24(0),
-          field_26(0),
-          field_28() {
-        Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&field_2c));
-    }
-};
-PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_26, 0x26);
-PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_82db80_Param, field_2c, 0x2c);
-PKMN_SIZE_ASSERT(Unk_82db80_Param, 0x50);
-void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
+void Unk_82c6b0(void* self, Unk_819c80_Out* out, const Unk_85cfe0_Arg* in);
 
 // What Unk_82dab0 takes.
 struct Unk_82dab0_Arg {
@@ -97,12 +59,12 @@ void Unk_82db80(Unk_23ace38* self, const Unk_7ee6b0* poke, bool flag) {
     if (!Unk_7ef4c0(poke, 0x22))
         return;
     {
-        Unk_82db80_Param param;
+        Unk_85cfe0_Arg param;
         param.field_0 = Unk_7ee6b0_getField7d(poke);
         param.field_4 = 0x22;
-        param.field_8 = Unk_7ee6b0_getField7d(poke);
+        param.field_8[0] = Unk_7ee6b0_getField7d(poke);
         param.field_26 = 1;
-        param.field_28[3] = 1;
+        param.field_2b = 1;
         Unk_819c80_Out out;
         Unk_82c6b0(Unk_7e0080_Getb20(Unk_23acc98_Holder(self)), &out, &param);
     }

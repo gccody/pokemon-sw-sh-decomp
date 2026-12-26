@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+struct Unk_7feb80_Self;
 struct Unk_7c58b0;
 struct Unk_7fe1d0;
 struct Unk_7fe320;
@@ -324,7 +325,7 @@ u32 Unk_7c58b0_get(const Unk_7c58b0*);
 bool Unk_7d3a60(void*);
 void Unk_7d3bc0(void*);
 void Unk_8ac350(u64, u32, u32);
-u32 Unk_7feb80(void*, u64, u8, u32, u32);
+s32 Unk_7feb80(Unk_7feb80_Self*, u32, u8, u32, u32);
 void* Unk_7fe320_getField268(const Unk_7fe320*);
 u32 Unk_7cb2c0(void*, u8);
 u64 Unk_7fe1d0_getField8(const Unk_7fe1d0*);
@@ -372,9 +373,9 @@ bool Unk_7d0cc0(u64 a0, void* a1) {
         }
         case 2: {
             if (Unk_7d3a60(&self->field_1048)) {
-                s32 r0 = Unk_7feb80(
-                    Unk_7fe320_getField268(static_cast<const Unk_7fe320*>(self->field_70)), 0xc,
-                    0x1f, 0, 0);
+                s32 r0 = Unk_7feb80(static_cast<Unk_7feb80_Self*>(Unk_7fe320_getField268(
+                                        static_cast<const Unk_7fe320*>(self->field_70))),
+                                    0xc, 0x1f, 0, 0);
                 if (static_cast<s32>(r0) >= 0) {
                     self->field_358->vf223(r0, 0xc);
                     ++*p1_;

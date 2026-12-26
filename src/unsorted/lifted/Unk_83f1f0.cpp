@@ -4,6 +4,7 @@
 #include <string.h>
 #include <types.h>
 
+struct Unk_85cfe0_Arg;
 struct Unk_7ee6b0;
 struct Unk_803c60;
 struct Unk_819c80_Out;
@@ -32,7 +33,7 @@ struct Unk_83f1f0_S0 {
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
 void Unk_803c60_set(Unk_803c60*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-void Unk_82c6b0(void*, Unk_819c80_Out*, const void*);
+void Unk_82c6b0(void*, Unk_819c80_Out*, const Unk_85cfe0_Arg*);
 void* Unk_8289a0_getFieldb20(const Unk_8289a0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 void Unk_7f1400(u64, u32);
@@ -56,6 +57,7 @@ void Unk_83f1f0(void* a0, void* a1) {
     Unk_83f1f0_S0 l1;
     Unk_82c6b0(Unk_8289a0_getFieldb20(static_cast<const Unk_8289a0*>(
                    Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0)))),
-               reinterpret_cast<Unk_819c80_Out*>(&l1), reinterpret_cast<const void*>(&l0));
+               reinterpret_cast<Unk_819c80_Out*>(&l1),
+               reinterpret_cast<const Unk_85cfe0_Arg*>(&l0));
     Unk_7f1400(reinterpret_cast<u64>(a1), 0xb);
 }

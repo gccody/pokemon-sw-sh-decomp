@@ -14,7 +14,7 @@ u32 Unk_7ef6a0(const Unk_7ee6b0* self);
 void Unk_813130_clearField4e(Unk_813130* self);
 Unk_7ee6b0* Unk_813140(Unk_813130* self);
 u32 Unk_813230(const Unk_813270* list, const Unk_7ee6b0* poke);
-void Unk_82c6b0(void* self, Unk_819c80_Out* out, const void* in);
+void Unk_82c6b0(void* self, Unk_819c80_Out* out, const Unk_85cfe0_Arg* in);
 
 // 0x7100831c60
 void Unk_831c60(Unk_23ad0d8* self,

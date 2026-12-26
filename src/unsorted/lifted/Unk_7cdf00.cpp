@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+struct Unk_7feb80_Self;
 struct Unk_7c2d80_Main;
 struct Unk_7c56e0;
 struct Unk_7cdac0_Self;
@@ -1409,7 +1410,7 @@ bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
 void Unk_8aabb0(void*, u32, u32);
 void Unk_8aabe0(void*, u32);
 u32 Unk_7cbd40(Unk_7c2d80_Main*);
-u32 Unk_7feb80(void*, u64, u8, u32, u32);
+s32 Unk_7feb80(Unk_7feb80_Self*, u32, u8, u32, u32);
 void* Unk_7fe320_getField268(const Unk_7fe320*);
 void Unk_8a7f50_clearField8(Unk_8a7f50*);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
@@ -1686,9 +1687,9 @@ bool Unk_7d3ec0(void* a0, void* a1) {
     u32 v0 = *p1_;
     switch (v0) {
         case 0: {
-            u32 r0 =
-                Unk_7feb80(Unk_7fe320_getField268(static_cast<const Unk_7fe320*>(self->field_70)),
-                           0xd, 0x1f, 0, 0);
+            u32 r0 = Unk_7feb80(static_cast<Unk_7feb80_Self*>(Unk_7fe320_getField268(
+                                    static_cast<const Unk_7fe320*>(self->field_70))),
+                                0xd, 0x1f, 0, 0);
             if (static_cast<s32>(r0) < 0) {
                 return true;
             }

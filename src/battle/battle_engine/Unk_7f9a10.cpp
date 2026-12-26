@@ -63,6 +63,17 @@ u8 Unk_7f9d10(u32 rule, u8 arg1, u8 position) {
     return Unk_7fa500(rule, Unk_7f9ac0(rule, arg1, position));
 }
 
+// 0x71007fa580
+u32 Unk_7fa580(u32 rule, u8 arg1, u8 side) {
+    u32 count = 0;
+    for (u8 position = 0; position < 5; position++) {
+        u32 client = Unk_7f9ac0(rule, arg1, position);
+        if (client != 5 && Unk_7fa500(rule, client) == side)
+            count++;
+    }
+    return count;
+}
+
 // 0x71007fa950
 bool Unk_7fa950(u8 side, u8 other) {
     if (side <= 1) {
