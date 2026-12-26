@@ -268,7 +268,7 @@ extern Unk_ee4cf0_Global* Unk_24ba5a8;
 struct Unk_ee79c0;
 u8* Unk_ee79c0_get(const Unk_ee79c0* self);
 void Unk_ed82e0(void* to, void* from);
-void Unk_ee4ed0(void* self, void* object);
+void Unk_ee4ed0(void* self, Unk_239a418_Ref<Unk_23f78b8>* object);
 
 inline void Unk_ee4cf0_Add(Unk_ee4cf0_Global* self, Unk_239a418_Ref<Unk_23f78b8> object) {
     Unk_ee4ed0(self, &object);

@@ -39,7 +39,8 @@ PKMN_OFFSET_ASSERT(Unk_1077d90_Fields, field_0, 0x18);
 PKMN_OFFSET_ASSERT(Unk_1077b80_Fields, field_0, 0x80);
 PKMN_OFFSET_ASSERT(Unk_1077a10_Fields, field_0, 0x1d0);
 
-// Not matched yet: 0x7101077d90 returns once more at its end.
+// 0x7101077d90
+// NON_MATCHING: the original returns once more at its end.
 extern template void Unk_1077d90_Fields::Read(const Unk_10674e0_Data&);
 
 extern template void Unk_10676e0_Fields::Read(const Unk_10674e0_Data&);
