@@ -75,17 +75,3 @@ void Unk_5bb490(void* a0) {
     Unk_5e26a0(reinterpret_cast<Unk_239a418*>(p3));
 }
 
-// 0x71005bd6d0
-bool Unk_5bd6d0(void* a0) {
-    Unk_5bd6d0_Self* self = static_cast<Unk_5bd6d0_Self*>(a0);
-    Unk_5bd6d0_Self_38* p0 = self->field_38;
-    Unk_5bd6d0_Self_38* p1 = self->field_40;
-    Unk_5bd6d0_Self_38* p2 = p0;
-    while (p2 != p1) {
-        if (!Unk_5ba880(self->field_30, p2->field_0)) {
-            return false;
-        }
-        p2 = p2 + 1;
-    }
-    return true;
-}

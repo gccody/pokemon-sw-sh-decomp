@@ -16,12 +16,6 @@
 template <class T>
 using Unk_2771620_Vector = std::vector<T, Unk_2771620_Allocator<T>>;
 
-struct alignas(8) Unk_5bc5b0 {
-    u8 _0[0x8];
-};
-struct alignas(16) Unk_5c21f0 {
-    u8 _0[0x50];
-};
 struct alignas(8) Unk_5c3e00 {
     u8 _0[0x8];
 };
@@ -216,10 +210,6 @@ template void Unk_2771620_Vector<u64>::__append(size_t);
 template void Unk_2771620_Vector<Unk_5ab480>::__append(size_t);
 // 0x71005ab6d0
 template void Unk_2771620_Vector<Unk_5ab4c0>::__append(size_t);
-// 0x71005bc5b0
-template void Unk_2771620_Vector<Unk_5bc5b0>::reserve(size_t);
-// 0x71005c21f0
-template void Unk_2771620_Vector<Unk_5c21f0>::reserve(size_t);
 // 0x71005c3e00
 template void Unk_2771620_Vector<Unk_5c3e00>::reserve(size_t);
 // 0x71005c4d70

@@ -876,7 +876,7 @@ void Unk_5bbe50_call(Unk_5bbe50*);
 void* Unk_5ba8e0(void*, void*);
 void Unk_5bbe60_call(Unk_5bbe60*);
 void Unk_59ed20(void*);
-u64 Unk_5bc820(void*, u64);
+void Unk_5bc820(void*, void*);
 void* Unk_59f300_setField1f0(Unk_59f300*, f32);
 void Unk_5bc1b0(void*);
 void Unk_59e980_call(const Unk_59e980*, u64);
@@ -884,7 +884,6 @@ void Unk_59eec0(void*);
 void Unk_5be2d0(void*);
 void Unk_5e2750(Unk_239a360_Self*);
 void Unk_5e2830(Unk_239a360_Self*);
-void Unk_5be980(void*);
 void Unk_5c0ab0(void*, u64, u64, void*);
 u64 Unk_5c26a0(void*, void*);
 void Unk_5c5b60(void*, void*);
@@ -1063,7 +1062,7 @@ void Unk_59e3f0(void* a0, void* a1, f32 a2) {
 }
 
 // 0x710059f240
-void Unk_59f240(void* a0) {
+void Unk_59f240(void* a0, f32) {
     Unk_59f240_Self* self = static_cast<Unk_59f240_Self*>(a0);
     u64 r0 = Unk_5a97c0(self->field_10);
     if (r0 == 0) {
@@ -1340,16 +1339,14 @@ Unk_5bbe70_Return Unk_5bbe70(void* a0, u64 a1, u64 a2) {
 }
 
 // 0x71005bbfc0
-void* Unk_5bbfc0(void* a0, void* a1) {
+void Unk_5bbfc0(void* a0, void* a1) {
     Unk_5bbfc0_Self* self = static_cast<Unk_5bbfc0_Self*>(a0);
     void* p0 = self->field_48;
     if (p0 != nullptr) {
         Unk_59ed20(p0);
-        u64 r0 = Unk_5bc820(a1, reinterpret_cast<u64>(self->field_48));
+        Unk_5bc820(a1, self->field_48);
         self->field_48 = nullptr;
-        return reinterpret_cast<void*>(r0);
     }
-    return p0;
 }
 
 // 0x71005bc050
@@ -1418,19 +1415,6 @@ u32 Unk_5be770(void* a0) {
         return 0;
     }
     return 0;
-}
-
-// 0x71005be920
-u64 Unk_5be920(void* a0) {
-    Unk_5be920_Self* self = static_cast<Unk_5be920_Self*>(a0);
-    Unk_5e2750(reinterpret_cast<Unk_239a360_Self*>(self));
-    u64 r0 = self->vf8();
-    Unk_5e2830(reinterpret_cast<Unk_239a360_Self*>(self));
-    if (static_cast<u32>(r0) != 0) {
-        return r0 & 0xffffffff;
-    }
-    Unk_5be980(self);
-    return r0 & 0xffffffff;
 }
 
 // 0x71005c03f0

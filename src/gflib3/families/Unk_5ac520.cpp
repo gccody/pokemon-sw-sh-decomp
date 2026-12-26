@@ -20,16 +20,6 @@ struct Unk_5ac520;
 template void Unk_2771620_Vector<Unk_5ac520*>::__push_back_slow_path<Unk_5ac520* const&>(
     Unk_5ac520* const&);
 
-// 0x71005bcfa0
-struct Unk_5bcfa0;
-template void Unk_2771620_Vector<Unk_5bcfa0*>::__push_back_slow_path<Unk_5bcfa0* const&>(
-    Unk_5bcfa0* const&);
-
-// 0x71005bd160
-struct Unk_5bd160;
-template void Unk_2771620_Vector<Unk_5bd160*>::__push_back_slow_path<Unk_5bd160* const&>(
-    Unk_5bd160* const&);
-
 // 0x71005c4f90
 struct Unk_5c4f90;
 template void Unk_2771620_Vector<Unk_5c4f90*>::__push_back_slow_path<Unk_5c4f90* const&>(
