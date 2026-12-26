@@ -81,7 +81,6 @@ void Unk_14bf750_call(const Unk_14bf750*, u32, void*);
 
 bool Unk_1045d10(void* self, s32 index);
 
-namespace {
 struct Unk_1045a00_Queue {
     enum State : u32 {
         kIdle,
@@ -97,8 +96,6 @@ struct Unk_1045a00_Queue {
 
     // Whether nothing is being sent.
     bool IsWaiting() const { return field_68 == kIdle || field_68 == kLeft || field_68 == kReady; }
-
-    bool Step();
 
     u8 _0[0x60];
     Unk_239a418_Allocator* field_60;
@@ -117,97 +114,111 @@ struct Unk_1045a00_Queue {
 PKMN_OFFSET_ASSERT(Unk_1045a00_Queue, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1045a00_Queue, field_e0, 0xe0);
 
-bool Unk_1045a00_Queue::Step() {
+static bool Unk_1045a00_Step(Unk_1045a00_Queue* self) {
     for (;;) {
-        switch (field_68) {
-            case kLeaving:
-                if (field_e0.m_ptr != nullptr) {
-                    if (!Unk_14bf490_call(reinterpret_cast<const Unk_14bf490*>(field_e0.m_ptr)))
+        switch (self->field_68) {
+            case Unk_1045a00_Queue::kLeaving:
+                if (self->field_e0.m_ptr != nullptr) {
+                    if (!Unk_14bf490_call(
+                            reinterpret_cast<const Unk_14bf490*>(self->field_e0.m_ptr)))
                         break;
-                    field_e0.Reset();
+                    self->field_e0.Reset();
                 }
-                field_68 = kLeft;
+                self->field_68 = Unk_1045a00_Queue::kLeft;
                 break;
-            case kLeft:
-                if (!field_74 && !field_70)
+            case Unk_1045a00_Queue::kLeft:
+                if (!self->field_74 && !self->field_70)
                     break;
-                field_68 = kEntering;
+                self->field_68 = Unk_1045a00_Queue::kEntering;
                 continue;
-            case kReady:
-                if (field_74) {
-                    field_68 = kSending;
+            case Unk_1045a00_Queue::kReady:
+                if (self->field_74) {
+                    self->field_68 = Unk_1045a00_Queue::kSending;
                     break;
                 }
-                if (!field_70)
+                if (!self->field_70)
                     break;
-                if (field_6c == 0 && !field_80.empty()) {
-                    const s32 next = field_7c;
-                    if (field_80.size() >= static_cast<u64>(next)) {
-                        if (field_b0.size() < field_80.size()) {
-                            field_78 = next;
-                            field_74 = true;
-                        } else if (field_b0.size() == field_80.size()) {
-                            field_68 = kClosing;
+                if (self->field_6c == 0 && !self->field_80.empty()) {
+                    const s32 next = self->field_7c;
+                    if (self->field_80.size() >= static_cast<u64>(next)) {
+                        if (self->field_b0.size() < self->field_80.size()) {
+                            self->field_78 = next;
+                            self->field_74 = true;
+                        } else if (self->field_b0.size() == self->field_80.size()) {
+                            self->field_68 = Unk_1045a00_Queue::kClosing;
                         }
                     }
                 }
                 continue;
-            case kEntering:
-                if (field_e0.m_ptr == nullptr) {
-                    Unk_Assign(field_e0, Unk_239a418_Ref<Unk_24431f0>(Unk_New().Create<Unk_24431f0>(
-                                             field_60, field_60, false)));
-                    if (field_e0.m_ptr == nullptr) {
-                        field_68 = kClosing;
+            case Unk_1045a00_Queue::kEntering:
+                if (self->field_e0.m_ptr == nullptr) {
+                    Unk_Assign(self->field_e0,
+                               Unk_239a418_Ref<Unk_24431f0>(Unk_New().Create<Unk_24431f0>(
+                                   self->field_60, self->field_60, false)));
+                    if (self->field_e0.m_ptr == nullptr) {
+                        self->field_68 = Unk_1045a00_Queue::kClosing;
                         continue;
                     }
                 }
-                if (!Unk_14bf040_call(reinterpret_cast<const Unk_14bf040*>(field_e0.m_ptr)))
+                if (!Unk_14bf040_call(reinterpret_cast<const Unk_14bf040*>(self->field_e0.m_ptr)))
                     break;
-                field_68 = kReady;
+                self->field_68 = Unk_1045a00_Queue::kReady;
                 continue;
-            case kSending:
-                if (!field_74) {
-                    field_68 = kClosing;
+            case Unk_1045a00_Queue::kSending:
+                if (!self->field_74) {
+                    self->field_68 = Unk_1045a00_Queue::kClosing;
                     break;
                 }
-                field_68 = Unk_1045d10(this, field_78) ? kWaiting : kClosing;
+                self->field_68 = Unk_1045d10(self, self->field_78) ? Unk_1045a00_Queue::kWaiting
+                                                                   : Unk_1045a00_Queue::kClosing;
                 continue;
-            case kWaiting:
-                if (field_e0.m_ptr == nullptr) {
-                    field_68 = kClosing;
+            case Unk_1045a00_Queue::kWaiting:
+                if (self->field_e0.m_ptr == nullptr) {
+                    self->field_68 = Unk_1045a00_Queue::kClosing;
                     break;
                 }
-                Unk_14bf2f0_call(reinterpret_cast<const Unk_14bf2f0*>(field_e0.m_ptr));
-                if (Unk_14bfb70_get(reinterpret_cast<const Unk_14bfb70*>(field_e0.m_ptr)))
+                Unk_14bf2f0_call(reinterpret_cast<const Unk_14bf2f0*>(self->field_e0.m_ptr));
+                if (Unk_14bfb70_get(reinterpret_cast<const Unk_14bfb70*>(self->field_e0.m_ptr)))
                     break;
-                ++field_7c;
-                field_74 = false;
-                field_68 = kReady;
+                ++self->field_7c;
+                self->field_74 = false;
+                self->field_68 = Unk_1045a00_Queue::kReady;
                 continue;
-            case kClosing:
-                if (field_e0.m_ptr != nullptr) {
-                    if (!Unk_14bf490_call(reinterpret_cast<const Unk_14bf490*>(field_e0.m_ptr)))
+            case Unk_1045a00_Queue::kClosing:
+                if (self->field_e0.m_ptr != nullptr) {
+                    if (!Unk_14bf490_call(
+                            reinterpret_cast<const Unk_14bf490*>(self->field_e0.m_ptr)))
                         break;
                 }
-                field_68 = kClosed;
-                field_e0.Reset();
+                self->field_68 = Unk_1045a00_Queue::kClosed;
+                self->field_e0.Reset();
                 continue;
-            case kClosed:
-                field_68 = kIdle;
-                field_6c = field_80.size() != field_b0.size() ? 2 : 1;
+            case Unk_1045a00_Queue::kClosed:
+                self->field_68 = Unk_1045a00_Queue::kIdle;
+                self->field_6c = self->field_80.size() != self->field_b0.size() ? 2 : 1;
                 break;
         }
-        return IsWaiting();
+        return self->IsWaiting();
     }
 }
 
-}  // namespace
+// 0x71010460a0 is the vector's constructor from another and an allocator.
+// Takes a list of objects to send, if there's nothing left of the last one.
+// 0x7101045890
+bool Unk_1045890(Unk_1045a00_Queue* self, const Unk_1045a00_List& items) {
+    if (!self->field_80.empty() || !self->field_b0.empty())
+        return false;
+    self->field_68 = Unk_1045a00_Queue::kEntering;
+    const Unk_2771620_Allocator<Unk_10461d0_T> allocator(self->field_60);
+    self->field_80 = Unk_1045a00_List(items, allocator);
+    return true;
+}
 
 // One step; whether nothing is being sent or the queue is done.
 // 0x7101045a00
 bool Unk_1045a00(void* a0) {
     Unk_1045a00_Queue* self = static_cast<Unk_1045a00_Queue*>(a0);
-    const bool waiting = self->Step();
+    const bool waiting = Unk_1045a00_Step(self);
     const bool done = self->field_6c != 0;
     return waiting || done;
 }
