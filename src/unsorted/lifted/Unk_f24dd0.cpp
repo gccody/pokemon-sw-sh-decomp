@@ -6,12 +6,8 @@
 #include <types.h>
 #include <new>
 
-struct Unk_f26880;
-struct Unk_f26880_arg1;
-struct Unk_f268a0;
-struct Unk_f268a0_arg1;
-struct Unk_f268b0;
-struct Unk_f268b0_arg1;
+struct Unk_f23d80_Self;
+struct Unk_f26880_Cell;
 struct Unk_23d4470_Callable {
     struct alignas(16) Functions {
         u64 words[4];
@@ -116,11 +112,13 @@ struct Unk_f24dd0_Self {
     Unk_f24dd0_Self_618* field_618;
 };
 PKMN_OFFSET_ASSERT(Unk_f24dd0_Self, field_618, 0x618);
-void Unk_f26880_set(const Unk_f26880*, const Unk_f26880_arg1*)
+void Unk_f26880_set(Unk_f23d80_Self* const*, const Unk_f26880_Cell*)
     __attribute__((visibility("hidden")));
 void Unk_f26890_update() __attribute__((visibility("hidden")));
-void Unk_f268a0_set(const Unk_f268a0*, Unk_f268a0_arg1*) __attribute__((visibility("hidden")));
-void Unk_f268b0_set(const Unk_f268b0*, Unk_f268b0_arg1*) __attribute__((visibility("hidden")));
+void Unk_f268a0_set(Unk_f23d80_Self* const*, Unk_f23d80_Self**)
+    __attribute__((visibility("hidden")));
+void Unk_f268b0_set(Unk_f23d80_Self* const*, Unk_f23d80_Self**)
+    __attribute__((visibility("hidden")));
 
 // 0x7100f24dd0
 void Unk_f24dd0(void* a0, bool a1) {
