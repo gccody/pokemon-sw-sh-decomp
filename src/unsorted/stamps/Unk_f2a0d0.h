@@ -8,12 +8,14 @@
 struct Unk_106dc30;
 void Unk_106dc30_set(Unk_106dc30* self);
 struct Unk_106dcb0_Return;
+bool Unk_106de30(const Unk_106dcb0_Return& id);
 bool Unk_106dfe0(const Unk_106dcb0_Return& a, const Unk_106dcb0_Return& b);
 
 // Whom a stamp is from.
 struct Unk_f2a0d0_Id {
     Unk_f2a0d0_Id() { Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(this)); }
 
+    bool IsSet() const { return Unk_106de30(reinterpret_cast<const Unk_106dcb0_Return&>(*this)); }
     bool operator==(const Unk_f2a0d0_Id& other) const {
         return Unk_106dfe0(reinterpret_cast<const Unk_106dcb0_Return&>(*this),
                            reinterpret_cast<const Unk_106dcb0_Return&>(other));
