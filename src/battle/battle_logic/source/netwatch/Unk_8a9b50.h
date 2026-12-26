@@ -275,10 +275,10 @@ public:
     virtual bool vf238(u8 client, u8 pokeId, u32 move, bool* out);
     virtual void vf239(u32* out1, u32* out2);
     virtual void vf240(u32* out1, u32* out2);
-    virtual void vf241(u32* out1, u32* out2, u32 index, u32 kind);
-    virtual void vf242(u32* out1, u32* out2, u32 index);
-    virtual void vf243(u32* out1, u32* out2, u32 index);
-    virtual void vf244(u32* out1, u32* out2, u32 index);
+    virtual void vf241(u32* out1, u32* out2, u8 index, u32 kind);
+    virtual void vf242(u32* out1, u32* out2, u8 index);
+    virtual void vf243(u32* out1, u32* out2, u8 index);
+    virtual void vf244(u32* out1, u32* out2, u8 index);
     virtual void
     vf245(u32* out1, u32* out2, u8 value, u8 pokeId, u32 arg4, u32 arg5, u32 arg6, u32 arg7);
     virtual bool vf246(u8 client, u8 index);
@@ -299,7 +299,7 @@ public:
     virtual u64 vf261();
     virtual bool vf262();
     virtual const Unk_8a9b50_Info* vf263();
-    virtual const Unk_8a9b50_Info* vf264(u32 index, u32 kind);
+    virtual const Unk_8a9b50_Info* vf264(u8 index, u32 kind);
     virtual void vf265(u64 value, u64 arg2);
     virtual u32 vf266();
     virtual u32 vf267();

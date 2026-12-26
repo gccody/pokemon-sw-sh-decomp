@@ -23,7 +23,7 @@ u16 Unk_762d70_call(const Unk_762d70*);
 void Unk_76bf30(u32, u32);
 u8 Unk_76bfa0_call();
 u32 Unk_76bfb0_call(u8);
-u16 Unk_76bfc0_call(u32);
+u16 Unk_76bfc0_call(u8);
 u32 Unk_76bfd0_call(u32);
 u8 Unk_76c000_call(u32);
 u32 Unk_764b40(Unk_239a418*);
@@ -51,7 +51,7 @@ u32 Unk_7835b0(void* a0, void* a1, u64, u64, void* a4) {
             u32 r7;
             for (;;) {
                 u32 r5 = Unk_76bfb0_call(static_cast<u8>(v1));
-                u16 r6 = Unk_76bfc0_call(v1);
+                u16 r6 = Unk_76bfc0_call(static_cast<u8>(v1));
                 r7 = Unk_76bfd0_call(v1);
                 u8 r8 = Unk_76c000_call(v1);
                 u32 r9 = Unk_764b40(static_cast<Unk_239a418*>(a1));

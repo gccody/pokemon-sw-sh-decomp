@@ -70,7 +70,7 @@ u16 Unk_762d70_call(const Unk_762d70*);
 void Unk_76bf30(u32, u32);
 u8 Unk_76bfa0_call();
 u32 Unk_76bfb0_call(u8);
-u16 Unk_76bfc0_call(u32);
+u16 Unk_76bfc0_call(u8);
 u32 Unk_76bfd0_call(u32);
 void* Unk_76c000_call(u32);
 bool Unk_7830b0(void*, void*, void*, void*, void*);
@@ -108,7 +108,7 @@ u32 Unk_782f60(void* a0, void* a1, u64 a2, u64 a3, void* a4) {
                 do {
                     Unk_782f60_Local60 l0;
                     l0.field_0 = Unk_76bfb0_call(static_cast<u8>(v1));
-                    l0.field_4 = Unk_76bfc0_call(v1);
+                    l0.field_4 = Unk_76bfc0_call(static_cast<u8>(v1));
                     u32 r4 = Unk_76bfd0_call(v1);
                     l0.field_8 = r4;
                     void* r5 = Unk_76c000_call(v1);
@@ -164,7 +164,7 @@ u32 Unk_783700(void* a0, void* a1, u64 a2, u32 a3, void* a4) {
                 do {
                     Unk_783700_Local60 l0;
                     l0.field_0 = Unk_76bfb0_call(static_cast<u8>(v1));
-                    l0.field_4 = Unk_76bfc0_call(v1);
+                    l0.field_4 = Unk_76bfc0_call(static_cast<u8>(v1));
                     u32 r4 = Unk_76bfd0_call(v1);
                     l0.field_8 = r4;
                     void* r5 = Unk_76c000_call(v1);

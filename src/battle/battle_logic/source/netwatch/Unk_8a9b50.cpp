@@ -172,22 +172,22 @@ void Unk_23b9048::vf240(u32* out1, u32* out2) {
 }
 
 // 0x71008aa020
-void Unk_23b9048::vf242(u32* out1, u32* out2, u32 index) {
+void Unk_23b9048::vf242(u32* out1, u32* out2, u8 index) {
     vf241(out1, out2, index, 1);
 }
 
 // 0x71008aa030
-void Unk_23b9048::vf243(u32* out1, u32* out2, u32 index) {
+void Unk_23b9048::vf243(u32* out1, u32* out2, u8 index) {
     vf241(out1, out2, index, 0);
 }
 
 // 0x71008aa040
-void Unk_23b9048::vf244(u32* out1, u32* out2, u32 index) {
+void Unk_23b9048::vf244(u32* out1, u32* out2, u8 index) {
     vf241(out1, out2, index, 0x11);
 }
 
 // 0x71008aa050
-void Unk_23b9048::vf241(u32* out1, u32* out2, u32 index, u32 kind) {
+void Unk_23b9048::vf241(u32* out1, u32* out2, u8 index, u32 kind) {
     *out1 = 0;
     *out2 = 0;
     switch (kind) {

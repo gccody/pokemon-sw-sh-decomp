@@ -17,7 +17,7 @@ PKMN_OFFSET_ASSERT(Unk_844b90_Local40, field_c, 0xc);
 struct Unk_844b90_Arg2 {
     void* field_0;
     u32* field_8;
-    u8 field_10;
+    bool field_10;
     u8 _11[0x7];
     void* field_18;
 };
@@ -28,7 +28,7 @@ PKMN_OFFSET_ASSERT(Unk_844b90_Arg2, field_18, 0x18);
 struct Unk_844b90_S0 {
     u64 _0[0x1];
 };
-u8 Unk_844c30(void*, void*, void*, u32, void*);
+u8 Unk_844c30(void*, void*, void*, bool, void*);
 void Unk_844620(void*, void*, void*);
 void* Unk_8291f0_getField1c60(const Unk_8291f0*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
