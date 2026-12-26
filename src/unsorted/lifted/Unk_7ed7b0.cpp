@@ -4,6 +4,7 @@
 #include <arm_neon.h>
 #include <types.h>
 
+class Unk_239a418_Handle;
 struct Unk_7ee6b0;
 struct Unk_7ee6b0_Field;
 struct Unk_7ed7b0_Self {
@@ -146,13 +147,13 @@ u16 Unk_7ef3d0(Unk_7ee6b0* a0, u32 a1) {
 }
 
 // 0x71007f4a10
-void Unk_7f4a10(void* a0, void* a1, u64 a2, u32 a3, void* a4, u32 a5, void* a6) {
+void Unk_7f4a10(void* a0, void* a1, Unk_239a418_Handle& a2, u32 a3, void* a4, u32 a5, void* a6) {
     Unk_7f4a10_Self* self = static_cast<Unk_7f4a10_Self*>(a0);
     memset(self, 0, 0xce0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x2f3) = 0xa;
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, a1, a4, a6);
-    Unk_7f4000(self, a2, a6);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a2), a6);
     Unk_7f4210(self, 1, a3, a6);
     Unk_7f4a10_Self_a10* p0 = self->field_a10;
     if (p0 != nullptr) {
@@ -167,13 +168,20 @@ void Unk_7f4a10(void* a0, void* a1, u64 a2, u32 a3, void* a4, u32 a5, void* a6) 
 }
 
 // 0x71007f4b10
-void Unk_7f4b10(void* a0, void* a1, u64 a2, u32 a3, u32 a4, void* a5, u32 a6, void* a7) {
+void Unk_7f4b10(void* a0,
+                void* a1,
+                Unk_239a418_Handle& a2,
+                u32 a3,
+                u32 a4,
+                void* a5,
+                u32 a6,
+                void* a7) {
     Unk_7f4b10_Self* self = static_cast<Unk_7f4b10_Self*>(a0);
     memset(self, 0, 0xce0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x2f3) = 0xa;
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, a1, a5, a7);
-    Unk_7f4000(self, a2, a7);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a2), a7);
     Unk_7f4210(self, 1, a3, a7);
     Unk_7f4210(self, 3, a4, a7);
     Unk_7f4b10_Self_a10* p0 = self->field_a10;

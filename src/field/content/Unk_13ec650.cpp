@@ -152,7 +152,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba6f8_Type, field_50, 0x50);
 
 extern Unk_24ba6f8_Type* Unk_24ba6f8;
 
-void Unk_d789d0(void* queue, const Unk_d74aa0_Request* request);
+void Unk_d789d0(void* queue, u64* place);
 void Unk_d78de0(Unk_d74aa0_Request* request, void* queue, bool flag);
 void Unk_e889f0(Unk_24ba6f8_Type* self, void* arg1, void* arg2);
 

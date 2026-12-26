@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+class Unk_d789d0_Target;
 struct Unk_13b09f0_Object;
 struct Unk_24ba4e0_Data_0_290_48 {
     virtual void vf0();
@@ -43,8 +44,8 @@ Unk_ca4e30_Return Unk_ec9270(void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100ca4e30
-Unk_ca4e30_Return Unk_ca4e30(void* a0) {
-    Unk_ca4e30_Self* self = static_cast<Unk_ca4e30_Self*>(a0);
+Unk_ca4e30_Return Unk_ca4e30(Unk_d789d0_Target& a0) {
+    Unk_ca4e30_Self* self = reinterpret_cast<Unk_ca4e30_Self*>(&a0);
     Unk_ca4e30_Return result;
     Unk_24ba4e0_Data_0* p0 = Unk_24ba4e0;
     Unk_24ba4e0_Data_0_290* p1 = p0->field_290;

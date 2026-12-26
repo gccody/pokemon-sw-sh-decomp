@@ -98,6 +98,20 @@ public:
         return *this;
     }
 
+    // Takes over the other's name and its string object, its own dropped first
+    // (Unk_d789d0).
+    Unk_5cfaf0_Name& operator=(Unk_5cfaf0_Name&& other) {
+        field_0 = other.field_0;
+        field_8 = other.field_8;
+        field_10 = other.field_10;
+        if (field_18) {
+            static_cast<Unk_239a4f8*>(field_18)->vf4();
+            field_18 = nullptr;
+        }
+        field_18 = other.Unk_Release();
+        return *this;
+    }
+
     bool operator==(const Unk_5cfaf0_Name& other) const { return field_0 == other.field_0; }
 
     // The string object that keeps the characters alive.

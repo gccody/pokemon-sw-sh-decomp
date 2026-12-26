@@ -4,6 +4,10 @@
 #include <stdlib.h>
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
+class Unk_23a7be8;
+
 struct Unk_136b690;
 struct Unk_cdd6b0_Self {
     u8 _0[0x2a0];
@@ -87,9 +91,9 @@ void Unk_cdd6b0(void* a0) {
 }
 
 // 0x7100cde050
-void Unk_cde050(void* a0, void* a1, void* a2) {
+void Unk_cde050(void* a0, void* a1, Unk_239a418_Ref<Unk_23a7be8> a2) {
     Unk_cde050_Self* self = static_cast<Unk_cde050_Self*>(a0);
-    Unk_cde050_Arg2_0** p2_ = static_cast<Unk_cde050_Arg2_0**>(a2);
+    Unk_cde050_Arg2_0** p2_ = reinterpret_cast<Unk_cde050_Arg2_0**>(&a2);
     if (self->field_268 < 1) {
         return;
     }
