@@ -2,38 +2,10 @@
 // Battle event handler: lowers the target's stat 7 by a stage and clears what lies on both
 // places and on the field. Placeholder names.
 #include "unsorted/unk_82e410/Calls.h"
+#include "unsorted/unk_82e410/Kinds.h"
 
 bool Unk_7ebf50(u16);
 bool Unk_7ebf20(u16);
-
-struct Unk_869210_Kinds {
-    u8 field_0[4];
-    void Unk_Add(u8 kind) {
-        const u8 index = (kind >> 3) + 1;
-        if (index < 4)
-            field_0[index] |= 1 << (kind & 7);
-    }
-    void Unk_Clear() {
-        field_0[0] = 4;
-        memset(&field_0[1], 0, 3);
-    }
-    void Unk_Fill(bool (*test)(u16)) {
-        Unk_Clear();
-        for (u32 kind = 0; kind < 22; ++kind) {
-            if (test(kind))
-                Unk_Add(kind);
-        }
-    }
-};
-
-struct Unk_869210_Arg {
-    u8 field_0;
-    u8 field_1;
-    Unk_869210_Kinds field_2;
-    bool field_6;
-
-    Unk_869210_Arg() : field_6(false) { memset(&field_2, 0, sizeof(field_2)); }
-};
 
 // 0x7100869210
 void Unk_869210(void* self, u8 pokeId) {
