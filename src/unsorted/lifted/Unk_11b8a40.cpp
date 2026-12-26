@@ -68,7 +68,7 @@ void Unk_11b8a40(void* a0, u32 a1) {
 }
 
 // 0x71011b9db0
-u32 Unk_11b9db0(u64) {
+u16 Unk_11b9db0(void*) {
     Unk_24ba4e0_Data_0* p0 = Unk_24ba4e0;
     Unk_24ba4e0_Data_0_1d8* p1 = p0->field_1d8;
     if (p1 != nullptr) {

@@ -98,7 +98,8 @@ public:
 
     Unk_241a398* field_68;
     Unk_1210560_Listener* field_70;
-    u8 _78[0x88];
+    u8 _78[0x8];
+    Unk_23d4470_Callable field_80;
     contents::pokecamp::pb::CookingMatchingData field_100;
     u8 _130[0x8];
     u64 field_138;
@@ -124,6 +125,55 @@ inline u32 Unk_12108d0_State(contents::pokecamp::pb::CookingMatchingData_Status 
     if (status == contents::pokecamp::pb::CookingMatchingData_Status_NO)
         state = 7;
     return state;
+}
+
+void Unk_1210f10(void* storage) __attribute__((visibility("hidden")));
+void Unk_1210f50_update() __attribute__((visibility("hidden")));
+struct Unk_1210f60;
+struct Unk_1210f60_arg1;
+void Unk_1210f60_set(const Unk_1210f60*, Unk_1210f60_arg1*) __attribute__((visibility("hidden")));
+struct Unk_1210f70;
+struct Unk_1210f70_arg1;
+void Unk_1210f70_set(const Unk_1210f70*, Unk_1210f70_arg1*) __attribute__((visibility("hidden")));
+
+inline void Unk_1210b40_Dispose(Unk_23d4470_Callable& callable) {
+    if (void (*manager)(void*) = callable.field_8) {
+        callable.Clear();
+        manager(callable.field_20);
+    }
+}
+
+// Everyone's still to answer.
+inline void Unk_120fb90_Ask(Unk_2423640_Member* members, const u64* peers, u64 count) {
+    for (u64 i = 0; i < count; ++i) {
+        members[i].field_0 = peers[i];
+        members[i].field_8 = 2;
+    }
+}
+
+// 0x710120fb90: asks the session's others, all of whom are still to answer but this one.
+void Unk_120fb90(u64 object) {
+    Unk_2423640* self = reinterpret_cast<Unk_2423640*>(object);
+    Unk_1061830_Peers peers = Unk_1061830(Unk_27d1048).m_value;
+    for (Unk_2423640_Member& member : self->field_148) {
+        member.field_0 = 0;
+        member.field_8 = 0;
+        Unk_239a418_Ref<Unk_239a418> object(std::move(member.field_10));
+    }
+    Unk_120fb90_Ask(self->field_148, peers.m_data, peers.m_size);
+    self->field_148[0].field_8 = 1;
+    self->field_100.set_message_type(contents::pokecamp::pb::CookingMatchingData_Type_REQUEST);
+    self->field_100.set_status_p0(contents::pokecamp::pb::CookingMatchingData_Status_YES);
+    self->field_100.set_status_p1(contents::pokecamp::pb::CookingMatchingData_Status_WAIT);
+    self->field_100.set_status_p2(contents::pokecamp::pb::CookingMatchingData_Status_WAIT);
+    self->field_100.set_status_p3(contents::pokecamp::pb::CookingMatchingData_Status_WAIT);
+    Unk_1210b40_Dispose(self->field_80);
+    *reinterpret_cast<Unk_2423640**>(self->field_80.field_20) = self;
+    self->field_80.field_0 = reinterpret_cast<u64>(&Unk_1210f10);
+    self->field_80.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_1210f50_update);
+    self->field_80.field_10 = reinterpret_cast<u64>(&Unk_1210f60_set);
+    self->field_80.field_18 = reinterpret_cast<u64>(&Unk_1210f70_set);
+    self->field_140 = 1;
 }
 
 // 0x7101210040: the peer it's told of, or the session's first (index 0).
@@ -169,13 +219,6 @@ void Unk_12108d0(Unk_2423640* self, const contents::pokecamp::pb::CookingMatchin
                 continue;
         }
         self->field_148[index].field_8 = Unk_12108d0_State(status);
-    }
-}
-
-inline void Unk_1210b40_Dispose(Unk_23d4470_Callable& callable) {
-    if (void (*manager)(void*) = callable.field_8) {
-        callable.Clear();
-        manager(callable.field_20);
     }
 }
 
