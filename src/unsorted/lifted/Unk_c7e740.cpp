@@ -5,6 +5,7 @@
 #include <new>
 
 #include "gflib3/Unk_5e2bc0.h"
+#include "gflib3/lua/Unk_65b490.h"
 
 struct Unk_239a418;
 struct Unk_c7e740_Self_18;
@@ -611,7 +612,6 @@ struct Unk_236d3d8 {
     virtual void vf1();
     Unk_236d3d8() {}
 };
-void Unk_65b6a0(void*);
 
 // 0x7100c7e740
 Unk_23dd760::~Unk_23dd760() {
@@ -792,7 +792,7 @@ Unk_23e0710::~Unk_23e0710() {
     void* p4 = field_170;
     field_170 = nullptr;
     if (p4 != nullptr) {
-        Unk_65b6a0(p4);
+        static_cast<Unk_65b490*>(p4)->~Unk_65b490();
         field_178->vf3(p4, field_180, field_188);
     }
     new (reinterpret_cast<u8*>(this) + 0x60) Unk_236d3d8;

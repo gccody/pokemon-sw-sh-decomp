@@ -1378,11 +1378,15 @@ type-erased wrapper, see "What's left open") and the missing
   a sol2 string (`sol:`, `usertype`, `metatable`, ...; the other hits are
   Lua's own). One other TU uses sol2: around `0x710065b6a0`-`0x710065c034`,
   next to code that opens the Lua standard libraries (`0x710065ba20`
-  references `"debug"`, `"io"`, `"base"`, ...), probably the owner of the
+  references `"debug"`, `"io"`, `"base"`, ...), the owner of the
   `sol::state`. The linker kept its copy of
   `sol::basic_reference<false>::move_assign<false>` (`0x710065bf00`, 308
   bytes), which five instances of this block call. It's named, and matches
-  with the same source.
+  with the same source. That TU is gflib3's Lua machine,
+  `src/gflib3/lua/Unk_65b490.cpp` (`0x710065b490`-`0x710065c700`), built as
+  C++14 too (its functions are the same with and without `NDEBUG`): it holds a
+  `sol::state` that allocates from a heap, and all of its 17 functions match,
+  13 of them sol2's or libc++'s instances.
 
 `data/areas.csv` gets no row for it: it is template code inside one Game
 Freak TU, not a separately built library, and the `game` row already says
