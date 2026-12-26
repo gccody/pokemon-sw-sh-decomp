@@ -173,6 +173,47 @@ PKMN_OFFSET_ASSERT(Unk_13ebd80_Context, field_84, 0x84);
 // src/unsorted/unk_8bf520/Unk_66efd0.cpp
 u32 Unk_66efe0(Unk_66efd0* self, s64 offset, u64** out);
 
+// The arguments of 0x71013eb1c0: eight slots (field_0 isn't read).
+struct Unk_13eb1c0_Args {
+    s64 field_0;
+    s64 field_8;
+    s64 field_10;
+    s64 field_18;
+    u64 field_20;
+    s64 field_28;
+    s64 field_30;
+    s64 field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_13eb1c0_Args, field_38, 0x38);
+
+// 0x71013eb1c0
+s64 Unk_13eb1c0(Unk_66efd0* self, const Unk_13eb1c0_Args* args) {
+    Unk_239a418_Ref2<Unk_8e1ef0_Manager> owner = Unk_24ba5a8->field_68;
+    Unk_239a418_Allocator* allocator = Unk_24ba560->field_68;
+    Unk_d738b0_Request request;
+    request.field_4 = args->field_8;
+    request.field_8 = args->field_10;
+    request.field_c = args->field_18;
+    request.field_18 = args->field_20;
+    request.field_10 = args->field_28;
+    request.field_20 = args->field_30;
+    request.field_24 = args->field_38;
+    if (request.field_4 != 0) {
+        request.field_0 = 1;
+    } else if (request.field_c != 0) {
+        request.field_0 = 1;
+    } else {
+        Unk_14522a0_Result result;
+        Unk_14522a0(&result, allocator, request.field_8);
+        request.field_0 = result.field_2;
+    }
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = Unk_d738b0(owner, request);
+    Unk_d754d0_set(reinterpret_cast<Unk_d754d0*>(Lock(handle).m_ptr), false, false);
+    Unk_d754f0_set(reinterpret_cast<Unk_d754f0*>(Lock(handle).m_ptr), true);
+    Unk_66efd0_update(self, 0xc);
+    return 0;
+}
+
 // The arguments of 0x71013eb6a0: seven slots (field_0 isn't read).
 struct Unk_13eb6a0_Args {
     s64 field_0;

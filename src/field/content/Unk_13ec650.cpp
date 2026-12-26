@@ -198,16 +198,21 @@ s64 Unk_13ec7d0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     return 0;
 }
 
-// NON_MATCHING: the lock's result is a select (csel) here, branched on and
-// threaded through the call in the original (which calls Unk_d36be0_call on
-// two paths and releases without a null test); registers differ from there.
+// Asks what the handle locks to.
+inline bool Unk_13ec8d0_Ask(Unk_239a418_Handle* handle) {
+    Unk_239a418_Ref<Unk_23e9640> object = Unk_Lock<Unk_23e9640>(handle);
+    return Unk_d36be0_call(object.m_ptr);
+}
+
 // 0x71013ec8d0
 s64 Unk_13ec8d0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
-    Unk_239a418_Ref<Unk_239a418_Handle> handle(Unk_249f330->field_50);
-    if (handle.m_ptr == nullptr || handle.m_ptr->field_54.load() == 0)
+    const Unk_239a418_Ref<Unk_239a418_Handle>& field = Unk_249f330->field_50;
+    if (field.m_ptr == nullptr)
         return 0;
-    Unk_239a418_Ref<Unk_23e9640> object = Unk_Lock<Unk_23e9640>(handle.m_ptr);
-    return !Unk_d36be0_call(object.m_ptr);
+    Unk_239a418_Ref<Unk_239a418_Handle> handle(field);
+    if (handle.m_ptr->field_54.load() == 0)
+        return 0;
+    return !Unk_13ec8d0_Ask(handle.m_ptr);
 }
 
 // 0x71013eca70
