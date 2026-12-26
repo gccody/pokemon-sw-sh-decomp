@@ -100,7 +100,7 @@ public:
 
     // Takes over the other's name and its string object, its own dropped first
     // (Unk_d789d0).
-    Unk_5cfaf0_Name& operator=(Unk_5cfaf0_Name&& other) {
+    void Unk_Take(Unk_5cfaf0_Name& other) {
         field_0 = other.field_0;
         field_8 = other.field_8;
         field_10 = other.field_10;
@@ -109,7 +109,6 @@ public:
             field_18 = nullptr;
         }
         field_18 = other.Unk_Release();
-        return *this;
     }
 
     bool operator==(const Unk_5cfaf0_Name& other) const { return field_0 == other.field_0; }

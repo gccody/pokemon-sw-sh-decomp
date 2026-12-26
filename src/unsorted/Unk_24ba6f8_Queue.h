@@ -30,6 +30,14 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_23a7be8, 0x90);
 
+// Tests the other reference where the class's own copies test the new one (Unk_d783e0).
+template <>
+inline Unk_239a4c0_Ref<Unk_23a7be8>::Unk_239a4c0_Ref(const Unk_239a4c0_Ref& other)
+    : m_ptr(other.m_ptr) {
+    if (other.m_ptr)
+        static_cast<Unk_239a4f8*>(other.m_ptr)->vf3();
+}
+
 struct Unk_24ba6f8_Queue {
     struct Unk_3a8 {
         Unk_239a418_Ref<Unk_239a418> field_0;
