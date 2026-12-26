@@ -49,7 +49,6 @@ void Unk_d22330(void*, u64, u32);
 void Unk_d22630(void*, void*, f32);
 u32 Unk_d22ce0(void*, void*);
 void Unk_d23150(void*);
-bool Unk_d237f0(void*, void*);
 bool Unk_d23d00(void*, u32);
 u64 Unk_13fab20(void*);
 Unk_239a418_Ref<Unk_2434918> Unk_13faae0(void*, u64);
@@ -98,6 +97,7 @@ public:
     bool field_148;
     void* field_150;
     bool field_158;
+    bool Unk_Found(Unk_13cffe0* step);
 };
 PKMN_OFFSET_ASSERT(Unk_2435880, field_108, 0x108);
 PKMN_OFFSET_ASSERT(Unk_2435880, field_138, 0x138);
@@ -105,6 +105,13 @@ PKMN_OFFSET_ASSERT(Unk_2435880, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_2435880, field_158, 0x158);
 
 // An object that's there as a T, or null.
+// What a step of the list does after its wait.
+enum class Unk_Wait : u32 {
+    kGoOn,
+    kFound,
+    kLate,
+};
+
 template <class T, class U>
 inline T* Unk_Cast(U& object) {
     Unk_239a498& interface = object;
@@ -116,11 +123,18 @@ inline bool Unk_Same(const u64& a, const u64& b) {
     return a == b;
 }
 
+bool Unk_d237f0(void*, void*);
 bool Unk_13cf180(void* a0);
+inline bool Unk_2435880::Unk_Found(Unk_13cffe0* step) {
+    for (Unk_13d0200& name : step->field_88) {
+        bool is = Unk_d237f0(&field_140, &name);
+        if (!Unk_d23d00(&field_140, 0) && is)
+            return true;
+    }
+    return false;
+}
 u32 Unk_13cf320(void* a0);
 
-// NON_MATCHING: the original adds one to the step's number on both ways to the
-// next step (here the addition is shared), and tests the wait against 90, not 91.
 // 0x71013cefe0
 bool Unk_2435880::vf7(bool value) {
     if (!value)
@@ -129,48 +143,51 @@ bool Unk_2435880::vf7(bool value) {
         return false;
     field_148 = true;
     while (field_138 < field_108.size()) {
-        if (field_100 == 0) {
-            u32 result = Unk_13cf320(this);
-            if (result == 0) {
-                field_138++;
-                continue;
-            }
-            if (result == 2) {
-                field_100 = 1;
+        switch (field_100) {
+            case 0: {
+                u32 result = Unk_13cf320(this);
+                if (result == 0) {
+                    field_138++;
+                    continue;
+                }
+                if (result == 1) {
+                    field_100 = 1;
+                    break;
+                }
+                if (result == 2) {
+                    field_100 = 1;
+                    return false;
+                }
                 return false;
             }
-            if (result != 1)
-                return false;
-            field_100 = 1;
-        } else if (field_100 != 1) {
-            return true;
+            case 1:
+                break;
+            default:
+                return true;
         }
         if (field_13c++ < Unk_Step()->field_b8)
             return false;
         Unk_13cffe0* step = Unk_Step();
-        bool done = step->field_88.size() == 0;
-        if (!done) {
-            for (Unk_13d0200& name : step->field_88) {
-                bool is = Unk_d237f0(&field_140, &name);
-                if (!Unk_d23d00(&field_140, 0) && is) {
-                    done = true;
-                    break;
-                }
-            }
-        }
-        if (!done) {
-            if (field_13c <= 90)
+        Unk_Wait wait = Unk_Wait::kGoOn;
+        if (step->field_88.size() == 0 || Unk_Found(step))
+            wait = Unk_Wait::kFound;
+        else if (field_13c > 90)
+            wait = Unk_Wait::kLate;
+        switch (wait) {
+            case Unk_Wait::kFound:
+                field_13c = 0;
+                field_138++;
+                field_100 = 0;
+                continue;
+            case Unk_Wait::kLate:
+                Unk_d23150(&field_140);
+                field_13c = 0;
+                field_138++;
+                field_100 = 0;
                 return false;
-            Unk_d23150(&field_140);
-            field_13c = 0;
-            field_100 = 0;
-            field_138++;
-            return false;
+            case Unk_Wait::kGoOn:
+                return false;
         }
-        s32 next = field_138 + 1;
-        field_13c = 0;
-        field_100 = 0;
-        field_138 = next;
     }
     return true;
 }

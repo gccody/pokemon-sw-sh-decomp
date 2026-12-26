@@ -26,6 +26,7 @@ public:
     virtual Unk_239a418* vf11(u32 index);  // a member
     virtual bool vf12();
     virtual void vf13(Unk_23a7be8* other);
+    virtual void vf14();
 
     u8 _58[0x38];
 };

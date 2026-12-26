@@ -89,7 +89,9 @@ struct Unk_27e06e0_Data_0_d0_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27e06e0_Data_0_d0_0, field_48, 0x48);
 Unk_13471e0_Store* Unk_137e480(Unk_24ba4e0_Type*, const s32&);
-Unk_239a418_Ref<void> Unk_139d810(void*, void*);
+struct Unk_27e06e0_Data;
+struct Unk_2433558_Entry;
+Unk_239a418_Ref<void> Unk_139d810(Unk_27e06e0_Data*, const Unk_2433558_Entry*);
 extern void* Unk_24ba4e0;
 extern u8 Unk_1f347f8;
 extern Unk_27e06e0_Data_0* Unk_27e06e0;
@@ -171,7 +173,8 @@ void Unk_139d6a0(u64 a0) {
         v6 = 0;
     }
     do {
-        Unk_139d810(p2, reinterpret_cast<void*>(a0 + 0x60 + v6));
+        Unk_139d810(reinterpret_cast<Unk_27e06e0_Data*>(p2),
+                    reinterpret_cast<const Unk_2433558_Entry*>(a0 + 0x60 + v6));
         v6 = v6 + 0xc0;
     } while (v6 != 0x6000);
 }

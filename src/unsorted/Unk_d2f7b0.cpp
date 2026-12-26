@@ -104,24 +104,35 @@ inline T* Unk_Temporary(T&& value) {
     return &value;
 }
 
+// What the character does next.
+enum class Unk_Next : u32 {
+    kStay,
+    kDone,
+    kLate,
+};
+
 // 0x7100d2f7b0
-// NON_MATCHING: the original compares the counter with 60 (b.le); here it becomes 61 (b.lt).
 bool Unk_d2f7b0(Unk_d2f7b0_Self* self) {
     using Ref = Unk_239a418_Ref<Unk_239a418_Handle>;
     Ref handle = self->field_70->vf2();
+    Unk_Next next = Unk_Next::kStay;
     if (Unk_d2f7b0_Character* object = Unk_Cast<Unk_23ea898>(self->field_70)) {
-        if (!Unk_d23d00(Unk_Temporary(Ref(handle)), 0) && object->vf63()) {
+        if (!Unk_d23d00(Unk_Temporary(Ref(handle)), 0) && object->vf63())
+            next = Unk_Next::kDone;
+    } else if (Unk_d24210(Unk_Temporary(Ref(handle)))) {
+        next = Unk_Next::kDone;
+    }
+    if (next == Unk_Next::kStay && self->field_140++ > 60)
+        next = Unk_Next::kLate;
+    switch (next) {
+        case Unk_Next::kDone:
             self->field_140 = 0;
             return true;
-        }
-    } else if (Unk_d24210(Unk_Temporary(Ref(handle)))) {
-        self->field_140 = 0;
-        return true;
+        case Unk_Next::kLate:
+            self->field_140 = 0;
+            Unk_d23150(Unk_Temporary(Ref(handle)));
+            return true;
+        default:
+            return false;
     }
-    if (self->field_140++ > 60) {
-        self->field_140 = 0;
-        Unk_d23150(Unk_Temporary(Ref(handle)));
-        return true;
-    }
-    return false;
 }

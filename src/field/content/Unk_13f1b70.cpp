@@ -7,6 +7,7 @@
 
 #include "field/content/Unk_13f1360.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_VectorMath.h"
 #include "unsorted/Unk_d0c0.h"
 
 // 0x7100d7b040: what is kept under the id (a reference).
@@ -27,13 +28,13 @@ f32 Unk_990590(f32 x, f32 z);
 // What 0x7100d20d30 asks of an object: where to go, facing which way.
 struct Unk_d20d30_Request {
     float32x4_t field_0;  // the position
-    f32 field_10;         // the angle
-    f32 field_14;
-    u8 field_18;
-    u8 field_19;
-    u8 field_1a;
-    f32 field_1c;
-    Unk_5cfaf0_Name field_20;
+    f32 field_10 = 0.0f;  // the angle
+    f32 field_14 = 10.0f;
+    u8 field_18 = 0;
+    u8 field_19 = 0;
+    u8 field_1a = 0;
+    f32 field_1c = 0.0f;
+    Unk_5cfaf0_Name field_20{""};
 };
 PKMN_OFFSET_ASSERT(Unk_d20d30_Request, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_d20d30_Request, field_1c, 0x1c);
@@ -158,9 +159,6 @@ s64 Unk_13f1f70_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     return 1;
 }
 
-// NON_MATCHING: the first Newton step's fmul has its operands the other way round
-// (as in HaxeVector2::Normalize), and the name's stores pair differently (the
-// original reuses x8 for the hash and the string).
 // 0x71013f1ff0
 s64 Unk_13f1ff0_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     s64 id = args->field_8;
@@ -170,27 +168,16 @@ s64 Unk_13f1ff0_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
         return 0;
     Unk_239a418_Ref<Unk_13f6c00_Object> ref(object);
     Unk_13f1360_Object* player = Unk_d25bd0();
-    float32x4_t dir = vsubq_f32(player->field_b0, object->field_b0);
-
-    float32x4_t sq = vmulq_f32(dir, dir);
-    float32x2_t sum = vadd_f32(vget_high_f32(sq), vget_low_f32(sq));
-    sum = vpadd_f32(sum, sum);
-    float32x4_t lengthSq = vcombine_f32(sum, sum);
-    float32x4_t rsqrt = vrsqrteq_f32(lengthSq);
-    for (int i = 0; i < 2; i++)
-        rsqrt = vmulq_f32(rsqrt, vrsqrtsq_f32(rsqrt, vmulq_f32(rsqrt, lengthSq)));
-    uint32x4_t nonzero = vmvnq_u32(vceqq_f32(lengthSq, vdupq_n_f32(0.0f)));
-    dir = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(vmulq_f32(dir, rsqrt)), nonzero));
-
-    float32x4_t offset = {0.65f, 0.0f, 0.0f, 0.0f};
-    float32x4_t target =
-        vaddq_f32(object->field_b0, vaddq_f32(vmulq_f32(dir, vdupq_n_f32(76.0f)), offset));
-    f32 angle = Unk_990590(-vgetq_lane_f32(dir, 0), -vgetq_lane_f32(dir, 2));
-    Unk_d20d30_Request request = {
-        target, angle, 10.0f, 0, 1, 0, static_cast<f32>(time), Unk_5cfaf0_Name(""),
-    };
-    s64 playerId = player->field_1a0;
-    Unk_d20d30(playerId, request);
+    const float32x4_t dir = Unk_Normalize(player->field_b0 - object->field_b0);
+    const float32x4_t target =
+        object->field_b0 + (dir * vdupq_n_f32(76.0f) + float32x4_t{0.65f, 0.0f, 0.0f, 0.0f});
+    const f32 angle = Unk_990590(-vgetq_lane_f32(dir, 0), -vgetq_lane_f32(dir, 2));
+    Unk_d20d30_Request request;
+    request.field_0 = target;
+    request.field_10 = angle;
+    request.field_19 = 1;
+    request.field_1c = static_cast<f32>(time);
+    Unk_d20d30(static_cast<s64>(player->field_1a0), request);
     return 1;
 }
 

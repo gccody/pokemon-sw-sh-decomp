@@ -163,3 +163,30 @@ s64 Unk_13ea190_call(Unk_13bd600_Script*, const Unk_13bd600_Arg* args) {
     Unk_13e8120_Ref owner(Unk_24ba4e0->field_1e8);
     return reinterpret_cast<Unk_2432540*>(owner.m_ptr)->Unk_136b5e0(pokemon.m_ptr);
 }
+
+// The player's party.
+inline Unk_13e8120_Ref Unk_13e8120_PartyOf() {
+    Unk_13e8120_Ref player(Unk_24ba5a8->field_90.m_ptr);
+    return Unk_13e8120_Ref(reinterpret_cast<const Unk_24ba5a8_90*>(player.m_ptr)->field_58.m_ptr);
+}
+
+// Tests the Pokemon at a place of the party, or every one of them (a place below 0).
+// 0x71013e86b0 (Shield 0x71013e86e0)
+s64 Unk_13e86b0_call(Unk_13bd600_Script*, const Unk_13bd600_Arg* args) {
+    s32 place = args[1].i;
+    Unk_13e8120_Ref party = Unk_13e8120_PartyOf();
+    if (place < 0) {
+        for (u32 i = 0; i < Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(party.m_ptr));
+             i++) {
+            if (Unk_13e8120_Test(Unk_13e8120_Ref(static_cast<Unk_239a418*>(
+                    reinterpret_cast<Unk_13e8120_Party*>(party.m_ptr)->vf10(i)))))
+                return 1;
+        }
+    } else if (static_cast<u32>(place) <
+               Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(party.m_ptr))) {
+        if (Unk_13e8120_Test(Unk_13e8120_Ref(static_cast<Unk_239a418*>(
+                reinterpret_cast<Unk_13e8120_Party*>(party.m_ptr)->vf10(place)))))
+            return 1;
+    }
+    return 0;
+}
