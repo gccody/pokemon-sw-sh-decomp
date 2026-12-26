@@ -58,16 +58,39 @@ PKMN_OFFSET_ASSERT(Unk_239c100, field_210, 0x210);
 PKMN_OFFSET_ASSERT(Unk_239c100, field_244, 0x244);
 PKMN_OFFSET_ASSERT(Unk_239c100, field_260, 0x260);
 
-// Two other classes on Unk_239c100, made here (their constructors,
-// 0x7100ed1cd0 and 0x7100eeb420, and their destructors aren't written here).
+// What makes the images of a frame, as far as is known: its buffers at a half of the size.
+class Unk_24ba728_Buffers : public Unk_239a418 {
+public:
+    u8 _60[0xa8 - 0x60];
+    Unk_Ref field_a8;
+};
+struct Unk_24ba728_Type {
+    u8 _0[0x168];
+    Unk_239a418_Ref<Unk_24ba728_Buffers> field_168;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba728_Type, field_168, 0x168);
+extern Unk_24ba728_Type* Unk_24ba728;
+
+// Two other classes on Unk_239c100, made here (the constructor of the second, 0x7100eeb420, and
+// their destructors aren't written here).
 class Unk_23f7780 : public Unk_239c100 {
 public:
     Unk_23f7780();
     ~Unk_23f7780() override;
 
-    u8 field_268[0x10];
+    u64 field_268;
+    bool field_270 = false;
 };
 static_assert(sizeof(Unk_23f7780) == 0x278, "Unk_23f7780");
+
+// 0x7100ed1cd0
+Unk_23f7780::Unk_23f7780()
+    : Unk_239c100(Unk_5cfad0_Literal("DownsizedBufferPath").Unk_5cfad0(), 2) {
+    field_1a8 = 0x7fffffff;
+    field_b0 = Unk_Ref(Unk_24ba728->field_168.m_ptr);
+    field_130 = Unk_Ref(Unk_24ba728->field_168.m_ptr->field_a8);
+    field_268 = 0;
+}
 
 class Unk_23f8680 : public Unk_239c100 {
 public:
@@ -132,21 +155,26 @@ Unk_ed9480::~Unk_ed9480() {}
 
 class Unk_23f7ae0;
 
+// Unk_239c100's vf15 (src/gflib3/Unk_239b8d8.h declares it without the object it takes).
+void Unk_6091a0(void* self, void* object);
+
 // Assigns by copy and swap: the old reference goes with the copy.
 template <class T>
 void Unk_CopyAssign(Unk_239a418_Ref<T>& to, Unk_239a418_Ref<T> from) {
     std::swap(to.m_ptr, from.m_ptr);
 }
 
+// The name Unk_23f7ae0 and Unk_23f7c08 are made with (0x71023f7ac8).
+extern const Unk_5cfad0_Literal Unk_23f7ac8;
+
 // A class on Unk_239bb58 (vtable 0x71023f7c18), made by Unk_23f7be8 with
 // Unk_New::Create (0x7100ed9dc0, instantiated by Unk_23f7be8's constructor).
-// NON_MATCHING (0x7100ed9dc0): its constructor is inline there, and calls
-// Unk_239bb58's (0x7100600a30, with 0 and true), which
-// src/gflib3/Unk_239bb58.h doesn't declare; it then sets the base's name at
-// +0x80 (Unk_23f7ac8), which the header declares as separate fields. Here it
-// gets the implicit constructor.
 class Unk_23f7c08 : public Unk_239bb58 {
 public:
+    // Inline: in 0x7100ed9dc0. The base's name is at +0x80.
+    Unk_23f7c08() : Unk_239bb58(0, true) {
+        reinterpret_cast<Unk_5cfaf0_Name&>(field_80) = Unk_23f7ac8.Unk_5cfad0();
+    }
     ~Unk_23f7c08() override;
     const Unk_239a418_Type* vf_type() override;
     void vf7() override;
@@ -189,9 +217,6 @@ public:
 static_assert(sizeof(Unk_23f7ae0) == 0x288, "Unk_23f7ae0");
 PKMN_OFFSET_ASSERT(Unk_23f7ae0, field_268, 0x268);
 
-// The name Unk_23f7ae0 and Unk_23f7c08 are made with (0x71023f7ac8).
-extern const Unk_5cfad0_Literal Unk_23f7ac8;
-
 // 0x7100ed95f0
 Unk_23f7ae0::Unk_23f7ae0(Unk_239a418_Allocator* allocator)
     : Unk_239c100(Unk_23f7ac8.Unk_5cfad0(), 2) {
@@ -199,13 +224,12 @@ Unk_23f7ae0::Unk_23f7ae0(Unk_239a418_Allocator* allocator)
 }
 
 // Inline: in 0x7100ed9770, Unk_2771620_MakeUnique<Unk_23f7be8>.
-// NON_MATCHING (0x7100ed9770): Unk_239c100's vf15 (0x71006091a0) takes the
-// object made here, but src/gflib3/Unk_239b8d8.h declares it without a
-// parameter.
+// NON_MATCHING: which of x21 and x22 holds the object and which the thread's allocators.
+// 0x7100ed9770
 inline Unk_23f7be8::Unk_23f7be8(Unk_23f7ae0* owner, Unk_239a418_Allocator* allocator)
     : field_8(owner) {
     field_10 = Unk_239a418_Ref<Unk_23f7c08>(Unk_New().Create<Unk_23f7c08>(allocator));
-    field_8->vf15();
+    Unk_6091a0(field_8, field_10.m_ptr);
 }
 
 // 0x7100ed9880

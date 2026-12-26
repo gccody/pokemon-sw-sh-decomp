@@ -489,7 +489,7 @@ public:
     virtual void vf224();
     virtual void vf225();
     virtual void vf226();
-    virtual void vf227();
+    virtual u32 vf227(u32 index);
     virtual void vf228();
     virtual void vf229();
     virtual void vf230();

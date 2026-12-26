@@ -89,8 +89,11 @@ struct Unk_a6acf0_Locald0 {
 };
 PKMN_OFFSET_ASSERT(Unk_a6acf0_Locald0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_a6acf0_Locald0, field_20, 0x20);
+struct Unk_991bc0_Vec4 {
+    float32x4_t field_0;
+};
 struct Unk_23c3da8 {
-    Unk_23c3da8(void*, u32, u32, float32x4_t, float32x4_t);
+    Unk_23c3da8(Unk_991bc0_Vec4 from, Unk_991bc0_Vec4 to, void* callable, u32 frames, u32 ease);
     u64 _0[0x1];
     Unk_a6acf0_Arg1* field_8;
     Unk_23c3da8* field_10;
@@ -156,7 +159,7 @@ Unk_23c3da8* Unk_New::Unk_a6acf0(void* a0, void* a1, void* a2, void* a3, void* a
             reinterpret_cast<void (*)(void*, void*)>(v0)(p2_->field_20, l0.field_20);
             *reinterpret_cast<Unk_Block<0x20>*>(&l0) = *reinterpret_cast<Unk_Block<0x20>*>(p2_);
         }
-        new (r0) Unk_23c3da8(&l0, *p5_, *p6_, *p3_, *p4_);
+        new (r0) Unk_23c3da8({*p3_}, {*p4_}, &l0, *p5_, *p6_);
         u64 v1 = l0.field_8;
         if (v1 != 0) {
             void* p0 = l0.field_20;

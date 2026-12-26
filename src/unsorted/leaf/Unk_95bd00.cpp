@@ -859,37 +859,6 @@ void Unk_96cce0_set(const Unk_96cce0* self, Unk_96cce0_arg1* value) {
     value->field_0 = self->field_0;
 }
 
-// 0x710096d2b0
-void Unk_96d2b0_update() {}
-
-struct Unk_96d2c0 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_96d2c0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_96d2c0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_96d2c0, field_10, 0x10);
-
-// 0x710096d2c0
-void Unk_96d2c0_set(const Unk_96d2c0* self, Unk_96d2c0* value) {
-    *value = *self;
-}
-
-struct Unk_96d2e0 {
-    u64 field_0;
-    u64 field_8;
-    u64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_96d2e0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_96d2e0, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_96d2e0, field_10, 0x10);
-
-// 0x710096d2e0
-void Unk_96d2e0_set(const Unk_96d2e0* self, Unk_96d2e0* value) {
-    *value = *self;
-}
-
 struct Unk_96d950_0 {
     u8 _0[0x3c0];
     u64 field_3c0;

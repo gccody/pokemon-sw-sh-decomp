@@ -495,7 +495,8 @@ void Unk_e80580(u64, bool, bool);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 u64 Unk_c71600(void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_e69bb0(void*, void*);
+struct Unk_e69bb0_Self;
+void Unk_e69bb0(Unk_e69bb0_Self*, void*);
 void Unk_e6ac40(void*);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
@@ -609,7 +610,7 @@ void Unk_e691c0(void* a0, void* a1, void* a2) {
             if (p5 != nullptr) {
                 reinterpret_cast<Unk_e691c0_Arg1_0_48*>(&p5->field_48)->vf3();
             }
-            Unk_e69bb0(p1_->field_8, self->field_20);
+            Unk_e69bb0(reinterpret_cast<Unk_e69bb0_Self*>(p1_->field_8), self->field_20);
         }
     }
     if (p2 == nullptr) {

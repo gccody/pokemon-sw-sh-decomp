@@ -558,6 +558,123 @@ void Unk_9b5590(Unk_9b4c70_Self* self, u32 pos, u16 effect) {
     }
 }
 
+// 0x71009b4380
+// NON_MATCHING: the original keeps the address of field_1704[0] for the first of the unrolled
+// steps.
+void Unk_9b4380(Unk_9b4c70_Self* self, u32 count, u32 arg2, const u8* ids) {
+    if (Unk_27d6bc0 != 0x5fd) {
+        Unk_27d6bc0 = 0x5fd;
+    }
+    Unk_9411c0(self);
+    if (!self->field_1764) {
+        self->field_16fc = self->vf230(ids[0]);
+        self->field_1700 = self->vf230(ids[0]);
+        for (u32 i = 0; i < 7; i++)
+            self->field_1704[i] = 0xff;
+    }
+    u32 at = 0;
+    for (u32 i = 0; i < 7; i++) {
+        if (self->field_1704[i] == 0xff) {
+            self->field_1704[i] = self->vf230(ids[at]);
+            if (++at >= count)
+                break;
+        }
+    }
+    self->field_1768 = arg2;
+    self->field_16f4 = 0;
+}
+
+// 0x71009b5810
+// NON_MATCHING: the original knows that the second reference isn't null when it lets go of it, and
+// that the third is null on its own path.
+void Unk_9b5810(Unk_9b4c70_Self* self, u32 pos, u32 arg2, u16 effect) {
+    if (Unk_27d6bc0 != 0x7f3) {
+        Unk_27d6bc0 = 0x7f3;
+    }
+    if (effect >= 0xeb) {
+        self->field_16f4 = 0xff;
+        return;
+    }
+    Unk_9411c0(self);
+    self->field_16fc = pos;
+    self->field_1700 = arg2;
+    self->field_1704[0] = arg2;
+    self->field_16f4 = 0;
+    if (self->GetPoke(pos).m_ptr != nullptr && self->GetPoke(pos).m_ptr->vf50() &&
+        Unk_97ef10(self->GetPoke(pos).m_ptr)) {
+        if (effect == 0xe5 || effect == 0xe6) {
+            self->field_1730 =
+                reinterpret_cast<Unk_9b4c70_Poke*>(self->GetPoke(self->field_16fc).m_ptr)
+                    ->field_4a9;
+            self->field_16f4 = 0x32;
+            self->field_1728 = effect;
+        } else {
+            Unk_95a2a0(self, effect, false);
+            if (effect == 0x45)
+                self->field_16f4 = 0x64;
+        }
+        return;
+    }
+    self->field_16f4 = 0xff;
+}
+
+// 0x71009b5a00
+bool Unk_9b5a00(Unk_9b4c70_Self* self) {
+    if (Unk_27d6bc0 != 0x818) {
+        Unk_27d6bc0 = 0x818;
+    }
+    const Unk_95abd0* player = reinterpret_cast<const Unk_95abd0*>(self);
+    switch (self->field_16f4) {
+        case 0:
+            if (Unk_95abd0_check(player)) {
+                Unk_9530b0(self, 0, 0);
+                return true;
+            }
+            break;
+        case 0x32:
+            if (self->field_1730)
+                self->field_16f4 = 0x33;
+            else
+                self->field_16f4 = 0x35;
+            break;
+        case 0x33:
+            Unk_95a2a0(self, 0x34, false);
+            self->field_16f4 = 0x34;
+            break;
+        case 0x34:
+            if (Unk_95abd0_check(player))
+                self->field_16f4 = 0x35;
+            break;
+        case 0x35:
+            Unk_95a2a0(self, self->field_1728, false);
+            self->field_16f4 = 0x36;
+            break;
+        case 0x36:
+            if (Unk_95abd0_check(player)) {
+                if (!self->field_1730)
+                    return true;
+                self->field_16f4 = 0x37;
+            }
+            break;
+        case 0x37:
+            Unk_95a2a0(self, 0x35, false);
+            self->field_1730 = 0;
+            self->field_16f4 = 0x38;
+            break;
+        case 0x38:
+            if (Unk_95abd0_check(player))
+                return true;
+            break;
+        case 0x64:
+            if (Unk_95abd0_check(player))
+                return true;
+            break;
+        default:
+            return true;
+    }
+    return false;
+}
+
 // 0x71009b6640
 void Unk_9b6640(Unk_9b4c70_Self* self, u32 pos) {
     if (Unk_27d6bc0 != 0x972) {
@@ -568,6 +685,22 @@ void Unk_9b6640(Unk_9b4c70_Self* self, u32 pos) {
     self->field_1700 = self->vf227(pos);
     self->field_1704[0] = self->vf227(pos);
     Unk_Show(self, 9, self->field_16fc);
+}
+
+// 0x71009b6bb0
+void Unk_9b6bb0(Unk_9b4c70_Self* self, u32 pos, u32 arg2) {
+    if (Unk_27d6bc0 != 0x9ba) {
+        Unk_27d6bc0 = 0x9ba;
+    }
+    Unk_9411c0(self);
+    self->field_16fc = pos;
+    self->field_1700 = arg2;
+    self->field_1704[0] = arg2;
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = self->GetPoke(pos);
+    u32 id = 8;
+    if (Unk_Holds(poke.m_ptr) && Unk_981b70(poke.m_ptr))
+        id = Unk_95c030(reinterpret_cast<u64>(self), 8);
+    Unk_Show(self, id, pos);
 }
 
 // 0x71009b7e50

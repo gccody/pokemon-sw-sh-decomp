@@ -320,13 +320,6 @@ void Unk_e67e80(u64 a0) {
     Unk_e83a40(reinterpret_cast<Unk_23f4760*>(reinterpret_cast<Unk_e67e80_Self*>(a0)->field_100));
 }
 
-// 0x7100e68330
-bool Unk_e68330(void* a0) {
-    Unk_e68330_Self_0** self = static_cast<Unk_e68330_Self_0**>(a0);
-    Unk_e83430_call(reinterpret_cast<const Unk_e83430*>((*self)->field_100), &Unk_1f25ff8);
-    return true;
-}
-
 // 0x7100e68400
 bool Unk_e68400(void* a0) {
     Unk_e68400_Self* self = static_cast<Unk_e68400_Self*>(a0);
@@ -343,12 +336,6 @@ bool Unk_e68400(void* a0) {
     Unk_e68750(self);
     self->field_71 = 1;
     return true;
-}
-
-// 0x7100e69460
-void Unk_e69460(void* a0) {
-    Unk_e69320(a0);
-    operator delete(a0);
 }
 
 // 0x7100e69b60

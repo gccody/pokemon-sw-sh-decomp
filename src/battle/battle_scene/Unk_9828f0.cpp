@@ -25,6 +25,7 @@ PKMN_SIZE_ASSERT(Unk_981d90_Box, 0x20);
 
 void Unk_12f9ef0(Unk_12f9ef0_Info* info, const Unk_762fd0* pokemon);
 void* Unk_97d5e0(void* self);
+float32x4_t Unk_972c30(void* self);
 Unk_981d90_Box Unk_672240(void* model);
 
 // What the object stands on.
@@ -81,12 +82,23 @@ public:
     virtual void vf48();
     virtual void vf49();
     virtual bool vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual Unk_981d90_Box vf59();
 
     u8 _60[0x330];
     Unk_981d90_Box field_390;
     Unk_23c4ef0_Owner* field_3b0;
     u32 field_3b8;  // the position
-    u8 _3bc[0xed];
+    u8 _3bc[0x400 - 0x3bc];
+    float32x4_t field_400;
+    u8 _410[0x99];
     bool field_4a9;
     u8 _4aa[0xa];
     s32 field_4b4;
@@ -98,10 +110,50 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_390, 0x390);
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_3b8, 0x3b8);
+PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_400, 0x400);
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_4a9, 0x4a9);
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_4b4, 0x4b4);
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_981d90_Object, field_4e4, 0x4e4);
+
+// A corner of the box, scaled.
+inline float32x4_t Unk_981ba0_Scale(float32x4_t at, float32x4_t scale) {
+    return {at[0] * scale[0], at[1] * scale[1], at[2] * scale[2], at[3]};
+}
+
+// 0x7100981ba0
+// NON_MATCHING: the order in which the box is copied, and the registers of its scaling.
+Unk_981d90_Box Unk_981ba0(void* a0) {
+    Unk_981d90_Object* self = static_cast<Unk_981d90_Object*>(a0);
+    if (!self->vf50())
+        return Unk_981d90_Box();
+    Unk_981d90_Box box = self->vf59();
+    if (self->field_4c0 == 2) {
+        if (Unk_97d5e0(self) == nullptr)
+            return Unk_981d90_Box();
+        float32x4_t scale = Unk_972c30(self);
+        box.field_0.v = Unk_981ba0_Scale(box.field_0.v, scale);
+        box.field_10.v = Unk_981ba0_Scale(box.field_10.v, scale);
+    }
+    return box;
+}
+
+// 0x7100981ca0
+// NON_MATCHING: as 0x7100981ba0.
+Unk_981d90_Box Unk_981ca0(void* a0) {
+    Unk_981d90_Object* self = static_cast<Unk_981d90_Object*>(a0);
+    if (!self->vf50())
+        return Unk_981d90_Box();
+    Unk_981d90_Box box = self->vf59();
+    if (self->field_4c0 == 2) {
+        if (Unk_97d5e0(self) == nullptr)
+            return Unk_981d90_Box();
+        float32x4_t scale = self->field_400;
+        box.field_0.v = Unk_981ba0_Scale(box.field_0.v, scale);
+        box.field_10.v = Unk_981ba0_Scale(box.field_10.v, scale);
+    }
+    return box;
+}
 
 // 0x7100981d90: the box around the object as it's shown: a fixed one, scaled,
 // for some.
