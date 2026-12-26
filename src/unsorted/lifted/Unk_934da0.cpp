@@ -74,7 +74,8 @@ void Unk_142a480(void*, u32);
 Unk_8ed370_Result* Unk_8ed370(void*, u32);
 void Unk_937cc0(void*);
 void Unk_9379e0(void*, void*);
-void Unk_14f56e0(void*, u32, u32);
+struct Unk_14f5490_Self;
+void Unk_14f56e0(Unk_14f5490_Self*, u32, u32);
 
 // 0x7100934da0
 bool Unk_934da0(void* a0) {
@@ -144,6 +145,7 @@ void Unk_9355a0(u64 a0, u32 a1) {
         }
     }
     u32 v4 = static_cast<u32>(v0) - 4;
-    Unk_14f56e0(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_6e0,
-                v4 & ~(static_cast<s32>(v4) >> 0x1f), a1);
+    Unk_14f56e0(
+        reinterpret_cast<Unk_14f5490_Self*>(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_6e0),
+        v4 & ~(static_cast<s32>(v4) >> 0x1f), a1);
 }

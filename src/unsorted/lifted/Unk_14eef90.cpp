@@ -293,7 +293,8 @@ struct Unk_14ff1d0_Self {
 PKMN_OFFSET_ASSERT(Unk_14ff1d0_Self, field_60, 0x60);
 void Unk_14efbc0(void*);
 bool Unk_14efd30(void*);
-void Unk_14efe40(void*);
+struct Unk_24454f0_List;
+void Unk_14efe40(Unk_24454f0_List*);
 void Unk_14f6790(f32, f32, void*);
 Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 s32 Unk_14f58b0(const Unk_14f5fb0*, s32);
@@ -320,7 +321,7 @@ void Unk_14eef90(void* a0) {
             self->field_728 = 2;
             return;
         case 2:
-            Unk_14efe40(self);
+            Unk_14efe40(reinterpret_cast<Unk_24454f0_List*>(self));
             self->field_728 = 3;
             return;
         case 3:

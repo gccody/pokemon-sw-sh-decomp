@@ -201,7 +201,8 @@ struct Unk_1501aa0_Local38_0 {
     Unk_1501aa0_Local38_0* field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_1501aa0_Local38_0, field_68, 0x68);
-void Unk_14f5630(void*, f32);
+struct Unk_14f5490_Self;
+void Unk_14f5630(Unk_14f5490_Self*, f32);
 void Unk_1501cb0(Unk_239a418*, void*, bool);
 void Unk_1501e20(Unk_239a418*, void*, bool);
 u64 Unk_1501fb0(Unk_239a418*, void*, bool);
@@ -229,7 +230,7 @@ void Unk_14ef1b0(void* a0) {
     if (self->field_83 == 0) {
         return;
     }
-    Unk_14f5630(self->field_730, self->field_698->field_1d4);
+    Unk_14f5630(reinterpret_cast<Unk_14f5490_Self*>(self->field_730), self->field_698->field_1d4);
 }
 
 // 0x71014f1f30

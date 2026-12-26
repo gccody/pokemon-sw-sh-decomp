@@ -166,7 +166,8 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_151c670(void*, u32);
+struct Unk_151c7e0_Self;
+void Unk_151c670(Unk_151c7e0_Self*, u32);
 Unk_1449270_Result* Unk_1449270(u64, u32);
 void Unk_1518e00(void*);
 void Unk_15295a0(void*);
@@ -222,7 +223,7 @@ void Unk_151f650(void* a0) {
     if (p8 == nullptr) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }
-    Unk_151c670(p8, p5->Unk_1379ef0());
+    Unk_151c670(reinterpret_cast<Unk_151c7e0_Self*>(p8), p5->Unk_1379ef0());
     Unk_243c120* r4 = self->field_548->Unk_a7bb80<Unk_243c120>(Unk_5cfaf0_Name("TownmapView"));
     Unk_1449270_Result* r5 = Unk_1449270(reinterpret_cast<u64>(r4), 0);
     Unk_1449270_Result* p9 = r5;

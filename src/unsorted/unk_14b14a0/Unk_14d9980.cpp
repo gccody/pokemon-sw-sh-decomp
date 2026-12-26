@@ -13,7 +13,8 @@ void Unk_14ab440(u64 self, u64 key, f32 frame);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
 void Unk_67d450(Unk_239a418* text, u64* key, Unk_239a418* data);
 void Unk_14f5350(void* self, void* desc);
-void Unk_14f5630(void* self, f32 value);
+struct Unk_14f5490_Self;
+void Unk_14f5630(Unk_14f5490_Self* self, f32 value);
 
 struct Unk_14d9980_Name {
     u64 field_0 = 0;
@@ -244,7 +245,8 @@ void Unk_14ee1c0(Unk_14ee1c0_Self* self) {
     desc.field_2c = self->field_640;
     desc.field_30 = self->field_690;
     Unk_14f5350(self->field_730, &desc);
-    Unk_14f5630(self->field_730, static_cast<f32>(self->field_750->field_10));
+    Unk_14f5630(reinterpret_cast<Unk_14f5490_Self*>(self->field_730),
+                static_cast<f32>(self->field_750->field_10));
 }
 
 // 0x71014fc1c0

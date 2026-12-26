@@ -167,37 +167,6 @@ struct Unk_14f1230_Self_750 {
 };
 PKMN_OFFSET_ASSERT(Unk_14f1230_Self_750, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_14f1230_Self_750, field_14, 0x14);
-struct Unk_14f5630_Self_10 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, void*, f32, float32x4_t, f32, f32);
-    virtual float32x4_t vf6(void*);
-};
-struct Unk_14f5630_Self {
-    u64 _0[0x1];
-    u8 field_8;
-    u8 _9[0x7];
-    Unk_14f5630_Self_10* field_10;
-    u8 _18[0x8];
-    u8 field_20[0x8];
-    u8 field_28[0x28];
-    f32 field_50;
-    u8 _54[0xc];
-    float32x4_t field_60;
-    f32 field_70;
-    u8 field_74;
-};
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_14f5630_Self, field_74, 0x74);
 struct Unk_14f7e50_Self {
     u64 _0[0x24];
     u64 field_120;
@@ -240,7 +209,6 @@ Unk_14f79b0_Result* Unk_14f7960_findUsed(Unk_14f7960*, s32);
 void Unk_14e9160(Unk_239a418*, void*, bool);
 void Unk_14e1a30(u64, bool);
 u32 Unk_14f5f10(void*, u32, u32);
-void Unk_14f5490(void*);
 
 // 0x71014ec840
 bool Unk_14ec840(void* a0, void* a1) {
@@ -431,32 +399,6 @@ bool Unk_14f1230(void* a0) {
         return true;
     }
     goto label0;
-}
-
-// 0x71014f5630
-void Unk_14f5630(void* a0, f32 a1) {
-    Unk_14f5630_Self* self = static_cast<Unk_14f5630_Self*>(a0);
-    if (self->field_8 == 0) {
-        return;
-    }
-    Unk_14f5490(self);
-    float32x4_t r0 = self->field_10->vf6(self->field_28);
-    float32x4_t v1 = self->field_60;
-    f32 v0 = self->field_50;
-    Unk_14f5630_Self_10* p0 = self->field_10;
-    u8 v2 = self->field_74;
-    void* p1 = self->field_20;
-    self->field_60 = vsetq_lane_f32(vgetq_lane_f32(r0, 1),
-                                    vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
-    float32x4_t v3 = vsetq_lane_f32(vgetq_lane_f32(r0, 1),
-                                    vsetq_lane_f32(v0 * 0.5f + vgetq_lane_f32(r0, 0), v1, 0), 1);
-    f32 v4 = v0 * 0.5f + vgetq_lane_f32(r0, 0) +
-             self->field_70 * (v2 == 0 ? static_cast<f32>(static_cast<s32>(a1)) : a1);
-    float32x4_t v5 = vsetq_lane_f32(v4, v3, 0);
-    float32x4_t l0;
-    l0 = v5;
-    f32 v6 = v0 * 0.5f + vgetq_lane_f32(r0, 0);
-    p0->vf5(p1, &l0, v4, v5, v6, self->field_70);
 }
 
 // 0x71014f7e50
