@@ -72,7 +72,7 @@ u32 Unk_7cbb70(const Unk_7c2d80_Main* self) {
     u32 result;
     if (self->field_88->field_0 == 4) {
         result = 1;
-    } else if (self->field_183 & 1) {
+    } else if (self->field_183_0) {
         result = 6;
     } else if (self->field_88->field_ada != 6) {
         result = 5;
@@ -94,7 +94,7 @@ u32 Unk_7cbb70(const Unk_7c2d80_Main* self) {
 
 // 0x71007cbc50
 u32 Unk_7cbc50(Unk_7c2d80_Main* self) {
-    if (self->field_183 & 8)
+    if (self->field_183_3)
         return self->field_154;
     u32 factor = (1 << (self->field_5c0[0] != 0)) << (self->field_5c0[1] != 0);
     if (factor >= 2) {
@@ -104,7 +104,7 @@ u32 Unk_7cbc50(Unk_7c2d80_Main* self) {
     }
     u32 scaled = self->field_154 * self->field_88->field_a68;
     scaled = scaled < 999999 ? scaled : 999999;
-    self->field_183 |= 8;
+    self->field_183_3 = true;
     self->field_154 = scaled;
     return scaled;
 }
@@ -114,14 +114,14 @@ u32 Unk_7cbd40(Unk_7c2d80_Main* self) {
     Unk_7c2d80_Setup* setup = self->field_88;
     if (setup->field_a70 != 0)
         return 0;
-    if (self->field_183 & 0x10)
+    if (self->field_183_4)
         return 0;
     u32 result = 0;
     if (Unk_7cc170_test(self)) {
         result = Unk_7f8540(setup, Unk_7fe1d0_getField8(self->field_610));
         self->field_15c = result;
     }
-    self->field_183 |= 0x10;
+    self->field_183_4 = true;
     return result;
 }
 

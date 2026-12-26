@@ -12,7 +12,6 @@ struct Unk_239d598;
 struct Unk_23f4660_Name;
 struct Unk_5e5840_Key;
 struct Unk_762930;
-struct Unk_7670a0;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_f94850_Local70_0;
@@ -168,7 +167,7 @@ u32 Unk_762930_call(const Unk_762930*);
 u32 Unk_762940_call(const Unk_762930*);
 bool Unk_768dd0(void*);
 Unk_f94850_Local70 Unk_ece390(u16, u16, bool, u32);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 Unk_f94850_Locala0 Unk_ece2d0(u16, u16, u32);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
@@ -180,7 +179,7 @@ u64 Unk_f94850(void* a0, void* a1) {
     u32 r1 = Unk_762940_call(static_cast<const Unk_762930*>(a1));
     bool r2 = Unk_768dd0(a1);
     Unk_f94850_Local70 l0 = Unk_ece390(static_cast<u16>(r0), static_cast<u16>(r1), r2,
-                                       Unk_7670a0_call(static_cast<const Unk_7670a0*>(a1)));
+                                       Unk_7670a0_call(static_cast<const Unk_762930*>(a1)));
     Unk_f94850_Locala0 l1 = Unk_ece2d0(static_cast<u16>(r0), static_cast<u16>(r1), 0);
     Unk_f94850_Locala0 l2 = Unk_ece2d0(static_cast<u16>(r0), static_cast<u16>(r1), 1);
     void* p0 = self->field_8;

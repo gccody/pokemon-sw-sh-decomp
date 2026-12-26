@@ -6,7 +6,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_7670a0;
+struct Unk_762930;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -188,7 +188,7 @@ namespace detail {
 }  // namespace nn
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 bool Unk_14ab2b0(u64, u64);
 void Unk_14ab0c0(u64, u64);
 void Unk_14ab440(u64, u64, f32);
@@ -207,7 +207,7 @@ void Unk_e83b30(void* a0, void* a1, void* a2) {
     }
     u64 v0 = Unk_Hash(reinterpret_cast<const char*>(&l0));
     l0.field_0 = v0;
-    u32 r0 = Unk_7670a0_call(static_cast<const Unk_7670a0*>(a2));
+    u32 r0 = Unk_7670a0_call(static_cast<const Unk_762930*>(a2));
     f32 v1 = r0 == 0 ? 0.0f : r0 == 1 ? 1.0f : 2.0f;
     if (self->field_1b0 == 0) {
         return;

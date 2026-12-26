@@ -25,7 +25,6 @@ struct Unk_762930;
 struct Unk_762d70;
 struct Unk_765dd0;
 struct Unk_767160;
-struct Unk_7670a0;
 struct Unk_7670b0;
 struct Unk_769260;
 Unk_762d70* Unk_aac6b0_call(void*, u32 kind, u32 box, u32 index);
@@ -40,7 +39,7 @@ u8 Unk_765de0(void*);
 bool Unk_766940(void*, u32);
 bool Unk_766990(void*, u32);
 u32 Unk_767160_call(const Unk_767160*);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 u32 Unk_7670b0_call(const Unk_7670b0*);
 bool Unk_767950(void*, u32);
 bool Unk_7669e0(void*, u32);
@@ -210,7 +209,7 @@ bool Unk_aa8470(void* a0, u32 kind, u32 box, u32 index) {
     }
     if (self->field_5d0->field_18 != 3) {
         if (egg || self->field_5d0->field_18 !=
-                       Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(pokemon)))
+                       Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(pokemon)))
             return false;
     }
     if (self->field_5d0->field_1c != 0) {

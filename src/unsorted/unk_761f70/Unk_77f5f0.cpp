@@ -5,12 +5,9 @@
 // again; the reset of the stand-in blocks; the level reached with an amount
 // of experience; and the first stat and HP formulas. Placeholder names:
 // rename once the owning classes are known.
-#include "unsorted/unk_761f70/Unk_77fe40.h"
+#include "unsorted/unk_761f70/Unk_77f5f0.h"
 
-// Decrypts, encrypts and checksums data with a key.
-void Unk_770b80(void* data, u32 size, u32 key);
-u16 Unk_770a50(const void* data, u32 size);
-void Unk_770af0(void* data, u32 size, u32 key);
+#include "unsorted/unk_761f70/Unk_77fe40.h"
 
 // Selects the growth rate of a species' form, then reads the experience a
 // level needs (src/battle/battle_engine/Unk_7ee6b0.h).
@@ -24,140 +21,41 @@ struct Unk_77f5f0_Global {
 
 Unk_77f5f0_Global* Unk_76a5c0_get();
 
-// Block positions, by the key's shuffle value (bits 13-17).
-extern const u8 Unk_1f0c2e0[32][4] __attribute__((visibility("hidden")));
-
-struct Unk_77f5f0_Header {
-    u16 field_0;
-    u16 field_2;
-    u8 _4[0xc];
-};
-static_assert(sizeof(Unk_77f5f0_Header) == 0x10, "Unk_77f5f0_Header");
-
-struct Unk_77f5f0_Block {
-    u16 field_0;
-    u8 _2[0x2c];
-    u8 field_2e;
-    u8 _2f[0xb];
-    u8 field_3a;
-    u8 _3b;
-    u32 field_3c;
-    u8 field_40;
-    u8 _41[0xf];
-};
-static_assert(sizeof(Unk_77f5f0_Block) == 0x50, "Unk_77f5f0_Block");
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Block, field_2e, 0x2e);
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Block, field_3a, 0x3a);
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Block, field_3c, 0x3c);
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Block, field_40, 0x40);
-
-// The encrypted data.
-struct Unk_77f5f0_Data {
-    u32 key;
-    u16 flags;  // bit 2: the checksum didn't match
-    u16 checksum;
-    Unk_77f5f0_Block blocks[4];
-};
-static_assert(sizeof(Unk_77f5f0_Data) == 0x148, "Unk_77f5f0_Data");
-
-struct Unk_77f5f0_Self {
-    u8 _0[8];
-    void* field_8;  // 0x10 more bytes encrypted with the same key
-    Unk_77f5f0_Data* field_10;
-    bool field_18;  // encrypted
-    bool field_19;  // keep decrypted
-};
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_77f5f0_Self, field_19, 0x19);
-
-// The stand-in blocks: read once the data is flagged.
-extern Unk_77f5f0_Header Unk_2779ed8;
-extern Unk_77f5f0_Block Unk_2779ee8;
-extern Unk_77f5f0_Block Unk_2779f38;
-extern Unk_77f5f0_Block Unk_2779f88;
-extern Unk_77f5f0_Block Unk_2779fd8;
-// The blocks written once the data is flagged.
-extern Unk_77f5f0_Block Unk_277a0d8;
-extern Unk_77f5f0_Block Unk_277a128;
-
-namespace {
-
-void Decrypt(Unk_77f5f0_Self* self) {
-    if (!self->field_18) {
-        return;
-    }
-    Unk_770b80(self->field_10->blocks, sizeof(self->field_10->blocks), self->field_10->key);
-    if (self->field_8 != nullptr) {
-        Unk_770b80(self->field_8, 0x10, self->field_10->key);
-    }
-    self->field_18 = false;
-    if (self->field_10->checksum !=
-        Unk_770a50(self->field_10->blocks, sizeof(self->field_10->blocks))) {
-        self->field_10->flags |= 4;
-    }
-}
-
-void Encrypt(Unk_77f5f0_Self* self) {
-    if (self->field_18 || self->field_19) {
-        return;
-    }
-    if (self->field_10 != nullptr) {
-        self->field_10->checksum =
-            Unk_770a50(self->field_10->blocks, sizeof(self->field_10->blocks));
-        Unk_770af0(self->field_10->blocks, sizeof(self->field_10->blocks), self->field_10->key);
-    }
-    if (self->field_8 != nullptr && self->field_10 != nullptr) {
-        Unk_770af0(self->field_8, 0x10, self->field_10->key);
-    }
-    self->field_18 = true;
-}
-
-// A block of the data, or the stand-in once the data is flagged.
-Unk_77f5f0_Block* GetBlock(Unk_77f5f0_Data* data, u32 index, Unk_77f5f0_Block* standIn) {
-    if (data->flags & 4) {
-        return standIn;
-    }
-    return &data->blocks[Unk_1f0c2e0[(data->key >> 13) & 0x1f][index]];
-}
-
-}  // namespace
-
 // 0x710077f5f0
 void Unk_77f5f0(void* p, u32 value) {
     auto* self = static_cast<Unk_77f5f0_Self*>(p);
-    Decrypt(self);
-    GetBlock(self->field_10, 2, &Unk_277a0d8)->field_40 = value;
-    Encrypt(self);
+    Unk_77f5f0_Decrypt(self);
+    Unk_77f5f0_GetBlock(self->field_10, 2, &Unk_277a0d8)->field_40 = value;
+    Unk_77f5f0_Encrypt(self);
 }
 
 // 0x710077f740
 void Unk_77f740(Unk_77f5f0_Self* self, u32 value) {
-    Decrypt(self);
-    GetBlock(self->field_10, 2, &Unk_277a0d8)->field_3c = value;
-    Encrypt(self);
+    Unk_77f5f0_Decrypt(self);
+    Unk_77f5f0_GetBlock(self->field_10, 2, &Unk_277a0d8)->field_3c = value;
+    Unk_77f5f0_Encrypt(self);
 }
 
 // 0x710077f890
 u32 Unk_77f890(Unk_77f5f0_Self* self) {
-    Decrypt(self);
-    u32 value = GetBlock(self->field_10, 2, &Unk_2779f88)->field_3c;
-    Encrypt(self);
+    Unk_77f5f0_Decrypt(self);
+    u32 value = Unk_77f5f0_GetBlock(self->field_10, 2, &Unk_2779f88)->field_3c;
+    Unk_77f5f0_Encrypt(self);
     return value;
 }
 
 // 0x710077f9d0
 void Unk_77f9d0(Unk_77f5f0_Self* self, u8 value) {
-    Decrypt(self);
-    GetBlock(self->field_10, 3, &Unk_277a128)->field_2e = value;
-    Encrypt(self);
+    Unk_77f5f0_Decrypt(self);
+    Unk_77f5f0_GetBlock(self->field_10, 3, &Unk_277a128)->field_2e = value;
+    Unk_77f5f0_Encrypt(self);
 }
 
 // 0x710077fb20
 u8 Unk_77fb20(Unk_77f5f0_Self* self) {
-    Decrypt(self);
-    u8 value = GetBlock(self->field_10, 3, &Unk_2779fd8)->field_2e;
-    Encrypt(self);
+    Unk_77f5f0_Decrypt(self);
+    u8 value = Unk_77f5f0_GetBlock(self->field_10, 3, &Unk_2779fd8)->field_2e;
+    Unk_77f5f0_Encrypt(self);
     return value;
 }
 

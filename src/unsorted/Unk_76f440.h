@@ -9,6 +9,7 @@
 class Unk_23a7938 : public Unk_239a4c0 {
 public:
     explicit Unk_23a7938(void* allocator);
+    Unk_23a7938(void* allocator, void* desc);
     Unk_23a7938(Unk_239a418_Allocator* allocator, u32 arg1, u32 arg2, void* arg3);
     ~Unk_23a7938() override;
     virtual void vf5();

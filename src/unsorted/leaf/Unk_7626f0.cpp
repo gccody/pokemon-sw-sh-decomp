@@ -342,8 +342,8 @@ PKMN_OFFSET_ASSERT(Unk_7670a0, field_98, 0x98);
 void Unk_774550(void*);
 
 // 0x71007670a0
-void Unk_7670a0_call(const Unk_7670a0* self) {
-    Unk_774550(self->field_98);
+void Unk_7670a0_call(const Unk_762930* pokemon) {
+    Unk_774550(reinterpret_cast<const Unk_7670a0*>(pokemon)->field_98);
 }
 
 struct Unk_7670b0 {

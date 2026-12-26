@@ -26,6 +26,8 @@ u32 Unk_8048c0(u8 value);
 s32 Unk_7ed4d0(Unk_7ecc90_Con* self, u8 client, u8 pokeId);
 u8 Unk_7c9b60(void* self, u8 client, u8 index);
 u8 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position);
+void Unk_7cae30(const Unk_7c2d80_Main* self, u8 position, u8* client, u8* index);
+u8 Unk_7faa80(u32 rule, u8 position);
 bool Unk_7faf80(u32 rule, u8 arg1, u32 client);
 u8 Unk_804920(u8 value);
 u32 Unk_7fb890(u32 rule, u8 arg1, u32 arg2, u8 arg3);
@@ -90,6 +92,28 @@ u32 Unk_7cacb0(const Unk_7c2d80_Main* self, u8 position) {
     u8 other = Unk_7fbd00(self->field_150, self->field_88->field_3a5, position, 0);
     u8 client = Unk_7fa500(self->field_150, other);
     return Unk_7fa580(self->field_150, self->field_88->field_3a5, client);
+}
+
+// 0x71007cad50
+bool Unk_7cad50(const Unk_7c2d80_Main* self, u8 position) {
+    if (position >= 5)
+        return false;
+    enum class Client : u8 { None = 5 };
+    const Client client =
+        static_cast<Client>(Unk_7f9ac0(self->field_150, self->field_88->field_3a5, position));
+    u8 index = 0;
+    if (position != 0 && client != Client::None) {
+        do {
+            position--;
+            if (Unk_7f9ac0(self->field_150, self->field_88->field_3a5, position) ==
+                static_cast<u8>(client))
+                index++;
+        } while (position != 0);
+    }
+    if (client == Client::None)
+        return false;
+    const u8 side = Unk_7fa500(self->field_150, static_cast<u8>(client));
+    return Unk_7fa580(self->field_150, self->field_88->field_3a5, side) > index;
 }
 
 // 0x71007caed0
@@ -163,6 +187,70 @@ u8 Unk_7cb4b0(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId) {
     return 0xff;
 }
 
+// Where a side's positions are shown, by the rule and how many there are.
+static const u8 Unk_1f0e9e0[2][5] = {{1, 3}, {0, 2}};
+static const u8 Unk_1f0e9ea[2][5] = {{1, 0xff}, {0, 2}};
+static const u8 Unk_1f0e9f4[4][5] = {
+    {0, 0xff, 0xff, 0xff, 0xff},
+    {0xff, 0xff, 0xff, 0xff, 0xff},
+    {0xff, 0xff, 0xff, 0xff, 0xff},
+    {0xff, 0xff, 0xff, 0xff, 0xff},
+};
+static const u8 Unk_1f0ea08[4][5] = {
+    {0, 2, 0xff, 0xff, 0xff},
+    {2, 0, 0xff, 0xff, 0xff},
+    {0xff, 0xff, 0xff, 0xff, 0xff},
+    {0xff, 0xff, 0xff, 0xff, 0xff},
+};
+static const u8 Unk_1f0ea1c[4][5] = {
+    {0, 2, 4, 0xff, 0xff},
+    {4, 0, 2, 0xff, 0xff},
+    {2, 4, 0, 0xff, 0xff},
+    {2, 4, 0, 0xff, 0xff},
+};
+static const u8 Unk_1f0ea30[4][5] = {
+    {0, 2, 4, 6, 0xff},
+    {6, 0, 2, 4, 0xff},
+    {4, 6, 0, 2, 0xff},
+    {2, 4, 6, 0, 0xff},
+};
+
+// 0x71007cb540
+u8 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position) {
+    const bool other = (self->field_175 ^ position) & 1;
+    switch (self->field_150) {
+        case 1: {
+            const u32 own = !other;
+            const u8(*table)[5] = self->field_88->field_3a5 == 5 ? Unk_1f0e9ea : Unk_1f0e9e0;
+            return table[own][Unk_7faa80(1, position)];
+        }
+        case 2: {
+            const u8(*table)[5];
+            switch (Unk_7fa580(2, self->field_88->field_3a5, 0)) {
+                case 1:
+                    table = Unk_1f0e9f4;
+                    break;
+                case 2:
+                    table = Unk_1f0ea08;
+                    break;
+                case 3:
+                    table = Unk_1f0ea1c;
+                    break;
+                default:
+                    table = Unk_1f0ea30;
+                    break;
+            }
+            if (position < 4) {
+                const u8 column = Unk_7faa80(2, position);
+                return table[self->field_175][column];
+            }
+            return 1;
+        }
+        default:
+            return other;
+    }
+}
+
 // 0x71007cb890
 u8 Unk_7cb890(const Unk_7c2d80_Main* self, u8 position) {
     return Unk_7fb890(self->field_150, self->field_88->field_3a5, position, 0);
@@ -205,7 +293,7 @@ void Unk_7cbb40(Unk_7c2d80_Main* self, u32 arg1, u32 arg2, bool force) {
 
 // 0x71007cbcf0
 void Unk_7cbcf0(Unk_7c2d80_Main* self, u32 amount) {
-    if (!(self->field_183 & 8)) {
+    if (!self->field_183_3) {
         u32 value = self->field_158 + amount;
         self->field_158 = value < 99999 ? value : 99999;
     }

@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_7670a0;
+struct Unk_762930;
 struct Unk_23a7b58 {
     virtual ~Unk_23a7b58();
     Unk_23a7b58();
@@ -24,7 +24,7 @@ struct Unk_783870_Arg2 {
     u8 field_4;
 };
 PKMN_OFFSET_ASSERT(Unk_783870_Arg2, field_4, 0x4);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 
 // 0x7100782940
 Unk_23a7b58::Unk_23a7b58() {
@@ -48,12 +48,12 @@ bool Unk_783870(void*, u64 a1, u64 a2, u32 a3, void* a4) {
             return p4_->field_4 == a3;
         case 0x11:
             if (p4_->field_4 == a3) {
-                return Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(a1)) == 0;
+                return Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(a1)) == 0;
             }
             return false;
         case 0x12:
             if (p4_->field_4 == a3) {
-                return Unk_7670a0_call(reinterpret_cast<const Unk_7670a0*>(a1)) == 1;
+                return Unk_7670a0_call(reinterpret_cast<const Unk_762930*>(a1)) == 1;
             }
             return false;
         case 0x2a:

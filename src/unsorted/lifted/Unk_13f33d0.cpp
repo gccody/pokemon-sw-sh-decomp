@@ -5,7 +5,7 @@
 
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
-struct Unk_7670a0;
+struct Unk_762930;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -106,7 +106,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_b8_1e0_c0, field_48, 0x48);
 void Unk_1313580(void*, u32, void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 u32 Unk_764b40(Unk_239a418*);
-s32 Unk_7670a0_call(const Unk_7670a0*);
+s32 Unk_7670a0_call(const Unk_762930*);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -138,7 +138,7 @@ u64 Unk_13f33d0(void*, void* a1) {
         }
         Unk_1313580(p4, 0, l0.m_ptr);
         Unk_1315b90(p4, 1, Unk_764b40(static_cast<Unk_239a418*>(l0.m_ptr)), 3, 0, 1);
-        s32 r0 = Unk_7670a0_call(static_cast<const Unk_7670a0*>(l0.m_ptr));
+        s32 r0 = Unk_7670a0_call(static_cast<const Unk_762930*>(l0.m_ptr));
         if (p4 != nullptr) {
             reinterpret_cast<Unk_24ba5a8_Data_0_b8_1e0_c0_48*>(&p4->field_48)->vf3();
         }

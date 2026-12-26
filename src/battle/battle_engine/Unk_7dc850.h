@@ -78,21 +78,21 @@ struct Unk_7cdac0_View {
     virtual void vf53();
     virtual void vf54();
     virtual void vf55(Unk_7dc850_Message* message);
-    virtual void vf56();
+    virtual void vf56(u8 position, u32 value, u8 pokeId, u8 arg4, u32 arg5, bool arg6);
     virtual void vf57();
-    virtual void vf58();
+    virtual void vf58(u32 arg1, const u32* args);
     virtual void vf59();
     virtual void vf60();
     virtual bool vf61();
-    virtual void vf62();
+    virtual bool vf62();
     virtual void vf63();
     virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
+    virtual bool vf65();
+    virtual void vf66(u32 arg1);
     virtual void vf67();
     virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
+    virtual void vf69(u32 count, u32 arg2, const u8* values, const u32* args, u32 arg5);
+    virtual bool vf70();
     virtual void vf71();
     virtual void vf72();
     virtual void vf73();
@@ -194,6 +194,14 @@ struct Unk_7cdac0_View {
     virtual void vf169(u32 position, u32 arg2);
     virtual bool vf170();
     virtual bool vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178(u8 arg1);
+    virtual bool vf179();
 };
 
 // What the client's +0x360 holds: the Pokemon its view shows.
@@ -227,6 +235,44 @@ struct Unk_7dc850_Counts {
 };
 PKMN_SIZE_ASSERT(Unk_7dc850_Counts, 0x1c);
 
+struct Unk_7cdac0_Self;
+
+// The reader's next commands, taken ahead to be done while others are waited for (0x71007df390
+// fills it in).
+struct Unk_7df390_Queue {
+    // The arguments that a command 0xbf gives the command behind it.
+    struct Args {
+        void Clear() {
+            field_40 = 0;
+            for (u32 i = 0; i < 0x10; ++i)
+                field_0[i] = 0;
+        }
+        void Set(const u32* args) {
+            field_40 = args[0];
+            if (args[0] & 0xf0)
+                return;
+            for (u32 i = 0; i < field_40; ++i)
+                field_0[i] = args[i + 1];
+        }
+
+        u32 field_0[0x10];
+        u8 field_40;
+    };
+    struct Entry {
+        bool (Unk_7cdac0_Self::*field_0)(u32* seq, const u32* args);
+        u16 field_10;
+        u32 field_14[0x10];
+        u32 field_54;
+        bool field_58;
+        Args field_5c;
+    };
+    u32 field_0;
+    Entry field_8[0x10];
+};
+PKMN_SIZE_ASSERT(Unk_7df390_Queue, 0xa08);
+
+struct Unk_813b40_Reader;
+
 struct Unk_7cdac0_Self {
     // Its state while it waits for the server (0x71007d0160, not decompiled yet).
     bool Unk_7d0160();
@@ -239,14 +285,32 @@ struct Unk_7cdac0_Self {
     bool (Unk_7cdac0_Self::*field_d0)();
     u8 _e0[0x1f0 - 0xe0];
     const Unk_7e88f0* field_1f0;
-    u8 _1f8[0x340 - 0x1f8];
+    u8 _1f8[0x210 - 0x1f8];
+    Unk_813b40_Reader* field_210;
+    u8 _218[0x340 - 0x218];
     Unk_7fc430_Party* field_340;
     u8 _348[0x358 - 0x348];
     Unk_239a418_Ref<Unk_7cdac0_View> field_358;
     Unk_7dc850_List* field_360;
     Unk_7dc850_Counts field_368[6];
-    u8 _410[0x574 - 0x410];
+    // An argument that a command gave the commands behind it.
+    u32 Unk_Arg(u8 index) const {
+        if (field_508 != nullptr)
+            return index < 0x10 ? field_508[index] : 0;
+        return index < 0x10 ? field_4c0[index] : 0;
+    }
+
+    u8 _410[0x4c0 - 0x410];
+    u32 field_4c0[0x10];
+    u8 field_500;
+    u8 _501[0x508 - 0x501];
+    u32* field_508;
+    u8 _510[0x574 - 0x510];
     Unk_7dc850_Message field_574;
+    u8 _584[0x638 - 0x584];
+    Unk_7df390_Queue field_638;
+    bool field_1040;
+    bool field_1041;
 };
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_70, 0x70);
@@ -256,7 +320,10 @@ PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_340, 0x340);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_358, 0x358);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_360, 0x360);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_368, 0x368);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_508, 0x508);
 PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_574, 0x574);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_638, 0x638);
+PKMN_OFFSET_ASSERT(Unk_7cdac0_Self, field_1040, 0x1040);
 
 // Its server (src/unsorted/leaf/Unk_7e88d0.cpp).
 const Unk_8139c0_Self* Unk_7e88f0_getField90(const Unk_7e88f0* self);
