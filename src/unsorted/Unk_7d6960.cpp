@@ -14,7 +14,7 @@ struct Unk_7d6960_Self {
 PKMN_OFFSET_ASSERT(Unk_7d6960_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_7d6960_Self, field_70, 0x70);
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
-bool Unk_7cb3f0_call(const Unk_7cb3f0*, u32, u32);
+bool Unk_7cb3f0_call(const Unk_7cb3f0*, u8, u8);
 u32 Unk_7cb420(const Unk_7c2d80_Main*, Unk_7ecc90_Con*, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);

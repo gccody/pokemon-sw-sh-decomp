@@ -12,7 +12,7 @@ inline u8 Unk_Flag(u32 word) {
 u32 Unk_8c1f60(void*);
 u32 Unk_8c1fd0(void*);
 void* Unk_8c1f00_getField58(const Unk_8c1f00*);
-bool Unk_7cb3f0_call(const Unk_7cb3f0*, u32, u32);
+bool Unk_7cb3f0_call(const Unk_7cb3f0*, u8, u8);
 
 // 0x71008c4a80
 u64 Unk_8c4a80(void* a0) {

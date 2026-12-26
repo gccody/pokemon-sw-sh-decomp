@@ -111,7 +111,7 @@ bool Unk_803560(void*, u8);
 void* Unk_7fe250_getFielda8(const Unk_7fe250*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u32 Unk_7f8070(u32, const Unk_7ee6b0*);
-bool Unk_7cb3f0_call(const Unk_7cb3f0*, u32, u32);
+bool Unk_7cb3f0_call(const Unk_7cb3f0*, u8, u8);
 bool Unk_780c60(u32, u32);
 
 struct Unk_7df960_In {
