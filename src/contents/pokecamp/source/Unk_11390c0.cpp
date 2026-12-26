@@ -36,11 +36,11 @@ PKMN_OFFSET_ASSERT(Unk_11390c0_Self, field_500, 0x500);
 
 // Whether an object is its target.
 // 0x71011390c0
-bool Unk_11390c0(void* a0, void* a1) {
+bool Unk_11390c0(void* a0, Unk_239a418_Ref<Unk_27771c8> object) {
     Unk_11390c0_Self* self = static_cast<Unk_11390c0_Self*>(a0);
     if (self->Unk_HasTarget() && self->Unk_UsesTarget()) {
         Unk_239a418_Ref<Unk_27771c8> target = self->Unk_Target();
-        return *static_cast<Unk_27771c8**>(a1) == target.m_ptr;
+        return object.m_ptr == target.m_ptr;
     }
     return false;
 }

@@ -164,11 +164,17 @@ struct Unk_1050de0_Arg {
     u64 field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_1050de0_Arg, field_90, 0x90);
+// A value, if there's one.
+struct Unk_1051ce0_Arg {
+    Unk_1051ce0_Arg() : m_has(false) {}
+
+    bool m_has;
+    u64 m_value;
+};
 struct Unk_1085320_Words3 {
     u32 field_0;
     u32 field_4;
-    u64 field_8;
-    u64 field_10;
+    Unk_1051ce0_Arg field_8;
 };
 Unk_239a418_Ref<Unk_239a418> Unk_1050de0(void* owner, void* arg1);
 Unk_239a418_Ref<Unk_239a418> Unk_1051b60(void* owner, void* arg1);
@@ -403,7 +409,11 @@ bool Unk_10511f0(Unk_1050090_Self* self, const Unk_1050090_Settings& settings, c
 }
 
 // 0x7101051ce0
-bool Unk_1051ce0(Unk_1050090_Self* self, u32 arg1, u64 arg2, u64 arg3, u64 arg4, const u64& arg5) {
+bool Unk_1051ce0(Unk_1050090_Self* self,
+                 u32 arg1,
+                 u64 arg2,
+                 Unk_1051ce0_Arg arg3,
+                 const u64& arg5) {
     Unk_239a418_Ref<Unk_239a418_Handle> system(Unk_24ba668->field_b8->field_58);
     if (Unk_LockRef<Unk_2417b28>(system).m_ptr->field_70.m_ptr != nullptr)
         return false;
@@ -421,7 +431,7 @@ bool Unk_1051ce0(Unk_1050090_Self* self, u32 arg1, u64 arg2, u64 arg3, u64 arg4,
     } else {
         self->field_118.Reset();
     }
-    Unk_1085320_Words3 words = {arg1, static_cast<u32>(arg2), arg3, arg4};
+    Unk_1085320_Words3 words = {arg1, static_cast<u32>(arg2), arg3};
     self->field_130 =
         Unk_OwnerOf(Unk_OwnerOf(request->Unk_Add<Unk_240bc60>(0u))->Unk_Add<Unk_240bd60>(words))
             ->Unk_OnDone(Unk_BindPointer(Unk_105a220_set, Unk_105a240_update, Unk_105a250_set,

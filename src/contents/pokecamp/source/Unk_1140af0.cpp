@@ -20,7 +20,8 @@ u8 Unk_1061800_call(void* self, u64 peer);
 extern void* Unk_27d1048;
 bool Unk_113ae90_check(const Unk_113ae90* self);
 Unk_239a418_Ref<Unk_27771c8> Unk_1136fc0(const Unk_1139f10_Self* self);
-bool Unk_11390c0(void* self, void* player);
+// Whether a pokemon came to a player.
+bool Unk_11390c0(void* self, Unk_239a418_Ref<Unk_27771c8> player);
 void** Unk_1134fa0_getField710Ptr(Unk_1134fa0* self);
 const Unk_765ab0* Unk_1108730_getField58(const Unk_1108730* self);
 u32 Unk_765ab0_call(const Unk_765ab0* self);
@@ -31,11 +32,6 @@ extern template Unk_27e9f48* Unk_59bee0<Unk_27e9f48>(Unk_27771c8*,
 inline u64 Unk_1140af0_StationOf(const Unk_239a418_Ref<Unk_27771c8>& player) {
     return Unk_115a6e0_getField308(reinterpret_cast<const Unk_115a6e0*>(
         Unk_59bee0(player.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>())));
-}
-
-// Whether a pokemon came to a player.
-inline bool Unk_1140af0_IsWith(void* pokemon, Unk_239a418_Ref<Unk_27771c8> player) {
-    return Unk_11390c0(pokemon, &player);
 }
 
 // Sends which player each pokemon came to.
@@ -65,7 +61,7 @@ void Unk_1140af0(Unk_241a068* self) {
             Unk_239a418_Ref<Unk_27771c8> player =
                 Unk_1136fc0(static_cast<const Unk_1139f10_Self*>(pokemon));
             if (player.m_ptr != nullptr) {
-                if (Unk_1140af0_IsWith(pokemon, player))
+                if (Unk_11390c0(pokemon, player))
                     station = Unk_1140af0_StationOf(player);
             }
         }

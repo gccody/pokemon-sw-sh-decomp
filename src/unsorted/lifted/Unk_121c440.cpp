@@ -26,7 +26,7 @@ struct Unk_121c440_Result;
 struct Unk_121c440_Self_68_60 {
     virtual Unk_121c440_Result* vf0();
     u8 _8[0x5f0];
-    u8 field_5f8;
+    bool field_5f8;
 };
 PKMN_OFFSET_ASSERT(Unk_121c440_Self_68_60, field_5f8, 0x5f8);
 struct Unk_121c440_Self_68 {
@@ -74,7 +74,7 @@ void Unk_11730e0(Unk_241c218_Self*);
 bool Unk_1172950(u64);
 void Unk_1172e40(Unk_241c218_Self*);
 bool Unk_11b2a40_check(const Unk_11b2a40*);
-void Unk_11b2ba0(void*, u32, u32);
+void Unk_11b2ba0(void*, bool, bool);
 u32 Unk_1174cb0_getField350(const Unk_1174cb0*);
 u32 Unk_1173020(const Unk_241c218_Self*);
 Unk_121fdf0_Local28 Unk_1278bb0();

@@ -36,8 +36,32 @@ PKMN_OFFSET_ASSERT(Unk_132d200_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_132d200_Self, field_210, 0x210);
 void Unk_132cec0(void*, bool, bool, bool, u32, void*, void*, void*);
 
+// What's given is a temporary.
+inline u64* Unk_KeyOf(u64&& key) {
+    return &key;
+}
 static inline void Unk_132d200_Send(Unk_239a418_Ref<Unk_239a418> target, u64* key, void* arg) {
     Unk_67d450(target.m_ptr, key, static_cast<Unk_239a418*>(arg));
+}
+
+// 0x710132d080
+void Unk_132d080(void* a0, u32 a1, void* a2, void* a3, void* a4) {
+    Unk_132d200_Self* self = static_cast<Unk_132d200_Self*>(a0);
+    if (self->field_210 != 0)
+        return;
+    {
+        Unk_239a418_Ref<Unk_e7eb10_Object> owner = Unk_e7eb10(self->field_20, 0);
+        Unk_132d200_Send(owner.m_ptr->field_60, Unk_KeyOf(0x5bc320fa6f7520ee), self->field_8);
+    }
+    {
+        Unk_239a418_Ref<Unk_e7eb10_Object> owner = Unk_e7eb10(self->field_20, 0);
+        Unk_132d200_Send(owner.m_ptr->field_60, Unk_KeyOf(0x5bc31ffa6f751f3b), self->field_10);
+    }
+    self->field_48 = self->field_8;
+    self->field_50 = self->field_10;
+    self->field_58 = nullptr;
+    self->field_38 = 0;
+    Unk_132cec0(self, true, true, false, a1, a2, a3, a4);
 }
 
 // 0x710132d200
