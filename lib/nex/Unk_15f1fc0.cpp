@@ -4,11 +4,9 @@
 // vector sorted by key, and what's done with the one of a key.
 #include "Unk_15f1fc0.h"
 
-#include <algorithm>
-#include <utility>
-#include <vector>
-
 #include <nn/nex/InstanceTable.h>
+
+#include "Unk_15f1fc0_Map.h"
 
 inline bool operator<(const Unk_15f1fc0_Key& a, const Unk_15f1fc0_Key& b) {
     if (a.field_4 == b.field_4) {
@@ -16,31 +14,6 @@ inline bool operator<(const Unk_15f1fc0_Key& a, const Unk_15f1fc0_Key& b) {
     }
     return a.field_4 < b.field_4;
 }
-
-// A map in a sorted vector.
-template <class K, class T>
-class Unk_15f1fc0_Map {
-public:
-    typedef std::pair<K, T> value_type;
-    typedef typename std::vector<value_type>::iterator iterator;
-
-    struct Less {
-        bool operator()(const value_type& a, const K& b) const { return a.first < b; }
-    };
-
-    iterator end() { return m_items.end(); }
-    iterator find(const K& key) {
-        iterator it = std::lower_bound(m_items.begin(), m_items.end(), key, Less());
-        iterator last = m_items.end();
-        if (it != last && key < it->first) {
-            it = last;
-        }
-        return it;
-    }
-
-private:
-    std::vector<value_type> m_items;
-};
 
 struct Unk_15f1fc0_Self {
     u8 _0[0x2c8];

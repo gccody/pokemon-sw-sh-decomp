@@ -3,6 +3,7 @@
 // session's host is another one already.
 #include <pia/NexMatchJointSessionJob.h>
 
+#include "pia/common/Unk_1653bb0_flags.h"
 #include "pia/common/Unk_165fb10.h"
 
 struct Unk_1689e30;
@@ -39,25 +40,180 @@ static inline bool Unk_IsSame(const nn::pia::Unk_1652c70& a, const nn::pia::Unk_
 struct Unk_1691580_Network {
     u8 _0[0x2a0];
     nn::pia::Unk_1652c70 field_2a0;  // the host's address
+    nn::pia::Unk_1652c70 field_2c0;
+    u8 _2e0[0x13c];
+    u32 field_41c;
 };
+PKMN_OFFSET_ASSERT(Unk_1691580_Network, field_41c, 0x41c);
 struct Unk_1691580_Local {
     u8 _0[0x18];
     Unk_1691580_Network* field_18;
 };
 struct Unk_1691580_Self {
-    u8 _0[0x30];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual bool vf6();
+
+    u8 _8[0x28];
     u64 field_30;
     u64 field_38;
     const char* field_40;
-    u8 _48[0xc8];
+    u8 _48[0x10];
+    u64 field_58;  // when to give up
+    u8 _60[0x26];
+    u8 field_86;
+    u8 _87[9];
+    u8 field_90;
+    u8 _91[0x7f];
     u32 field_110;
-    u8 _114[0x24];
-    nn::pia::Unk_1652c70 field_138;
+    nn::pia::Unk_1652c70 field_118;
+    nn::pia::Unk_1652c70 field_138;  // the new host's address
     Unk_1691580_Local* field_158;
+    bool field_160;
 };
+PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_86, 0x86);
+PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_1691580_Self, field_158, 0x158);
+
+// A station the transport knows.
+struct Unk_1691580_Station {
+    u8 _0[0x18];
+    nn::pia::Unk_1652c70 field_18;
+    u8 field_38;
+};
+PKMN_OFFSET_ASSERT(Unk_1691580_Station, field_38, 0x38);
+struct Unk_174de50_Result {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8();
+    virtual Unk_1691580_Station* vf9(u8 index);
+    virtual void vf10(); virtual void vf11(); virtual void vf12();
+    virtual Unk_1691580_Station* vf13(const nn::pia::Unk_1652c70& address);
+};
+struct Unk_174de50;
+extern Unk_174de50* Unk_27fc2d8;
+Unk_174de50_Result* Unk_174de50_get(const Unk_174de50*);
+struct Unk_16898a0;
+bool Unk_16898a0_check(const Unk_16898a0*);
+void Unk_1653900(void*);
+s16 Unk_1693f60(void*, void*);
+u32 Unk_16b5ca0(void*);
+Unk_JobResult Unk_1691580(void*);
+Unk_JobResult Unk_16916a0(void*);
+Unk_JobResult Unk_16b6870(void*);
+
+static inline void Unk_Log(nn::pia::Unk_1652c70* address) {
+    Unk_1691580_Text text;
+    Unk_1653bb0_update(address, &text);
+}
+static inline Unk_174de50_Result* Unk_GetTransport() {
+    return Unk_174de50_get(Unk_27fc2d8);
+}
+
+template <typename T>
+static inline T* Unk_Temp(T&& value) {
+    return &value;
+}
+// Finds the new host's address and whether this station is the one.
+// 0x7101691040
+Unk_JobResult Unk_1691040(void* a0) {
+    auto* self = static_cast<Unk_1691580_Self*>(a0);
+    self->field_110 = 1;
+    Unk_1691580_Station* old = Unk_GetTransport()->vf9(self->field_86);
+    Unk_1691580_Station* next = Unk_GetTransport()->vf9(self->field_90);
+    if (next == nullptr) {
+        Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+        return Unk_JobResult(0);
+    }
+    nn::pia::Unk_1652c70 host(self->field_158->field_18->field_2c0);
+    if (old != nullptr) {
+        self->field_118 = old->field_18;
+        Unk_1653bb0_update(&host, Unk_Temp(nn::pia::Unk_1653bb0_flags(0x20)));
+        Unk_1653bb0_update(&self->field_118, Unk_Temp(nn::pia::Unk_1653bb0_flags(0x20)));
+        Unk_1653bb0_update(&next->field_18, Unk_Temp(nn::pia::Unk_1653bb0_flags(0x20)));
+        if (Unk_IsSame(self->field_118, host) || !Unk_IsSet(host)) {
+            self->field_138 = next->field_18;
+        } else if (Unk_IsSame(host, next->field_18)) {
+            self->field_138 = host;
+        } else {
+            Unk_1653bb0_update(&host, Unk_Temp(nn::pia::Unk_1653bb0_flags(0x20)));
+            Unk_1653bb0_update(&next->field_18, Unk_Temp(nn::pia::Unk_1653bb0_flags(0x20)));
+            Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+            return Unk_JobResult(0);
+        }
+    } else {
+        Unk_1653900(&self->field_118);
+        self->field_138 = next->field_18;
+    }
+    if (!Unk_IsSet(self->field_138) || !self->vf6()) {
+        Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+        return Unk_JobResult(0);
+    }
+    const u32 state = Unk_16b5ca0(self);
+    self->field_58 += *Unk_165c6b0() * 10000;
+    switch (state) {
+    case 1:
+        Unk_SetStep(self, &Unk_1691580, "LocalProcessHostMigrationJobNew::LocalPrepareForBecomingHost");
+        break;
+    case 2:
+        Unk_SetStep(self, &Unk_16916a0, "LocalProcessHostMigrationJobNew::WaitLocalHostMigrationClient");
+        break;
+    default:
+        Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+        break;
+    }
+    return Unk_JobResult(0);
+}
+
+// 0x71016916a0
+Unk_JobResult Unk_16916a0(void* a0) {
+    auto* self = static_cast<Unk_1691580_Self*>(a0);
+    nn::pia::Unk_1652c70 host(self->field_158->field_18->field_2c0);
+    Unk_Log(&self->field_138);
+    Unk_Log(&host);
+    self->field_110 = 6;
+    if (!self->field_160 && Unk_1693f60(self->field_158->field_18, &self->field_138) == -1) self->field_160 = true;
+    if (Unk_IsSame(host, self->field_138) &&
+        !Unk_16898a0_check(reinterpret_cast<const Unk_16898a0*>(self->field_158))) {
+        Unk_SetStep(self, &Unk_16b6870, "LocalProcessHostMigrationJobNew::WaitNewHostGreeting");
+        return Unk_JobResult(0);
+    }
+    if (Unk_IsSet(self->field_118) && Unk_IsSet(host) && !Unk_IsSame(host, self->field_118) &&
+        !Unk_IsSame(host, self->field_138)) {
+        Unk_Log(&self->field_138);
+        Unk_Log(&host);
+        if (!self->field_160) {
+            Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+            return Unk_JobResult(0);
+        }
+        self->field_138 = host;
+        Unk_1691580_Station* station = Unk_GetTransport()->vf13(self->field_138);
+        if (station == nullptr) {
+            Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+            return Unk_JobResult(0);
+        }
+        self->field_90 = station->field_38;
+        nn::pia::Unk_1652c70 own(self->field_158->field_18->field_2a0);
+        if (Unk_IsSame(self->field_138, own)) {
+            Unk_SetStep(self, &Unk_1691580, "LocalProcessHostMigrationJobNew::LocalPrepareForBecomingHost");
+        } else {
+            Unk_SetStep(self, &Unk_16b6870, "LocalProcessHostMigrationJobNew::WaitNewHostGreeting");
+        }
+        return Unk_JobResult(0);
+    }
+    const Unk_27fa890_Data* clock = Unk_27fa890;
+    if (self->field_58 <= clock->field_30 || self->field_158->field_18->field_41c == 4) {
+        Unk_SetStep(self, &Unk_16b62b0, "LocalProcessHostMigrationJobNew::HostMigrationFailure");
+        return Unk_JobResult(0);
+    }
+    return Unk_JobResult(5);
+}
 
 // 0x7101691580
 // NON_MATCHING: the function and the name of the next step are loaded in the other order.

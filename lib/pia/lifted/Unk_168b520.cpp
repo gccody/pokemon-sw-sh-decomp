@@ -913,9 +913,9 @@ void nn::pia::local::LocalProtocol::Unk_16935a0() {
 }
 
 // 0x7101693bd0
-void Unk_1693bd0(void* a0, void* a1) {
+void Unk_1693bd0(void* a0, nn::pia::Unk_165fb30 a1) {
     Unk_1693bd0_Self* self = static_cast<Unk_1693bd0_Self*>(a0);
-    Unk_1693bd0_Arg1* p1_ = static_cast<Unk_1693bd0_Arg1*>(a1);
+    Unk_1693bd0_Arg1* p1_ = reinterpret_cast<Unk_1693bd0_Arg1*>(&a1);
     void* p0 = p1_->field_8;
     Unk_1693bd0_Local40 l0;
     l0.field_8 = 0;

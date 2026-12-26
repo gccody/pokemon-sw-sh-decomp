@@ -188,6 +188,7 @@ PKMN_OFFSET_ASSERT(Unk_244dc48, field_130, 0x130);
 // Vtable 0x710244d868
 class Unk_244d868 : public Unk_244dc48 {
 public:
+    Unk_244d868();
     Unk_244d868(const Unk_244d868& other) : Unk_244dc48(other) {}
     ~Unk_244d868() override {}
     virtual void vf2();
