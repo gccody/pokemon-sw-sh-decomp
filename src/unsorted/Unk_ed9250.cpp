@@ -99,6 +99,7 @@ void Unk_ed9410(const Unk_ed9410_Call* self, void* arg) {
 // Fourteen references, three flags and a number, copied (0x7100ee5250) and
 // destroyed (0x7100ed9480) out of line.
 struct Unk_ed9480 {
+    Unk_ed9480() {}
     Unk_ed9480(const Unk_ed9480& other);
     ~Unk_ed9480();
 
@@ -115,11 +116,11 @@ struct Unk_ed9480 {
     Unk_Ref2 field_50;
     Unk_Ref2 field_58;
     Unk_Ref2 field_60;
-    bool field_68;
-    bool field_69;
-    bool field_6a;
+    bool field_68 = false;
+    bool field_69 = false;
+    bool field_6a = false;
     Unk_Ref2 field_70;
-    u32 field_78;
+    u32 field_78 = 1;
 };
 PKMN_OFFSET_ASSERT(Unk_ed9480, field_70, 0x70);
 
@@ -222,3 +223,49 @@ Unk_23f7be8::~Unk_23f7be8() {}
 // 0x7100ed9f20 (D2), 0x7100ed9f90 (D0), its thunks for +0x48 (0x7100eda0e0
 // D2, 0x7100eda150 D0) and +0x50 (0x7100eda2a0 D2, 0x7100eda310 D0)
 Unk_23f7c08::~Unk_23f7c08() {}
+
+class Unk_239bd80 : public Unk_239a418 {
+    u8 _60[0x148 - 0x60];
+};
+class Unk_23f78b8 : public Unk_239bd80 {
+public:
+    Unk_23f78b8(u64 a0, void* allocator, void* parts);
+
+    u8 _148[0x18];
+};
+static_assert(sizeof(Unk_23f78b8) == 0x160, "Unk_23f78b8");
+
+struct Unk_ee4cf0_Global {
+    u8 _0[0x88];
+    Unk_239a418_Ref2<Unk_239a418> field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_ee4cf0_Global, field_88, 0x88);
+extern Unk_ee4cf0_Global* Unk_24ba5a8;
+struct Unk_ee79c0;
+u8* Unk_ee79c0_get(const Unk_ee79c0* self);
+void Unk_ed82e0(void* to, void* from);
+void Unk_ee4ed0(void* self, void* object);
+
+inline void Unk_ee4cf0_Add(Unk_ee4cf0_Global* self, Unk_239a418_Ref<Unk_23f78b8> object) {
+    Unk_ee4ed0(self, &object);
+}
+
+inline void Unk_ee4cf0_Default(Unk_ed9480& parts, Unk_239a418_Ref2<Unk_239a418> from) {
+    Unk_ed82e0(&parts, Unk_ee79c0_get(reinterpret_cast<const Unk_ee79c0*>(from.m_ptr)));
+}
+
+// Makes a drawn object of the parts given, or of those that gflib3 keeps, and hands it on.
+// 0x7100ee4cf0
+Unk_239a418_Ref<Unk_23f78b8> Unk_ee4cf0(void* a0, void* allocator, void* from) {
+    Unk_ee4cf0_Global* global = Unk_24ba5a8;
+    Unk_ed9480 parts;
+    if (from != nullptr)
+        Unk_ed82e0(&parts, from);
+    else
+        Unk_ee4cf0_Default(parts, global->field_88);
+    Unk_239a418_Ref<Unk_23f78b8> object(
+        Unk_New().Create<Unk_23f78b8>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                      reinterpret_cast<u64>(a0), allocator, &parts));
+    Unk_ee4cf0_Add(global, object);
+    return object;
+}

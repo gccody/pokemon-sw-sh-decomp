@@ -1,39 +1,5 @@
 // Scope: common
-#include "gflib3/Unk_LockHandle.h"
-
-using Unk_eb08a0_Weak = Unk_239a418_Ref<Unk_239a418_Handle>;
-
-// The object that Unk_23f5ec8 owns: a node of two lists.
-struct Unk_eb08a0_Node {
-    u8 _0[0x68];
-    Unk_eb08a0_Weak field_68;
-    Unk_eb08a0_Weak field_70;
-    Unk_eb08a0_Weak field_78;
-    Unk_eb08a0_Weak field_80;
-    Unk_eb08a0_Weak field_88;
-    Unk_eb08a0_Weak field_90;
-    Unk_eb08a0_Weak field_98;
-};
-
-struct Unk_23f5ec8 : Unk_239a418 {
-    Unk_eb08a0_Node* field_60;
-};
-
-struct Unk_eb08a0_Owner {
-    u8 _0[0x158];
-    Unk_eb08a0_Weak field_158;
-    Unk_eb08a0_Weak field_160;
-    Unk_eb08a0_Weak field_168;
-    Unk_eb08a0_Weak field_170;
-    Unk_eb08a0_Weak field_178;
-    Unk_eb08a0_Weak field_180;
-    Unk_eb08a0_Weak field_188;
-    Unk_eb08a0_Weak field_190;
-};
-
-inline Unk_239a418_Ref<Unk_23f5ec8> Unk_LockNode(const Unk_eb08a0_Weak& weak) {
-    return Unk_LockHandle<Unk_23f5ec8>(weak.m_ptr);
-}
+#include "unsorted/Unk_eb08a0.h"
 
 // 0x7100eb08a0
 void Unk_eb08a0(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item) {

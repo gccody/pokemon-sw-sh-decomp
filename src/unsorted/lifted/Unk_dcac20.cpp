@@ -601,7 +601,7 @@ bool Unk_dce2a0(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
 }
 
 // 0x7100dce9d0
-Unk_239a418_Type* Unk_dce9d0(void*) {
+Unk_239a418_Type* Unk_dce9d0() {
     return Unk_27deb80::Unk_GetType();
 }
 
@@ -686,7 +686,7 @@ bool Unk_dcf000(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6
 }
 
 // 0x7100dcf2b0
-Unk_239a418_Type* Unk_dcf2b0(void*) {
+Unk_239a418_Type* Unk_dcf2b0() {
     return Unk_27deb90::Unk_GetType();
 }
 
