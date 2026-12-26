@@ -43,7 +43,7 @@ void Unk_7cc4d0(const Unk_7c2d80_Main* self) {
 }
 
 // 0x71007cc5a0
-void Unk_7cc5a0(Unk_7c2d80_Main* self, u16 value) {
+void Unk_7cc5a0(Unk_7c2d80_Main* self, u32 value) {
     Unk_7f7080(self->field_b8);
     Unk_7c7a10(self, self->field_88);
     Unk_7fdf80(self->field_5f0, self);
