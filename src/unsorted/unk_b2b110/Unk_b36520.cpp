@@ -8,30 +8,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_59e880.h"
-#include "unsorted/unk_b2b110/Unk_23cf2b8.h"
-
-class Unk_b6f8c0 {
-public:
-    Unk_b6f8c0();
-
-    u64 field_0[18];
-};
-PKMN_SIZE_ASSERT(Unk_b6f8c0, 0x90);
-
-class Unk_23cf2f8 : public Unk_23cf2b8 {
-public:
-    Unk_23cf2f8() { field_8 = 17; }
-    ~Unk_23cf2f8() override {}
-
-    bool field_2c6 = false;
-    s32 field_2c8 = 0;
-    bool field_2cc = false;
-    s32 field_2d0 = 0;
-    Unk_b6f8c0 field_2d8;
-    u64 field_368 = 0;
-    u64 field_370 = 0;
-};
-PKMN_SIZE_ASSERT(Unk_23cf2f8, 0x378);
+#include "unsorted/unk_b2b110/Unk_23cf2f8.h"
 
 // 0x7100b35490
 Unk_23cf2b8::~Unk_23cf2b8() {}

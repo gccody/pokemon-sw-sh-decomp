@@ -606,7 +606,9 @@ struct Unk_b56460_Self_28 {
 };
 PKMN_OFFSET_ASSERT(Unk_b56460_Self_28, field_48, 0x48);
 void Unk_b34150(void*);
-void Unk_b7de60(void*);
+struct Unk_23d1328 {
+    ~Unk_23d1328();
+};
 void Unk_b56690(void*);
 
 // 0x7100b33230
@@ -665,7 +667,7 @@ Unk_23cf318::~Unk_23cf318() {
     if (p1 == nullptr) {
         return;
     }
-    Unk_b7de60(p1);
+    reinterpret_cast<Unk_23d1328*>(p1)->~Unk_23d1328();
     field_10->vf3(p1, field_18, field_20);
 }
 

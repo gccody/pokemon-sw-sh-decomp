@@ -66,10 +66,9 @@ class Unk_23d1308 {
 public:
     ~Unk_23d1308();
 };
-void Unk_b7de60(void* self);
 class Unk_23d1328 {
 public:
-    ~Unk_23d1328() { Unk_b7de60(this); }
+    ~Unk_23d1328();
 };
 
 struct Unk_23d2148_Pair {
@@ -128,6 +127,14 @@ struct Unk_23d2148_Entry {
 };
 PKMN_SIZE_ASSERT(Unk_23d2148_Entry, 0xc);
 
+// The rules it's held by (src/battle/battle_engine/Unk_b6f5f0.cpp's Unk_b6f8c0).
+struct Unk_23d2148_Rules {
+    bool field_0;
+    u64 field_8[16];
+    u64 field_88;
+};
+PKMN_SIZE_ASSERT(Unk_23d2148_Rules, 0x90);
+
 class Unk_23d2148 : public Unk_23cf3c0 {
 public:
     struct Unk_3a4 {
@@ -135,9 +142,7 @@ public:
         u32 field_4;
     };
 
-    u8 _1d8[8];
-    void* field_1e0[16];
-    u8 _260[8];
+    Unk_23d2148_Rules field_1d8;
     Unk_23d2148_268* field_268;
     Unk_23d2148_270* field_270;
     Unk_23d2148_Pair field_278;
@@ -161,17 +166,21 @@ public:
     bool field_5f4;
     u8 _5f5[5];
     bool field_5fa;
-    u8 _5fb[5];
+    s32 field_5fc;
     bool field_600;
-    u8 _601[7];
+    bool field_601;
     Unk_23d2148_Handle field_608;
     u64 field_610;
     bool field_618;
-    u8 _619[0x87];
+    // What it calls once all is there, and what it hands that.
+    void (*field_620)(void*);
+    u8 _628[0x18];
+    u8 field_640[0x60];
     Unk_23d2148_Handle field_6a0;
 };
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_618, 0x618);
+PKMN_OFFSET_ASSERT(Unk_23d2148, field_640, 0x640);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_268, 0x268);
@@ -179,7 +188,7 @@ PKMN_OFFSET_ASSERT(Unk_23d2148, field_2a8, 0x2a8);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_2dc, 0x2dc);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_39d, 0x39d);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_3a4, 0x3a4);
-PKMN_OFFSET_ASSERT(Unk_23d2148, field_1e0, 0x1e0);
+PKMN_OFFSET_ASSERT(Unk_23d2148, field_1d8, 0x1d8);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_3b0, 0x3b0);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_278, 0x278);
 PKMN_OFFSET_ASSERT(Unk_23d2148, field_5fa, 0x5fa);
@@ -196,4 +205,25 @@ static inline Unk_239a418_Ref<Unk_b7c4f0_Object> Unk_23d2148_ObjectOf(Unk_23d214
     if (self->field_270 == nullptr)
         return Unk_239a418_Ref<Unk_b7c4f0_Object>();
     return Unk_b7c4f0(Unk_b7d410(self->field_270, self->field_2dc[i].id));
+}
+
+// What it belongs to, null when that is gone.
+static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_LockOwner(Unk_239a418_Handle* handle) {
+    s32 count = handle->field_54.load(std::memory_order_relaxed);
+    if (count == 0)
+        return Unk_239a418_Ref<Unk_23d08c0>();
+    do {
+        if (!Unk_b94160(const_cast<void*>(static_cast<const void*>(handle->field_58))))
+            return Unk_239a418_Ref<Unk_23d08c0>();
+        if (handle->field_54.compare_exchange_weak(count, count + 1, std::memory_order_relaxed)) {
+            Unk_239a418_Ref<Unk_23d08c0> result;
+            result.m_ptr =
+                static_cast<Unk_23d08c0*>(reinterpret_cast<Unk_239a498*>(handle->field_60));
+            return result;
+        }
+    } while (count != 0);
+    return Unk_239a418_Ref<Unk_23d08c0>();
+}
+static inline Unk_239a418_Ref<Unk_23d08c0> Unk_23d2148_OwnerOf(const Unk_23d2148_Handle& h) {
+    return h.Get() != nullptr ? Unk_23d2148_LockOwner(h.Get()) : Unk_239a418_Ref<Unk_23d08c0>();
 }

@@ -275,6 +275,59 @@ void Unk_b61090(Unk_23d08c0* self, Unk_23d2148_Handle handle, u32 kind) {
     self->field_208.Unlock();
 }
 
+// The files a thing's names and kind lead to.
+struct Unk_b5d9e0_Files {
+    const char* field_0;
+    const char* field_8;
+    const char* field_10;
+    const char* field_18;
+    const char* field_20;
+    const char* field_28;
+    const char* field_30;
+    const char* field_38;
+};
+PKMN_SIZE_ASSERT(Unk_b5d9e0_Files, 0x40);
+void Unk_b5d9e0(const Unk_23d08c0* self,
+                Unk_b5d9e0_Files* out,
+                const u64* names,
+                const u64* wanted);
+bool Unk_b75de0(void* object, void* a1, void* a2);
+bool Unk_b77210(void* object, void* a1, void* a2);
+
+bool Unk_b6c780(void* type);
+// The object as a model, null when it isn't one.
+static inline Unk_239a418* Unk_b5d850_Model(const Unk_23d2148_Handle& h) {
+    if (h.Get() == nullptr)
+        return nullptr;
+    Unk_239a498* held = reinterpret_cast<Unk_239a498*>(h.Get()->field_60);
+    if (held == nullptr)
+        return nullptr;
+    Unk_239a418* object = static_cast<Unk_239a418*>(held);
+    return Unk_b6c780(const_cast<Unk_239a418_Type*>(held->vf_type())) ? object : nullptr;
+}
+
+// Whether what was loaded is what the names and the kind lead to.
+// 0x7100b5d850
+bool Unk_b5d850(Unk_23cf668* loaded, Unk_23d08c0* self, const u64* names, const u64* name) {
+    Unk_b5d9e0_Files files = {};
+    Unk_b5d9e0(self, &files, names, name);
+    if (Unk_23d2148_IsAlive(loaded->field_68)) {
+        if (!Unk_b75de0(Unk_b5d850_Model(Unk_23d2148_Handle(loaded->field_68)),
+                        const_cast<char*>(files.field_0), const_cast<char*>(files.field_10)))
+            return false;
+    } else if (files.field_10 != nullptr) {
+        return false;
+    }
+    if (Unk_23d2148_IsAlive(loaded->field_70)) {
+        if (!Unk_b77210(Unk_23d2148_Cast<Unk_23d0eb0>(Unk_23d2148_Handle(loaded->field_70)),
+                        const_cast<char*>(files.field_8), const_cast<char*>(files.field_18)))
+            return false;
+    } else if (files.field_18 != nullptr) {
+        return false;
+    }
+    return true;
+}
+
 // 0x7100b61e40
 void Unk_b61e40(Unk_23d08c0* self,
                 std::vector<Unk_23d08c0_Wanted>* wanted,

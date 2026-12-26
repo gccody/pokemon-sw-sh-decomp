@@ -17,7 +17,7 @@ using Unk_2771620_RefVector =
 
 class Unk_59c030 : public Unk_239a418 {};
 class Unk_6071a0 : public Unk_239a418 {};
-class Unk_b86950 : public Unk_239a418 {};
+class Unk_23d1d38 : public Unk_239a418 {};
 class Unk_c68b30 : public Unk_239a418 {};
 class Unk_1159160 : public Unk_239a418 {};
 class Unk_13fb250 : public Unk_239a418 {};
@@ -31,7 +31,7 @@ Unk_2771620_RefVector<Unk_6071a0>::__swap_out_circular_buffer(
                         Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_6071a0>>&>&,
     Unk_239a418_Ref2<Unk_6071a0>*);
 // 0x7100b86950
-template void Unk_2771620_RefVector<Unk_b86950>::__append(size_t);
+template void Unk_2771620_RefVector<Unk_23d1d38>::__append(size_t);
 // 0x7100c68b30
 template Unk_239a418_Ref2<Unk_c68b30>*
 Unk_2771620_RefVector<Unk_c68b30>::__swap_out_circular_buffer(

@@ -79,9 +79,9 @@ void Unk_b3c260(Unk_23cf3c0* self,
             reinterpret_cast<const Unk_23d2148_Handle&>(settings->field_70);
         if (Unk_23d2148_IsAlive(other))
             Unk_b3c260_Copy(self->field_100, std::move(Unk_23d2148_LockIn<Unk_23c1a68>(other)),
-                            const_cast<u64*>(&settings->field_60));
+                            const_cast<u64*>(&settings->field_60.field_0));
         else
-            Unk_b3c260_Load(self->field_100, const_cast<u64*>(&settings->field_60));
+            Unk_b3c260_Load(self->field_100, const_cast<u64*>(&settings->field_60.field_0));
     }
     Unk_b65b20(Unk_LockHandle<Unk_23d08c0>(self->field_70.Get()).Get(), self->field_68,
                self->field_78, &self->field_a8, &self->field_c8, a2, a3, a4, a5, a6, a7, a8);

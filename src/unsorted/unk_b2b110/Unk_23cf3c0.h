@@ -164,7 +164,11 @@ class Unk_2399e38 : public Unk_239a418 {};
 class Unk_239ca40 : public Unk_239a418 {
 public:
     static Unk_239a418_Type* Unk_GetType();  // 0x710096ccf0
+
+    u8 _60[8];
+    Unk_23d2148_Handle field_68;
 };
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_68, 0x68);
 struct Unk_b3d8c0_Entry;
 
 class Unk_23cf3c0 : public Unk_b7c4f0_Object {

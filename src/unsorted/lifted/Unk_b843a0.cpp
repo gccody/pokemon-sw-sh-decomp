@@ -11,7 +11,6 @@ struct Unk_23d1d38 {
     void vf_type();
 };
 void Unk_b84f60(void*);
-void Unk_b854f0(void*);
 
 // 0x7100b843a0
 void Unk_b843a0(void* a0) {
@@ -46,31 +45,6 @@ void Unk_b850c0(u64 a0) {
 // 0x7100b850d0
 void Unk_b850d0(u64 a0) {
     Unk_b84f60(reinterpret_cast<void*>(a0 - 0x50));
-}
-
-// 0x7100b85680
-void Unk_b85680(u64 a0) {
-    Unk_b854f0(reinterpret_cast<void*>(a0 - 0x48));
-}
-
-// 0x7100b85690
-void Unk_b85690(u64 a0) {
-    Unk_b854f0(reinterpret_cast<void*>(a0 - 0x50));
-}
-
-// 0x7100b856a0
-void Unk_b856a0(void* a0) {
-    Unk_b854f0(a0);
-}
-
-// 0x7100b856b0
-void Unk_b856b0(u64 a0) {
-    Unk_b854f0(reinterpret_cast<void*>(a0 - 0x48));
-}
-
-// 0x7100b856c0
-void Unk_b856c0(u64 a0) {
-    Unk_b854f0(reinterpret_cast<void*>(a0 - 0x50));
 }
 
 // 0x7100b85e40

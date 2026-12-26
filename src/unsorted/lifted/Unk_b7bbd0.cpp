@@ -58,6 +58,7 @@ inline void* Unk_ByValue(T value) {
 }
 struct Unk_23d1328 {
     Unk_23d1328(void*, void*, u32, u32);
+    ~Unk_23d1328();
 };
 struct Unk_b7bbd0_Self;
 struct Unk_b7bbd0_Arg2 {
@@ -144,7 +145,6 @@ PKMN_OFFSET_ASSERT(Unk_b806a0_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_b806a0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_b806a0_Self, field_a8, 0xa8);
 extern u32 Unk_2771620;
-void Unk_b7de60(void*);
 Unk_b7e1b0_Result* Unk_b7e1b0(void*, u32, void*, u32, u32, void*);
 namespace nn {
 namespace os {
@@ -189,7 +189,7 @@ void Unk_b7bbd0(void* a0, void* a1, void* a2) {
     p2_->field_0 = r1;
     Unk_b7bbd0_Self** p1;
     if (p0 != nullptr) {
-        Unk_b7de60(p0);
+        reinterpret_cast<Unk_23d1328*>(p0)->~Unk_23d1328();
         p2_->field_8->vf3(p0, p2_->field_10, p2_->field_18);
         p1 = &p2_->field_8;
     } else {

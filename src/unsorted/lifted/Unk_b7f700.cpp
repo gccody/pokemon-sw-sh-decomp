@@ -159,7 +159,14 @@ struct Unk_b818d0_Self_f8_8 {
     u8 field_170;
 };
 PKMN_OFFSET_ASSERT(Unk_b818d0_Self_f8_8, field_170, 0x170);
-void Unk_b6b1b0(void*, void*, u8, u64, void*, void*);
+struct Unk_23d08c0;
+struct Unk_b6b1b0_Settings;
+void Unk_b6b1b0(Unk_23d08c0* self,
+                Unk_b6b1b0_Settings* out,
+                u8 second,
+                u64,
+                const u64* key,
+                const u64* wanted);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_b819c0(void*);
 
@@ -202,7 +209,10 @@ bool Unk_b7f700(void* a0, void* a1, void* a2, void* a3) {
             l0.field_e0 = 0;
             l0.field_100 = 0;
             l0.field_120 = 0;
-            Unk_b6b1b0(a1, &l0, v0 == 1, static_cast<u64>(v1), p2_->field_8, a3);
+            Unk_b6b1b0(reinterpret_cast<Unk_23d08c0*>(a1),
+                       reinterpret_cast<Unk_b6b1b0_Settings*>(&l0), v0 == 1, static_cast<u64>(v1),
+                       reinterpret_cast<const u64*>(p2_->field_8),
+                       reinterpret_cast<const u64*>(a3));
             memcpy(a0, reinterpret_cast<const void*>(&l0), 0x124);
             return true;
         }

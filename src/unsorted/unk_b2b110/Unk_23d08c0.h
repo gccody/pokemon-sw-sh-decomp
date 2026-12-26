@@ -87,6 +87,7 @@ struct Unk_23d08c0_Wanted {
 PKMN_OFFSET_ASSERT(Unk_23d08c0_Wanted, field_44, 0x44);
 PKMN_SIZE_ASSERT(Unk_23d08c0_Wanted, 0x60);
 
+struct Unk_b6bd90_Resource;
 class Unk_23d08c0 : public Unk_239a418 {
 public:
     s32 field_60;
@@ -101,7 +102,7 @@ public:
     u8 _d0[0x1f0 - 0xd0];
     bool field_1f0;
     Unk_239a418_Ref<Unk_239a418_Handle> field_1f8;
-    u8 _200[8];
+    const Unk_b6bd90_Resource* field_200;
     Unk_2778770 field_208;
     Unk_239a418_Allocator* field_220;
     Unk_b60780_List* field_228;
@@ -121,6 +122,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23d08c0, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_23d08c0, field_1f0, 0x1f0);
+PKMN_OFFSET_ASSERT(Unk_23d08c0, field_200, 0x200);
 PKMN_OFFSET_ASSERT(Unk_23d08c0, field_208, 0x208);
 PKMN_OFFSET_ASSERT(Unk_23d08c0, field_248, 0x248);
 PKMN_OFFSET_ASSERT(Unk_23d08c0, field_308, 0x308);

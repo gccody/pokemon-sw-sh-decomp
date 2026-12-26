@@ -80,14 +80,14 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_23d0970, 0x48);
 
-// What two of the things made from data are loaded by. Their destructors are
-// src/battle/battle_engine/Unk_b6ee00.cpp's.
+// What two of the things made from data are loaded by.
 class Unk_23d0a78 : public Unk_23cf5c8 {
 public:
     Unk_23d0a78() { field_8 = 12; }
-    ~Unk_23d0a78() override;
+    ~Unk_23d0a78() override {}
 
-    Unk_23d0970_Pair field_28;
+    u64 field_28 = 0;
+    u64 field_30 = 0;
     Unk_b6f8c0 field_38;
     void* field_c8 = nullptr;
 };
@@ -97,7 +97,7 @@ PKMN_SIZE_ASSERT(Unk_23d0a78, 0xd0);
 class Unk_23d0a98 : public Unk_23cf5c8 {
 public:
     Unk_23d0a98() { field_8 = 13; }
-    ~Unk_23d0a98() override;
+    ~Unk_23d0a98() override {}
 
     u64 field_28 = 0;
     void* field_30 = nullptr;
