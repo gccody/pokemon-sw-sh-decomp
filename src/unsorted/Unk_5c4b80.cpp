@@ -62,36 +62,6 @@ struct Unk_5a6de0_Item {
 template std::__vector_base<Unk_5a6de0_Item,
                             Unk_2771620_Allocator<Unk_5a6de0_Item>>::~__vector_base();
 
-struct Unk_5bdba0_Object {
-    ~Unk_5bdba0_Object() {}
-
-    u8 _0[0x20];
-    Unk_239a418_Ref<Unk_239a418_Handle> field_20;
-};
-struct Unk_5bdba0_Item {
-    std::unique_ptr<Unk_5bdba0_Object, Unk_23f4660_Deleter> field_0;
-    u32 field_20;
-};
-
-// 0x71005bdba0
-template void
-std::vector<Unk_5bdba0_Item, Unk_2771620_Allocator<Unk_5bdba0_Item>>::__emplace_back_slow_path<>();
-
-struct Unk_5be420_Object {
-    virtual ~Unk_5be420_Object();
-};
-using Unk_5be420_Ptr = std::unique_ptr<Unk_5be420_Object, Unk_23f4660_Deleter>;
-struct Unk_5be420_Item {
-    Unk_5be420_Item(Unk_5be420_Ptr p, u32 n) : field_0(std::move(p)), field_20(n) {}
-
-    Unk_5be420_Ptr field_0;
-    u32 field_20;
-};
-
-// 0x71005be420
-template void std::vector<Unk_5be420_Item, Unk_2771620_Allocator<Unk_5be420_Item>>::
-    __emplace_back_slow_path<Unk_5be420_Ptr, u32&>(Unk_5be420_Ptr&&, u32&);
-
 // 0x71005d9ec0
 template void std::vector<Unk_5da0d0_Ref, Unk_2771620_Allocator<Unk_5da0d0_Ref>>::
     __push_back_slow_path<Unk_5da0d0_Ref>(Unk_5da0d0_Ref&&);

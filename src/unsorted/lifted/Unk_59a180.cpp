@@ -440,8 +440,6 @@ PKMN_OFFSET_ASSERT(Unk_5cacf0_Arg1_0, field_48, 0x48);
 struct Unk_59c570 {
     ~Unk_59c570();
 };
-void Unk_5bf9a0(void*);
-void Unk_5bf810(void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -680,51 +678,6 @@ u32 Unk_5a9920(void* a0) {
         return 0;
     }
     return 0;
-}
-
-// 0x71005bf500
-Unk_2398f00::~Unk_2398f00() {
-    Unk_5bf500_Self_208* p0 = field_208;
-    field_208 = nullptr;
-    if (p0 != nullptr) {
-        Unk_5bf9a0(p0->field_8);
-        field_210->vf3(p0, field_218, field_220);
-    }
-    Unk_5bf500_Self_1d0* p1 = field_1d0;
-    if (p1 != nullptr) {
-        Unk_5bf500_Self_1d0* p2 = field_1d8;
-        if (p2 != p1) {
-            Unk_5bf500_Self_1d0* p3 = p2;
-            Unk_5bf500_Self_1d0* p4 = p2;
-            do {
-                Unk_5bf500_Self_1d0_m20* p5 =
-                    *reinterpret_cast<Unk_5bf500_Self_1d0_m20**>(reinterpret_cast<u8*>(p3) - 0x20);
-                *reinterpret_cast<Unk_5bf500_Self_1d0_m20**>(reinterpret_cast<u8*>(p3) - 0x20) =
-                    nullptr;
-                if (p5 != nullptr) {
-                    Unk_5bf500_Self_1d0_m20_20* p6 = p5->field_20;
-                    if (p6 != nullptr) {
-                        reinterpret_cast<Unk_5bf500_Self_1d0_m20_20_48*>(&p6->field_48)->vf3();
-                        p5->field_20 = nullptr;
-                    }
-                    (*reinterpret_cast<Unk_5bf500_Self_1d0_m18**>(reinterpret_cast<u8*>(p4) - 0x18))
-                        ->vf3(p5, *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p4) - 0x10),
-                              *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p4) - 0x8));
-                }
-                p4 = reinterpret_cast<Unk_5bf500_Self_1d0*>(reinterpret_cast<u8*>(p3) - 0x20);
-                p3 = reinterpret_cast<Unk_5bf500_Self_1d0*>(reinterpret_cast<u8*>(p3) - 0x20);
-            } while (p1 != p3);
-        }
-        void* p7 = field_1d0;
-        field_1d8 = p1;
-        field_1e8->vf3(p7, field_1e0 - reinterpret_cast<u64>(p7), 8);
-    }
-    void* p8 = field_1b0;
-    field_1b0 = nullptr;
-    if (p8 != nullptr) {
-        Unk_5bf810(p8);
-        field_1b8->vf3(p8, field_1c0, field_1c8);
-    }
 }
 
 // 0x71005cacf0

@@ -184,27 +184,6 @@ struct Unk_5bc190_Self {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5bc190_Self, field_48, 0x48);
-struct Unk_5c2670_Self {
-    u64 field_0;
-    u32 field_8;
-    u8 _c[0x4];
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
-    u64 field_28;
-    u64 field_30;
-    u64 field_38;
-    float32x4_t field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_5c2670_Self, field_40, 0x40);
 struct Unk_5cd9a0_Self {
     virtual void vf0();
     virtual void vf1();
@@ -434,20 +413,6 @@ void Unk_5bc190(void* a0, void* a1, f32 a2) {
         return;
     }
     Unk_59d6a0(a1, v0, a2);
-}
-
-// 0x71005c2670
-void Unk_5c2670(void* a0, u64 a1, u32 a2, u64 a3, u64 a4, u64 a5, u32) {
-    Unk_5c2670_Self* self = static_cast<Unk_5c2670_Self*>(a0);
-    self->field_0 = a1;
-    self->field_10 = a3;
-    self->field_18 = a4;
-    self->field_8 = a2;
-    self->field_20 = a5;
-    self->field_28 = 0xbf800000bf800000;
-    self->field_30 = 0;
-    self->field_38 = 0;
-    self->field_40 = float32x4_t{0.0f, 1.0f, 0.0f, 0.0f};
 }
 
 // 0x71005cd9a0

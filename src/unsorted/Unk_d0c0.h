@@ -55,6 +55,9 @@ public:
     template <size_t N>
     constexpr Unk_5cfaf0_Name(const char (&str)[N])
         : field_0(Hash(str)), field_8(str), field_10(N - 1), field_18(nullptr) {}
+    // Of characters that outlive it (a file's).
+    Unk_5cfaf0_Name(const char* str, size_t length)
+        : field_0(Hash(str)), field_8(str), field_10(length), field_18(nullptr) {}
     Unk_5cfaf0_Name(const Unk_5cfaf0_Name& other)
         : field_0(other.field_0),
           field_8(other.field_8),

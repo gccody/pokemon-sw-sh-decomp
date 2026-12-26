@@ -94,6 +94,12 @@ inline const char* Unk_ceb0_Chars(const char* name) {
 inline u64 Unk_ceb0_Length(const char* name) {
     return strlen(name);
 }
+inline const char* Unk_ceb0_Chars(const Unk_5cfad0_Literal& name) {
+    return name.field_8;
+}
+inline u64 Unk_ceb0_Length(const Unk_5cfad0_Literal& name) {
+    return name.field_10;
+}
 inline const char* Unk_ceb0_Chars(const Unk_5cfaf0_Name& name) {
     return name.field_8;
 }
@@ -225,7 +231,7 @@ template Unk_5e20_Path Unk_ceb0<Unk_d510, Unk_d5c0, Unk_d670>(const Unk_5e20_Pat
 
 // 0x71005bfb60
 template Unk_5e20_Path Unk_ceb0<Unk_d510, Unk_d5c0, Unk_d670>(const Unk_5e20_Path&,
-                                                              const Unk_5e20_Name&,
+                                                              const Unk_5cfad0_Literal&,
                                                               const char (&)[1]);
 
 // 0x71006284d0 (".bntx")

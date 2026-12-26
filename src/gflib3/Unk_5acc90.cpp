@@ -20,15 +20,17 @@ static inline Unk_2398808_Joint* Unk_5ac6e0_Find(Unk_2398808_Node* node,
 }
 // The last of the joints below this one.
 static inline s32 Unk_5ac6e0_Last(Unk_2398808_Node* node, s32 index) {
-    s32 count = node->field_1b8.size();
+    s64 count = static_cast<s32>(node->field_1b8.size());
     s32 last = index;
-    while (last + 1 < count && node->field_1b8[last + 1].field_128->field_44 >= index)
-        ++last;
+    for (s64 i = static_cast<s64>(index) + 1; i < count; ++i) {
+        if (node->field_1b8[i].field_128->field_44 < index)
+            break;
+        last = i;
+    }
     return last;
 }
 
 // 0x71005ac6e0
-// NON_MATCHING: the original has the first round of the loop over the joints below one before it
 Unk_5acc90::Unk_5acc90(Unk_2398808_Owner* model, const Unk_5acc90_Table* table)
     : field_0(model),
       field_8(table),

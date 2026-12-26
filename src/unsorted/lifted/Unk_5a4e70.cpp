@@ -6,7 +6,6 @@
 #include <types.h>
 
 struct Unk_5a0610_Object;
-struct Unk_5bd160;
 template <typename>
 struct Unk_2771620_Allocator;
 namespace nn {
@@ -118,11 +117,6 @@ PKMN_OFFSET_ASSERT(Unk_5bc820_Self, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_5bc820_Self, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_5bc820_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_5bc820_Self, field_68, 0x68);
-template <>
-struct std::__1::vector<Unk_5bd160*, Unk_2771620_Allocator<Unk_5bd160*>> {
-    template <class T0>
-    void __push_back_slow_path(T0&&);
-};
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -351,67 +345,3 @@ void Unk_5a4e70(void* a0, void* a1, void* a2) {
     }
 }
 
-// 0x71005bc820
-void Unk_5bc820(void* a0, u64 a1) {
-    Unk_5bc820_Self* self = static_cast<Unk_5bc820_Self*>(a0);
-    u64 l0;
-    Unk_5bc820_Self_60* p0;
-    Unk_5bc820_Self_60* p1;
-    Unk_5bc820_Self_60* p2;
-    Unk_5bc820_Self_60* p3;
-    u64 v0;
-    s64 v1;
-    u64* p4;
-    u64 v2;
-    Unk_17e9010_Result* r0;
-    u64 v3;
-    u64* p5;
-    l0 = a1;
-    if (a1 == 0) {
-        return;
-    }
-    p0 = self->field_60;
-    p1 = self->field_68;
-    if (p0 != p1 && p0->field_0 != a1) {
-        p2 = p0 + 1;
-        for (;;) {
-            if (p1 == p2) {
-                break;
-            }
-            if (p2->field_0 == a1) {
-                p3 = p2;
-                goto label0;
-            }
-            p2 = p2 + 1;
-        }
-        p3 = p1;
-    } else {
-        p3 = p0;
-    }
-label0:;
-    v0 = reinterpret_cast<u64>(p1) - reinterpret_cast<u64>(p3 + 1);
-    v1 = static_cast<s64>(v0) >> 3;
-    if (p1 != p3 + 1) {
-        memmove(p3, reinterpret_cast<const void*>(p3 + 1), v0);
-    }
-    self->field_68 = p3 + v1;
-    p4 = self->field_38;
-    if (p4 != self->field_40) {
-        v2 = self->field_48;
-        r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-        v3 = r0->field_80;
-        if (v3 >= 0x10) {
-            abort();
-        }
-        reinterpret_cast<u64*>(r0)[v3] = v2;
-        ++r0->field_80;
-        *p4 = l0;
-        --r0->field_80;
-        p5 = self->field_38;
-        self->field_38 = p5 + 1;
-        return;
-    }
-    reinterpret_cast<std::__1::vector<Unk_5bd160*, Unk_2771620_Allocator<Unk_5bd160*>>*>(
-        self->field_30)
-        ->__push_back_slow_path<Unk_5bd160* const&>(*reinterpret_cast<Unk_5bd160* const*>(&l0));
-}

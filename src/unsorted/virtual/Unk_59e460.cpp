@@ -241,15 +241,6 @@ public:
     virtual void vf6();
 };
 
-// 0x71005bd6b0
-void Unk_2398df8::vf2() {}
-
-// 0x71005bd6c0
-void Unk_2398df8::vf3() {}
-
-// 0x71005bd750
-void Unk_2398df8::vf5() {}
-
 class Unk_2398e40 {
 public:
     virtual ~Unk_2398e40();

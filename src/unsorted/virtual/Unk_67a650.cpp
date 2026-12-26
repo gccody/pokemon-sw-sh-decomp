@@ -6,7 +6,7 @@
 #include "gflib3/Unk_239a4c0.h"
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_67d770(void* self);
+void Unk_67d770(void* self, void* pane, u32 count);
 
 class Unk_23a0cc8 {
 public:
@@ -103,7 +103,7 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void vf8(void* pane, u32 count);
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();
@@ -116,8 +116,8 @@ public:
 };
 
 // 0x710067d900
-void Unk_23a0f38::vf8() {
-    Unk_67d770(this);
+void Unk_23a0f38::vf8(void* pane, u32 count) {
+    Unk_67d770(this, pane, count);
 }
 
 // 0x710067ebe0
