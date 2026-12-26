@@ -337,7 +337,9 @@ void Unk_6aeb70(u64, const Unk_fefcb0_Weak<Unk_23b8fb8>&);
 extern u64 Unk_24ba170;
 u64 Unk_1061810(u64);
 extern u64 Unk_27d1048;
-void Unk_1000410(void*, void*);
+struct Unk_1000410_Seats;
+struct Unk_1000410_Seat;
+void Unk_1000410(Unk_1000410_Seats*, const Unk_1000410_Seat&);
 u8 Unk_6ae9d0(u64);
 
 // 0x7100ffaf40
@@ -568,7 +570,8 @@ void Unk_1004340(void* a0, void* a1) {
     l0.field_8 = p1_->field_20;
     void* p0 = self->field_278;
     l0.field_0 = p1_->field_18;
-    Unk_1000410(p0, &l0);
+    Unk_1000410(reinterpret_cast<Unk_1000410_Seats*>(p0),
+                reinterpret_cast<const Unk_1000410_Seat&>(l0));
     Unk_1004340_Self_90* p1 = self->field_90;
     if (p1 != nullptr) {
         if (__atomic_load_n(&p1->field_54, __ATOMIC_ACQUIRE) != 0) {
@@ -591,7 +594,8 @@ void Unk_10043c0(void* a0, void* a1) {
     l0.field_8 = p1_->field_20;
     void* p0 = self->field_200;
     l0.field_0 = p1_->field_18;
-    Unk_1000410(p0, &l0);
+    Unk_1000410(reinterpret_cast<Unk_1000410_Seats*>(p0),
+                reinterpret_cast<const Unk_1000410_Seat&>(l0));
     Unk_10043c0_Self_18* p1 = self->field_18;
     if (p1 != nullptr) {
         if (__atomic_load_n(&p1->field_54, __ATOMIC_ACQUIRE) != 0) {

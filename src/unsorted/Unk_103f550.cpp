@@ -20,6 +20,8 @@ struct Unk_103f5e0_Self {
 PKMN_OFFSET_ASSERT(Unk_103f5e0_Self, field_54, 0x54);
 
 // 0x710103f550
+// NON_MATCHING: the original loads the flag right after the call, before it tests what the
+// call returned.
 void Unk_103f550(void* a0, u16 what) {
     Unk_103f550_Self* self = static_cast<Unk_103f550_Self*>(a0);
     switch (what) {
@@ -32,12 +34,15 @@ void Unk_103f550(void* a0, u16 what) {
         case 2:
             self->field_5c = 5;
             break;
-        case 3:
-            if (Unk_10617c0_call(Unk_27d1048) && !self->field_58)
+        case 3: {
+            const bool open = Unk_10617c0_call(Unk_27d1048);
+            const bool own = self->field_58;
+            if (open && !own)
                 self->field_5c = 11;
             else
                 self->field_5c = 10;
             break;
+        }
         case 4:
             self->field_5c = 13;
             break;
@@ -45,6 +50,8 @@ void Unk_103f550(void* a0, u16 what) {
 }
 
 // 0x710103f5e0
+// NON_MATCHING: the original loads the flag right after the call, before it tests what the
+// call returned.
 void Unk_103f5e0(void* a0, u16 what) {
     Unk_103f5e0_Self* self = static_cast<Unk_103f5e0_Self*>(a0);
     switch (what) {
@@ -57,12 +64,15 @@ void Unk_103f5e0(void* a0, u16 what) {
         case 2:
             self->field_54 = 5;
             break;
-        case 3:
-            if (Unk_10617c0_call(Unk_27d1048) && !self->field_50)
+        case 3: {
+            const bool open = Unk_10617c0_call(Unk_27d1048);
+            const bool own = self->field_50;
+            if (open && !own)
                 self->field_54 = 11;
             else
                 self->field_54 = 10;
             break;
+        }
         case 4:
             self->field_54 = 13;
             break;

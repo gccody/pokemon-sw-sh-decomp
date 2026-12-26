@@ -113,7 +113,9 @@ PKMN_OFFSET_ASSERT(Unk_10002a0_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_10002a0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_10002a0_Self, field_278, 0x278);
 extern u32 Unk_2771620;
-void Unk_1000410(void*, void*);
+struct Unk_1000410_Seats;
+struct Unk_1000410_Seat;
+void Unk_1000410(Unk_1000410_Seats*, const Unk_1000410_Seat&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -141,7 +143,8 @@ bool Unk_10002a0(void* a0, u8 a1, u64 a2) {
     Unk_10002a0_Local50 l0;
     l0.field_0 = a2;
     l0.field_8 = a1;
-    Unk_1000410(self->field_278, &l0);
+    Unk_1000410(reinterpret_cast<Unk_1000410_Seats*>(self->field_278),
+                reinterpret_cast<const Unk_1000410_Seat&>(l0));
     Unk_10002a0_Self_80* p0 = self->field_80;
     void* r0 = p0->vf2(0x28, 8);
     net_contents::battle::nbr::protocol_buffers::PlayerPositionAsync* r1;

@@ -27,10 +27,21 @@ template <u64 N>
 struct Unk_104b850_Context {
     Unk_104b850_Context(u8* data, u64 size)
         : m_data(data), m_size(size), m_own{}, m_written(m_own), m_index(0) {}
+    // A part of another one: the bits go where the whole's go.
+    Unk_104b850_Context(u8* data, u64 size, u8* written, u64 index)
+        : m_data(data), m_size(size), m_own{}, m_written(written), m_index(index) {}
 
     void Mark(u64 index) {
         u64 bit = m_index + index;
         m_written[bit / 8] |= 1 << (bit % 8);
+    }
+
+    // Whether there are bytes, and enough of them. Both are looked at in any case: that
+    // gives the original's order of what follows.
+    bool Fits(u64 offset, u64 size) const {
+        const bool has = m_data != nullptr;
+        const bool enough = (offset + size) * 8 <= m_size * 8;
+        return has && enough;
     }
 
     // The bytes [offset, offset + size), marked written, if they fit.
@@ -40,6 +51,13 @@ struct Unk_104b850_Context {
             return m_data + offset;
         }
         return nullptr;
+    }
+
+    // The part [offset, offset + size), if it fits.
+    Unk_6c2200_Optional<Unk_104b850_Context> Part(u64 offset, u64 size) {
+        if (Fits(offset, size))
+            return Unk_104b850_Context(m_data + offset, size, m_written, m_index);
+        return {};
     }
 
     // Writes a byte at the offset and marks it written, if there are bytes.
@@ -126,6 +144,7 @@ PKMN_SIZE_ASSERT(Unk_240caa8, 0x20);
 // The inner message of tag 1, its own copy (vtable 0x710240b088).
 class Unk_240b078 : public Unk_240b178_Base {
 public:
+    Unk_240b078() : field_8() {}
     ~Unk_240b078() override {}
     const u8* vf2() const override;
     Unk_240b178_OptionalValue vf3() const override;
