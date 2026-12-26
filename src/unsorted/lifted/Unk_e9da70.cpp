@@ -272,8 +272,12 @@ void Unk_e9fa00(void* a0, Unk_239a418_Ref<Unk_239a418> a1) {
     Unk_5cf8e0(static_cast<nn::os::LightEventType*>(p1));
 }
 
+struct Unk_New {
+    Unk_239a418* Unk_e9fad0(void* a1);
+};
+
 // 0x7100e9fad0
-Unk_239a418* Unk_e9fad0(void*, void* a1) {
+Unk_239a418* Unk_New::Unk_e9fad0(void* a1) {
     Unk_e9fad0_Arg1* p1_ = static_cast<Unk_e9fad0_Arg1*>(a1);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;

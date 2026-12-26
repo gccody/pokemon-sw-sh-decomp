@@ -67,6 +67,7 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
+class Unk_23f78b8;
 struct Unk_ee4ed0_Local48_0 {
     u32 _0[0x53];
     u8 field_14c[0xc];
@@ -307,9 +308,9 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x7100ee4ed0
-void Unk_ee4ed0(void* a0, void* a1) {
+void Unk_ee4ed0(void* a0, Unk_239a418_Ref<Unk_23f78b8>* a1) {
     Unk_ee4ed0_Self* self = static_cast<Unk_ee4ed0_Self*>(a0);
-    Unk_239a418** p1_ = static_cast<Unk_239a418**>(a1);
+    Unk_239a418** p1_ = reinterpret_cast<Unk_239a418**>(a1);
     Unk_e9fa00(self, Unk_239a418_Ref<Unk_239a418>(*p1_));
     Unk_ee4ed0_Local48_0* p0;
     {

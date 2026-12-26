@@ -320,7 +320,7 @@ Unk_7a79d0_Return Unk_7a79d0(u64 a0, u32 a1) {
 }
 
 // 0x71007a7ac0
-void Unk_7a7ac0(void* a0, u64 a1, u32 a2) {
+void Unk_7a7ac0(void* a0, u64 a1, bool a2) {
     Unk_7a7ac0_Self* self = static_cast<Unk_7a7ac0_Self*>(a0);
     u64 l1;
     Unk_7a7ac0_Local38 l0;
@@ -329,7 +329,7 @@ void Unk_7a7ac0(void* a0, u64 a1, u32 a2) {
     l1 = a1;
     l0.field_12 = false;
     l0.field_10 = false;
-    l0.field_11 = (a2 & 1) != 0;
+    l0.field_11 = a2;
     l0.field_8 = 0;
     Unk_67d450(static_cast<Unk_239a418*>(self->field_118), &l1,
                static_cast<Unk_239a418*>(self->field_108));

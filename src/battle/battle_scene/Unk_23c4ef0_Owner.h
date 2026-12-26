@@ -23,6 +23,7 @@ struct Unk_23c4ef0_Scene;
 struct Unk_23c4ef0_List;
 struct Unk_762fd0;
 struct Unk_ed32d0_Env;
+struct Unk_94be20_920;
 
 // What the view system holds at +0x4e8.
 struct Unk_23c4ef0_Flags {
@@ -57,6 +58,14 @@ struct Unk_23c4ef0_Info {
     u8 _18[0x20 - 0x18];
 };
 static_assert(sizeof(Unk_23c4ef0_Info) == 0x20, "Unk_23c4ef0_Info");
+
+// What Unk_23c4ef0_Poke::vf58 returns.
+struct Unk_23c4ef0_Size {
+    u8 _0[0x18];
+    f32 field_18;
+    u8 _1c[0x20 - 0x1c];
+};
+static_assert(sizeof(Unk_23c4ef0_Size) == 0x20, "Unk_23c4ef0_Size");
 
 struct Unk_23c4ef0_Joint;
 
@@ -143,7 +152,7 @@ public:
     virtual void vf55();
     virtual void vf56();
     virtual void vf57();
-    virtual void vf58();
+    virtual Unk_23c4ef0_Size vf58();
     virtual void vf59();
     virtual void vf60();
     virtual void vf61();
@@ -152,7 +161,7 @@ public:
     virtual void vf64();
     virtual void vf65();
     virtual void vf66();
-    virtual void vf67();
+    virtual u8 vf67();
     virtual Unk_23c4ef0_Info vf68();
 
     u8 _60[0x3c0 - 0x60];
@@ -172,13 +181,16 @@ public:
     bool field_4b0;
     u8 _4b1[0x4fc - 0x4b1];
     u8 field_4fc;
-    u8 _4fd[0x510 - 0x4fd];
+    u8 _4fd[0x500 - 0x4fd];
+    Unk_239a418_Ref<Unk_239a418> field_500;
+    u8 _508[0x510 - 0x508];
     Unk_1106320_Node field_510;
     Unk_1106320_Node field_520;  // when its motions hit
     Unk_1106320_Node field_530;  // its motions
     u8 _540[0x5c0 - 0x540];
     Unk_239a418_Ref<Unk_239a418> field_5c0;
 };
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_500, 0x500);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_510, 0x510);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_520, 0x520);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_530, 0x530);
@@ -522,7 +534,7 @@ public:
     virtual void vf269();
     virtual void vf270();
     virtual void vf271();
-    virtual void vf272();
+    virtual bool vf272(u32 arg1);
     virtual void vf273();
     virtual void vf274();
     virtual void vf275();
@@ -677,7 +689,11 @@ public:
     u8 _6a8[0x800 - 0x6a8];
     Unk_239a418_Ref<Unk_23c4ef0_Poke> field_800;
     Unk_239a418_Ref<Unk_23c4ef0_Poke> field_808;
-    u8 _810[0x1754 - 0x810];
+    u8 _810[0x920 - 0x810];
+    Unk_94be20_920* field_920;
+    u8 _928[0xb98 - 0x928];
+    bool field_b98;
+    u8 _b99[0x1754 - 0xb99];
     u32 field_1754;
     u8 _1758[0x1760 - 0x1758];
     s32 field_1760;
@@ -711,6 +727,8 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_640, 0x640);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_660, 0x660);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_800, 0x800);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_920, 0x920);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_b98, 0xb98);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1754, 0x1754);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1760, 0x1760);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17a0, 0x17a0);

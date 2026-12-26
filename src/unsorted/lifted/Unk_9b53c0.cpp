@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+struct Unk_23c4ef0_Poke;
 
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -92,7 +93,7 @@ struct Unk_9b53c0_S2 {
 };
 PKMN_OFFSET_ASSERT(Unk_9b53c0_S2, field_48, 0x48);
 void Unk_9411c0(void*);
-bool Unk_97ef10(void*);
+bool Unk_97ef10(Unk_23c4ef0_Poke*);
 void Unk_95a2a0(void*, u32, bool);
 extern u32 Unk_27d6bc0 __attribute__((visibility("hidden")));
 
@@ -141,7 +142,7 @@ void Unk_9b53c0(void* a0, u16 a1) {
                 }
                 if (p2 != nullptr) {
                     reinterpret_cast<Unk_9b53c0_S3*>(&p2->field_48)->vf2();
-                    bool r0 = Unk_97ef10(p2);
+                    bool r0 = Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p2));
                     reinterpret_cast<Unk_9b53c0_S3*>(&p2->field_48)->vf3();
                     v5 = r0;
                 } else {

@@ -6,7 +6,7 @@
 void Unk_9470c0(void*);
 void Unk_9484c0(void*);
 void Unk_948790(void*);
-void Unk_949fb0(void*);
+bool Unk_949fb0(void*);
 
 // 0x7100a6d6c0
 void Unk_a6d6c0(void* a0) {

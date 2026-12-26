@@ -339,7 +339,7 @@ void Unk_7863b0(Unk_7863b0_Accessor*, u32);
 u32 Unk_786420(const Unk_7863b0_Accessor*, u32);
 void Unk_786410(Unk_7863b0_Accessor*);
 u32 Unk_786fb0_get(const Unk_786fb0*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_eb8a30(void*, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;

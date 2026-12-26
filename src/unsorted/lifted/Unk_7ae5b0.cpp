@@ -79,7 +79,7 @@ struct Unk_23a8358 {
 };
 void Unk_1313580(void*, u32, void*);
 void Unk_1314fd0(void*, u32, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 extern u64 Unk_23a9388;
 

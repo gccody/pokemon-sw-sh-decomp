@@ -90,7 +90,7 @@ struct Unk_23a8358 {
 void Unk_eb8a30(void*, u32);
 void Unk_79eb80(void*, u32);
 bool Unk_767950(void*, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_7a2140(void*, bool);
 void Unk_7b4580(void*);

@@ -73,7 +73,7 @@ struct Unk_23a8358 {
 bool Unk_1502160_call(u32);
 u32 Unk_762930_call(const Unk_762930*);
 void Unk_1313580(void*, u32, void*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 
 // 0x71007ae030

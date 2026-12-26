@@ -70,7 +70,7 @@ bool Unk_eb8c60(u64);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_e80580(u64, bool, bool);
 void Unk_7a20c0(void*, u64);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_79eb80(void*, u32);
 
 // 0x71007b4430

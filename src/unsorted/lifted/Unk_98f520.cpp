@@ -618,7 +618,7 @@ struct Unk_23c4728 : Unk_23c4728_0, Unk_23c4728_48, Unk_23c4728_50 {
     ~Unk_23c4728();
     Unk_23c4728() {}
 };
-bool Unk_97ef10(void*);
+bool Unk_97ef10(Unk_23c4ef0_Poke*);
 u8 Unk_981b70(Unk_23c4ef0_Poke*);
 namespace nn {
 namespace os {
@@ -653,7 +653,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_548_48*>(&p0->field_48)->vf2();
         bool r0 = p0->vf50();
         bool v0;
-        if (r0 && Unk_97ef10(p0)) {
+        if (r0 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p0))) {
             u8 r1 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p0));
             v0 = r1 != 0;
         } else {
@@ -672,7 +672,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_550_48*>(&p2->field_48)->vf2();
         bool r2 = p2->vf50();
         u32 v2;
-        if (r2 && Unk_97ef10(p2)) {
+        if (r2 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p2))) {
             u8 r3 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p2));
             v2 = r3 == 0 ? v1 : v1 | 2;
         } else {
@@ -693,7 +693,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_558_48*>(&p5->field_48)->vf2();
         bool r4 = p5->vf50();
         u32 v4;
-        if (r4 && Unk_97ef10(p5)) {
+        if (r4 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p5))) {
             u8 r5 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p5));
             v4 = r5 == 0 ? v3 : v3 | 4;
         } else {
@@ -714,7 +714,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_560_48*>(&p8->field_48)->vf2();
         bool r6 = p8->vf50();
         u32 v6;
-        if (r6 && Unk_97ef10(p8)) {
+        if (r6 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p8))) {
             u8 r7 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p8));
             v6 = r7 == 0 ? v5 : v5 | 8;
         } else {
@@ -735,7 +735,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_568_48*>(&p11->field_48)->vf2();
         bool r8 = p11->vf50();
         u32 v8;
-        if (r8 && Unk_97ef10(p11)) {
+        if (r8 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p11))) {
             u8 r9 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p11));
             v8 = r9 == 0 ? v7 : v7 | 0x10;
         } else {
@@ -756,7 +756,7 @@ u32 Unk_9abed0(void* a0) {
         reinterpret_cast<Unk_9abed0_Self_8_570_48*>(&p14->field_48)->vf2();
         bool r10 = p14->vf50();
         u32 v10;
-        if (r10 && Unk_97ef10(p14)) {
+        if (r10 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p14))) {
             u8 r11 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p14));
             v10 = r11 == 0 ? v9 : v9 | 0x20;
         } else {
@@ -777,7 +777,7 @@ u32 Unk_9abed0(void* a0) {
     reinterpret_cast<Unk_9abed0_Self_8_578_48*>(&p17->field_48)->vf2();
     bool r12 = p17->vf50();
     u32 v12;
-    if (r12 && Unk_97ef10(p17)) {
+    if (r12 && Unk_97ef10(reinterpret_cast<Unk_23c4ef0_Poke*>(p17))) {
         u8 r13 = Unk_981b70(reinterpret_cast<Unk_23c4ef0_Poke*>(p17));
         v12 = r13 == 0 ? v11 : v11 | 0x40;
     } else {

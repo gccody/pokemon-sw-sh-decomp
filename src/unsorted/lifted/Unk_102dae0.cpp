@@ -5,6 +5,14 @@
 #include <types.h>
 #include <new>
 
+struct Unk_239a418;
+// A reference passed by value: the caller makes it and lets it go.
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref(const Unk_239a418_Ref&);
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -192,9 +200,9 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x710102dae0
-Unk_240ab30* Unk_102dae0(void* a0, void* a1, u32 a2, u32 a3) {
+Unk_240ab30* Unk_102dae0(void* a0, Unk_239a418_Ref<Unk_239a418> a1, u32 a2, u32 a3) {
     Unk_102dae0_Self* self = static_cast<Unk_102dae0_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
+    void** p1_ = reinterpret_cast<void**>(&a1);
     self->field_41c = a2;
     self->field_420 = a3;
     self->field_424 = 0;
@@ -245,9 +253,9 @@ Unk_240ab30* Unk_102dae0(void* a0, void* a1, u32 a2, u32 a3) {
 }
 
 // 0x710102dc50
-Unk_240ac10* Unk_102dc50(void* a0, void* a1, u32 a2) {
+Unk_240ac10* Unk_102dc50(void* a0, Unk_239a418_Ref<Unk_239a418> a1, u32 a2) {
     Unk_102dc50_Self* self = static_cast<Unk_102dc50_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
+    void** p1_ = reinterpret_cast<void**>(&a1);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x41c) = 0;
     self->field_424 = a2;
     self->field_428 = false;

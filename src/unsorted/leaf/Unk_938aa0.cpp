@@ -5,18 +5,17 @@
 
 #include "gflib3/Unk_239a418.h"
 
-void Unk_938ab0(void*, u64, u32, u32);
+struct Unk_938fa0_Self;
+void Unk_938ab0(Unk_938fa0_Self*, u64, bool, u32);
 
 // 0x7100938aa0
 void Unk_938aa0_call(void* self, u64 value, bool arg2) {
-    Unk_938ab0(self, value, arg2, 0);
+    Unk_938ab0(static_cast<Unk_938fa0_Self*>(self), value, arg2, 0);
 }
-
-void Unk_938ab0(void*, u64, u32, u32);
 
 // 0x7100938d00
 void Unk_938d00_call(void* self, u64 value) {
-    Unk_938ab0(self, value, 0, 0);
+    Unk_938ab0(static_cast<Unk_938fa0_Self*>(self), value, false, 0);
 }
 
 struct Unk_939230_Self;

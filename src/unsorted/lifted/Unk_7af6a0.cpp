@@ -249,7 +249,7 @@ void Unk_768270(void* pokemon, u16 form, void* arg2);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_7b05e0(void*);
 void Unk_7b0780(void*);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_7a7d00(u64, u32, void*, bool);
 void Unk_eb8a30(void*, u32);
 

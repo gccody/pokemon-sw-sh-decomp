@@ -137,7 +137,7 @@ u32 Unk_1367a30(Unk_2432458*, u16);
 void Unk_7a7d00(u64, u32, void*, bool);
 void Unk_1367510(Unk_2432458*, u16, u16);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 

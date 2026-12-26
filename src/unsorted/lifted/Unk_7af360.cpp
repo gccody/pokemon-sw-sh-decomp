@@ -313,7 +313,7 @@ struct Unk_7bd450_Arg1_90_60 {
 PKMN_OFFSET_ASSERT(Unk_7bd450_Arg1_90_60, field_630, 0x630);
 u32 Unk_762d70_call(const Unk_762d70*);
 bool Unk_767950(void*, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 class Unk_2432458;
 bool Unk_1367350(Unk_2432458*, u16, u16);
 void Unk_1315270(void*, u32, u32, u32);

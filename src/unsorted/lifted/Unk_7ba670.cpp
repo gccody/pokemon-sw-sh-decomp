@@ -59,7 +59,7 @@ struct Unk_23a8358 {
     static Unk_239a418_Type* Unk_GetType();
 };
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_7a7ac0(void*, u64, u32);
+void Unk_7a7ac0(void*, u64, bool);
 Unk_7ba670_Self_90* Unk_e807f0_call(Unk_e807f0*, bool);
 void Unk_7aab50(void*);
 void Unk_7bab20(void*, bool);
