@@ -58,32 +58,3 @@ Unk_23a7be8::~Unk_23a7be8() {}
 bool Unk_23a7be8::vf12() {
     return field_88 == 6;
 }
-
-class Unk_23a7cf0 {
-public:
-    virtual ~Unk_23a7cf0();
-};
-
-// 0x7100788b30, 0x7100788b40
-Unk_23a7cf0::~Unk_23a7cf0() {}
-
-class Unk_23a7d10 {
-public:
-    virtual ~Unk_23a7d10();
-    virtual void vf2();
-    virtual u32 vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-};
-
-// 0x710078b020, 0x710078b030
-Unk_23a7d10::~Unk_23a7d10() {}
-
-// 0x710078b5d0
-u32 Unk_23a7d10::vf3() {
-    return 1;
-}

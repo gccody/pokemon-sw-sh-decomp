@@ -295,6 +295,11 @@ pkmn_library_settings(lib/kissfft
   EVIDENCE "docs/compiler.md, section KISS FFT 1.3.0"
   OPTIONS -ffast-math)
 
+# The effect's own code, on top of src/unsorted's settings: fast math too.
+pkmn_library_settings(src/unsorted/granular
+  EVIDENCE "docs/compiler.md, section KISS FFT 1.3.0"
+  OPTIONS -ffast-math)
+
 # FreeType 2.8.1, which YEBIS's SiGfx links: the game's clang 7.0.x and global
 # flags, FreeType's default ftoption.h, and FT2_BUILD_LIBRARY, which its own
 # build defines for the library's TUs. lib/freetype/nx holds the module list

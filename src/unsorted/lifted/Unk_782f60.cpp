@@ -4,6 +4,8 @@
 #include <string.h>
 #include <types.h>
 
+class Unk_23a7d10;
+class Unk_27af078_Heap;
 struct Unk_762930;
 struct Unk_762d70;
 struct Unk_763dc0;
@@ -75,7 +77,7 @@ u32 Unk_76bfd0_call(u32);
 void* Unk_76c000_call(u32);
 bool Unk_7830b0(void*, void*, void*, void*, void*);
 bool Unk_783870(void*, u64, u64, u32, void*);
-void Unk_788a10(void*);
+Unk_23a7d10* Unk_788a10(Unk_27af078_Heap*);
 void Unk_788af0(void*);
 extern Unk_27af080_Data Unk_27af080;
 extern Unk_27af080_Data* Unk_24bcb28;

@@ -2743,6 +2743,17 @@ global ones (`kiss_fft` has no float code and always matches):
 Whether the TUs were compiled as C or as C++ can't be told: both give the same
 code.
 
+The effect's own code (`src/unsorted/granular/Unk_788a10.cpp`) is built the
+same way. Of the 25 functions in it that match, six have float code that
+depends on the flags, on top of `src/unsorted`'s:
+
+| Flags | `788b50` | `7891a0` | `7894c0` | `7897f0` | `78a780` | `789b40` |
+|---|---|---|---|---|---|---|
+| none | | | | | | |
+| `-freciprocal-math -fno-math-errno` | | | | | | |
+| `-funsafe-math-optimizations -fno-math-errno` | yes | | | | | |
+| **`-ffast-math`** | **yes** | **yes** | **yes** | **yes** | **yes** | **yes** |
+
 The other functions of `kiss_fft.c` (`kiss_fft_stride`, which is inlined in
 `kiss_fft`, `kiss_fft_cleanup` and `kiss_fft_next_fast_size`) aren't in the
 executable.

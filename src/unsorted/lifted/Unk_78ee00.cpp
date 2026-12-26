@@ -1,105 +1,153 @@
 // Scope: common
-// Lifted from the original's instructions by tools/liftgen.py: placeholder
-// types and names. Rename and move once the owning classes are known.
+// The parameters of the granular pitch effect (src/unsorted/granular).
 #include <types.h>
 
-struct Unk_78ee00_Self {
-    u64 _0[0x1];
-    u32 field_8;
-    u32 field_c;
+struct Unk_78ee00_NonRtpc {
+    s32 field_8;
+    float field_c;
     u32 field_10;
     u32 field_14;
-    u32 field_18;
+    float field_18;
     u32 field_1c;
     u32 field_20;
     u32 field_24;
-    u32 field_28;
-    u8 field_2c;
-    u8 field_2d;
-    u8 field_2e;
-    u8 field_2f;
-    u8 field_30;
-    u8 _31[0x3];
+    float field_28;
+    bool field_2c;
+    bool field_2d;
+    bool field_2e;
+    bool field_2f;
+    bool dirty;
+};
+PKMN_OFFSET_ASSERT(Unk_78ee00_NonRtpc, field_28, 0x20);
+PKMN_OFFSET_ASSERT(Unk_78ee00_NonRtpc, dirty, 0x28);
+struct Unk_78ee00_Rtpc {
     u32 field_34;
     u32 field_38;
     u32 field_3c;
-    u8 field_40;
+    bool dirty;
 };
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_1c, 0x1c);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_24, 0x24);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_2c, 0x2c);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_2d, 0x2d);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_2e, 0x2e);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_2f, 0x2f);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_34, 0x34);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_38, 0x38);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_3c, 0x3c);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Self, field_40, 0x40);
-struct Unk_78ee00_Arg1 {
+PKMN_OFFSET_ASSERT(Unk_78ee00_Rtpc, dirty, 0xc);
+struct Unk_78ee00_Self {
+    u64 _0[0x1];
+    Unk_78ee00_NonRtpc a;
+    Unk_78ee00_Rtpc b;
+};
+PKMN_OFFSET_ASSERT(Unk_78ee00_Self, a, 0x8);
+PKMN_OFFSET_ASSERT(Unk_78ee00_Self, b, 0x34);
+PKMN_SIZE_ASSERT(Unk_78ee00_Self, 0x48);
+// The bank's block of parameters.
+struct Unk_78ee00_Block {
     u32 field_0;
     u32 field_4;
     u32 field_8;
-    u32 field_c;
-    u32 field_10;
+    s32 field_c;
+    float field_10;
     u32 field_14;
     u32 field_18;
-    u32 field_1c;
+    float field_1c;
     u32 field_20;
     u32 field_24;
     u32 field_28;
-    u32 field_2c;
-    u8 field_30;
-    u8 field_31;
-    u8 field_32;
-    u8 field_33;
+    float field_2c;
+    bool field_30;
+    bool field_31;
+    bool field_32;
+    bool field_33;
 };
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_4, 0x4);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_14, 0x14);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_1c, 0x1c);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_24, 0x24);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_2c, 0x2c);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_31, 0x31);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_32, 0x32);
-PKMN_OFFSET_ASSERT(Unk_78ee00_Arg1, field_33, 0x33);
+PKMN_OFFSET_ASSERT(Unk_78ee00_Block, field_30, 0x30);
+PKMN_SIZE_ASSERT(Unk_78ee00_Block, 0x34);
 
 // 0x710078ee00
-bool Unk_78ee00(void* a0, void* a1) {
-    Unk_78ee00_Self* self = static_cast<Unk_78ee00_Self*>(a0);
-    Unk_78ee00_Arg1* p1_ = static_cast<Unk_78ee00_Arg1*>(a1);
-    self->field_34 = p1_->field_0;
-    self->field_38 = p1_->field_4;
-    self->field_3c = p1_->field_8;
-    self->field_8 = p1_->field_c;
-    self->field_c = p1_->field_10;
-    self->field_10 = p1_->field_14;
-    self->field_14 = p1_->field_18;
-    self->field_18 = p1_->field_1c;
-    self->field_1c = p1_->field_20;
-    self->field_20 = p1_->field_24;
-    self->field_24 = p1_->field_28;
-    self->field_28 = p1_->field_2c;
-    self->field_2c = p1_->field_30;
-    self->field_2d = p1_->field_31;
-    self->field_2e = p1_->field_32;
-    self->field_2f = p1_->field_33;
-    u8 v0 = p1_->field_33;
-    self->field_30 = 1;
-    self->field_40 = 1;
+bool Unk_78ee00(Unk_78ee00_Self* self, const Unk_78ee00_Block* block) {
+    self->b.field_34 = block->field_0;
+    self->b.field_38 = block->field_4;
+    self->b.field_3c = block->field_8;
+    self->a.field_8 = block->field_c;
+    self->a.field_c = block->field_10;
+    self->a.field_10 = block->field_14;
+    self->a.field_14 = block->field_18;
+    self->a.field_18 = block->field_1c;
+    self->a.field_1c = block->field_20;
+    self->a.field_20 = block->field_24;
+    self->a.field_24 = block->field_28;
+    self->a.field_28 = block->field_2c;
+    self->a.field_2c = block->field_30;
+    self->a.field_2d = block->field_31;
+    self->a.field_2e = block->field_32;
+    self->a.field_2f = block->field_33;
+    self->a.dirty = true;
+    self->b.dirty = true;
     return true;
+}
+
+// 0x710078eea0
+u32 Unk_78eea0(Unk_78ee00_Self* self, s16 id, const void* value, u32) {
+    switch (id) {
+        case 0:
+            self->b.field_34 = *static_cast<const float*>(value);
+            self->b.dirty = true;
+            return 1;
+        case 1:
+            self->b.field_38 = *static_cast<const float*>(value);
+            self->b.dirty = true;
+            return 1;
+        case 2:
+            self->b.field_3c = *static_cast<const float*>(value);
+            self->b.dirty = true;
+            return 1;
+        case 3:
+            self->a.field_8 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 4:
+            self->a.field_c = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 5:
+            self->a.field_10 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 6:
+            self->a.field_14 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 7:
+            self->a.field_18 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 8:
+            self->a.field_1c = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 9:
+            self->a.field_20 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 10:
+            self->a.field_24 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 11:
+            self->a.field_28 = *static_cast<const float*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 12:
+            self->a.field_2c = *static_cast<const bool*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 13:
+            self->a.field_2d = *static_cast<const bool*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 14:
+            self->a.field_2e = *static_cast<const bool*>(value);
+            self->a.dirty = true;
+            return 1;
+        case 15:
+            self->a.field_2f = *static_cast<const bool*>(value);
+            self->a.dirty = true;
+            return 1;
+        default:
+            return 0x1f;
+    }
 }
