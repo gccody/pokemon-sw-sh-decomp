@@ -19,7 +19,7 @@ void Unk_818550(const Unk_8139c0_Self* self, u8 pokeId);
 u16 Unk_816460(u64 que, u32 id);
 // Variadic, like Unk_8150c0: it saves x3..x7 and q0..q7 into its va_list
 // area. The name callers use gives it seven fixed u32 parameters.
-void Unk_816500(void* que, u32 arg1, u16 id, ...);
+void Unk_816500(void* que, u16 arg1, u16 id, ...);
 bool Unk_786d90(u16 id);
 
 // The values Unk_8123d0 reads from the queue and Unk_812420 writes back.

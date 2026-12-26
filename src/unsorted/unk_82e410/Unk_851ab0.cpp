@@ -65,7 +65,7 @@ void Unk_851ab0(void* a0, void*, void* a2) {
         return;
     arg.field_0->field_59 = 1;
     if (Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(Unk_23acc98_Field8(self)), 0x4000) &&
-        Unk_82abe0(self, arg.field_0->field_0) == 1) {
+        static_cast<u8>(Unk_82abe0(self, arg.field_0->field_0)) == 1) {
         Unk_851d30(self);
         return;
     }

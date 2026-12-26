@@ -708,9 +708,32 @@ public:
     Unk_23ade78(const Unk_23acc98_Arg& arg);
 };
 
+struct Unk_7ee6b0;
+
 class Unk_23ae060 : public Unk_23acc98 {
 public:
     Unk_23ae060(const Unk_23acc98_Arg& arg);
+
+    // What an item does to a Pokemon (the table 0x71023ade98): whether it did anything.
+    u8 Unk_849400(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849410(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849420(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849430(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849440(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849450(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849460(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849470(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849550(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849660(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849670(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849680(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849690(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_8496a0(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_8496b0(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_8496c0(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849740(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_849860(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
+    u8 Unk_8498b0(Unk_7ee6b0* poke, u16 item, s32 value, u8 slot);
 };
 
 class Unk_23ae080 : public Unk_23acc98 {

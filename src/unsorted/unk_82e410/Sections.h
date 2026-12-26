@@ -98,7 +98,7 @@ u32 Unk_813270_getField4c(const Unk_813270* self);
 u16 Unk_816460(u64 que, u32 id);
 void Unk_816680(void* que, u16 pos, u16 id, ...);
 Unk_7ee6b0* Unk_82aae0(const Unk_23acc98* self, u8 pokeId);
-u8 Unk_82abe0(const Unk_23acc98* self, const Unk_7ee6b0* poke);
+u32 Unk_82abe0(const Unk_23acc98* self, const Unk_7ee6b0* poke);
 u32 Unk_82ac50_call(const Unk_82ac50* self);
 u32 Unk_82ac60_call(const Unk_82ac60* self);
 u32 Unk_82ac70_call(const Unk_82ac70* self);

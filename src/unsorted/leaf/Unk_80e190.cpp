@@ -74,7 +74,7 @@ struct Unk_80e2a0 {
 };
 PKMN_OFFSET_ASSERT(Unk_80e2a0, field_18, 0x18);
 
-void Unk_816500(void*, u32, u16, ...);
+void Unk_816500(void*, u16, u16, ...);
 
 // 0x710080e2a0
 void Unk_80e2a0_call(const Unk_80e2a0* self, u8 value, u16 arg2, u8 arg3, bool arg4, u32 arg5) {

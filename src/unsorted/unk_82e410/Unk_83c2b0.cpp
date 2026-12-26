@@ -56,7 +56,8 @@ void Unk_83c2b0(void* a0, void* a1, void* a2) {
     u32* result = static_cast<u32*>(a1);
     const Unk_83c2b0_Arg& arg = *static_cast<const Unk_83c2b0_Arg*>(a2);
     if (Unk_82aca0(self, 0x4000) &&
-        Unk_82abe0(self, static_cast<const Unk_7ee6b0*>(arg.field_0->field_0)) == 1) {
+        static_cast<u8>(Unk_82abe0(self, static_cast<const Unk_7ee6b0*>(arg.field_0->field_0))) ==
+            1) {
         *result = 0;
         return;
     }
