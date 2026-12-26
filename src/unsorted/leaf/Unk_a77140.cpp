@@ -146,12 +146,12 @@ void Unk_a77790_setFieldb0(Unk_a77790* self, u64 value) {
 
 struct Unk_a777c0 {
     u8 _0[0x7c0];
-    u64 field_7c0;
+    void* field_7c0;
 };
 PKMN_OFFSET_ASSERT(Unk_a777c0, field_7c0, 0x7c0);
 
 // 0x7100a777c0
-void Unk_a777c0_setField7c0(Unk_a777c0* self, u64 value) {
+void Unk_a777c0_setField7c0(Unk_a777c0* self, void* value) {
     self->field_7c0 = value;
 }
 
