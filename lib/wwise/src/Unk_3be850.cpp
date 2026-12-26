@@ -143,8 +143,9 @@ struct Unk_3c0010_Key {
 typedef Unk_SortedKeyArrayBy<u64, Unk_3c0010_T*, Unk_3c0010_Key, Unk_KeyGreater<u64>> Unk_24df0f8_T;
 
 struct Unk_24df108_T {
-    Unk_Array<void*> field_0;
-    u8 _10[0x10];
+    Unk_Array<Unk_3be850_Ctx*> field_0;  // the contexts, the lowest priority last
+    u16 field_10;  // how many may play
+    u8 _12[0xe];
     u64 field_20;
 };
 
@@ -344,6 +345,47 @@ bool Unk_3bfa20(f32 priority) {
         Unk_38dfb0(lowest, 3);
     }
     return true;
+}
+
+u32 Unk_38d180(void* ctx, void* arg1);
+
+// 0x71003bfb50: whether one more context may play (1 or 0x50): when too many
+// do, the one with the lowest priority may have to stop for it
+u32 Unk_3bfb50(f32 priority) {
+    u32 playing = Unk_24df0a8.field_0 + 1 - Unk_24df0e8;
+    u16 max = Unk_24df108.field_10;
+    if (playing <= max)
+        return 1;
+    u16 count = 0;
+    f32 low = 101.0f;
+    Unk_3be850_Ctx* lowest = nullptr;
+    bool found = false;
+    u32 what = 2;
+    Unk_3be850_Ctx** end = Unk_24df108.field_0.field_0 + Unk_24df108.field_0.field_8;
+    for (Unk_3be850_Ctx** it = Unk_24df108.field_0.field_0; it != end; ++it) {
+        Unk_3be850_Ctx* ctx = *it;
+        if (ctx->field_26b_16 || ctx->field_26b_25 || ctx->field_26b_26 || ctx->field_26b_28)
+            continue;
+        ++count;
+        f32 own = ctx->field_270;
+        if (own > priority)
+            continue;
+        u32 value;
+        u32 result = Unk_38d180(ctx, &value);
+        what = result == 0 ? what : result;
+        lowest = result == 0 ? lowest : ctx;
+        found |= result == 0 && count <= max;
+        low = result == 0 ? low : own;
+    }
+    if (count < max)
+        return 1;
+    if (low < priority) {
+        if (lowest != nullptr && what == 1)
+            Unk_38dfb0(lowest, 2);
+    } else {
+        lowest = nullptr;
+    }
+    return found || lowest != nullptr ? 1 : 0x50;
 }
 
 // 0x71003bfce0: something to do with a context later

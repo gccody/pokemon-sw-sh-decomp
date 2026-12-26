@@ -144,6 +144,40 @@ void Unk_3da830(Unk_2384a98_T* self) {
                Unk_34fb90_get(reinterpret_cast<const Unk_34fb90*>(reinterpret_cast<u8*>(ctx) + 0x18)));
 }
 
+struct Unk_24bbc30_Settings {
+    u8 _0[0x20];
+    u32 field_20;  // how many times the output is ahead
+};
+PKMN_OFFSET_ASSERT(Unk_24bbc30_Settings, field_20, 0x20);
+extern Unk_24bbc30_Settings Unk_24bbc30;
+extern u32 Unk_2382e78;  // samples a time
+
+static inline s32 Unk_3da690_Round(f32 value) {
+    return static_cast<s32>(value + (value > 0.0f ? 0.5f : -0.5f));
+}
+
+// 0x71003da690: whether its source can start, and that it does not yet when
+// what plays it still waits
+u32 Unk_3da690(Unk_2384a98_T* self, Unk_3dd7b0_Ctx* ctx) {
+    Unk_3dd7b0_T* source = self->field_70[0];
+    u32 result = Unk_3ddce0(source, source->field_18->field_290, source->field_18->field_298);
+    if (result == 0x3f) {
+        if (ctx->field_288 < 0)
+            Unk_3da830(self);
+        return 0x3f;
+    }
+    if (result != 1)
+        return 2;
+    u32 samples = (Unk_24bbc30.field_20 + 1) * static_cast<u16>(Unk_2382e78);
+    s32 wait = ctx->field_288;
+    if (wait < Unk_3da690_Round(static_cast<f32>(samples) * ctx->field_214)) {
+        if (ctx->field_288 < 0)
+            Unk_3da830(self);
+        return 1;
+    }
+    return 0x3f;
+}
+
 // 0x71003da8a0: waits
 void Unk_3da8a0(Unk_2384a98_T* self) {
     if (self->field_80 != 3) {

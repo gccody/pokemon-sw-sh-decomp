@@ -212,3 +212,35 @@ void Unk_3c5f10(void* arg0, Unk_3c5f10_Arg* arg1, void* arg2) {
     if (bus != nullptr)
         bus->field_354_0 = 1;
 }
+
+// Removes the item at an index, moving the ones after it down.
+static inline void Unk_3c8650_Remove(Unk_Array<Unk_24df148_Bus*, Unk_Pool2381488>& array, u32 index) {
+    Unk_24df148_Bus** last = array.field_0 + array.field_8 - 1;
+    for (Unk_24df148_Bus** it = &array.field_0[index]; it < last; it++)
+        it[0] = it[1];
+    array.field_8--;
+}
+
+static inline bool Unk_3c8650_IsUsed(const Unk_24df148_Bus* bus) {
+    return bus->field_348 == 1 || bus->field_34c != 0 || bus->field_354_0;
+}
+
+// 0x71003c8650: destroys the buses nothing uses any more, the last one first.
+void Unk_3c8650() {
+    for (s32 i = Unk_24df148.field_8 - 1; i >= 0; --i) {
+        Unk_24df148_Bus* bus = Unk_24df148.field_0[static_cast<u32>(i)];
+        if (Unk_3c8650_IsUsed(bus)) {
+            bus->field_354_0 = false;
+        } else {
+            int pool = Unk_2381488;
+            if (bus->field_48 == nullptr && !Unk_24df148_HasParent(bus->field_70)) {
+                Unk_37d6b0_T* found = Unk_37d6b0(bus->field_70);
+                if (found != nullptr && (found->field_118 == bus || found->field_118 == nullptr))
+                    Unk_37af50_set(reinterpret_cast<Unk_37af50*>(found));
+            }
+            Unk_3d4310(bus);
+            Unk_3047c0(pool, bus);
+            Unk_3c8650_Remove(Unk_24df148, static_cast<u32>(i));
+        }
+    }
+}

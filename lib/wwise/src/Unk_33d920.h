@@ -6,19 +6,6 @@
 #include "Unk_237c170.h"
 #include "Unk_Indexed.h"
 
-// The bounds of the random part of a property.
-union Unk_PropRange {
-    struct {
-        f32 low;
-        f32 high;
-    } f;
-    struct {
-        s32 low;
-        s32 high;
-    } i;
-};
-PKMN_SIZE_ASSERT(Unk_PropRange, 0x8);
-
 // 0x38 bytes.
 struct Unk_33d850_T : Unk_Indexed {
     void* field_18;

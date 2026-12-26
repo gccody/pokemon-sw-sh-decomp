@@ -100,3 +100,32 @@ void Unk_35ba80(void* a0, void* a1, void* a2, u32 a3, u64 a4, u32 a5, u64 a6, u6
         }
     }
 }
+
+Unk_35ba80_Node* Unk_35be10(void* a0, void* a1, void* a2, u32 a3, u32 a4, u64 a5, u64 a6);
+
+// 0x710035be10: the first of them that the function takes
+Unk_35ba80_Node* Unk_35be10(void* a0, void* a1, void* a2, u32 a3, u32 a4, u64 a5, u64 a6) {
+    Unk_35ba80_Self* self = static_cast<Unk_35ba80_Self*>(a0);
+    Unk_35ba80_Node* parent = static_cast<Unk_35ba80_Node*>(a1);
+    u32* path = static_cast<u32*>(a2);
+    Unk_35ba80_Func func = reinterpret_cast<Unk_35ba80_Func>(a5);
+    if (self->field_8 == nullptr) return nullptr;
+    Unk_35ba80_Node* nodes = self->field_8 + parent->children.first;
+    u32 count = parent->children.count;
+    Unk_35ba80_Node* node = Unk_35ba80_Find(nodes, count, *path);
+    if (node != nullptr) {
+        if (a3 == 1) {
+            if (func == nullptr) return node; return func(a4, node->field_4, a6) ? node : nullptr;
+        }
+        node = Unk_35be10(self, node, path + 1, a3 - 1, a4, a5, a6);
+        if (node != nullptr) return node;
+    }
+    if (nodes->field_0 == 0 && *path != 0) {
+        if (a3 == 1) {
+            if (func == nullptr) return nodes; return func(a4, nodes->field_4, a6) ? nodes : nullptr;
+        }
+        node = Unk_35be10(self, nodes, path + 1, a3 - 1, a4, a5, a6);
+        if (node != nullptr) return node;
+    }
+    return nullptr;
+}

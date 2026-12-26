@@ -1,7 +1,7 @@
 // Scope: common
 // The overlap of two boxes around points, handed to a tree. Written from the executable.
 // Placeholder names.
-#include <types.h>
+#include "Unk_3f1060.h"
 
 struct Unk_3f1780_V3 {
     f32 x, y, z;
@@ -19,31 +19,16 @@ static inline f32 Unk_3f1780_Max(f32 a, f32 b) {
     return a > b ? a : b;
 }
 
-struct Unk_3f1780_Self {
-    u64 _0;
-    u32 field_8;
-    u32 _c;
-    u8 field_10[0x70];
-    struct {
-        u64 _0;
-        void* field_8;
-    }* field_80;
-    u32 field_88;
-    f32 field_8c;
-    u32 field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_3f1780_Self, field_8, 0x8);
-
 void Unk_3f2600(u64, void*, void*, void*, void*);
 void Unk_3f1870(void*, void*);
 struct Unk_3f1780_Hit {
-    Unk_3f1780_Self* a;
+    Unk_3f1060* a;
     u32 b;
 };
 
 // 0x71003f1780
 void Unk_3f1780(void* a0, void* a1, void* a2) {
-    Unk_3f1780_Self* self = static_cast<Unk_3f1780_Self*>(a0);
+    Unk_3f1060* self = static_cast<Unk_3f1060*>(a0);
     const Unk_3f1780_V3& p = *static_cast<const Unk_3f1780_V3*>(a1);
     const Unk_3f1780_V3& q = *static_cast<const Unk_3f1780_V3*>(a2);
     f32 h = self->field_8c * 0.5f;
@@ -72,10 +57,10 @@ void Unk_3f1780(void* a0, void* a1, void* a2) {
         Unk_3f1780_Box d;
         Unk_3f1780_Hit hit;
         u32 id = self->field_90;
-        self->field_8 = 0;
+        self->field_0.RemoveAll();
         hit.a = self;
         hit.b = id;
-        auto* tree = self->field_80;
+        Unk_3f1060_Tree* tree = self->field_80;
         d.x0 = x0;
         d.y0 = y0;
         d.z0 = z0;
@@ -83,8 +68,8 @@ void Unk_3f1780(void* a0, void* a1, void* a2) {
         d.y1 = y1;
         d.z1 = z1;
         u32 n = 0;
-        Unk_3f2600(reinterpret_cast<u64>(tree), tree->field_8, &d, &n, &hit);
+        Unk_3f2600(reinterpret_cast<u64>(tree), tree->m_root, &d, &n, &hit);
         if (self->field_88 > 1)
-            Unk_3f1870(self->field_10, self);
+            Unk_3f1870(&self->field_10, &self->field_0);
     }
 }

@@ -15,7 +15,7 @@ extern u32 Unk_2382e78;
 
 void* Unk_3045e0(int poolId, u64 size);
 void* Unk_3046a0(int poolId, u64 size, u32 alignment);
-void Unk_3dee80(const u8* blocks, s16* samples, u32 count, u32 stride, u32 channels);
+u32 Unk_3dee80(const u8* blocks, s16* samples, u32 count, u32 stride, u32 channels);
 u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u16 count, u32 rate, u32 config, Unk_3dd7b0_Buffer* buffer);
 u32 Unk_3047c0(int poolId, void* ptr);
 void Unk_3cbca0(Unk_2383f80* self);

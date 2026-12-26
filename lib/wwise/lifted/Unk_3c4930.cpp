@@ -141,8 +141,10 @@ PKMN_OFFSET_ASSERT(Unk_3cbff0_Self, field_54, 0x54);
 Unk_3c4930_Self_10* Unk_3045e0(s32, u64);
 extern "C" void* memset(void*, int, unsigned long);
 extern u32 Unk_237e820;
-u64 Unk_3da690(void*, void*);
-u64 Unk_3c61c0(void*);
+struct Unk_2384a98_T;
+struct Unk_3dd7b0_Ctx;
+u64 Unk_3da690(Unk_2384a98_T*, Unk_3dd7b0_Ctx*);
+u64 Unk_3c61c0(Unk_2384a98_T*);
 void Unk_368a60(Unk_368a60_T*, u32);
 extern Unk_24bcb38_Data Unk_24bcb38;
 void Unk_369240(Unk_3690b0_T*, Unk_369240_Ctx*, Unk_369240_Out*, u32);
@@ -237,7 +239,7 @@ bool Unk_3c4930(void* a0, void* a1, u32 a2) {
 // 0x71003c6870
 u64 Unk_3c6870(void* a0, void* a1) {
     Unk_3c6870_Arg1* p1_ = static_cast<Unk_3c6870_Arg1*>(a1);
-    u64 r0 = Unk_3da690(p1_, a0);
+    u64 r0 = Unk_3da690(reinterpret_cast<Unk_2384a98_T*>(p1_), static_cast<Unk_3dd7b0_Ctx*>(a0));
     u64 v0;
     if (static_cast<u32>(r0) != 0x3f) {
         Unk_3c6870_Arg1* p0 = nullptr;
@@ -258,7 +260,7 @@ u64 Unk_3c6870(void* a0, void* a1) {
             }
         }
         if (static_cast<u32>(r0) == 1) {
-            return Unk_3c61c0(p1_);
+            return Unk_3c61c0(reinterpret_cast<Unk_2384a98_T*>(p1_));
         }
         Unk_368a60(reinterpret_cast<Unk_368a60_T*>(p1_), 1);
         v0 = 2;

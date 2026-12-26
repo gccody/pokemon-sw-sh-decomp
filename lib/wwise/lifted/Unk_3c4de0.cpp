@@ -283,7 +283,7 @@ void Unk_38d310_set(Unk_38d310*);
 Unk_2384a98* Unk_3045e0(s32, u64);
 void Unk_3dabb0_set(Unk_3dabb0*, u32);
 void Unk_368a60(Unk_368a60_T*, u32);
-u32 Unk_3c61c0(void*);
+u32 Unk_3c61c0(Unk_2384a98_T*);
 void Unk_38d280(Unk_3dd7b0_Ctx*, u32);
 extern Unk_24df158_Data Unk_24df158;
 extern u32 Unk_2381488;
@@ -396,7 +396,7 @@ u32 Unk_3c6710(void* a0) {
             Unk_368a60(reinterpret_cast<Unk_368a60_T*>(r0), r1 != 3);
             return r1;
         }
-        u32 r2 = Unk_3c61c0(r0);
+        u32 r2 = Unk_3c61c0(reinterpret_cast<Unk_2384a98_T*>(r0));
         self->field_c = (r2 == 1) << 8 | self->field_c & -257;
         u16 v6 = self->field_c;
         return r2;

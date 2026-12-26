@@ -54,7 +54,98 @@ void Unk_335a60(Unk_3358b0_T* self) {
 }
 
 void Unk_38fcb0(void* self, u32 id);
+void Unk_331150(void* self);  // releases a reference
 extern void* Unk_24bbc08;
+
+namespace {
+// What the messages hold: they follow each other without padding.
+struct __attribute__((packed)) Unk_335c40_Message {
+    u16 field_0;  // size
+    u16 field_2;  // kind
+    union __attribute__((packed)) {
+        struct __attribute__((packed)) {
+            u8 _0[8];
+            u32 field_8;
+            u8 _c[4];
+            void* field_10;
+            u8 _18[0xc];
+            Unk_3358b0_Obj* field_24;
+        } field_1;
+        struct __attribute__((packed)) {
+            struct Unk_335c40_Obj* field_0;
+            u32 field_8;
+        } field_25;
+        struct __attribute__((packed)) {
+            u8 _0[8];
+            Unk_3358b0_Obj* field_8;
+        } field_32;
+        struct __attribute__((packed)) {
+            u32 field_0;
+            u8 field_4[1];
+        } field_54;
+    };
+};
+struct Unk_335c40_Obj {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();  // release
+
+    u8 _8[0x64];
+    u32 field_6c;
+};
+PKMN_OFFSET_ASSERT(Unk_335c40_Obj, field_6c, 0x6c);
+}  // namespace
+
+// Drops the messages that are left: what they refer to is released.
+// 0x7100335c40
+void Unk_335c40(Unk_3358b0_T* self) {
+    while (self->field_0.field_0 != self->field_0.field_8) {
+        Unk_335c40_Message* message =
+            reinterpret_cast<Unk_335c40_Message*>(self->field_0.field_0);
+        size_t size;
+        switch (message->field_2) {
+            case 1:
+                Unk_38fcb0(Unk_24bbc08, message->field_1.field_8);
+                message->field_1.field_24->vf3();
+                if (message->field_1.field_10 != nullptr)
+                    Unk_331150(message->field_1.field_10);
+                break;
+            case 25:
+                if (message->field_25.field_8 == 3) {
+                    Unk_38fcb0(Unk_24bbc08, message->field_25.field_0->field_6c);
+                    message->field_25.field_0->vf3();
+                }
+                message->field_25.field_0->vf3();
+                break;
+            case 32:
+            case 33:
+            case 38:
+                message->field_32.field_8->vf3();
+                break;
+            case 34:
+                if (message->field_32.field_8 != nullptr)
+                    message->field_32.field_8->vf3();
+                break;
+            case 54: {
+                // A message of the game's own: its handler.
+                auto it = self->field_a0.FindEx(message->field_54.field_0);
+                if (it != self->field_a0.End())
+                    (*it).item.field_8(message->field_54.field_4, message->field_0 - 4);
+                break;
+            }
+            case 55:  // the end of the buffer
+                size = (self->field_0.field_20 + 3) & ~3u;
+                goto next;
+        }
+        size = (static_cast<size_t>(message->field_0) + 3) & ~3;
+    next:
+        u8* read = self->field_0.field_0 + size;
+        if (read >= self->field_0.field_18)
+            read = self->field_0.field_10;
+        self->field_0.field_0 = read;
+    }
+}
 
 // Drops the actions of a list.
 template <class L>
