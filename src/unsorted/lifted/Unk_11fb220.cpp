@@ -32,7 +32,8 @@ void* Unk_bf05e0(Unk_bc6eb0*, const Unk_bf05e0_Arg&);
 u32 Unk_113a1a0_getField508(const Unk_113a1a0*);
 void Unk_116c300(void*);
 void* Unk_11361a0_getField370Ptr(Unk_11361a0*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_11383d0(void*, u32);
 bool Unk_1136450(void*);
 bool Unk_1139710_check(const Unk_1139710*);
@@ -53,8 +54,8 @@ bool Unk_11fb220(void* a0, void* a1) {
             Unk_116c300(Unk_11361a0_getField370Ptr(static_cast<Unk_11361a0*>(r0)));
             l0.field_0 = 0x12835107bdaf3e07;
             l0.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(r0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
-                        2);
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r0),
+                        *reinterpret_cast<Unk_241c218_Pair*>(&l0), 2);
             Unk_11383d0(r0, 1);
         } else {
             *p1 = 1;

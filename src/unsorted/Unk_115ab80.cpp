@@ -36,7 +36,8 @@ struct Unk_241c218_Pair {
     u64 field_0;
     u64 field_8;
 };
-bool Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
+class Unk_1161280_Self;
+bool Unk_1160e20(Unk_1161280_Self* self, const Unk_241c218_Pair& id, u32 arg);
 
 class Unk_241b378 : public Unk_239a418 {
 public:
@@ -181,7 +182,7 @@ bool Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner) {
                         Unk_1136390(reinterpret_cast<Unk_11364d0_Self*>(other)))
                         continue;
                     Unk_1137070_call(reinterpret_cast<Unk_1137070*>(other));
-                    Unk_1160e20(reinterpret_cast<Unk_239a418*>(other),
+                    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(other),
                                 Unk_115ade0_Id(0x5d4ac55afe52e7c7), 0);
                 }
             }

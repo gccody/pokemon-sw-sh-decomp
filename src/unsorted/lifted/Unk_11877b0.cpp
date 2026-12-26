@@ -164,7 +164,8 @@ void** Unk_1176df0_getFieldb8Ptr(Unk_1176df0*);
 u32 Unk_1108ca0(void*, u32, u32, bool);
 void Unk_116c060(void*, u32);
 void* Unk_11361a0_getField370Ptr(Unk_11361a0*);
-void* Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void* Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
 void Unk_11615a0(void*);
 void Unk_1189ee0(void*, void*);
@@ -248,8 +249,8 @@ void Unk_11877b0(void* a0, u64 a1) {
     void* p10 = p9->field_10;
     l2.field_0 = 0x44d86c6f774e203b;
     l2.field_8 = 0;
-    void* r3 =
-        Unk_1160e20(static_cast<Unk_239a418*>(p10), *reinterpret_cast<Unk_241c218_Pair*>(&l2), 2);
+    void* r3 = Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p10),
+                           *reinterpret_cast<Unk_241c218_Pair*>(&l2), 2);
     switch (r2) {
         case 0: {
             Unk_11877b0_Arg1* p11 = l0;
@@ -260,8 +261,8 @@ void Unk_11877b0(void* a0, u64 a1) {
             p11->field_18 = 1;
             l2.field_0 = 0x44d86c6f774e203b;
             l2.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(p13), *reinterpret_cast<Unk_241c218_Pair*>(&l2),
-                        0);
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p13),
+                        *reinterpret_cast<Unk_241c218_Pair*>(&l2), 0);
             void* p14 = p11->field_10;
             Unk_11615a0(p14);
             break;

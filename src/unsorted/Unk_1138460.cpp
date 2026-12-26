@@ -26,5 +26,5 @@ void Unk_1138460(Unk_1139f10_Self* self) {
     Unk_59a4f0_setField40c(
         reinterpret_cast<Unk_59a4f0*>(Unk_59bee0<Unk_23982a8>(Unk_1139900_Owner(self), {})), 0.0f);
     self->SetState(5);
-    Unk_1160e20(self, Unk_1138460_Id(0x16debc0f88d5c007), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), Unk_1138460_Id(0x16debc0f88d5c007), 0);
 }

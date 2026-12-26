@@ -399,7 +399,8 @@ bool Unk_116deb0(void*);
 void Unk_116df70(void*, bool);
 void Unk_1137490(Unk_1139f10_Self*, u32, bool, f32);
 void* Unk_115f6b0(Unk_239a418*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 
 // 0x7101128c00
 Unk_24194a0::Unk_24194a0() : Unk_239a418() {}
@@ -584,7 +585,8 @@ void* Unk_11386f0(void* a0) {
     Unk_11386f0_Local30 l0;
     l0.field_0 = 0x407a55817bcd2834;
     l0.field_8 = 0;
-    Unk_1160e20(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
+                *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
     if (self->field_500 == 2) {
         Unk_11386f0_Self_838* p0 = self->field_838;
         self->field_838 = nullptr;

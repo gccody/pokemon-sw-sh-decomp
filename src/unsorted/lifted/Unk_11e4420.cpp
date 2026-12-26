@@ -188,7 +188,8 @@ PKMN_OFFSET_ASSERT(Unk_11f1a70_Self_0_f18, field_48, 0x48);
 u32 Unk_1136910_getField368(const Unk_1136910*);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
 void Unk_11361b0(u64, u64, u32);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 extern u8 Unk_1f2f360 __attribute__((visibility("hidden")));
 Unk_11e7420_Self_a8* Unk_11cb730(void*, void*);
 void Unk_68d630(void*, void*);
@@ -225,7 +226,8 @@ void Unk_11e4420(void* a0, void* a1) {
     Unk_11e4420_Local30 l0;
     l0.field_0 = v3;
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                2);
 }
 
 // 0x71011e7420

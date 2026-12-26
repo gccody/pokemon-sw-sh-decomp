@@ -263,7 +263,8 @@ void* Unk_bf05e0(Unk_bc6eb0*, const Unk_bf05e0_Arg&);
 float32x4_t Unk_1136950(Unk_11364d0_Self*);
 void Unk_11706e0(void*, void*);
 void Unk_116f1d0(void*, u32);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 u64 Unk_115f6b0(Unk_239a418*);
 void* Unk_110c890(void*);
 Unk_116a750_Result* Unk_116a750(void*, u64);
@@ -475,7 +476,8 @@ u64 Unk_11387b0(void* a0, void* a1) {
     Unk_11387b0_Local40 l1;
     l1.field_0 = 0x3e836ebcc16920e2;
     l1.field_8 = 0;
-    Unk_1160e20(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
+                *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
     u32 v0 = self->field_500;
     if (v0 == 2) {
         Unk_11387b0_Self_838* p2 = self->field_838;

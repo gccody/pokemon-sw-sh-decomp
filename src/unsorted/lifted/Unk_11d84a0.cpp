@@ -7,6 +7,14 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
+// The reference is a parameter by value: its caller drops it.
+class Unk_27771c8;
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref(const Unk_239a418_Ref& other);
+    ~Unk_239a418_Ref();
+    T* m_ptr;
+};
 struct Unk_11d84a0_Self_90_48 {
     virtual void vf0();
     virtual void vf1();
@@ -49,7 +57,8 @@ struct Unk_11d84a0_Self_90 {
 PKMN_OFFSET_ASSERT(Unk_11d84a0_Self_90, field_48, 0x48);
 
 // 0x71011d84a0
-u32 Unk_11d84a0(Unk_11d84a0_Self* a0, Unk_11d84a0_Self_90** a1) {
+u32 Unk_11d84a0(Unk_11d84a0_Self* a0, Unk_239a418_Ref<Unk_27771c8> owner) {
+    Unk_11d84a0_Self_90** a1 = reinterpret_cast<Unk_11d84a0_Self_90**>(&owner);
     Unk_11d84a0_Self_90_* p0;
     Unk_11d84a0_Self_90* p1;
     Unk_11d84a0_Self_90* p2;

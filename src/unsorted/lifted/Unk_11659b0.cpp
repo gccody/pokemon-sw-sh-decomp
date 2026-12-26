@@ -96,7 +96,8 @@ void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 bool Unk_1144c50(void*);
 bool Unk_113a580(const Unk_1139f10_Self*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 bool Unk_1144bc0(void*);
 bool Unk_1143200(void*);
 void Unk_113a5e0(Unk_1139f10_Self*);
@@ -224,7 +225,7 @@ bool Unk_11659b0(void* a0, u32 a1) {
                                 {
                                     l1.field_0 = 0x240cb6698ff14b01;
                                     l1.field_8 = 0;
-                                    Unk_1160e20(static_cast<Unk_239a418*>(p3),
+                                    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p3),
                                                 *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
                                 }
                                 v2 = v2 + 1;

@@ -13,7 +13,7 @@ struct Unk_7ef330;
 struct Unk_1311c60;
 const u16* Unk_67bdb0_getField58(const Unk_67bdb0* self);
 const u16* Unk_67c470(const u16* tag);
-void Unk_67d080(Unk_23a0ed0* file, u32 index, void* text);
+void Unk_67d080(Unk_23a0ed0* file, u32 index, Unk_239a418* text);
 u32 Unk_7cb490(u8 client);
 void* Unk_7ed220(Unk_7ecc90_Con* self, u8 pokeId);
 void* Unk_7ef330_getField60(const Unk_7ef330* self);
@@ -25,7 +25,7 @@ bool Unk_130a9c0(void* tag);
 void Unk_130ac20_call(void* tag, u32 arg1);
 u8 Unk_130abf0_call(void* tag);
 u8 Unk_130a6d0_call(void* tag);
-void Unk_1311c60_call(Unk_1311c60* self, void* arg1, void* text);
+void Unk_1311c60_call(Unk_1311c60* self, void* arg1, Unk_239a418& text);
 void Unk_1313580(void* self, u32 word, void* poke);
 void Unk_1315270(void* self, u32 word, u32 value, u32 arg3);
 
@@ -77,7 +77,7 @@ void Unk_8cc0e0(void* arg0, u32 message, void* argsArg) {
     Unk_1315270(Unk_27d17f8.field_10, 1, args[1], 1);
     Unk_8cc430_Read(id);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(Unk_27d17f8.field_10), arg0,
-                     Unk_27d17f8.field_18.m_ptr);
+                     *Unk_27d17f8.field_18.m_ptr);
 }
 
 // 0x71008cc560

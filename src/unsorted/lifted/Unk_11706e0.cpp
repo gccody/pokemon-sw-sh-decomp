@@ -188,7 +188,8 @@ template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 f32 Unk_112f240_getField494(const Unk_112f240*);
 void Unk_11640e0(Unk_241b710_Self*, u64);
-bool Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+bool Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 namespace nn {
 namespace os {
 u64 GetCurrentThread();
@@ -296,7 +297,7 @@ void Unk_1174a00(Unk_241c3c0* a0, Unk_241c218_Callable a1) {
     Unk_1174a00_Local50 l0;
     l0.field_8 = 0;
     l0.field_0 = 0xa957e3270a9644aa;
-    if (!Unk_1160e20(reinterpret_cast<Unk_239a418*>(self),
+    if (!Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
                      *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0)) {
         return;
     }

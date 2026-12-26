@@ -20,7 +20,7 @@ u32 Unk_780d70(u32 move);
 u16 Unk_780e00(u32 move);
 bool Unk_780e30(u32 move);
 class Unk_23a0ed0;
-void Unk_67d080(Unk_23a0ed0* file, u32 index, void* text);
+void Unk_67d080(Unk_23a0ed0* file, u32 index, Unk_239a418* text);
 void Unk_1314fd0(void* words, u32 index, u32 move);
 u64 Unk_8f3180(void* parts, void* key);
 void Unk_14d6920(void* self, u8 a1, u32 a2, void* pane, u32 a4, u32 a5);

@@ -42,7 +42,7 @@ inline void* Unk_ModelOf(void* self) {
 
 // Hands the object a key.
 inline void Unk_Hand(Unk_239a418* object, u64 key, u32 arg) {
-    Unk_1160e20(object, {key, 0}, arg);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(object), {key, 0}, arg);
 }
 
 // 0x710119f390

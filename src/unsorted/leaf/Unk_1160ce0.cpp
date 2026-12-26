@@ -124,12 +124,12 @@ u8 Unk_1162c90_getField90(const Unk_1162c90* self) {
 
 struct Unk_1163130 {
     u8 _0[0xa0];
-    u8 field_a0;
+    bool field_a0;
 };
 PKMN_OFFSET_ASSERT(Unk_1163130, field_a0, 0xa0);
 
 // 0x7101163130
-u8 Unk_1163130_getFielda0(const Unk_1163130* self) {
+bool Unk_1163130_getFielda0(const Unk_1163130* self) {
     return self->field_a0;
 }
 

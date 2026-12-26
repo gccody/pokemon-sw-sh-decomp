@@ -832,23 +832,6 @@ f32 Unk_11cb860(void* a0, f32 a1) {
     return v0 + a1;
 }
 
-// 0x71011cbad0
-void Unk_11cbad0(void* a0, void* a1) {
-    Unk_11cbad0_Self* self = static_cast<Unk_11cbad0_Self*>(a0);
-    Unk_11cbad0_Self_80** p1_ = static_cast<Unk_11cbad0_Self_80**>(a1);
-    Unk_11cbad0_Self_80* p0 = *p1_;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_11cbad0_Self_80_48*>(&p0->field_48)->vf2();
-    }
-    Unk_11cbad0_Self_80* p1 = self->field_80;
-    self->field_80 = p0;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_11cbad0_Self_80_48*>(&p1->field_48)->vf3();
-    }
-    Unk_112e3e0(self, true);
-    self->field_94 = self->field_8c;
-}
-
 // 0x71011cbcb0
 void Unk_11cbcb0(void* a0, f32 a1) {
     Unk_11cbcb0_Self* self = static_cast<Unk_11cbcb0_Self*>(a0);

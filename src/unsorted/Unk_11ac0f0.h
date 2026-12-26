@@ -11,10 +11,9 @@
 #include "unsorted/Unk_116adb0.h"
 
 struct Unk_762930;
-struct Unk_7670a0;
 u32 Unk_762930_call(const Unk_762930*);
 u16 Unk_762940_call(const Unk_762930*);
-u32 Unk_7670a0_call(const Unk_7670a0*);
+u32 Unk_7670a0_call(const Unk_762930*);
 
 Unk_116adb0_String Unk_9fccc0(const char* path);
 
@@ -28,7 +27,7 @@ public:
         return Unk_762940_call(reinterpret_cast<const struct Unk_762930*>(this));
     }
     u32 Unk_7670a0() const {
-        return Unk_7670a0_call(reinterpret_cast<const struct Unk_7670a0*>(this));
+        return Unk_7670a0_call(reinterpret_cast<const struct Unk_762930*>(this));
     }
 };
 using Unk_11ac0f0_Ref = Unk_239a418_Ref<Unk_11ac0f0_Pokemon>;

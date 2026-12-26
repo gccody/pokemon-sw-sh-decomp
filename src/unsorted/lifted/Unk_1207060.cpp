@@ -196,7 +196,8 @@ void Unk_1209410(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_c43ed0(u64, u32, u32, u32);
 extern u64 Unk_24ba638;
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 
 // 0x7101207060
 bool Unk_1207060(void* a0) {
@@ -328,5 +329,6 @@ void Unk_120dd10(void*, void* a1) {
     Unk_120dd10_Local20 l0;
     l0.field_0 = 0x879969739bb92d3d;
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                2);
 }

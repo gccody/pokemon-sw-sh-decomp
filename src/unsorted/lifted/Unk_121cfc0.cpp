@@ -144,7 +144,8 @@ bool Unk_11611e0(u64);
 bool Unk_1139710_check(const Unk_1139710*);
 Unk_121cfc0_Local50 Unk_1136f20(const Unk_1139f10_Self*);
 bool Unk_113a8c0_check(const Unk_113a8c0*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_1220790(Unk_1127d00_Owner*, u64, const Unk_1220790_Pair&, bool);
 u64 Unk_121d3b0(void*, void*);
 
@@ -253,12 +254,12 @@ label21:;
     label22:;
         l0.field_0 = reinterpret_cast<Unk_27771c8*>(0xf037268a5af0b7f7);
         l0.field_8 = nullptr;
-        Unk_1160e20(reinterpret_cast<Unk_239a418*>(p1_), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
-                    0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p1_),
+                    *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
         l0.field_0 = reinterpret_cast<Unk_27771c8*>(0xf037268a5af0b7f7);
         l0.field_8 = nullptr;
-        Unk_1160e20(reinterpret_cast<Unk_239a418*>(p2_), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
-                    0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p2_),
+                    *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
         l0.field_0 = nullptr;
         l0.field_8 = nullptr;
         p6 = p1_->field_68;

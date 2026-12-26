@@ -77,7 +77,8 @@ void* Unk_11971b0(Unk_241b640*);
 const Unk_11aae50_Table* Unk_11aa9c0(void*);
 void Unk_1172fb0(const Unk_241c218_Self*);
 void* Unk_1162eb0(Unk_241b640*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_1129060(const Unk_5cfaf0_Name&, Unk_239a418*);
 void* Unk_1197110(Unk_241b640*);
 Unk_11aaa70_Return Unk_11aaa70(void*);
@@ -100,15 +101,15 @@ bool Unk_11aae50(void* a0, void* a1) {
             Unk_11aae50_Local40___ l0;
             l0.field_0 = 0x3c766c0b2b688619;
             l0.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(r2), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
-                        0);
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r2),
+                        *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
         } else {
             void* r3 = Unk_1162eb0(static_cast<Unk_241b640*>(a0));
             Unk_11aae50_Local40__ l1;
             l1.field_0 = 0xa7b94615d661f69e;
             l1.field_8 = 0;
-            Unk_1160e20(static_cast<Unk_239a418*>(r3), *reinterpret_cast<Unk_241c218_Pair*>(&l1),
-                        0);
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r3),
+                        *reinterpret_cast<Unk_241c218_Pair*>(&l1), 0);
         }
         {
             Unk_5cfaf0_Name l2(("Play_Camp_Get_Ball"));
@@ -121,6 +122,7 @@ bool Unk_11aae50(void* a0, void* a1) {
     Unk_11aae50_Local40_ l3;
     l3.field_0 = r5.field_0;
     l3.field_8 = r5.field_8;
-    Unk_1160e20(static_cast<Unk_239a418*>(r4), *reinterpret_cast<Unk_241c218_Pair*>(&l3), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(r4), *reinterpret_cast<Unk_241c218_Pair*>(&l3),
+                0);
     return true;
 }

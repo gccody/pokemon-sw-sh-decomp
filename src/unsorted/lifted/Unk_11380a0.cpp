@@ -193,7 +193,8 @@ void Unk_116f1c0_call(void*);
 void Unk_59a4f0_setField40c(Unk_59a4f0*, f32);
 void Unk_116f1d0(void*, u32);
 bool Unk_115f6b0(Unk_239a418*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_1129060(const Unk_5cfaf0_Name&, Unk_239a418*);
 extern Unk_2419d80_Data Unk_2419d80;
 
@@ -288,7 +289,8 @@ u64 Unk_11380a0(void* a0) {
     }
     l0.field_0 = reinterpret_cast<void*>(0x16debc0f88d5c007);
     l0.field_8 = nullptr;
-    Unk_1160e20(reinterpret_cast<Unk_239a418*>(self), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
+                *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
     l0.field_0 = reinterpret_cast<void*>(0x28b101e60452d163);
     l0.field_8 = "@Play_Camp_Sleep";
     l0.field_10 = reinterpret_cast<const char*>(0x10);

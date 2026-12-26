@@ -13,7 +13,8 @@ void Unk_1174910(Unk_241c3c0* self, const Unk_241c218_Pair& arg);
 void Unk_11744a0(Unk_241c3c0* self, u32 value);
 u32 Unk_1174cb0_getField350(const Unk_1174cb0* self);
 void Unk_112e920(Unk_239a418* self, const Unk_241c218_Pair& arg);
-void Unk_1160e20(Unk_239a418* self, const Unk_241c218_Pair& id, u32 arg);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self* self, const Unk_241c218_Pair& id, u32 arg);
 
 // 0x7101172eb0
 void Unk_1172eb0(Unk_241c218_Self* self, const Unk_241c218_Pair& arg) {
@@ -42,7 +43,7 @@ void Unk_1172fb0(const Unk_241c218_Self* self) {
         Unk_241c218_Pair id;
         id.field_0 = 0x275dbcecced052c0;
         id.field_8 = 0;
-        Unk_1160e20(target.m_ptr, id, 0);
+        Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(target.m_ptr), id, 0);
     }
 }
 

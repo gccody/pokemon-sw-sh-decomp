@@ -77,7 +77,8 @@ u64 GetCurrentThread();
 }
 }  // namespace nn
 void Unk_5cf8f0(nn::os::LightEventType*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_5cf8e0(nn::os::LightEventType*);
 
 // 0x71011747e0
@@ -136,7 +137,7 @@ label7:;
         label10:;
             l0.field_0 = reinterpret_cast<Unk_11747e0_Self_398*>(0x275dbcecced052c0);
             l0.field_8 = 0;
-            Unk_1160e20(reinterpret_cast<Unk_239a418*>(self),
+            Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self),
                         *reinterpret_cast<Unk_241c218_Pair*>(&l0), 0);
         }
     label11:;

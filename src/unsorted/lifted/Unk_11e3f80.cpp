@@ -1264,7 +1264,8 @@ PKMN_OFFSET_ASSERT(Unk_11f6360_Arg1, field_20, 0x20);
 void Unk_5cf8d0(nn::os::LightEventType*);
 u32 Unk_1136910_getField368(const Unk_1136910*);
 bool Unk_113c440(Unk_239a418*);
-void Unk_1160e20(Unk_239a418*, const Unk_241c218_Pair&, u32);
+class Unk_1161280_Self;
+void Unk_1160e20(Unk_1161280_Self*, const Unk_241c218_Pair&, u32);
 void Unk_112e920(Unk_239a418*, const Unk_241c218_Pair&);
 void* Unk_112ea00(Unk_241b710_Self*);
 void Unk_112e3e0(void*, bool);
@@ -1341,7 +1342,8 @@ bool Unk_11e4630(void* a0, void* a1) {
     Unk_11e4630_Local30 l0;
     l0.field_0 = 0x373b94ad3b0878d2;
     l0.field_8 = 0;
-    Unk_1160e20(static_cast<Unk_239a418*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0), 2);
+    Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(p0), *reinterpret_cast<Unk_241c218_Pair*>(&l0),
+                2);
     return true;
 }
 
@@ -1349,22 +1351,6 @@ bool Unk_11e4630(void* a0, void* a1) {
 void Unk_11e4770(void* a0) {
     Unk_112e920(static_cast<Unk_239a418*>(a0),
                 *static_cast<Unk_241c218_Pair*>(Unk_112ea00(static_cast<Unk_241b710_Self*>(a0))));
-}
-
-// 0x71011e4bd0
-void Unk_11e4bd0(void* a0, void* a1) {
-    Unk_11e4bd0_Self* self = static_cast<Unk_11e4bd0_Self*>(a0);
-    Unk_11e4bd0_Self_100** p1_ = static_cast<Unk_11e4bd0_Self_100**>(a1);
-    Unk_11e4bd0_Self_100* p0 = *p1_;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_11e4bd0_Self_100_48*>(&p0->field_48)->vf2();
-    }
-    Unk_11e4bd0_Self_100* p1 = self->field_100;
-    self->field_100 = p0;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_11e4bd0_Self_100_48*>(&p1->field_48)->vf3();
-    }
-    Unk_112e3e0(self, true);
 }
 
 // 0x71011e4c50
