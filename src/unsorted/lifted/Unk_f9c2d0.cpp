@@ -298,7 +298,9 @@ void Unk_101e020(void*, bool);
 void Unk_101e420(void*);
 void Unk_101da80(void*, void*);
 void* Unk_f9df80_getField70(const Unk_f9df80*);
-void Unk_e89590(void*);
+struct Unk_24ba6f8_Queue {
+    ~Unk_24ba6f8_Queue();
+};
 
 // 0x7100f9c2d0
 void Unk_f9c2d0(void* a0) {
@@ -345,7 +347,7 @@ Unk_2401b80::~Unk_2401b80() {
         reinterpret_cast<Unk_f9c550_Self_fa0_48*>(&p3->field_48)->vf3();
         field_fa0 = nullptr;
     }
-    Unk_e89590(field_2c0);
+    reinterpret_cast<Unk_24ba6f8_Queue*>(field_2c0)->~Unk_24ba6f8_Queue();
     Unk_f9c550_Self_2b0* p4 = field_2b0;
     if (p4 != nullptr) {
         reinterpret_cast<Unk_f9c550_Self_2b0_48*>(&p4->field_48)->vf3();

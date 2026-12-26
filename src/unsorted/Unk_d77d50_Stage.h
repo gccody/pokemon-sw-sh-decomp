@@ -14,6 +14,12 @@ void* Unk_e87600(void* a0, void* a1);
 // A hashed name: its hash, characters and their count, and what keeps them.
 struct Unk_8a9570_Name {
     Unk_8a9570_Name() : field_0(0xcbf29ce484222645), field_8(""), field_10(0) {}
+    Unk_8a9570_Name(const Unk_8a9570_Name& other) = default;
+    Unk_8a9570_Name(Unk_8a9570_Name&& other)
+        : field_0(other.field_0),
+          field_8(other.field_8),
+          field_10(other.field_10),
+          field_18(static_cast<Unk_239a418_Ref<Unk_239a418>&&>(other.field_18)) {}
     Unk_8a9570_Name& operator=(const Unk_8a9570_Name& other) {
         field_0 = other.field_0;
         field_8 = other.field_8;

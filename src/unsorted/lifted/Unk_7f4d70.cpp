@@ -167,6 +167,7 @@ struct Unk_7cd960_Result_48 {
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_7f38a0(void*, void*, void*, void*);
+class Unk_239a418_Handle;
 void Unk_7f4000(void*, u64, void*);
 void Unk_e87fe0(u64, void*);
 namespace nn {
@@ -198,14 +199,14 @@ struct Unk_2771620_Scope {
 };
 
 // 0x71007f4d70
-void Unk_7f4d70(void* a0, void* a1, u64 a2, void* a3, u8 a4, u8 a5, void* a6) {
+void Unk_7f4d70(void* a0, void* a1, Unk_239a418_Handle& a2, void* a3, u8 a4, u8 a5, void* a6) {
     Unk_7f4d70_Self* self = static_cast<Unk_7f4d70_Self*>(a0);
     Unk_7f4d70_Arg6* p6_ = static_cast<Unk_7f4d70_Arg6*>(a6);
     memset(self, 0, 0xce0);
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x2f3) = 0xa;
     self->field_a68 = 0x3f800000;
     Unk_7f38a0(self, a1, a3, p6_);
-    Unk_7f4000(self, a2, p6_);
+    Unk_7f4000(self, reinterpret_cast<u64>(&a2), p6_);
     self->field_0 = 3;
     Unk_e87fe0(0xa794a627ed850471, self->field_310);
     self->field_3a4 = a4;

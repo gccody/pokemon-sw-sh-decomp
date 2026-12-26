@@ -210,7 +210,9 @@ struct Unk_fc5140_Self_80 {
 };
 PKMN_OFFSET_ASSERT(Unk_fc5140_Self_80, field_48, 0x48);
 void Unk_7f4580(void*);
-void Unk_e89590(void*);
+struct Unk_24ba6f8_Queue {
+    ~Unk_24ba6f8_Queue();
+};
 
 // 0x7100fc5140
 Unk_24030a0::~Unk_24030a0() {
@@ -291,7 +293,7 @@ Unk_24030a0::~Unk_24030a0() {
         reinterpret_cast<Unk_fc5140_Self_d80_48*>(&p13->field_48)->vf3();
         field_d80 = nullptr;
     }
-    Unk_e89590(field_a0);
+    reinterpret_cast<Unk_24ba6f8_Queue*>(field_a0)->~Unk_24ba6f8_Queue();
     Unk_fc5140_Self_80* p14 = field_80;
     if (p14 == nullptr) {
         return;

@@ -184,11 +184,11 @@ void Unk_7f38a0(void* a0, void* a1, void* a2, void* a3) {
     const u8 count = badges->Unk_137b970();
     queue->field_a5c = count > 7 ? 100 : count * 5 + 20;
     Unk_7f3e70(queue);
-    memcpy(queue->field_1b0, a2, sizeof(queue->field_1b0));
+    memcpy(&queue->field_1b0, a2, sizeof(queue->field_1b0));
     memset(queue->field_b98, 0, sizeof(queue->field_b98));
     queue->field_ad4 = 1;
     queue->field_ad8 = 0;
-    Unk_e87fe0(0x6d6abefb86e628fe, queue->field_310);
+    Unk_e87fe0(0x6d6abefb86e628fe, &queue->field_310);
     queue->field_cd8 = ~0ull;
 }
 
@@ -207,7 +207,7 @@ void Unk_7f47e0(void* a0,
     Reset(queue);
     Unk_7f38a0(queue, a1, a4, allocator);
     Unk_7f4000(queue, reinterpret_cast<u64>(&a2), allocator);
-    Unk_e87fe0(a6, queue->field_310);
+    Unk_e87fe0(a6, &queue->field_310);
     queue->field_400[1] =
         Unk_239a4c0_Ref<Unk_23a7be8>(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     queue->field_400[1].m_ptr->vf13(a3);
@@ -240,7 +240,7 @@ void Unk_7f4fd0(void* a0,
     Unk_24ba6f8_Queue* queue = static_cast<Unk_24ba6f8_Queue*>(a0);
     Reset(queue);
     Unk_7f38a0(queue, a1, a5, a7);
-    memcpy(queue->field_8, a4, sizeof(queue->field_8));
+    memcpy(&queue->field_8, a4, sizeof(queue->field_8));
     u32 trainers[5];
     Pick(trainers, a6);
     Unk_7f4210(queue, 1, trainers[1], a7);
@@ -253,7 +253,7 @@ void Unk_7f4fd0(void* a0,
     queue->field_4 = 2;
     queue->field_3a5 = 5;
     queue->field_a60 |= 0x200;
-    Unk_e87fe0(0xa7615fa1c676645b, queue->field_310);
+    Unk_e87fe0(0xa7615fa1c676645b, &queue->field_310);
 }
 
 // 0x71007f5340
@@ -273,7 +273,7 @@ void Unk_7f5340(void* a0,
     Unk_24ba6f8_Queue* queue = static_cast<Unk_24ba6f8_Queue*>(a0);
     Reset(queue);
     Unk_7f38a0(queue, a1, a7, a12);
-    memcpy(queue->field_8, a8, sizeof(queue->field_8));
+    memcpy(&queue->field_8, a8, sizeof(queue->field_8));
     u32 trainers[5];
     Pick(trainers, a11);
     Unk_7f57b0(queue, 0, a2, trainers[0], a12);
@@ -303,7 +303,7 @@ void Unk_7f5340(void* a0,
     for (s32 i = 0; i < 5; ++i)
         queue->field_9d0[i] = Unk_239a418_Ref<Unk_2432540>(Unk_New().Create<Unk_2432540>(a12));
     queue->field_a60 |= 0x200;
-    Unk_e87fe0(0xa7615fa1c676645b, queue->field_310);
+    Unk_e87fe0(0xa7615fa1c676645b, &queue->field_310);
 }
 
 // 0x71007f64d0

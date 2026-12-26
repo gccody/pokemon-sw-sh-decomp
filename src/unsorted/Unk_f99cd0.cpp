@@ -44,49 +44,11 @@ struct Unk_24ba560_Type {
 };
 extern Unk_24ba560_Type* Unk_24ba560;
 
-struct Unk_f99cd0_Pair {
-    Unk_f99cd0_Pair() : field_0(0), field_4(0) {}
-    Unk_f99cd0_Pair& operator=(const Unk_f99cd0_Pair& other) {
-        field_0 = other.field_0;
-        field_4 = other.field_4;
-        return *this;
-    }
-    u16 field_0;
-    u32 field_4;
-};
 // The same, as a room has them.
 struct Unk_f9a560_Pair {
     u32 field_0;
     u32 field_4;
 };
-struct Unk_f99cd0_Times {
-    Unk_f99cd0_Times() : field_0(0), field_4(0), field_5(0), field_6(0), field_7(0), field_8(0) {}
-    u32 field_0;
-    u8 field_4;
-    u8 field_5;
-    u8 field_6;
-    u8 field_7;
-    u8 field_8;
-    u8 field_9;
-    u8 field_a;
-    u32 field_c;
-    u32 field_10;
-    u32 field_14;
-    u32 field_18;
-};
-PKMN_SIZE_ASSERT(Unk_f99cd0_Times, 0x1c);
-// A battle's rules.
-struct Unk_f99cd0_Rules {
-    Unk_f99cd0_Rules() : field_0(0), field_1(0), field_1a0(false), field_1a1(false) {}
-    u8 field_0;
-    u8 field_1;
-    Unk_f99cd0_Pair field_4[48];
-    Unk_f99cd0_Times field_184;
-    bool field_1a0;
-    bool field_1a1;
-};
-PKMN_SIZE_ASSERT(Unk_f99cd0_Rules, 0x1a4);
-
 // What the lobby knows: the opponent's party and the rules.
 struct Unk_f99cd0_Own {
     u32 field_0;
@@ -107,7 +69,7 @@ struct Unk_f99cd0_Own {
 struct Unk_f99cd0_Data {
     u8 _0[0x68];
     Unk_23a7aa8* field_68;
-    Unk_f99cd0_Pair field_70[15];
+    Unk_24ba6f8_Pair field_70[15];
     u32 field_e8;
     u8 _ec[0x4];
     Unk_f99cd0_Own field_f0;
@@ -215,21 +177,21 @@ void Unk_762890(void* a0);
 
 namespace {
 
-inline void SetBasics(Unk_f99cd0_Self* self, Unk_f99cd0_Rules& rules) {
+inline void SetBasics(Unk_f99cd0_Self* self, Unk_24ba6f8_Rules& rules) {
     rules.field_0 = self->field_88->field_378 + 1;
     rules.field_1a0 = true;
     rules.field_1 = self->field_88->field_37a;
 }
 
 // The limits a Pokemon has.
-inline void SetLimits(Unk_f99cd0_Rules& rules, Unk_23a7aa8* const& pokemon) {
+inline void SetLimits(Unk_24ba6f8_Rules& rules, Unk_23a7aa8* const& pokemon) {
     const u32 species = Unk_762930_call(reinterpret_cast<const Unk_762930*>(pokemon));
     const u32 form = Unk_762940_call(reinterpret_cast<const Unk_762940*>(pokemon));
     Unk_7f4470(&rules.field_184, species, form, rules.field_0);
 }
 
 // The limits the rules have of their own.
-inline void SetLimits(Unk_f99cd0_Rules& rules, const Unk_f99cd0_Own& own) {
+inline void SetLimits(Unk_24ba6f8_Rules& rules, const Unk_f99cd0_Own& own) {
     rules.field_184.field_0 = own.field_0;
     rules.field_184.field_4 = own.field_c;
     rules.field_184.field_5 = own.field_d;
@@ -256,7 +218,7 @@ inline Buffer MakeBuffer(Unk_239a418_Allocator* heap, u32 size) {
 }
 
 inline void Load(Unk_5cfaf0_Name name, Unk_24ba6f8_Queue& queue) {
-    Unk_e87600(&name, queue.field_1b0);
+    Unk_e87600(&name, &queue.field_1b0);
 }
 }  // namespace
 
@@ -265,7 +227,7 @@ void Unk_f99cd0(Unk_f99cd0_Self* self) {
     Unk_24ba5a8_Type* data = Unk_24ba5a8;
     Unk_239a418_Allocator* allocator = Unk_24ba560->field_68;
     Unk_f99cd0_Data* lobby = self->field_88;
-    Unk_f99cd0_Rules rules;
+    Unk_24ba6f8_Rules rules;
     rules.field_0 = lobby->field_378 + 1;
     rules.field_1a0 = true;
     rules.field_1 = lobby->field_37a;
@@ -292,7 +254,7 @@ void Unk_f99cd0(Unk_f99cd0_Self* self) {
     Unk_7f4580(&self->field_2c0);
     Unk_7f4fd0(&self->field_2c0, data, party0.m_ptr, party1.m_ptr, &rules, &stage,
                Unk_24ba5a8->field_98->Unk_Next(), allocator, allocator);
-    Unk_e87fe0(0xa7615fa1c676645b, self->field_2c0.field_310);
+    Unk_e87fe0(0xa7615fa1c676645b, &self->field_2c0.field_310);
     Load("a_btl37_wr03", self->field_2c0);
     self->field_fc4 = 1;
 }
@@ -337,7 +299,7 @@ void Unk_f9a560(Unk_f99cd0_Self* self) {
     Unk_76f7e0(pokemon.m_ptr, room->field_4c8);
     parties[4] = Unk_239a4c0_Ref<Unk_23a7be8>(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     parties[4].m_ptr->vf5(pokemon.m_ptr);
-    Unk_f99cd0_Rules rules;
+    Unk_24ba6f8_Rules rules;
     SetBasics(self, rules);
     for (u32 i = 0; i < 15; ++i) {
         rules.field_4[i].field_0 = room->field_624[i].field_0;
@@ -375,7 +337,7 @@ void Unk_f9a560(Unk_f99cd0_Self* self) {
             Unk_762890(member);
         }
     }
-    Unk_e87fe0(0xa7615fa1c676645b, self->field_2c0.field_310);
+    Unk_e87fe0(0xa7615fa1c676645b, &self->field_2c0.field_310);
     Load("a_btl37_wr03", self->field_2c0);
     self->field_2c0.field_a4e = 0x2d;
     self->field_fc4 = Unk_10619f0(session);

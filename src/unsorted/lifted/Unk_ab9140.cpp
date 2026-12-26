@@ -154,7 +154,9 @@ struct Unk_ab9140_Self_58 {
 PKMN_OFFSET_ASSERT(Unk_ab9140_Self_58, field_48, 0x48);
 void Unk_6a4cd0_call(const Unk_6a4cd0*, u64);
 void Unk_7f4580(void*);
-void Unk_e89590(void*);
+struct Unk_24ba6f8_Queue {
+    ~Unk_24ba6f8_Queue();
+};
 extern void* Unk_2778bf8;
 inline Unk_239a418::~Unk_239a418() {
     Unk_ab9140_Self_58* p0 = static_cast<Unk_23c8808*>(this)->field_58;
@@ -183,7 +185,7 @@ Unk_23c8808::~Unk_23c8808() {
         field_1770 = 0;
     }
     if (field_a80 != 0) {
-        Unk_e89590(field_a90);
+        reinterpret_cast<Unk_24ba6f8_Queue*>(field_a90)->~Unk_24ba6f8_Queue();
         field_a80 = 0;
     }
     if (field_a40 != 0) {
