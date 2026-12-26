@@ -105,8 +105,6 @@ public:
             ->Unk_GetMesh(field_1d0);
     }
 
-    u64 field_a0;
-    u64 field_a8;
     Unk_23c1460 field_b0;
     Unk_239a418_Ref<Unk_239a418> field_1c0;
     Unk_239a418_Ref<Unk_239a418> field_1c8;

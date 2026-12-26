@@ -970,7 +970,7 @@ bool Unk_6240a0(void*);
 void Unk_1787500(Unk_1787500_Info*);
 void Unk_610b20(void*, void*);
 void Unk_61af90(u64, void*, void*);
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 void Unk_631990(void*, void*);
 
 // 0x710061f830

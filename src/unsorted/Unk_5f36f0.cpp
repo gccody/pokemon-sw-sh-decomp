@@ -1,6 +1,6 @@
 // Scope: common
-// Two functions of one class that clear its callable (Unk_23d4470_Callable's
-// kind, with 0x40 bytes of storage) by assigning an empty one.
+// A function of Unk_239b070 (src/gflib3/Unk_239b070.h) that starts its frame's
+// buffer again without a callable: its other callers know it as taking void*.
 #include <cstring>
 
 #include <types.h>
@@ -61,15 +61,7 @@ PKMN_OFFSET_ASSERT(Unk_5f36f0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_5f36f0_Self, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_5f36f0_Self, field_109, 0x109);
 
-void Unk_5f71c0(void*);
 void Unk_5f3d40(void*);
-
-// 0x71005f36f0
-void Unk_5f36f0(void* a0) {
-    Unk_5f36f0_Self* self = static_cast<Unk_5f36f0_Self*>(a0);
-    self->field_80 = Unk_5f36f0_Callable();
-    Unk_5f71c0(self);
-}
 
 // 0x71005f3730
 void Unk_5f3730(void* a0) {

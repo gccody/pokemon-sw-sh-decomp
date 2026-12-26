@@ -172,17 +172,13 @@ extern const Unk_5cfad0_Literal Unk_23f7ac8;
 class Unk_23f7c08 : public Unk_239bb58 {
 public:
     // Inline: in 0x7100ed9dc0. The base's name is at +0x80.
-    Unk_23f7c08() : Unk_239bb58(0, true) {
-        reinterpret_cast<Unk_5cfaf0_Name&>(field_80) = Unk_23f7ac8.Unk_5cfad0();
-    }
+    Unk_23f7c08() : Unk_239bb58(0, true) { field_80 = Unk_23f7ac8.Unk_5cfad0(); }
     ~Unk_23f7c08() override;
     const Unk_239a418_Type* vf_type() override;
     void vf7() override;
 
     void Unk_SetB0(Unk_Ref ref) { Unk_CopyAssign(field_b0, ref); }
 
-    u64 field_a0;
-    u64 field_a8;
     Unk_Ref field_b0;
     Unk_Ref field_b8;
 };

@@ -382,39 +382,7 @@ struct Unk_5f7fd0_Self_68 {
     virtual void vf2();
     virtual void vf3(u64, u64, u64);
 };
-void Unk_5f3d80(void*);
 void Unk_5cf8d0(nn::os::LightEventType*);
-
-// 0x71005f3860
-void Unk_5f3860(void* a0) {
-    new (a0) Unk_239b070;
-    u64 v0 = static_cast<Unk_239b130*>(a0)->field_88;
-    if (v0 != 0) {
-        void* p0 = static_cast<Unk_239b130*>(a0)->field_a0;
-        static_cast<Unk_239b130*>(a0)->field_90 = 0;
-        static_cast<Unk_239b130*>(a0)->field_98 = 0;
-        static_cast<Unk_239b130*>(a0)->field_80 = 0;
-        static_cast<Unk_239b130*>(a0)->field_88 = 0;
-        reinterpret_cast<void (*)(void*)>(v0)(p0);
-    }
-    void* p1 = static_cast<Unk_239b130*>(a0)->field_58;
-    static_cast<Unk_239b130*>(a0)->field_58 = nullptr;
-    if (p1 != nullptr) {
-        u64 v1 = static_cast<Unk_239b130*>(a0)->field_68;
-        if (v1 >= 0x170) {
-            void* p2 = p1;
-            u64 v2 = 0;
-            do {
-                Unk_5f3d80(p2);
-                p2 = static_cast<u8*>(p2) + 0x170;
-                v2 = v2 + 1;
-            } while (v2 < (v1 >> 4) / 0x17);
-        }
-        static_cast<Unk_239b130*>(a0)->field_60->vf3(p1, static_cast<Unk_239b130*>(a0)->field_68,
-                                                     static_cast<Unk_239b130*>(a0)->field_70);
-    }
-    static_cast<Unk_239b130*>(a0)->~Unk_239b130();
-}
 
 // 0x71005f7fd0
 Unk_239b0e0::~Unk_239b0e0() {

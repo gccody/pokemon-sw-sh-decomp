@@ -63,14 +63,14 @@ size_t Unk_178e150(const Unk_178e150_Shader* self, const Unk_1791080_Device* dev
 void* Unk_1787370(void* data);
 
 // What the default constructor takes as its +0x1a0.
-struct Unk_27736f0_Object {
+struct Unk_2773ff0_Object {
     u64 field_0;
     u64 field_8;
     Unk_5f2480_Self* field_10;
 };
-PKMN_OFFSET_ASSERT(Unk_27736f0_Object, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_2773ff0_Object, field_10, 0x10);
 
-extern Unk_27736f0_Object* Unk_27736f0;
+extern Unk_2773ff0_Object* Unk_2773ff0;
 
 // 0x71005fb0a0 and 0x71005fb120, below: Unk_239b2b0's slot 7 calls them.
 nn::Result Unk_5fb0a0(Unk_239b398_Self* self);
@@ -87,7 +87,7 @@ static Unk_5faec0_Variation* Unk_5faec0_GetVariation(Unk_5faec0_Container* conta
 
 // 0x71005faec0
 Unk_239b2b0::Unk_239b2b0(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
-    : Unk_239b2b0(key, allocator, Unk_27736f0->field_10) {}
+    : Unk_239b2b0(key, allocator, Unk_2773ff0->field_10) {}
 
 // 0x71005faf20
 Unk_239b2b0::Unk_239b2b0(const Unk_5e5840_Key& key,

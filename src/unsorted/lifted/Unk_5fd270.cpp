@@ -64,14 +64,14 @@ void Unk_1789940(Unk_1789940_Pool*,
                  const Unk_1789c10_MemoryPool*,
                  s64,
                  void*);
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 extern u8 Unk_2773708;
 
 // 0x71005fd270
 void Unk_5fd270(void* a0, void* a1, u32 a2) {
     Unk_5fd270_Self* self = static_cast<Unk_5fd270_Self*>(a0);
     self->field_128 = a2;
-    Unk_2773ff0_Data_0* p0 = Unk_27736f0;
+    Unk_2773ff0_Data_0* p0 = Unk_2773ff0;
     void* p1 = p0->field_10;
     u64 r0 = Unk_1789770(reinterpret_cast<const Unk_1791080_Device*>(&Unk_2773708),
                          static_cast<const Unk_1789770_Info*>(a1));

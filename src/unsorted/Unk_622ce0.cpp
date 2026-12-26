@@ -28,7 +28,7 @@ public:
         static Unk_239a418_Type type(Unk_239b8d8::Unk_GetType());
         return &type;
     }
-    u64 field_a0[0x4b];
+    u64 field_b0[0x49];
     std::atomic<u32> field_2f8;
 };
 PKMN_OFFSET_ASSERT(Unk_2777730, field_2f8, 0x2f8);

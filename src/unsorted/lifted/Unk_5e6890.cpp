@@ -502,7 +502,7 @@ void Unk_5cf8d0(nn::os::LightEventType*);
 void Unk_17908c0_update(u64);
 void Unk_178df90_update(u64);
 void Unk_5eb700(void*);
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 
 // 0x71005e6890
 Unk_239a5a8::Unk_239a5a8(u64 a0) : Unk_23994d8(a0) {
@@ -566,7 +566,7 @@ Unk_239a5a8::Unk_239a5a8(u64 a0) : Unk_23994d8(a0) {
 
 // 0x71005e9220
 Unk_239a7d0::~Unk_239a7d0() {
-    Unk_2773ff0_Data_0* p0 = Unk_27736f0;
+    Unk_2773ff0_Data_0* p0 = Unk_2773ff0;
     Unk_2773ff0_Data_0_30* p1 = p0->field_30;
     p0->field_30 = nullptr;
     if (p1 != nullptr) {
@@ -582,7 +582,7 @@ Unk_239a7d0::~Unk_239a7d0() {
         }
         p0->field_38->vf3(p1, p0->field_40, p0->field_48);
     }
-    Unk_2773ff0_Data_0* p4 = Unk_27736f0;
+    Unk_2773ff0_Data_0* p4 = Unk_2773ff0;
     Unk_2773ff0_Data_0_10* p5 = p4->field_10;
     p4->field_10 = nullptr;
     if (p5 != nullptr) {
@@ -661,7 +661,7 @@ Unk_239a7d0::~Unk_239a7d0() {
         field_148->vf3(v0, field_150, field_158);
     }
     new (reinterpret_cast<u8*>(this) + 0xf0) Unk_239a870;
-    Unk_27736f0 = nullptr;
+    Unk_2773ff0 = nullptr;
     Unk_5e9220_Self_100* p21 = field_100;
     if (p21 != nullptr) {
         p21->field_0->vf11();

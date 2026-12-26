@@ -50,7 +50,6 @@ public:
     explicit Unk_239c568(u64 heap);
     ~Unk_239c568() override;
 
-    u8 _a0[0x10];
     std::vector<Unk_239a4c0_Ref<Unk_239c738>, Unk_2771620_Allocator<Unk_239a4c0_Ref<Unk_239c738>>>
         field_b0;
     Unk_239a4c0_Ref<Unk_239c658> field_e0;

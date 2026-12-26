@@ -213,7 +213,7 @@ u64 Unk_5f7190_call(const Unk_5f7190*);
 void Unk_685ce0(u64, u64, void*);
 void Unk_177a5c0(void*, void*, void*);
 extern u8 Unk_2773708;
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 extern u32 Unk_2771620;
 Unk_681620_Result* Unk_681620_getField58Ptr(Unk_681620*);
 void Unk_1798ad0(u64, void*, u64);
@@ -350,7 +350,7 @@ void Unk_684f90(void* a0, void* a1) {
                  1 &
              -r0;
     u64 r1 = Unk_1789bc0_get(reinterpret_cast<u64>(&Unk_2773708), &l0);
-    Unk_2773ff0_Data_0* p1 = Unk_27736f0;
+    Unk_2773ff0_Data_0* p1 = Unk_2773ff0;
     void* p2 = p1->field_10;
     Unk_684f90_Local90 l1 = Unk_5f2480(static_cast<Unk_5f2480_Self*>(p2), 0, v2, r1);
     Unk_684f90_Self_2b8* p3 = self->field_2b8;

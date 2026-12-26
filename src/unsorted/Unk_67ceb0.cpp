@@ -6,6 +6,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_5dd790.h"
 
 // Where a text is in its language's block, how long it is, and its flags.
@@ -34,17 +35,25 @@ struct Unk_67d080_Header {
 };
 PKMN_OFFSET_ASSERT(Unk_67d080_Header, field_c, 0xc);
 
-struct Unk_23a0ed0 : Unk_239a4c0 {
+// vtable 0x710236d638.
+class Unk_236d638 : public Unk_236d3d8 {};
+
+class Unk_23a0ed0 : public Unk_239a4c0 {
+public:
+    // A file of texts already in memory: it isn't freed.
+    explicit Unk_23a0ed0(void* file);
+    ~Unk_23a0ed0() override;
+
     // Whether a language's block is kept (otherwise each text is read from the
     // file when it's asked for).
     u32 field_54;
     Unk_23f4660_Name field_58;
-    u8 _80[0x88 - 0x58 - sizeof(Unk_23f4660_Name)];
     u32 field_88;  // the language
     Unk_67d080_Header* field_90;
     Unk_67d080_Block* field_98;
     Unk_67d080_Entry field_a0;
-    u8 _a8[0x1c0 - 0xa8];
+    u8 _a8[0x8];
+    Unk_236d638 field_b0;
     bool field_1c0;  // whether the blocks are read from the file
 
     void Unk_SetLanguage(u8 language);
@@ -52,6 +61,7 @@ struct Unk_23a0ed0 : Unk_239a4c0 {
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_1c0, 0x1c0);
 
 // The language the texts are in.
@@ -59,6 +69,18 @@ extern u32 Unk_2778940;
 
 void Unk_67bfa0(void* buffer);
 void Unk_67d280(void* self, const u16* text, s32 length, u16 key, void* buffer);
+
+// 0x710067cbd0
+Unk_23a0ed0::Unk_23a0ed0(void* file) : field_54(1), field_1c0(false) {
+    Unk_67d080_Header* header = static_cast<Unk_67d080_Header*>(file);
+    field_90 = header;
+    field_58.Reset();
+    field_58 = Unk_23f4660_Name();
+    field_88 = Unk_2778940 < header->field_0 ? Unk_2778940 : 0;
+    field_a0 = {};
+    field_98 = reinterpret_cast<Unk_67d080_Block*>(header->field_c[field_88] +
+                                                   reinterpret_cast<u64>(header));
+}
 
 // Copies `size` bytes at `offset` of the file `name` names.
 // 0x710067ceb0

@@ -11,27 +11,12 @@
 #include "gflib3/Unk_239bb58.h"
 #include "gflib3/Unk_Lock.h"
 
-// What Unk_239bb58's +0x60 is to, as Unk_239ba98 sees it: whether the object
-// it runs is ready (+0x108).
-struct Unk_239ba98_State {
-    u8 _0[0x108];
-    bool field_108;
-};
-PKMN_OFFSET_ASSERT(Unk_239ba98_State, field_108, 0x108);
-
 // What Unk_239ba98's handle is to: an Unk_239bb58 (its type as that class's
-// TU gets it, Unk_601520), with the step it's run at (+0xac, -1 between
-// runs; its constructor sets it so).
+// TU gets it, Unk_601520).
 class Unk_239ba98_Object : public Unk_239bb58 {
 public:
     static const Unk_239a418_Type* Unk_GetType() { return Unk_601520(); }
-
-    u64 field_a0;
-    u32 field_a8;
-    s32 field_ac;
 };
-static_assert(sizeof(Unk_239ba98_Object) == 0xb0, "Unk_239ba98_Object");
-PKMN_OFFSET_ASSERT(Unk_239ba98_Object, field_ac, 0xac);
 
 // What a handle is to, if it's a T (or derived from T): the object as it
 // is, without a reference of its own.
@@ -74,8 +59,8 @@ const Unk_239a418_Type* Unk_239ba98::vf_type() {
 // 0x7100600940: runs the object a step, with the step of the argument.
 void Unk_239ba98::vf8(Unk_2399590_Arg* arg) {
     Unk_239ba98_Object* object = Unk_239ba98_Get<Unk_239ba98_Object>(field_290.m_ptr);
-    Unk_239ba98_State* state = reinterpret_cast<Unk_239ba98_State*>(object->field_60.m_ptr);
-    state->field_108 = object->vf11();
+    Unk_239b070* commands = object->field_60.m_ptr;
+    commands->field_108 = object->vf11();
     object->field_ac = arg->field_c;
     object->vf7();
     object->field_ac = -1;

@@ -222,7 +222,7 @@ void Unk_5dd490();
 void Unk_5d7c50(Unk_5d7c40_Self*);
 extern void* Unk_2773fd8;
 extern u8 Unk_1f07570;
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 extern Unk_2773000_Data Unk_2773000 __attribute__((visibility("hidden")));
 namespace nn {
 namespace fs {
@@ -315,7 +315,7 @@ void Unk_5e0060(u64 a0, u32 a1, u64 a2) {
 
 // 0x71005e0d90
 void Unk_5e0d90(void* a0, void* a1) {
-    new (a0) Unk_239a1f8(a1, Unk_27736f0->field_10);
+    new (a0) Unk_239a1f8(a1, Unk_2773ff0->field_10);
 }
 
 // 0x71005e3a70

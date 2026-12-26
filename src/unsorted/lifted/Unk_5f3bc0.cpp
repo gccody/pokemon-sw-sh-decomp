@@ -24,6 +24,14 @@ struct TlsSlot {
 };
 }  // namespace os
 }  // namespace nn
+class Unk_239a418_Allocator;
+struct Unk_5f2480_Self;
+// A command buffer with its memory (src/gflib3/Unk_239b070.h).
+class Unk_239b070_Buffer {
+public:
+    Unk_239b070_Buffer(Unk_239a418_Allocator*, Unk_5f2480_Self*, u8, u16, u32);
+    ~Unk_239b070_Buffer();
+};
 struct Unk_5f3bc0_Self {
     u64 _0[0x1c];
     Unk_5f3bc0_Self* field_e0;
@@ -337,8 +345,12 @@ void Unk_5cf8e0(nn::os::LightEventType*);
 extern Unk_24ba120_Data_0* Unk_24ba120;
 
 // 0x71005f3bc0
-void Unk_5f3bc0(void* a0, u64 a1, u64 a2, u8 a3, u16 a4, u32 a5) {
-    Unk_5f3bc0_Self* self = static_cast<Unk_5f3bc0_Self*>(a0);
+Unk_239b070_Buffer::Unk_239b070_Buffer(Unk_239a418_Allocator* a1,
+                                       Unk_5f2480_Self* a2,
+                                       u8 a3,
+                                       u16 a4,
+                                       u32 a5) {
+    Unk_5f3bc0_Self* self = reinterpret_cast<Unk_5f3bc0_Self*>(this);
     Unk_1787d40_set(reinterpret_cast<Unk_1787d40*>(self));
     self->field_f0 = 0;
     self->field_f8 = 0;
@@ -394,8 +406,8 @@ void Unk_5f3bc0(void* a0, u64 a1, u64 a2, u8 a3, u16 a4, u32 a5) {
     self->field_140 = 0;
     self->field_168 = 0;
     self->field_16c = a5;
-    self->field_148 = a1;
-    self->field_150 = a2;
+    self->field_148 = reinterpret_cast<u64>(a1);
+    self->field_150 = reinterpret_cast<u64>(a2);
     self->field_158 = 0x40000000400;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x160) = 0;
     Unk_5f3bc0_Local70 l0;
@@ -423,8 +435,8 @@ void Unk_5f3bc0(void* a0, u64 a1, u64 a2, u8 a3, u16 a4, u32 a5) {
 }
 
 // 0x71005f3d80
-void Unk_5f3d80(void* a0) {
-    Unk_5f3d80_Self* self = static_cast<Unk_5f3d80_Self*>(a0);
+Unk_239b070_Buffer::~Unk_239b070_Buffer() {
+    Unk_5f3d80_Self* self = reinterpret_cast<Unk_5f3d80_Self*>(this);
     Unk_1787ea0(reinterpret_cast<Unk_1787d90_CommandBuffer*>(self), &Unk_2773708);
     Unk_5f3d80_Self_118* p0 = self->field_118;
     if (p0 != nullptr) {

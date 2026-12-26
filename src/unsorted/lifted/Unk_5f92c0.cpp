@@ -1216,7 +1216,7 @@ void Unk_5d1b50_set(Unk_5d1b50*);
 extern u32 Unk_2771620;
 u64 Unk_65d700();
 u32 Unk_60ffa0(void*, u32, u32, void*);
-extern Unk_2773ff0_Data_0* Unk_27736f0;
+extern Unk_2773ff0_Data_0* Unk_2773ff0;
 void Unk_1787490(Unk_1787490_Info*);
 void Unk_17874c0(Unk_17874c0_Info*);
 void Unk_610c20(void*, void*, void*);
@@ -1639,7 +1639,7 @@ Unk_610e80_Self_8* Unk_610e80(void* a0) {
 // 0x7100612020
 void Unk_612020(void* a0, u64 a1, u32 a2) {
     Unk_612020_Self* self = static_cast<Unk_612020_Self*>(a0);
-    u64 v0 = Unk_27736f0->field_10;
+    u64 v0 = Unk_2773ff0->field_10;
     new (self) Unk_239c7a8;
     self->field_8 = a1;
     self->field_18 = a2;
