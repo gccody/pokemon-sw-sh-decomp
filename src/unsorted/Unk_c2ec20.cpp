@@ -113,3 +113,30 @@ void Unk_c2ec20(void* a0, void* a1, void* a2) {
     Unk_67d450(static_cast<Unk_239a418*>(p5), &l1, p1.m_ptr);
     Unk_SetText(self->field_660, 0, 1, Unk_239a418_Ref<Unk_239a418>(p1.m_ptr));
 }
+
+// 0x7100c2eeb0
+void Unk_c2eeb0(void* a0, void* a1) {
+    Unk_c2ec20_Self* self = static_cast<Unk_c2ec20_Self*>(a0);
+    const bool* on = static_cast<const bool*>(a1);
+    Unk_eb75e0(reinterpret_cast<u64>(self->field_660));
+    Unk_239a418_Ref<void> l0 = Unk_c20f60(self->field_60->field_b0);
+    Unk_239a418_Ref<Unk_239a418> p1(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(
+        Unk_239a418_Ref<Unk_c2ec20_Self_2b0>(
+            reinterpret_cast<const Unk_239a418_Ref<Unk_c2ec20_Self_2b0>&>(self->field_2b0))
+            .m_ptr->field_2e8));
+    u64 l1;
+    const bool shown = *on;
+    void* text = l0.m_ptr;
+    if (!shown) {
+        l1 = 0x5064c98bbd7d3eed;
+        Unk_67d450(static_cast<Unk_239a418*>(text), &l1, p1.m_ptr);
+        Unk_SetText(self->field_660, 1, 2, Unk_239a418_Ref<Unk_239a418>(p1.m_ptr));
+    } else {
+        l1 = 0x5064c68bbd7d39d4;
+        Unk_67d450(static_cast<Unk_239a418*>(text), &l1, p1.m_ptr);
+        Unk_SetText(self->field_660, 1, 2, Unk_239a418_Ref<Unk_239a418>(p1.m_ptr));
+    }
+    l1 = 0x5064c78bbd7d3b87;
+    Unk_67d450(static_cast<Unk_239a418*>(l0.m_ptr), &l1, p1.m_ptr);
+    Unk_SetText(self->field_660, 0, 3, Unk_239a418_Ref<Unk_239a418>(p1.m_ptr));
+}
