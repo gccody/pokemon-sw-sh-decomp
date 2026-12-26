@@ -9,7 +9,7 @@
 class Unk_240c1d8 {
 public:
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
+    virtual void vf1(void* a1) = 0;
     virtual void vf2(const u32& a1) = 0;
 };
 
@@ -17,7 +17,7 @@ public:
 class Unk_240c0f0 : public Unk_240c1d8, public Unk_239a418 {
 public:
     void vf0() override;
-    void vf1() override;
+    void vf1(void* a1) override;
     void vf2(const u32& a1) override;
     const Unk_239a418_Type* vf_type() override;
 };

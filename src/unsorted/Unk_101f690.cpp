@@ -71,3 +71,29 @@ void Unk_101f690(void* a0, void* a1) {
     l0 = *reinterpret_cast<const Unk_101f690_V*>(static_cast<Unk_101f690_A*>(a1)->field_18->data());
     static_cast<Unk_101f690_S*>(a0)->field_488 = l0;
 }
+
+struct Unk_101f7a0_V {
+    u64 field_0[15];
+};
+struct Unk_101f7a0_S {
+    u8 _0[0x620];
+    struct {
+        bool field_620;
+        u8 field_624[0x78];
+    };
+};
+struct Unk_101f7a0_Packed {
+    alignas(4) u8 field_0[0x78];
+};
+struct Unk_101f7a0_S2 {
+    u8 _0[0x620];
+    Unk_Optional<Unk_101f7a0_Packed> field_620;
+};
+
+// 0x710101f7a0
+void Unk_101f7a0(void* a0, void* a1) {
+    Unk_101f7a0_Packed value = {};
+    value = *reinterpret_cast<const Unk_101f7a0_Packed*>(
+        static_cast<Unk_101f690_A*>(a1)->field_18->data());
+    static_cast<Unk_101f7a0_S2*>(a0)->field_620 = value;
+}
