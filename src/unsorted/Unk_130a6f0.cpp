@@ -46,6 +46,15 @@ bool Unk_130a870(const u16* packet) {
     return Unk_130a6f0_Is(packet, 16);
 }
 
+// 0x710130a8d0
+// NON_MATCHING: the original compares with 205 and 206 one after the other, ours tests the range
+bool Unk_130a8d0(const u16* packet) {
+    if (!Unk_130a6f0_IsGroup(packet))
+        return false;
+    const u32 number = Unk_67c490(packet) & 0xff;
+    return number == 205 || number == 206;
+}
+
 // 0x710130a960
 bool Unk_130a960(const u16* packet) {
     return Unk_130a6f0_Is(packet, 211);
