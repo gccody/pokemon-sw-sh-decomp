@@ -28,9 +28,19 @@
 #include "unsorted/holders/Unk_b53600.h"
 #include "unsorted/holders/Unk_b53f10.h"
 
+// How many records the pairs of holders need (0x7100b58b50 looks them up).
+struct Unk_23cfe40_Counts {
+    u32 field_0 = 0;
+    u32 field_4 = 0;
+    u32 field_8 = 0;
+    u32 field_c = 0;
+    u32 field_10 = 0;
+};
+PKMN_SIZE_ASSERT(Unk_23cfe40_Counts, 0x14);
+
 // The resource holders (vtable 0x71023cfe50, 2 slots: its D2 0x7100b4b9a0 and
 // D0 0x7100b4cab0; constructor 0x7100b4a960): a field, then 22 outer holder
-// classes (and three scalars at +0x21e8) (the pairs of Unk_b50940.h, Unk_b4c910.h, Unk_b55e90.h and
+// classes (and the counts at +0x21e8) (the pairs of Unk_b50940.h, Unk_b4c910.h, Unk_b55e90.h and
 // src/unsorted/holders). The D2 destroys them in turn: it inlines the
 // small ones' destructors (and the vf3 of those of 16 and 20 records),
 // which their headers have inline.
@@ -41,13 +51,22 @@ public:
     // 0x7100b4b9a0, 0x7100b4cab0 (D0) (Unk_137c470.cpp)
     virtual ~Unk_23cfe40();
 
-    // 0x7100b58b50: true at once when field_8 is `value`.
-    bool Unk_b58b50(u32 value);
+    // 0x7100b58b50: changes to the counts of `mode` (true at once when field_8 is that already).
+    // False when a holder still has something in use.
+    bool Unk_b58b50(u32 mode);
     // 0x7100b58900: what the constructor of Unk_23cfdd8 calls with its allocator.
     void Unk_b58900(Unk_239a418_Allocator* allocator);
     void Unk_b58a10(Unk_239f910_Base* heap);
     void Unk_b59890();
     void Unk_b59c50();
+    template <auto Member>
+    auto& Unk_Holder() {
+        return this->*Member;
+    }
+    // Makes the first `count` records of a pair of holders; those of the second have `Size` bytes
+    // (Unk_b58900.cpp).
+    template <auto First, auto& FirstRecords, auto Second, auto& SecondRecords, u64 Size>
+    void Unk_Fill(Unk_239f910_Base* heap, u32 count);
     // 0x7100b59e20
     void Unk_b59e20();
 
@@ -68,9 +87,7 @@ public:
     Unk_23d03a8 field_2098;
     Unk_23d0410 field_2140;
     // Zeroed by the constructor; the D2 doesn't touch them.
-    u64 field_21e8;
-    u64 field_21f0;
-    u32 field_21f8;
+    Unk_23cfe40_Counts field_21e8;
     Unk_23d0478 field_2200;
     Unk_23d04e0 field_25d8;
     Unk_23d0548 field_29b0;
@@ -96,7 +113,6 @@ PKMN_OFFSET_ASSERT(Unk_23cfe40, field_1fc0, 0x1fc0);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_2098, 0x2098);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_2140, 0x2140);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_21e8, 0x21e8);
-PKMN_OFFSET_ASSERT(Unk_23cfe40, field_21f8, 0x21f8);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_2200, 0x2200);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_25d8, 0x25d8);
 PKMN_OFFSET_ASSERT(Unk_23cfe40, field_29b0, 0x29b0);
