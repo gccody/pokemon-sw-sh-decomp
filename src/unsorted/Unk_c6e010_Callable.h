@@ -124,6 +124,13 @@ public:
     void Unk_Hold(const Unk_Words& words, A a, B b, C c) {
         Unk_Hold(words, Unk_c6e010_Three<A, B, C>{a, b, c});
     }
+    // Holds an F made in the storage.
+    template <class F, class... Args>
+    void Unk_HoldNew(const Unk_Words& words, Args... args) {
+        Unk_Dispose();
+        ::new (static_cast<void*>(field_20)) F{args...};
+        field_0 = words;
+    }
 
     void Unk_Zero() {
         field_0.field_18 = nullptr;
