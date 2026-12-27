@@ -119,6 +119,9 @@ public:
 };
 static_assert(__builtin_offsetof(Unk_243e520, field_5cc) == 0x5cc, "Unk_243e520::field_5cc");
 
+class Unk_243d5a8_78;
+struct Unk_1470d30_Button;
+
 // The card info view (vtable 0x710243dd28: "ViewCardInfo").
 class Unk_243dd28 : public Unk_23f4660 {
 public:
@@ -127,7 +130,19 @@ public:
     void Unk_1470d30(const Unk_1459e50_Key& key);
     void Unk_1471d50(u32 arg);
     void Unk_1471dd0(bool arg);
+
+    // Its members start in Unk_23f4660's tail padding (0x5cb).
+    u8 _5cb[0x5d0 - 0x5cb];
+    Unk_243d5a8_78* field_5d0;  // the album's cards
+    u8 _5d8[0x600 - 0x5d8];
+    Unk_1470d30_Button* field_600;
+    u64 field_608;
+    Unk_239a418* field_610;  // the pokemon a card shows
+    u32 field_618;           // whose card is shown
 };
+PKMN_OFFSET_ASSERT(Unk_243dd28, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_243dd28, field_600, 0x600);
+PKMN_OFFSET_ASSERT(Unk_243dd28, field_618, 0x618);
 
 struct Unk_14cc6e0;
 void Unk_14cc6e0_call(const Unk_14cc6e0* self);
