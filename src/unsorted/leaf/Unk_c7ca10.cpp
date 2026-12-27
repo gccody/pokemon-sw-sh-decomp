@@ -344,9 +344,6 @@ void Unk_c7ef90_set(const Unk_c7ef90* self, Unk_c7ef90_arg1* value) {
     value->field_0 = self->field_0;
 }
 
-// 0x7100c7f480
-void Unk_c7f480_update() {}
-
 struct Unk_c7f490 {
     u64 field_0;
     u64 field_8;
@@ -354,22 +351,12 @@ struct Unk_c7f490 {
 PKMN_OFFSET_ASSERT(Unk_c7f490, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_c7f490, field_8, 0x8);
 
-// 0x7100c7f490
-void Unk_c7f490_set(const Unk_c7f490* self, Unk_c7f490* value) {
-    *value = *self;
-}
-
 struct Unk_c7f4a0 {
     u64 field_0;
     u64 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_c7f4a0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_c7f4a0, field_8, 0x8);
-
-// 0x7100c7f4a0
-void Unk_c7f4a0_set(const Unk_c7f4a0* self, Unk_c7f4a0* value) {
-    *value = *self;
-}
 
 // 0x7100c83930
 void Unk_c83930_update() {}
