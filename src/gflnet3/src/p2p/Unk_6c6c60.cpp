@@ -126,8 +126,6 @@ struct Unk_6c6c60_Self {
     Unk_6c6c60_Settings* field_8;
 };
 
-// NON_MATCHING: one instruction. The first attribute's test for no range is a
-// cbz in the original, where this has the tbz #0 of the other five.
 // 0x71006c6c60
 bool Unk_6c6c60(void* a0) {
     Unk_6c6c60_Self* self = static_cast<Unk_6c6c60_Self*>(a0);
@@ -149,11 +147,12 @@ bool Unk_6c6c60(void* a0) {
         if (entry.field_0) {
             Unk_6c6c60_Attribute attribute = entry.field_4;
             Unk_16c4960(&create, i, attribute.field_0);
-            if (attribute.field_4.field_0)
+            if (!attribute.field_4.field_0) {
+                Unk_17145c0(&criteria, i, attribute.field_0);
+            } else {
                 Unk_1714680(&criteria, i, attribute.field_4.field_4.field_0,
                             attribute.field_4.field_4.field_4);
-            else
-                Unk_17145c0(&criteria, i, attribute.field_0);
+            }
         }
     }
     if (self->field_8->field_278.field_0) {

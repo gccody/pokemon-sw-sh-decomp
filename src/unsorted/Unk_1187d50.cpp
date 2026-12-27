@@ -159,23 +159,20 @@ void Unk_1189380(void* a0, void* a1) {
         Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
 }
 
-// NON_MATCHING: the store of the random rotation comes after its address is taken (the original
-// has it before; in the functions above, with the same code, it's after).
 // 0x7101189720
 void Unk_1189720(void* a0, void* a1) {
     Unk_1187d50_Item* item = static_cast<Unk_1187d50_Item*>(a1);
-    if (Unk_1187d50_HasOwner(item))
-        Unk_1187d50_PlaceTurned<Unk_11373f0>(item);
-    else
+    if (!Unk_1187d50_HasOwner(item))
         Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
+    else
+        Unk_1187d50_PlaceTurned<Unk_11373f0>(item);
 }
 
-// NON_MATCHING: as 0x7101189720.
 // 0x7101189b00
 void Unk_1189b00(void* a0, void* a1) {
     Unk_1187d50_Item* item = static_cast<Unk_1187d50_Item*>(a1);
-    if (Unk_1187d50_HasOwner(item))
-        Unk_1187d50_PlaceTurned<Unk_1137b30>(item);
-    else
+    if (!Unk_1187d50_HasOwner(item))
         Unk_1187d50_PlaceAtRandom(static_cast<Unk_1187d50_Self*>(a0), item);
+    else
+        Unk_1187d50_PlaceTurned<Unk_1137b30>(item);
 }

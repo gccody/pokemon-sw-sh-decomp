@@ -179,9 +179,6 @@ void Unk_152cec0(void* a0, u32 a1, u64 a2, u32 a3) {
 }
 
 // 0x710152d070
-// NON_MATCHING: the original stores the flag (strb [x19, #0x142]) before it
-// reloads the parts' pointer from the stack; here the reload comes first,
-// twice.
 void Unk_152d070(void* a0, u32 a1, u64 a2, u32 a3) {
     Unk_152d070_Self* self = static_cast<Unk_152d070_Self*>(a0);
     Unk_239a418_Ref<Unk_2447cf0_Parts> parts(self->field_2b0);
@@ -204,8 +201,12 @@ void Unk_152d070(void* a0, u32 a1, u64 a2, u32 a3) {
     u32 value = 0;
     Unk_1315b90(text, 0, Unk_12fa520(icon.field_0), 3, 2, 1);
     Unk_152c750(self, 0, 0xaaa8f913371af4ee, number);
-    if (Unk_13794f0(dex, icon.field_0, &icon.field_8, &icon.field_c, &icon.field_4, &value,
-                    &giant)) {
+    if (!Unk_13794f0(dex, icon.field_0, &icon.field_8, &icon.field_c, &icon.field_4, &value,
+                     &giant)) {
+        Unk_152c750(self, 0, 0xc8d4b9a17d2e4af6, name);
+        Unk_e83930(layout, kind, 0.0f);
+        Unk_Activate(layout, a2, false);
+    } else {
         icon.field_18 = value;
         if (giant)
             icon.field_14 = 2;
@@ -226,10 +227,6 @@ void Unk_152d070(void* a0, u32 a1, u64 a2, u32 a3) {
             Unk_e83930(layout, kind, 0.0f);
             Unk_Activate(layout, a2, false);
         }
-    } else {
-        Unk_152c750(self, 0, 0xc8d4b9a17d2e4af6, name);
-        Unk_e83930(layout, kind, 0.0f);
-        Unk_Activate(layout, a2, false);
     }
 }
 

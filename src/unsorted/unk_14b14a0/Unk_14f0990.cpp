@@ -32,8 +32,6 @@ inline s32 Unk_LineOf(const Unk_14f5fb0* lines, s32 index) {
 }  // namespace
 
 // 0x71014f0990
-// NON_MATCHING: the two calls of Unk_14f5630 share their load of field_730 here; the original
-// converts the line after that load, so that only the call is shared.
 bool Unk_14f0990(Unk_24454f0_List* self) {
     switch (self->field_83c) {
         case 0:
@@ -48,12 +46,12 @@ bool Unk_14f0990(Unk_24454f0_List* self) {
             if (self->field_848 == 2) {
                 u32 row = Unk_14f5f10(self->field_750, self->field_750->field_14,
                                       static_cast<s32>(self->field_698->field_1d4));
-                if (row < self->field_b0->vf10()) {
-                    Unk_SetLine(self->field_750, static_cast<s32>(self->field_698->field_1d4));
-                    Unk_14f5630(self->field_730, self->field_698->field_1d4);
-                } else {
+                if (row >= self->field_b0->vf10()) {
                     Unk_SetLine(self->field_750, self->field_750->field_c);
                     Unk_14f5630(self->field_730, self->field_750->field_c);
+                } else {
+                    Unk_SetLine(self->field_750, static_cast<s32>(self->field_698->field_1d4));
+                    Unk_14f5630(self->field_730, self->field_698->field_1d4);
                 }
                 self->field_848 = 0;
                 Unk_14f5fb0* lines = self->field_750;
