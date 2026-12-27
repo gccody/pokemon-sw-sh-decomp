@@ -78,7 +78,8 @@ u32 Unk_14f1f00(void*, u32);
 Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_1370850(u64, u32);
 void Unk_1257560(void*);
-void Unk_1256b60(void*);
+struct Unk_1256b60_Self;
+void Unk_1256b60(Unk_1256b60_Self*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern u8 Unk_2427220;
 
@@ -134,7 +135,7 @@ void Unk_1258bd0(void* a0, void* a1, u64 a2, void* a3) {
     }
     Unk_1370850(reinterpret_cast<u64>(p2), p1->field_5cc);
     Unk_1257560(p1);
-    Unk_1256b60(p1);
+    Unk_1256b60(reinterpret_cast<Unk_1256b60_Self*>(p1));
     p1->field_9d8 = 1;
     if (p2 == nullptr) {
         return;
