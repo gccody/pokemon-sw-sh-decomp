@@ -49,9 +49,9 @@ PKMN_OFFSET_ASSERT(Unk_117b050_Self, field_2a0, 0x2a0);
 
 // The rare grades of all berries, added up.
 // 0x710117b050
-u32 Unk_117b050(void* a0, void* a1) {
+s32 Unk_117b050(void* a0, Unk_239a418_Ref<Unk_239a418> object) {
     const Unk_117b050_Self* self = static_cast<const Unk_117b050_Self*>(a0);
-    void* const& table = *static_cast<void**>(a1);
+    void* const& table = reinterpret_cast<void* const&>(object.m_ptr);
     u32 total = 0;
     const Unk_117b050_Row* row = self->field_80;
     for (s32 i = 0; i < self->Rows(); ++i, ++row) {

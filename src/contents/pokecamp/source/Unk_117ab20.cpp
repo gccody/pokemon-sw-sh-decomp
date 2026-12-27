@@ -86,7 +86,7 @@ inline bool IsAlive(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
 
 // 0x710117ab20
 Unk_117ab20_Objects Unk_117ab20(const Unk_117ab20_Places& places,
-                                const Unk_239a418_Ref<Unk_1158640_Owner>& objects) {
+                                Unk_239a418_Ref<Unk_1158640_Owner> objects) {
     const Handles found = Collect(objects, places);
     const Unk_239a418_Ref<Unk_239a418_Handle>* it = found.handles;
     const Unk_239a418_Ref<Unk_239a418_Handle>* end = it + 9;

@@ -4,6 +4,7 @@
 #include <types.h>
 
 struct Unk_117b380;
+class Unk_239a418;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -45,10 +46,6 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <typename T>
-inline void* Unk_ByValue(T value) {
-    return &value;
-}
 inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     for (; type != nullptr; type = type->field_0) {
         if (type == kind)
@@ -103,8 +100,8 @@ PKMN_OFFSET_ASSERT(Unk_11c65c0_S0, field_90, 0x90);
 struct Unk_241cb78 {
     static Unk_239a418_Type* Unk_GetType();
 };
-u32 Unk_117b390(void*, void*);
-u32 Unk_117b050(void*, void*);
+s32 Unk_117b390(void*, Unk_239a418_Ref<Unk_239a418>);
+s32 Unk_117b050(void*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_117b380_setField154(Unk_117b380*, u32);
 
 // 0x71011c65c0
@@ -152,10 +149,10 @@ u32 Unk_11c65c0(void* a0) {
                 reinterpret_cast<const Unk_239a418_Ref<Unk_11c65c0_Self_68_60_370>&>(p7->field_370))
                 .m_ptr->field_4e0));
     u32 r4 =
-        Unk_117b390(p11, Unk_ByValue(Unk_239a418_Ref<Unk_11c65c0_Self_68_60_370_4e0>(p12.m_ptr)));
+        Unk_117b390(p11, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p12.m_ptr)));
     u32 v0 = r4 + (r4 << 1) << 1;
     u32 r5 =
-        Unk_117b050(p11, Unk_ByValue(Unk_239a418_Ref<Unk_11c65c0_Self_68_60_370_4d8>(p6.m_ptr)));
+        Unk_117b050(p11, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p6.m_ptr)));
     Unk_117b380_setField154(static_cast<Unk_117b380*>(p11), r5);
     u32 v1 = r5 + v0;
     u32 v2 = static_cast<s32>(v1) < 0x32 ? v1 : 0x32;
