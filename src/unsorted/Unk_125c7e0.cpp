@@ -6,7 +6,6 @@
 
 #include "contents/common/app_start.h"
 #include "contents/common/framework.h"
-#include "contents/common/views.h"
 #include "gflib3/Unk_239a418.h"
 
 class Unk_e7eb10_Object : public Unk_239a418 {
