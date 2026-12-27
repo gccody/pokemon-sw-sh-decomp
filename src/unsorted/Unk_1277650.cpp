@@ -153,7 +153,8 @@ void Unk_126cb20_update();
 void Unk_126cb30_set(const Unk_126cb30*, Unk_126cb30_arg1*);
 void Unk_126cb40_set(const Unk_126cb40*, Unk_126cb40_arg1*);
 void Unk_5cf8e0(nn::os::LightEventType*);
-void Unk_125b350(void*, u32);
+struct Unk_125a100_Self;
+void Unk_125b350(Unk_125a100_Self*, u32);
 bool Unk_1128340(u64);
 bool Unk_e807d0(Unk_23f4660*);
 void Unk_e80580(u64, bool, bool);
@@ -233,7 +234,7 @@ bool Unk_1277650(void* a0) {
                 } else {
                     p9 = nullptr;
                 }
-                Unk_125b350(p9, 2);
+                Unk_125b350(reinterpret_cast<Unk_125a100_Self*>(p9), 2);
             }
         } else {
             if (v0 == 1 && Unk_1128340(2) &&

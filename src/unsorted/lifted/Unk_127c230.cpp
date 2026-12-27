@@ -45,7 +45,8 @@ PKMN_OFFSET_ASSERT(Unk_127c230_Self_68, field_60, 0x60);
 struct Unk_2427960 {
     static void* Unk_GetType();
 };
-void Unk_125b350(void*, u32);
+struct Unk_125a100_Self;
+void Unk_125b350(Unk_125a100_Self*, u32);
 bool Unk_127d050(void*, u64, u64);
 namespace nn {
 namespace diag {
@@ -77,7 +78,7 @@ void Unk_127c230(void* a0) {
     } else {
         p2 = nullptr;
     }
-    Unk_125b350(p2, 3);
+    Unk_125b350(reinterpret_cast<Unk_125a100_Self*>(p2), 3);
     if (!Unk_127d050(p2->field_60, 0xf9d2bfb873495f3b, reinterpret_cast<u64>(self->field_78))) {
         nn::diag::detail::AbortImpl("", "", "", 0);
     }

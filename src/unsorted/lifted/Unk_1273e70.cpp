@@ -141,7 +141,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_125b350(void*, u32);
+struct Unk_125a100_Self;
+void Unk_125b350(Unk_125a100_Self*, u32);
 void Unk_1274190(void*);
 void Unk_1275dc0_call(Unk_1275dc0_Bound*);
 void Unk_1275de0_update();
@@ -238,7 +239,7 @@ void Unk_1273e70(void* a0) {
     } else {
         p19 = nullptr;
     }
-    Unk_125b350(p19, 3);
+    Unk_125b350(reinterpret_cast<Unk_125a100_Self*>(p19), 3);
     u64 v0 = self->field_88;
     self->field_100 = false;
     Unk_1273e70_Self** p20;
