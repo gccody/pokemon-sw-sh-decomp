@@ -119,7 +119,7 @@ PKMN_OFFSET_ASSERT(Unk_14e4920_Self, field_260, 0x260);
 PKMN_OFFSET_ASSERT(Unk_14e4920_Self, field_510, 0x510);
 
 struct Unk_14ee1c0_Desc {
-    Unk_239a418_Ref<Unk_239a418> field_0;
+    Unk_239a418_Ref2<Unk_239a418> field_0;
     u64 field_8 = 0;
     u64 field_10 = 0;
     u64 field_18 = 0;
@@ -231,11 +231,9 @@ void Unk_14e4920(Unk_14e4920_Self* self, u32 row) {
 }
 
 // 0x71014ee1c0
-// NON_MATCHING: the original stores the layout through the address of the
-// description, made in both branches; ours stores to the stack directly.
 void Unk_14ee1c0(Unk_14ee1c0_Self* self) {
     Unk_14ee1c0_Desc desc;
-    Unk_239a418_Ref<Unk_239a418> layout(self->field_98.m_ptr);
+    Unk_239a418_Ref2<Unk_239a418> layout(self->field_98.m_ptr);
     desc.field_0 = layout;
     desc.field_8 = self->field_670;
     desc.field_10 = self->field_688;

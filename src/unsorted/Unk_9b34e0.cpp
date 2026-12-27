@@ -403,7 +403,7 @@ public:
     Unk_239a418_Ref<Unk_23c4ef0_Poke> GetPoke(u32 pos) const {
         if (pos == 0xff)
             return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
-        return field_548[pos];
+        return Unk_239a418_Ref<Unk_23c4ef0_Poke>(field_548[pos].m_ptr);
     }
 
     u8 _8[0x548 - 0x8];
@@ -475,10 +475,6 @@ void Unk_9b3600(Unk_9b34e0_Self* self) {
 }
 
 // A step of the view system's state machine (+0x16f4).
-// NON_MATCHING: one instruction. After case 1's success path the original
-// knows the object is non-null and branches past the release's null check
-// (jump threading); this one keeps the check (cbz x20) on that path too.
-// Reference parameters for the success path's callees don't change it.
 // 0x71009b36c0
 u32 Unk_9b36c0(Unk_9b34e0_Self* self) {
     if (Unk_27d6bc0 != 0x3e4) {

@@ -401,6 +401,12 @@ public:
             return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
         return field_548[pos];
     }
+    // The same, with the reference made from the pointer.
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> GetPokeAt(u32 pos) const {
+        if (pos == 0xff)
+            return Unk_239a418_Ref<Unk_23c4ef0_Poke>();
+        return Unk_239a418_Ref<Unk_23c4ef0_Poke>(field_548[pos].m_ptr);
+    }
 
     // The second object at a position.
     Unk_239a418_Ref<Unk_23c4ef0_Poke> GetSecond(u32 pos) const {
@@ -722,8 +728,6 @@ void Unk_9b4380(Unk_9b4c70_Self* self, u32 count, u32 arg2, const u8* ids) {
 }
 
 // 0x71009b5810
-// NON_MATCHING: the original knows that the second reference isn't null when it lets go of it, and
-// that the third is null on its own path.
 void Unk_9b5810(Unk_9b4c70_Self* self, u32 pos, u32 arg2, u16 effect) {
     if (Unk_27d6bc0 != 0x7f3) {
         Unk_27d6bc0 = 0x7f3;
@@ -737,11 +741,11 @@ void Unk_9b5810(Unk_9b4c70_Self* self, u32 pos, u32 arg2, u16 effect) {
     self->field_1700 = arg2;
     self->field_1704[0] = arg2;
     self->field_16f4 = 0;
-    if (self->GetPoke(pos).m_ptr != nullptr && self->GetPoke(pos).m_ptr->vf50() &&
-        Unk_97ef10(self->GetPoke(pos).m_ptr)) {
+    if (self->GetPokeAt(pos).m_ptr != nullptr && self->GetPokeAt(pos).m_ptr->vf50() &&
+        Unk_97ef10(self->GetPokeAt(pos).m_ptr)) {
         if (effect == 0xe5 || effect == 0xe6) {
             self->field_1730 =
-                reinterpret_cast<Unk_9b4c70_Poke*>(self->GetPoke(self->field_16fc).m_ptr)
+                reinterpret_cast<Unk_9b4c70_Poke*>(self->GetPokeAt(self->field_16fc).m_ptr)
                     ->field_4a9;
             self->field_16f4 = 0x32;
             self->field_1728 = effect;

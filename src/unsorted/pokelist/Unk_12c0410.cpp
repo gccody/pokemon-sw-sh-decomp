@@ -260,7 +260,7 @@ struct Unk_14d74f0_Panes {
 };
 PKMN_SIZE_ASSERT(Unk_14d74f0_Panes, 0x78);
 struct Unk_12b7e10_Mark {
-    Unk_239a418_Ref<Unk_14abe00_Parts> field_0;
+    Unk_239a418_Ref2<Unk_14abe00_Parts> field_0;
     u64 field_8;
     u64 field_10;
 };
@@ -381,8 +381,6 @@ void Unk_12bf910(void* a0, u64 text, u64 pane, void* a3) {
                 reinterpret_cast<u64>(&pane), 0xa);
 }
 
-// NON_MATCHING: the original tests the parts twice at the end, once for each of their two
-// references (the held one's and the copied one's); here the second test is folded into the first.
 // 0x71012b7e10
 void Unk_12b7e10(void* a0, void* a1, void* a2) {
     Unk_12b7e10_Entry* entry = static_cast<Unk_12b7e10_Entry*>(a0);

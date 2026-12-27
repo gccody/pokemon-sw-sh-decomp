@@ -44,7 +44,6 @@ PKMN_OFFSET_ASSERT(Unk_fe5610_Self, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_fe5610_Self, field_a0, 0xa0);
 
 // 0x7100fe5610
-// NON_MATCHING: the last round's answer is tested (`tbz; mov w0, #1`), not returned (`and w0, #1`).
 bool Unk_fe5610(void* a0) {
     const Unk_fe5610_Self* self = static_cast<const Unk_fe5610_Self*>(a0);
     if (!self->field_90)
@@ -57,7 +56,7 @@ bool Unk_fe5610(void* a0) {
         const Unk_fe5610_Ref* found = static_cast<const Unk_fe5610_Ref*>(entry.field_0);
         if (found == nullptr || found->Get() == nullptr)
             return false;
-        Unk_fe5610_Ref file(*found);
+        Unk_fe5610_Ref file(found->m_ptr);
         Unk_8ddec0_Out out;
         Unk_23bc530 checker(self->field_80);
         Unk_8dde50(&checker, self->field_a0);
