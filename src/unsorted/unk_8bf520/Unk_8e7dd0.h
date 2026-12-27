@@ -5,61 +5,19 @@
 // callable it calls with the selection. Its type getter and vf_type are in
 // src/unsorted/types/Unk_8e8230.cpp. Placeholder names: rename once the class
 // is known.
-#include <new>
-
 #include <types.h>
 
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_c6e010_Callable.h"
 
-// A callable, 0x80 bytes, as Unk_23d4470_Callable (src/unsorted/Unk_23d4470.h):
-// an invoker (+0x0) that takes the storage (+0x20) and the arguments, what
-// disposes of it (+0x8), what copies it (+0x10) and what moves it (+0x18).
-class Unk_23bcc08_Callable {
+// A callable (src/unsorted/Unk_c6e010_Callable.h) that takes a number.
+class Unk_23bcc08_Callable : public Unk_c6e010_Callable {
 public:
-    using Invoke = void (*)(void* storage, void* args);
-    using Dispose = void (*)(void* storage);
-    using Copy = void (*)(const void* from, void* to);
-
-    ~Unk_23bcc08_Callable() { Reset(); }
-
-    void Reset() {
-        if (Dispose dispose = field_8) {
-            field_18 = nullptr;
-            field_10 = nullptr;
-            field_8 = nullptr;
-            field_0 = nullptr;
-            dispose(field_20);
-        }
+    void operator()(u32 value) {
+        reinterpret_cast<void (*)(void* storage, u32* value)>(field_0.field_0)(field_20, &value);
     }
-
-    // Calls it with `value`.
-    void operator()(u32 value) { field_0(field_20, &value); }
-
-    // Holds `closure` (copied into the storage) and its functions.
-    template <class F, class A, class B, class C, class D>
-    void Set(const F& closure, A invoke, B dispose, C copy, D move) {
-        void* storage = field_20;
-        if (Dispose dispose = field_8) {
-            field_18 = nullptr;
-            field_10 = nullptr;
-            field_8 = nullptr;
-            field_0 = nullptr;
-            dispose(storage);
-        }
-        new (storage) F(closure);
-        field_0 = reinterpret_cast<Invoke>(invoke);
-        field_8 = reinterpret_cast<Dispose>(dispose);
-        field_10 = reinterpret_cast<Copy>(copy);
-        field_18 = reinterpret_cast<Copy>(move);
-    }
-
-    Invoke field_0;
-    Dispose field_8;
-    Copy field_10;
-    Copy field_18;
-    alignas(16) u8 field_20[0x60];
 };
-static_assert(sizeof(Unk_23bcc08_Callable) == 0x80, "Unk_23bcc08_Callable");
+PKMN_SIZE_ASSERT(Unk_23bcc08_Callable, 0x80);
 
 // One of the four modes (the selected one goes to Unk_23bcb40's field_60), or
 // none.
@@ -130,11 +88,15 @@ struct Unk_23bcc08_Counts {
     Unk_23bcc08_Count field_10;
 };
 
+class Unk_8e7620_Table;
+
 class Unk_23bcc08 : public Unk_23f4660 {
 public:
     ~Unk_23bcc08() override;
     const Unk_239a418_Type* vf_type() override;
 
+    // Finds its panes and sets what they call.
+    void Unk_8e7620();
     // 0x71008e7c70, not decompiled.
     void Unk_8e7c70();
     void Unk_8e7dd0(u32 value);
@@ -150,9 +112,9 @@ public:
     u64 field_690;
     Unk_23bcc08_Counts* field_698;
     Unk_239a418_Ref<Unk_239a418> field_6a0;
-    u32 field_6a8;
+    s32 field_6a8;
     u8 _6ac[0x6b8 - 0x6ac];
-    Unk_239a418_Ref<Unk_239a418> field_6b8;
+    Unk_239a418_Ref<Unk_8e7620_Table> field_6b8;
     Unk_239a418_Ref<Unk_239a418> field_6c0;
     Unk_239a418_Ref<Unk_239a418> field_6c8;
     Unk_239a418_Ref<Unk_239a418> field_6d0;
@@ -178,6 +140,6 @@ struct Unk_23bcc08_Closure {
 
 // The callables' invokers (their other functions are in
 // src/unsorted/leaf/Unk_8e6770.cpp).
-void Unk_8e84d0(Unk_23bcc08_Closure* closure);
-void Unk_8e8560(Unk_23bcc08_Closure* closure);
-void Unk_8e85e0(Unk_23bcc08_Closure* closure);
+void Unk_8e84d0(Unk_23bcc08_Closure* closure) __attribute__((visibility("hidden")));
+void Unk_8e8560(Unk_23bcc08_Closure* closure) __attribute__((visibility("hidden")));
+void Unk_8e85e0(Unk_23bcc08_Closure* closure) __attribute__((visibility("hidden")));

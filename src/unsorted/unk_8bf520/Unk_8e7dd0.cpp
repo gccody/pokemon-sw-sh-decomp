@@ -42,9 +42,9 @@ void Unk_67d450(Unk_239a418* object, u64* arg1, Unk_239a418* arg2);
 
 // What Unk_e83e60 finds in a view's layout member by hash: its +0xf8, a name
 // and a callable.
-class Unk_8e7f30_Entry {
+class Unk_8e7f30_Entry : public Unk_239a418 {
 public:
-    u8 _0[0xf8];
+    u8 _60[0xf8 - 0x60];
     u64 field_f8;
     u8 _100[0x20];
     u64 field_120;
@@ -67,11 +67,34 @@ extern const Unk_5cfad0_Literal Unk_23bcd08 __attribute__((visibility("hidden"))
 // The callable's other functions (src/unsorted/leaf/Unk_8e6770.cpp).
 struct Unk_8e85c0;
 struct Unk_8e85d0;
-void Unk_8e8560(Unk_23bcc08_Closure* closure) __attribute__((visibility("hidden")));
 void Unk_8e85b0_update() __attribute__((visibility("hidden")));
 void Unk_8e85c0_set(const Unk_8e85c0* self, Unk_8e85c0* value)
     __attribute__((visibility("hidden")));
 void Unk_8e85d0_set(const Unk_8e85d0* self, Unk_8e85d0* value)
+    __attribute__((visibility("hidden")));
+
+void Unk_8e84a0_update() __attribute__((visibility("hidden")));
+struct Unk_8e84b0;
+struct Unk_8e84b0_arg1;
+void Unk_8e84b0_set(const Unk_8e84b0* self, Unk_8e84b0_arg1* value)
+    __attribute__((visibility("hidden")));
+struct Unk_8e84c0;
+struct Unk_8e84c0_arg1;
+void Unk_8e84c0_set(const Unk_8e84c0* self, Unk_8e84c0_arg1* value)
+    __attribute__((visibility("hidden")));
+void Unk_8e8530_update() __attribute__((visibility("hidden")));
+struct Unk_8e8540;
+void Unk_8e8540_set(const Unk_8e8540* self, Unk_8e8540* value)
+    __attribute__((visibility("hidden")));
+struct Unk_8e8550;
+void Unk_8e8550_set(const Unk_8e8550* self, Unk_8e8550* value)
+    __attribute__((visibility("hidden")));
+void Unk_8e8630_update() __attribute__((visibility("hidden")));
+struct Unk_8e8640;
+void Unk_8e8640_set(const Unk_8e8640* self, Unk_8e8640* value)
+    __attribute__((visibility("hidden")));
+struct Unk_8e8650;
+void Unk_8e8650_set(const Unk_8e8650* self, Unk_8e8650* value)
     __attribute__((visibility("hidden")));
 
 // 0x71008e7dd0
@@ -95,17 +118,93 @@ void Unk_23bcc08::Unk_8e7dd0(u32 value) {
                 10);
 }
 
+// The table of the two choices, as far as this uses it: what a choice calls.
+class Unk_8e7620_Table : public Unk_239a418 {
+public:
+    u8 _60[0x50];
+    Unk_23bcc08_Callable field_b0;
+};
+PKMN_OFFSET_ASSERT(Unk_8e7620_Table, field_b0, 0xb0);
+
+// One of its cells.
+struct Unk_8e7620_Cell {
+    u32 field_0;
+    u32 field_4;
+};
+PKMN_SIZE_ASSERT(Unk_8e7620_Cell, 0x8);
+
+Unk_8e7620_Table* Unk_e84190(Unk_23f4760* self, const u64& key);
+Unk_239a418* Unk_e84310(Unk_23f4760* self, const u64& key);
+u64 Unk_14e6510(void* table, void* cell);
+void Unk_14e6550(u64 table, void* cell, bool arg2, bool arg3);
+void Unk_8e83d0(Unk_23bcc08** closure, const struct Unk_8e83d0_Args* args)
+    __attribute__((visibility("hidden")));
+extern Unk_8e7620_Cell Unk_1f19dc8[2] __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19dd8 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19de0;
+extern const u64 Unk_1f19e20 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19e28 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19e30 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19e38 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19e40 __attribute__((visibility("hidden")));
+extern const u64 Unk_1f19e48 __attribute__((visibility("hidden")));
+
+// Sets what the table's choice `index` calls.
+static inline void Unk_8e7620_SetChoice(Unk_23bcc08* self, u32 index) {
+    u64 key = Unk_14e6510(self->field_6b8.m_ptr, &Unk_1f19dc8[index]);
+    Unk_8e7f30_Entry* entry = Unk_e83e60(&self->field_100, key);
+    Unk_c6e010_Callable callable;
+    ::new (static_cast<void*>(callable.field_20)) Unk_23bcc08_Closure{self, index};
+    callable.field_0 =
+        Unk_c6e010_Words(&Unk_8e84d0, &Unk_8e8530_update, &Unk_8e8540_set, &Unk_8e8550_set);
+    static_cast<Unk_c6e010_Callable&>(entry->field_150) = callable;
+}
+
+// The button of that name's hash, if there's one, which calls 0x71008e85e0.
+static inline Unk_239a418_Ref<Unk_239a418> Unk_8e7620_Button(Unk_23bcc08* self,
+                                                             const u64& key,
+                                                             u32 index,
+                                                             u64 value) {
+    Unk_8e7f30_Entry* entry = Unk_e83e60(&self->field_100, key);
+    if (entry == nullptr)
+        return Unk_239a418_Ref<Unk_239a418>();
+    entry->field_150.Unk_HoldNew<Unk_23bcc08_Closure>(
+        Unk_c6e010_Words(&Unk_8e85e0, &Unk_8e8630_update, &Unk_8e8640_set, &Unk_8e8650_set), self,
+        index);
+    entry->field_f8 = value;
+    return Unk_239a418_Ref<Unk_239a418>(entry);
+}
+
+// 0x71008e7620
+void Unk_23bcc08::Unk_8e7620() {
+    {
+        Unk_239a418_Ref<Unk_8e7620_Table> table(Unk_e84190(&field_100, Unk_1f19e20));
+        std::swap(field_6b8.m_ptr, table.m_ptr);
+    }
+    if (field_6b8.m_ptr) {
+        Unk_14e6550(reinterpret_cast<u64>(field_6b8.m_ptr), &Unk_1f19dc8[field_6a8], true, false);
+        field_6b8.m_ptr->field_b0.Unk_HoldNew<Unk_23bcc08*>(
+            Unk_c6e010_Words(&Unk_8e83d0, &Unk_8e84a0_update, &Unk_8e84b0_set, &Unk_8e84c0_set),
+            this);
+        for (u32 i = 0; i < 2; ++i)
+            Unk_8e7620_SetChoice(this, i);
+    }
+    Unk_8e7f30(Unk_1f19e28, 2, Unk_1f19dd8);
+    Unk_8e7f30(Unk_1f19e30, 3, Unk_1f19de0);
+    field_6c8 = Unk_8e7620_Button(this, Unk_1f19e38, 0, 0x20000000);
+    field_6c0 = Unk_8e7620_Button(this, Unk_1f19e40, 1, 0x80000000);
+    Unk_239a418_Ref<Unk_239a418> pane(Unk_e84310(&field_100, Unk_1f19e48));
+    std::swap(field_6d0.m_ptr, pane.m_ptr);
+}
+
 // 0x71008e7f30
-// NON_MATCHING: the original keeps the callable's and its storage's addresses
-// in registers (x24, x23) across the dispose call and stores the closure
-// before the four functions; this folds them into the entry's offsets and
-// pairs the stores in another order.
 void Unk_23bcc08::Unk_8e7f30(const u64& key, u32 value, const u64& arg) {
     Unk_8e7f30_Entry* entry = Unk_e83e60(&field_100, key);
     if (entry == nullptr)
         return;
-    entry->field_150.Set(Unk_23bcc08_Closure{this, value}, &Unk_8e8560, &Unk_8e85b0_update,
-                         &Unk_8e85c0_set, &Unk_8e85d0_set);
+    entry->field_150.Unk_HoldNew<Unk_23bcc08_Closure>(
+        Unk_c6e010_Words(&Unk_8e8560, &Unk_8e85b0_update, &Unk_8e85c0_set, &Unk_8e85d0_set), this,
+        value);
     entry->field_f8 = arg;
     if (arg == 0x2000000000000) {
         Unk_5cfaf0_Name name = Unk_23bcd08.Unk_5cfad0();
@@ -168,7 +267,7 @@ void Unk_14d9790(u64 self, u32 arg1, u32 arg2, u32 arg3, bool arg4);
 // 0x71008e83d0
 void Unk_8e83d0(Unk_23bcc08** closure, const Unk_8e83d0_Args* args) {
     Unk_23bcc08* self = *closure;
-    if (self->field_6e0.field_0 == nullptr)
+    if (!self->field_6e0.field_0)
         return;
     const u32 field_4 = args->field_4;
     const u32 field_0 = args->field_0;
