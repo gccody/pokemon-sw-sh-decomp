@@ -17,7 +17,13 @@ PKMN_OFFSET_ASSERT(Unk_e7eb10_Object, field_60, 0x60);
 Unk_239a418_Ref<Unk_e7eb10_Object> Unk_e7eb10(u64 owner, u32 id);
 void Unk_eb6230(Unk_e807f0*, u32);
 
-class Unk_23c6030 : public Unk_23f4660 {};
+class Unk_23c6030 : public Unk_23f4660 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f4660::Unk_GetType());
+        return &type;
+    }
+};
 class Unk_23c5d68 : public Unk_23f4318 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
