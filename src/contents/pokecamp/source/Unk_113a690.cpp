@@ -5,9 +5,12 @@
 // rename once the classes are known.
 #include <types.h>
 
+#include "contents/pokecamp/source/Unk_11364d0.h"
+#include "contents/pokecamp/source/Unk_1139900.h"
 #include "contents/pokecamp/source/Unk_1139f10.h"
 #include "contents/pokecamp/source/Unk_1172690.h"
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23d4470.h"
 
 // A xoroshiro128+ generator (as in src/unsorted/Unk_136bd20.cpp).
 class Unk_113a9a0_Random {
@@ -62,28 +65,119 @@ bool Unk_113a690(Unk_239a418* object) {
     return Unk_1139f10_IsId(object, 0x3e836ebcc16920e2);
 }
 
-// NON_MATCHING: Unk_1138c70 (0x7101138c70) is defined in this TU in the
-// original, so LLVM infers its by-value argument read-only and doesn't reload
-// the copy's pointer for its destructor after the call; declared only here,
-// the destructor reloads and tests it. With a visible callee that only reads
-// its argument this matches.
+// What the object is asked and told before it goes to its target.
+struct Unk_765ab0;
+struct Unk_1108730;
+class Unk_27e9f48;
+const Unk_765ab0* Unk_1108730_getField58(const Unk_1108730* self);
+u32 Unk_765ab0_call(const Unk_765ab0* self);
+bool Unk_1109190(f32 chance);
+void Unk_1139190(Unk_1139f10_Self* self);
+bool Unk_1144140(Unk_239a418_Ref<Unk_239a418> object);
+bool Unk_1144240(Unk_239a418_Ref<Unk_239a418> object);
+bool Unk_115ade0(Unk_27e9f48* camp, Unk_239a418_Ref<Unk_27771c8> owner);
+Unk_239a418_Ref<Unk_27771c8> Unk_115b4a0(Unk_27e9f48* camp, Unk_23d4470_Callable callable);
+void Unk_116c4d0(void* self, bool arg);
+bool Unk_116deb0(void* self);
+void Unk_116df70(void* self, bool arg);
+
+// The functions of a callable that finds another object that's coming: called, destroyed, copied,
+// moved.
+struct Unk_113e3f0;
+struct Unk_113e3f0_arg1;
+struct Unk_113e400;
+struct Unk_113e400_arg1;
+bool Unk_113e2e0(void*, void*) __attribute__((visibility("hidden")));
+void Unk_113e3e0_update() __attribute__((visibility("hidden")));
+void Unk_113e3f0_set(const Unk_113e3f0*, Unk_113e3f0_arg1*) __attribute__((visibility("hidden")));
+void Unk_113e400_set(const Unk_113e400*, Unk_113e400_arg1*) __attribute__((visibility("hidden")));
+inline Unk_23d4470_Callable Unk_113e2e0_Callable(Unk_1139f10_Self** found) {
+    Unk_23d4470_Callable callable;
+    *reinterpret_cast<Unk_1139f10_Self***>(callable.field_20) = found;
+    callable.field_0 = reinterpret_cast<u64>(&Unk_113e2e0);
+    callable.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_113e3e0_update);
+    callable.field_10 = reinterpret_cast<u64>(&Unk_113e3f0_set);
+    callable.field_18 = reinterpret_cast<u64>(&Unk_113e400_set);
+    return callable;
+}
+
+inline Unk_11364d0_Vector Unk_1138c70_Zero() {
+    Unk_11364d0_Vector zero;
+    zero.v = vdupq_n_f32(0.0f);
+    return zero;
+}
+
+// Whether `owner` is what it's going to already.
+inline bool Unk_1138c70_IsTarget(const Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> owner) {
+    if (self->field_4f8.m_ptr == nullptr || !Unk_115f6b0(self->field_4f8.m_ptr) ||
+        !(self->field_500 == 1 || self->field_500 == 3 || self->field_500 == 4))
+        return false;
+    return owner.Get() == Unk_1139900_TargetOwner(self).Get();
+}
+
+// How likely it is that one with a condition doesn't recover.
+inline f32 Unk_1138c70_Chance(u32 condition) {
+    f32 chances[6] = {};
+    chances[2] = 0.33f;
+    chances[3] = 0.25f;
+    return chances[static_cast<s32>(condition)];
+}
+
+// 0x7101138c70
+void Unk_1138c70(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> target) {
+    if (Unk_1138c70_IsTarget(self, Unk_239a418_Ref<Unk_27771c8>(target.m_ptr)))
+        return;
+    if (self->field_500 == 5) {
+        Unk_239a418_Ref<Unk_239a418> pokemon(reinterpret_cast<Unk_239a418*>(self->field_710));
+        u32 condition = Unk_765ab0_call(
+            Unk_1108730_getField58(reinterpret_cast<const Unk_1108730*>(pokemon.m_ptr)));
+        if (Unk_1109190(1.0f - Unk_1138c70_Chance(condition))) {
+            Unk_1161430(self, 0x46177123c0441b18);
+            return;
+        }
+        if (Unk_1144240(Unk_239a418_Ref<Unk_239a418>(self)))
+            return;
+        Unk_1139190(self);
+    } else if (Unk_1144140(Unk_239a418_Ref<Unk_239a418>(self))) {
+        return;
+    }
+    Unk_27e9f48* camp =
+        reinterpret_cast<Unk_27e9f48*>(Unk_59bee0(target.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>()));
+    Unk_1139f10_Self* found = nullptr;
+    Unk_115b4a0(camp, Unk_113e2e0_Callable(&found));
+    if (!Unk_115ade0(camp, Unk_1139f10_Lock<Unk_27771c8>(self->field_68)))
+        return;
+    Unk_241c218_Pair id;
+    id.field_0 = 0x15b6bfb6d5d5b688;
+    id.field_8 = 0;
+    if (Unk_1160e20(reinterpret_cast<Unk_1161280_Self*>(self), id, 0)) {
+        Unk_11364d0_Self* turning = reinterpret_cast<Unk_11364d0_Self*>(self);
+        turning->field_760 = Unk_1138c70_Zero();
+        turning->field_30c = false;
+        turning->field_30d = false;
+        Unk_116c4d0(turning->field_370, false);
+        if ((turning->field_308 == 4 || turning->field_308 == 1) &&
+            !Unk_116deb0(turning->field_370))
+            Unk_116df70(turning->field_370, true);
+    } else {
+        self->field_4f8.Reset();
+    }
+}
+
 // 0x710113a6e0
-void Unk_113a6e0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_239a418> target, u32 value) {
+void Unk_113a6e0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> target, u32 value) {
     if (Unk_1144340(Unk_239a418_Ref<Unk_239a418>(self))) {
         self->field_84c = value;
     } else {
         self->field_848 = value;
-        Unk_1138c70(self, reinterpret_cast<const Unk_239a418_Ref<Unk_27771c8>&>(target));
+        Unk_1138c70(self, Unk_239a418_Ref<Unk_27771c8>(target.m_ptr));
     }
 }
 
-// NON_MATCHING: Unk_113a6e0 inlined, with the reload of its copy after
-// Unk_1138c70 (above); the blocks that drop the copies are also laid out
-// differently (with a visible Unk_1138c70 only the latter remains).
 // 0x710113a7b0
-void Unk_113a7b0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_239a418>& target) {
+void Unk_113a7b0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& target) {
     if (self->field_84c != 0) {
-        Unk_113a6e0(self, target, self->field_84c);
+        Unk_113a6e0(self, Unk_239a418_Ref<Unk_27771c8>(target.m_ptr), self->field_84c);
         self->field_84c = 0;
     }
 }

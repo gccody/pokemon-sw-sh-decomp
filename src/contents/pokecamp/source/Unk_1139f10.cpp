@@ -58,7 +58,7 @@ template <class T>
 T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
 
 void Unk_116c060(void* self, u32 arg);
-void Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner);
+bool Unk_115ade0(Unk_27e9f48* self, Unk_239a418_Ref<Unk_27771c8> owner);
 // An object's weak reference at +0x60, locked as an Unk_27771c8.
 Unk_239a418_Ref<Unk_27771c8> Unk_115f700(Unk_239a418* object);
 bool Unk_1144730(Unk_239a418_Ref<Unk_239a418> object);

@@ -131,7 +131,8 @@ bool Unk_10617a0(u64);
 void Unk_113f1c0_set(Unk_113f1c0*, bool);
 void Unk_1165170_call(Unk_1165170*);
 bool Unk_11802e0_check(const Unk_11802e0*);
-void Unk_11ba660(void*);
+struct Unk_11ba660_Self;
+void Unk_11ba660(Unk_11ba660_Self* self);
 void Unk_122e240(void*, void*) __attribute__((visibility("hidden")));
 void Unk_122e320_update() __attribute__((visibility("hidden")));
 void Unk_122e330_update() __attribute__((visibility("hidden")));
@@ -192,7 +193,7 @@ void Unk_122de10(void* a0) {
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_122de10_S6*>(&p4->field_48)->vf2();
             }
-            Unk_11ba660(p4);
+            Unk_11ba660(reinterpret_cast<Unk_11ba660_Self*>(p4));
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_122de10_S6*>(&p4->field_48)->vf3();
             }
