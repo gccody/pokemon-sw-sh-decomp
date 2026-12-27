@@ -313,11 +313,12 @@ struct Unk_767080 {
 };
 PKMN_OFFSET_ASSERT(Unk_767080, field_98, 0x98);
 
-void Unk_777840(void*, u32);
+struct Unk_77f5f0_Self;
+bool Unk_777840(Unk_77f5f0_Self*, u8);
 
 // 0x7100767080
 void Unk_767080_call(const Unk_767080* self, u64 value) {
-    Unk_777840(self->field_98, value);
+    Unk_777840(static_cast<Unk_77f5f0_Self*>(self->field_98), value);
 }
 
 struct Unk_767090 {
@@ -326,11 +327,11 @@ struct Unk_767090 {
 };
 PKMN_OFFSET_ASSERT(Unk_767090, field_98, 0x98);
 
-void Unk_77e490(void*, u32, bool);
+void Unk_77e490(Unk_77f5f0_Self*, u8, bool);
 
 // 0x7100767090
 void Unk_767090_call(const Unk_767090* self, u64 value) {
-    Unk_77e490(self->field_98, value, 1);
+    Unk_77e490(static_cast<Unk_77f5f0_Self*>(self->field_98), value, 1);
 }
 
 struct Unk_7670a0 {

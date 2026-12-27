@@ -27,7 +27,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_1465000(void* app, void* state);
 Unk_239a418_Ref<Unk_239a418> Unk_14651c0(void* app, void* state);
 Unk_239a418_Ref<Unk_239a418> Unk_1465380(void* app, void* state);
 Unk_239a418_Ref<Unk_239a418> Unk_1465540(Unk_1466490_App* app, Unk_23f43c8* state);
-Unk_239a418_Ref<Unk_239a418> Unk_1465750(void* app, void* state);
+Unk_239a418_Ref<Unk_239a418> Unk_1465750(Unk_1466490_App* app, Unk_23f43c8* state);
 Unk_239a418_Ref<Unk_239a418> Unk_14658c0(Unk_1466490_App* app, Unk_23f43c8* state);
 Unk_239a418_Ref<Unk_239a418> Unk_1465c50(void* app);
 Unk_239a418_Ref<Unk_239a418> Unk_1465d40(void* app);
@@ -81,7 +81,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_1463b30(Unk_NextState_App* app, Unk_23f43c8* st
         case 0x3ea73ee3e3b4d029:
             return Unk_1465d40(app);
         case 0x3facd99960a2a8ab:
-            return Unk_1465750(app, state);
+            return Unk_1465750(reinterpret_cast<Unk_1466490_App*>(app), state);
         case 0x447fe9e443b4bb2b:
             return Unk_1466040(reinterpret_cast<Unk_1466490_App*>(app), state);
         case 0x4c45f596c9e4e515:
