@@ -54,25 +54,3 @@ public:
     virtual void vf5();
     virtual void vf6();
 };
-
-class Unk_2424348 : public Unk_23cfb40 {
-public:
-    void vf4() override;
-    void vf2() override;
-    void vf3() override;
-    void vf5() override;
-    void vf6() override;
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-};
-
-// 0x710122cb60
-void Unk_2424348::vf4() {}
-
-// 0x710122cb70
-void Unk_2424348::vf5() {
-    ::operator delete(this);
-}
