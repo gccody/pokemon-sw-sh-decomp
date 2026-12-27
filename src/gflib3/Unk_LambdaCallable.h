@@ -43,6 +43,11 @@ public:
         field_0.field_10 = &Of<F>::Unk_Copy;
         field_0.field_18 = &Of<F>::Unk_Move;
     }
+    Unk_LambdaCallable(const Unk_LambdaCallable& other) {
+        if (void (*copy)(const void*, void*) = other.field_0.field_10)
+            copy(other.field_20, field_20);
+        field_0 = other.field_0;
+    }
     ~Unk_LambdaCallable() { Unk_Reset(); }
 
     R operator()(Args... args) { return field_0.field_0(field_20, static_cast<Args&&>(args)...); }

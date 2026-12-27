@@ -11,10 +11,10 @@ Unk_23d06e8::~Unk_23d06e8() {
 }
 
 // 0x7100b55e90
-void Unk_23d06e8::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
+void Unk_23d06e8::vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
     if (m_loaded)
         return;
-    (*callback)(arg0, arg1);
+    callback(heap, sizes);
     for (u64 i = 0; i < 1; i++) {
         if (Unk_239f910* resource = Unk_27d86c8->m_entries[i].field_0) {
             Unk_7c2d90 handle;

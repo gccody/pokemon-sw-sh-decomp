@@ -45,6 +45,9 @@ public:
     bool Unk_b58b50(u32 value);
     // 0x7100b58900: what the constructor of Unk_23cfdd8 calls with its allocator.
     void Unk_b58900(Unk_239a418_Allocator* allocator);
+    void Unk_b58a10(Unk_239f910_Base* heap);
+    void Unk_b59890();
+    void Unk_b59c50();
     // 0x7100b59e20
     void Unk_b59e20();
 

@@ -11,18 +11,12 @@
 //   object (Unk_236d228) with 7 or 4 records like those of
 //   unsorted/registry/Unk_7be640.h, reached through a static pointer of its
 //   own while it lives.
+#include "gflib3/Unk_LambdaCallable.h"
 #include "unsorted/registry/Unk_7be640.h"
 
-// The callback vf2 runs: a function and, at +0x20, the object it's called on
-// (its size isn't known).
-struct Unk_b509c0_Callback {
-    void operator()(u64 arg0, u64 arg1) { m_invoke(&m_storage, arg0, arg1); }
-
-    void (*m_invoke)(void* storage, u64& arg0, u64& arg1);
-    u8 _8[0x18];
-    u8 m_storage[8];
-};
-PKMN_OFFSET_ASSERT(Unk_b509c0_Callback, m_storage, 0x20);
+// The callback vf2 runs: makes the resource of each record, of the heap and
+// the sizes given (Unk_b58900.cpp's lambdas).
+using Unk_b509c0_Callback = Unk_LambdaCallable<void(Unk_239f910_Base* heap, const u64* sizes)>;
 
 class Unk_23d02a8;
 // 0x71027d8670: the inner object, while it lives.
@@ -59,7 +53,7 @@ public:
     // 0x7100b50940, 0x7100b50980 (D0, Unk_b50940.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23d0270() { Unk_23d0270::vf3(); }
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     virtual void vf3();
     virtual bool vf4();
 
@@ -115,7 +109,7 @@ public:
             Unk_7c2da0_set(&handle);
     }
     virtual ~Unk_23d02d8();
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     virtual void vf3();
     virtual bool vf4();
 
@@ -171,7 +165,7 @@ public:
             Unk_7c2da0_set(&handle);
     }
     virtual ~Unk_23d0340();
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     virtual void vf3();
     virtual bool vf4();
 

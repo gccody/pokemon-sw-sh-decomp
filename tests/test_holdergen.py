@@ -121,7 +121,7 @@ def test_mov_w():
 
 
 def test_names():
-    assert H.member_name("Unk_23d0000", "vf2") == "_ZN11Unk_23d00003vf2EP19Unk_b509c0_Callbackmm"
+    assert H.member_name("Unk_23d0000", "vf2") == "_ZN11Unk_23d00003vf2E18Unk_LambdaCallableIFvP16Unk_239f910_BasePKmEES2_S4_"
     assert H.member_name("Unk_23d0000", "vf4") == "_ZN11Unk_23d00003vf4Ev"
     assert H.member_name("Unk_23d0000", "Unk_b4e850") == "_ZN11Unk_23d000010Unk_b4e850Ev"
     assert H.member_name("Unk_23d0038", "C2") == "_ZN11Unk_23d0038C2Ev"
@@ -135,7 +135,7 @@ def test_a_pair_with_everything_out_of_line():
     assert (u.outer, u.inner, u.n, u.glob) == ("Unk_1ff0", "Unk_2030", N, GLOBAL)
     assert (u.helper, u.inner_d2, u.inner_ctor, u.d2_inlines_base) == (f["helper"], f["inner_d2"], f["ctor"], False)
     assert u.funcs == {f["d2"]: "_ZN8Unk_1ff0D2Ev", f["d0"]: "_ZN8Unk_1ff0D0Ev",
-                       f["vf2"]: "_ZN8Unk_1ff03vf2EP19Unk_b509c0_Callbackmm", f["vf3"]: "_ZN8Unk_1ff03vf3Ev",
+                       f["vf2"]: "_ZN8Unk_1ff03vf2E18Unk_LambdaCallableIFvP16Unk_239f910_BasePKmEES2_S4_", f["vf3"]: "_ZN8Unk_1ff03vf3Ev",
                        f["vf4"]: "_ZN8Unk_1ff03vf4Ev", f["helper"]: f"_ZN8Unk_1ff0{len(helper)}{helper}Ev",
                        f["inner_d2"]: "_ZN8Unk_2030D2Ev", f["ctor"]: "_ZN8Unk_2030C2Ev"}
     assert (u.handles_at, u.size) == (0x118, 0x198)
@@ -197,12 +197,12 @@ def test_render():
     # vf3 qualified: the vtable is not visible where the D2 is inlined, the call must not be virtual
     assert "    virtual ~Unk_1ff0() {\n        Unk_1ff0::vf3();\n    }" in text
     assert "    virtual void vf3() {\n        if (!m_loaded)" in text
-    assert "    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);" in text
+    assert "    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);" in text
     assert "NON_MATCHING" not in text
     cpp = H.render(u)
     assert f'#include "unsorted/holders/{H.header_name(u)}"' in cpp
     assert f"Unk_2030::Unk_2030() : m_entries() {{\n    Unk_{GLOBAL:x} = this;\n}}" in cpp
-    assert "void Unk_1ff0::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {" in cpp
+    assert "void Unk_1ff0::vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {" in cpp
     assert "bool Unk_1ff0::vf4() {" in cpp
     assert "~Unk_1ff0" not in cpp and "class " not in cpp
     assert H.file_name(u) == f"Unk_{min(u.funcs):x}.cpp"

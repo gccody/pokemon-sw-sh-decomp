@@ -9,15 +9,6 @@ Unk_23d04b0::Unk_23d04b0() : m_entries() {
     Unk_27d8698 = this;
 }
 
-// 0x7100b52440
-void Unk_23d0478::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
-    if (m_loaded)
-        return;
-    (*callback)(arg0, arg1);
-    Unk_b52920();
-    m_loaded = true;
-}
-
 // 0x7100b52550
 bool Unk_23d0478::vf4() {
     bool ok = true;

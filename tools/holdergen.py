@@ -81,6 +81,8 @@ from common import BASE, ROOT  # noqa: E402
 OUT_DIR = ROOT / "src" / "unsorted" / "holders"
 HEADER = "battle/battle_engine/Unk_b50940.h"   # the callback, the records (shared with the hand-written pairs)
 CALLBACK = "Unk_b509c0_Callback"
+# Its parameters, mangled: the callback (a typedef), the heap and the records' sizes.
+CALLBACK_PARAMS = "18Unk_LambdaCallableIFvP16Unk_239f910_BasePKmEES2_S4_"
 AREA = "game/unk_b2b110"
 SEED_INNER = (0xB50D20, 0xB50D30, 0xB50D40)    # Unk_23d02a8::vf1, vf2, vf3
 LOCK = 0x65F110                                 # Unk_65f110(): what Unk_236d228's D2 inlined calls first
@@ -104,7 +106,7 @@ def member_name(cls: str, member: str) -> str:
     callback, the others without parameters."""
     if member in ("D0", "D2", "C2"):
         return f"_ZN{mangled(cls)}{member}Ev"
-    params = f"P{mangled(CALLBACK)}mm" if member == "vf2" else "v"
+    params = CALLBACK_PARAMS if member == "vf2" else "v"
     return f"_ZN{mangled(cls)}{len(member)}{member}E{params}"
 
 
@@ -383,7 +385,7 @@ def render_header(u: Pair) -> str:
         out += [f"    virtual ~{o}() {{", f"        {o}::vf3();", "    }"]
     else:
         out += [f"    virtual ~{o}();"]
-    out += [f"    // {_hex(vf2)} ({file_name(u)})", f"    virtual void vf2({CALLBACK}* callback, u64 arg0, u64 arg1);",
+    out += [f"    // {_hex(vf2)} ({file_name(u)})", f"    virtual void vf2({CALLBACK} callback, Unk_239f910_Base* heap, const u64* sizes);",
             f"    // {_hex(vf3)}{where}"]
     if inline_d2(u):
         out += ["    virtual void vf3() {"] + ["        " + x.format(n=n, g=g) for x in VF3_BODY] + ["    }"]
@@ -417,8 +419,8 @@ def render(u: Pair) -> str:
         out += ["", f"// {_hex(u.inner_ctor)}", f"{i}::{i}() : m_entries() {{", f"    {g} = this;", "}"]
     if not inline_d2(u):
         out += ["", f"// {_hex(d2)}, {_hex(d0)} (D0)", *DTOR_NOTE.split("\n"), f"{o}::~{o}() {{", "    vf3();", "}"]
-    out += ["", f"// {_hex(vf2)}", f"void {o}::vf2({CALLBACK}* callback, u64 arg0, u64 arg1) {{",
-            "    if (m_loaded)", "        return;", "    (*callback)(arg0, arg1);",
+    out += ["", f"// {_hex(vf2)}", f"void {o}::vf2({CALLBACK} callback, Unk_239f910_Base* heap, const u64* sizes) {{",
+            "    if (m_loaded)", "        return;", "    callback(heap, sizes);",
             f"    {helper_name(u)}();", "    m_loaded = true;", "}"]
     if not inline_d2(u):
         out += ["", f"// {_hex(vf3)}", f"void {o}::vf3() {{"] + ["    " + x.format(n=n, g=g) for x in VF3_BODY] + ["}"]

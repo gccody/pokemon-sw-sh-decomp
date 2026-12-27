@@ -11,7 +11,7 @@ public:
     // 0x7100b4c130 (Unk_b4c130.cpp)
     Unk_23cff30();
     virtual ~Unk_23cff30();
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     virtual void vf3();
     virtual bool vf4();
 
