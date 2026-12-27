@@ -54,7 +54,6 @@ PKMN_OFFSET_ASSERT(Unk_8ac0d0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_8ac0d0_Self, field_9c, 0x9c);
 PKMN_OFFSET_ASSERT(Unk_8ac0d0_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_8ac0d0_Self, field_c4, 0xc4);
-u64 Unk_8ac230(void*);
 
 // 0x71008ac060
 void Unk_8ac060(Unk_239a418* a0, u8 a1) {
@@ -116,23 +115,4 @@ void Unk_8ac0d0(Unk_239a418* a0, u8 a1, bool a2) {
         p0 = reinterpret_cast<Unk_8ac0d0_Self_60*>(&self->field_60);
     }
     p0->field_11 = (a2 & 1) != 0;
-}
-
-// 0x71008ac1f0
-u32 Unk_8ac1f0(void* a0, s32 a1) {
-    if (a1 > 2) {
-        return 0;
-    }
-    u64 r0 = Unk_8ac230(reinterpret_cast<void*>(
-        reinterpret_cast<u64>(a0) + static_cast<s64>(a1) * static_cast<s64>(0x28) + 0x58));
-    return static_cast<s64>(r0) > 0 ? static_cast<u32>(r0) : 0;
-}
-
-// 0x71008ac590
-bool Unk_8ac590(u64 a0, u32 a1) {
-    if (static_cast<s32>(a1) > 2) {
-        return true;
-    }
-    return static_cast<s64>(Unk_8ac230(reinterpret_cast<void*>(
-               a0 + static_cast<s64>(static_cast<s32>(a1)) * static_cast<s64>(0x28) + 0x58))) < 1;
 }
