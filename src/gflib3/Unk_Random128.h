@@ -26,10 +26,14 @@ public:
     u64 field_8;
 };
 
+struct Unk_b4c060;
 struct Unk_24ba5a8_Random {
-    u8 _0[0x98];
+    u8 _0[0x78];
+    const Unk_b4c060* field_78;
+    u8 _80[0x18];
     Unk_Random128* field_98;
 };
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Random, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Random, field_98, 0x98);
 
 extern Unk_24ba5a8_Random* Unk_24ba5a8;

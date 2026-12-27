@@ -91,9 +91,6 @@ static void Unk_11642c0_MoveTo(Unk_241b710_Self* self, float32x4_t position) {
     Unk_112e920(self, reinterpret_cast<const Unk_241c218_Pair&>(position));
 }
 
-// NON_MATCHING: the distance and the reach are scheduled differently (the
-// second radius's multiply comes after the squares in the original) and
-// their registers follow; the rest is the same.
 // 0x71011642c0: slot 19, pushes the two apart when their selected shapes
 // (spheres, kind 0) overlap and both accept it, each by its share of the
 // overlap: the other's weight over both (FLT_MAX: one that doesn't move).
@@ -111,11 +108,11 @@ void Unk_11642c0(Unk_241b710_Self* self, Unk_241b710_Self* other) {
     float32x4_t center = vaddq_f32(Unk_112ea00(self).v, self->field_b0->field_10.v);
     float32x4_t otherCenter = vaddq_f32(Unk_112ea00(other).v, other->field_b0->field_10.v);
     f32 radius = self->field_b0->field_20 * Unk_112e660(self);
-    f32 otherRadius = other->field_b0->field_20 * Unk_112e660(other);
+    const f32& otherRadius = other->field_b0->field_20 * Unk_112e660(other);
 
     float32x4_t diff = vsubq_f32(center, otherCenter);
-    f32 distance = Unk_11642c0_Length(diff);
     f32 reach = radius + otherRadius;
+    f32 distance = Unk_11642c0_Length(diff);
     if (distance <= reach && self->vf21(other)) {
         float32x4_t dir = Unk_11642c0_Normalize(diff);
         f32 overlap = reach - distance;
