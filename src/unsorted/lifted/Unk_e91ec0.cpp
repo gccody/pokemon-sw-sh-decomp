@@ -34,8 +34,14 @@ struct Unk_e91ec0_Table;
 struct Unk_e91ec0_Table_4;
 struct Unk_e91ec0_Table_4_4;
 struct Unk_e91ec0_Table_4_4_4;
+struct Unk_e91ec0_Table_4_4_4_4 : flatbuffers::Table {
+    u64 field_16() const { return GetField<u64>(0x16, 0); }
+};
 struct Unk_e91ec0_Table_4_4_4 : flatbuffers::Table {
     u64 field_8() const { return GetField<u64>(8, 0); }
+    const Unk_e91ec0_Table_4_4_4_4* field_4() const {
+        return GetPointer<const Unk_e91ec0_Table_4_4_4_4*>(4);
+    }
 };
 struct Unk_e91ec0_Table_4_4 : flatbuffers::Table {
     const Unk_e91ec0_Table_4_4_4* field_4() const {
@@ -128,6 +134,25 @@ const Unk_e91ec0_Table_4* Unk_e91ec0(void* a0) {
         v2 = v3;
     }
     return *v2;
+}
+
+// The document with a certain name, or none.
+static inline const Unk_e91ec0_Table_4* Unk_e91fe0_Find(const Unk_e91ec0_Self* self) {
+    const auto* documents =
+        flatbuffers::GetRoot<Unk_e91ec0_Table>(self->field_88->field_190)->field_4();
+    for (const auto* document : *documents) {
+        if (document->field_4()->field_4()->field_8() == 0xc3103acd5d06d60d)
+            return document;
+    }
+    return nullptr;
+}
+
+// 0x7100e91fe0: the name in the document, or the empty text's hash.
+u64 Unk_e91fe0(void* a0) {
+    const Unk_e91ec0_Table_4* document = Unk_e91fe0_Find(static_cast<Unk_e91ec0_Self*>(a0));
+    if (document == nullptr)
+        return 0xcbf29ce484222645;
+    return document->field_4()->field_4()->field_4()->field_16();
 }
 
 // 0x7100e92940
