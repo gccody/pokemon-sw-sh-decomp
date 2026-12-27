@@ -56,22 +56,26 @@ Unk_177baf0_Info* FindInfo(void* resource) {
     Unk_177baf0_File* file = static_cast<Unk_177baf0_File*>(resource);
     Unk_177baf0_Info* info = nullptr;
     u8* block = static_cast<u8*>(resource) + file->headerSize;
-    for (u32 i = 0; i < file->blockCount; i++) {
-        Unk_177baf0_Block* header = reinterpret_cast<Unk_177baf0_Block*>(block);
-        switch (header->kind) {
-        case kInfo:
-            info = reinterpret_cast<Unk_177baf0_Info*>(block + sizeof(Unk_177baf0_Block));
-            break;
-        case kKerning:
-        case kWidth:
-        case kMap:
-        case kGlyph:
-        case kGlyphGroup:
-            break;
-        default:
-            return nullptr;
-        }
-        block += header->size;
+    u32 i = 0;
+    if (i < file->blockCount) {
+        do {
+            Unk_177baf0_Block* header = reinterpret_cast<Unk_177baf0_Block*>(block);
+            switch (header->kind) {
+            case kInfo:
+                info = reinterpret_cast<Unk_177baf0_Info*>(block + sizeof(Unk_177baf0_Block));
+                break;
+            case kKerning:
+            case kWidth:
+            case kMap:
+            case kGlyph:
+            case kGlyphGroup:
+                break;
+            default:
+                return nullptr;
+            }
+            block += header->size;
+            i++;
+        } while (i < file->blockCount);
     }
     return info;
 }
