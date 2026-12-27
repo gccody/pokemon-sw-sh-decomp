@@ -226,7 +226,7 @@ Unk_23cfdd8::Unk_23cfdd8(Unk_239a418_Allocator* allocator) {
 }
 
 // 0x7100b4a960
-Unk_23cfe40::Unk_23cfe40() : field_8(0), field_21e8(0), field_21f0(0), field_21f8(0) {}
+Unk_23cfe40::Unk_23cfe40() : field_8(0) {}
 
 // 0x7100b4b9a0, 0x7100b4cab0 (D0)
 Unk_23cfe40::~Unk_23cfe40() {}
