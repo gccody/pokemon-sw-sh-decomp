@@ -19,6 +19,7 @@ struct Unk_1f337c8_Entry {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_1f337c8_Entry, 0x10);
 extern Unk_1f337c8_Entry Unk_1f337c8[] __attribute__((visibility("hidden")));
 
 u32 Unk_8dfba0(u64 regulation, u32 key);

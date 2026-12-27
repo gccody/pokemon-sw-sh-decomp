@@ -74,6 +74,7 @@ PKMN_OFFSET_ASSERT(Unk_2430170, field_88, 0x88);
 struct Unk_1324400_Maker {
     void* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_1324400_Maker, 0x8);
 inline Unk_2430240* Unk_1324400_MakePage(void* allocator) {
     Unk_1324400_Maker maker;
     return Unk_1324cb0(&maker, allocator);

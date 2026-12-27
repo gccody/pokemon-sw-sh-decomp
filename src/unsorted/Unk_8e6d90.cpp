@@ -27,6 +27,7 @@ void Unk_67d450(Unk_239a418* messages, u64* key, Unk_239a418* text);
 struct Unk_8e6d90_Range {
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_8e6d90_Range, 0x8);
 
 // The view: which messages it uses and whether it showed one.
 struct Unk_8e6d90_Self {

@@ -106,6 +106,7 @@ public:
 
     u8 _8[0x48];
 };
+PKMN_SIZE_ASSERT(Unk_27e1e60_Base, 0x50);
 class Unk_27e1e60 : public Unk_27e1e60_Base, public Unk_239a458 {};
 class Unk_2402d18 : public Unk_239a418 {
 public:

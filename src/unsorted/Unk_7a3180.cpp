@@ -26,6 +26,22 @@ PKMN_SIZE_ASSERT(Unk_7a0060_Anime, 0x88);
 PKMN_OFFSET_ASSERT(Unk_7a0060_Anime, field_10, 0x10);
 extern Unk_7a0060_Anime Unk_23a8548[];
 
+struct Unk_23a8a98_Data {
+    u64 _0;
+    u64 field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_23a8a98_Data, field_8, 0x8);
+extern Unk_23a8a98_Data Unk_23a8a98;
+struct Unk_24ba4e0_Type {
+    u8 _0[0x208];
+    Unk_239a418_Ref<Unk_239a418> field_208;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_208, 0x208);
+extern Unk_24ba4e0_Type* Unk_24ba4e0;
+struct Unk_137b8b0;
+u32 Unk_137b8b0_getField64(const Unk_137b8b0* self);
+void Unk_1315590(void* words, u32 index, u16 value);
+
 struct Unk_7a3180_Owner {
     u8 _0[0xb0];
     u64 field_b0;
@@ -65,6 +81,7 @@ struct Unk_93c570_Find {
     void** field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_93c570_Find, 0x10);
 void Unk_93c570(Unk_239a418* root, Unk_93c570_Find* find, bool);
 void Unk_14e3670(u64 choices, u32 index, void* object);  // a reference by value
 struct Unk_7a6b80;
@@ -165,4 +182,29 @@ void Unk_7a3180(void* a0, u32 count) {
                     .m_ptr,
                 0, count, 3, 1, 1);
     Unk_79ebb0(self, 0x09a1d29e7978ddb9, Unk_23a8548[self->field_73c].field_18, messages, 0);
+}
+
+// 0x71007a0bb0
+void Unk_7a0bb0(void* a0, u32 item) {
+    Unk_7a3180_Self* self = static_cast<Unk_7a3180_Self*>(a0);
+    Unk_1315590(Unk_239a418_Ref2<Unk_239a418>(
+                    Unk_239a418_Ref<Unk_7a3180_Window>(self->field_2b0).m_ptr->field_2e0.m_ptr)
+                    .m_ptr,
+                0, static_cast<u16>(item));
+    Unk_79ebb0(self, 0xbc664d90b65bf5b9, Unk_23a8a98.field_8,
+               Unk_239a418_Ref2<Unk_239a418>(
+                   Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60.m_ptr),
+               0);
+}
+
+// 0x71007a1c30
+void Unk_7a1c30(void* a0) {
+    Unk_7a3180_Self* self = static_cast<Unk_7a3180_Self*>(a0);
+    const u32 amount = Unk_137b8b0_getField64(reinterpret_cast<const Unk_137b8b0*>(
+        Unk_239a418_Ref2<Unk_239a418>(Unk_24ba4e0->field_208.m_ptr).m_ptr));
+    Unk_239a418_Ref<Unk_239a418> messages = Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60;
+    Unk_239a418_Ref<Unk_239a418> words =
+        Unk_239a418_Ref<Unk_7a3180_Window>(self->field_2b0).m_ptr->field_2e0;
+    Unk_1315b90(words.m_ptr, 0, amount, 7, 1, 1);
+    Unk_79ebb0(self, 0x79a008fbf0ed4bb0, 0x0e3bf5556fb33a90, messages, 0);
 }

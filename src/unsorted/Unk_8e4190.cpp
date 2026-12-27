@@ -1,6 +1,6 @@
 // Scope: common
-// Fills the list of an app and what its option bar offers. Placeholder names: rename once the classes
-// are known.
+// Fills the list of an app and what its option bar offers. Placeholder names: rename once the
+// classes are known.
 #include <types.h>
 
 #include "contents/common/framework.h"

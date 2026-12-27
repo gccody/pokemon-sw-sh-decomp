@@ -21,6 +21,7 @@ public:
 private:
     u64 m_Data[13];
 };
+PKMN_SIZE_ASSERT(CachedNintendoAccountInfo, 0x68);
 u32 LoadCachedNintendoAccountInfo(CachedNintendoAccountInfo* info,
                                   const UserHandle& user,
                                   void* work,
@@ -40,6 +41,7 @@ struct Unk_eaa1e0_Date {
     s32 field_4;
     s32 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_eaa1e0_Date, 0xc);
 
 // A value, if there's one.
 template <class T>
@@ -82,6 +84,7 @@ struct Work {
     void* data;
     Unk_239a418_Allocator* heap;
 };
+PKMN_SIZE_ASSERT(Work, 0x10);
 }  // namespace
 
 PKMN_OFFSET_ASSERT(Unk_eaa1e0_Self, field_74, 0x74);
