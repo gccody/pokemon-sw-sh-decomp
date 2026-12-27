@@ -1,7 +1,9 @@
 // Scope: common
 //
-// Requests the first of the files it may be that the archive has (0x710116b910). Placeholder names:
-// rename once the classes are known.
+// Requests the first of the files it may be that the archive has (0x710116b6a0 for an object,
+// under the loads' lock, and 0x710116b910). Placeholder names: rename once the classes are known.
+#include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_1119500_Lock.h"
 #include "unsorted/Unk_5dd790_Holder.h"
 
 extern void* Unk_27e06a0;
@@ -36,30 +38,59 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    // The file that `index` stands for.
+    virtual Unk_116b910_Name vf3(Unk_239a418_Ref<Unk_239a418> object, u32 index);
     // The file that `index` stands for.
     virtual Unk_116b910_Name vf4(void* arg, u32 index);
 
     Unk_5dd790_Holder field_10;
     void* field_120;
 };
+PKMN_OFFSET_ASSERT(Unk_116b910_Self, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_116b910_Self, field_120, 0x120);
 
-// 0x710116b910
-// NON_MATCHING: the original sets the result only where the file is found and after the loop; here
-// it's also cleared before the loop.
-bool Unk_116b910(Unk_116b910_Self* self, void* arg) {
+// 0x710116b6a0
+bool Unk_116b6a0(void* a0, void* a1) {
+    Unk_116b910_Self* self = static_cast<Unk_116b910_Self*>(a0);
+    const Unk_239a418_Ref<Unk_239a418>& object =
+        *static_cast<const Unk_239a418_Ref<Unk_239a418>*>(a1);
+    const Unk_1119500_Guard guard;
     void* archive = Unk_c50b30(Unk_27e06a0, 8);
-    bool found = false;
-    for (u32 i = 0;;) {
-        Unk_116b910_Name name = self->vf4(arg, i);
-        if (!name.field_0)
-            break;
-        if (Unk_5e3980(archive, Unk_HashOf(name.field_8).field_0)) {
+    bool found;
+    bool again = true;
+    for (u32 i = 0; again;) {
+        Unk_116b910_Name name = self->vf3(object, i);
+        if (!name.field_0) {
+            found = false;
+            again = false;
+        } else if (!Unk_5e3980(archive, Unk_HashOf(name.field_8).field_0)) {
+            ++i;
+        } else {
             Unk_5dd790_Request(self->field_10, name.field_8, self->field_120, archive);
             found = true;
-            break;
+            again = false;
         }
-        ++i;
+    }
+    return found;
+}
+
+// 0x710116b910
+bool Unk_116b910(Unk_116b910_Self* self, void* arg) {
+    void* archive = Unk_c50b30(Unk_27e06a0, 8);
+    bool found;
+    bool again = true;
+    for (u32 i = 0; again;) {
+        Unk_116b910_Name name = self->vf4(arg, i);
+        if (!name.field_0) {
+            found = false;
+            again = false;
+        } else if (!Unk_5e3980(archive, Unk_HashOf(name.field_8).field_0)) {
+            ++i;
+        } else {
+            Unk_5dd790_Request(self->field_10, name.field_8, self->field_120, archive);
+            found = true;
+            again = false;
+        }
     }
     return found;
 }

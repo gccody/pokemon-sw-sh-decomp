@@ -100,7 +100,7 @@ struct Unk_116c770_Local50_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_116c770_Local50_18, field_48, 0x48);
 u32 Unk_116c8d0(void*);
-void Unk_116ca50(void*, u32, f32);
+void Unk_116ca50(void*, bool, f32);
 void* Unk_b4a5e0();
 u64 Unk_59b090_call(const Unk_59b090*, u64);
 void Unk_59b0c0(void*, void*, u32);
@@ -113,7 +113,7 @@ bool Unk_116c770(void* a0, u32 a1) {
         return false;
     }
     if (Unk_241bfe8.field_2 != 0 || self->field_8 != 3) {
-        Unk_116ca50(self, 0, 0.0f);
+        Unk_116ca50(self, false, 0.0f);
     }
     self->field_d = 1;
     self->field_8 = a1;
