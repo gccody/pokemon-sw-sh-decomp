@@ -92,7 +92,7 @@ void Unk_7a2b10(void* top, u32);
 void Unk_7a2b80(void* top, u32);
 void Unk_7a2de0(void* top);
 
-class Unk_2426910 : public Unk_23f43c8 {
+class Unk_2426900 : public Unk_23f43c8 {
 public:
     const Unk_239a418_Type* vf_type() override;
     void vf7() override;
@@ -102,11 +102,11 @@ public:
     Unk_23a9048* field_88;
     Unk_23f6118* field_90;
 };
-PKMN_OFFSET_ASSERT(Unk_2426910, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_2426910, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_2426900, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_2426900, field_90, 0x90);
 
 // The camp's bag: the original doesn't expect it to be of another class.
-inline Unk_1249280_Use* Unk_1249280_GetUse(Unk_2426910* state) {
+inline Unk_1249280_Use* Unk_1249280_GetUse(Unk_2426900* state) {
     Unk_239a498* object = reinterpret_cast<Unk_239a498*>(
         reinterpret_cast<Unk_239a418_Handle*>(state->field_68.m_ptr)->field_60);
     const Unk_239a418_Type* type = object->vf_type();
@@ -121,7 +121,7 @@ inline Unk_14aad40_Result* Unk_1249280_Part(Unk_1249280_Top* top, u64 name) {
 }
 
 // 0x7101249280
-void Unk_2426910::vf7() {
+void Unk_2426900::vf7() {
     field_70 = Unk_d0c0_String("BagStateStart");
     field_80 = Unk_StateView<Unk_23a8f48>(this, "BagViewFade");
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(field_80), 0);
