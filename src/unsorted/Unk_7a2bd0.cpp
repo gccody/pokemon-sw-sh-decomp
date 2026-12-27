@@ -47,6 +47,7 @@ namespace {
 struct Unk_7a2bd0_Closure {
     Unk_7a2bd0_Self* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_7a2bd0_Closure, 0x8);
 
 // The previous page, around the ends.
 // 0x71007a6bc0

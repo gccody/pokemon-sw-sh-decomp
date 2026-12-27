@@ -55,6 +55,7 @@ struct Unk_23bfef0_List : Unk_6b8610_Table<Unk_23bfef0_Entry> {
         m_capacity = capacity;
     }
 };
+PKMN_SIZE_ASSERT(Unk_23bfef0_List, 0x60);
 
 class Unk_23bfef0 {
 public:

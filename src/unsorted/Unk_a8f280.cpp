@@ -25,6 +25,7 @@ struct Unk_a8f280_Item {
     u16 field_2;
     u16 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_a8f280_Item, 0x6);
 
 struct Unk_a8f280_Items {
     u8 _0[0xe0];

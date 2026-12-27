@@ -74,4 +74,3 @@ void Unk_23cfe98::vf3(u64 index) {
 
 // 0x7100b4ce60, 0x7100b4cea0 (D0): inline in the class, emitted here with
 // the vtable.
-

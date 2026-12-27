@@ -20,6 +20,7 @@ public:
     u64 field_8;
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_1452c20_Random, 0x10);
 
 // The record.
 struct Unk_1452c20_Record {
