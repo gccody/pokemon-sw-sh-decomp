@@ -41,6 +41,8 @@ void Unk_11f1ba0_set(const Unk_11f1ba0*, Unk_11f1ba0_arg1*);
 void Unk_11f1bb0_set(const Unk_11f1bb0*, Unk_11f1bb0_arg1*);
 #pragma GCC visibility pop
 
+extern void* Unk_27ec550;
+
 namespace {
 
 class Unk_11f0770_Object {
@@ -156,4 +158,14 @@ void Unk_11f0770(void* a0) {
                             Unk_Captures<Unk_11f0770_Self*>{self});
         Unk_11efc30(self, 1);
     }
+}
+
+// 0x71011f0960
+// Whether it's still busy: a demo, one of its steps, or the shared stage.
+bool Unk_11f0960(const void* a0) {
+    const Unk_11f0770_Self* self = static_cast<const Unk_11f0770_Self*>(a0);
+    if (self->field_f18 != nullptr || self->field_960.field_0.field_0 != 0 ||
+        self->field_8e0.field_0.field_0 != 0)
+        return true;
+    return Unk_27ec550 != nullptr;
 }
