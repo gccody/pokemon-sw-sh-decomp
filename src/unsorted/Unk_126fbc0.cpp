@@ -79,11 +79,8 @@ inline void Unk_SetBottom(void* view, u32 index, Unk_239a418_Ref<Unk_239a418> re
     Unk_12732b0(view, index, &ref);
 }
 
-// NON_MATCHING: the original computes the address of the reference before the branches and loads
-// through it (one more instruction).
 // 0x7101270970
-void Unk_1270970(void* a0, u32 index) {
-    Unk_126fbc0_Self* self = static_cast<Unk_126fbc0_Self*>(a0);
+void Unk_1270970(Unk_126fbc0_Self* self, u32 index) {
     const s32 at = static_cast<s32>(index);
     const Unk_239a418_Ref<Unk_239a418>& top = self->field_b0[at];
     void* view = self->field_80.m_ptr;

@@ -74,12 +74,9 @@ inline T& Unk_Temporary(T&& value) {
 inline void Unk_SetNumber(const Unk_239a418_Ref<Unk_239a418>& words, u32 index, u32 value) {
     Unk_1315b90(words.m_ptr, index, value, 1, 0, 1);
 }
+
 // 0x71009379e0
-// NON_MATCHING: whether the two messages are there is computed again for a pair of numbers, not
-// kept
-void Unk_9379e0(void* a0, void* a1) {
-    Unk_9379e0_Self* self = static_cast<Unk_9379e0_Self*>(a0);
-    const Unk_9379e0_Line* line = static_cast<const Unk_9379e0_Line*>(a1);
+void Unk_9379e0(Unk_9379e0_Self* self, Unk_9379e0_Line* line) {
     Unk_9379e0_View* view = self->field_10;
     Unk_239a418_Ref<Unk_9379e0_Parts> parts = view->field_1b0;
     Unk_239a418_Ref<Unk_239a418> words = parts.m_ptr->field_2e8;
@@ -97,35 +94,36 @@ void Unk_9379e0(void* a0, void* a1) {
         u64 pane = self->field_20;
         Unk_8f19b0(view, pane, self->field_50, line->field_0, 10);
     }
+    void* const first = self->field_88;
+    void* const second = self->field_90;
     u64 one = self->field_28;
     u64 two = self->field_30;
-    const s32 a = self->field_88 != nullptr;
-    const s32 b = self->field_90 != nullptr;
+    const bool both = first != nullptr && second != nullptr;
     const bool texts = self->field_60[0] != 0 && self->field_60[1] != 0 && self->field_60[2] != 0;
     Unk_9379e0_Part* part = self->field_98;
     bool shown;
     switch (line->field_14) {
-        case 2:
-        case 3: {
-            if (a && b && texts) {
-                const u32 index = line->field_14 != 2;
-                Unk_SetNumber(numbers, 0, line->field_18);
-                Unk_67d450(self->field_58.m_ptr, &Unk_Temporary(u64(self->field_60[index])),
-                           words.m_ptr);
-                Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
-                            reinterpret_cast<u64>(&one), 10);
-            }
-            shown = true;
-            break;
-        }
         case 4: {
-            if (a + b == 2 && texts) {
+            if (both && texts) {
                 Unk_SetNumber(numbers, 0, line->field_18);
                 Unk_SetNumber(numbers, 1, line->field_1c);
                 Unk_67d450(self->field_58.m_ptr, &Unk_Temporary(u64(self->field_60[2])),
                            words.m_ptr);
                 Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
                             reinterpret_cast<u64>(&two), 10);
+            }
+            shown = true;
+            break;
+        }
+        case 2:
+        case 3: {
+            if (both && texts) {
+                const u32 index = line->field_14 != 2;
+                Unk_SetNumber(numbers, 0, line->field_18);
+                Unk_67d450(self->field_58.m_ptr, &Unk_Temporary(u64(self->field_60[index])),
+                           words.m_ptr);
+                Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
+                            reinterpret_cast<u64>(&one), 10);
             }
             shown = true;
             break;
