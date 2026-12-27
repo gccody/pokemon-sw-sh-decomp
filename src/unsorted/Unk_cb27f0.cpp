@@ -414,6 +414,75 @@ u32 Unk_cb3fe0(void*, const u64& name, Unk_cb4230_Found* found, u32 count) {
     return 0;
 }
 
+namespace {
+
+// Clears a list.
+void Fill(Unk_cb27f0_Array<Unk_cb4230_Found, 110>& list, const Unk_cb4230_Found& value) {
+    for (Unk_cb4230_Found& one : list.field_0)
+        one = value;
+}
+
+// Adds one to a list, or its weather to the one that is there.
+inline void Add(Unk_cb4230_Found* list, u32 count, const Unk_cb4230_Found& value, u32& number) {
+    s32 i = 0;
+    for (; count != 0 && list[i].field_0 != 0; ++i) {
+        if (list[i].field_0 == value.field_0) {
+            list[(u32)i].field_8 |= value.field_8;
+            return;
+        }
+    }
+    list[(u32)i] = value;
+    ++number;
+}
+
+}  // namespace
+
+// The Pokemon of a place, each with the kinds of weather it comes in.
+// 0x7100cb4230
+u32 Unk_cb4230(Unk_Tag,
+               Unk_cb27f0_Place* entries,
+               Unk_cb3200_Place* others,
+               Unk_cb4230_Found* found,
+               u32 count) {
+    Unk_cb27f0_Array<Unk_cb4230_Found, 110> list;
+    Fill(list, Unk_cb4230_Found());
+    u32 number = 0;
+    auto add = [&](const Unk_cb2f10_Entry& entry, u32 kind) {
+        for (const Unk_cb27f0_Value& value : entry.field_2.field_0) {
+            if (value.field_2 == 0)
+                continue;
+            Unk_cb4230_Found one;
+            one.field_0 = value.field_2;
+            one.field_4 = value.field_4;
+            one.field_8 = 1 << kind;
+            Add(list.field_0, 110, one, number);
+        }
+    };
+    if (entries != nullptr) {
+        u32 i = 0;
+        for (const Unk_cb2f10_Entry& entry : entries->field_10.field_0) {
+            add(entry, i);
+            ++i;
+        }
+        add(entries->field_23e, 9);
+        add(entries->field_27c, 10);
+    } else if (others != nullptr) {
+        u32 i = 0;
+        for (const Unk_cb2f10_Entry& entry : others->field_10.field_0) {
+            add(entry, i);
+            ++i;
+        }
+    } else {
+        return 0;
+    }
+    u32 result = 0;
+    for (s32 i = 0; i < (s32)number; ++i) {
+        if (list[i].field_0 != 0)
+            Add(found, count, list[i], result);
+    }
+    return result;
+}
+
 // The same for a place of the maps.
 // 0x7100cb4bc0
 u32 Unk_cb4bc0(void*, const u64& name, Unk_cb4230_Found* found, u32 count) {
