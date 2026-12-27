@@ -369,8 +369,7 @@ void Unk_aaea10(void* a0, u32 kind, u32 box, u32 index, u32 toBox, u32 width, u3
                 Unk_134f3a0(self->field_68, Unk_aac6c0_Own(self->field_78), box, at);
                 if (Unk_aac6c0_Empty(self->field_78.Get()))
                     continue;
-                Unk_1350010(self->field_68, Unk_aac6c0_Own(self->field_78), self->field_58, freeBox,
-                            freeIndex);
+                Unk_1350010(self->field_68, self->field_78, self->field_58, freeBox, freeIndex);
                 Unk_13506d0(self->field_68, box, at, Unk_aac6c0_Own(self->field_78));
                 Unk_1353620(self->field_70, box, at, freeBox, freeIndex);
             }
@@ -545,7 +544,7 @@ void Unk_aad520(void* a0,
         for (u32 i = fromIndex; i != fromIndex + height; ++i) {
             void* object = self->field_60->vf11(fromIndex);
             Unk_76f6c0(self->field_78.Get(), object);
-            Unk_1350010(self->field_68, Unk_aac6c0_Own(self->field_78), self->field_58, box, index);
+            Unk_1350010(self->field_68, self->field_78, self->field_58, box, index);
             self->field_60->vf7(fromIndex);
             index += 6;
         }

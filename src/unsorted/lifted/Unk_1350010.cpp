@@ -53,6 +53,7 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
+class Unk_239a418;
 template <u32 N>
 struct Unk_Stride {
     u8 _0[N];
@@ -142,8 +143,7 @@ struct Unk_2771620_Scope {
 };
 
 // 0x7101350010
-bool Unk_1350010(u64 a0, void* a1, void* a2, u32 a3, u32 a4) {
-    Unk_1350010_Arg1_0** p1_ = static_cast<Unk_1350010_Arg1_0**>(a1);
+bool Unk_1350010(u64 a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2, u32 a3, u32 a4) {
     Unk_1350010_Arg2* p2_ = static_cast<Unk_1350010_Arg2*>(a2);
     Unk_23a7aa8* r0;
     Unk_1350010_Arg1_0* p0;
@@ -168,7 +168,7 @@ bool Unk_1350010(u64 a0, void* a1, void* a2, u32 a3, u32 a4) {
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1350010_Result_48*>(&r0->field_48)->vf2();
     label0:;
-        p0 = *p1_;
+        p0 = reinterpret_cast<Unk_1350010_Arg1_0*>(a1.m_ptr);
         if (p0 != nullptr) {
             reinterpret_cast<Unk_1350010_Arg1_0_48*>(&p0->field_48)->vf2();
         }
