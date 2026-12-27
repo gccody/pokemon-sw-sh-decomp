@@ -37,7 +37,7 @@ public:
     // 0x7100b4f790, 0x7100b4f990 (D0) (Unk_b4f690.cpp)
     virtual ~Unk_23d0138();
     // 0x7100b4f9c0 (Unk_b4f690.cpp)
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     // 0x7100b4fa60 (Unk_b4f690.cpp)
     virtual void vf3();
     // 0x7100b4fb10 (Unk_b4f690.cpp)

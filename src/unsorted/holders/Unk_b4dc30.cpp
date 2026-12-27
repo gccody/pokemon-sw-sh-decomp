@@ -17,10 +17,10 @@ Unk_23cff98::~Unk_23cff98() {
 }
 
 // 0x7100b4df60
-void Unk_23cff98::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
+void Unk_23cff98::vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
     if (m_loaded)
         return;
-    (*callback)(arg0, arg1);
+    callback(heap, sizes);
     Unk_b4df60_Handles();
     m_loaded = true;
 }

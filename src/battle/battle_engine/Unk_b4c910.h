@@ -50,7 +50,20 @@ public:
             Unk_7c2da0_set(&handle);
     }
     virtual ~Unk_23cfe60();
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    // 0x7100b4ccf0, inline: Unk_b58900.cpp inlines it.
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
+        if (m_loaded)
+            return;
+        callback(heap, sizes);
+        for (u64 i = 0; i < 1; i++) {
+            if (Unk_239f910* resource = Unk_27d8628->m_entries[i].field_0) {
+                Unk_7c2d90 handle;
+                Unk_7c2d90_set(&handle, reinterpret_cast<u64>(resource));
+                m_handles[i] = reinterpret_cast<Unk_7c2da0&>(handle);
+            }
+        }
+        m_loaded = true;
+    }
     virtual void vf3();
     virtual bool vf4();
 
@@ -98,7 +111,14 @@ public:
     // 0x7100b4ce60, 0x7100b4cea0 (D0, Unk_b4c910.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23cfec8() { Unk_23cfec8::vf3(); }
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    // 0x7100b4cee0, inline: Unk_b58900.cpp inlines it.
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
+        if (m_loaded)
+            return;
+        callback(heap, sizes);
+        Unk_b4d450();
+        m_loaded = true;
+    }
     virtual void vf3();
     virtual bool vf4();
 
@@ -196,7 +216,14 @@ public:
     // 0x7100b54a40, 0x7100b54b10 (D0, Unk_b54690.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23d0618() { Unk_23d0618::vf3(); }
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    // 0x7100b54be0, inline: Unk_b58900.cpp inlines it.
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
+        if (m_loaded)
+            return;
+        callback(heap, sizes);
+        Unk_b550c0();
+        m_loaded = true;
+    }
     // 0x7100b54c40 (Unk_b54690.cpp), inline: Unk_23cfe40's D2 inlines it.
     virtual void vf3() {
         if (!m_loaded)
@@ -239,7 +266,14 @@ public:
     // 0x7100b55470, 0x7100b55540 (D0, Unk_b54ea0.cpp), inline: Unk_23cfe40's
     // D2 inlines it.
     virtual ~Unk_23d0680() { Unk_b55670_Body(); }
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    // 0x7100b55610, inline: Unk_b58900.cpp inlines it.
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
+        if (m_loaded)
+            return;
+        callback(heap, sizes);
+        Unk_b55a50();
+        m_loaded = true;
+    }
     virtual void vf3();
     virtual bool vf4();
 

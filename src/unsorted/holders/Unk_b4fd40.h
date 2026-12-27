@@ -41,7 +41,7 @@ public:
     // 0x7100b4fd40, 0x7100b4fd80 (D0)
     virtual ~Unk_23d01a0() { Unk_23d01a0::vf3(); }
     // 0x7100b4fdc0 (Unk_b4fd40.cpp)
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     // 0x7100b4fe20
     virtual void vf3() {
         if (!m_loaded)

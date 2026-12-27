@@ -22,12 +22,3 @@ Unk_23d06b8::Unk_23d06b8() : m_entries() {
 
 // 0x7100b55470, 0x7100b55540 (D0): inline in the class, emitted here with
 // the vtable.
-
-// 0x7100b55610
-void Unk_23d0680::vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1) {
-    if (m_loaded)
-        return;
-    (*callback)(arg0, arg1);
-    Unk_b55a50();
-    m_loaded = true;
-}

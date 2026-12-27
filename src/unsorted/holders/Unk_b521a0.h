@@ -1,7 +1,7 @@
 #pragma once
 // A resource holder (vtable 0x71023d0478) and its 20 records (vtable 0x71023d04b0),
 // like the hand-written pairs of battle/battle_engine/Unk_b50940.h.
-// Written by tools/holdergen.py: regenerate, don't edit. Placeholder names
+// Written by tools/holdergen.py, then vf2 made inline for Unk_b58900.cpp. Placeholder names
 // (classes after their vtables): rename them once the classes are known.
 #include "battle/battle_engine/Unk_b50940.h"
 
@@ -38,7 +38,13 @@ public:
     // 0x7100b522a0, 0x7100b52370 (D0)
     virtual ~Unk_23d0478() { Unk_23d0478::vf3(); }
     // 0x7100b52440 (Unk_b521a0.cpp)
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes) {
+        if (m_loaded)
+            return;
+        callback(heap, sizes);
+        Unk_b52920();
+        m_loaded = true;
+    }
     // 0x7100b524a0
     virtual void vf3() {
         if (!m_loaded)

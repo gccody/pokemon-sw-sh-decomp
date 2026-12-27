@@ -85,7 +85,7 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual u64 vf8();
     virtual void vf9();
     virtual void vf10();
     virtual void vf11();

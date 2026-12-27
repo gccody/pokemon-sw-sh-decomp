@@ -36,7 +36,7 @@ public:
             Unk_7c2da0_set(&handle);
     }
     virtual ~Unk_23d06e8();
-    virtual void vf2(Unk_b509c0_Callback* callback, u64 arg0, u64 arg1);
+    virtual void vf2(Unk_b509c0_Callback callback, Unk_239f910_Base* heap, const u64* sizes);
     virtual void vf3();
     virtual bool vf4();
 
