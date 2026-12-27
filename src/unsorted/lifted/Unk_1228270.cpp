@@ -141,7 +141,8 @@ u64 GetCurrentThread();
 void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 void Unk_12284d0(void*);
-void Unk_1228980(void*);
+struct Unk_1228980_Self;
+void Unk_1228980(Unk_1228980_Self*);
 void Unk_12fa580(void*, void*);
 void Unk_c44410(u64, u32, u32, u64, u64, u32, bool, bool);
 void Unk_1228ec0(void*);
@@ -185,7 +186,7 @@ void Unk_1228270(void* a0) {
         __atomic_exchange_n(&*&p3->field_70, 0, __ATOMIC_RELEASE);
         Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(p3->field_64));
         Unk_12284d0(self);
-        Unk_1228980(self);
+        Unk_1228980(reinterpret_cast<Unk_1228980_Self*>(self));
         Unk_1228270_Local38_0* l1;
         Unk_1228270_Local60 l0;
         l0.field_0 = 0x669f64813dc33129;
