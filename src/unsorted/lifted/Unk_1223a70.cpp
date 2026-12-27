@@ -9,7 +9,6 @@ struct Unk_1136910;
 struct Unk_239a418;
 struct Unk_241c218_Pair;
 struct Unk_619060_0;
-struct Unk_765ad0;
 struct Unk_c1bcb0;
 struct Unk_1223a70_Self {
     u8 _0[0x4d0];
@@ -154,10 +153,6 @@ void Unk_c43ed0(u64, u32, u32, u32);
 void Unk_1128e40(void*);
 void Unk_c1bcb0_call(Unk_c1bcb0*);
 extern u64 Unk_24ba638;
-u32 Unk_7651c0(void*);
-void Unk_7655f0(void*, u32);
-void Unk_765640(void*);
-void Unk_765ad0_call(const Unk_765ad0*);
 bool Unk_11611a0(u64);
 bool Unk_1136920(Unk_11364d0_Self*, const void*);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
@@ -206,30 +201,6 @@ void Unk_122a840(void* a0, void* a1) {
     u64 l0;
     l0 = v0;
     reinterpret_cast<void (*)(void*, void*)>(p0->field_0)(p0->field_20, &l0);
-}
-
-// 0x710122b9a0
-void Unk_122b9a0(void*, void* a1) {
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    u32 v0 = static_cast<u32>(static_cast<f32>(Unk_7651c0(p0)) * 0.25f);
-    Unk_7655f0(p0, v0 > 1 ? v0 : 1);
-}
-
-// 0x710122ba10
-void Unk_122ba10(void*, void* a1) {
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    u32 v0 = static_cast<u32>(static_cast<f32>(Unk_7651c0(p0)) * 0.5f);
-    Unk_7655f0(p0, v0 > 1 ? v0 : 1);
-}
-
-// 0x710122ba80
-void Unk_122ba80(void*, void* a1) {
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    Unk_765640(p0);
-    Unk_765ad0_call(static_cast<const Unk_765ad0*>(p0));
 }
 
 // 0x710122bed0
