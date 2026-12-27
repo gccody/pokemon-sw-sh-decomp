@@ -17,12 +17,22 @@
 // Its base (vtable 0x71023bca28), as far as these use it.
 class Unk_23bca18 : public Unk_23f6328 {};
 
+// A cell of a grid (none: -1, -1).
+struct Unk_23ca420_Cell {
+    bool operator!=(const Unk_23ca420_Cell& other) const {
+        return field_0 != other.field_0 || field_4 != other.field_4;
+    }
+
+    u32 field_0;
+    u32 field_4;
+};
+static_assert(sizeof(Unk_23ca420_Cell) == 0x8, "Unk_23ca420_Cell");
+
 // What the view is asked to show (+0xb48), 0x28 bytes: the message's id, its
 // numbers, the object its words come from and one more value.
 struct Unk_23ca420_Request {
     u32 field_0;
-    u32 field_4;
-    u32 field_8;
+    Unk_23ca420_Cell field_4;
     u32 field_c;
     u32 field_10;
     u32 field_14;
