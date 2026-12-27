@@ -7,7 +7,7 @@
 #include "contents/pokecamp/source/Unk_ea2670.h"
 #include "gflib3/Unk_239a418.h"
 
-// The functions of the two callables of the searches: called, destroyed, copied, moved.
+// The functions of the callables of the searches: called, destroyed, copied, moved.
 struct Unk_1124940;
 struct Unk_1124940_arg1;
 struct Unk_1124950;
@@ -16,6 +16,14 @@ void Unk_1124740(void*, void*);
 void Unk_11248d0_update();
 void Unk_1124940_set(const Unk_1124940*, Unk_1124940_arg1*);
 void Unk_1124950_set(const Unk_1124950*, Unk_1124950_arg1*);
+struct Unk_1124160;
+struct Unk_1124160_arg1;
+struct Unk_1124170;
+struct Unk_1124170_arg1;
+void Unk_1123d10(void*, void*);
+void Unk_1123ea0_update();
+void Unk_1124160_set(const Unk_1124160*, Unk_1124160_arg1*);
+void Unk_1124170_set(const Unk_1124170*, Unk_1124170_arg1*);
 struct Unk_SceneRef;
 struct Unk_11268d0;
 struct Unk_11268d0_arg1;
@@ -41,6 +49,14 @@ inline void Unk_1157ef0_ForEach(Unk_1158640_Owner* objects, Unk_ea2670 callable)
     Unk_ea2670 each;
     each.Unk_Set(&callable, Unk_TableOf(&Unk_1124740, &Unk_11248d0_update, &Unk_1124940_set,
                                         &Unk_1124950_set));
+    Unk_1157ef0(objects, &each);
+}
+
+// Calls it with each Unk_2419968 that the objects have.
+inline void Unk_1157ef0_ForEach2419968(Unk_1158640_Owner* objects, Unk_ea2670 callable) {
+    Unk_ea2670 each;
+    each.Unk_Set(&callable, Unk_TableOf(&Unk_1123d10, &Unk_1123ea0_update, &Unk_1124160_set,
+                                        &Unk_1124170_set));
     Unk_1157ef0(objects, &each);
 }
 
