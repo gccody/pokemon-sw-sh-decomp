@@ -58,6 +58,19 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_243e7d8, field_8c, 0x8c);
 
+// Another one left with a number, asked for by 0x71027f0dc0 (its vtable isn't known).
+class Unk_27f0dc0 : public Unk_23f43c8 {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_23f43c8::Unk_GetType());
+        return &type;
+    }
+
+    u8 _78[0x8c - 0x78];
+    u32 field_8c;
+};
+PKMN_OFFSET_ASSERT(Unk_27f0dc0, field_8c, 0x8c);
+
 // The states that can follow.
 class Unk_243da58;
 class Unk_243db28;
@@ -174,6 +187,19 @@ Unk_239a418_Ref<Unk_239a418> Unk_1465540(Unk_1466490_App* app, Unk_23f43c8* stat
             return Unk_Next<Unk_243df10>(app);
         default:
             return Unk_Next<Unk_243df10>(app);
+    }
+}
+
+// 0x7101465750
+// (Both ways lead to the same state in the original too.)
+Unk_239a418_Ref<Unk_239a418> Unk_1465750(Unk_1466490_App* app, Unk_23f43c8* state) {
+    switch (static_cast<Unk_27f0dc0*>(Unk_AsKind<Unk_27f0dc0>(*state))->field_8c) {
+        case 1: {
+            Unk_239a418_Ref<Unk_239a418> made = Unk_Next<Unk_243f508>(app);
+            return static_cast<Unk_239a418_Ref<Unk_239a418>&&>(made);
+        }
+        default:
+            return Unk_Next<Unk_243f508>(app);
     }
 }
 
