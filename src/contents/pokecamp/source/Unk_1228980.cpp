@@ -6,6 +6,7 @@
 #include <types.h>
 
 #include "contents/common/cast.h"
+#include "contents/pokecamp/source/Unk_1157ef0.h"
 #include "contents/pokecamp/source/Unk_ea2670.h"
 #include "contents/pokedex/Unk_register.h"
 
@@ -26,23 +27,6 @@ UNK_CALLABLE(void Unk_122bf20_update());
 UNK_CALLABLE(void Unk_122bf30_set(const Unk_122bf30*, Unk_122bf30_arg1*));
 UNK_CALLABLE(void Unk_122bf40_set(const Unk_122bf40*, Unk_122bf40_arg1*));
 #undef UNK_CALLABLE
-struct Unk_1124940;
-struct Unk_1124940_arg1;
-struct Unk_1124950;
-struct Unk_1124950_arg1;
-void Unk_1124740(void*, void*);
-void Unk_11248d0_update();
-void Unk_1124940_set(const Unk_1124940*, Unk_1124940_arg1*);
-void Unk_1124950_set(const Unk_1124950*, Unk_1124950_arg1*);
-struct Unk_SceneRef;
-struct Unk_11268d0;
-struct Unk_11268d0_arg1;
-struct Unk_11268e0;
-struct Unk_11268e0_arg1;
-bool Unk_1126530(void*, Unk_SceneRef*);
-void Unk_11266e0_update();
-void Unk_11268d0_set(const Unk_11268d0*, Unk_11268d0_arg1*);
-void Unk_11268e0_set(const Unk_11268e0*, Unk_11268e0_arg1*);
 
 u32 Unk_7651c0(void* pokemon);
 void Unk_7655f0(void* pokemon, u32 value);
@@ -50,7 +34,6 @@ void Unk_765640(void* pokemon);
 struct Unk_765ad0;
 void Unk_765ad0_call(const Unk_765ad0* pokemon);
 void Unk_7628f0(void* pokemon);
-void Unk_1157ef0(void* objects, void* callable);
 bool Unk_767950(void* pokemon, u32 kind);
 void Unk_763030(void* pokemon, u32 value);
 void Unk_767770(void* pokemon, u32 value);
@@ -60,13 +43,6 @@ s32 Unk_117aee0(void* visit);
 bool Unk_117af10(void* visit);
 struct Unk_1180480_Self;
 void Unk_1180480(Unk_1180480_Self* self, u32 slot, u32 value);
-
-// An object of the camp's that finds the one of its objects a callable is true for.
-class Unk_23d4470_Callable;  // the same callable
-class Unk_1158640_Owner : public Unk_239a418 {
-public:
-    Unk_239a418_Ref<Unk_239a418> Unk_1158640(const Unk_23d4470_Callable& callable);
-};
 
 // How the visit went.
 struct Unk_1228980_Item {
@@ -137,20 +113,6 @@ struct Captures {
     const u32* experience;
 };
 
-void ForEach(Unk_239a418* objects, Unk_ea2670 callable) {
-    Unk_ea2670 each;
-    each.Unk_Set(&callable, Unk_TableOf(&Unk_1124740, &Unk_11248d0_update, &Unk_1124940_set,
-                                        &Unk_1124950_set));
-    Unk_1157ef0(objects, &each);
-}
-
-Unk_239a418_Ref<Unk_239a418> Find(Unk_1158640_Owner* objects, Unk_ea2670 callable) {
-    Unk_ea2670 is;
-    is.Unk_Set(&callable,
-               Unk_TableOf(&Unk_1126530, &Unk_11266e0_update, &Unk_11268d0_set, &Unk_11268e0_set));
-    return objects->Unk_1158640(reinterpret_cast<const Unk_23d4470_Callable&>(is));
-}
-
 }  // namespace
 
 // 0x7101228980
@@ -187,10 +149,11 @@ void Unk_1228980(Unk_1228980_Self* self) {
     const Unk_1228980_Items items = camp->field_90.field_0;
     {
         Unk_239a418_Ref<Unk_1158640_Owner> objects = self->Unk_Camp().field_358;
-        ForEach(objects.m_ptr,
-                Unk_ea2670(Captures{&items, &reward, &visit, friendship, self, experience},
-                           Unk_TableOf(&Unk_122bb20, &Unk_122bc80_update, &Unk_122be90_set,
-                                       &Unk_122beb0_set)));
+        Unk_1157ef0_ForEach(
+            objects.m_ptr,
+            Unk_ea2670(Captures{&items, &reward, &visit, friendship, self, experience},
+                       Unk_TableOf(&Unk_122bb20, &Unk_122bc80_update, &Unk_122be90_set,
+                                   &Unk_122beb0_set)));
     }
     Unk_239a418_Ref2<Unk_239a418> party = Unk_GetParty();
     for (u32 slot = 0; slot < Unk_CountPokemon(party); ++slot) {
@@ -200,9 +163,10 @@ void Unk_1228980(Unk_1228980_Self* self) {
         bool isThere;
         {
             Unk_239a418_Ref<Unk_1158640_Owner> objects = camp->field_358;
-            isThere = Find(objects.m_ptr,
-                           Unk_ea2670(&pokemon, Unk_TableOf(&Unk_122bed0, &Unk_122bf20_update,
-                                                            &Unk_122bf30_set, &Unk_122bf40_set)))
+            isThere = Unk_1158640_Find(
+                          objects.m_ptr,
+                          Unk_ea2670(&pokemon, Unk_TableOf(&Unk_122bed0, &Unk_122bf20_update,
+                                                           &Unk_122bf30_set, &Unk_122bf40_set)))
                           .m_ptr != nullptr;
         }
         if (isThere)
