@@ -16,7 +16,7 @@ struct Unk_5e3870 {
     Unk_5e3870(Unk_239a418* object, const u8* data);
 
     const void* field_0;
-    Unk_239a418_Ref<Unk_239a418> field_8;
+    Unk_239a418_Ref2<Unk_239a418> field_8;
 };
 bool Unk_5e3aa0(const Unk_239a360_Weak* weak);
 
@@ -57,8 +57,6 @@ void Unk_e8f950(Unk_236d3d8* self, const char* path, void* heap, void* archive) 
 }
 
 // 0x7100e97ce0
-// NON_MATCHING: the original makes the list's address once for the test and again for the store;
-// here one register keeps it.
 void Unk_e97ce0(Unk_e97ce0_Self* self, const Unk_11069b0_String& path, void* heap) {
     self->field_8 = heap;
     Unk_5dd790_Load(self->field_10, Unk_c49fc0_Path(path).Name(), heap);

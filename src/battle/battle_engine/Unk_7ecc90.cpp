@@ -29,8 +29,8 @@ struct Unk_7ecc90_Pokes {
         field_f0[pokeId].Reset();
     }
 
-    Unk_239a418_Ref<Unk_239a418> field_0[0x1e];
-    Unk_239a418_Ref<Unk_239a418> field_f0[0x1e];
+    Unk_239a418_Ref2<Unk_239a418> field_0[0x1e];
+    Unk_239a418_Ref2<Unk_239a418> field_f0[0x1e];
 };
 
 struct Unk_7ecc90_Con {
@@ -73,7 +73,6 @@ static inline Unk_7ee6b0* Unk_7ecc90_At(Unk_7ecc90_Con* self, u8 position) {
 }
 
 // 0x71007ec8b0
-// NON_MATCHING: the loop counts offsets from self's start and reads both references again.
 void Unk_7ec8b0(void* a0) {
     Unk_7ecc90_Con* self = static_cast<Unk_7ecc90_Con*>(a0);
     for (u32 i = 0; i < 0x1e; ++i)
