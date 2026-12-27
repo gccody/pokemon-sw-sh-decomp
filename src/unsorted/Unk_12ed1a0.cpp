@@ -39,7 +39,8 @@ void Unk_12ee9e0_set(const Unk_12ee9e0*, Unk_12ee9e0_arg1*) __attribute__((visib
 void Unk_12ee9f0_set(const Unk_12ee9f0*, Unk_12ee9f0_arg1*) __attribute__((visibility("hidden")));
 void* Unk_12d2130(void*);
 u32 Unk_763630(void*, u32);
-void Unk_12ed4a0(void*);
+struct Unk_12ed9e0_Self;
+void Unk_12ed4a0(Unk_12ed9e0_Self*);
 void Unk_12ed920(void*);
 struct Unk_12ed9e0_Self;
 void Unk_12ed9e0(Unk_12ed9e0_Self*);
@@ -69,7 +70,7 @@ void Unk_12ed1a0(void* a0) {
         self->field_5da[i] = Unk_763630(data, i) != 0x1f;
     }
     self->field_600 = -1;
-    Unk_12ed4a0(self);
+    Unk_12ed4a0(reinterpret_cast<Unk_12ed9e0_Self*>(self));
     Unk_12ed920(self);
     Unk_12ed9e0(reinterpret_cast<Unk_12ed9e0_Self*>(self));
 }

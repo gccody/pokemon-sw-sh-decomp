@@ -8,6 +8,7 @@
 
 #include "contents/common/framework.h"
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_132aeb0_Callable.h"
 
 struct Unk_e7f7c0;
 struct Unk_132b470;
@@ -30,63 +31,12 @@ void Unk_132ba20_set(const Unk_132ba20* self, Unk_132ba20* value)
 void Unk_132ba30_set(const Unk_132ba30* self, Unk_132ba30* value)
     __attribute__((visibility("hidden")));
 
-class Unk_24306f8;
-
-// A type-erased callable (as Unk_c6e010_Callable, src/unsorted/Unk_c6e010_Callable.h) that
-// captures the view and a button's index.
-class Unk_24306f8_Callable {
-public:
-    struct Ops {
-        void (*field_0)(void*);
-        void (*field_8)(void*);
-        void (*field_10)(const void*, void*);
-        void (*field_18)(void*, void*);
-    };
-    struct Closure {
-        Unk_24306f8* field_0;
-        u32 field_8;
-    };
-
-    Unk_24306f8_Callable(Unk_24306f8* view, u32 index) {
-        Closure* closure = reinterpret_cast<Closure*>(&field_20);
-        closure->field_0 = view;
-        closure->field_8 = index;
-        field_0.field_0 = reinterpret_cast<void (*)(void*)>(&Unk_132b9f0_set);
-        field_0.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_132ba10_update);
-        field_0.field_10 = reinterpret_cast<void (*)(const void*, void*)>(&Unk_132ba20_set);
-        field_0.field_18 = reinterpret_cast<void (*)(void*, void*)>(&Unk_132ba30_set);
-    }
-    ~Unk_24306f8_Callable() { Unk_Reset(); }
-
-    Unk_24306f8_Callable& operator=(const Unk_24306f8_Callable& other) {
-        Unk_Reset();
-        if (other.field_0.field_10) {
-            other.field_0.field_10(other.field_20, field_20);
-            field_0 = other.field_0;
-        }
-        return *this;
-    }
-
-    Ops field_0 = {};
-    alignas(16) u8 field_20[0x60];
-
-private:
-    void Unk_Reset() {
-        if (void (*dispose)(void*) = field_0.field_8) {
-            field_0 = Ops();
-            dispose(field_20);
-        }
-    }
-};
-PKMN_SIZE_ASSERT(Unk_24306f8_Callable, 0x80);
-PKMN_SIZE_ASSERT(Unk_24306f8_Callable::Closure, 0x10);
-
 // A button of a view's panes, by its name's hash.
 struct Unk_e83f20_Button : Unk_239a418 {
     u8 _60[0xf8 - 0x60];
     u64 field_f8;
     u8 _100[0x150 - 0x100];
-    Unk_24306f8_Callable field_150;
+    Unk_132aeb0_Callable field_150;
 };
 PKMN_OFFSET_ASSERT(Unk_e83f20_Button, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_e83f20_Button, field_150, 0x150);
@@ -134,7 +84,8 @@ public:
         Unk_239a418_Ref<Unk_e83f20_Button> button(
             static_cast<Unk_e83f20_Button*>(Unk_e83f20(&field_100, &name)));
         UNK_CHECK(button.m_ptr != nullptr);
-        const Unk_24306f8_Callable callable(this, index);
+        const Unk_132aeb0_Callable callable(&Unk_132b9f0_set, &Unk_132ba10_update, &Unk_132ba20_set,
+                                            &Unk_132ba30_set, this, index);
         button.m_ptr->field_150 = callable;
         return button;
     }
