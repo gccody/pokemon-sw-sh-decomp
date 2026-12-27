@@ -98,13 +98,9 @@ Unk_23982a8* Unk_11a6560(Unk_241b640* self) {
 }
 
 // 0x71011a6660
-// NON_MATCHING: the original keeps the object's +0x50 interface (formed by the
-// vtable load's writeback) and takes 0x50 off it for the result; clang folds
-// the two back to the object's pointer here. With the object's null test
-// (Unk_DynamicCast) the subtraction stays, but so does the test.
 Unk_27e9f48* Unk_11a6660(Unk_241b640* self) {
     Unk_239a418_Ref<Unk_241b428> object = Unk_11632b0(self);
     // The object is taken as there is one.
-    Unk_239a498& interface = *object.m_ptr;
+    Unk_239a498& interface = *object.Get();
     return Unk_11a6560_Cast<Unk_27e9f48>(&interface);
 }

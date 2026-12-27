@@ -112,11 +112,9 @@ Unk_239a418_Ref<Unk_239cde8> Unk_6243c0_Owner::Unk_6243c0(Unk_6228f0_Shader* sha
 }
 
 // 0x7100624cc0
-// NON_MATCHING: the original doesn't merge the two tests of the object: a null one goes through
-// the release of what was moved from.
 Unk_239a418_Ref<Unk_239cde8> Unk_6243c0_Owner::Unk_624cc0(Unk_6228f0_Shader* shader, s32 mesh) {
     Unk_239a418_Ref<Unk_239cde8> object = std::move(Unk_Make(shader, mesh));
     if (object.Get() != nullptr)
-        reinterpret_cast<Unk_5cfaf0_Name&>(object.Get()->field_80) = Unk_239b890.Unk_5cfad0();
+        reinterpret_cast<Unk_5cfaf0_Name&>(object.m_ptr->field_80) = Unk_239b890.Unk_5cfad0();
     return object;
 }
