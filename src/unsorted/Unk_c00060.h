@@ -98,10 +98,21 @@ public:
     u8 _150[0x598 - 0x150];
     // How many there are isn't known.
     Unk_239a418_Ref<Unk_239a418> field_598[1];
+    u8 _5a0[0x7a0 - 0x5a0];
+    s32 field_7a0;
+    u8 _7a4[0x7d0 - 0x7a4];
+    // Which kinds of command may set the number at +0x7a0, and that one did.
+    bool field_7d0;
+    bool field_7d1;
+    bool field_7d2;
+    bool field_7d3;
+    bool field_7d4;
 };
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(Unk_23d9690, field_598, 0x598);
+PKMN_OFFSET_ASSERT(Unk_23d9690, field_7a0, 0x7a0);
+PKMN_OFFSET_ASSERT(Unk_23d9690, field_7d0, 0x7d0);
 
 extern template Unk_239a418_Ref<Unk_23d9690> Unk_Lock<Unk_23d9690>(Unk_239a418_Handle*);
