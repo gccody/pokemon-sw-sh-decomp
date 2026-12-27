@@ -35,6 +35,7 @@ PKMN_SIZE_ASSERT(Unk_ed3140_Vector, 0x10);
 struct Unk_ed3140_Matrix {
     float32x4_t rows[4];
 };
+PKMN_SIZE_ASSERT(Unk_ed3140_Matrix, 0x40);
 
 // The point `p` (its w is 1) after the matrix.
 inline float32x4_t Unk_ed3140_Transform(Unk_ed3140_Matrix m, float32x4_t p) {

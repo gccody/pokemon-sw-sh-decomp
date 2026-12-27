@@ -64,6 +64,7 @@ struct Unk_179dcc0_Scale {
     f32 field_0;
     f32 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_179dcc0_Scale, 0x8);
 
 // The properties a layout is built with, as a part (Unk_179d270.cpp).
 struct Unk_179dcc0_Reader;
@@ -176,6 +177,7 @@ PKMN_OFFSET_ASSERT(Unk_179dcc0_Stack, field_28, 0x28);
 struct Unk_179dcc0_ControlSource {
     u8 _0[0x40];
 };
+PKMN_SIZE_ASSERT(Unk_179dcc0_ControlSource, 0x40);
 struct Unk_179dcc0_Controls {
     virtual void vf0();
     virtual void vf1();
@@ -185,6 +187,7 @@ struct Unk_179dcc0_Controls {
 struct Unk_179dcc0_Panes {
     void* field_0[8];
 };
+PKMN_SIZE_ASSERT(Unk_179dcc0_Panes, 0x40);
 
 struct Unk_179dcc0_BuildArgs {
     Unk_179dcc0_Scale field_0;

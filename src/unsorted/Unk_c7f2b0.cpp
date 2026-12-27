@@ -40,6 +40,7 @@ struct Unk_c7f2b0_Shared {
     Unk_c7f2b0_Model* field_0;
     void* field_8;
 };
+PKMN_SIZE_ASSERT(Unk_c7f2b0_Shared, 0x10);
 struct Unk_c7f2b0_Self {
     template <class F>
     void Unk_ForEach(F function) {

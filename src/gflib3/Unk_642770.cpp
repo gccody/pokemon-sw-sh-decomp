@@ -140,6 +140,7 @@ struct Unk_642770_RasterizerInfo {
     u16 field_4_4 : 12;
     u8 _6[0x3a];
 };
+PKMN_SIZE_ASSERT(Unk_642770_RasterizerInfo, 0x40);
 struct Unk_642770_DepthInfo {
     u8 field_0;
     u8 _1[3];
@@ -148,6 +149,7 @@ struct Unk_642770_DepthInfo {
     u16 field_4_2 : 14;
     u8 _6[0x3a];
 };
+PKMN_SIZE_ASSERT(Unk_642770_DepthInfo, 0x40);
 struct Unk_642770_Target {
     u8 field_0_0 : 1;
     u8 field_0_1 : 7;

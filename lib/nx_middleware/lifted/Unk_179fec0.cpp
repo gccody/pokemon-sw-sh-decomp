@@ -166,6 +166,7 @@ struct Unk_179fca0_Texture {
 
     Unk_24935b8* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_179fca0_Texture, 0x8);
 struct Unk_179fca0_Item {
     Unk_179fca0_Texture field_0;
     Unk_179fca0_Entry field_8;

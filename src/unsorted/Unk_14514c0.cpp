@@ -22,6 +22,7 @@ struct Unk_14514c0_List {
 
     u8 field_0[4];
 };
+PKMN_SIZE_ASSERT(Unk_14514c0_List, 0x4);
 
 struct Unk_14514c0_Self {
     bool Unk_HasFirst() {
@@ -53,6 +54,7 @@ struct Unk_14514c0_Choice {
     u32 field_0;
     bool field_4;
 };
+PKMN_SIZE_ASSERT(Unk_14514c0_Choice, 0x8);
 struct Unk_14514c0_Params {
     u8 _0[0x320];
     Unk_14514c0_Choice field_320[4];

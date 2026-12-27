@@ -13,6 +13,7 @@ struct Unk_1052f70_Object_0 {
     virtual void vf0();
     u8 _8[0x40];
 };
+PKMN_SIZE_ASSERT(Unk_1052f70_Object_0, 0x48);
 
 struct Unk_1052f70_Object : Unk_1052f70_Object_0, Unk_1052f70_Object_48 {
     u8 _50[0x10];
@@ -46,6 +47,7 @@ public:
 private:
     Unk_1052f70_Object* m_ptr;
 };
+PKMN_SIZE_ASSERT(Unk_1052f70_Ref, 0x8);
 
 // Five objects and the id they came with.
 struct Unk_1052f70_Packet {
@@ -129,6 +131,7 @@ struct Unk_1052f70_Weak {
     Unk_1052f70_Handle* m_handle;
     Unk_1052f70_Listener* m_ptr;
 };
+PKMN_SIZE_ASSERT(Unk_1052f70_Weak, 0x10);
 
 struct Unk_240b460_0 {
     virtual ~Unk_240b460_0();
@@ -136,6 +139,7 @@ struct Unk_240b460_0 {
     virtual void vf3();
     u8 _8[0x40];
 };
+PKMN_SIZE_ASSERT(Unk_240b460_0, 0x48);
 struct Unk_240b460_48 {
     virtual void vf48_0();
     virtual void vf48_1();

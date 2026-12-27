@@ -99,17 +99,20 @@ void Unk_f8d330(void* a0) {
 struct Unk_143c600_Item {
     u64 field_0[2];
 };
+PKMN_SIZE_ASSERT(Unk_143c600_Item, 0x10);
 struct Unk_143c600_Source {
     u64 Size() const { return field_8 - field_0; }
 
     Unk_143c600_Item* field_0;
     Unk_143c600_Item* field_8;
 };
+PKMN_SIZE_ASSERT(Unk_143c600_Source, 0x10);
 struct Unk_143c600_Holder {
     void Set(void* source) { field_0 = static_cast<Unk_143c600_Source*>(source); }
     u64 Size() const { return field_0->field_8 - field_0->field_0; }
     Unk_143c600_Source* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_143c600_Holder, 0x8);
 struct Unk_143c600_Self {
     u8 _0[0x5d8];
     Unk_143c600_Holder field_5d8;

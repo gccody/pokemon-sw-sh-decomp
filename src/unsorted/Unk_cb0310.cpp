@@ -27,6 +27,7 @@ PKMN_OFFSET_ASSERT(Unk_cb0310_Owner, field_3e8, 0x3e8);
 struct Unk_23e1050_Vector {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_23e1050_Vector, 0x10);
 struct Unk_23e1050_Matrix {
     Unk_23e1050_Vector rows[4];
 };
