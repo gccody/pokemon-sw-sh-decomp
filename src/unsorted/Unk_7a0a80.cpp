@@ -1,6 +1,8 @@
 // Scope: common
 #include <types.h>
 #include <utility>
+
+#include "gflib3/Unk_239a4c0.h"
 template <class T>
 struct Unk_WalkOver {
     T* m_at;
@@ -239,4 +241,54 @@ void Unk_923030(void* a0) {
     self->field_e0.Unk_Erase(Unk_RemoveWith(self->field_e0.Unk_Begin(), self->field_e0.Unk_End(),
                                             [](Unk_923030_Element x) { return x.field_8; }),
                              self->field_e0.Unk_End());
+}
+
+struct Unk_1459f60_Element {
+    u32 field_0;
+    u16 field_4;
+    u16 field_6;
+    bool field_8;
+};
+
+class Unk_1459f60_Object : public Unk_239a4c0_Base, public Unk_239a4f8 {
+public:
+    u8 _50[0x90];
+    Unk_WalkedOver<Unk_1459f60_Element> field_e0;
+};
+PKMN_OFFSET_ASSERT(Unk_1459f60_Object, field_e0, 0xe0);
+
+struct Unk_1459f60_Key {
+    u8 _0[6];
+    u16 field_6;
+};
+
+struct Unk_1459f60_Self {
+    u8 _0[0x68];
+    Unk_239a4c0_Ref<Unk_1459f60_Object> field_68;
+};
+PKMN_OFFSET_ASSERT(Unk_1459f60_Self, field_68, 0x68);
+
+// What 0x710145ccd0 does.
+inline void Unk_1459f60_Sweep(Unk_1459f60_Object* self) {
+    self->field_e0.Unk_Erase(Unk_RemoveWith(self->field_e0.Unk_Begin(), self->field_e0.Unk_End(),
+                                            [](Unk_1459f60_Element x) { return x.field_8; }),
+                             self->field_e0.Unk_End());
+}
+
+// Marks the element with the number and sweeps the marked ones out.
+// 0x7101459f60
+void Unk_1459f60(void* a0, void* a1) {
+    Unk_1459f60_Self* self = static_cast<Unk_1459f60_Self*>(a0);
+    const Unk_1459f60_Key* key = static_cast<const Unk_1459f60_Key*>(a1);
+    Unk_239a4c0_Ref<Unk_1459f60_Object> object(self->field_68);
+    const u32 count = static_cast<u16>(self->field_68.m_ptr->field_e0.m_count);
+    if (count == 0)
+        return;
+    for (u64 i = 0; i < count; ++i) {
+        if (key->field_6 == object.m_ptr->field_e0.m_first[i].field_6) {
+            object.m_ptr->field_e0.m_first[i].field_8 = true;
+            Unk_1459f60_Sweep(object.m_ptr);
+            break;
+        }
+    }
 }
