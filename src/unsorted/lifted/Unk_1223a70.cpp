@@ -261,15 +261,6 @@ Unk_122caa0_Self_8* Unk_122caa0(void* a0, void* a1) {
     return p1;
 }
 
-// 0x710122cb80
-void Unk_122cb80(void*, void* a1) {
-    void** p1_ = static_cast<void**>(a1);
-    void* p0 = *p1_;
-    u64 l0;
-    l0 = 0x10;
-    Unk_619060(static_cast<Unk_619060_0*>(p0), true, *&l0);
-}
-
 // 0x710122cca0
 void Unk_122cca0(void* a0, void* a1) {
     u32** self = static_cast<u32**>(a0);
