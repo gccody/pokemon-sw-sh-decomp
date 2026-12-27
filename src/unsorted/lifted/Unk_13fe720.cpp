@@ -315,63 +315,6 @@ void Unk_13fe720(void* a0, bool a1) {
     reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p0->field_48)->vf3();
 }
 
-// 0x7101400f90
-Unk_24374c8::Unk_24374c8() : Unk_239a418() {
-    field_60 = 0;
-    field_68 = 0;
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v2;
-    if (r0 != nullptr) {
-        u64 v0 = r0->field_80;
-        if (v0 != 0) {
-            u64 v1 = reinterpret_cast<u64*>(reinterpret_cast<u8*>(r0) - 0x8)[v0];
-            v2 = v1;
-        } else {
-            v2 = 0;
-        }
-    } else {
-        v2 = 0;
-    }
-    u64 v3;
-    if (v2 == 0) {
-        u64 r1 = Unk_65d700();
-        v3 = r1;
-    } else {
-        v3 = v2;
-    }
-    field_70 = v3;
-    field_78 = 0;
-    field_80 = 0;
-    field_88 = 0;
-    Unk_17e9010_Result* r2 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v6;
-    if (r2 != nullptr) {
-        u64 v4 = r2->field_80;
-        if (v4 != 0) {
-            u64 v5 = reinterpret_cast<u64*>(reinterpret_cast<u8*>(r2) - 0x8)[v4];
-            v6 = v5;
-        } else {
-            v6 = 0;
-        }
-    } else {
-        v6 = 0;
-    }
-    u64 v7;
-    if (v6 == 0) {
-        u64 r3 = Unk_65d700();
-        v7 = r3;
-    } else {
-        v7 = v6;
-    }
-    field_90 = v7;
-    field_98 = 0;
-    field_a0 = 0;
-    field_a8 = 0;
-    field_b0 = 0x3f800000;
-    field_b8 = 0;
-    field_c0 = 0;
-}
-
 // 0x7101401b50
 Unk_1401b50_Return Unk_1401b50(u64 a0) {
     Unk_1401b50_Return result;

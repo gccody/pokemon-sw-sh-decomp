@@ -9,7 +9,10 @@
 // vtable 0x7102431778 (its virtual functions: src/unsorted/virtual/Unk_1344400.cpp).
 class Unk_2431778 : public Unk_23f4e40 {
 public:
-    Unk_2431778() {}
+    Unk_2431778() {
+        field_a8 = -1;
+        field_170 = -1;
+    }
     ~Unk_2431778() override;
     const Unk_239a418_Type* vf_type() override;
     u32 vf7(Unk_23f4e40_Context*) override;
@@ -29,13 +32,13 @@ public:
     Unk_239a418_Ref<Unk_239a418> field_98;
     s32 field_a0 = -1;
     u32 field_a4 = 0;
-    s64 field_a8 = -1;
+    s64 field_a8;
     Entry field_b0[4];
     u32 field_f0 = 0;
     s32 field_f4 = -1;
     u64 field_f8 = 0;
     u64 field_100[14] = {};
-    s64 field_170 = -1;
+    s64 field_170;
     u8 _178[0x18];
     bool field_190 = true;
     s32 field_194 = -1;
@@ -54,6 +57,6 @@ PKMN_OFFSET_ASSERT(Unk_2431778, field_1a8, 0x1a8);
 PKMN_SIZE_ASSERT(Unk_2431778, 0x1b0);
 
 // 0x71013448e0
-// NON_MATCHING: the original stores field_f0 and field_f4 as one, and the constants' stores are in
-// another order.
+// NON_MATCHING: the original has the constant of field_a8 and field_170 before the one of field_f0
+// and field_f4, and stores them in another order.
 template Unk_2431778* Unk_New::Create<Unk_2431778>(Unk_239a418_Allocator*);
