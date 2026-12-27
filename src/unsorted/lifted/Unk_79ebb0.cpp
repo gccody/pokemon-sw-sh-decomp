@@ -306,36 +306,6 @@ struct Unk_7a45d0_Self {
     u64 field_e0;
 };
 PKMN_OFFSET_ASSERT(Unk_7a45d0_Self, field_e0, 0xe0);
-struct Unk_7a6bc0_Self_0 {
-    u8 _0[0x4c0];
-    u64 field_4c0;
-    u8 _4c8[0x104];
-    u32 field_5cc;
-    u8 _5d0[0x70];
-    s32 field_640;
-    s32 field_644;
-    s32 field_648;
-};
-PKMN_OFFSET_ASSERT(Unk_7a6bc0_Self_0, field_4c0, 0x4c0);
-PKMN_OFFSET_ASSERT(Unk_7a6bc0_Self_0, field_5cc, 0x5cc);
-PKMN_OFFSET_ASSERT(Unk_7a6bc0_Self_0, field_640, 0x640);
-PKMN_OFFSET_ASSERT(Unk_7a6bc0_Self_0, field_644, 0x644);
-PKMN_OFFSET_ASSERT(Unk_7a6bc0_Self_0, field_648, 0x648);
-struct Unk_7a6c30_Self_0 {
-    u8 _0[0x4c0];
-    u64 field_4c0;
-    u8 _4c8[0x104];
-    u32 field_5cc;
-    u8 _5d0[0x70];
-    u32 field_640;
-    u32 field_644;
-    u32 field_648;
-};
-PKMN_OFFSET_ASSERT(Unk_7a6c30_Self_0, field_4c0, 0x4c0);
-PKMN_OFFSET_ASSERT(Unk_7a6c30_Self_0, field_5cc, 0x5cc);
-PKMN_OFFSET_ASSERT(Unk_7a6c30_Self_0, field_640, 0x640);
-PKMN_OFFSET_ASSERT(Unk_7a6c30_Self_0, field_644, 0x644);
-PKMN_OFFSET_ASSERT(Unk_7a6c30_Self_0, field_648, 0x648);
 struct Unk_7a7980_Self {
     u8 _0[0xb0];
     void* field_b0;
@@ -821,42 +791,6 @@ u8 Unk_7a45d0(void* a0, u32 a1) {
     Unk_7a45d0_Self* self = static_cast<Unk_7a45d0_Self*>(a0);
     u8 v0 = reinterpret_cast<Unk_7a45d0_S0*>(self->field_e0 + (static_cast<u64>(a1) << 3))->field_4;
     return v0;
-}
-
-// 0x71007a6bc0
-u64 Unk_7a6bc0(void* a0) {
-    Unk_7a6bc0_Self_0** self = static_cast<Unk_7a6bc0_Self_0**>(a0);
-    Unk_7a6bc0_Self_0* p0 = *self;
-    s32 v0 = p0->field_648;
-    if (static_cast<u32>(v0) >= 2) {
-        s32 v1 = p0->field_640;
-        p0->field_640 = (v1 < 1 ? v0 : v1) - 1;
-        p0->field_644 = v1;
-        p0->field_5cc = 1;
-    }
-    u64 v2 = p0->field_4c0;
-    if (v2 != 0) {
-        return Unk_1500c40(v2);
-    }
-    return v2;
-}
-
-// 0x71007a6c30
-u64 Unk_7a6c30(void* a0) {
-    Unk_7a6c30_Self_0** self = static_cast<Unk_7a6c30_Self_0**>(a0);
-    Unk_7a6c30_Self_0* p0 = *self;
-    u32 v0 = p0->field_648;
-    if (v0 >= 2) {
-        u32 v1 = p0->field_640;
-        p0->field_640 = v1 + 1 >= v0 ? 0 : v1 + 1;
-        p0->field_644 = v1;
-        p0->field_5cc = 2;
-    }
-    u64 v2 = p0->field_4c0;
-    if (v2 != 0) {
-        return Unk_1500c40(v2);
-    }
-    return v2;
 }
 
 // 0x71007a7980
