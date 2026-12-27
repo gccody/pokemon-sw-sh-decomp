@@ -74,9 +74,9 @@ template void Unk_2771620_Vector<Unk_5f9f50*>::__push_back_slow_path<Unk_5f9f50*
 template void Unk_2771620_Vector<u64>::__push_back_slow_path<u64 const&>(u64 const&);
 
 // 0x7100c65ea0
-struct Unk_c65ea0;
-template void Unk_2771620_Vector<Unk_c65ea0*>::__push_back_slow_path<Unk_c65ea0* const&>(
-    Unk_c65ea0* const&);
+struct Unk_23dcc30;
+template void Unk_2771620_Vector<Unk_23dcc30*>::__push_back_slow_path<Unk_23dcc30* const&>(
+    Unk_23dcc30* const&);
 
 // 0x7100c687b0
 struct Unk_c687b0;

@@ -41,7 +41,7 @@ public:
     // vf7 says no).
     u32 Unk_e9d4b0(Unk_23f4e40_Context* context);
 
-    Unk_239a418_Ref<Unk_239a418> field_60;
+    Unk_239a418_Ref<Unk_23f4e40> field_60;  // the next one
     u32 field_68;
     u32 field_6c;
     Unk_239a418_Ref<Unk_239a418> field_70;
