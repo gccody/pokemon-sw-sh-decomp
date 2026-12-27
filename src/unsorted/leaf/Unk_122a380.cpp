@@ -660,42 +660,6 @@ void Unk_122b890_set(const Unk_122b890* self, Unk_122b890_arg1* value) {
     value->field_0 = self->field_0;
 }
 
-// 0x710122b9e0
-void Unk_122b9e0_update() {}
-
-// 0x710122b9f0
-void Unk_122b9f0_update() {}
-
-// 0x710122ba00
-void Unk_122ba00_update() {}
-
-// 0x710122ba50
-void Unk_122ba50_update() {}
-
-// 0x710122ba60
-void Unk_122ba60_update() {}
-
-// 0x710122ba70
-void Unk_122ba70_update() {}
-
-// 0x710122bab0
-void Unk_122bab0_update() {}
-
-// 0x710122bac0
-void Unk_122bac0_update() {}
-
-// 0x710122bad0
-void Unk_122bad0_update() {}
-
-// 0x710122baf0
-void Unk_122baf0_update() {}
-
-// 0x710122bb00
-void Unk_122bb00_update() {}
-
-// 0x710122bb10
-void Unk_122bb10_update() {}
-
 // 0x710122bc80
 void Unk_122bc80_update() {}
 
