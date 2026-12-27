@@ -468,8 +468,6 @@ void Unk_12bfa20(void* a0, u64* names) {
                                                   &Unk_12c32b0_set, &Unk_12c32c0_set));
 }
 
-// NON_MATCHING: the original hashes the five texts' names in a loop that's unrolled late, so the
-// last choice stays a branch; the names aren't known, and with their hashes it's a csel.
 // 0x71012c0410
 void Unk_12c0410(void* a0, u32) {
     Unk_12c0410_View* self = static_cast<Unk_12c0410_View*>(a0);
@@ -485,10 +483,11 @@ void Unk_12c0410(void* a0, u32) {
         const u32 index = list->field_10;
         if (list->field_18 == index || list->field_1c == index)
             text = 0x1a38ec75296b3293;
-        else if (list->field_104 == index || list->field_e0 == index || list->field_e4 == index)
-            text = 0x1a38f075296b395f;
-        else
+        else if (list->field_104 != index && list->field_e0 != index && list->field_e4 != index) {
             text = 0x1a38eb75296b30e0;
+        } else {
+            text = 0x1a38f075296b395f;
+        }
     }
     Unk_12bf910(self, text, 0xf711f234e7fad910, Unk_ByValue(object));
 }

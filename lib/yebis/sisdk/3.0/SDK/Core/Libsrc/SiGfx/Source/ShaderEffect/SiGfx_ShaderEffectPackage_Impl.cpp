@@ -383,16 +383,6 @@ bool Unk_5692a0_Sorter::Unk_5692a0(s64 count, ISiGfxShaderEffectPackage::ShaderE
 
 // 0x7100568e60: ends a change: the effects' data sorted by hash, and the
 // definitions and variations they use, each once, with their indices
-// NON_MATCHING: 12 bytes longer. The loops have s32 indices (an s64 index
-// tested against the s32 count gives `lsl x8, x1, #32; cmp x8, #1` for the
-// guards, where the original has `cmp w1, #1`), and each search's index starts
-// at -1 and is tested `< 0` (tested `== count` the found path keeps a compare
-// the original doesn't have). What's left: the data and the variation's index
-// are in x21/x28 the other way round, and the definitions' growth is a
-// branch here where the original selects it (`csinc`, `csel`; the
-// variations' growth is a branch in both). Tried: an s64 main loop, the
-// index declared first, the two stores swapped, the data read again for the
-// stores, a helper returning the index.
 bool SiGfxShaderEffectPackage::vf13(ISiIOStream*) {
     if (field_138 < 1) {
         return false;
@@ -451,12 +441,14 @@ bool SiGfxShaderEffectPackage::vf13(ISiIOStream*) {
         }
         data->field_40 = definitionIndex;
         data->field_44 = variationIndex;
-        if (added) {
+        if (!added) {
+            if (variationIndex != definition->vf8()) {
+                return false;
+            }
+        } else {
             field_280.Unk_Add(definition);
             definition->vf2();
             reinterpret_cast<SiGfxShaderEffectDefinition*>(definition)->field_a8 = variationIndex;
-        } else if (variationIndex != definition->vf8()) {
-            return false;
         }
     }
     return true;
