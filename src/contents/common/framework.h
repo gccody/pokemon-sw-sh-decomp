@@ -66,9 +66,12 @@ public:
         return &type;
     }
 
-    u8 _60[0x548 - 0x60];
+    u8 _60[0xb8 - 0x60];
+    u64 field_b8;  // the messages' owner (Unk_e7eb10)
+    u8 _c0[0x548 - 0xc0];
     Unk_a7bb80_Views* field_548;
 };
+static_assert(__builtin_offsetof(Unk_23f41d0, field_b8) == 0xb8, "Unk_23f41d0::field_b8");
 static_assert(__builtin_offsetof(Unk_23f41d0, field_548) == 0x548, "Unk_23f41d0::field_548");
 
 // A state's frame; it has to be there.
