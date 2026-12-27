@@ -103,7 +103,8 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_f0af10(void*, u32);
+struct Unk_f0af10_Self;
+void Unk_f0af10(Unk_f0af10_Self*, u32);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
@@ -152,7 +153,7 @@ void Unk_f05740(void* a0) {
         Unk_f05740_Result2* p9 = p8->field_0;
         p8 = p9;
     }
-    Unk_f0af10(r1, p7->field_10);
+    Unk_f0af10(reinterpret_cast<Unk_f0af10_Self*>(r1), p7->field_10);
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_78), 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_78), true, true);
 }
