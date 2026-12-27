@@ -55,7 +55,9 @@ u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 bool Unk_7ef2b0_call(void*);
 u8 Unk_82abb0(void*, u8);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
-u32 Unk_806590(void*, void*, u32, u32, void*);
+struct Unk_804630_Flow;
+struct Unk_7ee6b0;
+u32 Unk_806590(Unk_804630_Flow*, const Unk_7ee6b0*, u32, u32, bool*);
 void Unk_803c60_set(Unk_803c60*);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
@@ -84,8 +86,9 @@ void Unk_832fa0(void* a0, void*, void* a2) {
     u32 v0 = p2_->field_10;
     void* r3 = Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0));
     u32 v1 = *p3;
-    u8 l0;
-    u32 r4 = Unk_806590(r3, p2, v1, v0, &l0);
+    bool l0;
+    u32 r4 = Unk_806590(static_cast<Unk_804630_Flow*>(r3), static_cast<const Unk_7ee6b0*>(p2), v1,
+                        v0, &l0);
     if (r4 == 0) {
         return;
     }
