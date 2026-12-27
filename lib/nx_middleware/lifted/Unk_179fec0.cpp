@@ -1,5 +1,10 @@
 // Scope: common
-#include <types.h>
+#include "nx_middleware/gfx/Unk_179cc10.h"
+
+inline void* operator new(size_t, void* p) noexcept {
+    return p;
+}
+
 template <u64 N>
 inline bool Unk_Equal(const char* a, const char* b) {
     for (u64 i = 0; i < N; ++i) {
@@ -133,3 +138,77 @@ void Unk_179fec0(void* a0, void* a1) {
     p2->field_18 = p3;
 }
 
+
+// A texture that a name makes, 0x60 bytes.
+class Unk_24935b8 {
+public:
+    explicit Unk_24935b8(void* name);
+    virtual ~Unk_24935b8();
+
+    void* field_8;
+    void* field_10;  // its name
+    u8 _18[0x48];
+};
+PKMN_OFFSET_ASSERT(Unk_24935b8, field_10, 0x10);
+PKMN_SIZE_ASSERT(Unk_24935b8, 0x60);
+
+// One of the textures in the list, and the array they are in.
+struct Unk_179fca0_Entry {
+    Unk_17b9b80_Result* field_0;
+    void* field_8;
+    const char* field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_179fca0_Entry, field_10, 0x10);
+PKMN_SIZE_ASSERT(Unk_179fca0_Entry, 0x18);
+// The texture of an item.
+struct Unk_179fca0_Texture {
+    explicit Unk_179fca0_Texture(Unk_24935b8* texture) : field_0(texture) {}
+
+    Unk_24935b8* field_0;
+};
+struct Unk_179fca0_Item {
+    Unk_179fca0_Texture field_0;
+    Unk_179fca0_Entry field_8;
+    Unk_179cc10_ListNode field_20;
+};
+PKMN_OFFSET_ASSERT(Unk_179fca0_Item, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_179fca0_Item, field_20, 0x20);
+PKMN_SIZE_ASSERT(Unk_179fca0_Item, 0x30);
+struct Unk_179fca0_Items {
+    Unk_179fca0_Item* field_0;
+    s32 field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_179fca0_Items, field_8, 0x8);
+struct Unk_179fca0_Self {
+    u8 _0[0x18];
+    char* field_18;
+    u8 _20[0x8];
+    Unk_179fec0_Self_28* field_28;
+    Unk_179fca0_Items* field_30;
+    Unk_179cc10_List field_38;
+    s32 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_179fca0_Self, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_179fca0_Self, field_28, 0x28);
+PKMN_OFFSET_ASSERT(Unk_179fca0_Self, field_48, 0x48);
+struct Unk_17ad690_Found;
+
+// 0x710179fca0
+Unk_17ad690_Found* Unk_179fca0(void* a0, const char* name) {
+    Unk_179fca0_Self* self = static_cast<Unk_179fca0_Self*>(a0);
+    void* memory = Unk_27fd788(sizeof(Unk_24935b8), 0x10, Unk_27fd798);
+    Unk_24935b8* texture = memory != nullptr ? new (memory) Unk_24935b8(const_cast<char*>(name)) : nullptr;
+    Unk_179fca0_Items* items = self->field_30;
+    Unk_179fca0_Item* item = &items->field_0[items->field_8];
+    ++items->field_8;
+    item->field_0 = Unk_179fca0_Texture(texture);
+    item->field_8 = Unk_179fca0_Entry();
+    self->field_38.push_back(&item->field_20);
+    ++self->field_48;
+    Unk_17b9b80_Result* entry = Unk_17b9b80(self->field_18, item->field_0.field_0->field_10);
+    const char* key = self->field_18 + entry->field_4;
+    Unk_17b9b80_Result* found = Unk_179fec0_Find(self->field_28, key);
+    item->field_8.field_0 = found != nullptr ? found : entry;
+    item->field_8.field_10 = key;
+    return reinterpret_cast<Unk_17ad690_Found*>(texture);
+}
