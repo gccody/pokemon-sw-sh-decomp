@@ -18,6 +18,9 @@ void Unk_15cf460(nn::nex::qBuffer* self);
 void Unk_15cf360(nn::nex::qBuffer* self, const nn::nex::qBuffer& other);
 void Unk_15b6e10(void* p);
 
+// The linker kept the copy of src/unsorted/net_request/Unk_10a5230.cpp.
+extern template void Unk_Tree<u8, u32>::__assign_multi(Unk_Tree<u8, u32>::const_iterator, Unk_Tree<u8, u32>::const_iterator);
+
 // nn::nex::DateTime
 class Unk_DateTime {
 public:
