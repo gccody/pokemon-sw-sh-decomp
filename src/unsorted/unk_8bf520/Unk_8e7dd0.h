@@ -9,6 +9,7 @@
 
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_c6e010_Callable.h"
+#include "unsorted/unk_8bf520/Unk_8c6550.h"
 
 // A callable (src/unsorted/Unk_c6e010_Callable.h) that takes a number.
 class Unk_23bcc08_Callable : public Unk_c6e010_Callable {
@@ -88,6 +89,7 @@ struct Unk_23bcc08_Counts {
     Unk_23bcc08_Count field_10;
 };
 
+class Unk_2443e50;
 class Unk_8e7620_Table;
 
 class Unk_23bcc08 : public Unk_23f4660 {
@@ -95,6 +97,10 @@ public:
     ~Unk_23bcc08() override;
     const Unk_239a418_Type* vf_type() override;
 
+    // Finds its panes and makes its gauge of the rank.
+    void Unk_8e70d0();
+    // Sets its texts' labels.
+    void Unk_8e7460();
     // Finds its panes and sets what they call.
     void Unk_8e7620();
     // 0x71008e7c70, not decompiled.
@@ -108,25 +114,32 @@ public:
     Unk_23bcc08_Optional field_5cc;
     u8 _5dc[4];
     u32 field_5e0;
-    u8 _5e4[0x690 - 0x5e4];
+    u64 field_5e8[3];
+    u64 field_600[5];
+    u8 _628[0x688 - 0x628];
+    u64 field_688;
     u64 field_690;
     Unk_23bcc08_Counts* field_698;
     Unk_239a418_Ref<Unk_239a418> field_6a0;
     s32 field_6a8;
-    u8 _6ac[0x6b8 - 0x6ac];
+    void* field_6b0;
     Unk_239a418_Ref<Unk_8e7620_Table> field_6b8;
     Unk_239a418_Ref<Unk_239a418> field_6c0;
     Unk_239a418_Ref<Unk_239a418> field_6c8;
     Unk_239a418_Ref<Unk_239a418> field_6d0;
     u8 _6d8[8];
     Unk_23bcc08_Callable field_6e0;
-    Unk_239a418_Ref<Unk_239a418> field_760;
+    Unk_8c6550_Ref<Unk_2443e50> field_760;
 };
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_5cc, 0x5cc);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_5e0, 0x5e0);
+PKMN_OFFSET_ASSERT(Unk_23bcc08, field_5e8, 0x5e8);
+PKMN_OFFSET_ASSERT(Unk_23bcc08, field_600, 0x600);
+PKMN_OFFSET_ASSERT(Unk_23bcc08, field_688, 0x688);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_690, 0x690);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6a8, 0x6a8);
+PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6b0, 0x6b0);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6b8, 0x6b8);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6d0, 0x6d0);
 PKMN_OFFSET_ASSERT(Unk_23bcc08, field_6e0, 0x6e0);

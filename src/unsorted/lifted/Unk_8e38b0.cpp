@@ -3,13 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_8e38b0_Self {
-    u32 field_0;
-    u8 _4[0xc];
-    u32 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_8e38b0_Self, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_8e38b0_Self, field_10, 0x10);
 struct Unk_8ea5d0_Self_10_370 {
     virtual void vf0();
     virtual void vf1();
@@ -608,32 +601,6 @@ void Unk_905d70(void*, void*, u32);
 void Unk_8ef940(void*, void*, u32);
 void Unk_8fab80(void*, u32);
 void Unk_905c70(u64, u32);
-
-// 0x71008e38b0
-bool Unk_8e38b0(void* a0) {
-    Unk_8e38b0_Self* self = static_cast<Unk_8e38b0_Self*>(a0);
-    if (self->field_0 - 3 < 8) {
-        return true;
-    }
-    u32 v0 = self->field_10;
-    switch (v0) {
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-            return true;
-        case 0:
-        case 1:
-        case 2:
-            return false;
-        default:
-            return false;
-    }
-}
 
 // 0x71008ea5d0
 void Unk_8ea5d0(u64 a0, u32 a1) {
