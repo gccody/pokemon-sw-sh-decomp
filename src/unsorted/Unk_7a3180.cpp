@@ -1,0 +1,84 @@
+// Scope: common
+// The battle's bag view (src/unsorted/Unk_7a0060.cpp) shows an item's count and
+// the pocket's two texts. Placeholder names: rename once the class is known.
+#include "contents/common/framework.h"
+#include "gflib3/Unk_239a418.h"
+
+class Unk_e7eb10_Object : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_e7eb10_Object, field_60, 0x60);
+Unk_239a418_Ref<Unk_e7eb10_Object> Unk_e7eb10(u64 owner, u32 id);
+void Unk_1315b90(void* words, u32 index, u32 value, u32 digits, u32, u32);
+struct Unk_14abe00_Parts;
+void Unk_14ac370(Unk_14abe00_Parts* parts, u64 key, u32 language);
+void Unk_67d450(Unk_239a418* messages, u64* key, Unk_239a418* text);
+
+struct Unk_7a0060_Anime {
+    u8 _0[0x10];
+    u64 field_10;
+    u64 field_18;
+    u8 _20[0x68];
+};
+PKMN_SIZE_ASSERT(Unk_7a0060_Anime, 0x88);
+PKMN_OFFSET_ASSERT(Unk_7a0060_Anime, field_10, 0x10);
+extern Unk_7a0060_Anime Unk_23a8548[];
+
+struct Unk_7a3180_Owner {
+    u8 _0[0xb0];
+    u64 field_b0;
+};
+PKMN_OFFSET_ASSERT(Unk_7a3180_Owner, field_b0, 0xb0);
+class Unk_7a3180_Window : public Unk_239a418 {
+public:
+    u8 _60[0x280];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_7a3180_Window, field_2e0, 0x2e0);
+struct Unk_7a3180_Self {
+    u8 _0[0x60];
+    Unk_7a3180_Owner* field_60;
+    u8 _68[0x248];
+    Unk_239a418_Ref<Unk_7a3180_Window> field_2b0;
+    u8 _2b8[0x484];
+    u32 field_73c;
+};
+PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_73c, 0x73c);
+
+// Puts the text on the pane. It doesn't use its last argument, but the functions here pass it on
+// (an argument that isn't used at all isn't set by its callers in the same file).
+inline void Unk_7a3180_SetPane(Unk_7a3180_Window* window, const u64& pane, u32) {
+    Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(window), reinterpret_cast<u64>(&pane), 10);
+}
+
+// 0x710079ebb0
+void Unk_79ebb0(Unk_7a3180_Self* self,
+                u64 text,
+                u64 pane,
+                Unk_239a418_Ref2<Unk_239a418> messages,
+                u32 arg4) {
+    Unk_67d450(messages.m_ptr, &text,
+               Unk_239a418_Ref2<Unk_239a418>(
+                   Unk_239a418_Ref<Unk_7a3180_Window>(self->field_2b0).m_ptr->field_2e8.m_ptr)
+                   .m_ptr);
+    Unk_7a3180_SetPane(Unk_239a418_Ref2<Unk_7a3180_Window>(self->field_2b0.m_ptr).m_ptr, pane,
+                       arg4);
+}
+
+// 0x71007a3180
+void Unk_7a3180(void* a0, u32 count) {
+    Unk_7a3180_Self* self = static_cast<Unk_7a3180_Self*>(a0);
+    if (count == 0)
+        return;
+    Unk_239a418_Ref<Unk_239a418> messages = Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60;
+    Unk_79ebb0(self, 0x09a1d19e7978dc06, Unk_23a8548[self->field_73c].field_10, messages, 0);
+    Unk_1315b90(Unk_239a418_Ref2<Unk_239a418>(
+                    Unk_239a418_Ref<Unk_7a3180_Window>(self->field_2b0).m_ptr->field_2e0.m_ptr)
+                    .m_ptr,
+                0, count, 3, 1, 1);
+    Unk_79ebb0(self, 0x09a1d29e7978ddb9, Unk_23a8548[self->field_73c].field_18, messages, 0);
+}
