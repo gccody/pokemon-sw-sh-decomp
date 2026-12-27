@@ -6,7 +6,7 @@
 #include <types.h>
 #include <vector>
 
-#include "gflib3/Unk_Callable.h"
+#include "gflib3/Unk_LambdaCallable.h"
 struct Unk_c7f2b0_Item {
     u64 _0[10];
     std::vector<f32> field_50;
@@ -73,7 +73,7 @@ void Unk_c79ee0(Unk_c7f2b0_Self* self, void* a1, const Unk_c7f2b0_Value* values,
             Unk_c776d0(self, a1, a3);
             break;
         case 3:
-            self->Unk_ForEach(Unk_Callable<void(s32, Unk_c7f2b0_Model*)>(
+            self->Unk_ForEach(Unk_LambdaCallable<void(s32, Unk_c7f2b0_Model*)>(
                 [self, values](s32 index, Unk_c7f2b0_Model* model) {
                     const Unk_c7f2b0_Entry& entry = self->field_af8[index];
                     if (entry.field_0 < 0)
