@@ -647,8 +647,8 @@ bool Unk_1144140(Unk_239a418_Ref<Unk_239a418> object) {
 }
 
 // 0x7101144240
-bool Unk_1144240(void* a0) {
-    Unk_1144240_Self_0** self = static_cast<Unk_1144240_Self_0**>(a0);
+bool Unk_1144240(Unk_239a418_Ref<Unk_239a418> object) {
+    Unk_1144240_Self_0** self = reinterpret_cast<Unk_1144240_Self_0**>(&object);
     Unk_1144240_Self_0* p0 = *self;
     Unk_1144240_Self_0* l0;
     l0 = p0;

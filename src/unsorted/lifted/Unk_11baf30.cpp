@@ -175,23 +175,6 @@ bool Unk_113c3e0_getField894(const Unk_113c3e0*);
 u8 Unk_113c420_getField895(const Unk_113c420*);
 void Unk_11bb310(void*);
 
-// 0x71011baf30
-void Unk_11baf30(void*, void* a1, void* a2) {
-    Unk_11baf30_Arg2* p2_ = static_cast<Unk_11baf30_Arg2*>(a2);
-    if (Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(a1))) <= p2_->field_8) {
-        if (!Unk_113c3e0_getField894(static_cast<const Unk_113c3e0*>(a1))) {
-            return;
-        }
-        if (Unk_113c420_getField895(static_cast<const Unk_113c420*>(a1)) == p2_->field_14) {
-            return;
-        }
-    }
-    p2_->field_c = 1;
-    p2_->field_8 = Unk_1108a50(*Unk_1134fa0_getField710Ptr(static_cast<Unk_1134fa0*>(a1)));
-    p2_->field_10 = 0;
-    p2_->field_14 = Unk_113c420_getField895(static_cast<const Unk_113c420*>(a1));
-}
-
 // 0x71011bafc0
 void Unk_11bafc0(void* a0) {
     Unk_11bafc0_Self* self = static_cast<Unk_11bafc0_Self*>(a0);

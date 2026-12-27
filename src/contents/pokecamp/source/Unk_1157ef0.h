@@ -24,6 +24,14 @@ void Unk_1123d10(void*, void*);
 void Unk_1123ea0_update();
 void Unk_1124160_set(const Unk_1124160*, Unk_1124160_arg1*);
 void Unk_1124170_set(const Unk_1124170*, Unk_1124170_arg1*);
+struct Unk_11278f0;
+struct Unk_11278f0_arg1;
+struct Unk_1127900;
+struct Unk_1127900_arg1;
+void Unk_11276f0(void*, void*);
+void Unk_1127880_update();
+void Unk_11278f0_set(const Unk_11278f0*, Unk_11278f0_arg1*);
+void Unk_1127900_set(const Unk_1127900*, Unk_1127900_arg1*);
 struct Unk_SceneRef;
 struct Unk_11268d0;
 struct Unk_11268d0_arg1;
@@ -57,6 +65,14 @@ inline void Unk_1157ef0_ForEach2419968(Unk_1158640_Owner* objects, Unk_ea2670 ca
     Unk_ea2670 each;
     each.Unk_Set(&callable, Unk_TableOf(&Unk_1123d10, &Unk_1123ea0_update, &Unk_1124160_set,
                                         &Unk_1124170_set));
+    Unk_1157ef0(objects, &each);
+}
+
+// Calls it with each Unk_27d8f98 that the objects have.
+inline void Unk_1157ef0_ForEach27d8f98(Unk_1158640_Owner* objects, Unk_ea2670 callable) {
+    Unk_ea2670 each;
+    each.Unk_Set(&callable, Unk_TableOf(&Unk_11276f0, &Unk_1127880_update, &Unk_11278f0_set,
+                                        &Unk_1127900_set));
     Unk_1157ef0(objects, &each);
 }
 
