@@ -151,16 +151,22 @@ PKMN_OFFSET_ASSERT(Unk_179e960_Animations, field_70, 0x70);
 PKMN_SIZE_ASSERT(Unk_179e960_Animations, 0x78);
 
 // Whether a pane is in one of the groups, or in a pane that is.
-static inline bool Unk_179e960_IsIn(Unk_179cc10_List* groups, const Unk_179e960_GroupName* names, u16 count,
-                                    bool descending, Unk_179e960_Pane* pane) {
+static inline bool Unk_179e960_IsIn(Unk_179cc10_List* groups,
+                                    const Unk_179e960_GroupName* names,
+                                    u16 count,
+                                    bool descending,
+                                    Unk_179e960_Pane* pane) {
     for (u32 i = 0; i < count; ++i) {
-        Unk_179e960_Group* group = reinterpret_cast<Unk_179e960_Group*>(Unk_179cc10(groups, names[i].field_0));
-        for (Unk_179cc10_Items::Iterator it = group->field_18.begin(), end = group->field_18.end(); it != end; ++it) {
+        Unk_179e960_Group* group =
+            reinterpret_cast<Unk_179e960_Group*>(Unk_179cc10(groups, names[i].field_0));
+        for (Unk_179cc10_Items::Iterator it = group->field_18.begin(), end = group->field_18.end();
+             it != end; ++it) {
             Unk_179e960_Pane* member = static_cast<Unk_179e960_PaneNode*>(it.field_0)->field_10;
             if (member == pane)
                 return true;
             if (descending) {
-                for (Unk_179e960_Pane* parent = pane->field_18; parent != nullptr; parent = parent->field_18) {
+                for (Unk_179e960_Pane* parent = pane->field_18; parent != nullptr;
+                     parent = parent->field_18) {
                     if (member == parent)
                         return true;
                 }
@@ -192,14 +198,16 @@ bool Unk_179e960(Unk_179e960_Self* self, u64 a1, Unk_179e960_AnimResource* resou
         for (u32 i = 0; i < count; ++i) {
             if (Unk_179e960_Group* group = self->FindGroup(groups[i].field_0))
                 bound += Unk_1796f10(reinterpret_cast<Unk_1796f10_T*>(resource),
-                                     reinterpret_cast<Unk_1796f10_Layout*>(group), resource->Descending());
+                                     reinterpret_cast<Unk_1796f10_Layout*>(group),
+                                     resource->Descending());
             else
                 result = false;
         }
         transform->vf9(a1, self->field_40, resource->field_8, bound);
         for (u32 i = 0; i < count; ++i) {
             if (Unk_179e960_Group* group = self->FindGroup(groups[i].field_0))
-                Unk_17b9100_call(reinterpret_cast<Unk_17b9100*>(transform), reinterpret_cast<u64>(group), false);
+                Unk_17b9100_call(reinterpret_cast<Unk_17b9100*>(transform),
+                                 reinterpret_cast<u64>(group), false);
         }
     }
 
@@ -221,16 +229,19 @@ bool Unk_179e960(Unk_179e960_Self* self, u64 a1, Unk_179e960_AnimResource* resou
                 result = false;
                 continue;
             }
-            for (Unk_179cc10_Items::Iterator it = group->field_18.begin(), end = group->field_18.end(); it != end;
-                 ++it) {
+            for (Unk_179cc10_Items::Iterator it = group->field_18.begin(),
+                                             end = group->field_18.end();
+                 it != end; ++it) {
                 if (static_cast<Unk_179e960_PaneNode*>(it.field_0)->field_10 == source)
                     continue;
                 bool in = true;
                 if (count != 0)
-                    in = Unk_179e960_IsIn(self->field_20, resource->Groups(), count, resource->Descending(),
+                    in = Unk_179e960_IsIn(self->field_20, resource->Groups(), count,
+                                          resource->Descending(),
                                           static_cast<Unk_179e960_PaneNode*>(it.field_0)->field_10);
                 if (in)
-                    Unk_17971e0(&animations, a1, self, static_cast<Unk_179e960_PaneNode*>(it.field_0)->field_10,
+                    Unk_17971e0(&animations, a1, self,
+                                static_cast<Unk_179e960_PaneNode*>(it.field_0)->field_10,
                                 self->field_40);
             }
         }

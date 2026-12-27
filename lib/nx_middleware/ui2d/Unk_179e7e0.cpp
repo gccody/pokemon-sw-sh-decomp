@@ -71,7 +71,8 @@ template <class T>
 static inline T* Unk_179e7e0_As(Unk_179e7e0_Pane* pane) {
     const Unk_239a418_Type* kind = T::Unk_GetType();
     if (pane != nullptr) {
-        for (const Unk_239a418_Type* type = pane->vf_type(); type != nullptr; type = type->field_0) {
+        for (const Unk_239a418_Type* type = pane->vf_type(); type != nullptr;
+             type = type->field_0) {
             if (type == kind)
                 return static_cast<T*>(pane);
         }
@@ -157,7 +158,8 @@ struct Unk_179f9e0_Self {
 PKMN_SIZE_ASSERT(Unk_179f9e0_Self, 0x30);
 
 // 0x710179f9e0
-// NON_MATCHING: the last loop counts its offset from the end of the part, the original from its start.
+// NON_MATCHING: the last loop counts its offset from the end of the part, the original from its
+// start.
 void Unk_179f9e0(Unk_179f9e0_Self* self, void* memory) {
     memory = self->field_0.Unk_Init(memory, Unk_24931d0);
     memory = self->field_10.Unk_Init(memory, Unk_24931d4);
