@@ -20,7 +20,8 @@ struct Unk_f70e90_Entries : Unk_6b8610_Table<Unk_f70e90_Entry> {
 Unk_6b8610_Iter<Unk_f70e90_Entry> Unk_a91e20(void*, void*, u64, void*);
 
 inline void Unk_f70e90_Entries::Add(const Unk_f70e90_Entry& value) {
-    if (m_size < m_capacity) {
+    // Boost.Container's vector marks the room as likely too.
+    if (__builtin_expect(m_size < m_capacity, 1)) {
         Construct(m_data + m_size, value);
         ++m_size;
     } else {
@@ -92,4 +93,41 @@ void Unk_f8d330(void* a0) {
         self->field_620->field_a0.Add(Unk_f70e90_Entry{0, false});
     if (static_cast<u32>(self->field_620->field_a0.m_size) != 0)
         Unk_14edac0(reinterpret_cast<Unk_24454f0_List*>(self->field_618));
+}
+
+// One that takes its source: two pointers around its 0x10-byte items.
+struct Unk_143c600_Item {
+    u64 field_0[2];
+};
+struct Unk_143c600_Source {
+    u64 Size() const { return field_8 - field_0; }
+
+    Unk_143c600_Item* field_0;
+    Unk_143c600_Item* field_8;
+};
+struct Unk_143c600_Holder {
+    void Set(void* source) { field_0 = static_cast<Unk_143c600_Source*>(source); }
+    u64 Size() const { return field_0->field_8 - field_0->field_0; }
+    Unk_143c600_Source* field_0;
+};
+struct Unk_143c600_Self {
+    u8 _0[0x5d8];
+    Unk_143c600_Holder field_5d8;
+    u8 _5e0[0x10];
+    void* field_5f0;
+    Unk_f70e90_List* field_5f8;
+};
+PKMN_OFFSET_ASSERT(Unk_143c600_Self, field_5d8, 0x5d8);
+PKMN_OFFSET_ASSERT(Unk_143c600_Self, field_5f0, 0x5f0);
+PKMN_OFFSET_ASSERT(Unk_143c600_Self, field_5f8, 0x5f8);
+
+// 0x710143c600
+void Unk_143c600(void* a0, void* source) {
+    Unk_143c600_Self* self = static_cast<Unk_143c600_Self*>(a0);
+    self->field_5d8.Set(source);
+    self->field_5f8->field_a0.RemoveAll();
+    for (u32 i = 0; i < self->field_5d8.Size(); ++i) {
+        self->field_5f8->field_a0.Add(Unk_f70e90_Entry{i, false});
+    }
+    Unk_14edac0(static_cast<Unk_24454f0_List*>(self->field_5f0));
 }
