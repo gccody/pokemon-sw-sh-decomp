@@ -183,15 +183,17 @@ inline float32x4_t Unk_RotationOfSums(float32x4_t trace, float32x4_t sum, float3
     byZ = vsetq_lane_f32(vgetq_lane_f32(trace, 2), byZ, 2);
     float32x4_t byW = Unk_Shuffle<6, 5, 4, 0>(sum, difference);
     byW = vsetq_lane_f32(vgetq_lane_f32(trace, 3), byW, 3);
-    float32x4_t most = vdupq_laneq_f32(trace, 0);
-    float32x4_t best = byX;
-    uint32x4_t more = vcgeq_f32(vdupq_laneq_f32(trace, 1), most);
-    most = vbslq_f32(more, vdupq_laneq_f32(trace, 1), most);
-    best = vbslq_f32(more, byY, best);
-    more = vcgeq_f32(vdupq_laneq_f32(trace, 2), most);
-    most = vbslq_f32(more, vdupq_laneq_f32(trace, 2), most);
+    float32x4_t x = vdupq_laneq_f32(trace, 0);
+    float32x4_t y = vdupq_laneq_f32(trace, 1);
+    float32x4_t z = vdupq_laneq_f32(trace, 2);
+    float32x4_t w = vdupq_laneq_f32(trace, 3);
+    uint32x4_t more = vcgeq_f32(y, x);
+    float32x4_t most = vbslq_f32(more, y, x);
+    float32x4_t best = vbslq_f32(more, byY, byX);
+    more = vcgeq_f32(z, most);
+    most = vbslq_f32(more, z, most);
     best = vbslq_f32(more, byZ, best);
-    more = vcgeq_f32(vdupq_laneq_f32(trace, 3), most);
+    more = vcgeq_f32(w, most);
     best = vbslq_f32(more, byW, best);
     return Unk_Normalize(best);
 }
