@@ -87,9 +87,6 @@ void Unk_caf9b0_call(void* self, void* value, u64 arg2, u64 arg3) {
     Unk_caf7d0(self, value, arg2, arg3, 1);
 }
 
-// 0x7100cb09f0
-void Unk_cb09f0_update() {}
-
 // 0x7100cb1070
 void Unk_cb1070_update() {}
 
