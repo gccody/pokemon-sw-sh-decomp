@@ -32,6 +32,8 @@ struct Unk_PointerTable {
         T** m_item;
     };
 
+    Unk_PointerTable() : m_count(0) {}
+
     Iterator begin() { return Iterator(m_storage); }
     Iterator end() { return Iterator(m_storage + m_count * sizeof(T*)); }
 

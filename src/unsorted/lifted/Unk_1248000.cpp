@@ -84,9 +84,6 @@ struct Unk_1248000_Self_78 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_1248000_Self_78, field_48, 0x48);
-struct Unk_1248000_S0 {
-    u8 _0[0x8];
-};
 struct Unk_1248270_Self_b0;
 struct Unk_1248270_Self_b8;
 struct Unk_1248270_Self_c0;
@@ -156,7 +153,13 @@ struct Unk_12485d0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_12485d0_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_12485d0_Self, field_c0, 0xc0);
-Unk_1248000_Self_78* Unk_799930(void*, void*);
+class Unk_239a418_Allocator;
+class Unk_23a82f0;
+// The factory (src/gflib3/Unk_New.h), whose instance is another file's.
+struct Unk_New {
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
+};
 bool Unk_c44310(u64, u32);
 void Unk_1248600(void*);
 extern u64 Unk_24ba638;
@@ -165,8 +168,9 @@ extern u64 Unk_24ba638;
 Unk_1248000_Self_78* Unk_1248000(void* a0) {
     Unk_1248000_Self* self = static_cast<Unk_1248000_Self*>(a0);
     void* p0 = self->field_8;
-    Unk_1248000_S0 l0;
-    Unk_1248000_Self_78* r0 = Unk_799930(&l0, p0);
+    Unk_New l0;
+    Unk_1248000_Self_78* r0 = reinterpret_cast<Unk_1248000_Self_78*>(
+        l0.Create<Unk_23a82f0>(static_cast<Unk_239a418_Allocator*>(p0)));
     if (r0 != nullptr) {
         reinterpret_cast<Unk_1248000_Self_78_48*>(&r0->field_48)->vf2();
     }
@@ -176,7 +180,8 @@ Unk_1248000_Self_78* Unk_1248000(void* a0) {
         self->field_78 = nullptr;
     }
     self->field_78 = r0;
-    Unk_1248000_Self_78* r1 = Unk_799930(&l0, p0);
+    Unk_1248000_Self_78* r1 = reinterpret_cast<Unk_1248000_Self_78*>(
+        l0.Create<Unk_23a82f0>(static_cast<Unk_239a418_Allocator*>(p0)));
     if (r1 != nullptr) {
         reinterpret_cast<Unk_1248000_Self_78_48*>(&r1->field_48)->vf2();
     }
@@ -186,7 +191,8 @@ Unk_1248000_Self_78* Unk_1248000(void* a0) {
         self->field_80 = nullptr;
     }
     self->field_80 = r1;
-    Unk_1248000_Self_78* r2 = Unk_799930(&l0, p0);
+    Unk_1248000_Self_78* r2 = reinterpret_cast<Unk_1248000_Self_78*>(
+        l0.Create<Unk_23a82f0>(static_cast<Unk_239a418_Allocator*>(p0)));
     if (r2 != nullptr) {
         reinterpret_cast<Unk_1248000_Self_78_48*>(&r2->field_48)->vf2();
     }
@@ -196,7 +202,8 @@ Unk_1248000_Self_78* Unk_1248000(void* a0) {
         self->field_88 = nullptr;
     }
     self->field_88 = r2;
-    Unk_1248000_Self_78* r3 = Unk_799930(&l0, p0);
+    Unk_1248000_Self_78* r3 = reinterpret_cast<Unk_1248000_Self_78*>(
+        l0.Create<Unk_23a82f0>(static_cast<Unk_239a418_Allocator*>(p0)));
     if (r3 != nullptr) {
         reinterpret_cast<Unk_1248000_Self_78_48*>(&r3->field_48)->vf2();
     }

@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "gflib3/Unk_2399590.h"
+#include "gflib3/Unk_239a840.h"
 #include "gflib3/Unk_239aa40.h"
 #include "gflib3/Unk_5e8f80.h"
 #include "gflib3/Unk_Lock.h"
@@ -30,14 +31,6 @@ static inline Unk_2778770& Unk_2773768_Lock() {
     static Unk_2778770 lock;
     return lock;
 }
-
-// What the driver's allocator is recorded in.
-struct Unk_2773fe8_Record {
-    u64 field_0;
-    Unk_7be720_Entry field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_2773fe8_Record, field_8, 0x8);
-extern Unk_2773fe8_Record* Unk_2773fe8;
 
 // The nn::gfx device.
 extern Unk_1791080_Device Unk_2774108;
@@ -241,7 +234,7 @@ void Unk_5e9700(void*) {
     nv::FinalizeGraphics();
     if (Unk_27740e0.field_0 != nullptr) {
         Unk_27740e0.field_0->field_b8 = true;
-        Unk_7be720_Entry& record = Unk_2773fe8->field_8;
+        Unk_7be720_Entry& record = Unk_2773fe8->m_entries[0];
         record.field_0->~Unk_239f910();
         record.field_0 = nullptr;
         record.field_8->vf3(record.field_10, record.field_18, 8);
@@ -374,7 +367,7 @@ void Unk_5e9ee0(Unk_239a7d0* self) {
                 allocator->vf2(size, 0x1000), Unk_5faec0_Deleter{allocator, size, 0x1000});
             nv::InitializeGraphics(self->field_140.get(), self->field_50.field_28);
             Unk_236d0b8* pool =
-                Unk_14249d0_Make(Unk_2773fe8->field_8, self->field_50.field_30,
+                Unk_14249d0_Make(Unk_2773fe8->m_entries[0], self->field_50.field_30,
                                  reinterpret_cast<Unk_239f910_Base*>(self->field_8));
             Unk_27740e0.field_0 = pool;
             nv::SetGraphicsAllocator(Unk_5ea570, Unk_5ea5f0, Unk_5ea630, pool);

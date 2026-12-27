@@ -4,6 +4,8 @@
 // them, and give the functions real signatures, once the classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a840.h"
+
 // Tail-called by lifted functions. Placeholders, like the forwarders' callees.
 void Unk_5f5570(void*);
 void Unk_5f5660(void*);
@@ -30,45 +32,6 @@ PKMN_OFFSET_ASSERT(Unk_5ed4a0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_5ed4a0, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_5ed4a0, field_20, 0x20);
 
-class Unk_239a840_Obj {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16(u64 value);
-};
-
-struct Unk_239a840_Entry {
-    void* field_0;
-    Unk_239a840_Obj* field_8;
-    u64 field_10;
-    u8 _18[0x8];
-};
-PKMN_SIZE_ASSERT(Unk_239a840_Entry, 0x20);
-
-class Unk_239a840 {
-public:
-    virtual u32 vf0();
-    virtual void* vf1(u64 index);
-    virtual void* vf2(u64 index);
-    virtual void vf3(u64 index);
-    Unk_239a840_Entry m_entries[2];
-};
-PKMN_OFFSET_ASSERT(Unk_239a840, m_entries, 0x8);
-
 // 0x71005eb520
 u32 Unk_239a840::vf0() {
     return 2;
@@ -86,8 +49,8 @@ void* Unk_239a840::vf2(u64 index) {
 
 // 0x71005eb550
 void Unk_239a840::vf3(u64 index) {
-    if (Unk_239a840_Obj* obj = m_entries[index].field_8)
-        obj->vf16(m_entries[index].field_10);
+    if (Unk_239f910_Base* resource = m_entries[index].field_8)
+        resource->vf16(m_entries[index].field_10);
 }
 
 class Unk_239a870 {
