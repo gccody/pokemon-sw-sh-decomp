@@ -4,6 +4,8 @@
 // in the same TU.
 #include <algorithm>
 
+#include "gflib3/Unk_239a360.h"
+#include "gflib3/Unk_239a528.h"
 #include "gflib3/Unk_5e2700_Task.h"
 #include "gflib3/Unk_5e2bc0.h"
 
@@ -12,6 +14,60 @@ namespace os {
 bool IsMutexLockedByCurrentThread(const MutexType* mutex);
 }  // namespace os
 }  // namespace nn
+
+s64 Unk_5e3980(void* archive, u64 name);
+bool Unk_5e3ad0(const Unk_239a360_Weak* weak, u64 name, void* out);
+Unk_239a418_Ref<Unk_239a360> Unk_5e3bd0(const Unk_239a360_Weak* weak);
+nn::Result Unk_5e6040(void* file, void* path, u32 mode);
+nn::Result Unk_5e60a0(void* file, u64 data, u64 size);
+extern const char* const Unk_236d888;
+
+// What the file is looked up by in an archive (Unk_5e5840_Key::Hash): its name's hash, or the
+// hash it has instead when the name is empty.
+static inline u64 Unk_5e2750_Hash(const u64& hash, const u64& nameHash, u64 length) {
+    return length != 0 ? nameHash : hash;
+}
+
+// What's opened: the archive for a file with a name in it.
+static inline const char* const& Unk_5e2750_Path(const Unk_239a360_Self* self) {
+    if (self->field_78 == 0)
+        return reinterpret_cast<const char* const&>(self->field_70);
+    const Unk_5e5840_Archive& name = reinterpret_cast<const Unk_5e5840_Archive&>(self->field_60);
+    return name.m_ptr ? name.m_ptr->field_60 : Unk_236d888;
+}
+
+// 0x71005e2750: finds the file in its archive, or opens it.
+nn::Result Unk_5e2750(Unk_239a360_Self* self) {
+    Unk_239a418_Ref<Unk_239a360> archive = Unk_5e3bd0(&self->field_160);
+    if (archive.m_ptr) {
+        self->field_180 = Unk_5e3980(
+            &self->field_160, Unk_5e2750_Hash(self->field_60, self->field_68, self->field_78));
+        if (self->field_180 != 0) {
+            self->field_171 = true;
+            return nn::Result();
+        }
+        self->field_171 = false;
+    }
+    nn::Result result = Unk_5e6040(&self->field_90, const_cast<char*>(Unk_5e2750_Path(self)), 1);
+    self->field_180 = self->field_90.field_0;
+    return result;
+}
+
+// 0x71005e2850: reads the file into a buffer.
+nn::Result Unk_5e2850(Unk_239a360_Self* self, void* data, s64 size) {
+    Unk_239a418_Ref<Unk_239a360> archive = Unk_5e3bd0(&self->field_160);
+    if (archive.m_ptr) {
+        const u64 name = Unk_5e2750_Hash(self->field_60, self->field_68, self->field_78);
+        if (Unk_5e3980(&self->field_160, name) != 0) {
+            Unk_5e3ad0(&self->field_160, name, data);
+            self->field_188 = std::min<s64>(self->field_188 + size, self->field_180);
+            return nn::Result();
+        }
+    }
+    nn::Result result = Unk_5e60a0(&self->field_90, reinterpret_cast<u64>(data), size);
+    self->field_188 = self->field_90.field_8;
+    return result;
+}
 
 // 0x71005e2830
 void Unk_5e2830(Unk_239a360_Self* self) {

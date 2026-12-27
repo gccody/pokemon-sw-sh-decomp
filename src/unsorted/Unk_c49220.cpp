@@ -21,8 +21,12 @@ struct Unk_c49220_NamesB {
     u64 field_20;
     u64 field_28;
 };
-extern __attribute__((visibility("hidden"))) const Unk_c49220_NamesA Unk_23dbab8;
-extern __attribute__((visibility("hidden"))) const Unk_c49220_NamesB Unk_23dbad8;
+struct Unk_c49220_Names {
+    Unk_c49220_NamesA field_0;
+    Unk_c49220_NamesB field_20;
+};
+PKMN_OFFSET_ASSERT(Unk_c49220_Names, field_20, 0x20);
+extern __attribute__((visibility("hidden"))) const Unk_c49220_Names Unk_23dbab8;
 struct Unk_c49220_Self {
     Unk_239a418_Ref<Unk_239a418> Unk_Shown() const {
         switch (field_4b8) {
@@ -46,15 +50,33 @@ struct Unk_c49220_Self {
 };
 bool Unk_14ab2b0(u64, u64);
 
+// Whether an animation of the shown part has ended.
+static inline bool Unk_c48ed0_Ended(const Unk_239a418_Ref<Unk_239a418>& shown, u64 name) {
+    return Unk_14ab2b0(reinterpret_cast<u64>(shown.m_ptr), reinterpret_cast<u64>(&name));
+}
+
+// 0x7100c48ed0
+void Unk_c48ed0(void* a0) {
+    Unk_c49220_Self* self = static_cast<Unk_c49220_Self*>(a0);
+    Unk_239a418_Ref<Unk_239a418> shown = self->Unk_Shown();
+    if (self->field_70 == 3) {
+        if (Unk_c48ed0_Ended(shown, Unk_23dbab8.field_0.Unk_Of(self->field_4b8)))
+            self->field_70 = 1;
+    } else if (self->field_70 == 2) {
+        if (Unk_c48ed0_Ended(shown, Unk_23dbab8.field_20.Unk_Of(self->field_4b8)))
+            self->field_70 = 1;
+    }
+}
+
 // 0x7100c49220
 bool Unk_c49220(void* a0) {
     Unk_c49220_Self* self = static_cast<Unk_c49220_Self*>(a0);
     Unk_239a418_Ref<Unk_239a418> shown = self->Unk_Shown();
     u64 name = 0;
     if (self->field_70 == 3) {
-        name = Unk_23dbab8.Unk_Of(self->field_4b8);
+        name = Unk_23dbab8.field_0.Unk_Of(self->field_4b8);
     } else if (self->field_70 == 2) {
-        name = Unk_23dbad8.Unk_Of(self->field_4b8);
+        name = Unk_23dbab8.field_20.Unk_Of(self->field_4b8);
     } else {
         return true;
     }
