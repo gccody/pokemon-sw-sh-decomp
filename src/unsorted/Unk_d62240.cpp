@@ -4,7 +4,8 @@
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 
-#include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_Lock.h"
+#include "gflib3/Unk_LockHandle.h"
 
 class Unk_d623c0_Tag {};
 
@@ -49,19 +50,31 @@ struct Unk_27d6158_Data {
 PKMN_OFFSET_ASSERT(Unk_27d6158_Data, field_b0, 0xb0);
 extern Unk_27d6158_Data* Unk_27d6158;
 
+// Where an object touches another, and how far away that is.
+struct Unk_d61e80_Touch {
+    f32 field_0[3];
+    f32 field_c[3];
+    f32 field_18;
+};
+PKMN_SIZE_ASSERT(Unk_d61e80_Touch, 0x1c);
+
+struct Unk_d61e80_Contact {
+    u64 field_0;
+    Unk_d61e80_Touch field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_d61e80_Contact, field_8, 0x8);
+
 // A place an object can take.
 struct Unk_d62240_Slot {
-    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_0;
     u8 _8[0x28];
     u64 field_30;
-    u64 field_38;
-    u64 field_40;
-    u64 field_48;
-    f32 field_50;
+    Unk_d61e80_Touch field_38;
     u8 _54[0x10];
     bool field_64;
     u8 _65[0xb];
 };
+PKMN_OFFSET_ASSERT(Unk_d62240_Slot, field_30, 0x30);
 PKMN_SIZE_ASSERT(Unk_d62240_Slot, 0x70);
 
 struct Unk_d62240_Self {
@@ -72,6 +85,12 @@ PKMN_OFFSET_ASSERT(Unk_d62240_Self, field_50, 0x50);
 
 Unk_239a418_Type* Unk_d626f0();
 void Unk_d623c0(Unk_d623c0_Tag, void*);
+
+// An object that has a place, by its type.
+class Unk_d61e80_Placed : public Unk_d62240_Object {
+public:
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_d626f0(); }
+};
 
 inline bool Unk_IsPlaced(Unk_239a498* object) {
     const Unk_239a418_Type* type = object->vf_type();
@@ -114,10 +133,13 @@ void Unk_d62240(Unk_d62240_Self* self, s32 a1) {
     Unk_d623c0(Unk_d623c0_Tag(), &self->field_50[a1]);
     self->field_50[a1].field_0.Reset();
     self->field_50[a1].field_30 = 0;
-    self->field_50[a1].field_38 = 0;
-    self->field_50[a1].field_40 = 0;
-    self->field_50[a1].field_48 = 0;
-    self->field_50[a1].field_50 = 10000.0f;
+    self->field_50[a1].field_38.field_0[0] = 0.0f;
+    self->field_50[a1].field_38.field_0[1] = 0.0f;
+    self->field_50[a1].field_38.field_0[2] = 0.0f;
+    self->field_50[a1].field_38.field_c[0] = 0.0f;
+    self->field_50[a1].field_38.field_c[1] = 0.0f;
+    self->field_50[a1].field_38.field_c[2] = 0.0f;
+    self->field_50[a1].field_38.field_18 = 10000.0f;
     self->field_50[a1].field_64 = false;
 }
 
@@ -129,12 +151,33 @@ void Unk_d62500(Unk_d62240_Self* self, Unk_239a418_Ref<Unk_239a418_Handle> objec
             Unk_d623c0(Unk_d623c0_Tag(), &self->field_50[i]);
             self->field_50[i].field_0.Reset();
             self->field_50[i].field_30 = 0;
-            self->field_50[i].field_38 = 0;
-            self->field_50[i].field_40 = 0;
-            self->field_50[i].field_48 = 0;
-            self->field_50[i].field_50 = 10000.0f;
+            self->field_50[i].field_38.field_0[0] = 0.0f;
+            self->field_50[i].field_38.field_0[1] = 0.0f;
+            self->field_50[i].field_38.field_0[2] = 0.0f;
+            self->field_50[i].field_38.field_c[0] = 0.0f;
+            self->field_50[i].field_38.field_c[1] = 0.0f;
+            self->field_50[i].field_38.field_c[2] = 0.0f;
+            self->field_50[i].field_38.field_18 = 10000.0f;
             self->field_50[i].field_64 = false;
             return;
         }
     }
+}
+
+// Keeps what the object of a handle touches, if that's nearer than what its place has.
+// 0x7100d61e80
+void Unk_d61e80(Unk_d62240_Self* self,
+                const Unk_239a418_Ref2<Unk_239a418_Handle>& handle,
+                const Unk_d61e80_Contact& contact) {
+    if (handle.m_ptr == nullptr || handle.m_ptr->field_54.load(std::memory_order_acquire) == 0)
+        return;
+    const s32 index = Unk_LockHandle<Unk_d61e80_Placed>(handle.m_ptr).m_ptr->field_428;
+    if (static_cast<u32>(index) >= 10)
+        return;
+    if (!(self->field_50[index].field_38.field_18 > contact.field_8.field_18))
+        return;
+    Unk_d62240_Slot& slot = self->field_50[index];
+    slot.field_30 = contact.field_0;
+    slot.field_38 = contact.field_8;
+    slot.field_0 = handle;
 }

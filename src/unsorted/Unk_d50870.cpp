@@ -149,7 +149,14 @@ bool Unk_d61e70_check(const Unk_d61e70*, u32);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 bool Unk_c91c50(void*, void*, void*, void*);
-void Unk_d61e80(u64, void*, void*);
+struct Unk_d62240_Self;
+struct Unk_d61e80_Contact;
+class Unk_239a418_Handle;
+template <class T>
+class Unk_239a418_Ref2;
+void Unk_d61e80(Unk_d62240_Self*,
+                const Unk_239a418_Ref2<Unk_239a418_Handle>&,
+                const Unk_d61e80_Contact&);
 void Unk_793ea0(Unk_23a8158*, const void*, u64, u64);
 extern Unk_27e06f0_Data_0* Unk_27e06f0;
 
@@ -203,7 +210,10 @@ void Unk_d50870(void* a0) {
                                 {
                                     Unk_d50870_Local88_0* l2;
                                     l2 = p7;
-                                    Unk_d61e80(reinterpret_cast<u64>(p6), &l2, &l0);
+                                    Unk_d61e80(reinterpret_cast<Unk_d62240_Self*>(p6),
+                                               reinterpret_cast<
+                                                   const Unk_239a418_Ref2<Unk_239a418_Handle>&>(l2),
+                                               reinterpret_cast<const Unk_d61e80_Contact&>(l0));
                                     Unk_d50870_Local88_0* p8 = l2;
                                     if (p8 != nullptr) {
                                         reinterpret_cast<Unk_d50870_Local88_0_48*>(&p8->field_48)
