@@ -37,8 +37,11 @@ public:
     Unk_23ff9f0_78* field_648;
 };
 PKMN_OFFSET_ASSERT(Unk_23ffb78, field_648, 0x648);
+// Out of line: the test for that view, and the option bar's lookup (0x7100795bc0).
 template <>
 bool Unk_61a530<Unk_23ffb78>(Unk_239a498* object);
+template <>
+Unk_23f6118* Unk_a7bb80_Views::Unk_a7bb80<Unk_23f6118>(const Unk_5cfaf0_Name& name);
 
 class Unk_f6d890_Message : public Unk_239a418 {
 public:
