@@ -338,8 +338,9 @@ struct Unk_8eb1c0_Self {
     void* field_20;
 };
 PKMN_OFFSET_ASSERT(Unk_8eb1c0_Self, field_20, 0x20);
-void Unk_8e4190(void*);
-void Unk_8e4460(void*);
+struct Unk_8e4190_App;
+void Unk_8e4190(Unk_8e4190_App*);
+void Unk_8e4460(Unk_8e4190_App*);
 void Unk_8e4d90(void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 extern u8 Unk_1f19da0 __attribute__((visibility("hidden")));
@@ -352,8 +353,8 @@ void Unk_8f4880(void*, u32);
 
 // 0x71008e4160
 void Unk_8e4160(void* a0) {
-    Unk_8e4190(a0);
-    Unk_8e4460(a0);
+    Unk_8e4190(static_cast<Unk_8e4190_App*>(a0));
+    Unk_8e4460(static_cast<Unk_8e4190_App*>(a0));
 }
 
 // 0x71008e4d70
