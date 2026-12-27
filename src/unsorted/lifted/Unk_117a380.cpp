@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 #include <new>
+#include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_112dd40.h"
 
 struct Unk_11061d0;
@@ -80,8 +81,9 @@ Unk_1106320_Node Unk_117a380(void* a0, u32 a1) {
 }
 
 // 0x710117b390
-u64 Unk_117b390(void* a0, void* a1) {
+s32 Unk_117b390(void* a0, Unk_239a418_Ref<Unk_239a418> object) {
     Unk_117b390_Self* self = static_cast<Unk_117b390_Self*>(a0);
-    void** p1_ = static_cast<void**>(a1);
-    return Unk_117bb80(*p1_, self->field_80).Unk_11063e0(Unk_112dd40("rare_grade")).Unk_11065b0(0);
+    return Unk_117bb80(object.m_ptr, self->field_80)
+        .Unk_11063e0(Unk_112dd40("rare_grade"))
+        .Unk_11065b0(0);
 }
