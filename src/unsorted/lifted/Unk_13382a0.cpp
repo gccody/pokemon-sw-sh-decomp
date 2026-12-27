@@ -284,7 +284,11 @@ struct Unk_23f41d0 {
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void* Unk_1331eb0_getField260Ptr(Unk_1331eb0*);
-void Unk_133bf30(void*, void*);
+struct Unk_133bf30_Team;
+class Unk_133b5d0_View {
+public:
+    void Unk_133bf30(const Unk_133bf30_Team* team);
+};
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 void Unk_132cb10_set(Unk_132cb10*, u64, u64);
@@ -369,7 +373,8 @@ void Unk_13382a0(void* a0) {
                            : Unk_239a418_Ref<Unk_2430af8>();
         r2 = Unk_1331eb0_getField260Ptr(reinterpret_cast<Unk_1331eb0*>(l4.m_ptr));
     }
-    Unk_133bf30(self->field_a8, r2);
+    reinterpret_cast<Unk_133b5d0_View*>(self->field_a8)
+        ->Unk_133bf30(static_cast<const Unk_133bf30_Team*>(r2));
     u64 v0 = p11->field_b0;
     void* p15 = self->field_b0;
     Unk_13382a0_Self_60_60_4f8_78_0* p18;

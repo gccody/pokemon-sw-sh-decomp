@@ -1,12 +1,20 @@
 // Scope: common
 //
-// Fills in a rental team's Pokemon: its picture, item, types, names and moves.
+// The rental teams' view: makes its six Pokemon and shows a team, its name, player and code, and
+// each Pokemon's picture, item, types, names and moves.
 // Placeholder names: rename once the class is known.
 #include "contents/common/framework.h"
 
+#include <memory>
+
+#include "contents/btl_spot/source/state/Unk_Timeouts.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_New.h"
+#include "unsorted/Unk_12b1550.h"
 #include "unsorted/Unk_23d3240_Parts.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_24ba6f8_Queue.h"
+#include "unsorted/Unk_e84250_Node.h"
 
 struct Unk_14aaec0_Parts;
 class Unk_762930;
@@ -217,4 +225,306 @@ void Unk_133ab30(void* a0, void* a1) {
     Unk_13398e0(&self->field_e8[2], Unk_765dd0_call(Unk_As<Unk_765dd0>(pokemon), 2));
     Unk_13398e0(&self->field_e8[3], Unk_765dd0_call(Unk_As<Unk_765dd0>(pokemon), 3));
     Unk_e83c60(reinterpret_cast<u64>(layout), self->field_e0);
+}
+
+// Placeholders: the signatures are what the calls pass.
+class Unk_23f4760;
+struct Unk_1339b40_Entry;
+struct Unk_e7f7c0;
+void* Unk_8f3180(void*, void*);
+void Unk_14ba7b0(void* picture, u64 object, u64 pane, u32);
+void Unk_14e1a00(void* list, bool active);
+u64 Unk_e7f7c0_get(const Unk_e7f7c0* self);
+void Unk_1339b40(Unk_1339b40_Entry* self, void* arg);
+void Unk_133cf10(void* deleter, u64 items);
+
+// A layout's archive, and what holds it.
+class Unk_133b5d0_Archive : public Unk_239a418 {};
+class Unk_133b5d0_Holder : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_133b5d0_Archive> field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_133b5d0_Holder, field_60, 0x60);
+Unk_239a418_Ref<Unk_133b5d0_Holder> Unk_e7eb10(u64 owner, u32 index);
+
+class Unk_133b5d0_List : public Unk_239a418 {};
+Unk_133b5d0_List* Unk_e83e60(Unk_23f4760* layout, const u64& key);
+
+// Where the views' pictures are drawn.
+class Unk_133b5d0_Drawer : public Unk_239a418 {
+public:
+    u8 _60[0x120];
+    void* field_180;
+};
+PKMN_OFFSET_ASSERT(Unk_133b5d0_Drawer, field_180, 0x180);
+
+// What a Pokemon of the view is given (src/unsorted/Unk_13396b0.cpp).
+struct Unk_1339b40_Arg {
+    u64 field_0;
+    Unk_12b1550_Parts field_8{};
+    void* field_70 = nullptr;
+    void* field_78 = nullptr;
+    Unk_239a418_Ref2<Unk_133b5d0_Archive> field_80;
+    u64 field_88 = 0;
+    u64 field_90 = 0;
+    u64 field_98 = 0;
+    u64 field_a0 = 0;
+    u64 field_a8 = 0;
+
+    void Unk_Set(u64 a,
+                 u64 b,
+                 u64 c,
+                 u64 d,
+                 u64 e,
+                 const Unk_239a418_Ref<Unk_133b5d0_Archive>& archive) {
+        Unk_239a418_Ref2<Unk_133b5d0_Archive>(archive.m_ptr).Swap(field_80);
+        field_88 = b;
+        field_90 = c;
+        field_98 = d;
+        field_a0 = e;
+        field_a8 = a;
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_1339b40_Arg, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_1339b40_Arg, field_a8, 0xa8);
+
+struct Unk_133b5d0_Item {
+    u8 _0[0x108];
+};
+struct Unk_133b5d0_Items {
+    Unk_133b5d0_Item field_0[6];
+};
+struct Unk_133bb50_Freer {
+    void operator()(Unk_133b5d0_Items* items) { Unk_133cf10(this, reinterpret_cast<u64>(items)); }
+
+    void* allocator;
+    u64 size;
+    u64 align;
+};
+using Unk_133b5d0_Owned = std::unique_ptr<Unk_133b5d0_Items, Unk_133bb50_Freer>;
+Unk_133b5d0_Owned Unk_133bb50(void* view);
+
+struct Unk_133b5d0_Picture {
+    u8 _0[0x3e0];
+};
+struct Unk_133b5d0_Text {
+    u8 _0[0x3d0];
+};
+
+// The layout's parts, with the words and the text its messages are made with.
+class Unk_133b5d0_Parts : public Unk_239a418 {
+public:
+    u8 _60[0x280];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_133b5d0_Parts, field_2e0, 0x2e0);
+
+struct Unk_133bf30_Team;
+
+class Unk_133b5d0_View {
+public:
+    void Unk_133b5d0();
+    void Unk_133bf30(const Unk_133bf30_Team* team);
+
+    u64 field_0;
+    u64 field_8;
+    u8 _10[0xf0];
+    u8 field_100[0x1b0];
+    Unk_239a418_Ref<Unk_133b5d0_Parts> field_2b0;
+    u8 _2b8[0x210];
+    Unk_133b5d0_Picture* field_4c8;
+    u8 _4d0[0x18];
+    Unk_133b5d0_Text* field_4e8;
+    u8 _4f0[0x38];
+    Unk_239a418_Ref<Unk_133b5d0_Drawer> field_528;
+    u8 _530[0xa0];
+    Unk_133b5d0_Owned field_5d0;
+    Unk_239a418_Ref<Unk_133b5d0_Archive> field_5f0;
+    u64 field_5f8;
+    Unk_239a418_Ref2<Unk_133b5d0_List> field_600;
+    u32 field_608;
+    u64 field_610;
+    u64 field_618;
+    u64 field_620;
+    u64 field_628;
+    u64 field_630;
+    u64 field_638;
+    u64 field_640;
+    u64 field_648;
+    u64 field_650;
+};
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_4c8, 0x4c8);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_4e8, 0x4e8);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_528, 0x528);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_5d0, 0x5d0);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_5f0, 0x5f0);
+PKMN_OFFSET_ASSERT(Unk_133b5d0_View, field_650, 0x650);
+
+// The parts of the layout that are its Pokemon.
+struct Unk_133b5d0_Name : Unk_12b1550_Parts {
+    explicit Unk_133b5d0_Name(const char* name) {
+        memset(field_0.field_0, 0, sizeof(field_0.field_0));
+        strcpy(field_0.field_0, name);
+    }
+};
+const Unk_133b5d0_Name Unk_133b5d0_Names[6] = {
+    Unk_133b5d0_Name("L_rental_poke_d_00"), Unk_133b5d0_Name("L_rental_poke_d_01"),
+    Unk_133b5d0_Name("L_rental_poke_d_02"), Unk_133b5d0_Name("L_rental_poke_d_03"),
+    Unk_133b5d0_Name("L_rental_poke_d_04"), Unk_133b5d0_Name("L_rental_poke_d_05"),
+};
+
+extern const u64 Unk_1f33ae0 UNK_LOCAL;
+
+// Gives the drawer the view's list to draw.
+inline void Unk_133b5d0_Show(Unk_239a418_Ref<Unk_133b5d0_Drawer> drawer,
+                             Unk_14aaec0_Parts* parts,
+                             u64 object) {
+    u64 key = 0x38f5cbf4c3fda418;
+    u64 pane = reinterpret_cast<u64>(Unk_8f3180(parts, &key));
+    Unk_14ba7b0(drawer.m_ptr->field_180, object, pane, 0);
+}
+
+// 0x710133b5d0
+void Unk_133b5d0_View::Unk_133b5d0() {
+    Unk_239a418_Ref<Unk_133b5d0_Holder> holder =
+        Unk_e7eb10(Unk_e7f7c0_get(reinterpret_cast<const Unk_e7f7c0*>(this)), field_608);
+    if (holder.m_ptr == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    field_5f0 = Unk_239a418_Ref<Unk_133b5d0_Archive>(holder.m_ptr->field_60);
+    field_5d0 = Unk_133bb50(this);
+    Unk_1339b40_Arg arg;
+    arg.field_0 = field_8;
+    void* layout = field_100;
+    arg.Unk_Set(field_630, field_638, field_640, field_648, field_650, field_5f0);
+    for (u32 i = 0; i < 6; ++i) {
+        arg.field_8 = Unk_133b5d0_Names[i];
+        arg.field_70 = &field_4c8[i];
+        arg.field_78 = &field_4e8[i];
+        Unk_1339b40(reinterpret_cast<Unk_1339b40_Entry*>(&field_5d0->field_0[i]), &arg);
+    }
+    Unk_133b5d0_Show(field_528, reinterpret_cast<Unk_14aaec0_Parts*>(field_2b0.m_ptr), field_8);
+    Unk_239a418_Ref2<Unk_133b5d0_List>(Unk_e83e60(static_cast<Unk_23f4760*>(layout), Unk_1f33ae0))
+        .Swap(field_600);
+    if (field_600.m_ptr == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_14e1a00(field_600.m_ptr, false);
+}
+
+// The panes and labels of a team's texts.
+extern const u64 Unk_1f33ae8 UNK_LOCAL;
+extern const u64 Unk_1f33af0 UNK_LOCAL;
+extern const u64 Unk_1f33af8 UNK_LOCAL;
+extern const u64 Unk_1f33b00 UNK_LOCAL;
+extern const u64 Unk_1f33b08[14] UNK_LOCAL;
+
+class Unk_23a0e68;
+struct Unk_67bea0_Buffer;
+struct Unk_14abe00_Parts;
+void Unk_785110(void* party, u64 data);
+void Unk_14bd9b0(void* icon, u32, u32 kind, u32, void* callable);
+u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
+void Unk_1314a80(void* words, u32 place, Unk_239a418& text, u8, u8);
+u16 Unk_67d450(Unk_239a418* message, u64* label, Unk_239a418* text);
+void Unk_14ac370(Unk_14abe00_Parts* parts, u64 pane, u32);
+u32 Unk_7c2af0(u8 language, bool);
+void Unk_1313430(Unk_239a418* words, u32 place, u64 text, u32 kind, u32, u32);
+void Unk_8f19b0(void* panes,
+                const u64& pane,
+                Unk_239a418_Ref<Unk_239a418> message,
+                const u64& label,
+                u32);
+void Unk_67bfa0(void* text);
+bool Unk_67bf00(Unk_67bea0_Buffer* text, u16 unit);
+void Unk_13133a0(void* words, u32 place, void* text, u32, u32);
+
+// A rental team, as it's received.
+struct Unk_133bf30_Team {
+    u64 field_0;
+    u16 field_8[14];
+    u8 _24[0x2];
+    u16 field_26[11];
+    u16 field_3c[13];
+    u8 field_56[0x814];
+    u8 field_86a;
+    u8 field_86b;
+    u8 field_86c;
+    u8 field_86d;
+};
+PKMN_OFFSET_ASSERT(Unk_133bf30_Team, field_26, 0x26);
+PKMN_OFFSET_ASSERT(Unk_133bf30_Team, field_3c, 0x3c);
+PKMN_OFFSET_ASSERT(Unk_133bf30_Team, field_56, 0x56);
+PKMN_OFFSET_ASSERT(Unk_133bf30_Team, field_86d, 0x86d);
+
+// The callee takes the Pokemon by value.
+inline void Unk_SetPokemon(void* entry, Unk_239a418_Ref<Unk_239a418> pokemon) {
+    Unk_133ab30(entry, &pokemon);
+}
+
+inline void Unk_SetIcon(void* icon, u8 kind, Unk_133ab30_Callable callable) {
+    Unk_14bd9b0(icon, 0, kind, 0, &callable);
+}
+
+// The frame of the animation that shows which game a team is from.
+inline f32 Unk_133bf30_Frame(u8 game) {
+    switch (game) {
+        case 44:
+            return 0.0f;
+        case 45:
+            return 1.0f;
+        default:
+            return 0.0f;
+    }
+}
+
+// 0x710133bf30
+void Unk_133b5d0_View::Unk_133bf30(const Unk_133bf30_Team* team) {
+    if (team == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_239a418_Allocator* allocator = reinterpret_cast<Unk_239a418_Allocator*>(field_8);
+    Unk_239a418_Ref<Unk_133b5d0_Parts> parts = field_2b0;
+    Unk_239a4c0_Ref<Unk_23a7be8> party(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
+    Unk_785110(party.m_ptr, reinterpret_cast<u64>(team->field_56));
+    for (u32 i = 0; i < 6; ++i) {
+        Unk_SetPokemon(&field_5d0->field_0[i], Unk_239a418_Ref<Unk_239a418>(party.m_ptr->vf11(i)));
+    }
+    {
+        Unk_239a418_Ref<Unk_133b5d0_Drawer> drawer = field_528;
+        Unk_SetIcon(drawer.m_ptr, team->field_86d, Unk_133ab30_Callable{});
+    }
+    Unk_239a418_Ref<Unk_239a418> words = parts.m_ptr->field_2e0;
+    void* layout = field_100;
+    Unk_239a418_Ref<Unk_239a418> text = parts.m_ptr->field_2e8;
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(text.m_ptr), team->field_3c);
+    Unk_1314a80(words.m_ptr, 0, *text.m_ptr, team->field_86c, team->field_86b);
+    Unk_67d450(field_5f0.m_ptr, &field_610, text.m_ptr);
+    Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
+                reinterpret_cast<u64>(&Unk_1f33ae8), 10);
+    Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(text.m_ptr), team->field_26);
+    Unk_1313430(words.m_ptr, 0, reinterpret_cast<u64>(text.m_ptr),
+                Unk_7c2af0(team->field_86b, false), 0, 0);
+    Unk_67d450(field_5f0.m_ptr, &field_618, text.m_ptr);
+    Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
+                reinterpret_cast<u64>(&Unk_1f33af0), 10);
+    Unk_8f19b0(layout, Unk_1f33af8, Unk_239a418_Ref<Unk_239a418>(field_5f0.m_ptr), field_620, 10);
+    Unk_133ab30_Part* part =
+        Unk_14aad40(reinterpret_cast<const Unk_14aaec0_Parts*>(parts.m_ptr), Unk_1f33b00);
+    if (part == nullptr)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    if (team->field_0 != 0) {
+        part->field_58_0 = true;
+        for (u32 i = 0; i < 14; ++i) {
+            Unk_67bfa0(text.m_ptr);
+            Unk_67bf00(reinterpret_cast<Unk_67bea0_Buffer*>(text.m_ptr), team->field_8[i]);
+            Unk_13133a0(words.m_ptr, 0, text.m_ptr, 0, 0);
+            Unk_67d450(field_5f0.m_ptr, &field_628, text.m_ptr);
+            Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
+                        reinterpret_cast<u64>(&Unk_1f33b08[i]), 10);
+        }
+    } else {
+        part->field_58_0 = false;
+    }
+    Unk_e83930(static_cast<Unk_23f4760*>(layout), 0xd239181af0c22507,
+               Unk_133bf30_Frame(team->field_86a));
 }

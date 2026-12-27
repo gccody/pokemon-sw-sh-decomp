@@ -8,14 +8,14 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/net_request/Unk_b1c660_Callable.h"
+#include "unsorted/rental_team/Unk_132f140_Messages.h"
 #include "unsorted/rental_team/Unk_24307f8.h"
+#include "unsorted/rental_team/Unk_LockRef.h"
 
 // Placeholders: the signatures are what the calls pass.
 struct Unk_132cca0;
 struct Unk_e807f0;
 struct Unk_1331d70;
-struct Unk_132ce90;
-struct Unk_132d450;
 class Unk_2430578 : public Unk_239a418 {};
 class Unk_2430af8 : public Unk_239a418 {};
 void Unk_132cb20(void*);
@@ -27,12 +27,9 @@ u64 Unk_132e9d0(u32);
 void Unk_132cca0_call(const Unk_132cca0*);
 bool Unk_eb7790(void*);
 bool Unk_eb7830(void*);
-void Unk_132cbc0(void*, void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 void* Unk_1331d70_getField200(const Unk_1331d70*);
 void Unk_1432f10(void*, void*);
-void Unk_132ce90_update(Unk_132ce90*, u32, void*, void*, void*);
-void Unk_132d450_update(Unk_132d450*, u32, void*, void*, void*);
 void Unk_132fcc0(void*, u32);
 void Unk_1333660(void*);
 void Unk_1333770(void*);
@@ -167,81 +164,6 @@ void Unk_13348e0_update();
 void Unk_1334500(void*);
 #pragma GCC visibility pop
 
-template <class T>
-Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
-
-template <class T>
-inline Unk_239a418_Ref<T> Unk_LockRef(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
-    if (handle.m_ptr == nullptr)
-        return Unk_239a418_Ref<T>();
-    return Unk_Lock<T>(handle.m_ptr);
-}
-
-inline void Unk_Show_132ce90(void* messages,
-                             const u64& label,
-                             const Unk_add740_Callable& over,
-                             const Unk_add740_Callable& shown) {
-    Unk_132ce90_update(static_cast<Unk_132ce90*>(messages), 0, const_cast<u64*>(&label),
-                       const_cast<Unk_add740_Callable*>(&over),
-                       const_cast<Unk_add740_Callable*>(&shown));
-}
-inline void Unk_Show_132d450(void* messages,
-                             const u64& label,
-                             const Unk_add740_Callable& over,
-                             const Unk_add740_Callable& shown) {
-    Unk_132d450_update(static_cast<Unk_132d450*>(messages), 0, const_cast<u64*>(&label),
-                       const_cast<Unk_add740_Callable*>(&over),
-                       const_cast<Unk_add740_Callable*>(&shown));
-}
-
-// The messages, and what a state does when one is over.
-struct Unk_132f140_Messages {
-    // By its label's hash.
-    template <class I, class D, class C, class M, class I2, class D2, class C2, class M2>
-    void Unk_Show(const u64& label,
-                  void* captured,
-                  I over,
-                  D dispose,
-                  C copy,
-                  M move,
-                  I2 shown,
-                  D2 dispose2,
-                  C2 copy2,
-                  M2 move2) {
-        Unk_Show_132ce90(this, label,
-                         Unk_add740_Callable::Unk_Of(captured, over, dispose, copy, move),
-                         Unk_add740_Callable(shown, dispose2, copy2, move2));
-    }
-    template <class I, class D, class C, class M, class I2, class D2, class C2, class M2>
-    void Unk_ShowWait(const u64& label,
-                      void* captured,
-                      I over,
-                      D dispose,
-                      C copy,
-                      M move,
-                      I2 shown,
-                      D2 dispose2,
-                      C2 copy2,
-                      M2 move2) {
-        Unk_Show_132d450(this, label,
-                         Unk_add740_Callable::Unk_Of(captured, over, dispose, copy, move),
-                         Unk_add740_Callable(shown, dispose2, copy2, move2));
-    }
-    void Unk_Hint(u64 label) { Unk_132cbc0(this, &label); }
-
-    u8 _0[0x220];
-};
-
-struct Unk_132f140_Capture {
-    void* field_0;
-    Unk_239a418_Ref<Unk_239a418_Handle> field_8;
-};
-struct Unk_132f140_CaptureIndex {
-    void* field_0;
-    u32 field_8;
-    Unk_239a418_Ref<Unk_239a418_Handle> field_10;
-};
-
 struct Unk_132f140_State {
     u8 _0[0x58];
     Unk_239a418_Ref<Unk_239a418_Handle> field_58;
@@ -356,10 +278,13 @@ bool Unk_132f140(void* a0) {
     return false;
 }
 
+// Back to the first question.
+static void Unk_Start(Unk_1332fb0_State* self) {
+    self->field_b0.Unk_Hint(0xa2339ba1b526408);
+    Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_a8), false);
+    self->field_80 = 1;
+}
 // 0x7101332fb0
-// NON_MATCHING: the original keeps the label below the callables and loads the index's two words
-// with one ldp; ours has the label above them and folds the second capture's null check into the
-// first's.
 bool Unk_1332fb0(void* a0) {
     Unk_1332fb0_State* self = static_cast<Unk_1332fb0_State*>(a0);
     Unk_132cb20(&self->field_b0);
@@ -368,39 +293,35 @@ bool Unk_1332fb0(void* a0) {
         case 0:
             if (!Unk_1329790(Unk_LockRef<Unk_2430578>(self->field_98).m_ptr) &&
                 Unk_eb7790(self->field_2d0)) {
-                self->field_b0.Unk_Hint(0xa2339ba1b526408);
-                Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_a8), false);
-                self->field_80 = 1;
+                Unk_Start(self);
             }
-            return false;
+            break;
         case 1:
             Unk_1333770(self);
-            return false;
+            break;
         case 3: {
             if (Unk_1334c60(Unk_LockRef<Unk_2430c78>(self->field_a0).m_ptr))
-                return false;
+                break;
             Unk_24307f8_Word id = Unk_LockRef<Unk_2430c78>(self->field_a0).m_ptr->Unk_Id();
             if (id.m_set) {
                 self->field_80 = 4;
             } else {
-                self->field_b0.Unk_Hint(0xa2339ba1b526408);
-                Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_a8), false);
-                self->field_80 = 1;
+                Unk_Start(self);
             }
-            return false;
+            break;
         }
         case 4: {
             Unk_24307f8_Word id = Unk_LockRef<Unk_2430c78>(self->field_a0).m_ptr->Unk_Id();
             Unk_24307f8_Value index;
             index = Unk_LockRef<Unk_24307f8>(self->field_88).m_ptr->Unk_GetField80();
             if (!id.m_set || !index.m_set)
-                return false;
+                break;
             Unk_239a418_Ref<Unk_239a418_Handle> handle = self->field_58;
             if (Unk_10dc980(id.m_value, index.m_value,
                             Unk_b1c660_Callable<void(const void*)>(
                                 Unk_132f140_Capture{self, handle}, Unk_1334180, Unk_1334320_call,
                                 Unk_1334360_call, Unk_1334390_call),
-                            Unk_b1c660_Callable<void(u32)>(Unk_132f140_Capture{self, handle},
+                            Unk_b1c660_Callable<void(u32)>(Unk_132f140_CaptureObject(self, handle),
                                                            Unk_13343c0, Unk_1334460_call,
                                                            Unk_13344a0_call, Unk_13344d0_call))) {
                 self->field_b0.Unk_ShowWait(0x5bc319fa6f751509, self, Unk_1334500,
@@ -411,14 +332,14 @@ bool Unk_1332fb0(void* a0) {
             } else {
                 Unk_1333bd0(self, 0);
             }
-            return false;
+            break;
         }
         case 5:
             self->field_b0.Unk_Show(0x5bc31efa6f751d88, self, Unk_13346d0, Unk_13347c0_update,
                                     Unk_13347d0_set, Unk_13347e0_set, Unk_13347f0_update,
                                     Unk_1334800_update, Unk_1334810_update, Unk_1334820_update);
             self->field_80 = 2;
-            return false;
+            break;
         case 6:
             if (self->field_2dc) {
                 self->field_b0.Unk_Show(Unk_132e9d0(self->field_2e0), self, Unk_1334830,
@@ -427,16 +348,14 @@ bool Unk_1332fb0(void* a0) {
                                         Unk_13348e0_update);
                 self->field_80 = 2;
             } else {
-                self->field_b0.Unk_Hint(0xa2339ba1b526408);
-                Unk_e807f0_call(static_cast<Unk_e807f0*>(self->field_a8), false);
-                self->field_80 = 1;
+                Unk_Start(self);
             }
-            return false;
+            break;
         case 8:
             if (!Unk_1329790(Unk_LockRef<Unk_2430578>(self->field_98).m_ptr) &&
                 Unk_eb7830(self->field_2d0))
                 self->field_80 = 9;
-            return false;
+            break;
         case 9:
             Unk_132cca0_call(reinterpret_cast<const Unk_132cca0*>(&self->field_b0));
             return true;
