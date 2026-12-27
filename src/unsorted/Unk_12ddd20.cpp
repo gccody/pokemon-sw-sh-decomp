@@ -37,11 +37,23 @@ struct Unk_12ddd20_Self {
 PKMN_OFFSET_ASSERT(Unk_12ddd20_Self, field_7c, 0x7c);
 PKMN_OFFSET_ASSERT(Unk_12ddd20_Self, field_a8, 0xa8);
 
-// NON_MATCHING: the original keeps the address of the second pane's field in a register across the
-// arms of the switch and loads through it after them; here each load is from self.
-// 0x71012ddd20
-void Unk_12ddd20(void* a0) {
+// Goes to the state after the choice: the parts of the two panes shown or hidden.
+static inline void Unk_12ddd20_Next(void* a0) {
     Unk_12ddd20_Self* self = static_cast<Unk_12ddd20_Self*>(a0);
+    self->field_7c = 7;
+    Unk_14e1a00(reinterpret_cast<Unk_12ddd20_Pane*>(self->field_90)->field_600, true);
+    Unk_12ddd20_Pane* pane = reinterpret_cast<Unk_12ddd20_Pane*>(self->field_88);
+    Unk_14e1a00(pane->field_610, false);
+    Unk_14e1a00(pane->field_618, false);
+    Unk_14e1a00(pane->field_648, false);
+    Unk_14e1a00(pane->field_640, false);
+    Unk_14e1a00(pane->field_638, false);
+    Unk_14e1a00(pane->field_628, false);
+    Unk_14e1a00(pane->field_620, false);
+}
+
+// 0x71012ddd20
+void Unk_12ddd20(Unk_12ddd20_Self* self) {
     switch (self->field_80) {
         case 1:
             Unk_eb6230(self->field_90, 3);
@@ -60,14 +72,5 @@ void Unk_12ddd20(void* a0) {
             Unk_eb6230(self->field_90, 1);
             break;
     }
-    self->field_7c = 7;
-    Unk_14e1a00(reinterpret_cast<Unk_12ddd20_Pane*>(self->field_90)->field_600, true);
-    Unk_12ddd20_Pane* pane = reinterpret_cast<Unk_12ddd20_Pane*>(self->field_88);
-    Unk_14e1a00(pane->field_610, false);
-    Unk_14e1a00(pane->field_618, false);
-    Unk_14e1a00(pane->field_648, false);
-    Unk_14e1a00(pane->field_640, false);
-    Unk_14e1a00(pane->field_638, false);
-    Unk_14e1a00(pane->field_628, false);
-    Unk_14e1a00(pane->field_620, false);
+    Unk_12ddd20_Next(self);
 }
