@@ -109,7 +109,7 @@ struct Unk_ea4820_Self_20__0 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual bool vf8();
+    virtual u32 vf8();
 };
 struct Unk_ea4820_Self {
     u8 _0[0x20];
@@ -273,17 +273,17 @@ u64 Unk_ea47c0(void* a0) {
 }
 
 // 0x7100ea4820
-bool Unk_ea4820(void* a0) {
+u32 Unk_ea4820(void* a0) {
     Unk_ea4820_Self* self = static_cast<Unk_ea4820_Self*>(a0);
     Unk_ea4820_Self_20* p0 = self->field_20;
     Unk_ea4820_Self_20__0** p2;
     if (p0 == nullptr || !p0->vf11()) {
         Unk_ea4820_Self_40* p1 = self->field_40;
         if (p1 == nullptr) {
-            return false;
+            return 0;
         }
         if (!p1->vf11()) {
-            return false;
+            return 0;
         }
         p2 = reinterpret_cast<Unk_ea4820_Self_20__0**>(&self->field_40);
     } else {

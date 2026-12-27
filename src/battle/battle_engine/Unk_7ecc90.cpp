@@ -13,10 +13,10 @@ struct Unk_7ecc90_Pokes {
     Unk_7ee6b0* Unk_Get(u32 pokeId) const {
         return reinterpret_cast<Unk_7ee6b0*>(field_0[pokeId].m_ptr);
     }
-    Unk_7ee6b0* Unk_GetAway(u32 pokeId) const {
+    Unk_7ee6b0* Unk_GetAway(u8 pokeId) const {
         return reinterpret_cast<Unk_7ee6b0*>(field_f0[pokeId].m_ptr);
     }
-    void Unk_PutAway(u32 pokeId) {
+    void Unk_PutAway(u8 pokeId) {
         if (field_f0[pokeId].m_ptr != nullptr)
             return;
         field_f0[pokeId] = field_0[pokeId];
@@ -82,7 +82,6 @@ void Unk_7ec8b0(void* a0) {
 }
 
 // 0x71007ec980
-// NON_MATCHING: the original reads the source reference again after it copies it.
 void Unk_7ec980(u64 a0, u64 a1) {
     Unk_7ecc90_Con* self = reinterpret_cast<Unk_7ecc90_Con*>(a0);
     const Unk_7ecc90_Con* other = reinterpret_cast<const Unk_7ecc90_Con*>(a1);
