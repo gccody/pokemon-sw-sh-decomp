@@ -147,3 +147,33 @@ u32 Unk_1351670(void* a0, void* a1) {
     }
     return Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
 }
+
+void Unk_7628f0(void* pokemon);
+void Unk_76f7d0(void*, void*);
+
+// A slot into `object`, and back.
+inline void Unk_13518e0_Read(Unk_1350900_Slot& self, Unk_1350900_Ref object) {
+    Unk_76f7e0(object.m_ptr, &self);
+}
+inline void Unk_13518e0_Write(Unk_1350900_Slot& self, Unk_1350900_Ref object) {
+    Unk_76f7d0(object.m_ptr, &self);
+}
+
+// Heals what's in the boxes, eggs aside.
+// NON_MATCHING: only the declarations: 0x710076f7e0, 0x710076f7d0, 0x7100767950 and 0x71007628f0
+// take an Unk_23a7aa8*, not a void* (each is declared so in many files). With them so it matches.
+// 0x71013518e0
+void Unk_13518e0(u64 a0, void* allocator) {
+    Unk_1350900_Boxes* self = reinterpret_cast<Unk_1350900_Boxes*>(a0);
+    Unk_1350900_Ref object = Unk_1350ab0_Make(static_cast<Unk_239a418_Allocator*>(allocator));
+    for (u32 box = 0; box < 32; ++box) {
+        for (u32 slot = 0; slot < 30; ++slot) {
+            Unk_13518e0_Read(self->field_60[box].field_0[slot], object);
+            if (Unk_762d50_call(reinterpret_cast<const Unk_762d50*>(object.m_ptr)) ||
+                Unk_767950(object.m_ptr, 2))
+                continue;
+            Unk_7628f0(object.m_ptr);
+            Unk_13518e0_Write(self->field_60[box].field_0[slot], object);
+        }
+    }
+}
