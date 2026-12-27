@@ -7,6 +7,7 @@
 #include "unsorted/Unk_5e7640.h"
 #include "unsorted/Unk_678410.h"
 #include "unsorted/Unk_c6e010.h"
+#include "unsorted/Unk_cb27f0.h"
 #include "unsorted/Unk_d0c0.h"
 
 extern "C" void abort();
@@ -169,21 +170,6 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_90, 0x90);
 extern Unk_24ba5a8_Type* Unk_24ba5a8;
 
 struct Unk_Tag {};
-
-// A place where a Pokemon comes, and in which weather.
-struct Unk_cb3770_Found {
-    u64 field_0 = 0xcbf29ce484222645;
-    u32 field_8 = 0;
-};
-PKMN_SIZE_ASSERT(Unk_cb3770_Found, 0x10);
-
-// A Pokemon that comes to a place, and in which weather.
-struct Unk_cb4230_Found {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-};
-PKMN_SIZE_ASSERT(Unk_cb4230_Found, 0xc);
 
 const Unk_5e7640_String& Unk_13f6520();
 u64 Unk_e90870(void* game, void* place);
