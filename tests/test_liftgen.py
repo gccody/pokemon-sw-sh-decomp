@@ -2741,6 +2741,14 @@ struct Unk_2_Arg {
     Unk_2_Arg()
         : field_4(5) {}
 };
+struct Unk_3_Arg {
+    bool field_0 = true;
+    bool field_1;
+
+    Unk_3_Arg() {
+        field_1 = false;
+    }
+};
 """
     k = argblocks.layouts(text)
     x = k["Unk_1_Arg"]
@@ -2749,6 +2757,8 @@ struct Unk_2_Arg {
     assert x.inner == {8: ("field_8", "Unk_1_List")} and x.ctor
     y = k["Unk_2_Arg"]
     assert (y.size, y.first, y.lists, y.ctor) == (8, {0: (4, 2), 4: (1, 5)}, [], True)
+    z = k["Unk_3_Arg"]
+    assert (z.size, z.first, z.then) == (2, {0: (1, 1)}, {1: (1, 0)})
 
 
 def test_result_compared_as_signed_is_signed_for_every_call():
