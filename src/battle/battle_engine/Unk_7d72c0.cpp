@@ -157,25 +157,28 @@ u32 Unk_7d7a80(Unk_7d30c0_Self* self, Unk_7ee6b0* poke, const Unk_7ee6b0* other)
 }
 
 // 0x71007d8150
-// NON_MATCHING: the end of the outer loop is there twice in the original.
 // Sends out the next Pokemon that can fight for each place without one.
 void Unk_7d8150(Unk_7d30c0_Self* self) {
     const u8 count = Unk_7fc2e0_getField30(reinterpret_cast<const Unk_7fc2e0*>(self->field_340));
     u8 next = Unk_7cbf50(static_cast<const Unk_7c2d80_Main*>(self->field_58), self->field_2a6);
     u8 chosen = 0;
-    for (u32 i = 0; i < self->field_2b9; ++i) {
-        u8 client;
-        u8 index;
-        Unk_7cae30(static_cast<const Unk_7c2d80_Main*>(self->field_58), self->field_2bb[i], &client,
-                   &index);
-        for (u32 member = next; member < count; ++member) {
-            if (!Unk_7ef2b0_call(
-                    Unk_7fc450(const_cast<Unk_7fc430_Party*>(self->field_340), member))) {
-                Unk_8504d0(&self->field_410[chosen++], index, member);
-                next = member + 1;
-                break;
+    if (self->field_2b9 > 0) {
+        u32 i = 0;
+        do {
+            u8 client;
+            u8 index;
+            Unk_7cae30(static_cast<const Unk_7c2d80_Main*>(self->field_58), self->field_2bb[i],
+                       &client, &index);
+            for (u32 member = next; member < count; ++member) {
+                if (!Unk_7ef2b0_call(
+                        Unk_7fc450(const_cast<Unk_7fc430_Party*>(self->field_340), member))) {
+                    Unk_8504d0(&self->field_410[chosen++], index, member);
+                    next = member + 1;
+                    break;
+                }
             }
-        }
+            ++i;
+        } while (i < self->field_2b9);
     }
     self->Unk_Send(chosen);
 }
