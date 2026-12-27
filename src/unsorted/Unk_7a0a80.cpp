@@ -249,6 +249,7 @@ struct Unk_1459f60_Element {
     u16 field_6;
     bool field_8;
 };
+PKMN_SIZE_ASSERT(Unk_1459f60_Element, 0xc);
 
 class Unk_1459f60_Object : public Unk_239a4c0_Base, public Unk_239a4f8 {
 public:
@@ -261,6 +262,7 @@ struct Unk_1459f60_Key {
     u8 _0[6];
     u16 field_6;
 };
+PKMN_SIZE_ASSERT(Unk_1459f60_Key, 0x8);
 
 struct Unk_1459f60_Self {
     u8 _0[0x68];

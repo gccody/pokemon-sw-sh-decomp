@@ -7,10 +7,12 @@ namespace nn {
 struct TimeSpan {
     s64 field_0;
 };
+PKMN_SIZE_ASSERT(TimeSpan, 0x8);
 namespace os {
 struct Tick {
     s64 field_0;
 };
+PKMN_SIZE_ASSERT(Tick, 0x8);
 Tick GetSystemTick();
 nn::TimeSpan ConvertToTimeSpan(Tick);
 }  // namespace os

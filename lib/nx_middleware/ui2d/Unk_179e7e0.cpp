@@ -13,6 +13,7 @@ struct Unk_239a418_Type {
 
     const Unk_239a418_Type* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_239a418_Type, 0x8);
 
 // The type 0x71027789a0 (as in src/unsorted/types/Unk_1785210.cpp).
 struct Unk_27789a0 {

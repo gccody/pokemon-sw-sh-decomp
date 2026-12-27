@@ -49,6 +49,7 @@ void Unk_d37660(void* a0, void* a1, void* a2) {
 struct Unk_d376e0_Vector {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_d376e0_Vector, 0x10);
 static inline Unk_d376e0_Vector operator+(const Unk_d376e0_Vector& a, const Unk_d376e0_Vector& b) {
     return {vaddq_f32(a.v, b.v)};
 }

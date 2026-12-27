@@ -54,6 +54,7 @@ struct Unk_f6e090_Cell {
     void* field_8;
     void* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_f6e090_Cell, 0x18);
 
 class Unk_f6e090_Parts : public Unk_239a418 {
 public:
