@@ -1,6 +1,9 @@
 // Scope: common
 #include <types.h>
 #include <algorithm>
+
+struct Unk_Tag {};
+
 class Unk_Random128 {
 public:
     using result_type = u64;
@@ -32,7 +35,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_98, 0x98);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71009ac1c0
-u32 Unk_9ac1c0(void*, u8 a1, u8 a2) {
+u32 Unk_9ac1c0(Unk_Tag, u8 a1, u8 a2) {
     u8 v0 = static_cast<u8>(a2 & a1);
     if (v0 == 0) {
         return 0;
