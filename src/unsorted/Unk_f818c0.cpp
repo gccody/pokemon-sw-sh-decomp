@@ -9,7 +9,7 @@ class Unk_23ff530 : public Unk_239a418 {
 public:
     u8 _60[0x28];
     bool field_88;
-    Unk_f6e090_Item field_90;
+    Unk_f6eea0 field_90;
 };
 PKMN_OFFSET_ASSERT(Unk_23ff530, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_23ff530, field_90, 0x90);
@@ -40,7 +40,7 @@ void Unk_2400a60::vf11(const Unk_f6e090_Cell* cell) {
         return;
     }
     Unk_e7ea90_Self* files = Unk_f6e090_GetFiles(this);
-    const Unk_f6e090_Item& item = card->field_90;
+    const Unk_f6eea0& item = card->field_90;
     {
         Unk_f71c60_Params params;
         params.field_0 = 0;
@@ -69,7 +69,7 @@ void Unk_2400a60::vf11(const Unk_f6e090_Cell* cell) {
         args.field_10 = field_130->Unk_Get2e8();
         args.field_18 = reinterpret_cast<Unk_1311c60*>(field_130->Unk_Get2e0());
         args.field_20 = Unk_f6e090_Find(files, Unk_23ffb00.Unk_5cfad0());
-        args.field_28 = item.field_e != 0;
+        args.field_28 = item.field_8.field_6 != 0;
         Unk_f72560(&args);
     }
 }

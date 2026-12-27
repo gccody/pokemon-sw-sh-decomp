@@ -35,14 +35,18 @@ void Unk_f72560(const Unk_f72560_Args* self);
 void Unk_f71f60(void* params);
 
 // An entry of a list.
-struct Unk_f6e090_Item {
+struct Unk_f6eea0 {
     u64 field_0;
-    u8 _8[0x6];
-    u8 field_e;
-    u8 _f[0x59];
+    struct Card {
+        u8 _0[0x6];
+        u8 field_6;
+        u8 _7;
+        u64 _8[11];
+    } field_8;
 };
-PKMN_OFFSET_ASSERT(Unk_f6e090_Item, field_e, 0xe);
-PKMN_SIZE_ASSERT(Unk_f6e090_Item, 0x68);
+PKMN_OFFSET_ASSERT(Unk_f6eea0, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_f6eea0::Card, field_6, 0x6);
+PKMN_SIZE_ASSERT(Unk_f6eea0, 0x68);
 
 // The panes a cell shows an entry in; each may be missing.
 struct Unk_f6e090_Cell {
@@ -82,8 +86,11 @@ PKMN_OFFSET_ASSERT(Unk_f6e090_View, field_2b0, 0x2b0);
 struct Unk_24ba4e0_Self {
     u8 _0[0x1e8];
     Unk_239a418_Ref<Unk_239a418> field_1e8;
+    u8 _1f0[0x20];
+    Unk_239a418_Ref<Unk_239a418> field_210;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Self, field_1e8, 0x1e8);
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Self, field_210, 0x210);
 extern Unk_24ba4e0_Self* Unk_24ba4e0;
 inline void Unk_f6e090_SetField48(Unk_f71c60_Params* params) {
     params->field_48 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(
