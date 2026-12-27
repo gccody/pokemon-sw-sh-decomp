@@ -16,6 +16,7 @@ PKMN_OFFSET_ASSERT(Unk_c64ad0_Object, field_398, 0x398);
 struct Unk_c64ad0_Flags {
     u8 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_c64ad0_Flags, 0x1);
 
 struct Unk_c64ad0_Shader {
     u8 _0[0x310];

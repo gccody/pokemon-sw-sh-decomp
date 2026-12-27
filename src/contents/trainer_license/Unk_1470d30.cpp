@@ -11,6 +11,7 @@ struct Unk_1470d30_Key {
     u32 field_0;
     u16 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_1470d30_Key, 0x8);
 
 // A card received, as the album lists it.
 struct Unk_1470d30_Entry {
@@ -20,6 +21,8 @@ struct Unk_1470d30_Entry {
     u8 field_5;
     bool field_6 : 1;
 };
+PKMN_OFFSET_ASSERT(Unk_1470d30_Entry, field_4, 0x4);
+PKMN_SIZE_ASSERT(Unk_1470d30_Entry, 0x8);
 
 // The player's own card.
 struct Unk_1470d30_Card {
@@ -44,6 +47,7 @@ struct Unk_1470d30_Button {
         u8 bits;
     };
 };
+PKMN_OFFSET_ASSERT(Unk_1470d30_Button, bits, 0x58);
 
 Unk_1470d30_Entry Unk_1459d20(void*, void*);
 Unk_1470d30_Card Unk_1459ac0_call(const Unk_1459ac0*, void*);

@@ -40,9 +40,11 @@ struct Unk_ab92f0_Body {
     u8 a[0x800];
     u64 field_800;
 };
+PKMN_OFFSET_ASSERT(Unk_ab92f0_Body, field_800, 0x800);
 struct Unk_ab92f0_Head {
     u64 a[3];
 };
+PKMN_SIZE_ASSERT(Unk_ab92f0_Head, 0x18);
 struct Unk_ab92f0_Members {
     Unk_ab92f0_Head field_0;
     Unk_ab92f0_Body field_18;
