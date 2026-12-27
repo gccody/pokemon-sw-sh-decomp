@@ -98,7 +98,7 @@ struct Unk_13198d0_Result {
     Unk_1320670_Local48_0* field_8;
     u8 _10[0x4];
     u8 field_14;
-    u8 field_15;
+    bool field_15;
 };
 PKMN_OFFSET_ASSERT(Unk_13198d0_Result, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_13198d0_Result, field_14, 0x14);

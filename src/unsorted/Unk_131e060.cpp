@@ -40,6 +40,17 @@ struct Unk_242fb30_Owner {
 };
 PKMN_OFFSET_ASSERT(Unk_242fb30_Owner, field_b0, 0xb0);
 
+struct Unk_1311c60;
+struct Unk_14abe00_Parts;
+extern u64 Unk_1f33858[] __attribute__((visibility("hidden")));
+extern u64 Unk_24ba668;
+void Unk_1311c60_call(Unk_1311c60* words, void* text, Unk_239a418& buffer);
+void Unk_1315b90(void* words, u32 index, u32 value, u32 digits, u32, u32);
+void Unk_14ac370(Unk_14abe00_Parts* parts, u64 key, u32 language);
+void Unk_131dc00(void* view, u32, u64 text, u64 pane);
+void Unk_131dd20(void* view, bool, bool);
+bool Unk_105c390(u64);
+
 struct Unk_242fb30_Row {
     u64 field_0;
     Unk_239a418_Ref<Unk_239a418> field_8;
@@ -52,8 +63,8 @@ struct Unk_242fb30_Row {
     bool field_1c;
     bool field_1d;
     bool field_1e;
-    u16 field_20;
-    u16 field_22;
+    s16 field_20;
+    s16 field_22;
     bool field_24;
     bool field_25;
     u16 field_26;
@@ -63,28 +74,51 @@ PKMN_SIZE_ASSERT(Unk_242fb30_Row, 0x30);
 PKMN_OFFSET_ASSERT(Unk_242fb30_Row, field_1a, 0x1a);
 PKMN_OFFSET_ASSERT(Unk_242fb30_Row, field_28, 0x28);
 
+// The view's window: the values it puts in a text and the text.
+class Unk_242fb30_Window : public Unk_239a418 {
+public:
+    u8 _60[0x280];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;
+    Unk_239a418_Ref<Unk_239a418> field_2e8;
+};
+PKMN_OFFSET_ASSERT(Unk_242fb30_Window, field_2e0, 0x2e0);
+
 class Unk_242fb30 : public Unk_23f4660 {
 public:
-    void Unk_SetNumber(u32 index, u16 number, bool flag) {
+    Unk_239a418_Ref<Unk_242fb30_Window> Unk_GetWindow() const {
+        return *reinterpret_cast<const Unk_239a418_Ref<Unk_242fb30_Window>*>(
+            reinterpret_cast<const u8*>(this) + 0x2b0);
+    }
+    void Unk_SetNumber(u64 index, u16 number, bool flag) {
         field_5d8[index].field_26 = number;
         field_5d8[index].field_25 = flag;
     }
-    void Unk_Set18(u32 index, u8 value) { field_5d8[index].field_18 = value; }
-    void Unk_Set19_0(u32 index, u32 value) { field_5d8[index].field_19_0 = value; }
-    void Unk_Set19_4(u32 index, u32 value) { field_5d8[index].field_19_4 = value; }
-    void Unk_Set1a(u32 index, u8 value) { field_5d8[index].field_1a = value; }
-    void Unk_Set1b(u32 index, u8 value) { field_5d8[index].field_1b = value; }
-    void Unk_Set1c(u32 index, bool value) { field_5d8[index].field_1c = value; }
-    void Unk_Set1d(u32 index, bool value) { field_5d8[index].field_1d = value; }
-    void Unk_Set1e(u32 index, bool value) { field_5d8[index].field_1e = value; }
-    void Unk_Set20(u32 index, u16 value) { field_5d8[index].field_20 = value; }
-    void Unk_Set22(u32 index, u16 value) { field_5d8[index].field_22 = value; }
-    void Unk_Set0(u32 index, u64 value) { field_5d8[index].field_0 = value; }
-    void Unk_Set24(u32 index, bool value) { field_5d8[index].field_24 = value; }
-    Unk_239a418_Ref<Unk_239a418>& Unk_Get8(u32 index) { return field_5d8[index].field_8; }
-    Unk_239a418_Ref<Unk_239a418>& Unk_Get10(u32 index) { return field_5d8[index].field_10; }
+    void Unk_Set18(u64 index, u8 value) { field_5d8[index].field_18 = value; }
+    void Unk_Set19_0(u64 index, u32 value) { field_5d8[index].field_19_0 = value; }
+    void Unk_Set19_4(u64 index, u32 value) { field_5d8[index].field_19_4 = value; }
+    void Unk_Set1a(u64 index, u8 value) { field_5d8[index].field_1a = value; }
+    void Unk_Set1b(u64 index, u8 value) { field_5d8[index].field_1b = value; }
+    void Unk_Set1c(u64 index, bool value) { field_5d8[index].field_1c = value; }
+    void Unk_Set1d(u64 index, bool value) { field_5d8[index].field_1d = value; }
+    void Unk_Set1e(u64 index, bool value) { field_5d8[index].field_1e = value; }
+    void Unk_Set20(u64 index, s16 value) { field_5d8[index].field_20 = value; }
+    void Unk_Set22(u64 index, s16 value) { field_5d8[index].field_22 = value; }
+    void Unk_Set0(u64 index, u64 value) { field_5d8[index].field_0 = value; }
+    void Unk_Set24(u64 index, bool value) { field_5d8[index].field_24 = value; }
+    Unk_239a418_Ref<Unk_239a418>& Unk_Get8(u64 index) { return field_5d8[index].field_8; }
+    Unk_239a418_Ref<Unk_239a418>& Unk_Get10(u64 index) { return field_5d8[index].field_10; }
+    u8 Unk_Get19_0(u64 index) const { return field_5d8[index].field_19_0; }
+    u8 Unk_Get19_4(u64 index) const { return field_5d8[index].field_19_4; }
+    u8 Unk_Get1a(u64 index) const { return field_5d8[index].field_1a; }
+    u8 Unk_Get1b(u64 index) const { return field_5d8[index].field_1b; }
+    bool Unk_Get1c(u64 index) const { return field_5d8[index].field_1c; }
+    bool Unk_Get1d(u64 index) const { return field_5d8[index].field_1d; }
+    bool Unk_Get1e(u64 index) const { return field_5d8[index].field_1e; }
+    s16 Unk_Get20(u64 index) const { return field_5d8[index].field_20; }
+    s16 Unk_Get22(u64 index) const { return field_5d8[index].field_22; }
+    bool Unk_Get24(u64 index) const { return field_5d8[index].field_24; }
     // What the rows are sorted by.
-    void Unk_SetOrder(u32 index, u32 kind) {
+    void Unk_SetOrder(u64 index, u32 kind) {
         field_5d8[index].field_28 = field_5d8[index].field_18 << 12;
         if (!field_5d8[index].field_24)
             field_5d8[index].field_28 |= 0x100;
@@ -94,9 +128,13 @@ public:
     u64 field_5d0;
     Unk_242fb30_Row field_5d8[100];
     u32 field_1898;
+    u32 field_189c;
+    u8 _18a0[0x20];
+    bool field_18c0;
 };
 PKMN_OFFSET_ASSERT(Unk_242fb30, field_5d8, 0x5d8);
 PKMN_OFFSET_ASSERT(Unk_242fb30, field_1898, 0x1898);
+PKMN_OFFSET_ASSERT(Unk_242fb30, field_18c0, 0x18c0);
 
 // 0x710131e060
 void Unk_131e060(Unk_242fb30* self,
@@ -139,4 +177,60 @@ void Unk_131e060(Unk_242fb30* self,
     }
     self->Unk_SetOrder(index, kind);
     ++self->field_1898;
+}
+
+// 0x710131e8e0
+void Unk_131e8e0(void* a0, u32 index, u64, u32) {
+    Unk_242fb30* self = static_cast<Unk_242fb30*>(a0);
+    Unk_239a418_Ref<Unk_239a418> messages =
+        Unk_e7eb10(reinterpret_cast<const Unk_242fb30_Owner*>(self->field_60)->field_b0, 0)
+            .m_ptr->field_60;
+    Unk_239a418_Ref<Unk_242fb30_Window> window = self->Unk_GetWindow();
+    const u64 row = index;
+    Unk_239a418_Ref<Unk_239a418> words = window.m_ptr->field_2e0;
+    self->field_189c = index;
+    Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(words.m_ptr),
+                     Unk_239a418_Ref2<Unk_239a418>(window.m_ptr->field_2e8.m_ptr).m_ptr,
+                     *self->Unk_Get10(row).m_ptr);
+    {
+        u64 pane = 0x0394745edc478115;
+        Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(window.m_ptr),
+                    reinterpret_cast<u64>(&pane), 10);
+    }
+    const bool same = self->Unk_Get19_0(row) == self->Unk_Get19_4(row);
+    Unk_1315b90(words.m_ptr, 0, self->Unk_Get19_0(row), 1, 0, 1);
+    if (same) {
+        Unk_131dc00(self, 0, 0x072620f6ba86df0b, 0x0390ef5edc44693f);
+    } else {
+        Unk_1315b90(words.m_ptr, 1, self->Unk_Get19_4(row), 1, 0, 1);
+        Unk_131dc00(self, 0, 0x072626f6ba86e93d, 0x0390ef5edc44693f);
+    }
+    Unk_1315b90(words.m_ptr, 0, self->Unk_Get1a(row), 3, 0, 1);
+    Unk_131dc00(self, 0, Unk_1f33858[self->Unk_Get1b(row)], 0x0390f15edc446ca5);
+    if (self->Unk_Get1c(row))
+        Unk_131dc00(self, 0, 0x07261af6ba86d4d9, 0x0390eb5edc446273);
+    else
+        Unk_131dc00(self, 0, 0x072623f6ba86e424, 0x0390eb5edc446273);
+    if (self->Unk_Get1d(row))
+        Unk_131dc00(self, 0, 0x07261af6ba86d4d9, 0x0390ed5edc4465d9);
+    else
+        Unk_131dc00(self, 0, 0x072623f6ba86e424, 0x0390ed5edc4465d9);
+    if (self->Unk_Get1e(row))
+        Unk_131dc00(self, 0, 0x07231cf6ba84a268, 0x0390f75edc4476d7);
+    else
+        Unk_131dc00(self, 0, 0x072619f6ba86d326, 0x0390f75edc4476d7);
+    if (self->Unk_Get20(row) != 0) {
+        Unk_1315b90(words.m_ptr, 0, self->Unk_Get20(row), 2, 0, 1);
+        Unk_131dc00(self, 0, 0x07341af6ba931235, 0x0394715edc477bfc);
+    } else {
+        Unk_131dc00(self, 0, 0x073418f6ba930ecf, 0x0394715edc477bfc);
+    }
+    if (self->Unk_Get22(row) != 0) {
+        Unk_1315b90(words.m_ptr, 0, self->Unk_Get22(row), 2, 0, 1);
+        Unk_131dc00(self, 0, 0x073419f6ba931082, 0x0394735edc477f62);
+    } else {
+        Unk_131dc00(self, 0, 0x073418f6ba930ecf, 0x0394735edc477f62);
+    }
+    const bool on = !self->Unk_Get24(row) && Unk_105c390(Unk_24ba668);
+    Unk_131dd20(self, self->field_18c0, on);
 }
