@@ -270,7 +270,7 @@ extern "C" int strncmp(const char*, const char*, unsigned long);
 extern u8 Unk_1abc42d __attribute__((visibility("hidden")));
 extern u8 Unk_1ae5716 __attribute__((visibility("hidden")));
 extern u8 Unk_1adb72a __attribute__((visibility("hidden")));
-void Unk_116ca50(void*, u32, f32);
+void Unk_116ca50(void*, bool, f32);
 void Unk_59a520_set(Unk_59a520*, bool);
 namespace nn {
 namespace os {
@@ -435,18 +435,18 @@ u64 Unk_116cce0(void* a0) {
 void Unk_116d920(void* a0, u32 a1) {
     switch (a1) {
         case 0:
-            Unk_116ca50(a0, 0, 0.0f);
+            Unk_116ca50(a0, false, 0.0f);
             return;
         default:
             return;
         case 1:
-            Unk_116ca50(a0, 1, 0.0f);
+            Unk_116ca50(a0, true, 0.0f);
             return;
         case 2:
-            Unk_116ca50(a0, 0, 0.5f);
+            Unk_116ca50(a0, false, 0.5f);
             return;
         case 3:
-            Unk_116ca50(a0, 0, 1.0f);
+            Unk_116ca50(a0, false, 1.0f);
             return;
     }
 }
