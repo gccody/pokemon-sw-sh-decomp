@@ -30,6 +30,59 @@ public:
     }
 };
 
+// Its option bar's callback: what it holds, and its functions.
+class Unk_faef80_Callable {
+public:
+    struct Calls {
+        void (*field_0)(void*);
+        void (*field_8)(void*);
+        void (*field_10)(const void*, void*);
+        u64 field_18;
+    };
+
+    template <class A, class B, class C, class D>
+    Unk_faef80_Callable(void* self, A call, B destroy, C copy, D move) {
+        *reinterpret_cast<void**>(&field_20) = self;
+        u64* words = reinterpret_cast<u64*>(this);
+        words[0] = reinterpret_cast<u64>(call);
+        words[1] = reinterpret_cast<u64>(destroy);
+        words[2] = reinterpret_cast<u64>(copy);
+        words[3] = reinterpret_cast<u64>(move);
+    }
+    ~Unk_faef80_Callable() {
+        if (void (*manager)(void*) = field_0.field_8) {
+            field_0.field_18 = 0;
+            field_0.field_10 = nullptr;
+            field_0.field_8 = nullptr;
+            field_0.field_0 = nullptr;
+            manager(field_20);
+        }
+    }
+
+    Calls field_0;
+    alignas(16) u8 field_20[0x60];
+};
+PKMN_SIZE_ASSERT(Unk_faef80_Callable, 0x80);
+struct Unk_fb1050;
+struct Unk_fb1050_arg1;
+struct Unk_fb1060;
+struct Unk_fb1060_arg1;
+#pragma GCC visibility push(hidden)
+void Unk_fb0f70(void*);
+void Unk_fb1040_update();
+void Unk_fb1050_set(const Unk_fb1050*, Unk_fb1050_arg1*);
+void Unk_fb1060_set(const Unk_fb1060*, Unk_fb1060_arg1*);
+#pragma GCC visibility pop
+
+struct Unk_New {
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
+};
+class Unk_2402680 : public Unk_239a418 {};
+void Unk_fb39c0(void*, u32);
+void Unk_faf4e0(void*);
+void Unk_faf890(void*);
+
 // What two of the app's handles hold.
 class Unk_2401e68 : public Unk_239a418 {
 public:
@@ -141,5 +194,68 @@ void Unk_fa9a60(void* a0) {
         self->field_7c = 0;
     } else {
         self->field_7c = Unk_StartTips(self->field_350);
+    }
+}
+
+class Unk_faef80_Self : public Unk_23f43c8 {
+public:
+    u32 field_78;
+    u32 field_7c;
+    Unk_239a418_Ref<Unk_239a418> field_80;
+    Unk_239a418_Ref<Unk_239a418> field_88;
+    Unk_239a418_Ref<Unk_239a418> field_90;
+    Unk_239a418_Ref<Unk_239a418> field_98;
+    Unk_239a418_Ref<Unk_239a418> field_a0;
+    Unk_239a418_Ref<Unk_239a418> field_a8;
+    Unk_239a418_Ref<Unk_2402680> field_b0;
+    u8 _b8[0xc0 - 0xb8];
+    u8 field_c0[0x360 - 0xc0];
+    Unk_2402ab0* field_360;
+    Unk_23f6118* field_368;
+    Unk_fa9a60_Tips* field_370;
+};
+PKMN_OFFSET_ASSERT(Unk_faef80_Self, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_faef80_Self, field_b0, 0xb0);
+PKMN_OFFSET_ASSERT(Unk_faef80_Self, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_faef80_Self, field_360, 0x360);
+
+// 0x7100faef80
+void Unk_faef80(Unk_faef80_Self* self) {
+    self->field_b0 = Unk_239a418_Ref<Unk_2402680>(Unk_New().Create<Unk_2402680>(self->field_8));
+    Unk_2402180* owner = Unk_DynamicCast<Unk_2402180>(Unk_HandleObject(self->field_68));
+    self->field_80 = owner->Unk_fa2340();
+    self->field_88 = owner->Unk_fa2360();
+    self->field_90 = owner->Unk_fa2380();
+    self->field_98 = owner->Unk_fa23a0();
+    self->field_a0 = owner->Unk_fa23c0();
+    self->field_a8 = owner->Unk_fa23e0();
+    Unk_a7bb80_Views* views = Unk_StateViews(self);
+    self->field_360 = Unk_FindView<Unk_2402ab0>(views, "View_NestHole");
+    self->field_368 = Unk_FindView<Unk_23f6118>(views, "View_Optionbar");
+    self->field_370 =
+        reinterpret_cast<Unk_fa9a60_Tips*>(views->Unk_a7bb80<Unk_23f64b0>("TipsView"));
+    Unk_fa8f70(self->field_c0, reinterpret_cast<const u64*>(views)[0xb0 / 8],
+               reinterpret_cast<u64>(views->Unk_a7bb80<Unk_23f6218>("View_SystemMessage")));
+    Unk_239a418_Ref<Unk_2402d18> den = Unk_LockRef<Unk_2402d18>(self->field_88);
+    if (self->field_360 != nullptr) {
+        Unk_fb3c00(self->field_360, den.m_ptr->field_60,
+                   reinterpret_cast<u64>(den.m_ptr->field_90));
+        Unk_fb39c0(self->field_360, 1);
+        if (self->field_370->Unk_IsBusy())
+            Unk_ViewE807f0(self->field_360, false);
+    }
+    Unk_faf4e0(self);
+    if (self->field_368 != nullptr)
+        self->field_368->Unk_eb76b0(reinterpret_cast<const Unk_23f6118_Callable&>(
+            static_cast<const Unk_faef80_Callable&>(Unk_faef80_Callable(
+                self, &Unk_fb0f70, &Unk_fb1040_update, &Unk_fb1050_set, &Unk_fb1060_set))));
+    const Unk_2402d18::Kind kind = den.m_ptr->Unk_GetKind();
+    if (kind.Unk_Has()) {
+        Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_360), kind.field_4);
+        Unk_eb7730(self->field_368);
+        den.m_ptr->field_228.field_0 = 0;
+        self->field_7c = 0;
+    } else {
+        Unk_faf890(self);
     }
 }

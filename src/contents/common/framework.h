@@ -85,6 +85,8 @@ inline T* Unk_StateView(Unk_23f43c8* state, const char (&name)[N]) {
     return Unk_StateViews(state)->Unk_a7bb80<T>(name);
 }
 
+class Unk_23f6118_Callable;
+
 // An option bar (vtable 0x71023f6118): the views named "OptionBar".
 class Unk_23f6118 : public Unk_23f4660 {
 public:
@@ -95,6 +97,8 @@ public:
 
     // 0x7100eb7570
     void Unk_eb7570(u32, u32, const Unk_239a418_Ref<Unk_239a418>&);
+    // Sets its callback (0x7100eb76b0).
+    void Unk_eb76b0(const Unk_23f6118_Callable& callable);
 };
 
 // Functions of the views (Unk_23f4660).
