@@ -30,45 +30,45 @@ u32 Unk_23c74e0::vf8() {
     const u32 item = field_78->Unk_CallAa3130();
     field_78->Unk_CallAa3140();
     switch (item) {
-    case 0:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 12:
-        app->Unk_SetField64(4);
-        break;
-    case 1:
-        field_78->Unk_aa4680(2, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 6:
-        field_78->Unk_aa4680(4, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 7:
-        field_78->Unk_aa4680(3, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 8:
-        field_78->Unk_aa4680(8, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 9:
-        field_78->Unk_aa4680(5, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 10:
-        field_78->Unk_aa4680(9, 0);
-        app->Unk_SetField64(10);
-        break;
-    case 11:
-        field_78->Unk_aa4680(10, 0);
-        app->Unk_SetField64(10);
-        break;
-    default:
-        app->Unk_SetField64(4);
-        break;
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 12:
+            app->Unk_SetField64(4);
+            break;
+        case 1:
+            field_78->Unk_aa4680(2, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 6:
+            field_78->Unk_aa4680(4, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 7:
+            field_78->Unk_aa4680(3, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 8:
+            field_78->Unk_aa4680(8, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 9:
+            field_78->Unk_aa4680(5, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 10:
+            field_78->Unk_aa4680(9, 0);
+            app->Unk_SetField64(10);
+            break;
+        case 11:
+            field_78->Unk_aa4680(10, 0);
+            app->Unk_SetField64(10);
+            break;
+        default:
+            app->Unk_SetField64(4);
+            break;
     }
     return true;
 }
