@@ -43,7 +43,7 @@ struct Unk_ed29e0_Result {
 struct Unk_bd7b90_Self_0 {
     u64 _0[0x69];
     u8 field_348;
-    u8 field_349;
+    bool field_349;
     bool field_34a;
     bool field_34b;
     bool field_34c;
@@ -69,7 +69,7 @@ struct Unk_23f78b8 {
 };
 Unk_bd74d0_Result* Unk_bd74d0(Unk_23d4470*);
 Unk_ed29e0_Result* Unk_ed29e0_get(const Unk_ed29e0*);
-void Unk_ed3e60(void*, u32);
+void Unk_ed3e60(void*, bool);
 void Unk_ed3940_call(const Unk_ed3940*, bool);
 void Unk_ed34f0_call(const Unk_ed34f0*, bool);
 void Unk_ed3e40_set(const Unk_ed3e40*, bool);

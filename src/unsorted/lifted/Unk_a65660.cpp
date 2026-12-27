@@ -468,7 +468,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 void Unk_ed32f0_call(const Unk_ed32f0*, bool);
 Unk_ed29e0_Result* Unk_ed29e0_get(const Unk_ed29e0*);
-void Unk_ed3e60(void*, u32);
+void Unk_ed3e60(void*, bool);
 
 // 0x7100a65660
 Unk_23c2f48* Unk_a65660(void*, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6) {
@@ -757,10 +757,10 @@ void Unk_a6bd20(void* a0) {
     }
     Unk_a6bd20_Self_0_3f8* p2 = (*self)->field_3f8;
     if (p2 == nullptr) {
-        Unk_ed3e60(nullptr, 1);
+        Unk_ed3e60(nullptr, true);
     } else {
         reinterpret_cast<Unk_a6bd20_Self_0_3f8_48*>(&p2->field_48)->vf2();
-        Unk_ed3e60(p2, 1);
+        Unk_ed3e60(p2, true);
         reinterpret_cast<Unk_a6bd20_Self_0_3f8_48*>(&p2->field_48)->vf3();
     }
     Unk_a6bd20_Self_0_400* p3 = (*self)->field_400;
@@ -783,10 +783,10 @@ void Unk_a6bd20(void* a0) {
     }
     Unk_a6bd20_Self_0_400* p5 = (*self)->field_400;
     if (p5 == nullptr) {
-        Unk_ed3e60(nullptr, 1);
+        Unk_ed3e60(nullptr, true);
         return;
     }
     reinterpret_cast<Unk_a6bd20_Self_0_400_48*>(&p5->field_48)->vf2();
-    Unk_ed3e60(p5, 1);
+    Unk_ed3e60(p5, true);
     reinterpret_cast<Unk_a6bd20_Self_0_400_48*>(&p5->field_48)->vf3();
 }

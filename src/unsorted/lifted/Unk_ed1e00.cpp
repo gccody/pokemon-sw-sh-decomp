@@ -229,9 +229,10 @@ struct Unk_ed3e60_Self_148_128 {
     virtual void vf10();
     virtual void vf11();
     virtual void vf12();
-    virtual void vf13(u32);
+    virtual void vf13(bool);
 };
 struct Unk_ed3e60_Self_148_f0 {
+    void Unk_Show(bool on) { field_1ac = !on; }
     u8 _0[0x1ac];
     bool field_1ac;
 };
@@ -573,11 +574,11 @@ void Unk_ed3a40(void* a0, void* a1) {
 }
 
 // 0x7100ed3e60
-void Unk_ed3e60(void* a0, u32 a1) {
+void Unk_ed3e60(void* a0, bool a1) {
     Unk_ed3e60_Self* self = static_cast<Unk_ed3e60_Self*>(a0);
     Unk_ed3e60_Self_148_128* p0 = self->field_148->field_128;
-    p0->vf13(a1 & 1);
-    self->field_148->field_f0->field_1ac = (~a1 & 1) != 0;
+    p0->vf13(a1);
+    self->field_148->field_f0->Unk_Show(a1);
 }
 
 // 0x7100ed3ed0
