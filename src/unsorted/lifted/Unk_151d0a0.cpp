@@ -309,8 +309,9 @@ struct Unk_24ba5a8_Data_0_90_790 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_790, field_48, 0x48);
-u32 Unk_cb3490(u64, u32, u64, u32);
-u32 Unk_cb3be0(u64, u32, u64, u32);
+struct Unk_cb3770_Found;
+u32 Unk_cb3490(void*, u32, Unk_cb3770_Found*, u32);
+u32 Unk_cb3be0(void*, u32, Unk_cb3770_Found*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x710151d0a0
@@ -421,8 +422,10 @@ void Unk_151d0a0(void* a0, u32 a1) {
                     Unk_24ba5a8->field_90))
                 .m_ptr->field_790));
     self->field_a58 =
-        Unk_cb3490(reinterpret_cast<u64>(p1.m_ptr), a1, reinterpret_cast<u64>(self) + 0x748, 0x31);
+        Unk_cb3490(p1.m_ptr, a1,
+                   reinterpret_cast<Unk_cb3770_Found*>(reinterpret_cast<u64>(self) + 0x748), 0x31);
     u32 r0 =
-        Unk_cb3be0(reinterpret_cast<u64>(p1.m_ptr), a1, reinterpret_cast<u64>(self) + 0x748, 0x31);
+        Unk_cb3be0(p1.m_ptr, a1,
+                   reinterpret_cast<Unk_cb3770_Found*>(reinterpret_cast<u64>(self) + 0x748), 0x31);
     self->field_a58 += r0;
 }
