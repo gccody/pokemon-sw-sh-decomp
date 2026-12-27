@@ -67,6 +67,7 @@ PKMN_OFFSET_ASSERT(Unk_23a8358, field_98, 0x98);
 struct Unk_7b6570_Texts {
     u64 field_0[7];
 };
+PKMN_SIZE_ASSERT(Unk_7b6570_Texts, 0x38);
 extern const Unk_7b6570_Texts Unk_1f0df68 __attribute__((visibility("hidden")));
 
 void Unk_1313580(void* words, u32 index, void* pokemon);

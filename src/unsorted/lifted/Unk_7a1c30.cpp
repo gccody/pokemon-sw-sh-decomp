@@ -389,64 +389,10 @@ PKMN_OFFSET_ASSERT(Unk_7a6860_S0, field_78, 0x78);
 u32 Unk_137b8b0_getField64(const Unk_137b8b0*);
 Unk_7a1c30_Local48 Unk_e7eb10(u64, u32);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_79ebb0(void*, u64, u64, void*, u32);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_e83430_call(const Unk_e83430*, void*);
 u64 Unk_1500c40(u64);
 extern u8 Unk_23a8548;
-
-// 0x71007a1c30
-void Unk_7a1c30(void* a0) {
-    Unk_7a1c30_Self* self = static_cast<Unk_7a1c30_Self*>(a0);
-    Unk_24ba4e0_Data_0_208* p0 = Unk_24ba4e0->field_208;
-    u32 v0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_208_48*>(&p0->field_48)->vf2();
-        u32 r0 = Unk_137b8b0_getField64(reinterpret_cast<const Unk_137b8b0*>(p0));
-        reinterpret_cast<Unk_24ba4e0_Data_0_208_48*>(&p0->field_48)->vf3();
-        v0 = r0;
-    } else {
-        u32 r1 = Unk_137b8b0_getField64(nullptr);
-        v0 = r1;
-    }
-    Unk_7a1c30_Local48 l0 = Unk_e7eb10(self->field_60->field_b0, 0);
-    Unk_7a1c30_Local58_0* p1 = l0.field_0->field_60;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Local58_0_48*>(&p1->field_48)->vf2();
-    }
-    Unk_7a1c30_Local48_0* p2 = l0.field_0;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Local48_0_48*>(&p2->field_48)->vf3();
-        l0.field_0 = nullptr;
-    }
-    Unk_7a1c30_Self_2b0* p3 = self->field_2b0;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Self_2b0_48*>(&p3->field_48)->vf2();
-    }
-    Unk_7a1c30_Self_2b0_2e0* p4 = p3->field_2e0;
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Self_2b0_2e0_48*>(&p4->field_48)->vf2();
-    }
-    reinterpret_cast<Unk_7a1c30_Self_2b0_48*>(&p3->field_48)->vf3();
-    Unk_1315b90(p4, 0, v0, 7, 1, 1);
-    Unk_7a1c30_Local58_0* l1;
-    l1 = p1;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Local58_0_48*>(&p1->field_48)->vf2();
-        Unk_79ebb0(self, 0x79a008fbf0ed4bb0, 0xe3bf5556fb33a90, &l1, 0);
-        reinterpret_cast<Unk_7a1c30_Local58_0_48*>(&p1->field_48)->vf3();
-        l1 = nullptr;
-    } else {
-        Unk_79ebb0(self, 0x79a008fbf0ed4bb0, 0xe3bf5556fb33a90, &l1, 0);
-    }
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_7a1c30_Self_2b0_2e0_48*>(&p4->field_48)->vf3();
-    }
-    if (p1 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_7a1c30_Local58_0_48*>(&p1->field_48)->vf3();
-}
 
 // 0x71007a3f10
 Unk_7a3f10_Self_8* Unk_7a3f10(void* a0) {

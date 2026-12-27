@@ -13,6 +13,7 @@ struct Unk_132b470;
 struct Unk_132cb10 {
     u8 _0[0x220];
 };
+PKMN_SIZE_ASSERT(Unk_132cb10, 0x220);
 class Unk_2430578 : public Unk_239a418 {};
 void Unk_13292a0(void*, u32);
 void Unk_132a3d0(void*);

@@ -15,6 +15,7 @@ struct Unk_fd15f0_Cell {
     u32 field_0;
     u8 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_fd15f0_Cell, 0x8);
 
 void Unk_8f19b0(void* panes,
                 const u64& pane,

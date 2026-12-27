@@ -12,6 +12,7 @@ namespace hid {
 struct SixAxisSensorHandle {
     u32 field_0;
 };
+PKMN_SIZE_ASSERT(SixAxisSensorHandle, 0x4);
 int GetSixAxisSensorHandles(SixAxisSensorHandle* handles,
                             int count,
                             const u32& id,

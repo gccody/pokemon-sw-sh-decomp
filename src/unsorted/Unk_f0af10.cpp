@@ -36,6 +36,7 @@ struct Unk_f0af10_Pane {
     u8 _0[0x58];
     u8 field_58_0 : 1;
 };
+PKMN_SIZE_ASSERT(Unk_f0af10_Pane, 0x59);
 
 struct Unk_f0af10_Save {
     u8 _0[0x1e8];
