@@ -105,8 +105,10 @@ struct Unk_23f41d0 {
         return &type;
     }
 };
-void Unk_125b350(void*, u32);
-void Unk_125a100(void*, u32, u32);
+struct Unk_125a100_Self;
+void Unk_125b350(Unk_125a100_Self*, u32);
+struct Unk_125a100_Self;
+void Unk_125a100(Unk_125a100_Self*, u32, u32);
 Unk_2427f68* Unk_125a0f0_getField90(const Unk_125a0f0*);
 Unk_12951a0_Local38 Unk_e7eb10(u64, u32);
 void Unk_1313580(void*, u32, void*);
@@ -139,7 +141,7 @@ void Unk_1293e20(void* a0, u32 a1) {
         } else {
             p2 = nullptr;
         }
-        Unk_125b350(p2, 0);
+        Unk_125b350(reinterpret_cast<Unk_125a100_Self*>(p2), 0);
         Unk_1293e20_Self_68* p3 = self->field_68;
         void* p4;
         if (p3 == nullptr) {
@@ -159,7 +161,7 @@ void Unk_1293e20(void* a0, u32 a1) {
                 p4 = nullptr;
             }
         }
-        Unk_125a100(p4, self->field_94, self->field_98);
+        Unk_125a100(reinterpret_cast<Unk_125a100_Self*>(p4), self->field_94, self->field_98);
         return;
     }
     Unk_1293e20_Self_68* p6 = self->field_68;
@@ -181,7 +183,7 @@ void Unk_1293e20(void* a0, u32 a1) {
     } else {
         p8 = nullptr;
     }
-    Unk_125b350(p8, 1);
+    Unk_125b350(reinterpret_cast<Unk_125a100_Self*>(p8), 1);
 }
 
 // 0x71012951a0
