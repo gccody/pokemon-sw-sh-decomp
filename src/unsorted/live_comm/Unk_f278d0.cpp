@@ -451,15 +451,13 @@ inline bool Unk_f29bf0_IsNone(u64 name) {
 
 // Gives a choice a text.
 inline void Unk_f29bf0_SetChoice(Unk_f278d0_Choices* choices,
-                                 u32 index,
+                                 u64 index,
                                  Unk_239a418_Ref<Unk_239a418> object) {
     Unk_14e3670(reinterpret_cast<u64>(choices), index, &object);
 }
 
 // Shows the choices of these names.
 // 0x7100f29bf0
-// NON_MATCHING: the original's loop counts from -7 up to 0 and passes the counter plus 7 as the
-// index; this one counts from 0 and compares with 7.
 void Unk_f29bf0(void* a0, u64* names) {
     Unk_f278d0_Self* self = static_cast<Unk_f278d0_Self*>(a0);
     if (Unk_f29bf0_IsNone(names[0]))
@@ -468,10 +466,11 @@ void Unk_f29bf0(void* a0, u64* names) {
     if (choices == nullptr)
         return;
     for (u64 i = 0; i < 7; i++) {
-        if (Unk_f29bf0_IsNone(names[i]))
+        u64* name = &names[i];
+        if (Unk_f29bf0_IsNone(*name))
             continue;
         const Unk_239a418_Ref<Unk_239a418> message = Unk_f38cc0_GetMessage(self->field_60);
-        Unk_67d450(message.m_ptr, &names[i], self->field_5d8.m_ptr);
+        Unk_67d450(message.m_ptr, name, self->field_5d8.m_ptr);
         Unk_f29bf0_SetChoice(choices, i, Unk_239a418_Ref<Unk_239a418>(self->field_5d8.m_ptr));
     }
     const Unk_add740_Callable::Dispose old = choices->field_160.field_0.field_8;
