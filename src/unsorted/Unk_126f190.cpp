@@ -27,15 +27,18 @@ void Unk_126f400(void* self, u64 first, u64 second, Unk_239a418_Ref2<Unk_239a418
     Unk_126f400_Hand(static_cast<Unk_f498d0_Self*>(self), target.m_ptr, first, second, arg);
 }
 
+// The scene of the menu's messages.
+static inline Unk_239a418_Ref<Unk_239a418> Unk_126f190_Scene(Unk_f498d0_Self* view) {
+    return Unk_e7eb10(view->field_60->field_b0, 0).m_ptr->field_60;
+}
+
 // 0x710126f190
-// NON_MATCHING: with no picture, the second reference is stored as 0, not from the register.
-void Unk_126f190(void* self, bool allowed) {
-    Unk_f498d0_Self* view = static_cast<Unk_f498d0_Self*>(self);
-    Unk_239a418_Ref2<Unk_239a418> target(Unk_e7eb10(view->field_60->field_b0, 0).m_ptr->field_60);
-    Unk_126f400(self, 0xc8580fce2a808bd3, 0xa8aa932117c691e2, target, 0);
-    Unk_126f400(self, 0xc85810ce2a808d86, 0xde7e0b99f1f72e5b, target, 0);
+void Unk_126f190(Unk_f498d0_Self* view, bool allowed) {
+    Unk_239a418_Ref<Unk_239a418> target = Unk_126f190_Scene(view);
+    Unk_126f400(view, 0xc8580fce2a808bd3, 0xa8aa932117c691e2, target, 0);
+    Unk_126f400(view, 0xc85810ce2a808d86, 0xde7e0b99f1f72e5b, target, 0);
     if (allowed)
-        Unk_126f400(self, 0xc85811ce2a808f39, 0xbf1d9e0744fe1aa8, target, 0);
+        Unk_126f400(view, 0xc85811ce2a808f39, 0xbf1d9e0744fe1aa8, target, 0);
     else
-        Unk_126f400(self, 0xc85812ce2a8090ec, 0xbf1d9e0744fe1aa8, target, 0);
+        Unk_126f400(view, 0xc85812ce2a8090ec, 0xbf1d9e0744fe1aa8, target, 0);
 }
