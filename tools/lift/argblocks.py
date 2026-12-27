@@ -45,6 +45,11 @@ class Layout:
     ctor: bool
 
 
+def number(text: str) -> int:
+    """The value of an integer or bool literal."""
+    return {"false": 0, "true": 1}[text] if text in ("false", "true") else int(text, 0)
+
+
 def layouts(text: str) -> dict:
     """class -> Layout of the definitions in a header."""
     out, sizes = {}, dict(SIZES)
@@ -61,7 +66,7 @@ def layouts(text: str) -> dict:
             if ty in sizes and ty not in SIZES and not n:
                 inner[off] = nm, ty
             if value:
-                defaults[nm] = int(value, 0)
+                defaults[nm] = number(value)
             off += z * (int(n, 0) if n else 1)
         size = -(-off // top) * top
         sizes[name] = (size, top)
@@ -69,12 +74,12 @@ def layouts(text: str) -> dict:
         if c:
             code = c.group(1) if c.group(1) is not None else c.group(2)
             head, _, rest = code.partition("{")
-            defaults |= {nm: int(v or "0", 0) for nm, v in re.findall(r"(\w+)\((\w*)\)", head)}
+            defaults |= {nm: number(v or "0") for nm, v in re.findall(r"(\w+)\((\w*)\)", head)}
             for clear, nm, value in re.findall(rf"{CLEAR}\([^&]*&(\w+)\)\)|(\w+) = (\w+);", rest):
                 if clear:
                     lists.append(members[clear][0])
                 else:
-                    then[members[nm][0]] = members[nm][1], int(value, 0)
+                    then[members[nm][0]] = members[nm][1], number(value)
             for nm, v in defaults.items():
                 o, z, _, n = members[nm]
                 for k in range(int(n, 0) if n else 1):
