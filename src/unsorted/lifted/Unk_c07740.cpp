@@ -158,7 +158,8 @@ bool Unk_c15080(void* a0) {
     Unk_c15080_Self_0** self = static_cast<Unk_c15080_Self_0**>(a0);
     Unk_c15080_Self_0* p0 = *self;
     Unk_24ba608_Data_0* p1 = Unk_24ba608;
-    reinterpret_cast<Unk_ea83b0*>(p1->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p1->field_390),
-                                         reinterpret_cast<const u64*>(p0->field_348)));
+    reinterpret_cast<Unk_ea83b0*>(p1->field_390)
+        ->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p1->field_390),
+                                reinterpret_cast<const u64*>(p0->field_348)));
     return true;
 }

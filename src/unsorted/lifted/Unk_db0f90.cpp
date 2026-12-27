@@ -126,8 +126,10 @@ void Unk_db0f90(u64 a0) {
         v0 = v0 + 0x80;
     } while (v0 != 0x1000);
     Unk_24ba608_Data_0* p4 = Unk_24ba608;
-    reinterpret_cast<Unk_ea83b0*>(p4->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
-                                         reinterpret_cast<const u64*>(&Unk_1f259a0)));
-    reinterpret_cast<Unk_ea83b0*>(p4->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
-                                         reinterpret_cast<const u64*>(&Unk_1f259a8)));
+    reinterpret_cast<Unk_ea83b0*>(p4->field_390)
+        ->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
+                                reinterpret_cast<const u64*>(&Unk_1f259a0)));
+    reinterpret_cast<Unk_ea83b0*>(p4->field_390)
+        ->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
+                                reinterpret_cast<const u64*>(&Unk_1f259a8)));
 }
