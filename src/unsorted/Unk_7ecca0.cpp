@@ -124,7 +124,9 @@ struct alignas(16) Unk_7ecca0_Param {
     u8 _33[0xd];
 };
 inline bool Unk_7ecca0_Is(bool r, u16 kind, u16 form) {
-    return form == 1 && kind == 0x37a && r;
+    if (form != 1)
+        return false;
+    return kind == 0x37a && r;
 }
 void Unk_7ece40(void*,
                 u8,
@@ -175,9 +177,8 @@ void Unk_7ece40(void* a0,
 }
 
 // 0x71007ed090
-// NON_MATCHING: the two tests of the second condition are the other way round and one register
-// differs. The two functions above need its definition here: that their references are only read is
-// taken from it.
+// The two functions above need its definition here: that their references are only read is taken
+// from it.
 void Unk_7ed090(void* a0,
                 void* a1,
                 u8 a2,

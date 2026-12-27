@@ -231,8 +231,6 @@ using Unk_305720_IteratorEx = Unk_List2<Unk_305720_Entry>::IteratorEx;
 void Unk_306fb0(u32 id, Unk_305720_Iterator& it);
 
 // 0x7100306dc0
-// NON_MATCHING: the two moves that set `best` and `bestTime` in the loop come
-// in the other order.
 void Unk_306dc0(u64, u64 a1) {
     u64 b;
     u32 a;
@@ -251,19 +249,24 @@ void Unk_306dc0(u64, u64 a1) {
     Unk_305720_Obj* best = nullptr;
     u32 bestA;
     u64 bestB;
-    for (Unk_305720_Obj* o = Unk_24bb990.field_8; o != nullptr; o = o->next) {
-        if (o->field_5a_0 && !o->field_5a_4) {
-            found = false;
-            s64 time = Unk_30cae0(o->field_60, id, &found, &a, &b);
-            if (found && (best == nullptr || time < bestTime)) {
-                best = o;
-                bestTime = time;
-                bestB = b;
-                bestA = a;
+    Unk_305720_Obj* o = Unk_24bb990.field_8;
+    if (o != nullptr) {
+        do {
+            if (o->field_5a_0 && !o->field_5a_4) {
+                found = false;
+                s64 time = Unk_30cae0(o->field_60, id, &found, &a, &b);
+                if (found && (best == nullptr || time < bestTime)) {
+                    best = o;
+                    bestTime = time;
+                    bestB = b;
+                    bestA = a;
+                }
             }
-        }
+            o = o->next;
+        } while (o != nullptr);
     }
-    if (bestTime > Unk_2382e78 && Unk_30cdd0(best->field_60, a1, bestA, bestB) == 1)
+    const bool seeked = bestTime > Unk_2382e78 && Unk_30cdd0(best->field_60, a1, bestA, bestB) == 1;
+    if (seeked)
         return;
     Unk_306fb0(id, it);
 }
