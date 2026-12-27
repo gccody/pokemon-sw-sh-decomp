@@ -16,7 +16,15 @@ void Unk_812eb0_set(Unk_812eb0* self);
 void Unk_812ec0(Unk_830590_Info* info);
 void Unk_82fc10(void* self, void* result, void* arg);
 void Unk_830fa0(void* self, void* arg1, void* info, void* arg3);
-u32 Unk_831830(void* self, const void* arg, void* hits, void* info, void* ids, void* flags);
+struct Unk_7fe280;
+u64 Unk_7fe280_getField108(const Unk_7fe280* self);
+u32 Unk_780da0(u32 move);
+u32 Unk_813270_getField4c(const Unk_813270* self);
+struct Unk_813280;
+u8 Unk_813280_getField4d(const Unk_813280* self);
+void Unk_831fc0(void* self, void* result, void* arg);
+void Unk_833470(void* self, void* result, void* arg);
+void Unk_83bda0(void* self, void* result, void* arg);
 void Unk_8319c0(void* self, void* info);
 void Unk_832fa0(void* self, void* result, void* arg);
 
@@ -100,6 +108,13 @@ inline void Unk_CallUnk_82fc10(Unk_23acc98* self) {
     Unk_82fc10(Unk_7e0080_Get15e0(Unk_23acc98_Holder(self)), &out, &arg);
 }
 
+u32 Unk_831830(Unk_23acc98* self,
+               const Unk_831690_Arg& arg,
+               const Unk_80c300_Hits& hits,
+               void* info,
+               Unk_831020_Data* ids,
+               Unk_831830_Flags* flags);
+
 // 0x7100831690
 void Unk_831690(Unk_23ad0b8* self, Unk_23acc98_Result& /*result*/, const Unk_831690_Arg& arg) {
     Unk_CallUnk_8097c0(self, arg.field_0, arg.field_8, arg.field_20);
@@ -109,7 +124,7 @@ void Unk_831690(Unk_23ad0b8* self, Unk_23acc98_Result& /*result*/, const Unk_831
     Unk_831690_Info info;
     Unk_831020_Data ids;
     Unk_831830_Flags flags;
-    const u32 amount = Unk_831830(self, &arg, &hits, &info, &ids, &flags);
+    const u32 amount = Unk_831830(self, arg, hits, &info, &ids, &flags);
     Unk_CallUnk_832fa0(self, arg.field_0, arg.field_8, amount);
     Unk_CallUnk_831b40(self, arg.field_10, arg.field_0, arg.field_8, &info, arg.field_28);
     Unk_CallUnk_830fa0(self, arg.field_8, &ids);
@@ -117,4 +132,153 @@ void Unk_831690(Unk_23ad0b8* self, Unk_23acc98_Result& /*result*/, const Unk_831
         Unk_CallUnk_82fc10(self);
     if (amount != 0)
         Unk_8319c0(static_cast<void*>(self), static_cast<void*>(&info));
+}
+
+// The three functions that do the damage: one for a move of kind 9, one for several hits, one for
+// the others.
+struct Unk_831830_Two {
+    Unk_831830_Two() : field_0(false), field_1(false) {}
+
+    bool field_0;
+    bool field_1;
+};
+PKMN_SIZE_ASSERT(Unk_831830_Two, 0x2);
+struct Unk_831fc0_Arg {
+    void* field_0;
+    const u32* field_8;
+    void* field_10;
+    void* field_18;
+    void* field_20;
+};
+PKMN_SIZE_ASSERT(Unk_831fc0_Arg, 0x28);
+struct Unk_833470_Result {
+    u32 field_0;
+    Unk_831830_Two field_4;
+    Unk_831020_Data field_6;
+};
+PKMN_SIZE_ASSERT(Unk_833470_Result, 0xc);
+struct Unk_833470_Arg {
+    void* field_0;
+    const Unk_806e40_Arg* field_8;
+    const u32* field_10;
+    void* field_18;
+    void* field_20;
+    void* field_28;
+    const Unk_80c300_Hits* field_30;
+};
+PKMN_SIZE_ASSERT(Unk_833470_Arg, 0x38);
+struct Unk_83bda0_Result {
+    u32 field_0;
+    Unk_831830_Two field_4;
+};
+PKMN_SIZE_ASSERT(Unk_83bda0_Result, 0x8);
+struct Unk_83bda0_Arg {
+    void* field_0;
+    const Unk_806e40_Arg* field_8;
+    const u32* field_10;
+    void* field_18;
+    bool field_20;
+    void* field_28;
+    void* field_30;
+    const Unk_80c300_Hits* field_38;
+    Unk_831020_Data* field_40;
+    void* field_48;
+};
+PKMN_SIZE_ASSERT(Unk_83bda0_Arg, 0x50);
+inline void Unk_CallUnk_831fc0(Unk_23acc98* self,
+                               void* object,
+                               const u32* move,
+                               void* data,
+                               void* targets,
+                               void* info,
+                               Unk_831830_Two* flags) {
+    Unk_831fc0_Arg arg;
+    arg.field_10 = object;
+    arg.field_8 = move;
+    arg.field_0 = data;
+    arg.field_18 = targets;
+    arg.field_20 = info;
+    Unk_831830_Two out;
+    Unk_831fc0(Unk_7e0080_Get860(Unk_23acc98_Holder(self)), &out, &arg);
+    *flags = out;
+}
+inline u32 Unk_CallUnk_833470(Unk_23acc98* self,
+                              const u32* move,
+                              void* data,
+                              const Unk_806e40_Arg* arg2,
+                              void* object,
+                              void* targets,
+                              void* info,
+                              const Unk_80c300_Hits* hits,
+                              Unk_831020_Data* ids,
+                              Unk_831830_Two* flags) {
+    Unk_833470_Arg arg;
+    arg.field_10 = move;
+    arg.field_18 = data;
+    arg.field_8 = arg2;
+    arg.field_0 = object;
+    arg.field_20 = targets;
+    arg.field_28 = info;
+    arg.field_30 = hits;
+    Unk_833470_Result out;
+    Unk_833470(Unk_7e0080_Get880(Unk_23acc98_Holder(self)), &out, &arg);
+    const u32 amount = out.field_0;
+    *flags = out.field_4;
+    *ids = out.field_6;
+    return amount;
+}
+inline u32 Unk_CallUnk_83bda0(Unk_23acc98* self,
+                              const u32* move,
+                              void* data,
+                              const Unk_806e40_Arg* arg2,
+                              void* object,
+                              bool several,
+                              void* targets,
+                              void* info,
+                              const Unk_80c300_Hits* hits,
+                              Unk_831020_Data* ids,
+                              Unk_831830_Two* flags) {
+    Unk_83bda0_Arg arg = {object,
+                          arg2,
+                          move,
+                          data,
+                          several,
+                          targets,
+                          info,
+                          hits,
+                          ids,
+                          reinterpret_cast<void*>(Unk_7fe280_getField108(
+                              static_cast<const Unk_7fe280*>(Unk_23acc98_Field10(self))))};
+    Unk_83bda0_Result out;
+    out.field_0 = 0;
+    Unk_83bda0(Unk_7e0080_Get920(Unk_23acc98_Holder(self)), &out, &arg);
+    const u32 amount = out.field_0;
+    *flags = out.field_4;
+    return amount;
+}
+
+// Does the damage: how much was done.
+// 0x7100831830
+u32 Unk_831830(Unk_23acc98* self,
+               const Unk_831690_Arg& arg,
+               const Unk_80c300_Hits& hits,
+               void* info,
+               Unk_831020_Data* ids,
+               Unk_831830_Flags* out) {
+    Unk_831830_Two* flags = reinterpret_cast<Unk_831830_Two*>(out);
+    if (Unk_813270_getField4c(static_cast<const Unk_813270*>(arg.field_20)) == 0)
+        return 0;
+    if (Unk_780da0(*arg.field_8) == 9) {
+        Unk_CallUnk_831fc0(self, arg.field_0, arg.field_8, arg.field_18, arg.field_20, info, flags);
+        return 0;
+    }
+    const u8 kind = Unk_813280_getField4d(static_cast<const Unk_813280*>(arg.field_20));
+    bool several = hits.field_3 != 0;
+    if (!several)
+        several = kind == 1 && hits.field_0 >= 2;
+    if (several)
+        return Unk_CallUnk_833470(self, arg.field_8, arg.field_18, arg.field_10, arg.field_0,
+                                  arg.field_20, info, &hits, ids, flags);
+    return Unk_CallUnk_83bda0(self, arg.field_8, arg.field_18, arg.field_10, arg.field_0,
+                              arg.field_28, arg.field_20, info, &hits, ids, flags);
 }
