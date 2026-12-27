@@ -704,9 +704,9 @@ s32 Unk_43f670(IGPUDevice* self, s32 state) {
     for (s32 i = 1; i < 8; i++) {
         desc.field_60[i].field_0 = false;
         desc.field_60[i].field_c = 1;
+        desc.field_60[i].field_18 = 1;
         desc.field_60[i].field_4 = 2;
         desc.field_60[i].field_8 = 1;
-        desc.field_60[i].field_18 = 1;
         desc.field_60[i].field_10 = 2;
         desc.field_60[i].field_14 = 1;
         desc.field_60[i].field_1c[0] = 1;

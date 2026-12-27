@@ -13,7 +13,8 @@ void Unk_63af60(Unk_640c00_Item* item, Unk_239a418_Allocator* allocator);
 u32 Unk_63b0b0(void* self, void* callbacks, void* name);
 void Unk_63b210(void* self, void* index, void* texture);
 void Unk_641330_call(void* self);
-void Unk_642770(void* self);
+struct Unk_642770_Self;
+void Unk_642770(Unk_642770_Self* self);
 
 static inline void Unk_LoadTexture(Unk_236d308& holder, const Unk_23f4660_Name& name, void* heap) {
     reinterpret_cast<Unk_239a418_Ref<Unk_239a418>&>(holder.field_8) =
@@ -63,6 +64,6 @@ Unk_239e4b0::Unk_239e4b0() : field_8(nullptr), field_18(0), field_878(nullptr) {
     field_818[3].field_0 = 1;
     field_818[4].field_0 = 1;
     field_818[5].field_0 = 1;
-    Unk_642770(this);
+    Unk_642770(reinterpret_cast<Unk_642770_Self*>(this));
     Unk_641330_call(this);
 }

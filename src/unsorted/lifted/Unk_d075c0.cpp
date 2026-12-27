@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include <atomic>
 
 template <typename>
 struct Unk_239a418_Ref;
@@ -39,6 +40,16 @@ struct Unk_239a418_Ref {
             m_ptr = nullptr;
         }
     }
+    Unk_239a418_Ref& operator=(const Unk_239a418_Ref& other) {
+        T* ptr = other.m_ptr;
+        if (ptr != nullptr)
+            Unk_CountOf(ptr)->vf2();
+        T* old = m_ptr;
+        m_ptr = ptr;
+        if (old != nullptr)
+            Unk_CountOf(old)->vf3();
+        return *this;
+    }
     T* m_ptr;
 };
 template <typename T>
@@ -58,9 +69,12 @@ PKMN_OFFSET_ASSERT(Unk_d075c0_Self, field_c40, 0xc40);
 PKMN_OFFSET_ASSERT(Unk_d075c0_Self, field_c50, 0xc50);
 PKMN_OFFSET_ASSERT(Unk_d075c0_Self, field_c54, 0xc54);
 struct Unk_d075c0_Arg1_0 {
-    u64 _0[0xc];
+    u8 _0[0x54];
+    std::atomic<s32> field_54;
+    u8 _58[0x8];
     Unk_d075c0_Arg1_0_60* field_60;
 };
+PKMN_OFFSET_ASSERT(Unk_d075c0_Arg1_0, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_d075c0_Arg1_0, field_60, 0x60);
 struct Unk_d075c0_S0 {
     u64 _0[0x164];
@@ -93,4 +107,21 @@ bool Unk_d075c0(void* a0, void* a1, bool a2) {
         self->field_c54 = false;
     }
     return true;
+}
+
+// 0x7100d07470: the same with the handles it holds, whose objects are there.
+void Unk_d07470(void* a0) {
+    using Handle = Unk_239a418_Ref<Unk_d075c0_Arg1_0>;
+    Unk_d075c0_Self* self = static_cast<Unk_d075c0_Self*>(a0);
+    Handle handles[1];
+    for (u32 i = 0; i < 1; ++i)
+        handles[i] = reinterpret_cast<Handle*>(self->field_c40)[i];
+    for (u32 i = 0; i < 1; ++i) {
+        Handle handle(handles[i]);
+        if (handle.m_ptr != nullptr &&
+            handle.m_ptr->field_54.load(std::memory_order_acquire) != 0) {
+            Handle held(handle);
+            Unk_d075c0(self, &held, true);
+        }
+    }
 }

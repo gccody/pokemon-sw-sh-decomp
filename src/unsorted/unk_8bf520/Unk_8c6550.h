@@ -155,6 +155,10 @@ public:
     // scores.
     void Unk_8c7400();
     void Unk_8c78b0();
+    // Whom the move in a slot goes to instead of a target.
+    u8 Unk_8c7f60(u8 target, u8 slot);
+    // Whom on a side the move in a slot has the best score for, or 5.
+    u8 Unk_8c8090(u8 slot, u8 except, u8 side);
 
     Unk_7c2d80_Main* field_68;
     Unk_7fe1d0* field_70;
