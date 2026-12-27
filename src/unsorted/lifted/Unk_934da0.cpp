@@ -73,7 +73,9 @@ void Unk_91b530(void*);
 void Unk_142a480(void*, u32);
 Unk_8ed370_Result* Unk_8ed370(void*, u32);
 void Unk_937cc0(void*);
-void Unk_9379e0(void*, void*);
+struct Unk_9379e0_Self;
+struct Unk_9379e0_Line;
+void Unk_9379e0(Unk_9379e0_Self*, Unk_9379e0_Line*);
 struct Unk_14f5490_Self;
 void Unk_14f56e0(Unk_14f5490_Self*, u32, u32);
 
@@ -126,20 +128,28 @@ void Unk_9355a0(u64 a0, u32 a1) {
     }
     u64 v0 = r0->field_48;
     if (v0 > static_cast<u64>(a1)) {
-        Unk_9379e0(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698,
-                   reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(a1) * 0x28));
+        Unk_9379e0(
+            reinterpret_cast<Unk_9379e0_Self*>(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698),
+            reinterpret_cast<Unk_9379e0_Line*>(
+                reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(a1) * 0x28)));
         u32 v1 = a1 + 1;
         if (v0 > static_cast<u64>(v1)) {
-            Unk_9379e0(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_a0,
-                       reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(v1) * 0x28));
+            Unk_9379e0(reinterpret_cast<Unk_9379e0_Self*>(
+                           reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_a0),
+                       reinterpret_cast<Unk_9379e0_Line*>(
+                           reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(v1) * 0x28)));
             u32 v2 = a1 + 2;
             if (v0 > static_cast<u64>(v2)) {
-                Unk_9379e0(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_140,
-                           reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(v2) * 0x28));
+                Unk_9379e0(reinterpret_cast<Unk_9379e0_Self*>(
+                               reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_140),
+                           reinterpret_cast<Unk_9379e0_Line*>(reinterpret_cast<void*>(
+                               r0->field_40 + static_cast<u64>(v2) * 0x28)));
                 u32 v3 = a1 + 3;
                 if (v0 > static_cast<u64>(v3)) {
-                    Unk_9379e0(reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_1e0,
-                               reinterpret_cast<void*>(r0->field_40 + static_cast<u64>(v3) * 0x28));
+                    Unk_9379e0(reinterpret_cast<Unk_9379e0_Self*>(
+                                   reinterpret_cast<Unk_9355a0_Self*>(a0)->field_698->field_1e0),
+                               reinterpret_cast<Unk_9379e0_Line*>(reinterpret_cast<void*>(
+                                   r0->field_40 + static_cast<u64>(v3) * 0x28)));
                 }
             }
         }
