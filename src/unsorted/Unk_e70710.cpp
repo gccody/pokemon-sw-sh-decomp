@@ -116,7 +116,6 @@ inline void SetPicture(void* picture, void* pokemon, Unk_add740_Callable then) {
     Unk_14bc060(picture, pokemon, 0, &then);
 }
 
-// NON_MATCHING: the pane's x and y are stored together; one by one in the original.
 // 0x7100e70710
 void Unk_e70710(void* a0, u32 id, void* pokemon) {
     Unk_e70710_Self* self = static_cast<Unk_e70710_Self*>(a0);
@@ -129,7 +128,9 @@ void Unk_e70710(void* a0, u32 id, void* pokemon) {
         const Unk_1106320_Node row = table.Unk_1106320(static_cast<u32>(i));
         Unk_f1d9b0(self->field_40, row.Unk_11063e0("fieldImageName").Unk_11069b0(""), 0,
                    Unk_add740_Callable());
-        if (row.Unk_11063e0("pokeIconFlag").Unk_11065b0(0) != 0) {
+        if (row.Unk_11063e0("pokeIconFlag").Unk_11065b0(0) == 0) {
+            Unk_14aad40(view->field_1b0, self->field_810)->field_58_0 = false;
+        } else {
             SetPicture(self->field_410, pokemon, Unk_add740_Callable());
             Unk_e70710_Pane* pane = self->field_428;
             const f32 x = row.Unk_11063e0("pokeIconPosFieldX").Unk_11067c0(0.0f);
@@ -137,8 +138,6 @@ void Unk_e70710(void* a0, u32 id, void* pokemon) {
             pane->SetTranslate(Unk_e70710_Vec3{x, y, 0.0f});
             const u8 level = row.Unk_11063e0("type").Unk_11065b0(0) != 3 ? 0xff : 0;
             pane->SetColor(Unk_e70710_Color{level, level, level, 0xff});
-        } else {
-            Unk_14aad40(view->field_1b0, self->field_810)->field_58_0 = false;
         }
         const s32 type = row.Unk_11063e0("type").Unk_11065b0(0);
         Unk_e83430_call(reinterpret_cast<const Unk_e83430*>(view), &self->field_838);

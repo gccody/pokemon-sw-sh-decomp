@@ -78,7 +78,7 @@ inline Unk_242ea28* Unk_12e2320_App(const Unk_12e2320_Self* self) {
     return Unk_DynamicCast<Unk_242ea28>(Unk_HandleObject(self->field_68));
 }
 
-inline bool Unk_12e2320_Busy(const Unk_12e2320_Self* self) {
+inline u32 Unk_12e2320_Busy(const Unk_12e2320_Self* self) {
     bool busy = Unk_eb6530(self->field_80);
     if (Unk_12e2320_App(self)->field_70 != 1) {
         busy |= Unk_eb6530(self->field_88);
@@ -121,9 +121,6 @@ inline void Unk_12e2320_ShowMore(Unk_12e2320_List* list) {
 }  // namespace
 
 // 0x71012e2320
-// NON_MATCHING: the address of field_88 is kept in a register from the test on
-// (GVN's PRE merges it from the two ways in), where the original computes it
-// at each load; 24 bytes longer.
 bool Unk_12e2320(void* a0) {
     Unk_12e2320_Self* self = static_cast<Unk_12e2320_Self*>(a0);
     if (Unk_12e2320_Busy(self))
