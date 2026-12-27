@@ -47508,7 +47508,7 @@ Sword,SwordSize,Shield,ShieldSize,Scope,Status,Name
 0x0000007100becc90,100,0x0000007100becc90,100,common,O,_ZThn80_N11Unk_23d6af07vf_typeEv
 0x0000007100becd00,8,0x0000007100becd00,8,common,O,_ZThn80_N11Unk_23d6af0D1Ev
 0x0000007100becd10,8,0x0000007100becd10,8,common,O,_ZThn80_N11Unk_23d6af0D0Ev
-0x0000007100becd20,208,0x0000007100becd20,208,common,U,_Z10Unk_becd20Pv
+0x0000007100becd20,208,0x0000007100becd20,208,common,m,_Z10Unk_becd20Pv
 0x0000007100becdf0,4,0x0000007100becdf0,4,common,O,_Z17Unk_becdf0_updatev
 0x0000007100bece00,12,0x0000007100bece00,12,common,O,_Z14Unk_bece00_setPK10Unk_bece00P15Unk_bece00_arg1
 0x0000007100bece10,12,0x0000007100bece10,12,common,O,_Z14Unk_bece10_setPK10Unk_bece10P15Unk_bece10_arg1
