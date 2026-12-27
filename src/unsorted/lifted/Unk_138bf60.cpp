@@ -1,27 +1,14 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include <nn/time.h>
 #include <types.h>
 
 struct Unk_15b7d30;
-namespace nn {
-namespace time {
-struct PosixTime;
-}
-}  // namespace nn
-namespace nn {
-namespace time {
-struct StandardNetworkSystemClock;
-}
-}  // namespace nn
 template <u32 Shift, u32 Mask>
 inline u8 Unk_Flag(u32 word) {
     return word >> Shift & Mask;
 }
-struct nn::time::StandardNetworkSystemClock {
-    u32 GetCurrentTime(nn::time::PosixTime*);
-    u64 _0[0x1];
-};
 struct Unk_138bf60_Self {
     u64 _0[0x2b6];
     u64 field_15b0;
@@ -38,10 +25,10 @@ void Unk_15b7b30(void*, void*);
 u64 Unk_15b7d30_get(const Unk_15b7d30*);
 
 // 0x710138bf60
-bool Unk_138bf60(void* a0, u64 a1) {
+bool Unk_138bf60(void* a0) {
     Unk_138bf60_Self* self = static_cast<Unk_138bf60_Self*>(a0);
-    nn::time::StandardNetworkSystemClock l0;
-    if ((&l0)->GetCurrentTime(reinterpret_cast<nn::time::PosixTime*>(a1)) != 0) {
+    nn::time::PosixTime l0;
+    if (!nn::time::StandardNetworkSystemClock::GetCurrentTime(&l0).IsSuccess()) {
         u32 v0 = self->field_15b8 != 0;
         return v0 != 0;
     }

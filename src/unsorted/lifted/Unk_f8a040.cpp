@@ -4,7 +4,7 @@
 #include <types.h>
 
 void Unk_f89f60(void*);
-void Unk_f8a050(void*, void*, u64);
+void Unk_f8a050(void*, void*, u32);
 
 // 0x7100f8a040
 void Unk_f8a040(u64 a0) {
