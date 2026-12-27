@@ -1482,6 +1482,23 @@ bool Unk_80bf00(Unk_804630_Flow* self,
     return result;
 }
 
+struct Unk_80c300_Hits {
+    u8 field_0;
+    u8 field_1;
+    u8 field_2;
+    u8 field_3;
+    u32 field_4;
+    u8 field_8;
+    u8 field_9;
+};
+PKMN_OFFSET_ASSERT(Unk_80c300_Hits, field_4, 0x4);
+u32 Unk_780e60(u32 move);
+u8 Unk_7f7f30(u8 count);
+u32 Unk_780da0(u32 move);
+u8 Unk_781240(u32 move);
+u8 Unk_781270(u32 move);
+s32 Unk_7f8030(s32 a, s32 b);
+
 // 0x7100805540
 bool Unk_805540(Unk_804630_Flow* self, const Unk_7ee6b0* poke, bool* out) {
     Unk_7e94d0(self->field_10);
@@ -1553,6 +1570,100 @@ bool Unk_80c260(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u8 arg2) {
     bool result = Unk_7e9830(self->field_10, 0x59) != 0;
     Unk_7e9510(self->field_10);
     return result;
+}
+
+// What a move gives back of its damage, or of the Pokemon's own HP; `out` says whether the events
+// want it shown.
+// 0x7100806590
+u32 Unk_806590(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32 move, u32 damage, bool* out) {
+    const u8 id = Unk_7ee6b0_getField7d(poke);
+    u8 percent = Unk_781240(move);
+    *out = false;
+    u32 kind;
+    if (percent != 0) {
+        kind = 1;
+    } else {
+        percent = Unk_781270(move);
+        kind = percent != 0 ? 2 : 0;
+    }
+    if (Unk_780da0(move) == 8)
+        return 0;
+    Unk_7e94d0(self->field_10);
+    Unk_7e9610(self->field_10, 3, id);
+    Unk_7e95a0(self->field_10, 0x38, percent);
+    Unk_7e95a0(self->field_10, 0x39, 0);
+    Unk_7e9680(self->field_10, 0x48, 0);
+    Unk_7e9680(self->field_10, 0x59, 0);
+    Unk_7e8f60_call(self->field_10, 0x65);
+    percent = Unk_7e9830(self->field_10, 0x38);
+    const u8 fail = Unk_7e9830(self->field_10, 0x48);
+    const u8 shown = Unk_7e9830(self->field_10, 0x59);
+    const u8 more = Unk_7e9830(self->field_10, 0x39);
+    Unk_7e9510(self->field_10);
+    if (fail != 0 && !shown)
+        return 0;
+    percent += more;
+    if (!percent)
+        return 0;
+    u32 result = 0;
+    if (kind == 2)
+        result =
+            Unk_7f8030(Unk_7f7740(Unk_7eef50(const_cast<Unk_7ee6b0*>(poke), 0x10), percent), 1);
+    else if (damage != 0)
+        result = Unk_7f8030(Unk_7f7740(damage, percent), 1);
+    *out = shown;
+    return result;
+}
+
+// How often a move hits: its table's times, which the events can fix at the most.
+// 0x710080c300
+void Unk_80c300(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32 move, void* out, bool arg4) {
+    Unk_80c300_Hits* hits = static_cast<Unk_80c300_Hits*>(out);
+    u8 most = Unk_780e60(move);
+    u8 count;
+    if (most > 1) {
+        count = Unk_7f7f30(most);
+    } else {
+        most = 1;
+        count = 1;
+    }
+    hits->field_1 = 0;
+    hits->field_4 = 7;
+    Unk_7e94d0(self->field_10);
+    Unk_7e9610(self->field_10, 3, Unk_7ee6b0_getField7d(poke));
+    Unk_7e9610(self->field_10, 0x2c, most);
+    Unk_7e9610(self->field_10, 0x12, move);
+    Unk_7e9610(self->field_10, 0x54, arg4);
+    Unk_7e95a0(self->field_10, 0x2d, count);
+    Unk_7e9680(self->field_10, 0x59, 0);
+    Unk_7e9680(self->field_10, 0x49, 0);
+    Unk_7e8f60_call(self->field_10, 0x42);
+    count = Unk_7e9830(self->field_10, 0x2d);
+    if (most > 1) {
+        if (most <= 5 && Unk_7e9830(self->field_10, 0x59) != 0) {
+            hits->field_0 = most;
+            hits->field_2 = 0;
+        } else {
+            hits->field_0 = count;
+            hits->field_2 = Unk_7e9830(self->field_10, 0x49);
+        }
+        hits->field_3 = true;
+        hits->field_8 = false;
+        hits->field_9 = false;
+    } else if (count > 1) {
+        hits->field_0 = count;
+        hits->field_2 = Unk_7e9830(self->field_10, 0x49);
+        hits->field_3 = false;
+        hits->field_8 = false;
+        hits->field_9 = false;
+    } else {
+        hits->field_0 = 1;
+        hits->field_2 = 0;
+        hits->field_3 = false;
+        hits->field_8 = true;
+        hits->field_9 = true;
+    }
+    Unk_7e9510(self->field_10);
 }
 
 // 0x710080c4c0
