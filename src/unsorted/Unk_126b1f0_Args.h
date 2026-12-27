@@ -30,7 +30,7 @@ struct Unk_126b1f0_Args {
     Unk_c6e010_Callable field_220;
     u64 field_2a0;
     Unk_c6e010_Callable field_2b0;
-    u32 field_330;
+    f32 field_330;
     Unk_126b1f0_Args() {
         field_20.field_0.Unk_Zero();
         field_0 = 0xcbf29ce484222645;

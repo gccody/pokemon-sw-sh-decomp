@@ -159,3 +159,37 @@ void Unk_a8de80(void* a0) {
     Unk_14ea4f0(static_cast<Unk_2444f50*>(p4), 1, 0, Unk_239a418_Ref<Unk_239a418>(object.m_ptr));
     Unk_14e1a00(p4, false);
 }
+
+// 0x7100a8cb10
+void Unk_a8cb10(void* a0) {
+    Unk_a8de80_Self* self = static_cast<Unk_a8de80_Self*>(a0);
+    Unk_2444f50* list = static_cast<Unk_2444f50*>(Unk_a8de80_Find(self->field_4c0));
+    Unk_239a418_Ref<Unk_a8de80_Self_2b0> window(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_a8de80_Self_2b0>&>(self->field_2b0));
+    Unk_239a418_Ref<Unk_239a418> object(
+        reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(window.m_ptr->field_2e8));
+    Unk_239a418_Ref<Unk_a8de80_Local50__0_60> target(
+        Unk_e7eb10(self->field_60->field_b0, 0).m_ptr->field_60);
+    Unk_a8dd80(self);
+    {
+        u64 key = 0xafc00106ba6ee7d0;
+        Unk_67d450(reinterpret_cast<Unk_239a418*>(target.m_ptr), &key, object.m_ptr);
+    }
+    Unk_14ea4f0(list, 0, 1, Unk_239a418_Ref<Unk_239a418>(object.m_ptr));
+    {
+        u64 key = 0xafc00506ba6eee9c;
+        Unk_67d450(reinterpret_cast<Unk_239a418*>(target.m_ptr), &key, object.m_ptr);
+    }
+    Unk_14ea4f0(list, 1, 3, Unk_239a418_Ref<Unk_239a418>(object.m_ptr));
+    {
+        u64 key = 0xafc00606ba6ef04f;
+        Unk_67d450(reinterpret_cast<Unk_239a418*>(target.m_ptr), &key, object.m_ptr);
+    }
+    Unk_14ea4f0(list, 2, 2, Unk_239a418_Ref<Unk_239a418>(object.m_ptr));
+    {
+        u64 key = 0xafc00306ba6eeb36;
+        Unk_67d450(reinterpret_cast<Unk_239a418*>(target.m_ptr), &key, object.m_ptr);
+    }
+    Unk_14ea4f0(list, 3, 0, Unk_239a418_Ref<Unk_239a418>(object.m_ptr));
+    Unk_14e1a00(list, false);
+}
