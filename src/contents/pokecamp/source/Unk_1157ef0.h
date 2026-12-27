@@ -32,6 +32,24 @@ void Unk_11276f0(void*, void*);
 void Unk_1127880_update();
 void Unk_11278f0_set(const Unk_11278f0*, Unk_11278f0_arg1*);
 void Unk_1127900_set(const Unk_1127900*, Unk_1127900_arg1*);
+struct Unk_1124fc0;
+struct Unk_1124fc0_arg1;
+struct Unk_1124fd0;
+struct Unk_1124fd0_arg1;
+void Unk_1124b70(void*, void*);
+void Unk_1124d00_update();
+void Unk_1124fc0_set(const Unk_1124fc0*, Unk_1124fc0_arg1*);
+void Unk_1124fd0_set(const Unk_1124fd0*, Unk_1124fd0_arg1*);
+struct Unk_1124210;
+struct Unk_1124210_arg1;
+struct Unk_11246a0;
+struct Unk_11246a0_arg1;
+struct Unk_11246b0;
+struct Unk_11246b0_arg1;
+bool Unk_1124210_call(Unk_1124210*, Unk_1124210_arg1*);
+void Unk_11243c0_update();
+void Unk_11246a0_set(const Unk_11246a0*, Unk_11246a0_arg1*);
+void Unk_11246b0_set(const Unk_11246b0*, Unk_11246b0_arg1*);
 struct Unk_SceneRef;
 struct Unk_11268d0;
 struct Unk_11268d0_arg1;
@@ -74,6 +92,23 @@ inline void Unk_1157ef0_ForEach27d8f98(Unk_1158640_Owner* objects, Unk_ea2670 ca
     each.Unk_Set(&callable, Unk_TableOf(&Unk_11276f0, &Unk_1127880_update, &Unk_11278f0_set,
                                         &Unk_1127900_set));
     Unk_1157ef0(objects, &each);
+}
+
+// Calls it with each object of the class that 0x7101124b70 asks for.
+inline void Unk_1157ef0_ForEach1124b70(Unk_1158640_Owner* objects, Unk_ea2670 callable) {
+    Unk_ea2670 each;
+    each.Unk_Set(&callable, Unk_TableOf(&Unk_1124b70, &Unk_1124d00_update, &Unk_1124fc0_set,
+                                        &Unk_1124fd0_set));
+    Unk_1157ef0(objects, &each);
+}
+
+// The first Unk_27e9f48 that it's true for, or none.
+inline Unk_239a418_Ref<Unk_239a418> Unk_1158640_Find27e9f48(Unk_1158640_Owner* objects,
+                                                            Unk_ea2670 callable) {
+    Unk_ea2670 is;
+    is.Unk_Set(&callable, Unk_TableOf(&Unk_1124210_call, &Unk_11243c0_update, &Unk_11246a0_set,
+                                      &Unk_11246b0_set));
+    return objects->Unk_1158640(reinterpret_cast<const Unk_23d4470_Callable&>(is));
 }
 
 // The first object that it's true for, or none.
