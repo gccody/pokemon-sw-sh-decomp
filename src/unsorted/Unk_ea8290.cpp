@@ -60,28 +60,34 @@ u32 Unk_ea7b30(void*, u32);
 bool Unk_658e60(void*);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(void*, void*);
+struct Unk_239f6c0 {
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(const s32& id);
+};
 
 // 0x7100ea8290
 bool Unk_ea8290(void* a0, u32 a1, u32 a2) {
     Unk_ea8290_Self* self = static_cast<Unk_ea8290_Self*>(a0);
-    u32 index = a1;
+    s32 index = a1;
     if (!Unk_ea7900(self, a1)) {
         return false;
     }
-    u32 other = Unk_ea7b30(self, a1);
+    s32 other = Unk_ea7b30(self, a1);
     if (static_cast<s32>(other) < 0) {
         return false;
     }
     switch (a2) {
         case 0: {
-            bool one = Unk_658e60(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)));
-            return one | Unk_658e60(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)));
+            bool one = Unk_658e60(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)));
+            return one | Unk_658e60(Unk_60cb50<Unk_239f5e8>(
+                             static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)));
         }
         case 1:
-            return Unk_658e60(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)));
+            return Unk_658e60(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)));
         case 2:
-            return Unk_658e60(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)));
+            return Unk_658e60(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)));
     }
     return false;
 }

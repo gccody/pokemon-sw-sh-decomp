@@ -157,7 +157,9 @@ bool Unk_dd2a30(void*);
 void Unk_13e50b0(Unk_13e4b50_Cache*, u64);
 void Unk_dd2c30(void*);
 void Unk_dd2b20(u64);
-void Unk_ea77b0(void*, u32);
+struct Unk_ea83b0 {
+    void Unk_ea77b0(s32 index);
+};
 u32 Unk_ea8c70(const Unk_ea8c70_List*, const u64*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba608_Data_0* Unk_24ba608;
@@ -213,11 +215,11 @@ void Unk_dcb520(u64 a0) {
     } while (v0 == 0);
     Unk_dd2b20(reinterpret_cast<u64>(reinterpret_cast<Unk_dcb520_Self*>(a0)->field_110));
     Unk_24ba608_Data_0* p2 = Unk_24ba608;
-    Unk_ea77b0(p2->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p2->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
                                          reinterpret_cast<const u64*>(&Unk_23efef8)));
-    Unk_ea77b0(p2->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p2->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
                                          reinterpret_cast<const u64*>(&Unk_23eff00)));
-    Unk_ea77b0(p2->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p2->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p2->field_390),
                                          reinterpret_cast<const u64*>(&Unk_23eff08)));
 }
 

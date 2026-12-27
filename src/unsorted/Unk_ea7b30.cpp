@@ -58,7 +58,9 @@ struct Unk_ea7b30_Self {
     void* field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_ea7b30_Self, field_8, 0x8);
-Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(void*, void*);
+struct Unk_239f6c0 {
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(const s32& id);
+};
 bool Unk_658e30(void*);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
@@ -71,10 +73,11 @@ static inline bool Unk_IsReady(const Unk_239a418_Ref<Unk_239a418_Handle>& handle
 // 0x7100ea7b30
 u32 Unk_ea7b30(void* a0, u32 a1) {
     Unk_ea7b30_Self* self = static_cast<Unk_ea7b30_Self*>(a0);
-    u32 index = a1 + 0x40;
+    s32 index = a1 + 0x40;
     if ((index & -64) == 0x40) {
-        if (Unk_IsReady(Unk_65a0d0(self->field_8, &index))) {
-            if (Unk_658e30(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)))) {
+        if (Unk_IsReady(static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index))) {
+            if (Unk_658e30(Unk_60cb50<Unk_239f5e8>(
+                    static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)))) {
                 return index;
             }
         }

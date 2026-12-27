@@ -81,7 +81,9 @@ u32 Unk_ea8c70(const Unk_ea8c70_List*, const u64*);
 void Unk_ea7c40(Unk_ea8c70_List*, s32, u32);
 extern Unk_24ba608_Data_0* Unk_24ba608;
 void Unk_ea8100(void*, u32, u32);
-void Unk_ea77b0(void*, u32);
+struct Unk_ea83b0 {
+    void Unk_ea77b0(s32 index);
+};
 
 // 0x7100c07740
 Unk_c07740_Local28_0* Unk_c07740(void* a0) {
@@ -156,7 +158,7 @@ bool Unk_c15080(void* a0) {
     Unk_c15080_Self_0** self = static_cast<Unk_c15080_Self_0**>(a0);
     Unk_c15080_Self_0* p0 = *self;
     Unk_24ba608_Data_0* p1 = Unk_24ba608;
-    Unk_ea77b0(p1->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p1->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p1->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p1->field_390),
                                          reinterpret_cast<const u64*>(p0->field_348)));
     return true;
 }

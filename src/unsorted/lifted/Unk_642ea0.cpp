@@ -14,15 +14,6 @@ namespace hid {
 struct VibrationTarget;
 }
 }  // namespace nn
-namespace nn {
-namespace os {
-struct MutexType;
-}
-}  // namespace nn
-template <u32 N>
-struct Unk_Block {
-    u32 words[N / 4];
-};
 struct Unk_239b130 {
     ~Unk_239b130();
     u64 _0[0xb];
@@ -177,92 +168,14 @@ struct Unk_644b10_Self_0_m8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_644b10_Self_0_m8, field_48, 0x48);
-struct Unk_64fc40_Self_8;
-struct Unk_64fc40_Self_18;
-struct Unk_64fc40_Self_8 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_64fc40_Self_8, field_48, 0x48);
-struct Unk_64fc40_Self_18 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_64fc40_Self_18, field_48, 0x48);
 struct nn::hid::VibrationNodeConnection {
     virtual void vf0();
     void Disconnect();
 };
-struct Unk_659f20_Self_b8_28 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64, u64);
-};
-struct Unk_659f20_Self_b8_0 {
-    virtual void vf0();
-};
-struct Unk_659f20_Self_b8_8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, u64, u64);
-};
-struct Unk_659f20_Self_b8 {
-    Unk_659f20_Self_b8_0* field_0;
-    Unk_659f20_Self_b8_8* field_8;
-    u64 field_10;
-    u64 field_18;
-    nn::hid::VibrationNodeConnection* field_20;
-    Unk_659f20_Self_b8_28* field_28;
-    u64 field_30;
-    u64 field_38;
-};
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self_b8, field_38, 0x38);
-struct Unk_659f20_Self {
-    u64 _0[0x17];
-    u8 field_b8[0x80];
-    u64 field_138;
-};
-PKMN_OFFSET_ASSERT(Unk_659f20_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_659f20_Self, field_138, 0x138);
 struct nn::hid::VibrationTarget {
     void UnsetVibrationDeviceHandle();
 };
-struct Unk_65a580_Self {
-    u32 _0[0x1b];
-    u8 field_6c;
-    u8 _6d[0x4b];
-    u8 field_b8[0x80];
-    u64 field_138;
-};
-PKMN_OFFSET_ASSERT(Unk_65a580_Self, field_6c, 0x6c);
-PKMN_OFFSET_ASSERT(Unk_65a580_Self, field_b8, 0xb8);
-PKMN_OFFSET_ASSERT(Unk_65a580_Self, field_138, 0x138);
-struct Unk_65a580_Self_b8 {
-    nn::hid::VibrationTarget* field_0;
-    u8 _8[0x38];
-};
-PKMN_OFFSET_ASSERT(Unk_65a580_Self_b8, field_0, 0x0);
 void Unk_6430c0(void*);
-namespace nn {
-namespace os {
-void LockMutex(nn::os::MutexType*);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-void UnlockMutex(nn::os::MutexType*);
-}
-}  // namespace nn
-extern u8 Unk_2777870 __attribute__((visibility("hidden")));
 
 // 0x7100642ea0
 void Unk_642ea0(void* a0) {
@@ -377,68 +290,4 @@ void Unk_644b10(void* a0) {
     void* p23 = self->field_0;
     self->field_8 = p18;
     self->field_18->vf3(p23, self->field_10 - reinterpret_cast<u64>(p23), 8);
-}
-
-// 0x7100659f20
-void Unk_659f20(void* a0) {
-    Unk_659f20_Self* self = static_cast<Unk_659f20_Self*>(a0);
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(&Unk_2777870));
-    Unk_659f20_Self_b8* p0 =
-        &reinterpret_cast<Unk_659f20_Self_b8*>(self->field_b8)[self->field_138];
-    Unk_659f20_Self_b8* p1 = reinterpret_cast<Unk_659f20_Self_b8*>(self->field_b8);
-    while (p1 != p0) {
-        p1->field_20->Disconnect();
-        nn::hid::VibrationNodeConnection* p2 = p1->field_20;
-        p1->field_20 = nullptr;
-        if (p2 != nullptr) {
-            p2->vf0();
-            p1->field_28->vf3(p2, p1->field_30, p1->field_38);
-        }
-        Unk_659f20_Self_b8_0* p3 = p1->field_0;
-        p1->field_0 = nullptr;
-        if (p3 != nullptr) {
-            p3->vf0();
-            p1->field_8->vf3(p3, p1->field_10, p1->field_18);
-        }
-        p1 = p1 + 1;
-    }
-    u64 v0 = self->field_138;
-    Unk_659f20_Self_b8* p4 = reinterpret_cast<Unk_659f20_Self_b8*>(self->field_b8);
-    u64 v1 = v0;
-    while (v1 != 0) {
-        nn::hid::VibrationNodeConnection* p5 = p4->field_20;
-        p4->field_20 = nullptr;
-        if (p5 != nullptr) {
-            p5->vf0();
-            p4->field_28->vf3(p5, p4->field_30, p4->field_38);
-        }
-        Unk_659f20_Self_b8_0* p6 = p4->field_0;
-        u64 v2 = v1 - 1;
-        p4->field_0 = nullptr;
-        if (p6 != nullptr) {
-            p6->vf0();
-            p4->field_8->vf3(p6, p4->field_10, p4->field_18);
-        }
-        p4 = p4 + 1;
-        v1 = v2;
-    }
-    self->field_138 = 0;
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(&Unk_2777870));
-}
-
-// 0x710065a580
-void Unk_65a580(void* a0) {
-    Unk_65a580_Self* self = static_cast<Unk_65a580_Self*>(a0);
-    if (self->field_6c == 0) {
-        return;
-    }
-    Unk_65a580_Self_b8* p0 =
-        &reinterpret_cast<Unk_65a580_Self_b8*>(self->field_b8)[self->field_138];
-    Unk_65a580_Self_b8* p1 = reinterpret_cast<Unk_65a580_Self_b8*>(self->field_b8);
-    while (p1 != p0) {
-        Unk_65a580_Self_b8* p2 = p1 + 1;
-        p1->field_0->UnsetVibrationDeviceHandle();
-        p1 = p2;
-    }
-    self->field_6c = 0;
 }

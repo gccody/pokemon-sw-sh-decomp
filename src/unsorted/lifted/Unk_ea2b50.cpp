@@ -3,8 +3,6 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_65a0c0;
-struct Unk_65a0c0_arg1;
 struct Unk_ea3cd0_Self_50 {
     virtual void vf0();
     virtual void vf1();
@@ -154,7 +152,9 @@ PKMN_OFFSET_ASSERT(Unk_ea89d0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_ea89d0_Self, field_4450, 0x4450);
 void Unk_ea48c0(void*);
 void Unk_ea5e90(void*);
-void Unk_ea8a60(void*);
+struct Unk_ea83b0 {
+    void Unk_ea8a60();
+};
 extern u8 Unk_1f2636c;
 extern u8 Unk_1f26374;
 extern u8 Unk_1f2637c;
@@ -165,9 +165,11 @@ u32 GetNpadStyleSet(const u32&);
 }
 }  // namespace nn
 void Unk_ea6280(void*, u32);
-void Unk_65a580(void*);
-void Unk_65a0c0_call(Unk_65a0c0*, const Unk_65a0c0_arg1*);
-void Unk_65a510(void*);
+struct Unk_239f6c0 {
+    void Unk_65a0c0(const u32& id);
+    void Unk_65a510();
+    void Unk_65a580();
+};
 
 // 0x7100ea2b50
 u64 Unk_ea2b50(void* a0, u64 a1, void* a2) {
@@ -185,7 +187,7 @@ void Unk_ea3cd0(void* a0) {
     p0->vf3();
     Unk_ea48c0(self->field_70);
     Unk_ea5e90(self->field_160);
-    Unk_ea8a60(self->field_390);
+    reinterpret_cast<Unk_ea83b0*>(self->field_390)->Unk_ea8a60();
 }
 
 // 0x7100ea3d60
@@ -355,20 +357,20 @@ void Unk_ea89d0(void* a0, u32 a1) {
     void** p0;
     if (v0 != 0) {
         self->field_4450 = 0;
-        Unk_65a580(self->field_8);
+        static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a580();
         p0 = &self->field_8;
     } else {
         p0 = &self->field_8;
     }
-    Unk_65a0c0_call(static_cast<Unk_65a0c0*>(*p0), reinterpret_cast<const Unk_65a0c0_arg1*>(&l0));
+    static_cast<Unk_239f6c0*>(*p0)->Unk_65a0c0(l0);
     if (self->field_4450 == v0) {
         return;
     }
     self->field_4450 = v0;
     void* p1 = *p0;
     if (v0 != 0) {
-        Unk_65a510(p1);
+        static_cast<Unk_239f6c0*>(p1)->Unk_65a510();
         return;
     }
-    Unk_65a580(p1);
+    static_cast<Unk_239f6c0*>(p1)->Unk_65a580();
 }

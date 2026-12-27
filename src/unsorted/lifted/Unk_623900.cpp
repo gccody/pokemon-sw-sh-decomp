@@ -7,21 +7,7 @@
 
 template <typename>
 struct Unk_239a418_Ref;
-namespace nn {
-struct TimeSpan {
-    s64 nanoseconds;
-};
-}  // namespace nn
-namespace nn {
-namespace os {
-enum EventClearMode : s32;
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-struct TimerEventType;
-}
-}  // namespace nn
+namespace nn {}  // namespace nn
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -762,35 +748,6 @@ PKMN_OFFSET_ASSERT(Unk_23994d8, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_23994d8, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23994d8, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_23994d8, field_300, 0x300);
-struct Unk_239f820_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    u8 _8[0x40];
-};
-struct Unk_239f820_48 {
-    virtual void vf48_0();
-    virtual void vf48_1();
-    virtual void vf48_2();
-    virtual void vf48_3();
-    u8 _50[0x8];
-};
-struct Unk_239f820_58 {
-    virtual void vf58_0();
-    virtual void vf58_1();
-    virtual void vf58_2();
-};
-struct Unk_239f820 : Unk_239f820_0, Unk_239f820_48, Unk_239f820_58 {
-    void vf0();
-    Unk_239f820() {}
-};
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -798,16 +755,6 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 extern u32 Unk_2771620;
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-namespace nn {
-namespace os {
-void InitializeTimerEvent(nn::os::TimerEventType*, nn::os::EventClearMode);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-void StartPeriodicTimerEvent(nn::os::TimerEventType*, nn::TimeSpan, nn::TimeSpan);
-}
-}  // namespace nn
 
 // 0x7100635bc0
 Unk_635bc0_S0* Unk_635bc0(void* a0) {
@@ -979,36 +926,4 @@ Unk_65ab30_S0* Unk_65ab30(void* a0) {
         return reinterpret_cast<Unk_65ab30_S0*>(r0);
     }
     return p1;
-}
-
-// 0x710065b300
-Unk_23994d8* Unk_65b300(void*, void* a1, void* a2, void* a3) {
-    Unk_65b300_Arg1* p1_ = static_cast<Unk_65b300_Arg1*>(a1);
-    u64* p2_ = static_cast<u64*>(a2);
-    u64* p3_ = static_cast<u64*>(a3);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_23994d8* r1 = p1_->vf2(0x340, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    new (r1) Unk_23994d8(*p2_);
-    new (r1) Unk_239f820;
-    nn::os::InitializeTimerEvent(reinterpret_cast<nn::os::TimerEventType*>(r1->field_300),
-                                 static_cast<nn::os::EventClearMode>(1));
-    u64 v1 = *p3_;
-    nn::os::StartPeriodicTimerEvent(reinterpret_cast<nn::os::TimerEventType*>(r1->field_300),
-                                    nn::TimeSpan{static_cast<s64>(v1)},
-                                    nn::TimeSpan{static_cast<s64>(v1)});
-    r1->field_8 = p1_;
-    r1->field_10 = r1;
-    r1->field_18 = 0x340;
-    r1->field_20 = 8;
-    --r0->field_80;
-    return r1;
 }
