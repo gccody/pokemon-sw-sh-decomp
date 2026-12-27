@@ -41,7 +41,8 @@ void* Unk_12d2130(void*);
 u32 Unk_763630(void*, u32);
 void Unk_12ed4a0(void*);
 void Unk_12ed920(void*);
-void Unk_12ed9e0(void*);
+struct Unk_12ed9e0_Self;
+void Unk_12ed9e0(Unk_12ed9e0_Self*);
 
 // 0x71012ed1a0
 void Unk_12ed1a0(void* a0) {
@@ -70,5 +71,5 @@ void Unk_12ed1a0(void* a0) {
     self->field_600 = -1;
     Unk_12ed4a0(self);
     Unk_12ed920(self);
-    Unk_12ed9e0(self);
+    Unk_12ed9e0(reinterpret_cast<Unk_12ed9e0_Self*>(self));
 }
