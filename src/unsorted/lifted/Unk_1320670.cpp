@@ -138,7 +138,10 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 Unk_13198d0_Result* Unk_13198d0(u64, u32);
-void Unk_131e060(void*, u16, void*, u32);
+class Unk_239a418;
+template <class T>
+class Unk_239a418_Ref;
+void Unk_131e060(Unk_242fb30*, u16, const Unk_239a418_Ref<Unk_239a418>&, bool);
 struct Unk_131e5b0_Self;
 void Unk_131e340(Unk_131e5b0_Self*);
 void Unk_131d430_call(void*);
@@ -209,7 +212,8 @@ void Unk_1320670(void* a0) {
         if (p11 != nullptr) {
             reinterpret_cast<Unk_1320670_Local48_0_48*>(&p11->field_48)->vf2();
         }
-        Unk_131e060(p10, static_cast<u16>(v0), &l1, r2->field_15);
+        Unk_131e060(p10, static_cast<u16>(v0),
+                    reinterpret_cast<const Unk_239a418_Ref<Unk_239a418>&>(l1), r2->field_15);
         Unk_1320670_Local48_0* p12 = l1;
         if (p12 != nullptr) {
             reinterpret_cast<Unk_1320670_Local48_0_48*>(&p12->field_48)->vf3();
