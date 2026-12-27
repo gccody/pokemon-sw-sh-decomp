@@ -355,7 +355,7 @@ void Unk_131db70(void* a0, u32 a1) {
 }
 
 // 0x710131e580
-u16 Unk_131e580(void* a0) {
+u32 Unk_131e580(void* a0) {
     Unk_131e580_Self* self = static_cast<Unk_131e580_Self*>(a0);
     return reinterpret_cast<Unk_131e580_S0*>(reinterpret_cast<u8*>(self) + 0x5d0)[self->field_189c]
         .field_2e;
