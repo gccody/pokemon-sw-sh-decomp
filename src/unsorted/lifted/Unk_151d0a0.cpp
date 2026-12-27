@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "unsorted/Unk_cb27f0.h"
+
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -309,9 +311,6 @@ struct Unk_24ba5a8_Data_0_90_790 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_790, field_48, 0x48);
-struct Unk_cb3770_Found;
-u32 Unk_cb3490(void*, u32, Unk_cb3770_Found*, u32);
-u32 Unk_cb3be0(void*, u32, Unk_cb3770_Found*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x710151d0a0
