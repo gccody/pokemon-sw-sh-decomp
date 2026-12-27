@@ -127,7 +127,10 @@ struct Unk_1452ac0_Return {
 };
 PKMN_OFFSET_ASSERT(Unk_1452ac0_Return, field_0, 0x0);
 extern u32 Unk_2771620;
-void Unk_1452c20(void*, void*, void*, void*);
+struct Unk_1452c20_Spec;
+struct Unk_1452c20_Record;
+struct Unk_1453cb0;
+void Unk_1452c20(Unk_1452c20_Spec*, const Unk_1452c20_Record*, const u16*, const Unk_1453cb0*);
 void Unk_1452db0(void*, void*, void*);
 namespace nn {
 namespace os {
@@ -168,7 +171,9 @@ Unk_1452ac0_Return Unk_1452ac0(void* a0, void* a1, void* a2, void* a3) {
     l0.field_48 = false;
     *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x3e) = static_cast<u32>(-1);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x36) = static_cast<u64>(-1);
-    Unk_1452c20(&l0, a1, a2, a3);
+    Unk_1452c20(reinterpret_cast<Unk_1452c20_Spec*>(&l0),
+                static_cast<const Unk_1452c20_Record*>(a1), static_cast<const u16*>(a2),
+                static_cast<const Unk_1453cb0*>(a3));
     Unk_23a7aa8* r0;
     {
         Unk_2771620_Scope s0(self);
