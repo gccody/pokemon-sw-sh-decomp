@@ -162,10 +162,12 @@ void Unk_11f0770(void* a0) {
 
 // 0x71011f0960
 // Whether it's still busy: a demo, one of its steps, or the shared stage.
+// NON_MATCHING: the original tests field_8e0 on its own; here the last two tests are folded.
 bool Unk_11f0960(const void* a0) {
     const Unk_11f0770_Self* self = static_cast<const Unk_11f0770_Self*>(a0);
-    if (self->field_f18 != nullptr || self->field_960.field_0.field_0 != 0 ||
-        self->field_8e0.field_0.field_0 != 0)
-        return true;
-    return Unk_27ec550 != nullptr;
+    const bool idle = !(self->field_f18 != nullptr) && !(self->field_960.field_0.field_0 != 0) &&
+                      !(self->field_8e0.field_0.field_0 != 0);
+    if (idle)
+        return Unk_27ec550 != nullptr;
+    return true;
 }
