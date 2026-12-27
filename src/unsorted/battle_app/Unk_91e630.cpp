@@ -105,8 +105,6 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23be798, field_80, 0x80);
 
 // 0x710091e630
-// NON_MATCHING: the last loop's pointers to the lines and to the gains are in each other's
-// registers
 u32 Unk_23be798::vf8() {
     Unk_23bdd98* data = Unk_DynamicCast<Unk_23bdd98>(Unk_23be798_Object(field_68));
     switch (field_78) {
@@ -122,7 +120,7 @@ u32 Unk_23be798::vf8() {
         case 2: {
             Unk_23bdd98_Shown& shown = data->field_300;
             Unk_239a418_Ref<Unk_239a418> party = data->field_af8;
-            u32 count = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(party.m_ptr));
+            u64 count = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(party.m_ptr));
             shown.Clear();
             shown.field_40 = party;
             shown.field_48 = 0;
