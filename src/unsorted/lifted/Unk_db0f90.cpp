@@ -94,7 +94,9 @@ struct Unk_db3ca0_Self_58 {
 };
 PKMN_OFFSET_ASSERT(Unk_db3ca0_Self_58, field_48, 0x48);
 void Unk_793de0(Unk_23a8158*);
-void Unk_ea77b0(void*, u32);
+struct Unk_ea83b0 {
+    void Unk_ea77b0(s32 index);
+};
 u32 Unk_ea8c70(const Unk_ea8c70_List*, const u64*);
 extern Unk_24ba608_Data_0* Unk_24ba608;
 extern u8 Unk_1f259a0 __attribute__((visibility("hidden")));
@@ -124,8 +126,8 @@ void Unk_db0f90(u64 a0) {
         v0 = v0 + 0x80;
     } while (v0 != 0x1000);
     Unk_24ba608_Data_0* p4 = Unk_24ba608;
-    Unk_ea77b0(p4->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p4->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
                                          reinterpret_cast<const u64*>(&Unk_1f259a0)));
-    Unk_ea77b0(p4->field_390, Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
+    reinterpret_cast<Unk_ea83b0*>(p4->field_390)->Unk_ea77b0(Unk_ea8c70(reinterpret_cast<const Unk_ea8c70_List*>(p4->field_390),
                                          reinterpret_cast<const u64*>(&Unk_1f259a8)));
 }

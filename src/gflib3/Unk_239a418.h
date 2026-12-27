@@ -45,6 +45,8 @@ public:
 
     // Lets go of the object: cleared first, then released.
     void Reset();
+    // Lets go of it in the other order, as the destructor does.
+    void Clear();
     // Gives up the reference without dropping it.
     T* Release() {
         T* p = m_ptr;
@@ -92,6 +94,8 @@ public:
     T* Get() const { return m_ptr; }
     // Lets go of the object: cleared first, then released.
     void Reset();
+    // Lets go of it in the other order, as the destructor does.
+    void Clear();
     // Assigning a copy swaps with one, unlike Unk_239a418_Ref: the address assigned to is worked
     // out before the reference is added (0x71006105d0; not in 0x7100f1fc50, which has the other).
     void Swap(Unk_239a418_Ref2& other) { std::swap(m_ptr, other.m_ptr); }
@@ -384,6 +388,22 @@ Unk_239a418_Ref2<T>::Unk_239a418_Ref2(const Unk_239a418_Ref<T>& other) : m_ptr(o
 
 template <class T>
 Unk_239a418_Ref2<T>::~Unk_239a418_Ref2() {
+    if (m_ptr) {
+        static_cast<Unk_239a458*>(m_ptr)->vf5();
+        m_ptr = nullptr;
+    }
+}
+
+template <class T>
+void Unk_239a418_Ref<T>::Clear() {
+    if (m_ptr) {
+        static_cast<Unk_239a458*>(m_ptr)->vf5();
+        m_ptr = nullptr;
+    }
+}
+
+template <class T>
+void Unk_239a418_Ref2<T>::Clear() {
     if (m_ptr) {
         static_cast<Unk_239a458*>(m_ptr)->vf5();
         m_ptr = nullptr;

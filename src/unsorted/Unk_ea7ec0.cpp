@@ -60,48 +60,62 @@ u32 Unk_ea7b30(void*, u32);
 void Unk_658e80(void*, u64);
 template <class T0>
 T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
-Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(void*, void*);
+struct Unk_239f6c0 {
+    Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(const s32& id);
+};
 void Unk_658f00(u64, void*);
 void Unk_658e40(void*);
 
 // 0x7100ea7ec0
 void Unk_ea7ec0(void* a0, u32 a1, u64 a2, u32 a3, f32 a4) {
     Unk_ea7ec0_Self* self = static_cast<Unk_ea7ec0_Self*>(a0);
-    u32 index = a1;
+    s32 index = a1;
     f32 l1 = a4;
     if (!Unk_ea7900(self, a1)) {
         return;
     }
-    u32 other = Unk_ea7b30(self, a1);
+    s32 other = Unk_ea7b30(self, a1);
     if (static_cast<s32>(other) < 0) {
         return;
     }
     switch (a3) {
         case 0:
-            Unk_658e80(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)), a2);
-            Unk_658f00(
-                reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index))),
-                &l1);
-            Unk_658e40(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)));
-            Unk_658e80(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)), a2);
-            Unk_658f00(
-                reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other))),
-                &l1);
-            Unk_658e40(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)));
+            Unk_658e80(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)),
+                       a2);
+            Unk_658f00(reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index))),
+                       &l1);
+            Unk_658e40(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)));
+            Unk_658e80(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)),
+                       a2);
+            Unk_658f00(reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other))),
+                       &l1);
+            Unk_658e40(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)));
             break;
         case 1:
-            Unk_658e80(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)), a2);
-            Unk_658f00(
-                reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index))),
-                &l1);
-            Unk_658e40(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &index)));
+            Unk_658e80(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)),
+                       a2);
+            Unk_658f00(reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index))),
+                       &l1);
+            Unk_658e40(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(index)));
             break;
         case 2:
-            Unk_658e80(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)), a2);
-            Unk_658f00(
-                reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other))),
-                &l1);
-            Unk_658e40(Unk_60cb50<Unk_239f5e8>(Unk_65a0d0(self->field_8, &other)));
+            Unk_658e80(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)),
+                       a2);
+            Unk_658f00(reinterpret_cast<u64>(Unk_60cb50<Unk_239f5e8>(
+                           static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other))),
+                       &l1);
+            Unk_658e40(Unk_60cb50<Unk_239f5e8>(
+                static_cast<Unk_239f6c0*>(self->field_8)->Unk_65a0d0(other)));
             break;
     }
 }

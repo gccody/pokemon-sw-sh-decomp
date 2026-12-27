@@ -637,35 +637,3 @@ void Unk_659470_call(Unk_659470* self, const Unk_659470_arg1* value) {
     self->field_e0 = value->field_0;
     nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(&self->field_c0));
 }
-
-struct Unk_65a0c0_arg1 {
-    u32 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_65a0c0_arg1, field_0, 0x0);
-
-struct Unk_65a0c0 {
-    u8 _0[0x60];
-    u32 field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_65a0c0, field_60, 0x60);
-
-void Unk_659980();
-
-// 0x710065a0c0
-void Unk_65a0c0_call(Unk_65a0c0* self, const Unk_65a0c0_arg1* value) {
-    self->field_60 = value->field_0;
-    Unk_659980();
-}
-
-struct Unk_65a5d0 {
-    Unk_239a418* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_65a5d0, field_0, 0x0);
-
-// 0x710065a5d0
-void Unk_65a5d0_call(Unk_65a5d0* self) {
-    if (self->field_0 != nullptr) {
-        static_cast<Unk_239a458*>(self->field_0)->vf5();
-        self->field_0 = nullptr;
-    }
-}

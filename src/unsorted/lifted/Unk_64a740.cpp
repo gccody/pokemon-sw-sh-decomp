@@ -21,11 +21,6 @@ struct MutexType;
 }  // namespace nn
 namespace nn {
 namespace os {
-struct TimerEventType;
-}
-}  // namespace nn
-namespace nn {
-namespace os {
 struct TlsSlot {
     u32 _innerValue;
 };
@@ -184,14 +179,6 @@ struct Unk_64b710_Local48_0_48 {
 struct nn::hid::VibrationNode {
     void Update();
 };
-struct Unk_65a610_Self {
-    u8 _0[0x2f8];
-    u8 field_2f8;
-    u8 _2f9[0x7];
-    u8 field_300[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_65a610_Self, field_2f8, 0x2f8);
-PKMN_OFFSET_ASSERT(Unk_65a610_Self, field_300, 0x300);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -207,27 +194,6 @@ void InitializeMutex(nn::os::MutexType*, bool, s32);
 }  // namespace nn
 extern u32 Unk_2771620;
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
-namespace nn {
-namespace os {
-void WaitTimerEvent(nn::os::TimerEventType*);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-nn::hid::VibrationNode* LockMutex(nn::os::MutexType*);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-void UnlockMutex(nn::os::MutexType*);
-}
-}  // namespace nn
-namespace nn {
-namespace os {
-void StopTimerEvent(nn::os::TimerEventType*);
-}
-}  // namespace nn
-extern u8 Unk_2777870 __attribute__((visibility("hidden")));
 
 // 0x710064a740
 Unk_239ea00::Unk_239ea00(u64) : Unk_23c1a68() {
@@ -340,16 +306,4 @@ Unk_239eab0* Unk_64b710(void* a0, void* a1, void* a2, void* a3) {
         return r1;
     }
     return r1;
-}
-
-// 0x710065a610
-void Unk_65a610(void* a0) {
-    Unk_65a610_Self* self = static_cast<Unk_65a610_Self*>(a0);
-    nn::os::WaitTimerEvent(reinterpret_cast<nn::os::TimerEventType*>(self->field_300));
-    nn::os::LockMutex(reinterpret_cast<nn::os::MutexType*>(&Unk_2777870))->Update();
-    nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(&Unk_2777870));
-    if (!(__atomic_load_n(&self->field_2f8, __ATOMIC_ACQUIRE) & 1)) {
-        return;
-    }
-    nn::os::StopTimerEvent(reinterpret_cast<nn::os::TimerEventType*>(self->field_300));
 }

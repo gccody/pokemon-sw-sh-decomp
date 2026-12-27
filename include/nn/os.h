@@ -164,6 +164,16 @@ void SetThreadCoreMask(ThreadType* thread, int idealCore, uint64_t affinityMask)
 void GetThreadCoreMask(int* idealCore, uint64_t* affinityMask, const ThreadType* thread) noexcept;
 uint64_t GetThreadAvailableCoreMask() noexcept;
 
+struct TimerEventType {
+    uint64_t field_0[8];
+};
+static_assert(sizeof(TimerEventType) == 0x40, "TimerEventType");
+
+void InitializeTimerEvent(TimerEventType* event, EventClearMode clearMode) noexcept;
+void StartPeriodicTimerEvent(TimerEventType* event, TimeSpan first, TimeSpan interval) noexcept;
+void WaitTimerEvent(TimerEventType* event) noexcept;
+void StopTimerEvent(TimerEventType* event) noexcept;
+
 // nn::os::Mutex, the SDK's inline wrapper of a MutexType. Its destructor is
 // emitted where its address is taken: _ZN2nn2os5MutexD2Ev at 0x710065d670,
 // `b FinalizeMutex`, registered with __cxa_atexit for gflib3's static mutex.
