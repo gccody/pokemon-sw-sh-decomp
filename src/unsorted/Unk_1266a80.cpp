@@ -13,7 +13,8 @@ struct Unk_23a8100_Self;
 struct Unk_23f4660;
 struct Unk_23f4760;
 void Unk_1128e40(void* name);
-void Unk_1256b60(void* view);
+struct Unk_1256b60_Self;
+void Unk_1256b60(Unk_1256b60_Self*);
 void Unk_14e1a30(u64 a0, bool a1);
 void Unk_794330(Unk_23a8100_Self* self, const void* name);
 void Unk_e80580(u64 view, bool a1, bool a2);
@@ -115,7 +116,7 @@ void Unk_1256a10(void* a0) {
     Unk_1266a80_View::Play(self->field_100, "anime_in", done);
     Unk_e836a0(self->field_100, const_cast<char*>("anime_L_curry_00_f_in_zukan"));
     Unk_e806b0(self->Base(), true, true);
-    Unk_1256b60(self);
+    Unk_1256b60(reinterpret_cast<Unk_1256b60_Self*>(self));
 }
 
 struct Unk_1259000_arg1 {

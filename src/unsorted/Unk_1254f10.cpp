@@ -9,7 +9,8 @@
 u32 Unk_e7ea20(void*);
 bool Unk_e7f200(void*);
 bool Unk_1258180(void*);
-void Unk_1256b60(void*);
+struct Unk_1256b60_Self;
+void Unk_1256b60(Unk_1256b60_Self*);
 
 // The frame's top view.
 class Unk_2427748 : public Unk_23f4660 {
@@ -60,7 +61,7 @@ bool Unk_1254f10(void* a0) {
             Unk_e806b0(bar, true, true);
             Unk_eb7730(bar);
             top->field_9d0 = bar;
-            Unk_1256b60(top);
+            Unk_1256b60(reinterpret_cast<Unk_1256b60_Self*>(top));
             self->field_710 = 2;
             return true;
         }
