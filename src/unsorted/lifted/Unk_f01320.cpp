@@ -288,7 +288,8 @@ struct Unk_e84190_Result {
 };
 extern u64 Unk_27d9330;
 extern u64 Unk_27d9328;
-void Unk_f0b600(void*, u32);
+struct Unk_f0af10_Self;
+void Unk_f0b600(Unk_f0af10_Self*, u32);
 void Unk_f0b810(void*, u32);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_effe50_call(Unk_effe50*);
@@ -370,7 +371,7 @@ void Unk_f0a290(void* a0) {
         Unk_f0a290_Result3* p10 = p9->field_0;
         p9 = p10;
     }
-    Unk_f0b600(r2, p8->field_10);
+    Unk_f0b600(reinterpret_cast<Unk_f0af10_Self*>(r2), p8->field_10);
     Unk_f0b810(self->field_80, 0);
     Unk_e806b0(reinterpret_cast<Unk_23f4660*>(self->field_80), true, true);
     Unk_f0a290_Self_68* p11 = self->field_68;
