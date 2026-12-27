@@ -1,5 +1,5 @@
 #pragma once
-// The colour globals of src/unsorted/Unk_ee3500.cpp and Unk_ee3ca0.cpp (one
+// The colour globals of src/unsorted/Unk_ee3500.cpp (one
 // TU in the original, 0x7100ed1920-0x7100ee4060). Placeholder names: rename
 // once the classes are known.
 #include <arm_neon.h>

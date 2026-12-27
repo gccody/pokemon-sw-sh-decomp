@@ -655,12 +655,3 @@ void Unk_ee38e0_call(Unk_ee38e0* self) {
         self->field_0 = nullptr;
     }
 }
-
-// 0x7100ee3d80
-void Unk_ee3d80_update() {}
-
-// 0x7100ee3f60
-void Unk_ee3f60_update() {}
-
-// 0x7100ee3f70
-void Unk_ee3f70_update() {}
