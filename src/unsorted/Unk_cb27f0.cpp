@@ -427,3 +427,46 @@ u32 Unk_cb3fe0(void*, const u64& name, Unk_cb4230_Found* found, u32 count) {
     }
     return 0;
 }
+
+// The same for a place of the maps.
+// 0x7100cb4bc0
+u32 Unk_cb4bc0(void*, const u64& name, Unk_cb4230_Found* found, u32 count) {
+    Unk_239a418_Ref<Unk_cb27f0_Game> game(Unk_24ba5a8->field_90.m_ptr);
+    const auto* files = game.m_ptr->Unk_Others()->Unk_Field_6();
+    if (files->size() == 0)
+        return 0;
+    u32 number = 0;
+    Unk_cb3200_Place entries;
+    // Copies out the entries with this name, unless they are there already.
+    auto find = [&](const u64& id) {
+        if (entries.field_0 && entries.field_8 == id)
+            return true;
+        for (u64 i = 0; i < files->size(); ++i) {
+            const Unk_cb3200_File* file = files->Get(i);
+            if (id == file->Unk_Field_4()) {
+                entries = Unk_cb3200_Place();
+                Unk_cb3200(Unk_Tag(), Unk_Tag(), file, &entries);
+                entries.field_8 = file->Unk_Field_4();
+                entries.field_0 = true;
+                return true;
+            }
+        }
+        return false;
+    };
+    for (const auto& map : game.m_ptr->field_3b0) {
+        const auto* areas = game.m_ptr->Unk_Map(map.first)->Unk_Field_4();
+        for (auto area = areas->begin(); area != areas->end(); ++area) {
+            const u64 place = area->Unk_Field_4()->Unk_Field_6();
+            if (place == kNoName || place == 0 || name != place)
+                continue;
+            const auto* spots = area->Unk_Field_2c();
+            for (auto spot = spots->begin(); spot != spots->end(); ++spot) {
+                number += find(spot->Unk_Field_4()->Unk_Field_12())
+                              ? Unk_cb4230(Unk_Tag(), nullptr, &entries, found, count)
+                              : 0;
+            }
+            break;
+        }
+    }
+    return number;
+}
