@@ -3,6 +3,7 @@
 // the pocket's two texts. Placeholder names: rename once the class is known.
 #include "contents/common/framework.h"
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_add740_Callable.h"
 
 class Unk_e7eb10_Object : public Unk_239a418 {
 public:
@@ -37,22 +38,105 @@ public:
     Unk_239a418_Ref<Unk_239a418> field_2e8;
 };
 PKMN_OFFSET_ASSERT(Unk_7a3180_Window, field_2e0, 0x2e0);
+struct Unk_7a3180_Panel {
+    u8 _0[0x58];
+    Unk_239a418_Ref<Unk_239a418> field_58;
+};
+PKMN_OFFSET_ASSERT(Unk_7a3180_Panel, field_58, 0x58);
 struct Unk_7a3180_Self {
     u8 _0[0x60];
     Unk_7a3180_Owner* field_60;
     u8 _68[0x248];
     Unk_239a418_Ref<Unk_7a3180_Window> field_2b0;
-    u8 _2b8[0x484];
+    u8 _2b8[0x208];
+    Unk_7a3180_Panel* field_4c0;
+    u8 _4c8[0x108];
+    Unk_239a418_Ref<Unk_239a418> field_5d0;
+    u8 _5d8[0x164];
     u32 field_73c;
 };
 PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_2b0, 0x2b0);
+PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_5d0, 0x5d0);
 PKMN_OFFSET_ASSERT(Unk_7a3180_Self, field_73c, 0x73c);
+
+struct Unk_93c570_Find {
+    void** field_0;
+    u64 field_8;
+};
+void Unk_93c570(Unk_239a418* root, Unk_93c570_Find* find, bool);
+void Unk_14e3670(u64 choices, u32 index, void* object);  // a reference by value
+struct Unk_7a6b80;
+struct Unk_7a6b80_arg1;
+struct Unk_7a6ba0;
+struct Unk_7a6ba0_arg1;
+struct Unk_7a6bb0;
+struct Unk_7a6bb0_arg1;
+[[gnu::visibility("hidden")]] void Unk_7a6b80_set(const Unk_7a6b80* self,
+                                                  const Unk_7a6b80_arg1* value);
+[[gnu::visibility("hidden")]] void Unk_7a6b90_update();
+[[gnu::visibility("hidden")]] void Unk_7a6ba0_set(const Unk_7a6ba0* self, Unk_7a6ba0_arg1* value);
+[[gnu::visibility("hidden")]] void Unk_7a6bb0_set(const Unk_7a6bb0* self, Unk_7a6bb0_arg1* value);
+
+// The choices: what is called when one is chosen.
+struct Unk_7a2550_Choices {
+    u8 _0[0x160];
+    Unk_add740_Callable field_160;
+};
+PKMN_OFFSET_ASSERT(Unk_7a2550_Choices, field_160, 0x160);
+
+// The part of that name in the panel's layout, or null.
+inline void* Unk_7a2550_Find(Unk_7a3180_Panel* const& panel) {
+    if (panel == nullptr)
+        return nullptr;
+    if (Unk_239a418_Ref<Unk_239a418>(panel->field_58).m_ptr == nullptr)
+        return nullptr;
+    Unk_239a418_Ref<Unk_239a418> root(panel->field_58);
+    void* found = nullptr;
+    Unk_93c570_Find find{&found, 0x18cd1891cbc1757a};
+    Unk_93c570(root.m_ptr, &find, false);
+    return found;
+}
+inline void Unk_7a2550_SetText(Unk_7a2550_Choices* choices,
+                               u64 index,
+                               Unk_239a418_Ref<Unk_239a418> text) {
+    Unk_14e3670(reinterpret_cast<u64>(choices), index, &text);
+}
+inline bool Unk_7a2550_IsNone(u64 key) {
+    return key == 0xcbf29ce484222645 || key == 0;
+}
 
 // Puts the text on the pane. It doesn't use its last argument, but the functions here pass it on
 // (an argument that isn't used at all isn't set by its callers in the same file).
 inline void Unk_7a3180_SetPane(Unk_7a3180_Window* window, const u64& pane, u32) {
     Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(window), reinterpret_cast<u64>(&pane), 10);
+}
+
+// 0x71007a2550
+// Up to seven texts, in the choices.
+void Unk_7a2550(void* a0, void* a1, u32 which) {
+    Unk_7a3180_Self* self = static_cast<Unk_7a3180_Self*>(a0);
+    u64* keys = static_cast<u64*>(a1);
+    if (Unk_7a2550_IsNone(keys[0]))
+        return;
+    Unk_7a2550_Choices* choices =
+        static_cast<Unk_7a2550_Choices*>(Unk_7a2550_Find(self->field_4c0));
+    if (choices == nullptr)
+        return;
+    for (u64 i = 0; i < 7; ++i) {
+        u64* key = &keys[i];
+        if (Unk_7a2550_IsNone(*key))
+            continue;
+        Unk_239a418_Ref<Unk_239a418> messages =
+            Unk_e7eb10(self->field_60->field_b0, which).m_ptr->field_60;
+        Unk_67d450(messages.m_ptr, key, self->field_5d0.m_ptr);
+        Unk_7a2550_SetText(choices, i, self->field_5d0);
+    }
+    const Unk_add740_Callable::Dispose old = choices->field_160.field_0.field_8;
+    Unk_add740_Callable chosen;
+    chosen.Unk_Take(self, Unk_7a6b80_set, Unk_7a6b90_update, Unk_7a6ba0_set, Unk_7a6bb0_set);
+    choices->field_160.Assign(old, chosen);
 }
 
 // 0x710079ebb0
