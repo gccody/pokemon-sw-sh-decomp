@@ -63,7 +63,7 @@ bool Unk_8ddcc0(u16 kind, u8 form);
 void Unk_134f3a0(u64 boxes, void* object, u32 box, u32 index);
 void Unk_134f3e0(u64 boxes, void* object, u32 box, u32 index);
 bool Unk_134fe60(u64 boxes, void* object, void* a2, u32 box, void* index);
-void Unk_1350010(u64 boxes, void* object, void* a2, u32 box, u32 index);
+bool Unk_1350010(u64 boxes, Unk_aac6c0_Ref object, void* a2, u32 box, u32 index);
 void Unk_1350240(u64 boxes, u32 box, u32 index, u32 toBox, u32 toIndex, void* a5);
 void Unk_1350450(u64 boxes,
                  u32 box,
