@@ -1,7 +1,10 @@
 // Scope: common
-// Starts a camp Pokemon's growth: a task made from the curve and handed to what updates the
-// object's owner. Placeholder names: rename once the classes are known.
+// Starts a camp Pokemon's growth (a task made from the curve and handed to what updates the
+// object's owner) and runs it: a camera of its own tells how much of the view the Pokemon takes.
+// Placeholder names: rename once the classes are known.
 #include "contents/pokecamp/source/Unk_1229780.h"
+
+#include <stdio.h>
 
 #include <atomic>
 #include <functional>
@@ -12,28 +15,19 @@
 #include <nn/os.h>
 
 #include "contents/common/cast.h"
+#include "contents/pokecamp/source/Unk_1204850.h"
 #include "gflib3/Unk_239a4c0.h"
 #include "gflib3/Unk_5cf870.h"
 #include "gflib3/Unk_New.h"
+#include "gflib3/Unk_VectorMath.h"
+#include "unsorted/Unk_12295e0.h"
 #include "unsorted/Unk_611bd0.h"
-
-struct Unk_27771d8 {
-    static const Unk_239a418_Type* Unk_GetType();
-};
-// The type 0x71027771c8.
-class Unk_27771c8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-};
 
 // The function that runs the task (0x710122c1c0), and what it captures: destroyed, copied, moved.
 struct Unk_122c970;
 struct Unk_122caf0;
 struct Unk_122caf0_arg1;
-void Unk_122c1c0(void* captures) __attribute__((visibility("hidden")));
+bool Unk_122c1c0(void* captures) __attribute__((visibility("hidden")));
 void Unk_122c970_call(Unk_122c970* captures) __attribute__((visibility("hidden")));
 void Unk_122caa0(void* from, void* to) __attribute__((visibility("hidden")));
 void Unk_122caf0_set(Unk_122caf0* from, Unk_122caf0_arg1* to) __attribute__((visibility("hidden")));
@@ -88,6 +82,79 @@ void Unk_122cbb0_call(Unk_122cbb0_Bound* bound, const u64* pokemon, const f32* s
 void Unk_122cbe0_update();
 void Unk_122cbf0_set(const Unk_122cbf0* from, Unk_122cbf0* to);
 void Unk_122cc10_set(const Unk_122cc10* from, Unk_122cc10* to);
+
+class Unk_23c1a68 : public Unk_239a418 {};
+extern template Unk_23c1a68* Unk_New::Create<Unk_23c1a68>(Unk_239a418_Allocator*);
+class Unk_239ca40;
+class Unk_23c1b18 : public Unk_239a418 {};
+void Unk_5d99d0(Unk_239a418* owner, const Unk_239a418_Ref<Unk_23c1b18>& child);
+void Unk_113af90(void* pokemon);
+void Unk_634540(void* camera);
+void Unk_12295e0(Unk_239a418* scene,
+                 const void* point,
+                 bool& found,
+                 f32& largest,
+                 f32 width,
+                 f32 height);
+
+// A camera of gflib3's (vtable 0x710239dbf0, src/gflib3/Unk_634110.cpp).
+class Unk_122c9b0_Interface {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+};
+struct Unk_122c9b0_Lens {
+    u8 _0[0xd0];
+    f32 field_d0;
+    u8 _d4[0xf0 - 0xd4];
+    float32x4_t field_f0;
+};
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Lens, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Lens, field_f0, 0xf0);
+struct Unk_122c9b0_Camera {
+    u8 _0[0x90];
+    Unk_122c9b0_Interface field_90;
+    u8 _98[8];
+    Unk_122c9b0_Lens* field_a0;
+    u8 _a8[0xd0 - 0xa8];
+    float32x4_t field_d0;   // up
+    float32x4_t field_e0;   // what it looks at
+    float32x4_t field_f0;   // its place
+    float32x4_t field_100;  // from there
+    float32x4_t field_110;  // its rotation
+    u8 _120[0x18];
+    u64 field_138;
+};
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Camera, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Camera, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Camera, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Camera, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_122c9b0_Camera, field_138, 0x138);
+
+// The camera, counted through its handle.
+struct Unk_122c9b0_Ref {
+    explicit Unk_122c9b0_Ref(Unk_122c9b0_Camera* camera) : m_ptr(camera) {}
+    Unk_122c9b0_Ref(const Unk_122c9b0_Ref&) = delete;
+    ~Unk_122c9b0_Ref() { Unk_Reset(); }
+    void Unk_Reset() {
+        if (m_ptr != nullptr) {
+            Unk_241c218_Ref::Drop(reinterpret_cast<Unk_239a418*>(m_ptr));
+            m_ptr = nullptr;
+        }
+    }
+    Unk_239a418_Ref<Unk_23c1b18> Unk_Move() {
+        Unk_239a418_Ref<Unk_23c1b18> moved;
+        moved.m_ptr = reinterpret_cast<Unk_23c1b18*>(m_ptr);
+        m_ptr = nullptr;
+        return moved;
+    }
+
+    Unk_122c9b0_Camera* m_ptr;
+};
+
+Unk_122c9b0_Ref Unk_122c9b0(void* allocator);
 
 namespace {
 
@@ -160,9 +227,12 @@ struct Unk_1229780_Object {
     Unk_239a418_Handle* field_68;
     u8 _70[0x800];
     s32 field_870;
+    u8 _874[0xc];
+    float32x4_t field_880;
 };
 PKMN_OFFSET_ASSERT(Unk_1229780_Object, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_1229780_Object, field_870, 0x870);
+PKMN_OFFSET_ASSERT(Unk_1229780_Object, field_880, 0x880);
 
 // The object's owner, which is one.
 struct Unk_1229780_Owner {
@@ -170,6 +240,32 @@ struct Unk_1229780_Owner {
     Unk_1229780_Updater* field_178;
 };
 PKMN_OFFSET_ASSERT(Unk_1229780_Owner, field_178, 0x178);
+
+struct Unk_122c1c0_Scene {
+    u64 field_0;
+    Unk_239a418_Allocator* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_122c1c0_Scene, field_8, 0x8);
+
+inline void Unk_122c1c0_Call(const Unk_ea2670& callable, void* object, f32 size) {
+    reinterpret_cast<void (*)(const void*, void*&&, f32&&)>(callable.field_0.field_0)(
+        callable.field_20, static_cast<void*&&>(object), static_cast<f32&&>(size));
+}
+
+// Gives a scene a camera.
+inline Unk_122c9b0_Camera* Unk_122c1c0_AddCamera(Unk_23c1a68* scene) {
+    Unk_122c9b0_Ref made = Unk_122c9b0(reinterpret_cast<Unk_122c1c0_Scene*>(scene)->field_8);
+    Unk_122c9b0_Camera* camera = made.m_ptr;
+    Unk_5d99d0(scene, made.Unk_Move());
+    return camera;
+}
+
+// The object's owner, if it's one.
+inline Unk_27771c8* Unk_122c1c0_Owner(const Unk_1229780_Object* object) {
+    if (object->field_68 == nullptr)
+        return nullptr;
+    return Unk_DynamicCast<Unk_27771c8>(reinterpret_cast<Unk_239a498*>(object->field_68->field_60));
+}
 
 template <class T>
 inline T& Unk_1229780_Cast(Unk_239a498* interface) {
@@ -198,12 +294,101 @@ inline void Unk_1229780_Add(Unk_1229780_Updater* updater, Unk_1229780_Added adde
 
 }  // namespace
 
+inline void Unk_Measure(bool& found, f32& largest, f32 place, f32 size) {
+    const f32 distance = place + -0.5f;
+    if (distance != 0.0f)
+        Unk_KeepLargest(found, largest, __builtin_fabsf(distance) / (size * 0.5f));
+}
+
+// 0x71012295e0: how far from the middle of the view a point is, as a part of a size's half.
+void Unk_12295e0(Unk_239a418* scene,
+                 const void* point,
+                 bool& found,
+                 f32& largest,
+                 f32 width,
+                 f32 height) {
+    float32x4_t place = Unk_1204dd0(Unk_12295e0_Scene(scene), point);
+    if (!(place[3] > 0.0f))
+        return;
+    place = vmulq_n_f32(place, 1.0f / place[3]);
+    const f32 x = place[0] * 0.5f + 0.5f;
+    const f32 y = 0.5f - place[1] * 0.5f;
+    if (height > 0.0f)
+        Unk_Measure(found, largest, y, height);
+    if (width > 0.0f)
+        Unk_Measure(found, largest, x, width);
+}
+
+// 0x710122c1c0: looks at the Pokemon as the curve says, and gives how much smaller it would have
+// to be for its mouths, its eyes and what's above its head to be in the view.
+bool Unk_122c1c0(void* captures) {
+    Unk_1229780_Added* self = static_cast<Unk_1229780_Added*>(captures);
+    if (static_cast<Unk_1229780_Object*>(self->field_0)->field_870 <= 0) {
+        ++static_cast<Unk_1229780_Object*>(self->field_0)->field_870;
+        return false;
+    }
+    Unk_113af90(self->field_0);
+    const Unk_1229780_Params& params = self->field_8.m_ptr->field_60;
+    const Unk_1229780_Curve& curve = params.field_0;
+    Unk_239a418_Ref<Unk_23c1a68> scene(Unk_New().Create<Unk_23c1a68>(self->field_10));
+    Unk_122c9b0_Camera* camera = Unk_122c1c0_AddCamera(scene.m_ptr);
+    camera->field_d0 = Unk_Rotate(float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}, camera->field_110);
+    camera->field_138 = (camera->field_138 & ~u64{0x1f}) | 5;
+    Unk_122c9b0_Interface& interface = camera->field_90;
+    interface.vf2();
+    interface.vf3();
+    const float32x4_t from = curve.field_20;
+    const float32x4_t target = static_cast<Unk_1229780_Object*>(self->field_0)->field_880;
+    const float32x4_t place = vaddq_f32(from, target);
+    camera->field_100 = float32x4_t{};
+    camera->field_e0 = target;
+    camera->field_f0 = place;
+    camera->field_a0->field_f0 = float32x4_t{curve.field_14, curve.field_18, 1.0f, 1.0f};
+    camera->field_a0->field_d0 = 0.337729007f;
+    Unk_634540(camera);
+
+    bool found = false;
+    f32 largest = 1.0f;
+    Unk_239a418* view = reinterpret_cast<Unk_239a418*>(camera);
+    const Unk_1204850_Owner* owner =
+        reinterpret_cast<const Unk_1204850_Owner*>(Unk_59bee0<Unk_239ca40>(
+            Unk_122c1c0_Owner(static_cast<Unk_1229780_Object*>(self->field_0)), {}));
+    for (u32 i = 0; i < 99;) {
+        char name[64];
+        snprintf(name, sizeof(name), "EffMouth%02d", ++i);
+        const Unk_11364d0_Joint* joint = Unk_1204850_Find(owner->field_350, name);
+        if (joint == nullptr)
+            break;
+        const float32x4_t place = Unk_1204850_PlaceOf(joint);
+        Unk_12295e0(view, &place, found, largest, curve.field_0, curve.field_8);
+    }
+    for (u32 i = 0; i < 99;) {
+        char name[64];
+        snprintf(name, sizeof(name), "EffEye%02d", ++i);
+        const Unk_11364d0_Joint* joint = Unk_1204850_Find(owner->field_350, name);
+        if (joint == nullptr)
+            break;
+        const float32x4_t place = Unk_1204850_PlaceOf(joint);
+        Unk_12295e0(view, &place, found, largest, curve.field_10, 0.0f);
+    }
+    if (const Unk_11364d0_Joint* joint = Unk_1204850_Find(owner->field_350, "EffOverHead01")) {
+        const float32x4_t place = Unk_1204850_PlaceOf(joint);
+        Unk_12295e0(view, &place, found, largest, curve.field_4, curve.field_c);
+    }
+    ++static_cast<Unk_1229780_Object*>(self->field_0)->field_870;
+    if (params.field_30.field_0.field_0 != nullptr) {
+        Unk_122c1c0_Call(params.field_30, self->field_0, largest);
+    }
+    return true;
+}
+
 // 0x710122c050
 void Unk_122c050(void* tasks_, void* added) {
     Unk_1229780_Tasks* tasks = static_cast<Unk_1229780_Tasks*>(tasks_);
     tasks->field_0.push_back(
         Unk_ea2670(std::move(*static_cast<Unk_1229780_Added*>(added)),
-                   {&Unk_122c1c0, reinterpret_cast<void (*)(void*)>(&Unk_122c970_call),
+                   {reinterpret_cast<void (*)(void*)>(&Unk_122c1c0),
+                    reinterpret_cast<void (*)(void*)>(&Unk_122c970_call),
                     reinterpret_cast<void (*)(const void*, void*)>(&Unk_122caa0),
                     reinterpret_cast<void (*)(void*, void*)>(&Unk_122caf0_set)}));
     tasks->field_30.store(true, std::memory_order_release);
