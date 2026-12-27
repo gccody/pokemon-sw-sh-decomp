@@ -113,7 +113,7 @@ extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 void Unk_ed32f0_call(const Unk_ed32f0*, bool);
 Unk_9a7a90_Result* Unk_ed29e0_get(const Unk_ed29e0*);
-void Unk_ed3e60(void*, u32);
+void Unk_ed3e60(void*, bool);
 void Unk_962ec0(u64, bool, u32);
 void Unk_963110(void*, bool, u32);
 void Unk_94e880(void*);
@@ -133,7 +133,7 @@ void Unk_9a7a90(Unk_9a7a90_Self* self, bool keep) {
         const u32 second = self->field_28 != 0;
         Unk_ed32f0_call(reinterpret_cast<const Unk_ed32f0*>(env.Get()), true);
         Unk_ed29e0_get(reinterpret_cast<const Unk_ed29e0*>(env.Get()))->vf14(1, 0);
-        Unk_ed3e60(env.Get(), 1);
+        Unk_ed3e60(env.Get(), true);
         self->field_8->Unk_965790(true, second);
         Unk_962ec0(reinterpret_cast<u64>(self->field_8), true, second);
         Unk_963110(self->field_8, true, second);

@@ -35,6 +35,8 @@ struct Unk_d28300_S0 {
 PKMN_OFFSET_ASSERT(Unk_d28300_S0, field_238, 0x238);
 struct Unk_27d6158_Data_0 {
     u64 _0[0x16];
+    Unk_27d6158_Data_0_b0_0** begin() { return field_b0; }
+    Unk_27d6158_Data_0_b0_0** end() { return field_b8; }
     Unk_27d6158_Data_0_b0_0** field_b0;
     Unk_27d6158_Data_0_b0_0** field_b8;
 };
@@ -44,27 +46,18 @@ template <class T0>
 bool Unk_61a530(Unk_239a498*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
+// The first shown object that keeps others by type and isn't told not to.
+inline Unk_239a498* Unk_d28300_Find() {
+    for (Unk_27d6158_Data_0_b0_0* const& item : *Unk_27d6158) {
+        Unk_239a498* object = reinterpret_cast<Unk_239a498*>(&item->field_50);
+        if (Unk_61a530<Unk_23eb8e0>(object) && !item->vf17())
+            return object;
+    }
+    return nullptr;
+}
+
 // 0x7100d28300
-void Unk_d28300(u8 a0) {
-    Unk_27d6158_Data_0* p0 = Unk_27d6158;
-    Unk_27d6158_Data_0_b0_0** p1 = p0->field_b0;
-    Unk_27d6158_Data_0_b0_0** p2 = p0->field_b8;
-    if (p1 == p2) {
-        return;
-    }
-    Unk_27d6158_Data_0_b0_0** p3 = p1;
-    void* p4;
-    for (;;) {
-        p4 = &(*p3)->field_50;
-        if (Unk_61a530<Unk_23eb8e0>(static_cast<Unk_239a498*>(p4))) {
-            if (!(*p3)->vf17()) {
-                break;
-            }
-        }
-        if (p2 == p3 + 1) {
-            return;
-        }
-        p3 = p3 + 1;
-    }
-    reinterpret_cast<Unk_d28300_S0*>(reinterpret_cast<u64>(p4) - 0x50)->field_238 = (a0 & 1) != 0;
+void Unk_d28300(bool a0) {
+    if (Unk_239a498* object = Unk_d28300_Find())
+        reinterpret_cast<Unk_d28300_S0*>(reinterpret_cast<u64>(object) - 0x50)->field_238 = a0;
 }

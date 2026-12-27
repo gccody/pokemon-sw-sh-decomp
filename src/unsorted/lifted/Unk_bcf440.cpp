@@ -392,7 +392,7 @@ struct Unk_c1aa30_Self {
     void* field_88;
     u8 _90[0x74];
     u8 field_104;
-    u8 field_105;
+    bool field_105;
     bool field_106;
     bool field_107;
     bool field_108;
@@ -578,7 +578,7 @@ public:
 };
 extern u32 Unk_2771620;
 Unk_ed29e0_Result* Unk_ed29e0_get(const Unk_ed29e0*);
-void Unk_ed3e60(void*, u32);
+void Unk_ed3e60(void*, bool);
 void Unk_ed3940_call(const Unk_ed3940*, bool);
 void Unk_ed34f0_call(const Unk_ed34f0*, bool);
 u64 Unk_ed3e40_set(const Unk_ed3e40*, bool);
