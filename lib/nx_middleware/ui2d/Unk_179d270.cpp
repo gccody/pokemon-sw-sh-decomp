@@ -1,6 +1,6 @@
 // Scope: common
-// Layouts: a pane made from its part of the layout's file, and the parts layout inside it when it is
-// one. Placeholder names.
+// Layouts: a pane made from its part of the layout's file, and the parts layout inside it when it
+// is one. Placeholder names.
 #include "nx_middleware/gfx/Unk_179cc10.h"
 
 template <u64 N>
@@ -52,7 +52,8 @@ struct Unk_179d270_PartsBlock : Unk_179d270_PaneBlock {
     }
     // The name of the layout, behind the properties.
     const char* LayoutName() const {
-        return reinterpret_cast<const char*>(this) + static_cast<u32>(field_54) * sizeof(Unk_179d270_Property) + sizeof(*this);
+        return reinterpret_cast<const char*>(this) +
+               static_cast<u32>(field_54) * sizeof(Unk_179d270_Property) + sizeof(*this);
     }
 };
 PKMN_OFFSET_ASSERT(Unk_179d270_PartsBlock, field_54, 0x54);
@@ -144,9 +145,16 @@ struct Unk_179d270_Layout {
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual Unk_179d270_Pane* vf17(void* a1, void* a2, u32 kind, const Unk_179d270_PaneBlock* block,
-                                   const void* property, Unk_179d270_BuildArgs* args);
-    virtual void* vf18(void* a1, void* a2, const char* name, const Unk_179d270_Parts* parts,
+    virtual Unk_179d270_Pane* vf17(void* a1,
+                                   void* a2,
+                                   u32 kind,
+                                   const Unk_179d270_PaneBlock* block,
+                                   const void* property,
+                                   Unk_179d270_BuildArgs* args);
+    virtual void* vf18(void* a1,
+                       void* a2,
+                       const char* name,
+                       const Unk_179d270_Parts* parts,
                        Unk_179d270_BuildArgs* args);
 
     u8 _8[0x10];
@@ -162,8 +170,13 @@ void Unk_17ab080(void* a0, void* a1);
 static const u32 cParts = 0x31747270;  // 'prt1'
 
 // 0x710179d270
-Unk_179d270_Pane* Unk_179d270(Unk_179d270_Layout* self, void* a1, void* a2, const Unk_179d270_PaneBlock* block,
-                              const Unk_179d270_Parts* parts, Unk_179d270_BuildArgs* args, const void* a6,
+Unk_179d270_Pane* Unk_179d270(Unk_179d270_Layout* self,
+                              void* a1,
+                              void* a2,
+                              const Unk_179d270_PaneBlock* block,
+                              const Unk_179d270_Parts* parts,
+                              Unk_179d270_BuildArgs* args,
+                              const void* a6,
                               u32 kind) {
     args->field_40 = 0;
     args->field_42 = 0;
@@ -171,23 +184,26 @@ Unk_179d270_Pane* Unk_179d270(Unk_179d270_Layout* self, void* a1, void* a2, cons
     args->field_48 = nullptr;
     Unk_179d270_Pane* pane = nullptr;
     const void* property = nullptr;
-if (parts != nullptr) {
- if (self->field_18 == nullptr) {
- pane = parts->field_18;
-} else {
-const char* name = block->field_c;
-const Unk_179d270_Property* found = parts->Find(name);
-if (found != nullptr) {
- property = parts->At(found->field_1c);
-args->field_40 = found->field_18;
-args->field_42 = found->field_19;
-args->field_44 = found->field_1a;
-args->field_48 = parts->At(found->field_24);
-if (found->field_20 != 0)
- args->field_c0 = found->field_20 == 1 ? nullptr : static_cast<const u8*>(parts->field_10) + found->field_20;
-}
-}
-} else if (self->field_18 == nullptr && args->field_c8 != 0) {
+    if (parts != nullptr) {
+        if (self->field_18 == nullptr) {
+            pane = parts->field_18;
+        } else {
+            const char* name = block->field_c;
+            const Unk_179d270_Property* found = parts->Find(name);
+            if (found != nullptr) {
+                property = parts->At(found->field_1c);
+                args->field_40 = found->field_18;
+                args->field_42 = found->field_19;
+                args->field_44 = found->field_1a;
+                args->field_48 = parts->At(found->field_24);
+                if (found->field_20 != 0)
+                    args->field_c0 =
+                        found->field_20 == 1
+                            ? nullptr
+                            : static_cast<const u8*>(parts->field_10) + found->field_20;
+            }
+        }
+    } else if (self->field_18 == nullptr && args->field_c8 != 0) {
         Unk_179d270_PartsBlock root;
         static_cast<Unk_179d270_PaneBlock&>(root) = *block;
         root.field_0 = cParts;
@@ -196,7 +212,7 @@ if (found->field_20 != 0)
         root.field_5c = 1.0f;
         pane = self->vf17(a1, a2, cParts, &root, nullptr, args);
         pane->field_e8 = self;
-}
+    }
     if (pane == nullptr)
         pane = self->vf17(a1, a2, kind, block, property, args);
     if (pane != nullptr) {
@@ -205,7 +221,8 @@ if (found->field_20 != 0)
         if (args->field_98 != nullptr)
             Unk_17ab080(args->field_98, pane);
         if (kind == cParts) {
-            const Unk_179d270_PartsBlock* own = static_cast<const Unk_179d270_PartsBlock*>(property);
+            const Unk_179d270_PartsBlock* own =
+                static_cast<const Unk_179d270_PartsBlock*>(property);
             const void* resource = args->field_38;
             if (property == nullptr) {
                 own = static_cast<const Unk_179d270_PartsBlock*>(block);
