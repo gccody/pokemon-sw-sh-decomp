@@ -54,6 +54,7 @@ struct Unk_24307f8_Slot {
             m_set = false;
         }
     }
+    bool Unk_Has() const { return m_set; }
 
     bool m_set;
     union {
@@ -92,6 +93,7 @@ public:
     // as one word and splits it.
     Unk_24307f8_Value Unk_GetIndex() const { return field_78; }
     Unk_24307f8_Value Unk_GetField80() const { return field_80; }
+    Unk_24307f8_Slot Unk_GetSlot() const { return field_88; }
 
     Unk_24307f8_Value field_60;
     Unk_24307f8_Value field_68;  // field_60 before Unk_132bc40 set it
