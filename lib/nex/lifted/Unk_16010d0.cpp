@@ -389,27 +389,3 @@ Unk_2451550::Unk_2451550(u32 a0, u64 a1) : Unk_2450910(a0, a1) {
     }
     field_168 = r0;
 }
-
-// 0x7101613ab0
-void Unk_1613ab0(void* a0, u32 a1) {
-    Unk_1613ab0_Self* self = static_cast<Unk_1613ab0_Self*>(a0);
-    void* p0 = self->field_10;
-    u64 v0 = self->field_178;
-    Unk_1613ab0_S0* p1 = &static_cast<Unk_1613ab0_S0*>(p0)[a1];
-    void* p2 = self->field_168;
-    memcpy(reinterpret_cast<u8*>(p1) + 0x8, static_cast<const void*>(p2), v0);
-    p1->field_18 = v0;
-    *reinterpret_cast<Unk_Block<0x18>*>(reinterpret_cast<u8*>(p1) + 0x20) = *reinterpret_cast<Unk_Block<0x18>*>(self->field_180);
-    p1->field_40 = self->field_1a0;
-    p1->field_48 = self->field_1a8;
-    nn::nex::CriticalSection* p3 = reinterpret_cast<nn::nex::CriticalSection*>(reinterpret_cast<u8*>(p1) + 0x60);
-    u64 v1 = self->field_1b0;
-    u64 v2 = self->field_1b8;
-    void* p4 = self->field_1c0;
-    p1->field_50 = v1;
-    p1->field_58 = v2;
-    *p3 = *static_cast<nn::nex::CriticalSection*>(p4);
-    *reinterpret_cast<Unk_Block1<0x61>*>(reinterpret_cast<u8*>(p1) + 0xa8) = *reinterpret_cast<Unk_Block1<0x61>*>(self->field_208);
-    *reinterpret_cast<Unk_Block<0x28>*>(reinterpret_cast<u8*>(p1) + 0x118) = *reinterpret_cast<Unk_Block<0x28>*>(self->field_278);
-    p1->field_140 = self->field_2a0;
-}

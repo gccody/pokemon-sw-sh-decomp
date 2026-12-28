@@ -195,14 +195,6 @@ PKMN_OFFSET_ASSERT(Unk_15da8f0, field_8, 0x8);
 
 void Unk_15b9390(void*);
 
-// 0x71015da8f0
-void Unk_15da8f0_call(Unk_15da8f0* self) {
-    if (self->field_0 != 0) {
-        self->field_8 = self->field_0;
-        Unk_15b9390(reinterpret_cast<void*>(self->field_0));
-    }
-}
-
 struct Unk_15dd720 {
     u8 _0[0x8];
     void* field_8;
