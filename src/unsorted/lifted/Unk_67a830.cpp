@@ -118,8 +118,10 @@ struct Unk_23a0ed0_48 {
     virtual void vf48_2();
     virtual void vf48_3();
 };
+struct Unk_23f4660_Name;
 struct Unk_23a0ed0 : Unk_23a0ed0_0, Unk_23a0ed0_48 {
     ~Unk_23a0ed0();
+    void Unk_67ca70(const Unk_23f4660_Name&);
     Unk_23a0ed0() {}
 };
 struct Unk_239bb58_0 {
@@ -314,7 +316,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_67ca70(void*, void*);
 extern u32 Unk_2771620;
 void Unk_177a740(void*, void*, u64, u64);
 void Unk_684240(u64, void*);
@@ -425,7 +426,7 @@ void Unk_67c970(void* a0, void* a1, u32 a2) {
     self->field_1c0 = 1;
     self->field_90 = 0;
     self->field_98 = 0;
-    Unk_67ca70(self, a1);
+    reinterpret_cast<Unk_23a0ed0*>(self)->Unk_67ca70(*static_cast<const Unk_23f4660_Name*>(a1));
 }
 
 // 0x7100683fc0
