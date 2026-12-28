@@ -2,15 +2,21 @@
 // NEX's PacketQueue (RTTI: N2nn3nex11PacketQueueE names the class of its slot
 // 6; the class itself is a placeholder named after its vtable): a chain of
 // reference-counted packets.
+#include <nn/nex/ByteStream.h>
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/Unk_Chain.h>
 
 struct Unk_2453168_Element : public nn::nex::RefCountedObject {
     Unk_2453168_Element* m_chainNext;
     Unk_2453168_Element* m_chainPrev;
-    u8 _20[0x1b8];
+    u8 _20[0x118];
+    nn::nex::Buffer* field_138;
+    u8 _140[0x98];
     u64 field_1d8;  // when it was put in the queue
+
+    bool Unk_IsDropped() const { return field_138 != nullptr && (field_138->field_30 & 4); }
 };
+PKMN_OFFSET_ASSERT(Unk_2453168_Element, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_2453168_Element, field_1d8, 0x1d8);
 
 class Unk_2453168 : public nn::nex::Unk_15b6dc0_Object {
