@@ -181,7 +181,9 @@ bool Unk_61a530(Unk_239a498*);
 bool Unk_c64330(void*);
 void Unk_d09ee0(void*);
 void Unk_cef430(void*);
-void Unk_e37b80(void*, void*, u32, u32);
+struct Unk_239a418_Handle;
+struct Unk_e37b80_Slot;
+bool Unk_e37b80(const Unk_239a418_Ref<Unk_239a418_Handle>&, Unk_e37b80_Slot*, s32, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100d09bb0
@@ -265,7 +267,8 @@ void Unk_d09d70(void* a0) {
                     {
                         Unk_239a418_Ref<void> l0 = self->vf2();
                         Unk_239a418_Ref<void> l1((static_cast<Unk_239a418_Ref<void>&&>(l0)));
-                        Unk_e37b80(&l1, nullptr, 0, 0);
+                        Unk_e37b80(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(l1),
+                                   nullptr, 0, false);
                     }
                     return;
                 }
@@ -294,5 +297,5 @@ void Unk_d09d70(void* a0) {
     }
     Unk_239a418_Ref<void> l3 = self->vf2();
     Unk_239a418_Ref<void> l4((static_cast<Unk_239a418_Ref<void>&&>(l3)));
-    Unk_e37b80(&l4, nullptr, 0, 0);
+    Unk_e37b80(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(l4), nullptr, 0, false);
 }

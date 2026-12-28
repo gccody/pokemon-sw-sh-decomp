@@ -82,7 +82,9 @@ struct Unk_d075c0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_d075c0_S0, field_b20, 0xb20);
 bool Unk_d087b0(void*);
-bool Unk_e37b80(void*, void*, u32, u32);
+struct Unk_239a418_Handle;
+struct Unk_e37b80_Slot;
+bool Unk_e37b80(const Unk_239a418_Ref<Unk_239a418_Handle>&, Unk_e37b80_Slot*, s32, bool);
 
 // 0x7100d075c0
 bool Unk_d075c0(void* a0, void* a1, bool a2) {
@@ -97,7 +99,8 @@ bool Unk_d075c0(void* a0, void* a1, bool a2) {
     bool r1;
     {
         Unk_239a418_Ref<Unk_d075c0_Arg1_0> l0((p2));
-        r1 = Unk_e37b80(&l0, self->field_c40, 1, v0 == 0);
+        r1 = Unk_e37b80(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(l0),
+                        reinterpret_cast<Unk_e37b80_Slot*>(self->field_c40), 1, v0 == 0);
     }
     if (!r1) {
         return false;
