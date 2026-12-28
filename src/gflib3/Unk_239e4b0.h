@@ -213,6 +213,7 @@ public:
     u32 field_898;
     u32 field_89c;
     u32 field_8a0;
+    u32 field_8a4;
 };
 PKMN_OFFSET_ASSERT(Unk_239e4b0, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_239e4b0, field_700, 0x700);
