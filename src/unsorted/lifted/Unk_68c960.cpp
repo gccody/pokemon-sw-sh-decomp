@@ -34,7 +34,7 @@ void Unk_691ac0(void* a0) {
 }
 
 // 0x7100691c10
-void Unk_691c10(void* a0, u64) {
+void Unk_691c10(void* a0, u64, f32) {
     Unk_691c10_Self* self = static_cast<Unk_691c10_Self*>(a0);
     Unk_6955b0(self->field_238);
 }
