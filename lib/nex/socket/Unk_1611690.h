@@ -32,13 +32,13 @@ typedef std::map<Unk_1611690_Key, u64, Unk_1611690_Less,
                  nn::nex::MemAllocator<std::pair<const Unk_1611690_Key, u64>>>
     Unk_1611690_Map;
 
-struct Unk_1602860_Connection;
+struct Unk_2451418;
 
 // A map of the connections (as numbers), whose copy and destruction the
 // executable has out of line: libc++ always inlines a std::map's own.
 struct Unk_16020c0_Map {
     // 0x71016020c0: adds a connection by its address and a byte, the stream's ID.
-    void Unk_16020c0(Unk_1602860_Connection* connection, u8 sid);
+    void Unk_16020c0(Unk_2451418* connection, u8 sid);
 
     Unk_1611690_Map m_map;
 };

@@ -73,7 +73,13 @@ struct Unk_1602860_Url {
     u8 _6b[5];
 };
 
-struct Unk_1602860_Connection;
+struct Unk_15f7dd0_Transport;
+namespace nn {
+namespace nex {
+class StationURL;
+}
+}
+struct Unk_2451418;
 struct Unk_1602860_Handler {
     virtual void vf0();
     virtual void vf1();
@@ -104,9 +110,9 @@ struct Unk_1602860_Handler {
     virtual void vf26();
     virtual void vf27();
     virtual void vf28();
-    virtual void vf29(u64 a, Unk_1602860_Connection* e);
+    virtual void vf29(u64 a, Unk_2451418* e);
     virtual void vf30();
-    virtual void vf31(u32 a, Unk_1602860_Connection* e);
+    virtual void vf31(u32 a, Unk_2451418* e);
 };
 struct Unk_1602860_SequenceId {
     Unk_1602860_SequenceId(const Unk_1602860_SequenceId& o) : field_8(o.field_8) {}
@@ -120,8 +126,8 @@ struct Unk_1602860_Channel {
     u8 _0[0x48];
     Unk_1602860_SequenceId field_48;
 };
-struct Unk_1602860_Connection {
-    virtual ~Unk_1602860_Connection();
+struct Unk_2451418 {
+    virtual ~Unk_2451418();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -158,7 +164,7 @@ struct Unk_1602860_Connection {
     virtual void vf35();
     virtual void* vf36();
     // 0x71015f7dd0
-    Unk_1602860_Connection(struct Unk_1602860_Self* self, Unk_1602860_Url* url, void* a, u32 b);
+    Unk_2451418(struct Unk_15f7dd0_Transport* self, nn::nex::StationURL* url, void* a, u32 b);
     static void* operator new(size_t size) noexcept { return Unk_15b6dc0(size); }
     static void operator delete(void* p) { Unk_15b9390(p); }
     Unk_1602860_Handler* field_8;
@@ -189,13 +195,13 @@ struct Unk_1602860_Connection {
     u64 field_4a8;
     u8 _4b0[0x18];
 };
-PKMN_SIZE_ASSERT(Unk_1602860_Connection, 0x4c8);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_158, 0x158);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_1ea, 0x1ea);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_438, 0x438);
-PKMN_OFFSET_ASSERT(Unk_1602860_Connection, field_4a8, 0x4a8);
+PKMN_SIZE_ASSERT(Unk_2451418, 0x4c8);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_158, 0x158);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_1ea, 0x1ea);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_438, 0x438);
+PKMN_OFFSET_ASSERT(Unk_2451418, field_4a8, 0x4a8);
 
 struct Unk_1605310_Packet {
     u8 _0[0x43];
@@ -253,13 +259,13 @@ struct Unk_1602860_Poll {
 };
 
 // The connection to an address, or null.
-inline Unk_1602860_Connection* Unk_Find(Unk_16020c0_Map& map,
+inline Unk_2451418* Unk_Find(Unk_16020c0_Map& map,
                                         const nn::nex::InetAddress& address,
                                         u8 sid) {
     Unk_1602860_Key key(address, sid);
     auto it = map.m_map.find(key);
     if (it != map.m_map.end())
-        return reinterpret_cast<Unk_1602860_Connection*>(it->second);
+        return reinterpret_cast<Unk_2451418*>(it->second);
     return nullptr;
 }
 
@@ -366,7 +372,7 @@ struct Unk_1602860_Self {
     void Unk_16054a0(const s64* now);
     void Unk_1605740(const s64* now);
     bool Unk_1605310(Unk_1605310_Packet* packet);
-    void Unk_1602860(Unk_1602860_Connection* e);
+    void Unk_1602860(Unk_2451418* e);
 
     u32 field_8;
     u8 _c[0xc];
@@ -375,15 +381,15 @@ struct Unk_1602860_Self {
     std::map<u32, u16, std::less<u32>, nn::nex::MemAllocator<std::pair<const u32, u16>>> field_28;
     Unk_16058e0_Packets field_40;
     Unk_16020c0_Map field_98;
-    std::list<Unk_1602860_Connection*, nn::nex::MemAllocator<Unk_1602860_Connection*>> field_b0;
+    std::list<Unk_2451418*, nn::nex::MemAllocator<Unk_2451418*>> field_b0;
     s64 field_c8;
     s64 field_d0;
     s64 field_d8;
     u8 _e0[0x8];
     u8 field_e8[0x10];
     u8 field_f8[0x58];
-    std::set<Unk_1602860_Connection*, std::less<Unk_1602860_Connection*>,
-             nn::nex::MemAllocator<Unk_1602860_Connection*>> field_150;
+    std::set<Unk_2451418*, std::less<Unk_2451418*>,
+             nn::nex::MemAllocator<Unk_2451418*>> field_150;
     Unk_1602860_Poll* field_168;
     u8 _170[0x48];
     u16 field_1b8;
@@ -394,13 +400,13 @@ PKMN_OFFSET_ASSERT(Unk_1602860_Self, field_150, 0x150);
 PKMN_OFFSET_ASSERT(Unk_1602860_Self, field_168, 0x168);
 
 // 0x71016020c0: adds a connection to the map.
-void Unk_16020c0_Map::Unk_16020c0(Unk_1602860_Connection* e, u8 type) {
+void Unk_16020c0_Map::Unk_16020c0(Unk_2451418* e, u8 type) {
     m_map.insert(Unk_1611690_Map::value_type(Unk_1602860_Key(*e->field_10.Address(), type),
                                              reinterpret_cast<u64>(e)));
 }
 
 // 0x7101602860
-void Unk_1602860_Self::Unk_1602860(Unk_1602860_Connection* e) {
+void Unk_1602860_Self::Unk_1602860(Unk_2451418* e) {
     if (e->field_a0 != 0)
         return;
     if (e->vf12())
@@ -425,7 +431,7 @@ bool Unk_1602860_Self::Unk_1605310(Unk_1605310_Packet* packet) {
     const nn::nex::InetAddress& address = packet->field_140;
     const u8 stream = packet->field_43;
     vf17();
-    Unk_1602860_Connection* e = Unk_Find(field_98, address, stream);
+    Unk_2451418* e = Unk_Find(field_98, address, stream);
     vf18();
     if (e == nullptr)
         return false;
@@ -486,7 +492,7 @@ void Unk_1602860_Self::Unk_16054a0(const s64* now) {
     vf17();
     Unk_16020c0_Map copy = field_98;
     for (auto it = copy.m_map.begin(); it != copy.m_map.end(); ++it) {
-        reinterpret_cast<Unk_1602860_Connection*>(it->second)->vf34(code, true);
+        reinterpret_cast<Unk_2451418*>(it->second)->vf34(code, true);
     }
     vf18();
 }
@@ -526,7 +532,7 @@ void Unk_1601710(void* self_, void* now_, bool all) {
     }
     self->field_d8 = *now;
     for (auto it = self->field_b0.begin(); self->field_b0.end() != it;) {
-        Unk_1602860_Connection* connection = *it;
+        Unk_2451418* connection = *it;
         if (all || (static_cast<u64>(*now) >= connection->field_4a8 && !connection->field_b0)) {
             u32 id = Unk_15ea560(&connection->field_10, reinterpret_cast<u64>("Tpt"), 0xffffffff);
             if (id == 0xffffffff)
@@ -610,7 +616,7 @@ bool Unk_15fcb00(void* self_, u32 port, u32 sid, Unk_2451a60* packet, u64 key) {
     packet->field_42 = Unk_2451a00_Port(self->field_8, self->field_20);
     packet->field_44 = Unk_2451a00_Port(self->field_8, sid);
     self->vf17();
-    Unk_1602860_Connection* connection = Unk_Find(self->field_98, packet->field_140, sid);
+    Unk_2451418* connection = Unk_Find(self->field_98, packet->field_140, sid);
     self->vf18();
     u32 size;
     if (connection != nullptr) {
@@ -639,7 +645,7 @@ void Unk_1604180(Unk_1602860_Self* self,
                  u8 sid,
                  Unk_2451a60* packet) {
     self->vf17();
-    Unk_1602860_Connection* connection = Unk_Find(self->field_98, address, sid);
+    Unk_2451418* connection = Unk_Find(self->field_98, address, sid);
     self->vf18();
     void* b = nullptr;
     void* a = nullptr;
@@ -661,7 +667,7 @@ Unk_1601d60_Result* Unk_1601d60(void* self_, void* url_, u32 port, bool a) {
     Unk_1602860_Url* url = static_cast<Unk_1602860_Url*>(url_);
     Unk_ScopedCoreLock lock;
     nn::nex::InetAddress address;
-    Unk_1602860_Connection* connection = nullptr;
+    Unk_2451418* connection = nullptr;
     if (url->Unk_IsValid()) {
         connection = Unk_Find(self->field_98, *url->Address(),
                               Unk_15ea560(url, reinterpret_cast<u64>("sid"), 0));
@@ -670,7 +676,7 @@ Unk_1601d60_Result* Unk_1601d60(void* self_, void* url_, u32 port, bool a) {
                        : Unk_15ea560(url, reinterpret_cast<u64>("Tpt"), 0xffffffff);
             self->field_168->vf9(id);
             connection =
-                new Unk_1602860_Connection(self, url, self->field_f8, self->field_168->vf2());
+                new Unk_2451418(reinterpret_cast<Unk_15f7dd0_Transport*>(self), reinterpret_cast<nn::nex::StationURL*>(url), self->field_f8, self->field_168->vf2());
             connection->field_c0 = port;
             self->field_98.Unk_16020c0(connection,
                                        Unk_15ea560(url, reinterpret_cast<u64>("sid"), 0));
@@ -691,7 +697,7 @@ extern bool Unk_244fa11;  // whether the transport's calls lock the core
 // 0x71015fde50
 void Unk_15fde50(void* self_, void* connection_) {
     Unk_1602860_Self* self = static_cast<Unk_1602860_Self*>(self_);
-    Unk_1602860_Connection* connection = static_cast<Unk_1602860_Connection*>(connection_);
+    Unk_2451418* connection = static_cast<Unk_2451418*>(connection_);
     if (Unk_244fa11) {
         Unk_ScopedCoreLock lock;
         self->Unk_1602860(connection);
