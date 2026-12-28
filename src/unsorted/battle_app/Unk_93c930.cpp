@@ -40,19 +40,18 @@ inline void Unk_93c930_Show(const Unk_14aaec0_Parts* parts, const u64& key) {
     Unk_14ab0c0(reinterpret_cast<u64>(parts), reinterpret_cast<u64>(&key));
 }
 
-inline Unk_242f550* Unk_93c930_Make(void* allocator,
+inline Unk_242f550* Unk_93c930_Make(Unk_93c930_New maker,
+                                    void* allocator,
                                     Unk_239a418_Ref2<Unk_239a418>& layout,
                                     const u32& kind) {
-    Unk_93c930_New maker;
     return Unk_93d140(&maker, allocator, &layout, const_cast<u32*>(&kind));
 }
+
 // 0x710093c930
-// NON_MATCHING: one offset: the maker's place on the stack (sp + 0x18 in the original, sp + 0x1c
-// here).
 void Unk_93c930(Unk_23c0390* self, const Unk_14aaec0_Parts* parts, u64 key) {
     Unk_239a418_Ref2<Unk_239a418> layout = Unk_14abd80(parts, static_cast<u64>(key));
     UNK_CHECK(layout.m_ptr != nullptr);
-    Unk_242f550* object = Unk_93c930_Make(self->field_60, layout, 2);
+    Unk_242f550* object = Unk_93c930_Make(Unk_93c930_New(), self->field_60, layout, 2);
     self->field_68 = Unk_239a418_Ref<Unk_242f550>(object);
     {
         Unk_239a418_Ref2<Unk_239a418> held(self);

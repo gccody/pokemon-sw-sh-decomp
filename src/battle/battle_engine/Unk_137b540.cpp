@@ -22,54 +22,55 @@ extern const u8 Unk_1f34574[] __attribute__((visibility("hidden")));
 static const u32 kMax = 9999999;
 
 // 0x710137b540
-// NON_MATCHING: the first key's stack slot, as in vf9 (Unk_137af00.cpp).
 void Unk_2432ba8::vf8() {
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0x1b882b09;
-        if (!store->Unk_1346030(key, reinterpret_cast<Unk_137bd80_T*>(&field_60), sizeof(field_60))
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0x1b882b09);
+        if (!store
+                 ->Unk_1346030(key.field_0, reinterpret_cast<Unk_137bd80_T*>(&field_60),
+                               sizeof(field_60))
                  .field_0 &&
             store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
     }
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0x3f8120ba;
-        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key);
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0x3f8120ba);
+        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key.field_0);
         if (!value.field_0 && store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
         field_27c = value.field_value;
     }
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0x9ec079da;
-        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key);
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0x9ec079da);
+        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key.field_0);
         if (!value.field_0 && store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
         field_27e = value.field_value;
     }
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0xe2798dde;
-        Unk_2432ba8_Value<u8> value = Unk_134d370(store, key);
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0xe2798dde);
+        Unk_2432ba8_Value<u8> value = Unk_134d370(store, key.field_0);
         if (!value.field_0 && store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
         field_280 = value.field_value;
     }
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0x6c99f9a0;
-        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key);
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0x6c99f9a0);
+        Unk_2432ba8_Value<u16> value = Unk_1346e90(store, key.field_0);
         if (!value.field_0 && store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
         field_282 = value.field_value;
     }
     {
         Unk_13471e0_Store* store = Unk_137e480(Unk_24ba4e0, 0);
-        u32 key = 0xc7652f1c;
-        Unk_2432ba8_Value<u32> value = Unk_13586b0(store, key);
+        Unk_2432ba8_Key key = Unk_2432ba8_MakeKey(0xc7652f1c);
+        Unk_2432ba8_Value<u32> value = Unk_13586b0(store, key.field_0);
         if (!value.field_0 && store->field_58 != nullptr)
-            store->field_58->vf10(&key);
+            store->field_58->vf10(&key.field_0);
         field_284 = value.field_value;
     }
 }

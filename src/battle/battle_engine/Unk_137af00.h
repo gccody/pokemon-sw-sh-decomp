@@ -70,6 +70,15 @@ PKMN_OFFSET_ASSERT(Unk_2432ba8, field_282, 0x282);
 PKMN_OFFSET_ASSERT(Unk_2432ba8, field_284, 0x284);
 PKMN_SIZE_ASSERT(Unk_2432ba8, 0x288);
 
+// A key of the store's, handed out by value: that gives its local 8 bytes.
+struct Unk_2432ba8_Key {
+    u32 field_0;
+};
+PKMN_SIZE_ASSERT(Unk_2432ba8_Key, 0x4);
+inline Unk_2432ba8_Key Unk_2432ba8_MakeKey(u32 key) {
+    return Unk_2432ba8_Key{key};
+}
+
 // The owner of the block stores (src/unsorted/Unk_1298270.h).
 struct Unk_24ba4e0_Type;
 extern Unk_24ba4e0_Type* Unk_24ba4e0;

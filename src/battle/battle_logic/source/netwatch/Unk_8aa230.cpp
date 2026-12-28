@@ -225,7 +225,15 @@ u8 Unk_23b9048::vf249() {
     return 0;
 }
 
-// NON_MATCHING: the original keeps `kind` at sp+8, this one at sp+12.
+// What vf290 gives besides the object; its low two bits are what's used.
+struct Unk_8aa600_Kind {
+    u16 field_0;
+};
+PKMN_SIZE_ASSERT(Unk_8aa600_Kind, 0x2);
+inline u8 Unk_8aa600_Low(Unk_8aa600_Kind kind) {
+    return kind.field_0 & 3;
+}
+
 // 0x71008aa600
 void Unk_23b9048::vf250(Unk_8aa600_Out* out, u8 client) {
     if (out == nullptr)
@@ -248,14 +256,14 @@ void Unk_23b9048::vf250(Unk_8aa600_Out* out, u8 client) {
         out->field_11 = Unk_136b590_getField107(As<const Unk_136b590>(out->field_0));
         return;
     }
-    u16 kind;
-    Unk_7c2d80_Ref ref = vf290(client, &kind);
+    Unk_8aa600_Kind kind;
+    Unk_7c2d80_Ref ref = vf290(client, &kind.field_0);
     if (out->field_8 == nullptr || ref.m_ptr == nullptr)
         return;
     u8 position = vf276();
     Unk_239a418* own = Unk_7ca190(field_58, position).m_ptr;
     Unk_67be10_call(As<Unk_67be10>(out->field_8), As<const Unk_67be10_arg1>(ref.m_ptr));
-    out->field_10 = kind & 3;
+    out->field_10 = Unk_8aa600_Low(kind);
     out->field_11 = Unk_136b590_getField107(As<const Unk_136b590>(own));
 }
 
