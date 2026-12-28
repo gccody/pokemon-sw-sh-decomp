@@ -26,11 +26,14 @@ PKMN_OFFSET_ASSERT(Unk_67d080_Block, field_4, 0x4);
 
 // The file's header: how many languages and texts it has, and where each
 // language's block is.
-struct Unk_67d080_Header {
+struct Unk_67d080_HeaderStart {
     u16 field_0;
     u16 field_2;
-    u32 field_4;
+    u32 field_4;  // the size of a block's memory
     u32 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_67d080_HeaderStart, 0xc);
+struct Unk_67d080_Header : Unk_67d080_HeaderStart {
     u32 field_c[1];
 };
 PKMN_OFFSET_ASSERT(Unk_67d080_Header, field_c, 0xc);
@@ -57,6 +60,9 @@ public:
     bool field_1c0;  // whether the blocks are read from the file
 
     void Unk_SetLanguage(u8 language);
+    void Unk_67ca70(const Unk_23f4660_Name& name);
+    // Reads the language's block.
+    void Unk_ReadBlock();
 };
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_54, 0x54);
 PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_88, 0x88);
@@ -67,6 +73,8 @@ PKMN_OFFSET_ASSERT(Unk_23a0ed0, field_1c0, 0x1c0);
 // The language the texts are in.
 extern u32 Unk_2778940;
 
+// 0x71005e5560: a name's assignment.
+void Unk_5e5560(void* self, void* other);
 void Unk_67bfa0(void* buffer);
 void Unk_67d280(void* self, const u16* text, s32 length, u16 key, void* buffer);
 
@@ -80,6 +88,48 @@ Unk_23a0ed0::Unk_23a0ed0(void* file) : field_54(1), field_1c0(false) {
     field_a0 = {};
     field_98 = reinterpret_cast<Unk_67d080_Block*>(header->field_c[field_88] +
                                                    reinterpret_cast<u64>(header));
+}
+
+void Unk_67ceb0(Unk_23a0ed0* self, const Unk_23f4660_Name& name, u64 offset, void* out, u64 size);
+
+inline void Unk_23a0ed0::Unk_ReadBlock() {
+    const u32 offset = field_90->field_c[field_88];
+    if (field_1c0) {
+        Unk_67ceb0(this, field_58, offset, field_98, 4);
+        Unk_67ceb0(this, field_58, offset, field_98, field_98->field_0);
+    } else {
+        field_98 = reinterpret_cast<Unk_67d080_Block*>(offset + reinterpret_cast<u64>(field_90));
+    }
+}
+
+// A copy of the header of the file `name` names.
+static inline Unk_67d080_Header* Unk_ReadHeader(Unk_23a0ed0* self, const Unk_23f4660_Name& name) {
+    Unk_67d080_HeaderStart start;
+    Unk_67ceb0(self, name, 0, &start, sizeof(start));
+    const u64 size = start.field_0 * sizeof(u32);
+    Unk_67d080_Header* header =
+        static_cast<Unk_67d080_Header*>(self->field_8->vf2(size + sizeof(start), 8));
+    if (header != nullptr) {
+        static_cast<Unk_67d080_HeaderStart&>(*header) = start;
+        Unk_67ceb0(self, name, sizeof(start), header->field_c, header->field_0 * sizeof(u32));
+    }
+    return header;
+}
+
+// Reads the header of the file `name` names, and the language's block.
+// 0x710067ca70
+void Unk_23a0ed0::Unk_67ca70(const Unk_23f4660_Name& name) {
+    field_a0 = {};
+    field_90 = Unk_ReadHeader(this, name);
+    Unk_5e5560(&field_58, const_cast<Unk_23f4660_Name*>(&name));
+    const u16 count = field_90->field_0;
+    field_88 = Unk_2778940 < count ? Unk_2778940 : 0;
+    if (field_54 != 0) {
+        field_98 = static_cast<Unk_67d080_Block*>(field_8->vf2(field_90->field_4, 8));
+        Unk_ReadBlock();
+    } else {
+        field_98 = nullptr;
+    }
 }
 
 // Copies `size` bytes at `offset` of the file `name` names.
