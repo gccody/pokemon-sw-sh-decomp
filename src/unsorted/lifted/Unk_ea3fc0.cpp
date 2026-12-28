@@ -24,7 +24,7 @@ PKMN_OFFSET_ASSERT(Unk_ea3fc0_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea3fc0_Self, field_2c, 0x2c);
 PKMN_OFFSET_ASSERT(Unk_ea3fc0_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_ea3fc0_Self, field_35, 0x35);
-u32 Unk_ea4060(void*, void*, u64, u64, bool, bool, bool, f32, f32, f32);
+u64 Unk_ea4060(void*, void*, u64, u64, bool, bool, bool, f32, f32, f32);
 
 // 0x7100ea3fc0
 void Unk_ea3fc0(void* a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5) {
@@ -37,7 +37,7 @@ void Unk_ea3fc0(void* a0, u32 a1, u32 a2, f32 a3, f32 a4, f32 a5) {
     u64 v2 = self->field_8;
     u64 v3 = self->field_10;
     bool v4 = self->field_35;
-    u32 r0 = Unk_ea4060(self, &l0, v2, v3, (a1 & 1) != 0, (a2 & 1) != 0, v4, v0, v1, a5);
+    u64 r0 = Unk_ea4060(self, &l0, v2, v3, (a1 & 1) != 0, (a2 & 1) != 0, v4, v0, v1, a5);
     if (r0 & 0x2000) {
         u64 v5 = self->field_8;
         self->field_8 = v5 | 0x10000000;
