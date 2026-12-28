@@ -194,8 +194,3 @@ void Unk_15dd0c0(void* a0) {
     l2.field_18 = "";
     static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l2));
 }
-
-// 0x71015e8a60
-void Unk_15e8a60() {
-    __builtin_trap();
-}

@@ -58,8 +58,3 @@ void Unk_15de580(u64 a0) {
 void Unk_15de590() {
     __builtin_trap();
 }
-
-// 0x71015e8a50
-void Unk_15e8a50() {
-
-}

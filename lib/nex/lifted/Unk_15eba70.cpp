@@ -521,18 +521,6 @@ struct Unk_1610880_Arg1_38 {
     virtual void vf0();
     virtual void vf1();
 };
-struct Unk_1610970_Arg1_20 {
-    virtual void vf0();
-};
-struct Unk_1610970_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x10];
-    u64 field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_1610970_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1610970_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1610970_Arg1, field_20, 0x20);
 struct nn::nex::ObjectThreadRoot {
     ~ObjectThreadRoot();
 };
@@ -593,7 +581,6 @@ extern u32 Unk_1f3d294;
 extern "C" int strcmp(const char*, const char*);
 void Unk_1610500(u64, void*);
 void Unk_1610880(u64, void*);
-void Unk_1610970(u64, void*);
 
 // 0x71015ebde0
 Unk_15bbc10 Unk_15ebde0(void* a0, u32 a1) {
@@ -1094,18 +1081,6 @@ void Unk_1610880(u64 a0, void* a1) {
 void Unk_1610920(void* a0) {
     static_cast<nn::nex::Buffer*>(a0)->~Buffer();
     Unk_15b6e10(a0);
-}
-
-// 0x7101610970
-void Unk_1610970(u64 a0, void* a1) {
-    Unk_1610970_Arg1* p1_ = static_cast<Unk_1610970_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_1610970(a0, p1_->field_0);
-    Unk_1610970(a0, p1_->field_8);
-    reinterpret_cast<Unk_1610970_Arg1_20*>(&p1_->field_20)->vf0();
-    Unk_15b9390(p1_);
 }
 
 // 0x7101612700
