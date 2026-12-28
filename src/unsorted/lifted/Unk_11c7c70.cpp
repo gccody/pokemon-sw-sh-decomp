@@ -135,8 +135,9 @@ struct Unk_11c6800_Self_80 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_11c6800_Self_80, field_48, 0x48);
-struct Unk_11c7c70_Self {
-    virtual Unk_239a418_Type* vf0();
+class Unk_239a498 {
+public:
+    virtual Unk_239a418_Type* vf_type();
 };
 struct Unk_2399bf0 {
     static Unk_239a418_Type* Unk_GetType();
@@ -174,9 +175,8 @@ PKMN_OFFSET_ASSERT(Unk_11ca5a0_Self, field_8, 0x8);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 
 // 0x71011c7c70
-Unk_239a418_Type* Unk_11c7c70(void* a0) {
-    Unk_11c7c70_Self* self = static_cast<Unk_11c7c70_Self*>(a0);
-    Unk_239a418_Type* r0 = self->vf0();
+Unk_239a418_Type* Unk_11c7c70(Unk_239a498& self) {
+    Unk_239a418_Type* r0 = self.vf_type();
     Unk_239a418_Type* p0 = Unk_2420e40::Unk_GetType();
     if (r0 != nullptr) {
         Unk_239a418_Type* p1 = r0;
@@ -190,7 +190,7 @@ Unk_239a418_Type* Unk_11c7c70(void* a0) {
             }
             p1 = p2;
         }
-        return reinterpret_cast<Unk_239a418_Type*>(reinterpret_cast<u8*>(self) - 0x50);
+        return reinterpret_cast<Unk_239a418_Type*>(reinterpret_cast<u8*>(&self) - 0x50);
     }
     return r0;
 }
