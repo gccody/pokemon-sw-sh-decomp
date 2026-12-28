@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "gflib3/Unk_239a360.h"
+#include "lz4/lz4.h"
 
 namespace nn {
 namespace util {
@@ -14,9 +15,6 @@ bool DecompressZlib(void* out,
                     size_t workSize);
 }  // namespace util
 }  // namespace nn
-
-// LZ4's decoder (nlib's copy).
-int Unk_17506d0(const void* data, void* out, int size);
 
 struct Unk_5e3ad0_File {
     u16 field_0;  // whether it's packed
@@ -71,7 +69,8 @@ bool Unk_5e3ad0(const Unk_239a360_Weak* weak, u64 name, void* out) {
         }
         case 1:
         case 2:
-            return Unk_17506d0(data, out, size) > 0;
+            return LZ4_decompress_fast(static_cast<const char*>(data), static_cast<char*>(out),
+                                       size) > 0;
     }
     return true;
 }
