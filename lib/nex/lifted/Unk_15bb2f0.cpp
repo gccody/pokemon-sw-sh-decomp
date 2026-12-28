@@ -102,7 +102,7 @@ struct Unk_23a2630 {
     Unk_23a2630() {}
 };
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
-Unk_15bb2f0_Local38__ Unk_15bde80(u32);
+Unk_15bb2f0_Local38__ Unk_15bde80(bool);
 Unk_15bb2f0_Local38_ Unk_15be030();
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;

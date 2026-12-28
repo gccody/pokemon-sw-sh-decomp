@@ -114,7 +114,7 @@ struct Unk_15d1850_Self {
 PKMN_OFFSET_ASSERT(Unk_15d1850_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_15d1850_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_15d1850_Self, field_1c8, 0x1c8);
-Unk_15d0da0_Local70 Unk_15bde80(u32);
+Unk_15d0da0_Local70 Unk_15bde80(bool);
 Unk_15d0da0_Local70 Unk_15be030();
 void Unk_15d1850(void*, void*, void*, void*);
 u64 Unk_15d13f0(void*, void*, void*);

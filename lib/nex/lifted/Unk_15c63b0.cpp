@@ -149,7 +149,7 @@ extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 u8* Unk_15c4a10(void*, u64);
-Unk_15d1bd0_Local48__ Unk_15bde80(u32);
+Unk_15d1bd0_Local48__ Unk_15bde80(bool);
 Unk_15d1bd0_Local48_ Unk_15be030();
 void Unk_15d1850(void*, void*, void*, void*);
 extern u8 Unk_244f0f0;

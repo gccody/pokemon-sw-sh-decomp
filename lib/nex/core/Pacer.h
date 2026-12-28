@@ -11,7 +11,7 @@ struct Unk_Time {
     u64 m_value;
 };
 // 0x71015bde80, 0x71015be030: the time.
-Unk_Time Unk_15bde80(u32 arg);
+Unk_Time Unk_15bde80(bool arg);
 Unk_Time Unk_15be030();
 // 0x71015b8d60: the time.
 Unk_Time Unk_15b8d60();

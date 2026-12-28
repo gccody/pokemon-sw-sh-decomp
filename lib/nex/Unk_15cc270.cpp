@@ -10,7 +10,7 @@ struct Unk_Time {
 };
 extern bool Unk_244f0f0;
 extern u64 Unk_27f3570;  // the last time read
-Unk_Time Unk_15bde80(u32 a0);
+Unk_Time Unk_15bde80(bool a0);
 Unk_Time Unk_15be030();
 void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
 

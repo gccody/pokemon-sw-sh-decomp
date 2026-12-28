@@ -250,7 +250,7 @@ namespace nn { namespace os { void GetThreadId(const nn::os::ThreadType*); }}
 namespace nn { namespace os { void* GetCurrentThread(); }}
 extern "C" int strcmp(const char*, const char*);
 extern u8 Unk_27f35c0;
-Unk_15beb70_Local18 Unk_15bde80(u32);
+Unk_15beb70_Local18 Unk_15bde80(bool);
 Unk_15beb70_Local18 Unk_15be030();
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;

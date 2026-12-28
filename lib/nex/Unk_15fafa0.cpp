@@ -50,7 +50,7 @@ struct Unk_15bde80_Time {
     Unk_15bde80_Time(const Unk_15bde80_Time& other);
     u64 m_value;
 };
-Unk_15bde80_Time Unk_15bde80(u32 a0);
+Unk_15bde80_Time Unk_15bde80(bool a0);
 Unk_15bde80_Time Unk_15be030();
 extern bool Unk_244f0f0;
 extern u64 Unk_27f3570;

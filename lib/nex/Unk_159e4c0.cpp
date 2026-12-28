@@ -18,7 +18,7 @@ struct Unk_244f0b0_Time {
     u64 m_value;
 };
 // 0x71015bde80, 0x71015be030: the time.
-Unk_244f0b0_Time Unk_15bde80(u32 arg);
+Unk_244f0b0_Time Unk_15bde80(bool arg);
 Unk_244f0b0_Time Unk_15be030();
 extern bool Unk_244f0f0;
 extern u64 Unk_27f3570;  // the last time read

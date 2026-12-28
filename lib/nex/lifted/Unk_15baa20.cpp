@@ -33,7 +33,7 @@ PKMN_OFFSET_ASSERT(Unk_15baa20_Self, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_15baa20_Self, field_30, 0x30);
 namespace nn { namespace os { void SleepThread(nn::TimeSpan); }}
 namespace nn { namespace os { void YieldThread(); }}
-Unk_15baa20_Local18 Unk_15bde80(u32);
+Unk_15baa20_Local18 Unk_15bde80(bool);
 Unk_15baa20_Local18 Unk_15be030();
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;
