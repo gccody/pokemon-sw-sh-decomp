@@ -339,6 +339,38 @@ bool Unk_17cbf50(float32x4_t* position,
     return true;
 }
 
+// 0x71017cc3b0
+bool Unk_17cc3b0(float32x4_t* position, float32x4_t* velocity, Unk_17cd230_Particles* emitter, s32 index, s32 count,
+                 const Unk_17ca1f0_State* state, f32 random) {
+    const Unk_17cd230_Settings* settings = emitter->settings;
+    f32 length = settings->length * state->size.z;
+    s32 divisions = settings->lineDivisions;
+    u32 order = emitter->view->settings->order;
+    if (order == 0)
+        divisions -= static_cast<s32>(static_cast<f32>(settings->lineRate) * random * 0.01f *
+                                      static_cast<f32>(static_cast<u32>(divisions)));
+    if (order == 1) {
+        index = static_cast<s32>(emitter->generator.Unk_Next() * static_cast<f32>(divisions));
+    } else if (order == 2) {
+        index = emitter->next % divisions;
+        emitter->next = emitter->next + 1 >= divisions ? 0 : emitter->next + 1;
+    }
+    f32 step;
+    f32 shift;
+    if (divisions - 1 == 0) {
+        step = 0.0f;
+        shift = 0.5f;
+    } else {
+        step = 1.0f / static_cast<f32>(divisions - 1);
+        shift = 0.0f;
+    }
+    f32 z = length * (shift + step * static_cast<f32>(index)) +
+            (length + length * settings->center) * -0.5f;
+    *position = Unk_17ca1f0_Flat(0.0f, z);
+    *velocity = Unk_17ca1f0_Flat(0.0f, state->speed);
+    return true;
+}
+
 // 0x71017cc4e0
 bool Unk_17cc4e0(float32x4_t* position,
                  float32x4_t* velocity,
@@ -362,4 +394,12 @@ Unk_17cd230_PutZ(position, sizeZ * z);
 }}
     *velocity = Unk_17ca1f0_Direction(*position) * vdupq_n_f32(state->speed);
     return true;
+}
+
+// 0x71017cc7d0
+void Unk_17cc7d0(const Unk_17cc7d0_Arc* arc, Unk_17cd230_Generator* random, f32* sin, f32* cos, f32 range, f32 start) {
+    if (arc->cap == 1)
+        Unk_17cd230_SinCos(sin, cos, random->Unk_Next() * nn::util::FloatPi * 2.0f);
+    else
+        Unk_17cd230_SinCos(sin, cos, start + range * random->Unk_Next() - range * 0.5f);
 }
