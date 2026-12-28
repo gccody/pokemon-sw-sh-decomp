@@ -128,39 +128,39 @@ void Unk_17e8ed0_update(u64 buffer);
 void Unk_17ccc40(u64 a0, bool a1);
 void Unk_17dccb0(void* position, void* direction, void* point, u32 index, u32 count, f32 rate);
 
-static inline void Unk_17dca00_Store3(Unk_17dca00_F3* d, float32x4_t v) {
+inline void Unk_17dca00_Store3(Unk_17dca00_F3* d, float32x4_t v) {
     f32* p = &d->x;
     vst1_f32(p, vget_low_f32(v));
     vst1q_lane_f32(p + 2, v, 2);
 }
 
-static inline float32x4_t Unk_17dca00_Load3(const f32* p) {
+inline float32x4_t Unk_17dca00_Load3(const f32* p) {
     return vcombine_f32(vld1_f32(p), vcreate_f32(*reinterpret_cast<const u32*>(p + 2)));
 }
 
-static inline f32 Unk_17dca00_Len(float32x4_t v) {
+inline f32 Unk_17dca00_Len(float32x4_t v) {
     return vgetq_lane_f32(vsqrtq_f32(Unk_17cd230_LengthSq(v)), 0);
 }
 
-static inline f32 Unk_17dca00_Min(f32 a, f32 b) {
+inline f32 Unk_17dca00_Min(f32 a, f32 b) {
     return a < b ? a : b;
 }
 
-static inline f32 Unk_17dca00_Floor(f32 x) {
+inline f32 Unk_17dca00_Floor(f32 x) {
     return __builtin_floorf(x);
 }
 
-static inline f32 Unk_17dca00_Frac(f32 x) {
+inline f32 Unk_17dca00_Frac(f32 x) {
     return x - Unk_17dca00_Floor(x);
 }
 
-static inline float32x4_t Unk_17dca00_Pick(const Unk_17dca00_F3* uv,
+inline float32x4_t Unk_17dca00_Pick(const Unk_17dca00_F3* uv,
                                            const Unk_17dca00_Params* params) {
     Unk_17dca00_F3 t = {uv[params->axis[0]].x, uv[params->axis[1]].y, uv[params->axis[2]].z};
     return Unk_17dca00_Load3(&t.x);
 }
 
-static inline void Unk_17dca00_Put(f32* d, bool c, f32 a, f32 b) {
+inline void Unk_17dca00_Put(f32* d, bool c, f32 a, f32 b) {
     *d = c ? a : b;
 }
 
@@ -255,7 +255,7 @@ void Unk_17dc1e0(void* self,
     }
 }
 
-static inline float32x4_t Unk_17dca00_Coord0(const Unk_17dca00_Params* params,
+inline float32x4_t Unk_17dca00_Coord0(const Unk_17dca00_Params* params,
                                              s32 i,
                                              s32 total,
                                              s32 divide,
@@ -269,7 +269,7 @@ static inline float32x4_t Unk_17dca00_Coord0(const Unk_17dca00_Params* params,
     return Unk_17dca00_Pick(uv, params);
 }
 
-static inline float32x4_t Unk_17dca00_Coord1(const Unk_17dca00_Params* params,
+inline float32x4_t Unk_17dca00_Coord1(const Unk_17dca00_Params* params,
                                              const Unk_17dca00_Vtx* vertices,
                                              const Unk_17dca00_Stripe* stripe,
                                              s32 i,
@@ -283,9 +283,12 @@ static inline float32x4_t Unk_17dca00_Coord1(const Unk_17dca00_Params* params,
         l = 0;
     const Unk_17dca00_Vtx& last = vertices[static_cast<u32>(l)];
     f32 edge = stripe->field_8c;
-    Unk_17dca00_Put(&uv[0].x, i == 0, 0.0f, inverse * length + last.field_30.x);
-    Unk_17dca00_Put(&uv[0].y, i == 0, 0.0f, inverse * length + last.field_30.y);
-    Unk_17dca00_Put(&uv[0].z, i == 0, 0.0f, inverse * length + last.field_30.z);
+    f32 lastX = last.field_30.x;
+    Unk_17dca00_Put(&uv[0].x, i == 0, 0.0f, inverse * length + lastX);
+    f32 lastY = last.field_30.y;
+    Unk_17dca00_Put(&uv[0].y, i == 0, 0.0f, inverse * length + lastY);
+    f32 lastZ = last.field_30.z;
+    Unk_17dca00_Put(&uv[0].z, i == 0, 0.0f, inverse * length + lastZ);
     Unk_17dca00_Put(&uv[1].x, i == 0, edge * 0.1f, last.field_30.x - 0.1f * length);
     Unk_17dca00_Put(&uv[1].y, i == 0, edge * 0.1f, last.field_30.y - 0.1f * length);
     Unk_17dca00_Put(&uv[1].z, i == 0, edge * 0.1f, last.field_30.z - 0.1f * length);
@@ -293,7 +296,6 @@ static inline float32x4_t Unk_17dca00_Coord1(const Unk_17dca00_Params* params,
 }
 
 // 0x71017dc530 (Shield: 0x71017dc5d0)
-// NON_MATCHING: the coordinates' stores and loads are scheduled differently.
 void Unk_17dc530(void* self,
                  void* buffer,
                  Unk_17dca00_Stripe* stripe,
