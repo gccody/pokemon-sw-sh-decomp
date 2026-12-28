@@ -185,7 +185,8 @@ void Unk_140bca0(void*, void*, bool);
 void Unk_140bd40(void*, void*, u32);
 Unk_976120_Result* Unk_976120(void*, void*);
 void Unk_612f70(Unk_cfa610_Model*, s32);
-Unk_971650_Matrix4 Unk_971650(void*, float32x4_t);
+class Unk_970170_Self;
+Unk_971650_Matrix4 Unk_971650(Unk_970170_Self*, float32x4_t);
 void Unk_a65610_set(const Unk_a65610*, const Unk_a65610_arg1*)
     __attribute__((visibility("hidden")));
 void Unk_a65630_update() __attribute__((visibility("hidden")));
@@ -247,8 +248,9 @@ void Unk_a3d480(void* a0, Unk_23c4ef0_Owner* a1, const u64* a2) {
                         Unk_976120_Result_120* p3 = r2->field_120;
                         s32 v2 = r2->field_128->field_40;
                         Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(p3), v2);
-                        Unk_971650_Matrix4 r3 = Unk_971650(
-                            l8.m_ptr, static_cast<Unk_a3d480_S2*>(p3->field_1b8)[v2].field_d0);
+                        Unk_971650_Matrix4 r3 =
+                            Unk_971650(reinterpret_cast<Unk_970170_Self*>(l8.m_ptr),
+                                       static_cast<Unk_a3d480_S2*>(p3->field_1b8)[v2].field_d0);
                         float32x4_t v3 = r3.field_30;
                         if (l0 != 0) {
                             l9.field_0 =

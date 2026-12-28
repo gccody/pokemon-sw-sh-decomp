@@ -35,7 +35,8 @@ PKMN_OFFSET_ASSERT(Unk_972af0_Self, field_3f4, 0x3f4);
 PKMN_OFFSET_ASSERT(Unk_972af0_Self, field_420, 0x420);
 PKMN_OFFSET_ASSERT(Unk_972af0_Self, field_430, 0x430);
 bool Unk_9773f0(void*, u32, void*);
-Unk_971650_Matrix4 Unk_971650(void*, float32x4_t);
+class Unk_970170_Self;
+Unk_971650_Matrix4 Unk_971650(Unk_970170_Self*, float32x4_t);
 
 // 0x7100972af0
 void Unk_972af0(void* a0, u32 a1, void* a2) {
@@ -55,7 +56,7 @@ void Unk_972af0(void* a0, u32 a1, void* a2) {
         v1 = true;
     }
     if (v1) {
-        r0 = Unk_971650(self, l0.field_30);
+        r0 = Unk_971650(reinterpret_cast<Unk_970170_Self*>(self), l0.field_30);
         v2 = r0.field_30;
         l0.field_0 = r0.field_0;
         l0.field_10 = r0.field_10;
