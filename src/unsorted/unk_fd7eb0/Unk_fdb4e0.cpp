@@ -36,6 +36,7 @@ struct Unk_10008e0_Result {
     u8 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_10008e0_Result, 0x10);
 
 template <class T>
 T* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>& handle);

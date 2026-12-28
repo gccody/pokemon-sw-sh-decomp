@@ -22,6 +22,7 @@ public:
     u32 Unk_171e1e0();
     u32 field_0[4];
 };
+PKMN_SIZE_ASSERT(Unk_171e0e0, 0x10);
 }  // namespace pia
 }  // namespace nn
 void Unk_171e190(void* self, u32 a, u32 b, u32 c, u32 d);

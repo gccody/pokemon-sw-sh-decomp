@@ -48,6 +48,7 @@ public:
 struct Unk_243c268_Color {
     f32 field_0[4];
 };
+PKMN_SIZE_ASSERT(Unk_243c268_Color, 0x10);
 
 struct alignas(16) Unk_243c268_Request {
     u32 field_0 = 0;
