@@ -202,7 +202,7 @@ void Unk_15ef980(void* digest, u32 kind, u64 key, u64 keySize, u64 header, u64 d
 struct Unk_15efa70_Self {
     u8 _0[0x30];
     s64 m_Start;  // in microseconds
-    s32 m_StartTime;
+    s64 m_StartTime;
 };
 PKMN_OFFSET_ASSERT(Unk_15efa70_Self, m_Start, 0x30);
 PKMN_OFFSET_ASSERT(Unk_15efa70_Self, m_StartTime, 0x38);
@@ -220,8 +220,8 @@ inline bool Unk_IsNotBefore(s32 a, s32 b) {
 }
 
 // A time in microseconds as milliseconds after a start.
-inline s32 Unk_GetTime(s32 start, s64 passed) {
-    return static_cast<s32>(passed / 1000) + start;
+inline s64 Unk_GetTime(s64 start, s64 passed) {
+    return passed / 1000 + start;
 }
 
 // Whether a packet was sent within 150 of now.
@@ -232,7 +232,6 @@ inline bool Unk_IsInTime(const Unk_15efa70_Self* self, const Unk_15efe30_Packet*
 
 // Reads a packet and checks its digest and its time.
 // 0x71015efa70
-// NON_MATCHING: the operands of the add that makes the time are the other way round.
 bool Unk_15efa70(void* a0, void* a1, void* a2, u64 key, u64 keySize, void* total) {
     auto* self = static_cast<Unk_15efa70_Self*>(a0);
     auto* stream = static_cast<nn::nex::ByteStream*>(a1);

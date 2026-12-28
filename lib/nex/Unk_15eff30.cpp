@@ -103,7 +103,7 @@ struct Unk_15eff30_Self {
     u64 m_KeySize;
     u8 m_Key[0x18];
     s64 m_Start;  // in microseconds
-    u32 m_StartTime;
+    u64 m_StartTime;
 };
 PKMN_OFFSET_ASSERT(Unk_15eff30_Self, m_Start, 0x30);
 PKMN_OFFSET_ASSERT(Unk_15eff30_Self, m_StartTime, 0x38);
@@ -160,15 +160,14 @@ inline void Unk_GetDigest(Unk_15eff30_Digest* digest, u64 key, u64 keySize, u64 
 }
 
 // A time in microseconds as milliseconds after a start.
-inline u32 Unk_GetTime(u32 start, s64 passed) {
-    return static_cast<s32>(passed / 1000) + start;
+inline u64 Unk_GetTime(u64 start, s64 passed) {
+    return passed / 1000 + start;
 }
 
 bool Unk_15effe0(void* self, Unk_15eff30_Packet* packet);
 bool Unk_15f0320(void* self, Unk_15eff30_Packet* packet, ByteStream* stream, const void* key, u64 keySize);
 
 // 0x71015eff30
-// NON_MATCHING: the operands of the add that makes m_Time are the other way round.
 bool Unk_15eff30(Unk_15eff30_Self* self, Unk_15eff30_Packet* packet, ByteStream* stream) {
     if ((packet->field_fa & 0xf) == 1) {
         if (!Unk_15effe0(self, packet)) {
