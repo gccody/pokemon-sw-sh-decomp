@@ -40,7 +40,7 @@ public:
 PKMN_OFFSET_ASSERT(Unk_24ba160_Data_0, field_50, 0x50);
 class alignas(16) Unk_23a2c48 : public Unk_236d378 {
 public:
-    explicit Unk_23a2c48(void* allocator);
+    explicit Unk_23a2c48(Unk_239a418_Allocator* allocator);
 
     u32 _44;
     u8 field_48[0x278];
