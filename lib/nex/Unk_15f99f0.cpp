@@ -115,7 +115,7 @@ PKMN_OFFSET_ASSERT(Unk_15f99f0_Self_8, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_15f99f0_Self_8, field_40, 0x40);
 class Unk_2451a60;
 u32 Unk_15fcf60(void*, void*);
-Unk_15f99f0_Local68__ Unk_15bde80(u32);
+Unk_15f99f0_Local68__ Unk_15bde80(bool);
 Unk_15f99f0_Local68_ Unk_15be030();
 u64 Unk_15ea560(void*, u64, u64);
 bool Unk_15fcb00(void*, u32, u32, Unk_2451a60*, u64);

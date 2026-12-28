@@ -54,7 +54,7 @@ struct Unk_1647e00_S0 {
 PKMN_OFFSET_ASSERT(Unk_1647e00_S0, field_68, 0x68);
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
-Unk_1647e00_Local28__ Unk_15bde80(u32);
+Unk_1647e00_Local28__ Unk_15bde80(bool);
 Unk_1647e00_Local28_ Unk_15b85e0(u64);
 void Unk_15b7b20_set(Unk_15b7b20*, const Unk_15b7b20_arg1*);
 Unk_1647e00_Local28 Unk_15be030();

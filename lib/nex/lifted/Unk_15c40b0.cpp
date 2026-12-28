@@ -348,7 +348,7 @@ void Unk_15c77d0(void*, void*, u64);
 void Unk_15c7970(void*, void*, u64);
 void Unk_15cacf0(void*);
 void Unk_15cafb0(void*);
-Unk_15cc320_Local18 Unk_15bde80(u32);
+Unk_15cc320_Local18 Unk_15bde80(bool);
 Unk_15cc320_Local18 Unk_15be030();
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;

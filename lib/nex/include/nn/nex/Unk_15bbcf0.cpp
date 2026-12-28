@@ -261,7 +261,7 @@ struct Unk_244f0b0_Time {
     u64 m_value;
 };
 // 0x71015bde80
-Unk_244f0b0_Time Unk_15bde80(u32 arg);
+Unk_244f0b0_Time Unk_15bde80(bool arg);
 // 0x71015be030
 Unk_244f0b0_Time Unk_15be030();
 extern bool Unk_244f0f0;

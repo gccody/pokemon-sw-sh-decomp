@@ -22,7 +22,7 @@ inline Unk_Time operator+(const Unk_Time& time, int milliseconds) {
 }
 extern bool Unk_244f0f0;
 extern u64 Unk_27f3570;  // the last time read
-Unk_Time Unk_15bde80(u32 arg);
+Unk_Time Unk_15bde80(bool arg);
 Unk_Time Unk_15be030();
 inline Unk_Time Unk_Now() {
     Unk_Time now = Unk_244f0f0 ? Unk_15bde80(0) : Unk_15be030();

@@ -98,7 +98,7 @@ PKMN_OFFSET_ASSERT(Unk_1600890_S0, field_10, 0x10);
 struct Unk_1600890_S2 {
     u64 _0[0x3];
 };
-Unk_1600890_Local28 Unk_15bde80(u32);
+Unk_1600890_Local28 Unk_15bde80(bool);
 Unk_1600890_Local28 Unk_15be030();
 void Unk_15fd920(void*, u32);
 u32* Unk_6a5230(void*);
