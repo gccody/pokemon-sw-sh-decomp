@@ -56,6 +56,7 @@ public:
 private:
     Unk_27f3578_Lock* m_lock;
 };
+PKMN_SIZE_ASSERT(Unk_15bde80_ScopedLock, 0x8);
 extern Unk_27f3578_Lock Unk_27f3578;
 extern bool Unk_244f0f0;  // whether the time never goes back
 extern Unk_15be030_Clock* Unk_27f3558;  // instead of the system's
