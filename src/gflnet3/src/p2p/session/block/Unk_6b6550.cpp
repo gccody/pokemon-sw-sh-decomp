@@ -8,6 +8,7 @@
 // known.
 #include <algorithm>
 #include <memory>
+#include <new>
 #include <vector>
 
 #include <types.h>
@@ -15,10 +16,10 @@
 #include <pia/common/Unk_165e060.h>
 #include "block_data_holder.pb.h"
 #include "gflib3/Unk_239a418.h"
-#include "gflib3/Unk_SpanIterator.h"
 #include "gflnet3/src/p2p/Unk_23a3578.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_23a3638.h"
+#include "unsorted/Unk_23a2cd8.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
 
@@ -38,13 +39,14 @@ class Unk_23a34b8 : public Unk_23a3578 {
 public:
     using Message = Unk_6b8ad0_Message<pb::BlockDataHolder>;
 
+    Unk_23a34b8() : Unk_23a3578(60000) {}
     void vf8(const void* data, int size, u64 peer) override;
 
     bool Unk_6b7820(const pb::Result& result, u64 peer);
     Message Unk_6b8ad0(const pb::Result& result, Unk_239a418_Allocator* heap);
     Message Unk_6b8e80(const pb::ImReady& imReady, Unk_239a418_Allocator* heap);
 
-    Unk_23a34b8_Listener* field_168;
+    Unk_23a34b8_Listener* field_168 = nullptr;
 };
 PKMN_OFFSET_ASSERT(Unk_23a34b8, field_168, 0x168);
 
@@ -86,16 +88,6 @@ struct Unk_23a33b8_Id {
     }
 
     u64 field_0;
-    u64 field_8;
-};
-
-// gflib3's list of them: a pointer and a size.
-struct Unk_23a33b8_Ids {
-    typedef Unk_SpanIterator<const Unk_23a33b8_Id> Iterator;
-    Iterator begin() const { return Iterator(field_0); }
-    Iterator end() const { return Iterator(field_0 + field_8); }
-
-    Unk_23a33b8_Id* field_0;
     u64 field_8;
 };
 
@@ -165,6 +157,7 @@ PKMN_OFFSET_ASSERT(Unk_6b87e0, field_1d, 0x1d);
 // the peers coming and going.
 class Unk_23a33b8 : public Unk_239a418, public Unk_23b8fb8, public Unk_23a34b8_Listener {
 public:
+    explicit Unk_23a33b8(Unk_239a418_Allocator* allocator);
     const Unk_239a418_Type* vf_type() override;
     void vf0(const pb::Result& result, u64 peer) override;
     void vf1(const pb::ImReady& imReady, u64 peer) override;
@@ -187,20 +180,39 @@ public:
     }
 
     Unk_239a418_Allocator* field_70;
-    s32 field_78;
-    u8 field_7c;
-    Unk_239a418_Ref<Unk_23a34b8> field_80;  // the channel
-    u8 _88[0x88];
-    Unk_23a33b8_Ids field_110;  // the ids of the ones to block
-    u8 _120[0x10];
+    s32 field_78 = 0;
+    u8 field_7c = 0;
+    Unk_239a418_Ref<Unk_23a34b8> field_80;      // the channel
+    Unk_23a2cd8_List<Unk_23a33b8_Id> field_90;  // the ids of the ones to block
     std::vector<Unk_6b87e0, Unk_2771620_Allocator<Unk_6b87e0>> field_130;
-    u8 _160[0x8];
+    s32 field_160 = 0;
     std::unique_ptr<Unk_23a3638, Unk_23f4660_Deleter> field_168;  // the ping listener
 };
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_23a33b8, field_90, 0x90);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_130, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a33b8, field_168, 0x168);
+
+// Makes the channel, as Unk_New::Create does (src/gflib3/Unk_New.h).
+static inline Unk_23a34b8* Unk_6b6550_Create(Unk_239a418_Allocator* allocator) {
+    Unk_2771620_Scope scope(allocator);
+    void* memory = allocator->vf2(sizeof(Unk_23a34b8), alignof(Unk_23a34b8));
+    if (memory == nullptr)
+        allocator->vf23();
+    Unk_23a34b8* object = ::new (memory) Unk_23a34b8();
+    object->field_8 = allocator;
+    object->field_10 = reinterpret_cast<u64>(object);
+    object->field_18 = sizeof(Unk_23a34b8);
+    object->field_20 = alignof(Unk_23a34b8);
+    return object;
+}
+
+// 0x71006b6550
+Unk_23a33b8::Unk_23a33b8(Unk_239a418_Allocator* allocator)
+    : field_70(allocator), field_90(allocator, 100) {
+    field_80 = Unk_239a418_Ref<Unk_23a34b8>(Unk_6b6550_Create(field_70));
+}
 
 // Unk_239a418::vf2, inlined: the handle's reference.
 inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_6b6930_Handle(const Unk_23a33b8* session) {
@@ -238,7 +250,8 @@ void Unk_23a33b8::Unk_6b6d70(const u64& peer, bool arg2) {
     if (field_168 != nullptr)
         Unk_6b9da0(field_168.get(), const_cast<u64*>(&peer));
     bool blocked = own->field_f0 != peer &&
-                   std::find(field_110.begin(), field_110.end(), id) != field_110.end();
+                   std::find(field_90.field_40.begin(), field_90.field_40.end(), id) !=
+                       field_90.field_40.end();
     Unk_AddPeer(peer, id, arg2, blocked);
 }
 
