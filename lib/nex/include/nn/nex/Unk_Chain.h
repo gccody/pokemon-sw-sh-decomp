@@ -41,9 +41,10 @@ struct Unk_Chain {
         m_count++;
     }
 
-    void Remove(T* element) {
-        T* next = Next(element);
+    // Unlinks an element. The one after it.
+    T* Remove(T* element) {
         T* prev = Prev(element);
+        T* next = Next(element);
         if (prev != nullptr) {
             Next(prev) = next;
         }
@@ -59,6 +60,7 @@ struct Unk_Chain {
             m_last = prev;
         }
         m_count--;
+        return next;
     }
 
     T* m_first;

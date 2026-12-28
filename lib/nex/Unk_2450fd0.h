@@ -6,6 +6,7 @@
 #include <set>
 #include <vector>
 
+#include <nn/nex/ByteStream.h>
 #include <nn/nex/CriticalSection.h>
 #include <nn/nex/InetAddress.h>
 #include <nn/nex/MemAllocator.h>
@@ -15,6 +16,8 @@
 
 // 0x71015ece10
 bool Unk_15ece10(void* a0, u32 a1, u8 a2);
+// 0x71015ed0b0
+bool Unk_15ed0b0(void* a0, void* a1, u32 a2, void* a3);
 
 // The end of a stream as a map's key: whose it is, and which one.
 struct Unk_15ed300_Key {
@@ -46,6 +49,8 @@ public:
 PKMN_SIZE_ASSERT(Unk_Flag, 0x1);
 
 class Unk_2450fd0;
+class Unk_24519a8;
+class Unk_2451a60;
 
 // (vtable 0x71024511f8) The ends of the transport's streams.
 class Unk_24511e8 : public nn::nex::RootObject {
@@ -161,10 +166,10 @@ public:
     virtual void vf10() = 0;
     virtual void vf11() = 0;
     virtual void vf12() = 0;
-    virtual void vf13() = 0;
-    virtual void vf14() = 0;
+    virtual bool vf13(u32 a1, u32 a2, u32 kind, u8 a4, u8 a5, Unk_2451a60* packet, bool a7) = 0;
+    virtual bool vf14(u32 a1, u32 a2, nn::nex::Buffer* data, const nn::nex::InetAddress* from) = 0;
     // 0x71015e8a70
-    virtual void* vf15();
+    virtual Unk_24519a8* vf15();
     // 0x71015e8a80
     virtual void* vf16();
     virtual void* vf17() = 0;

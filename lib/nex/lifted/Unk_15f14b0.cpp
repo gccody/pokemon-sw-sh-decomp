@@ -9,7 +9,6 @@
 struct Unk_15baaf0;
 namespace nn { namespace nex { struct CriticalSection; } }
 namespace std { inline namespace __1 { template <typename> struct __tree_node_base; } }
-void Unk_15b6e10(void*);
 template <class T>
 inline T Unk_CountBy(std::atomic<T>& count, T n) {
     T value = count.load();
@@ -21,29 +20,6 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-struct Unk_15f14b0_Self_8;
-struct Unk_2452e38_0 {
-    virtual ~Unk_2452e38_0() {}
-};
-struct Unk_2452e38 : Unk_2452e38_0 {
-    ~Unk_2452e38();
-    static void operator delete(void* p) { Unk_15b6e10(p); }
-    Unk_15f14b0_Self_8* field_8;
-    Unk_15f14b0_Self_8* field_10;
-    Unk_15f14b0_Self_8* field_18;
-    u64 field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_2452e38, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_2452e38, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_2452e38, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_2452e38, field_20, 0x20);
-struct Unk_15f14b0_Self_8 {
-    u64 _0[0x6];
-    Unk_15f14b0_Self_8* field_30;
-    Unk_15f14b0_Self_8* field_38;
-};
-PKMN_OFFSET_ASSERT(Unk_15f14b0_Self_8, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_15f14b0_Self_8, field_38, 0x38);
 struct Unk_24510d8 {
     virtual ~Unk_24510d8();
     virtual void vf2();
@@ -107,30 +83,6 @@ struct Unk_27f3b38_Data {
 };
 PKMN_OFFSET_ASSERT(Unk_27f3b38_Data, field_2b8, 0x2b8);
 PKMN_OFFSET_ASSERT(Unk_27f3b38_Data, field_2c0, 0x2c0);
-struct Unk_160dd90_Arg1 {
-    u64 _0[0x1];
-    u32 field_8;
-    u8 _c[0x4];
-    Unk_160dd90_Arg1* field_10;
-    Unk_160dd90_Arg1* field_18;
-    u8 _20[0x1b8];
-    u64 field_1d8;
-};
-PKMN_OFFSET_ASSERT(Unk_160dd90_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Arg1, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Arg1, field_1d8, 0x1d8);
-struct Unk_160dd90_Self {
-    u64 _0[0x2];
-    Unk_160dd90_Arg1* field_10;
-    Unk_160dd90_Arg1* field_18;
-    Unk_160dd90_Arg1* field_20;
-    u64 field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_160dd90_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_160dd90_Self, field_28, 0x28);
 struct Unk_1614340_Self {
     u64 _0[0xb];
     u64 field_58;
@@ -142,53 +94,14 @@ PKMN_OFFSET_ASSERT(Unk_1614340_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_1614340_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1614340_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_1614340_Self, field_70, 0x70);
-struct Unk_1623c10_Self_0;
-struct Unk_1623c10_Self_0 {
-    Unk_1623c10_Self_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1623c10_Self_0, field_0, 0x0);
 u32* Unk_6a5230(void*);
 Unk_160b5c0_Self_b8 Unk_15b8d60();
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
 extern Unk_27f3b38_Data Unk_27f3b38;
-extern u64 Unk_27f3570;
 void Unk_15baaf0_set(Unk_15baaf0*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 namespace std { inline namespace __1 { template <class T0> void __tree_balance_after_insert(T0, T0); }}
-
-// 0x71015f14b0
-Unk_2452e38::~Unk_2452e38() {
-    Unk_15f14b0_Self_8* p0 = field_8;
-    Unk_15f14b0_Self_8* p1 = field_18;
-    if (p1 == p0) {
-        return;
-    }
-    u64 v0 = field_20;
-    Unk_15f14b0_Self_8* p2 = p0;
-    u64 v1 = v0;
-    do {
-        Unk_15f14b0_Self_8* p3 = p2->field_30;
-        Unk_15f14b0_Self_8* p4 = p2->field_38;
-        if (p4 != nullptr) {
-            p4->field_30 = p3;
-        }
-        p2->field_38 = nullptr;
-        if (p3 != nullptr) {
-            p3->field_38 = p4;
-        }
-        p2->field_30 = nullptr;
-        if (Unk_Get(field_8) == p2) {
-            field_8 = p3;
-        }
-        if (field_10 == p2) {
-            field_10 = p4;
-        }
-        p2 = p3;
-        v1 = v1 - 1;
-    } while (p1 != p2);
-    field_20 = v1;
-}
 
 // 0x710160b5c0
 Unk_24519c8::Unk_24519c8() : Unk_24510d8(8) {
@@ -223,32 +136,6 @@ Unk_24519c8::Unk_24519c8() : Unk_24510d8(8) {
     field_c0 = 0;
     field_c8 = 0;
     field_40 = 0;
-}
-
-// 0x710160dd90
-void Unk_160dd90(Unk_160dd90_Self* a0, Unk_160dd90_Arg1* a1, bool a2) {
-    if (a1->field_18 != nullptr) {
-        return;
-    }
-    if (a1->field_10 != nullptr) {
-        return;
-    }
-    if (a0->field_10 == a1) {
-        return;
-    }
-    Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(a1->field_8), 1);
-    if (a0->field_10 != a0->field_20) {
-        a0->field_18->field_10 = a1;
-        a1->field_18 = Unk_Get(a0->field_18);
-    } else {
-        a0->field_10 = a1;
-    }
-    a0->field_18 = a1;
-    ++a0->field_28;
-    if (!a2) {
-        return;
-    }
-    a1->field_1d8 = Unk_27f3570;
 }
 
 // 0x7101614340
