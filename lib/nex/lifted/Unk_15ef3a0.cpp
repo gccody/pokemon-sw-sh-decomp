@@ -41,50 +41,6 @@ PKMN_OFFSET_ASSERT(Unk_15ef8a0_Self, field_30, 0x30);
 struct Unk_2451a60 {
     Unk_2451a60(u64, u32, u32, u64, u32);
 };
-struct Unk_160b190_Self_10;
-struct Unk_160b190_Self_18;
-struct Unk_160b190_Self {
-    u8 _0[0x9];
-    u8 field_9;
-    u8 _a[0x6];
-    Unk_160b190_Self_10* field_10;
-    Unk_160b190_Self_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_160b190_Self, field_9, 0x9);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self, field_18, 0x18);
-struct Unk_160b190_Self_18_c0;
-struct Unk_160b190_Self_18 {
-    virtual void vf0();
-    virtual void vf1();
-    u32 field_8;
-    u8 _c[0xb4];
-    Unk_160b190_Self_18_c0* field_c0;
-};
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_18, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_18, field_c0, 0xc0);
-struct Unk_160b190_Self_10 {
-    u64 _0[0x1];
-    u8 field_8[0x8];
-    void* field_10;
-    u8 _18[0x8];
-    u8 field_20[0x8];
-    void* field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_10, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_10, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_10, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_10, field_28, 0x28);
-struct Unk_160b190_Self_18_c0 {
-    u64 _0[0x1e];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_160b190_Self_18_c0, field_f0, 0xf0);
-struct Unk_24519a8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_24519a8() {}
-};
 namespace nn { namespace nex {
 struct PseudoGlobalVariableRoot {
     virtual ~PseudoGlobalVariableRoot();
@@ -245,13 +201,10 @@ struct Unk_1624c30_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1624c30_Self, field_10, 0x10);
 struct Unk_1624c30_Self_10_0;
-u32 Unk_15ece10(void*, u32, u8);
 void Unk_15b6e10(void*);
 Unk_2452778* Unk_15b6dc0(u64);
 Unk_2452778* Unk_15bbf80(u64, u32);
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_1611dc0(void*, Unk_1611dc0_Node*);
-void Unk_1611e10(void*, Unk_1611e10_Node*);
 void Unk_15b9390(void*);
 extern u8 Unk_27f9198 __attribute__((visibility("hidden")));
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -290,30 +243,6 @@ Unk_2452778* Unk_15ef8a0(void* a0, u32 a1) {
     p0->field_40 = -48;
     p0->field_fa = a1 & 0xf;
     return p0;
-}
-
-// 0x710160b190
-void Unk_160b190(void* a0) {
-    Unk_160b190_Self* self = static_cast<Unk_160b190_Self*>(a0);
-    new (self) Unk_24519a8;
-    if (self->field_9 != 0) {
-        Unk_160b190_Self_18* p0 = self->field_18;
-        Unk_160b190_Self_18_c0* p1 = p0->field_c0;
-        if (p1 != nullptr) {
-            self->field_9 = ~Unk_15ece10(p1->field_f0, p0->field_8, 1) & 1;
-        }
-    }
-    Unk_160b190_Self_10* p2 = self->field_10;
-    if (p2 != nullptr) {
-        Unk_1611dc0(p2->field_20, static_cast<Unk_1611dc0_Node*>(p2->field_28));
-        Unk_1611e10(p2->field_8, static_cast<Unk_1611e10_Node*>(p2->field_10));
-        Unk_15b6e10(p2);
-    }
-    Unk_160b190_Self_18* p3 = self->field_18;
-    if (p3 != nullptr) {
-        p3->vf1();
-    }
-    Unk_15b6e10(self);
 }
 
 // 0x7101616910

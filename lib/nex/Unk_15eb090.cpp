@@ -15,6 +15,7 @@
 
 #include "Unk_15b8d60.h"
 #include "Unk_2451170.h"
+#include "Unk_24519c8.h"
 #include "Unk_2451a60.h"
 
 namespace nn {
@@ -192,7 +193,6 @@ nn::nex::PseudoGlobalVariable<u8> Unk_27f9090(6);
 // The stream of the messages sent outside of a connection: whom they come from, and
 // where they go. It is in this file: the guard and the address of Unk_27f9108_Get (0x71027f90b8
 // and 0x71027f9108) are around the two static variables above.
-using nn::nex::InetAddress;
 
 namespace nn {
 namespace nex {
@@ -215,19 +215,6 @@ struct Unk_1618410;
 void Unk_1618410_call(Unk_1618410* self, u16 port);
 void Unk_1618620(void* self, u64);
 
-template <typename K, typename V>
-using Unk_160bf20_Map = std::map<K, V, std::less<K>, nn::nex::MemAllocator<std::pair<const K, V>>>;
-typedef Unk_160bf20_Map<InetAddress, u16> Unk_1615a50_Map;
-typedef Unk_160bf20_Map<InetAddress, Unk_15b8d60_Time> Unk_1615b60_Map;
-typedef std::pair<InetAddress, InetAddress> Unk_1615c70_Key;
-typedef Unk_160bf20_Map<Unk_1615c70_Key, Unk_15b8d60_Time> Unk_1615c70_Map;
-// An address, and a number the lookups renew.
-struct Unk_1616220_Value {
-    InetAddress field_0;
-    u32 field_90;
-};
-PKMN_OFFSET_ASSERT(Unk_1616220_Value, field_90, 0x90);
-typedef Unk_160bf20_Map<InetAddress, Unk_1616220_Value> Unk_1616220_Map;
 extern template Unk_1615a50_Map::__base::iterator Unk_1615a50_Map::__base::find<InetAddress>(const InetAddress&);
 extern template Unk_1615b60_Map::__base::iterator Unk_1615b60_Map::__base::find<InetAddress>(const InetAddress&);
 extern template Unk_1615c70_Map::__base::iterator Unk_1615c70_Map::__base::find<Unk_1615c70_Key>(const Unk_1615c70_Key&);
@@ -255,77 +242,10 @@ struct Unk_15f0830_Self;
 bool Unk_15ef520(Unk_15f0830_Self* self, const InetAddress& key, const InetAddress& address, bool replace);
 bool Unk_15f0830(Unk_15f0830_Self* self, const InetAddress& key);
 
-struct Unk_160b690_Socket_10 {
-    u64 field_0;
-    Unk_160bf20_Map<u16, InetAddress> field_8;
-    Unk_1615a50_Map field_20;
-};
-struct Unk_160b690_Socket {
-    u8 _0[0x10];
-    Unk_160b690_Socket_10* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_160b690_Socket_10, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_160b690_Socket, field_10, 0x10);
-
-class Unk_24519c8_Transport {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual bool vf13(u32 a1, u32 a2, u32 kind, u8 a4, u8 a5, Unk_2451a60* packet, bool a7);
-    virtual bool vf14(u32 a1, u32 a2, nn::nex::Buffer* data, const InetAddress* from);
-    virtual Unk_160b690_Socket* vf15();
-};
-
 static inline InetAddress& Unk_27f9108_Get() {
     static InetAddress address("255.0.0.0", 0);
     return address;
 }
-
-namespace nn { namespace nex {
-class Stream : public RootObject {
-public:
-    // 0x71015d7fb0
-    ~Stream() override {}
-    virtual bool vf2(u32 a1, u64 a2, Unk_2451a60* packet);
-    virtual void vf3(const u64* time);
-    virtual u32 vf4();
-    u32 field_8;
-};
-PKMN_OFFSET_ASSERT(Stream, field_8, 0x8);
-}}
-
-class Unk_24519c8 : public nn::nex::Stream {
-public:
-    ~Unk_24519c8() override;
-    bool vf2(u32 a1, u64 a2, Unk_2451a60* packet) override;
-    void vf3(const u64* time) override;
-    void Unk_160bf20();
-    Unk_1615c70_Map field_10;
-    Unk_1615b60_Map field_28;
-    s64 field_40;
-    nn::nex::CriticalSection field_48;
-    u8 field_90[8];
-    Unk_1616220_Map field_98;
-    u32 field_b0;
-    u64 field_b8;
-    Unk_24519c8_Transport* field_c0;
-    bool (*field_c8)(InetAddress* from, InetAddress* to, Unk_2451a60* packet);
-};
-PKMN_OFFSET_ASSERT(Unk_24519c8, field_c8, 0xc8);
-PKMN_OFFSET_ASSERT(Unk_24519c8, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_24519c8, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_24519c8, field_98, 0x98);
 
 // 0x7101610060 (D2), 0x71016100b0 (D0). The maps' trees are destroyed by 0x71016124b0,
 // 0x7101611ec0 and 0x7101611e60.
@@ -333,7 +253,7 @@ Unk_24519c8::~Unk_24519c8() {}
 
 // 0x710160b690
 bool Unk_24519c8::vf2(u32 a1, u64, Unk_2451a60* packet) {
-    Unk_160b690_Socket* socket = field_c0->vf15();
+    Unk_24519a8* socket = field_c0->vf15();
     nn::nex::Buffer* data = reinterpret_cast<nn::nex::Buffer*>(packet->field_138);
     if (data == nullptr || data->m_size < 13) {
         return false;
