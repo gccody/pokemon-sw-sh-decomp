@@ -102,7 +102,12 @@ struct Unk_2385828 {
     Unk_2385828() {}
 };
 Unk_24bcaf8_Data_0* Unk_3045e0(s32, u64);
-void Unk_358ea0(void*, u64, u32);
+struct Unk_358ea0_Key {
+    u64 field_0;
+    u32 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_358ea0_Key, 0x10);
+void Unk_358ea0(void*, Unk_358ea0_Key);
 void Unk_368b20(u32, u64, u32, u32, u32, void*, u32, bool);
 void Unk_3e7c70(void*);
 void Unk_3e7c30(void*);
@@ -156,7 +161,7 @@ bool Unk_3f4a50(void* a0, u32 a1) {
             } else {
                 p6 = p1;
             }
-            Unk_358ea0(p6->field_60, self->field_8->field_48, a1);
+            Unk_358ea0(p6->field_60, Unk_358ea0_Key{self->field_8->field_48, a1});
         }
     }
     Unk_368b20(a1, self->field_8->field_48, 3, 0, 0xab, nullptr, 0, false);

@@ -172,7 +172,7 @@ struct Unk_1399b40_Arg3 {
     virtual void vf23();
 };
 struct Unk_239a720 {
-    Unk_239a720(void*, u64, u32);
+    Unk_239a720(void*, u64, bool);
     u64 _0[0x1];
     Unk_1399b40_Arg3* field_8;
     Unk_239a720* field_10;
@@ -227,7 +227,7 @@ u64 Unk_1399b40(void* a0, void* a1, u64 a2, void* a3) {
         if (r1 == nullptr) {
             p3_->vf23();
         }
-        new (r1) Unk_239a720(a1, a2, 0);
+        new (r1) Unk_239a720(a1, a2, false);
         r1->field_8 = p3_;
         r1->field_10 = r1;
         r1->field_18 = 0xb0;
@@ -252,7 +252,7 @@ u64 Unk_1399b40(void* a0, void* a1, u64 a2, void* a3) {
         if (r3 == nullptr) {
             p1->vf23();
         }
-        new (r3) Unk_239a720(a1, a2, 0);
+        new (r3) Unk_239a720(a1, a2, false);
         r3->field_8 = p1;
         r3->field_10 = r3;
         r3->field_18 = 0xb0;
