@@ -107,7 +107,7 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
+    virtual Unk_165e060 vf9();
     virtual Unk_165e060 vf10(const Unk_173d270_arg1* event);
     virtual u32 vf11();
     virtual u64 vf12();  // field_30
@@ -166,6 +166,7 @@ public:
 
     ~RttProtocol() override;
     u32 vf4() override;  // 0x58
+    Unk_165e060 vf9() override;  // what it does each frame
     Unk_165e060 vf10(const Unk_173d270_arg1* event) override;
     Unk_165e060 Unk_1748160(u8 index);         // sends a request
     void Unk_1748260(const Message* message);  // receives one, or the answer
