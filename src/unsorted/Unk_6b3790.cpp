@@ -3,67 +3,67 @@
 
 class Unk_23a31f8 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 };
 class Unk_23a3238 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 };
 class Unk_23a3278 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 };
 class Unk_23a32b8 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 
     u32 field_10;
 };
 class Unk_23a32f8 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 };
 class Unk_23a3338 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 };
 class Unk_23a3378 : public Unk_23a2cd8_State {
 public:
-    u32 vf0() override;
-    void vf1() override;
-    u32 vf2() override;
-    void vf3() override;
-    void vf4() override;
+    bool vf0() override;
+    u32 vf1() override;
+    bool vf2() override;
+    Unk_23a2cd8_Next vf3() override;
+    bool vf4() override;
     const char* vf5() override;
 
     Unk_23a2cd8* field_10 = nullptr;
