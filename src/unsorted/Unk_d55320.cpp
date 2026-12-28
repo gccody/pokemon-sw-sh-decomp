@@ -62,7 +62,9 @@ struct Unk_d55320_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_d55320_S0, field_b20, 0xb20);
 bool Unk_d087b0(void*);
-bool Unk_e37b80(void*, void*, u32, u32);
+struct Unk_239a418_Handle;
+struct Unk_e37b80_Slot;
+bool Unk_e37b80(const Unk_239a418_Ref<Unk_239a418_Handle>&, Unk_e37b80_Slot*, s32, bool);
 
 inline Unk_d55320_S0* Unk_d55320_As(Unk_d55320_Arg1_0_60* p) {
     return Unk_d087b0(p->vf0()) ? reinterpret_cast<Unk_d55320_S0*>(reinterpret_cast<u64>(p) - 0x50)
@@ -79,7 +81,8 @@ bool Unk_d55320(void* a0, void* a1) {
     bool r1;
     {
         Unk_239a418_Ref<Unk_d55320_Arg1_0> l0(p1);
-        r1 = Unk_e37b80(&l0, self->field_6b0, 4, off);
+        r1 = Unk_e37b80(reinterpret_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(l0),
+                        reinterpret_cast<Unk_e37b80_Slot*>(self->field_6b0), 4, off);
     }
     if (!r1) {
         return false;
