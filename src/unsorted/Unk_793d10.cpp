@@ -80,7 +80,7 @@ bool Unk_7940c0(Unk_23a8158* self, f32 arg1) {
     s64 index = Unk_791a00(Unk_24ba4f0, self, false);
     if (index == -1)
         return false;
-    return Unk_793930(Unk_27ce848, index, arg1);
+    return Unk_793930(Unk_27ce848, arg1, index);
 }
 
 // Slot 6.

@@ -87,7 +87,7 @@ void Unk_660900(void* a0) {
 }
 
 // 0x7100675390
-bool Unk_675390(void* a0, u64 a1) {
+bool Unk_675390(void* a0, u64 a1, f32) {
     Unk_675390_Self* self = static_cast<Unk_675390_Self*>(a0);
     if (a1 == static_cast<u64>(-1)) {
         return false;

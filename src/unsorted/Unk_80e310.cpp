@@ -8,7 +8,7 @@ void Unk_812bd0(Unk_812bf0*);
 void Unk_812c50_add(Unk_812bf0*, u8);
 const u8* Unk_812bf0_get(Unk_812bf0*, u32);
 void Unk_816320(u64, u16, ...);
-void Unk_8150c0(u64, u32, ...);
+void Unk_8150c0(u64, u16, ...);
 u8 Unk_80d940_call(void*, void*);
 
 struct Unk_812bf0 {

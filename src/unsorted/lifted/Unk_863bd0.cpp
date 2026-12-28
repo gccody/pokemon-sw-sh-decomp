@@ -25,7 +25,7 @@ void* Unk_7fe230_call(const Unk_7fe230*, u8, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_8127d0(const Unk_811d90_Self*, u32, u32);
 u64 Unk_82a9d0_getField18(const Unk_82a9d0*);
-void Unk_8150c0(u64, u32, ...);
+void Unk_8150c0(u64, u16, ...);
 
 // 0x7100863bd0
 void Unk_863bd0(Unk_23b12e0* a0, Unk_23acc98_Result&, const Unk_863bd0_Arg& a2) {

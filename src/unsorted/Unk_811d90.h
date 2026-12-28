@@ -17,4 +17,4 @@ PKMN_OFFSET_ASSERT(Unk_811d90_Self, field_20, 0x20);
 
 // Queues command `cmd` with its arguments: it's variadic (it saves x2..x7 and
 // q0..q7 into its va_list area, and its callers pass 1 to 7 arguments).
-void Unk_8150c0(u64 que, u32 cmd, ...);
+void Unk_8150c0(u64 que, u16 cmd, ...);

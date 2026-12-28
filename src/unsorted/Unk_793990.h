@@ -57,7 +57,7 @@ bool Unk_793640(Unk_793990_Manager* self, s64 index, const Unk_5cfaf0_Name& name
 bool Unk_7936f0(Unk_793990_Manager* self, s64 index);
 bool Unk_793740(Unk_793990_Manager* self, const void* arg1, u64 arg2, u64 arg3, s64 index);
 u32 Unk_7938b0(Unk_793990_Manager* self, const void* arg1, s64 index);
-bool Unk_793930(Unk_793990_Manager* self, s64 index, f32 arg2);
+bool Unk_793930(Unk_793990_Manager* self, f32 arg1, s64 index);
 bool Unk_793990(Unk_793990_Manager* self, const Unk_5cfaf0_Name* name, f32 decibels, s64 index);
 bool Unk_793ac0(u64 manager, u64 value, u64 index);
 bool Unk_793b20(u64 manager, u64 name, f32 arg2, u64 index, u32 arg3);

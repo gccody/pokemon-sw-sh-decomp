@@ -20,6 +20,23 @@ extern const u8 Unk_1f12a80[0xbd] __attribute__((visibility("hidden")));
 
 void Unk_8151d0(Unk_8151d0_Que* que, u16 id, u8 format, const u32* args);
 
+// 0x71008150c0
+// Queues command `cmd` with as many arguments as its format counts; formats
+// 0x10 and 0x20 have nine.
+void Unk_8150c0(u64 que, u16 cmd, ...) {
+    if (cmd >= 0xbd)
+        return;
+    u8 format = Unk_1f12a80[cmd];
+    u32 count = format == 0x10 || format == 0x20 ? 9 : format & 0xf;
+    u32 args[16] = {};
+    va_list list;
+    va_start(list, cmd);
+    for (u32 i = 0; i < count; ++i)
+        args[i] = va_arg(list, u32);
+    va_end(list);
+    Unk_8151d0(reinterpret_cast<Unk_8151d0_Que*>(que), cmd, format, args);
+}
+
 // 0x7100816320
 void Unk_816320(u64 que, u16 id, ...) {
     u8 format = Unk_1f12a80[id];
