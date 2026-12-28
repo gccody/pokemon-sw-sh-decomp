@@ -65,14 +65,14 @@ void* Unk_37b470(Unk_37b470_T* self, Unk_24df148_Config config) {
     return nullptr;
 }
 
-static inline bool Unk_3d3850_HasTable(Unk_37b470_T* tables, Unk_24df148_Config config) {
+inline bool Unk_3d3850_HasTable(Unk_37b470_T* tables, Unk_24df148_Config config) {
     return tables->field_78.Exists(config) != nullptr || Unk_37b470(tables, config) != nullptr;
 }
 
-static inline u32 Unk_3d3850_Channels(Unk_24df148_Config config) { return config.field_0_0; }
+inline u32 Unk_3d3850_Channels(Unk_24df148_Config config) { return config.field_0_0; }
 
 // The configuration without one of its channels.
-static inline Unk_24df148_Config Unk_3d3850_Without(Unk_24df148_Config config, u32 channel) {
+inline Unk_24df148_Config Unk_3d3850_Without(Unk_24df148_Config config, u32 channel) {
     u32 mask = config.field_0_12 & ~(1u << channel);
     u32 removed = (config.field_0_12 - mask) >> channel;
     config.field_0_0 -= removed;
@@ -81,17 +81,17 @@ static inline Unk_24df148_Config Unk_3d3850_Without(Unk_24df148_Config config, u
 }
 
 // The gains are rows of the output's channels, in fours.
-static inline f32* Unk_3d3850_Row(f32* gains, u32 channel, u32 out) {
+inline f32* Unk_3d3850_Row(f32* gains, u32 channel, u32 out) {
     return gains + channel * ((out + 3) & ~3u);
 }
 
-static inline void Unk_3d3850_Zero(f32* gains, u32 in, u32 out) {
+inline void Unk_3d3850_Zero(f32* gains, u32 in, u32 out) {
     u32 count = in * ((out + 3) & ~3u);
     if (count != 0)
         memset(gains, 0, count * sizeof(f32));
 }
 
-static inline Unk_3d3850_Vector Unk_3d3850_Cross(const Unk_3d3850_Vector& a,
+inline Unk_3d3850_Vector Unk_3d3850_Cross(const Unk_3d3850_Vector& a,
                                                  const Unk_3d3850_Vector& b) {
     return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
 }
@@ -167,7 +167,6 @@ u32 Unk_3d3bf0(Unk_24df148_Sub* self, f32 azimuth, f32 elevation, f32 spread, f3
 }
 
 // 0x71003d3d40
-// NON_MATCHING: the order of the listener's loads
 u32 Unk_3d3d40(Unk_24df148_Bus* self, const Unk_3d3850_Transform& source,
                const Unk_3d3850_Transform& listener, f32 center, f32 spread, f32 focus,
                Unk_24df148_Config in, u32 arg4, Unk_24df148_Config out, f32* gains) {
@@ -182,7 +181,6 @@ u32 Unk_3d3d40(Unk_24df148_Bus* self, const Unk_3d3850_Transform& source,
 }
 
 // 0x71003d3e40
-// NON_MATCHING: the order of the listener's loads
 u32 Unk_3d3e40(Unk_24df148_Sub* self, const Unk_3d3850_Transform& source,
                const Unk_3d3850_Transform& listener, f32 center, f32 spread, f32 focus,
                Unk_24df148_Config in, u32 arg4, Unk_24df148_Config out, f32* gains) {
