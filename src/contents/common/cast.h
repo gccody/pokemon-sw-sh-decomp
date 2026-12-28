@@ -28,3 +28,12 @@ T* Unk_DynamicCast(U* object) {
         return nullptr;
     return static_cast<T*>(interface);
 }
+
+// The object as a T that it has to be: a reference, so the callers' first use of
+// it drops the checks for null.
+template <class T>
+T& Unk_DynamicCastRef(Unk_239a498* object) {
+    if (object == nullptr || !Unk_61a530<T>(object))
+        object = nullptr;
+    return static_cast<T&>(*object);
+}

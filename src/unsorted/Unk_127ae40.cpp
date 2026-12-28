@@ -6,6 +6,7 @@
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_LockHandle.h"
 #include "unsorted/Unk_1127d00.h"
+#include "unsorted/Unk_2427f68.h"
 
 struct Unk_127b5c0;
 [[gnu::visibility("hidden")]] void Unk_127b5c0_update(const Unk_127b5c0*);
@@ -48,15 +49,6 @@ struct Unk_127b920;
 struct Unk_127b920_arg1;
 [[gnu::visibility("hidden")]] void Unk_127b920_set(const Unk_127b920*, Unk_127b920_arg1*);
 
-class Unk_2427960 : public Unk_239a418 {
-public:
-    static Unk_239a418_Type* Unk_GetType();
-    Unk_1127d00_Owner* field_60;
-};
-PKMN_OFFSET_ASSERT(Unk_2427960, field_60, 0x60);
-
-struct Unk_125a0f0;
-
 // The camp's player (Unk_27ea718): its type, whose getter is inlined.
 class Unk_27d8f98 {
 public:
@@ -83,9 +75,6 @@ Unk_239a418_Ref<Unk_239a418>* Unk_115b9f0_getField328Ptr(Unk_115b9f0*);
 struct Unk_1179ec0;
 bool Unk_1179ec0_getField58(const Unk_1179ec0*);
 Unk_239a418_Ref<Unk_239a418> Unk_125b840(void*);
-struct Unk_2427f68_30;
-Unk_239a418_Ref<Unk_239a418> Unk_e7eb10(u64 owner, u32 id);
-void Unk_13149a0(void*, u32, void*);
 
 [[gnu::visibility("hidden")]] bool Unk_127c030(void*);
 [[gnu::visibility("hidden")]] void Unk_127c160_update();
@@ -93,36 +82,6 @@ struct Unk_127c170;
 [[gnu::visibility("hidden")]] void Unk_127c170_set(const Unk_127c170*, Unk_127c170*);
 struct Unk_127c180;
 [[gnu::visibility("hidden")]] void Unk_127c180_set(const Unk_127c180*, Unk_127c180*);
-
-// A callable of the view: what it runs, and what it keeps.
-class Unk_2427f68_Callable : public Unk_23d4470_Callable {
-public:
-    template <class Captured, class Call, class Dispose, class Copy, class Move>
-    Unk_2427f68_Callable(const Captured& captured,
-                         Call* call,
-                         Dispose* dispose,
-                         Copy* copy,
-                         Move* move) {
-        new (field_20) Captured(captured);
-        field_0 = reinterpret_cast<u64>(call);
-        field_8 = reinterpret_cast<void (*)(void*)>(dispose);
-        field_10 = reinterpret_cast<u64>(copy);
-        field_18 = reinterpret_cast<u64>(move);
-    }
-};
-
-class Unk_2427f68 {
-public:
-    void Unk_1263070(const Unk_239a418_Ref<Unk_2427f68_30>& messages);
-    void Unk_12630d0(const u64& message);
-    void Unk_1263340(const u64& message);
-    void* Unk_1263300();
-    void Unk_12633f0(f32 x, f32 y);
-    void Unk_12635b0(u32 kind);
-    void Unk_1263640();
-    void Unk_1263a40(const Unk_2427f68_Callable& callable);
-};
-Unk_2427f68* Unk_125a0f0_getField90(const Unk_125a0f0*);
 
 namespace {
 
@@ -147,19 +106,6 @@ struct Unk_127b9b0_Choice {
 };
 PKMN_OFFSET_ASSERT(Unk_127b9b0_Choice, field_8, 0x8);
 
-// Lets go of the callable kept under `hash`: whether there was one.
-inline bool Unk_127ae40_Take(Unk_1127d00_Owner* owner, u64 hash) {
-    owner->field_60.Lock();
-    Unk_1127d00_Entry* entry = owner->Unk_1127fc0(hash);
-    bool found = false;
-    if (entry != owner->field_80 + 16) {
-        entry->field_10.~Unk_23d4470_Callable();
-        found = true;
-    }
-    owner->field_60.Unlock();
-    return found;
-}
-
 }  // namespace
 
 // 0x710127ae40
@@ -169,7 +115,7 @@ bool Unk_127ae40(void* a0) {
     Unk_2427f68* view = Unk_125a0f0_getField90(reinterpret_cast<const Unk_125a0f0*>(camp));
     switch (static_cast<u32>(self->field_78)) {
         case 0:
-            if (Unk_127ae40_Take(camp->field_60, 0xf59c7a537bce72b0))
+            if (Unk_TakeOnce(camp->field_60, 0xf59c7a537bce72b0))
                 self->field_78 = self->field_78 + 1;
             break;
         case 1:
@@ -213,7 +159,7 @@ bool Unk_127ae40(void* a0) {
         default:
             break;
     }
-    return Unk_127ae40_Take(camp->field_60, 0x86b9cd40be33023d);
+    return Unk_TakeOnce(camp->field_60, 0x86b9cd40be33023d);
 }
 
 // 0x710127b9b0

@@ -52,26 +52,24 @@ void Unk_5cf8f0(nn::os::LightEventType*);
 void Unk_5cf8e0(nn::os::LightEventType*);
 
 // 0x710127d1b0
-bool Unk_127d1b0(void* a0, u64 a1, u64 a2) {
+bool Unk_127d1b0(Unk_1127d00_Owner* a0, u64 a1, u64* a2) {
     u64 r0 = nn::os::GetCurrentThread();
     u64 c0 = 0;
-    bool b0 = __atomic_compare_exchange_n(&static_cast<Unk_1127d00_Owner*>(a0)->field_70, &c0, r0,
-                                          false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+    bool b0 = __atomic_compare_exchange_n(&a0->field_70, &c0, r0, false, __ATOMIC_ACQUIRE,
+                                          __ATOMIC_ACQUIRE);
     if (!b0) {
         bool b1;
         do {
-            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(
-                static_cast<Unk_1127d00_Owner*>(a0)->field_64));
+            Unk_5cf8f0(reinterpret_cast<nn::os::LightEventType*>(a0->field_64));
             u64 c1 = 0;
-            b1 = __atomic_compare_exchange_n(&*&static_cast<Unk_1127d00_Owner*>(a0)->field_70, &c1,
-                                             r0, false, __ATOMIC_ACQUIRE, __ATOMIC_ACQUIRE);
+            b1 = __atomic_compare_exchange_n(&*&a0->field_70, &c1, r0, false, __ATOMIC_ACQUIRE,
+                                             __ATOMIC_ACQUIRE);
         } while (!b1);
     }
-    Unk_127d1b0_Self_980* r1 = static_cast<Unk_1127d00_Owner*>(a0)->Unk_1127fc0(a1);
+    Unk_127d1b0_Self_980* r1 = a0->Unk_1127fc0(a1);
     bool v1;
-    if (r1 !=
-        reinterpret_cast<Unk_127d1b0_Self_980*>(static_cast<Unk_1127d00_Owner*>(a0)->field_980)) {
-        Unk_Invoke<void>(r1->field_10, a2, *&Unk_27ee250());
+    if (r1 != reinterpret_cast<Unk_127d1b0_Self_980*>(a0->field_980)) {
+        Unk_Invoke<void>(r1->field_10, reinterpret_cast<u64>(a2), *&Unk_27ee250());
         u64 v0 = r1->field_18;
         if (v0 != 0) {
             memset(r1->field_10, 0, 0x20);
@@ -83,8 +81,7 @@ bool Unk_127d1b0(void* a0, u64 a1, u64 a2) {
     } else {
         v1 = false;
     }
-    __atomic_exchange_n(&*&static_cast<Unk_1127d00_Owner*>(a0)->field_70, 0, __ATOMIC_RELEASE);
-    Unk_5cf8e0(
-        reinterpret_cast<nn::os::LightEventType*>(static_cast<Unk_1127d00_Owner*>(a0)->field_64));
+    __atomic_exchange_n(&*&a0->field_70, 0, __ATOMIC_RELEASE);
+    Unk_5cf8e0(reinterpret_cast<nn::os::LightEventType*>(a0->field_64));
     return v1;
 }
