@@ -30,16 +30,20 @@ struct Unk_1616220_Value {
     nn::nex::InetAddress field_0;
     u32 field_90;
 };
+PKMN_OFFSET_ASSERT(Unk_1616220_Value, field_90, 0x90);
 typedef std::map<nn::nex::InetAddress, Unk_1616220_Value, std::less<nn::nex::InetAddress>, nn::nex::MemAllocator<std::pair<const nn::nex::InetAddress, Unk_1616220_Value>>> Unk_1616220_Map;
 struct Unk_160b230_Self_18 {
     u8 _0[0x98];
     Unk_1616220_Map field_98;
     u32 field_b0;  // what the values get
 };
+PKMN_OFFSET_ASSERT(Unk_160b230_Self_18, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_160b230_Self_18, field_b0, 0xb0);
 struct Unk_160b230_Self {
     u8 _0[0x18];
     Unk_160b230_Self_18* field_18;
 };
+PKMN_OFFSET_ASSERT(Unk_160b230_Self, field_18, 0x18);
 class Unk_15db3d0_Object {
 public:
     virtual void vf0();
@@ -65,7 +69,6 @@ u32 Unk_15dff90(Unk_15dff90_Self* self, u32 id);
 struct Unk_15e00d0_Self;
 u32 Unk_15e00d0(Unk_15e00d0_Self* self, u32 id);
 u64 Unk_15ea560(void* url, u64 name, u64 other);
-bool Unk_15dbdc0(void* self, nn::nex::StationURL* url);
 Unk_Time Unk_15bead0(u32 timeout);
 extern const s32 Unk_2450f68;
 extern bool Unk_2450be0;
@@ -123,7 +126,10 @@ public:
     virtual void vf11();
     virtual void vf12(const u32& id, const bool& ok, const u32& state, const u32& reason);
 };
-struct Unk_15daa60_Stations {
+struct Unk_15dd3e0_Self {
+    bool Unk_15dbdc0(nn::nex::StationURL url);
+};
+struct Unk_15daa60_Stations : Unk_15dd3e0_Self {
     void Unk_Tell(u32 id, bool ok, u32 kind) {
         if (field_10 != nullptr) {
             u32 state = Unk_15e00d0(reinterpret_cast<Unk_15e00d0_Self*>(this), id);
@@ -133,21 +139,23 @@ struct Unk_15daa60_Stations {
     u32 Unk_Find(nn::nex::StationURL& url) {
         return Unk_15dff90(reinterpret_cast<Unk_15dff90_Self*>(this), Unk_GetField(url, "RVCID"));
     }
-    bool Unk_Ask(nn::nex::StationURL url) { return Unk_15dbdc0(this, &url); }
 
     u8 _0[0x10];
     Unk_15daa60_Sender* field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_15daa60_Stations, field_10, 0x10);
 struct Unk_15daa60_Transport {
     u8 _0[0xe8];
     Unk_15db3d0_Object* field_e8;
     u8 _f0[0xa8];
     Unk_15daa60_Stations* field_198;
 };
+PKMN_OFFSET_ASSERT(Unk_15daa60_Transport, field_198, 0x198);
 struct Unk_15daa60_Holder {
     u8 _0[0x10];
     Unk_15daa60_Transport* field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_15daa60_Holder, field_10, 0x10);
 inline Unk_15daa60_Transport* Unk_GetTransport() { return Unk_GetSingleton<Unk_15daa60_Holder, 1>()->field_10; }
 inline bool Unk_HasTransport() {
     auto* holder = Unk_GetSingleton<Unk_15daa60_Holder, 1>();
@@ -268,7 +276,7 @@ void Unk_2450be8::Unk_15db580() {
             Unk_15cc060(Step(&Unk_2450be8::Unk_15db1b0, ""));
             return;
         }
-        wait = Unk_GetTransport()->field_198->Unk_Ask(*m_url);
+        wait = Unk_GetTransport()->field_198->Unk_15dbdc0(*m_url);
     }
     if (wait) {
         field_258.m_value = Unk_15bead0(Unk_2450f68).m_value;
