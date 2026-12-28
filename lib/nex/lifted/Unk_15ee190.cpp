@@ -147,21 +147,6 @@ struct Unk_160fc50_Self {
     u8 field_298[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_160fc50_Self, field_298, 0x298);
-struct Unk_160fd60_Self {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-    void* field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_160fd60_Self, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_160fd60_Self, field_28, 0x28);
-struct Unk_2451320 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    Unk_2451320() {}
-};
 struct Unk_1612530_Self_20;
 struct Unk_1612530_Self {
     u64 _0[0x2];
@@ -179,11 +164,6 @@ struct nn::nex::InetAddress {
 };
 PKMN_OFFSET_ASSERT(nn::nex::InetAddress, field_a, 0xa);
 PKMN_OFFSET_ASSERT(nn::nex::InetAddress, field_c, 0xc);
-struct Unk_1616330_Self_0;
-struct Unk_1616330_Self_0 {
-    Unk_1616330_Self_0* field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_1616330_Self_0, field_0, 0x0);
 struct Unk_1619a10_Self_b0_10 {
     virtual void vf0();
     virtual void vf1();
@@ -265,7 +245,6 @@ void Unk_15b9390(void*);
 bool Unk_15f68e0(void*, void*, void*);
 extern u32 Unk_1f3d290;
 extern u32 Unk_1f3d294;
-void Unk_16124b0(u64, void*);
 namespace std { inline namespace __1 { template <class T0> void __tree_balance_after_insert(T0, T0); }}
 namespace nn { namespace socket { u16 InetNtohs(u16); }}
 namespace nn { namespace socket { u16 InetHtons(u16); }}
@@ -436,13 +415,6 @@ Unk_2451670::~Unk_2451670() {
 u32 Unk_160fc50(void* a0, void* a1, void* a2) {
     Unk_160fc50_Self* self = static_cast<Unk_160fc50_Self*>(a0);
     return *(Unk_15f68e0(self->field_298, a1, a2) ? &Unk_1f3d290 : &Unk_1f3d294);
-}
-
-// 0x710160fd60
-void Unk_160fd60(void* a0) {
-    Unk_160fd60_Self* self = static_cast<Unk_160fd60_Self*>(a0);
-    new (self) Unk_2451320;
-    Unk_16124b0(reinterpret_cast<u64>(self->field_20), self->field_28);
 }
 
 // 0x7101612530

@@ -221,6 +221,13 @@ typedef Unk_160bf20_Map<InetAddress, u16> Unk_1615a50_Map;
 typedef Unk_160bf20_Map<InetAddress, Unk_15b8d60_Time> Unk_1615b60_Map;
 typedef std::pair<InetAddress, InetAddress> Unk_1615c70_Key;
 typedef Unk_160bf20_Map<Unk_1615c70_Key, Unk_15b8d60_Time> Unk_1615c70_Map;
+// An address, and a number the lookups renew.
+struct Unk_1616220_Value {
+    InetAddress field_0;
+    u32 field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_1616220_Value, field_90, 0x90);
+typedef Unk_160bf20_Map<InetAddress, Unk_1616220_Value> Unk_1616220_Map;
 extern template Unk_1615a50_Map::__base::iterator Unk_1615a50_Map::__base::find<InetAddress>(const InetAddress&);
 extern template Unk_1615b60_Map::__base::iterator Unk_1615b60_Map::__base::find<InetAddress>(const InetAddress&);
 extern template Unk_1615c70_Map::__base::iterator Unk_1615c70_Map::__base::find<Unk_1615c70_Key>(const Unk_1615c70_Key&);
@@ -288,7 +295,8 @@ static inline InetAddress& Unk_27f9108_Get() {
 namespace nn { namespace nex {
 class Stream : public RootObject {
 public:
-    ~Stream() override;
+    // 0x71015d7fb0
+    ~Stream() override {}
     virtual bool vf2(u32 a1, u64 a2, Unk_2451a60* packet);
     virtual void vf3(const u64* time);
     virtual u32 vf4();
@@ -308,7 +316,7 @@ public:
     s64 field_40;
     nn::nex::CriticalSection field_48;
     u8 field_90[8];
-    std::map<u32, u32> field_98;
+    Unk_1616220_Map field_98;
     u32 field_b0;
     u64 field_b8;
     Unk_24519c8_Transport* field_c0;
@@ -317,6 +325,11 @@ public:
 PKMN_OFFSET_ASSERT(Unk_24519c8, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(Unk_24519c8, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_24519c8, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_24519c8, field_98, 0x98);
+
+// 0x7101610060 (D2), 0x71016100b0 (D0). The maps' trees are destroyed by 0x71016124b0,
+// 0x7101611ec0 and 0x7101611e60.
+Unk_24519c8::~Unk_24519c8() {}
 
 // 0x710160b690
 bool Unk_24519c8::vf2(u32 a1, u64, Unk_2451a60* packet) {

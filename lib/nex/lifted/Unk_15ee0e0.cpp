@@ -40,24 +40,11 @@ struct Unk_15bbc10 {
 struct nn::nex::InetAddress {
     ~InetAddress();
 };
-struct Unk_16124b0_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x10];
-    u8 field_20[0x90];
-    u8 field_b0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_16124b0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_16124b0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_16124b0_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_16124b0_Arg1, field_b0, 0xb0);
 void Unk_15cf150(u32);
 void Unk_15ee220(void*);
 void Unk_15bbdb0_wait(Unk_15bbdb0*, Unk_15bbda0*, u32);
 bool Unk_16180c0_get();
 void Unk_15f15e0(void*);
-void Unk_16124b0(u64, void*);
-void Unk_15b9390(void*);
 
 // 0x71015ee0e0
 void Unk_15ee0e0(void* a0) {
@@ -86,19 +73,4 @@ Unk_15bbc10 Unk_15f1580(void* a0) {
     Unk_15f15e0(a0);
     new (&result) Unk_15bbc10(0x10001);
     return result;
-}
-
-// 0x71016124b0
-void Unk_16124b0(u64 a0, void* a1) {
-    Unk_16124b0_Arg1* p1_ = static_cast<Unk_16124b0_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_16124b0(a0, p1_->field_0);
-    Unk_16124b0(a0, p1_->field_8);
-    nn::nex::InetAddress* p0 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_b0);
-    nn::nex::InetAddress* p1 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20);
-    p0->~InetAddress();
-    p1->~InetAddress();
-    Unk_15b9390(p1_);
 }

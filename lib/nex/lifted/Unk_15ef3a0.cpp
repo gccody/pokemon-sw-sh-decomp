@@ -11,40 +11,8 @@ namespace nn { namespace nex { struct CriticalSection; } }
 namespace nn { namespace nex { struct InetAddress; } }
 namespace nn { namespace nex { struct PseudoGlobalVariableRoot; } }
 namespace nn { namespace nex { struct String; } }
-struct Unk_15ef3a0_Self_8;
-struct Unk_15ef3a0_Self {
-    u64 _0[0x1];
-    Unk_15ef3a0_Self_8* field_8;
-    u8 _10[0x1];
-    u8 field_11;
-    u8 _12[0xe];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self, field_11, 0x11);
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self, field_20, 0x20);
-struct Unk_15ef3a0_Self_8_10;
-struct Unk_15ef3a0_Self_8 {
-    virtual void vf0();
-    virtual void vf1();
-    u32 field_8;
-    u8 _c[0x4];
-    Unk_15ef3a0_Self_8_10* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self_8, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self_8, field_10, 0x10);
 struct nn::nex::InetAddress {
     ~InetAddress();
-};
-struct Unk_15ef3a0_Self_8_10 {
-    u64 _0[0x1e];
-    u8 field_f0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ef3a0_Self_8_10, field_f0, 0xf0);
-struct Unk_24512a8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_24512a8() {}
 };
 struct Unk_2452778 {
     virtual void vf0();
@@ -117,15 +85,6 @@ struct Unk_24519a8 {
     virtual void vf1();
     Unk_24519a8() {}
 };
-struct Unk_1611ec0_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x10];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1611ec0_Arg1, field_20, 0x20);
 namespace nn { namespace nex {
 struct PseudoGlobalVariableRoot {
     virtual ~PseudoGlobalVariableRoot();
@@ -287,7 +246,6 @@ struct Unk_1624c30_Self {
 PKMN_OFFSET_ASSERT(Unk_1624c30_Self, field_10, 0x10);
 struct Unk_1624c30_Self_10_0;
 u32 Unk_15ece10(void*, u32, u8);
-void Unk_15d8640(void*);
 void Unk_15b6e10(void*);
 Unk_2452778* Unk_15b6dc0(u64);
 Unk_2452778* Unk_15bbf80(u64, u32);
@@ -295,7 +253,6 @@ extern "C" void* memset(void*, int, unsigned long);
 void Unk_1611dc0(void*, Unk_1611dc0_Node*);
 void Unk_1611e10(void*, Unk_1611e10_Node*);
 void Unk_15b9390(void*);
-void Unk_1611ec0(u64, void*);
 extern u8 Unk_27f9198 __attribute__((visibility("hidden")));
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_1628340(void*);
@@ -304,26 +261,6 @@ namespace nn { namespace socket { u32 InetHtonl(u32); }}
 namespace nn { namespace socket { u16 InetHtons(u16); }}
 void Unk_1618640(void*, void*);
 void Unk_15bbf60(void*);
-
-// 0x71015ef3a0
-void Unk_15ef3a0(void* a0) {
-    Unk_15ef3a0_Self* self = static_cast<Unk_15ef3a0_Self*>(a0);
-    new (self) Unk_24512a8;
-    if (self->field_11 != 0) {
-        Unk_15ef3a0_Self_8* p0 = self->field_8;
-        Unk_15ef3a0_Self_8_10* p1 = p0->field_10;
-        if (p1 != nullptr) {
-            self->field_11 = ~Unk_15ece10(p1->field_f0, p0->field_8, 0xf) & 1;
-        }
-        Unk_15d8640(self);
-    }
-    Unk_15ef3a0_Self_8* p2 = self->field_8;
-    if (p2 != nullptr) {
-        p2->vf1();
-    }
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_20)->~InetAddress();
-    Unk_15b6e10(self);
-}
 
 // 0x71015ef8a0
 Unk_2452778* Unk_15ef8a0(void* a0, u32 a1) {
@@ -377,18 +314,6 @@ void Unk_160b190(void* a0) {
         p3->vf1();
     }
     Unk_15b6e10(self);
-}
-
-// 0x7101611ec0
-void Unk_1611ec0(u64 a0, void* a1) {
-    Unk_1611ec0_Arg1* p1_ = static_cast<Unk_1611ec0_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_1611ec0(a0, p1_->field_0);
-    Unk_1611ec0(a0, p1_->field_8);
-    reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20)->~InetAddress();
-    Unk_15b9390(p1_);
 }
 
 // 0x7101616910
