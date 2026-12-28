@@ -13,6 +13,10 @@ struct Unk_New {
     // Two of the Poke Camp's (the handles by address).
     void* Unk_1125f00(void* allocator, void* a, void* b);
     void* Unk_1126410(void* allocator, void* a, void* b, void* c);
+    // Three of the network battle's.
+    void* Unk_fc9c00(void* allocator, void* a, void* b);
+    void* Unk_fc9e90(void* allocator, void* a, void* b);
+    void* Unk_fca130(void* allocator, void* a, void* b);
 };
 
 // A reference taken over as one to the base.
