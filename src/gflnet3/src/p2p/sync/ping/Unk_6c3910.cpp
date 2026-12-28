@@ -9,6 +9,7 @@
 #include <nn/os.h>
 #include <types.h>
 
+#include "gflnet3/src/p2p/sync/ping/Unk_23a3ec0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_6c2a10.h"
 #include "pia/SessionSearchCriteria.h"
 #include "pia/common/Unk_165e060.h"
@@ -47,7 +48,6 @@ void Unk_16578d0(void*, u32);
 u64* Unk_6a0d90();
 u16 Unk_6a0e70();
 bool Unk_6c2090(const Unk_23a3d58_Base*);
-void Unk_6c5860(void*, void*);
 
 // Pia's session: a job is started, asked for, and gives its result.
 struct Unk_172b1c0;
@@ -628,7 +628,7 @@ bool Unk_23a3e08::Unk_6c4de0() {
         (*it)->vf8(data, sizeof(data));
         Unk_23a3d88 found(data, static_cast<const Unk_23a3d58_Value&>(Unk_6c2020(*it)));
         if (Unk_6c2090(&found) && field_530.Get() != nullptr)
-            Unk_6c5860(field_530.Get(), &found);
+            static_cast<Unk_23a3ec0*>(field_530.Get())->Unk_6c5860(found);
     }
     return true;
 }
