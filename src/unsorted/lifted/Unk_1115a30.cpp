@@ -138,7 +138,14 @@ struct Unk_1115a30_Self_58 {
 };
 PKMN_OFFSET_ASSERT(Unk_1115a30_Self_58, field_48, 0x48);
 void Unk_5cf8d0(nn::os::LightEventType*);
-void Unk_1118710(void*);
+// gflib3/Unk_1114150.h, whose types this file's own ones clash with.
+struct Unk_1114150 {
+    Unk_1114150();
+    ~Unk_1114150();
+
+    u64 _0[0xc0 / 8];
+};
+PKMN_SIZE_ASSERT(Unk_1114150, 0xc0);
 inline Unk_239a418::~Unk_239a418() {
     Unk_1115a30_Self_58* p0 = static_cast<Unk_2418a20*>(this)->field_58;
     if (p0 == nullptr) {
@@ -151,7 +158,7 @@ inline Unk_239a418::~Unk_239a418() {
 // 0x7101115a30
 Unk_2418a20::~Unk_2418a20() {
     Unk_5cf8d0(reinterpret_cast<nn::os::LightEventType*>(field_174));
-    Unk_1118710(field_b0);
+    reinterpret_cast<Unk_1114150*>(field_b0)->~Unk_1114150();
     Unk_1115a30_Self_a8* p1 = field_a8;
     if (p1 != nullptr) {
         reinterpret_cast<Unk_1115a30_Self_a8_48*>(&p1->field_48)->vf3();

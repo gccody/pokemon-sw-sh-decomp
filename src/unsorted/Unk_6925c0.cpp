@@ -57,8 +57,7 @@ const Unk_239a418_Type* Unk_23a1db8::vf_type() {
 // object's destructors: 0x71006925c0 (D2), 0x7100692700 (D0), thunks
 // 0x7100692660/0x71006927a0 (+0x48).
 Unk_239b460_Ref Unk_23a1db8::vf9() {
-    Unk_239a418_Allocator* allocator =
-        field_178 ? reinterpret_cast<Unk_239a418_Allocator*>(field_178) : field_8;
+    Unk_239a418_Allocator* allocator = field_178 ? field_178 : field_8;
     field_198 = Unk_23a1d48_Ref(Unk_New().Create<Unk_23a1d48>(allocator));
     return field_198;
 }

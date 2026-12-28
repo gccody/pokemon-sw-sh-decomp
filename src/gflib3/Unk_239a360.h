@@ -52,7 +52,7 @@ public:
     Unk_239a360_Weak field_160;
     bool field_170;  // done
     bool field_171;
-    u64 field_178;
+    Unk_239a418_Allocator* field_178;  // used in place of field_8 when set
     u64 field_180;
     u64 field_188;
 };

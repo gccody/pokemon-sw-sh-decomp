@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
 
+#include "gflib3/Unk_1114150.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Lock.h"
 
@@ -18,14 +19,6 @@ public:
     virtual void vf8();
 
     u8 _60[0x190 - 0x60];
-};
-
-void Unk_1114150(void* self);
-
-struct Unk_1114150_Self {
-    Unk_1114150_Self() { Unk_1114150(this); }
-
-    u64 field_0[0xc0 / 8];
 };
 
 #include "gflib3/Unk_239a528.h"
@@ -46,7 +39,7 @@ public:
     u64 field_1a8;
 };
 
-// The file it makes (vtable 0x7102399348), 0x270 bytes.
+// The file it makes (vtable 0x7102399348, src/gflib3/Unk_2399348.h), 0x270 bytes.
 class Unk_2399348 : public Unk_2399fa8 {
 public:
     Unk_2399348(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
@@ -56,7 +49,7 @@ public:
     void vf7() override;
     void vf8() override;
 
-    Unk_1114150_Self field_1b0;
+    Unk_1114150 field_1b0;
 };
 PKMN_SIZE_ASSERT(Unk_2399348, 0x270);
 

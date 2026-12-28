@@ -43,7 +43,7 @@ PKMN_OFFSET_ASSERT(Unk_239f3f8, field_228, 0x228);
 // 0x7100656d60
 Unk_239f3f8::Unk_239f3f8(const Unk_5e5840_Key& key, Unk_239a418_Allocator* allocator)
     : Unk_239f3f8_Base(key, allocator) {
-    u64 memory = field_178 != 0 ? field_178 : reinterpret_cast<u64>(field_8);
+    u64 memory = reinterpret_cast<u64>(field_178 != nullptr ? field_178 : field_8);
     field_1e8 = 0;
     field_1b0 = 0xcbf29ce484222645;  // the hash of ""
     field_1e0 = 0;
