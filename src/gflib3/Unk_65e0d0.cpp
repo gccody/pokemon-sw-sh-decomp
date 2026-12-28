@@ -4,6 +4,7 @@
 #include <types.h>
 
 #include <cstring>
+#include <new>
 
 s8 Unk_6601a0(u64 value);  // its highest bit, -1 for 0
 s8 Unk_660230(u64 value);  // its lowest bit
@@ -12,7 +13,9 @@ struct Unk_65e0d0_List {
     u8 _0[0x20];
 };
 void Unk_65dbf0(void* list);
-void Unk_65dc10(void* block, u64 size, bool a2, bool a3);
+struct Unk_65dc10_Block {
+    Unk_65dc10_Block(u64 size, bool first, bool last);
+};
 u64 Unk_65dc80_get(const Unk_65dc80* block);  // the size
 void Unk_65e040(void* block);
 void Unk_65e070(void* list, void* block);
@@ -191,7 +194,7 @@ u64 Unk_65e0d0(void* pool_, void* memory_, u64 size) {
     pool->field_18 = 0;
     pool->field_20 = count;
     pool->field_28 = levels;
-    Unk_65dc10(memory, size - used, true, true);
+    new (memory) Unk_65dc10_Block(size - used, true, true);
     pool->field_8 = memory;
     Unk_65e210(pool, memory);
     return used;

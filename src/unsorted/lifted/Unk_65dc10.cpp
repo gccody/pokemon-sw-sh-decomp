@@ -454,22 +454,6 @@ extern u32 Unk_2771620;
 extern Unk_27787c0_Data Unk_27787c0 __attribute__((visibility("hidden")));
 extern Unk_2778840_Data Unk_2778840 __attribute__((visibility("hidden")));
 
-// 0x710065dc10
-void Unk_65dc10(void* a0, u64 a1, bool a2, bool a3) {
-    Unk_65dc10_Self* self = static_cast<Unk_65dc10_Self*>(a0);
-    self->field_8 = static_cast<u32>(-1);
-    *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0xd) = 0x300;
-    s32 v0 = a2 & 1 ? 2 : 0;
-    s32 v1 = a3 & 1 ? v0 | 4 : v0;
-    u64 v2 = a1 > 0x10 ? a1 + 0x10 : 0x20;
-    memset(self->field_17, 0, 0x9);
-    u64 v3 = a1 + 0x18;
-    self->field_c = v1;
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xf) = 0;
-    self->field_0 = a1;
-    *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + v2) = a1 > 0x10 ? v3 : 0x28;
-}
-
 // 0x710065fd90
 void Unk_65fd90(void* a0, void* a1, u64 a2, u64 a3) {
     Unk_65fd90_Self* self = static_cast<Unk_65fd90_Self*>(a0);
