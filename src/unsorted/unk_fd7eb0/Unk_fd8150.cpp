@@ -101,7 +101,7 @@ Unk_fd7eb0_Setup Unk_fd8290_getSetup(const Unk_fd7eb0* self) {
 }
 
 // 0x7100fd8300
-void Unk_fd8300_setRef(Unk_fd7eb0* self, const Unk_fd7eb0_Ref& ref) {
+void Unk_fd8300_setRef(Unk_fd7eb0* self, Unk_fd7eb0_Ref ref) {
     Unk_fd7eb0_Assign(self->field_68->field_ee8, ref);
 }
 
