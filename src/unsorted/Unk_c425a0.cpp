@@ -1,7 +1,8 @@
 // Scope: common
 //
 // The step of a state (vtable 0x71023db3c0), and the start and the step of the state "set_waza"
-// (vtable 0x71023db490) with two functions it calls. Placeholder names: rename once the classes are known.
+// (vtable 0x71023db490) with two functions it calls. Placeholder names: rename once the classes are
+// known.
 #include <types.h>
 
 #include "contents/common/framework.h"
