@@ -12,6 +12,8 @@
 
 using Unk_5f5d20_Tree =
     boost::intrusive::rbtree_algorithms<boost::intrusive::rbtree_node_traits<void*, false>>;
+using Unk_5f5d20_TreeBase =
+    boost::intrusive::bstree_algorithms<boost::intrusive::rbtree_node_traits<void*, false>>;
 
 // A link of a list.
 struct Unk_5f5d20_Link {
@@ -40,6 +42,10 @@ PKMN_SIZE_ASSERT(Unk_5f5d20, 0x48);
 
 // 0x71005f5a50
 extern template void Unk_5f5d20_Tree::rebalance_after_insertion(const node_ptr&, node_ptr);
+// 0x71005f6a20
+extern template void Unk_5f5d20_TreeBase::erase(const node_ptr&,
+                                                const node_ptr&,
+                                                data_for_rebalance&);
 
 using Unk_5f5d20_Deque = std::deque<Unk_5f5d20, Unk_2771620_Allocator<Unk_5f5d20>>;
 // 0x71005f5890
