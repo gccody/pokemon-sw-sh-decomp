@@ -31,13 +31,13 @@ void Unk_164b920_Self::Unk_164b920() {
     {
         nn::nex::String empty;
         nn::nex::String& name = field_88;
-        if (&name != &empty) name.Unk_15ac280(empty);
+        if (&name != &empty) Unk_SwapStrings(name, empty);
     }
     field_b0 = 0;
     {
         nn::nex::String empty;
         nn::nex::String& name = field_b8;
-        if (&name != &empty) name.Unk_15ac280(empty);
+        if (&name != &empty) Unk_SwapStrings(name, empty);
     }
     section->vf4();
 }
