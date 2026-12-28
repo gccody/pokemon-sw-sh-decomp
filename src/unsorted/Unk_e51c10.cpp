@@ -19,6 +19,7 @@ struct Unk_1064920_arg1 {
     u32 field_8;
     u32 field_c;
 };
+PKMN_SIZE_ASSERT(Unk_1064920_arg1, 0x10);
 struct Unk_136b840;
 struct Unk_2417bd8;
 struct Unk_e36820_Rotation;

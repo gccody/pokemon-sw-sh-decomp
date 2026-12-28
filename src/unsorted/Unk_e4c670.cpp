@@ -47,6 +47,7 @@ public:
     u8 _61a[0x109];
     u8 field_723;
 };
+PKMN_SIZE_ASSERT(ShownObject, 0x730);
 
 }  // namespace
 

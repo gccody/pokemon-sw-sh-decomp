@@ -12,6 +12,7 @@ using nn::pia::Unk_165e060;
 struct Unk_173db30_arg1 {
     u32 value;
 };
+PKMN_SIZE_ASSERT(Unk_173db30_arg1, 0x4);
 class Unk_24592d8;
 struct Unk_173d6d0 {
     void Unk_173d6d0_free(Unk_24592d8* protocol);
@@ -58,6 +59,7 @@ public:
     u8 _0[0x10];
     ProtocolManager field_10;
 };
+PKMN_SIZE_ASSERT(Unk_174c9f0, 0x39);
 }  // namespace transport
 }  // namespace pia
 }  // namespace nn

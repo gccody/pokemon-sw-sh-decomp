@@ -78,6 +78,7 @@ struct Unk_e3a970_Weak {
 
     Unk_239a418_Ref<Unk_239a418_Handle> field_0;
 };
+PKMN_SIZE_ASSERT(Unk_e3a970_Weak, 0x8);
 Unk_e3a970_Weak Unk_101b8c0(void* self, u32 kind);
 
 void Unk_ead610(Unk_23f5d00* self, const Unk_239a418_Ref<Unk_239a418>& handle);

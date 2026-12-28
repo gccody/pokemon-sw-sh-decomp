@@ -19,6 +19,7 @@ struct Unk_6c5640_Mutex {
 
     nn::os::MutexType field_0;
 };
+PKMN_SIZE_ASSERT(Unk_6c5640_Mutex, 0x20);
 struct Unk_6c5640_Lock {
     explicit Unk_6c5640_Lock(Unk_6c5640_Mutex& mutex) : field_0(&mutex.field_0) {
         nn::os::LockMutex(field_0);
@@ -27,6 +28,7 @@ struct Unk_6c5640_Lock {
 
     nn::os::MutexType* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_6c5640_Lock, 0x8);
 
 using Unk_6c5640_List = Unk_23a2cd8_Reserved<Unk_23a3d58>;
 using Unk_6c5640_Pointer = std::unique_ptr<Unk_6c5640_List, Unk_23f4660_Deleter>;

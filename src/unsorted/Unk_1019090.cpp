@@ -49,10 +49,12 @@ struct Unk_1019580_Pair {
     u16 field_0;
     u16 field_2;
 };
+PKMN_SIZE_ASSERT(Unk_1019580_Pair, 0x4);
 struct Unk_1019580_Pair32 {
     u32 field_0;
     u32 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_1019580_Pair32, 0x8);
 struct Unk_1019350_In {
     Unk_1019580_Pair32 field_0[6];
     Unk_1019580_Pair32 field_30[6];
@@ -91,6 +93,7 @@ struct Unk_1019090_In {
     u8 _25d[0x15];
     u8 field_272;
 };
+PKMN_SIZE_ASSERT(Unk_1019090_In, 0x254);
 struct Unk_1019580_In {
     Unk_1019580_Header field_0;
     union {
@@ -126,6 +129,7 @@ struct Unk_1019090_Contents {
     u8 field_63;
     u8 field_64;
 };
+PKMN_SIZE_ASSERT(Unk_1019090_Contents, 0x38);
 struct Unk_1019580_Out {
     u64 field_0;
     u16 field_8;

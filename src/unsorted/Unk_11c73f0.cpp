@@ -21,6 +21,7 @@ class Unk_e4a650_Object : public Unk_239a418_Base, public Unk_e4a650_Interface {
 public:
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Object, 0x60);
 
 // A reference: dropped, then taken over from the other.
 class Unk_e4a650_Ref {
@@ -44,6 +45,7 @@ public:
 
     Unk_e4a650_Interface* m_ptr;
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Ref, 0x8);
 using Unk_e4a650_List = std::vector<Unk_e4a650_Ref, Unk_2771620_Allocator<Unk_e4a650_Ref>>;
 
 // A lock with an owner thread, as Unk_2778770.
@@ -55,6 +57,7 @@ public:
         return m_owner.compare_exchange_strong(expected, self, std::memory_order_acquire);
     }
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Mutex, 0x18);
 
 // The owner: a lock for its lists, and one that whoever goes through the first of them holds.
 class Unk_27771c8 : public Unk_239a418 {
@@ -78,6 +81,7 @@ struct Unk_11c73f0_Takes {
     u64 field_0;
     bool operator()(const Unk_e4a650_Ref& ref) { return Unk_11c77a0(this, ref); }
 };
+PKMN_SIZE_ASSERT(Unk_11c73f0_Takes, 0x8);
 
 // 0x71011c73f0
 void Unk_11c73f0(void* a0, u64 a1) {
