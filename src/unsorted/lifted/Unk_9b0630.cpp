@@ -21,14 +21,15 @@ struct Unk_9b0aa0_Self {
     void* field_4a8;
 };
 PKMN_OFFSET_ASSERT(Unk_9b0aa0_Self, field_4a8, 0x4a8);
-void Unk_970170(void*);
+class Unk_970170_Self;
+void Unk_970170(Unk_970170_Self*);
 void Unk_7941a0(Unk_23a8158*, u64);
 void Unk_793f30(Unk_23a8158*, const Unk_5cfaf0_Name*, const Unk_5cfaf0_Name*);
 void Unk_793fb0(Unk_23a8158*, u64, f32, u32);
 
 // 0x71009b0630
 void Unk_9b0630(void* a0) {
-    Unk_970170(a0);
+    Unk_970170(reinterpret_cast<Unk_970170_Self*>(a0));
 }
 
 // 0x71009b0a80

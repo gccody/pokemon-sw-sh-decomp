@@ -91,7 +91,8 @@ Unk_239a418_Ref<Unk_97dfd0_T> Unk_9af780(void* a0) {
 
 struct Unk_59a4f0;
 void Unk_59a4f0_setField40c(Unk_59a4f0*, f32);
-void Unk_970170(void*);
+class Unk_970170_Self;
+void Unk_970170(Unk_970170_Self*);
 
 class Unk_98afc0_Self {
 public:
@@ -160,7 +161,7 @@ void Unk_98afc0(Unk_98afc0_Self* self) {
                 Unk_59a4f0_setField40c(reinterpret_cast<Unk_59a4f0*>(object.m_ptr),
                                        self->field_4c0);
         }
-        Unk_970170(self);
+        Unk_970170(reinterpret_cast<Unk_970170_Self*>(self));
     }
 }
 
@@ -229,7 +230,7 @@ void Unk_9ae520(Unk_9ae520_Self* self) {
             Unk_239a418_Ref<Unk_97dfd0_T> object = Unk_9af780(self);
             Unk_59a4f0_setField40c(reinterpret_cast<Unk_59a4f0*>(object.m_ptr), self->field_4a8);
         }
-        Unk_970170(self);
+        Unk_970170(reinterpret_cast<Unk_970170_Self*>(self));
     }
 }
 
