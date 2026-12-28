@@ -40,7 +40,7 @@ struct Unk_2399708 : Unk_2399708_0, Unk_2399708_48, Unk_2399708_50 {
 };
 struct Unk_239c310 : Unk_2399708 {
     ~Unk_239c310();
-    Unk_239c310(u64, bool);
+    Unk_239c310(Unk_239a458*, bool);
     u8 field_2a0[0x30];
     u64 field_2d0;
     u64 field_2d8;
@@ -77,7 +77,7 @@ inline T Unk_Current() {
 }
 
 // 0x710060bb40
-Unk_239c310::Unk_239c310(u64 a0, bool a1) : Unk_2399708(reinterpret_cast<Unk_239a458*>(a0), a1) {
+Unk_239c310::Unk_239c310(Unk_239a458* a0, bool a1) : Unk_2399708(a0, a1) {
     memset(field_2a0, 0, 0x30);
     u64 v2 = Unk_Current<u64>();
     field_2d0 = v2;
