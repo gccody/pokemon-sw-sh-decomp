@@ -59,6 +59,7 @@ public:
 private:
     Unk_2778770& m_lock;
 };
+PKMN_SIZE_ASSERT(Unk_Guard, 0x8);
 }  // namespace
 
 Unk_239a4c0_Ref<Unk_239b720> Unk_5fe110(void* view);

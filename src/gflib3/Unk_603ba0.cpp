@@ -86,6 +86,7 @@ struct Unk_604180_IsGone {
         return false;
     }
 };
+PKMN_SIZE_ASSERT(Unk_604180_IsGone, 0x8);
 
 void Unk_607f80(void* camera, void* projection);
 
