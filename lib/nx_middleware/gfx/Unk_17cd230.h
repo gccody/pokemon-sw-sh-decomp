@@ -41,13 +41,24 @@ PKMN_SIZE_ASSERT(Unk_17cc7d0_Arc, 0x14);
 
 // The emitter's settings.
 struct Unk_17cd230_Settings {
-    u8 _0[0x753];
+    u8 _0[0x752];
+    u8 field_752;
     u8 follow;  // 0: the particles move with the emitter, 1: not, 2: only with its position
-    u8 _754[0x9d];
+    u8 _754[0x90];
+    u8 field_7e4;
+    u8 _7e5[0xb];
+    u8 field_7f0;
     u8 pullInWorld;
-    u8 _7f2[0x26];
+    u8 field_7f2;
+    u8 _7f3[9];
+    s32 field_7fc;
+    f32 field_800;
+    u8 _804[4];
+    s32 field_808;
+    u8 _80c[0xc];
     Unk_17cd230_Vec3 pull;
-    u8 _824[0x14];
+    u8 _824[0x10];
+    s32 field_834;
     Unk_17cc7d0_Arc arc;
     f32 arcRandom;
     f32 hollow;
@@ -61,7 +72,9 @@ struct Unk_17cd230_Settings {
     u32 arcRate;
     s32 lineDivisions;
     u32 lineRate;
-    u8 _890[0x1d];
+    u8 _890[0x18];
+    u8 field_8a8;
+    u8 _8a9[4];
     u8 turnBothWays[3];
     u8 _8b0[8];
     s32 life;
@@ -82,6 +95,9 @@ struct Unk_17cd230_Settings {
     u8 waveKind : 4;
 };
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, follow, 0x753);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, field_7f0, 0x7f0);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, field_7fc, 0x7fc);
+PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, pull, 0x818);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, arc, 0x838);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, size, 0x85c);
 PKMN_OFFSET_ASSERT(Unk_17cd230_Settings, order, 0x874);
@@ -210,6 +226,15 @@ struct Unk_17ce920_Shake {
 };
 PKMN_OFFSET_ASSERT(Unk_17ce920_Shake, amountKeys, 0x10);
 
+// The keys of an emitter's own rate or life.
+struct Unk_17c9270_Keys {
+    s32 _0;
+    s32 count;
+    s32 _8;
+    Unk_17cd230_Key keys[8];
+};
+PKMN_OFFSET_ASSERT(Unk_17c9270_Keys, keys, 0xc);
+
 struct Unk_17d0f70_Noise;
 
 struct Unk_17d6a00_View {
@@ -228,7 +253,11 @@ struct Unk_17d6a00_View {
     const Unk_17ce670_Push* push;
     const Unk_17d1a00_Swirl* swirl;
     void* own;
+    u8 _290[0x28];
+    const Unk_17c9270_Keys* rateKeys;
+    const Unk_17c9270_Keys* lifeKeys;
 };
+PKMN_OFFSET_ASSERT(Unk_17d6a00_View, rateKeys, 0x2b8);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, noise, 0x248);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, magnet, 0x258);
 PKMN_OFFSET_ASSERT(Unk_17d6a00_View, plane, 0x268);
@@ -297,7 +326,8 @@ struct Unk_17ce920_Callbacks {
 
 // An emitter with its particles' arrays.
 struct Unk_17cd230_Particles {
-    u8 _0[0x28];
+    u8 field_0;
+    u8 _1[0x27];
     s32 last;
     u8 _2c[0xc];
     s32 next;
