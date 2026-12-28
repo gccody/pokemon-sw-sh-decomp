@@ -132,9 +132,13 @@ public:
 class Unk_2451a60 : public Unk_2451a00 {
 public:
     // 0x710160d450
+#ifdef UNK_2451A60_DECLARED  // where it isn't inline
+    Unk_2451a60(u64 a1, u32 a2, u32 a3, u64 a4, u32 a5);
+#else
     Unk_2451a60(u64 a1, u32 a2, u32 a3, u64 a4, u32 a5) : field_208(0), field_228(0) {
         Unk_Init(a1, a2, a3, a4, a5, a3 & 0x40 ? new Unk_2451b78 : nullptr);
     }
+#endif
     ~Unk_2451a60() override {
         if (field_1f0 != nullptr) {
             delete field_1f0;
