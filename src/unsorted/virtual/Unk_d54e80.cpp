@@ -5,7 +5,8 @@
 #include <types.h>
 
 // Called by forwarders. Placeholders: their real signatures aren't known.
-void Unk_d54e90(void* self);
+struct Unk_d54260_Self;
+void Unk_d54e90(Unk_d54260_Self* self);
 
 // Globals other TUs define, named after their addresses.
 extern u32 Unk_27dcdd8;
@@ -74,7 +75,7 @@ public:
 
 // 0x7100d54e80
 void Unk_23ebb88::vf8() {
-    Unk_d54e90(this);
+    Unk_d54e90(reinterpret_cast<Unk_d54260_Self*>(this));
 }
 
 // 0x7100d55bb0
