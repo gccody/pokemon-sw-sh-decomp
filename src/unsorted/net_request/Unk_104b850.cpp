@@ -84,7 +84,6 @@ Unk_240b178_OptionalValue Unk_240b178::vf3() const {
 Unk_240b1a8::Unk_240b1a8(const u8* data, const Unk_240b178_OptionalValue& value)
     : field_8(data), field_10(value) {}
 
-// claims Unk_240b1a8
 // 0x710104be50
 const u8* Unk_240b1a8::vf2() const {
     return field_8;

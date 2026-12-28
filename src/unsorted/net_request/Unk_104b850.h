@@ -101,6 +101,7 @@ PKMN_OFFSET_ASSERT(Unk_240b178, field_16c, 0x16c);
 PKMN_SIZE_ASSERT(Unk_240b178, 0x178);
 
 // The outer message, pointing at the bytes (vtable 0x710240b1b8).
+// claims Unk_240b1a8
 class Unk_240b1a8 : public Unk_240b178_Base {
 public:
     Unk_240b1a8(const u8* data, const Unk_240b178_OptionalValue& value);
