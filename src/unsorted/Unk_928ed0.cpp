@@ -34,6 +34,7 @@ public:
     Unk_934a30_Owner* field_8;
     void* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23bd320_Base, 0x18);
 class Unk_23bfea0 : public Unk_23bd320_Base {
 public:
     explicit Unk_23bfea0(Unk_934a30_Owner* owner) : Unk_23bd320_Base(owner) {}

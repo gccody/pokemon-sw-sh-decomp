@@ -36,6 +36,7 @@ public:
 
     Unk_239a418_Ref2<Unk_239a418_Handle> m_handle;
 };
+PKMN_SIZE_ASSERT(Unk_6be8b0_Target, 0x8);
 
 struct Unk_23a3a80_Channel {
     Unk_6be8b0_Target field_0;

@@ -11,6 +11,7 @@ namespace util {
 struct Uuid {
     u8 m_Data[16];
 };
+PKMN_SIZE_ASSERT(Uuid, 0x10);
 int TSNPrintf(char* buffer, size_t size, const char* format, ...) noexcept;
 }  // namespace util
 namespace oe {
@@ -98,6 +99,7 @@ struct Unk_23a2a90 : Unk_23a2ab0 {
     }
     ~Unk_23a2a90() override {}
 };
+PKMN_SIZE_ASSERT(Unk_23a2a90, 0x38);
 struct Unk_15a2850;
 bool Unk_15a1d30(void*, nn::nex::ProtocolCallContext*, const Unk_15a2850&, void*);
 

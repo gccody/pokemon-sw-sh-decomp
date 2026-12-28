@@ -37,6 +37,7 @@ struct Unk_11c77a0_Arg {
 struct Unk_e4a650_Ref {
     Unk_11c77a0_Arg* m_ptr;
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Ref, 0x8);
 // 0x71011c77a0
 bool Unk_11c77a0(void*, const Unk_e4a650_Ref& ref) {
     Unk_11c77a0_Self* self = &ref.m_ptr->field_8;
