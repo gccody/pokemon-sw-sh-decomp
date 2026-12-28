@@ -5,8 +5,7 @@
 #include "gflib3/Unk_239a4c0.h"
 #include "gflib3/Unk_239c738.h"
 #include "gflib3/Unk_New.h"
-
-void Unk_612020(void* self, u64 heap, u32 count);
+#include "unsorted/Unk_239cc00.h"
 
 // What is drawn with more than one shader.
 struct Unk_60e130_Self {
@@ -47,7 +46,6 @@ void Unk_63af60(Unk_640c00_Item* item, Unk_239a418_Allocator* allocator) {
     Unk_63af60_Self* self = reinterpret_cast<Unk_63af60_Self*>(item);
     self->field_5e8 = Unk_239a4c0_Ref<Unk_239c658>(Unk_New().Create<Unk_239c658>(allocator, 1));
     self->field_5e8.Get()->Unk_60eda0(0, self->field_5e0);
-    u64 source[4];
-    Unk_612020(source, reinterpret_cast<u64>(allocator), 1);
-    self->field_5e8.Get()->Unk_60f110(reinterpret_cast<Unk_60f110_Source*>(source));
+    Unk_239c7a8 source(reinterpret_cast<u64>(allocator), 1);
+    self->field_5e8.Get()->Unk_60f110(reinterpret_cast<Unk_60f110_Source*>(&source));
 }

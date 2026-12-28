@@ -1636,16 +1636,6 @@ Unk_610e80_Self_8* Unk_610e80(void* a0) {
     return p17;
 }
 
-// 0x7100612020
-void Unk_612020(void* a0, u64 a1, u32 a2) {
-    Unk_612020_Self* self = static_cast<Unk_612020_Self*>(a0);
-    u64 v0 = Unk_2773ff0->field_10;
-    new (self) Unk_239c7a8;
-    self->field_8 = a1;
-    self->field_18 = a2;
-    self->field_10 = v0;
-}
-
 // 0x7100613240
 Unk_239c970::~Unk_239c970() {
     u64 v0 = field_1e8;

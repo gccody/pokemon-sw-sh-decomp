@@ -1283,23 +1283,6 @@ void Unk_61cb40(void* a0, void* a1, void* a2) {
     Unk_6105d0(p4->field_0, a2);
 }
 
-// 0x710061d190
-void Unk_61d190(void* a0, u64 a1, u32 a2) {
-    u32 v0 = a2 & 1;
-    new (a0) Unk_239cc70(a1, v0);
-    static_cast<Unk_239cc70*>(a0)->field_50 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_61d660_call));
-    static_cast<Unk_239cc70*>(a0)->field_58 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_61d680_update));
-    static_cast<Unk_239cc70*>(a0)->field_70 = v0 != 0;
-    static_cast<Unk_239cc70*>(a0)->field_60 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_61d690_set));
-    static_cast<Unk_239cc70*>(a0)->field_68 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_61d6a0_set));
-    new (a0) Unk_239cd48;
-    static_cast<Unk_239cc70*>(a0)->field_d0 = v0 != 0;
-}
-
 // 0x710061f540
 void Unk_61f540() {
     void* p0 = Unk_2777300.field_20;
