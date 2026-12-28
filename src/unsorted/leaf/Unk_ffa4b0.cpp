@@ -315,12 +315,12 @@ void Unk_ffb450_call(const Unk_ffb450* self, Unk_ffb450_arg1* value) {
 
 struct Unk_ffc570 {
     u8 _0[0xa0];
-    u8 field_a0;
+    bool field_a0;
 };
 PKMN_OFFSET_ASSERT(Unk_ffc570, field_a0, 0xa0);
 
 // 0x7100ffc570
-u8 Unk_ffc570_getFielda0(const Unk_ffc570* self) {
+bool Unk_ffc570_getFielda0(const Unk_ffc570* self) {
     return self->field_a0;
 }
 

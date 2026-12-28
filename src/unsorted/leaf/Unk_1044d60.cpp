@@ -70,8 +70,8 @@ struct Unk_10457c0 {
 PKMN_OFFSET_ASSERT(Unk_10457c0, field_68, 0x68);
 
 // 0x71010457c0
-u32 Unk_10457c0_get(const Unk_10457c0* self) {
-    return (self->field_68 == 0) | (self->field_68 == 3);
+bool Unk_10457c0_get(const Unk_10457c0* self) {
+    return self->field_68 == 0 || self->field_68 == 3;
 }
 
 struct Unk_10457e0 {
