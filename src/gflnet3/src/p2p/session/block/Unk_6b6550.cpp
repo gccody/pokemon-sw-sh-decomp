@@ -43,6 +43,7 @@ public:
     void vf8(const void* data, int size, u64 peer) override;
 
     bool Unk_6b7820(const pb::Result& result, u64 peer);
+    bool Unk_6b78f0(const pb::ImReady& imReady);
     Message Unk_6b8ad0(const pb::Result& result, Unk_239a418_Allocator* heap);
     Message Unk_6b8e80(const pb::ImReady& imReady, Unk_239a418_Allocator* heap);
 
@@ -69,6 +70,7 @@ struct Unk_fefcb0_Weak {
     T* m_ptr;
 };
 
+struct Unk_6ae870;
 // The peer manager, the peers it has, and what adds a listener to its list
 // and takes one off.
 extern u64 Unk_24ba170;
@@ -109,6 +111,10 @@ Unk_174de50_Result* Unk_174de50_get(const Unk_174de50* self);
 struct Unk_27fc0a8_Type {
     u8 _0[0xf0];
     u64 field_f0;  // the own peer
+    u8 _f8[0x6a];
+    u8 field_162;
+    u8 _163[0x1d];
+    s32 field_180[1];
 };
 extern Unk_27fc0a8_Type* Unk_27fc0a8;
 nn::pia::Unk_165e060 Unk_16b0030(u64 station, void* id);  // a station's id
@@ -165,6 +171,7 @@ public:
 
     void Unk_6b6d70(const u64& peer, bool arg2);
     void Unk_6b7350();
+    bool Unk_6b7520(bool isReady);
     // Keeps a peer (inlined).
     void Unk_AddPeer(u64 peer, const Unk_23a33b8_Id& id, bool arg3, bool arg4) {
         field_130.push_back(Unk_6b87e0(peer, id, arg3, arg4));
@@ -177,6 +184,44 @@ public:
         }
         return std::any_of(field_130.begin(), field_130.end(),
                            [](const Unk_6b87e0& peer) { return !peer.field_18 && peer.field_1b; });
+    }
+
+    void Unk_6b6f50();
+    void Unk_SetState(s32 state) {
+        if (field_78 != 4)
+            field_78 = state;
+    }
+    // Ends the session, keeping why (inlined).
+    void Unk_Fail();
+    // Whether every peer there should be is there and was sent its Result (inlined).
+    bool Unk_AllSent() const {
+        if (field_78 != 1 && field_78 != 2)
+            return false;
+        const size_t count = field_7c;
+        return field_130.size() == count &&
+               std::all_of(field_130.begin(), field_130.end(),
+                           [](const Unk_6b87e0& peer) { return peer.field_19; });
+    }
+    // Whether it's the own player that has to leave (inlined).
+    bool Unk_IsLeaving() const {
+        const Unk_27fc0a8_Type* own = Unk_27fc0a8;
+        if (own == nullptr)
+            return true;
+        for (const Unk_6b87e0& peer : field_130) {
+            if (!peer.field_18 || !peer.field_1c)
+                continue;
+            const bool blocks = peer.field_1b;
+            const bool blocked = peer.field_1d;
+            if (blocks && !blocked)
+                continue;
+            if (!blocks && blocked)
+                return true;
+            if (blocks && blocked) {
+                const u64 id = own->field_f0;
+                return peer.field_0 >= id;
+            }
+        }
+        return false;
     }
 
     Unk_239a418_Allocator* field_70;
@@ -310,6 +355,66 @@ bool Unk_6b6a90(void* a0, u8 a1) {
     return true;
 }
 
+bool Unk_6ae870_call(const Unk_6ae870* self);
+bool Unk_6b9d40(u64 listener);
+
+inline void Unk_23a33b8::Unk_Fail() {
+    Unk_6b6930(this);
+    if (field_78 != 4) {
+        if (const Unk_27fc0a8_Type* own = Unk_27fc0a8)
+            field_160 = own->field_180[own->field_162];
+        field_78 = 4;
+    }
+}
+
+// 0x71006b6f50: the session's update.
+void Unk_23a33b8::Unk_6b6f50() {
+    u64 manager = Unk_24ba170;
+    if (manager != 0 && field_78 != 4 &&
+        !Unk_6ae870_call(reinterpret_cast<const Unk_6ae870*>(manager)))
+        Unk_Fail();
+    if (field_168 != nullptr)
+        field_168->Unk_6b9560();
+    switch (field_78) {
+        case 1:
+            if (!Unk_6b9d40(reinterpret_cast<u64>(field_168.get())))
+                break;
+            if (Unk_AnyBlocked()) {
+                Unk_Fail();
+                break;
+            }
+            if (!Unk_AllSent())
+                Unk_6b7350();
+            if (Unk_IsLeaving()) {
+                Unk_Fail();
+                break;
+            }
+            if (Unk_AllSent() &&
+                std::none_of(field_130.begin(), field_130.end(),
+                             [](const Unk_6b87e0& peer) { return peer.field_1b; }) &&
+                Unk_6b7520(true))
+                Unk_SetState(2);
+            break;
+        case 2:
+            if (Unk_IsLeaving()) {
+                Unk_Fail();
+                break;
+            }
+            if (!Unk_AllSent()) {
+                if (Unk_6b7520(false))
+                    Unk_SetState(1);
+                break;
+            }
+            if (std::all_of(field_130.begin(), field_130.end(), [](const Unk_6b87e0& peer) {
+                    return peer.field_1c && !peer.field_1d && !peer.field_1b && peer.field_1a;
+                })) {
+                Unk_6b6930(this);
+                Unk_SetState(3);
+            }
+            break;
+    }
+}
+
 // Sends each peer a Result, once.
 // 0x71006b7350
 void Unk_23a33b8::Unk_6b7350() {
@@ -325,9 +430,21 @@ void Unk_23a33b8::Unk_6b7350() {
     }
 }
 
+// 0x71006b7520: tells every peer whether it's ready.
+bool Unk_23a33b8::Unk_6b7520(bool isReady) {
+    Unk_6b8ad0_Message<pb::ImReady> message(field_70);
+    message->set_isready(isReady);
+    return field_80.Get()->Unk_6b78f0(*message.get());
+}
+
 // 0x71006b7820
 bool Unk_23a34b8::Unk_6b7820(const pb::Result& result, u64 peer) {
     return Unk_6b89b0(Unk_6b8ad0(result, field_8), peer);
+}
+
+// 0x71006b78f0
+bool Unk_23a34b8::Unk_6b78f0(const pb::ImReady& imReady) {
+    return Unk_6b8d70(Unk_6b8e80(imReady, field_8));
 }
 
 // 0x71006b8010
