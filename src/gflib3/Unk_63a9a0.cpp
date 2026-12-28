@@ -39,14 +39,17 @@ struct Unk_63c2c0_Vec2 {
     Unk_63c2c0_Vec2(f32 x, f32 y) : x(x), y(y) {}
     f32 x, y;
 };
+PKMN_SIZE_ASSERT(Unk_63c2c0_Vec2, 0x8);
 struct Unk_63c2c0_Vec3 {
     Unk_63c2c0_Vec3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
     f32 x, y, z;
 };
+PKMN_SIZE_ASSERT(Unk_63c2c0_Vec3, 0xc);
 struct Unk_63c2c0_Vec4 {
     Unk_63c2c0_Vec4(f32 x, f32 y, f32 z, f32 w) : x(x), y(y), z(z), w(w) {}
     f32 x, y, z, w;
 };
+PKMN_SIZE_ASSERT(Unk_63c2c0_Vec4, 0x10);
 struct Unk_63c2c0_Vertex {
     Unk_63c2c0_Vertex(const Unk_63c2c0_Vec3& position, const Unk_63c2c0_Vec2& uv)
         : position(position),

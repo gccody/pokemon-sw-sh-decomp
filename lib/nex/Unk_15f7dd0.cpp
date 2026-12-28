@@ -16,6 +16,7 @@ struct Unk_15bde80_Time {
     Unk_15bde80_Time(const Unk_15bde80_Time& other);
     u64 m_value;
 };
+PKMN_SIZE_ASSERT(Unk_15bde80_Time, 0x8);
 Unk_15bde80_Time Unk_15bde80(bool a0);
 Unk_15bde80_Time Unk_15be030();
 extern bool Unk_244f0f0;
@@ -81,6 +82,7 @@ inline Unk_15bde80_Time Unk_Now() {
 struct Unk_15f7dd0_Option {
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_15f7dd0_Option, 0x8);
 struct Unk_15f7dd0_Core {
     u8 _0[0x1a8];
     Unk_15f7dd0_Option field_1a8;
@@ -91,6 +93,7 @@ struct Unk_15f7dd0_Holder {
     u8 _0[0x10];
     Unk_15f7dd0_Core* field_10;
 };
+PKMN_OFFSET_ASSERT(Unk_15f7dd0_Holder, field_10, 0x10);
 inline Unk_15f7dd0_Core* Unk_GetCore() {
     Unk_15f7dd0_Holder* holder = Unk_GetSingleton<Unk_15f7dd0_Holder, 1>();
     return holder != nullptr ? holder->field_10 : nullptr;
@@ -101,6 +104,7 @@ struct Unk_15f7dd0_Transport {
     u64 field_0;
     u32 field_8;  // the kind of stream
 };
+PKMN_OFFSET_ASSERT(Unk_15f7dd0_Transport, field_8, 0x8);
 
 // N2nn3nex8EndPointE
 class Unk_2450a60 : public nn::nex::RootObject {
@@ -163,6 +167,7 @@ public:
 
     u8 _8[0xd0];
 };
+PKMN_SIZE_ASSERT(Unk_244f090, 0xd8);
 
 // N2nn3nex16IORequestContextE
 class Unk_2452968 : public nn::nex::RootObject {
