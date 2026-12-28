@@ -31,6 +31,17 @@ void Unk_a6a000_update() __attribute__((visibility("hidden")));
 void Unk_a6a010_update() __attribute__((visibility("hidden")));
 void Unk_a6a020_update() __attribute__((visibility("hidden")));
 
+struct Unk_a6a330;
+struct Unk_a6a370;
+struct Unk_a6a370_arg1;
+struct Unk_a6a3a0;
+struct Unk_a6a3a0_arg1;
+void Unk_a6a2d0(void*) __attribute__((visibility("hidden")));
+void Unk_a6a330_call(Unk_a6a330*) __attribute__((visibility("hidden")));
+void Unk_a6a370_call(const Unk_a6a370*, Unk_a6a370_arg1*) __attribute__((visibility("hidden")));
+void Unk_a6a3a0_set(Unk_a6a3a0*, Unk_a6a3a0_arg1*) __attribute__((visibility("hidden")));
+void Unk_9547c0(void* self, void* env);
+
 // A vector's x, y and z, the fourth 0.
 inline float32x4_t Unk_23c4ef0_Xyz(float32x4_t vec) {
     return vcombine_f32(vget_low_f32(vec), float32x2_t{vgetq_lane_f32(vec, 2), 0.0f});
@@ -132,4 +143,33 @@ void Unk_a564b0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
                                                    &frames, Unk_Address(static_cast<u32>(ease))));
     Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
     list.m_ptr->Unk_142a660(object, 0x40);
+}
+
+struct Unk_a572a0_New {};
+
+static inline void Unk_a572a0_SetEnv(Unk_23c4ef0_Owner* owner,
+                                     Unk_239a418_Ref<Unk_ed32d0_Env> env) {
+    Unk_9547c0(owner, &env);
+}
+
+// 0x7100a572a0
+void Unk_a572a0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
+    s32 frames = Unk_23c4ef0_Frames(cmd) / 2;
+    Unk_a572a0_New maker;
+    bool on;
+    bool second;
+    Unk_23c4ef0_ReadBool(seq, &on);
+    Unk_23c4ef0_ReadBool(seq, &second);
+    Unk_239a418_Ref<Unk_ed32d0_Env> env = Unk_23c4ef0_Env(owner, second);
+    owner->field_17d4 = on;
+    Unk_a572a0_SetEnv(owner, env);
+    if (on && frames > 0) {
+        Unk_23c4ef0_Callable callable(
+            &Unk_a6a2d0, &Unk_a6a330_call, &Unk_a6a370_call, &Unk_a6a3a0_set,
+            Unk_Captures<Unk_23c4ef0_Owner*, Unk_239a418_Ref<Unk_239a418>>{owner, env});
+        Unk_239a418_Ref<Unk_239a418> object(
+            Unk_a69460(&maker, owner->field_d8, &callable, &frames));
+        Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
+        list.m_ptr->Unk_142a660(object, 0x40);
+    }
 }
