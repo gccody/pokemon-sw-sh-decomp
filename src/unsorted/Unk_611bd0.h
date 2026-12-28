@@ -247,6 +247,13 @@ struct Unk_611bd0_Fields {
     Unk_611bd0_Fields();
     // 0x71005fc600: finds the texture by the name.
     Unk_611bd0_Fields(const Unk_236d1d8& callbacks, const Unk_5cf0f0_Name& name);
+    // 0x71005fc870: of three textures and their sizes.
+    Unk_611bd0_Fields(Unk_239a418_Ref2<Unk_239a418> texture0,
+                      Unk_239a418_Ref2<Unk_239a418> texture1,
+                      Unk_239a418_Ref2<Unk_239a418> texture2,
+                      const Unk_5fc600_Size& size0,
+                      const Unk_5fc600_Size& size1,
+                      const Unk_5fc600_Size& size2);
     // 0x71005fc9d0: another record's, with a second name and two numbers.
     Unk_611bd0_Fields(const Unk_611bd0_Fields& other,
                       u32 arg1,
