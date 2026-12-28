@@ -47,11 +47,11 @@ struct Unk_ffd870_Self {
 PKMN_OFFSET_ASSERT(Unk_ffd870_Self, field_140, 0x140);
 
 // 0x7100ffd870
-bool Unk_ffd870(Unk_ffd870_Self* self, const Unk_8e0040* const* regulation) {
+bool Unk_ffd870(Unk_ffd870_Self* self, Unk_239a418_Ref<Unk_239a418> regulation) {
     if (!Unk_6d1070(self->field_88->field_d0))
         return false;
     const auto data = Unk_6b8ad0_Message<Unk_ffd870_Data>::Make(self->field_80);
-    Unk_8e0040_get(*regulation, data.get());
+    Unk_8e0040_get(reinterpret_cast<const Unk_8e0040*>(regulation.m_ptr), data.get());
     {
         const auto object = self->field_140.Lock();
         if (object.m_ptr != nullptr) {
