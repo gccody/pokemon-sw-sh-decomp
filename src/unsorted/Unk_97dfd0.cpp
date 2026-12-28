@@ -1266,6 +1266,12 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Scene, field_79, 0x79);
 
 // The scene, with one more of its virtual functions.
+struct Unk_97a010_Entry {
+    u8 _0[0x18];
+    Unk_239a418_Allocator* field_18;
+};
+PKMN_SIZE_ASSERT(Unk_97a010_Entry, 0x20);
+
 class Unk_97a010_Scene : public Unk_98b660_Scene {
 public:
     virtual void vf232();
@@ -1324,9 +1330,9 @@ public:
     virtual void vf285();
     virtual u16 vf286(u32 value);
 
-    u8 _8[0xb8 - 0x8];
-    std::array<Unk_5cfaf0_Name, 16> field_b8;
-    u8 _2b8[0x3f8 - 0x2b8];
+    u8 _8[0xa0 - 0x8];
+    std::array<Unk_97a010_Entry, 16> field_a0;
+    u8 _2a0[0x3f8 - 0x2a0];
     Unk_239a418_Ref<Unk_239bd80> field_3f8;
     Unk_239a418_Ref<Unk_23f78b8> field_400;
     u8 _408[0x528 - 0x408];
@@ -1338,7 +1344,7 @@ public:
     u8 _1908[0x1e18 - 0x1908];
     Unk_98b660_Motions* field_1e18;
 };
-PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_3f8, 0x3f8);
 PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_528, 0x528);
 PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_18f8, 0x18f8);
@@ -1525,8 +1531,8 @@ void Unk_1106200_set(Unk_1106200* node, const Unk_1106200_arg1* other);
 // (src/unsorted/clone/Unk_96f610.cpp).
 class __attribute__((visibility("hidden"))) Unk_23c1fb0 {
 public:
-    Unk_23c1fb0(Unk_239a418_Ref<Unk_239a418>* motion, u64* name)
-        : field_8(motion), field_10(name) {}
+    Unk_23c1fb0(Unk_239a418_Ref<Unk_239a418>* motion, Unk_239a418_Allocator** allocator)
+        : field_8(motion), field_10(allocator) {}
     virtual ~Unk_23c1fb0();
     virtual Unk_23c1fb0* vf2();
     virtual void vf3(Unk_23c1fb0* p);
@@ -1534,7 +1540,7 @@ public:
     virtual void vf5();
 
     Unk_239a418_Ref<Unk_239a418>* field_8;
-    u64* field_10;
+    Unk_239a418_Allocator** field_10;
 };
 
 struct Unk_97ba90_Pokemon {
@@ -1572,7 +1578,7 @@ void Unk_97ba90(Unk_23c4ef0_Poke* a0) {
     Unk_97a010_Self* self = reinterpret_cast<Unk_97a010_Self*>(a0);
     if (!Unk_98b660_Alive(self->field_500))
         return;
-    u64 name = self->field_3b0->field_b8.at(self->field_590).field_0;
+    Unk_239a418_Allocator* allocator = self->field_3b0->field_a0.at(self->field_590).field_18;
     Unk_b33760(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
                self->field_500,
                Unk_98b660_HandleOf(Unk_239a418_Ref<Unk_239bd80>(self->field_3b0->field_3f8).m_ptr));
@@ -1607,7 +1613,7 @@ void Unk_97ba90(Unk_23c4ef0_Poke* a0) {
             Unk_b46e30(object,
                        Unk_239a418_Ref2<Unk_23f78b8>(self->field_3b0->field_400.m_ptr).m_ptr);
         }
-        Unk_b99000_ForEach(self->field_500, Unk_b99000_Holder<Unk_23c1fb0>(&motion, &name));
+        Unk_b99000_ForEach(self->field_500, Unk_b99000_Holder<Unk_23c1fb0>(&motion, &allocator));
         const bool turned = self->field_3b0->vf231(self->field_3b8);
         self->field_4b1 = Unk_97cdf0(self);
         Unk_97a010_Scene* scene = self->field_3b0;
