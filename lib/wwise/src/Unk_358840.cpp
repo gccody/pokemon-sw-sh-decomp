@@ -529,3 +529,11 @@ bool Unk_35a9a0(Unk_2385828* self, u64 id, u32 device, f32 gain) {
     Unk_35a2f0(self);
     return true;
 }
+
+bool Unk_3592a0(const Unk_358840_Self* outputs, u64 id, const Unk_358840_Ids* ids, f32 a, f32 b, f32 c);
+
+// 0x71003512c0
+void Unk_3512c0(Unk_2385828* self, u64 id, f32 a, f32 b, f32 c) {
+    const Unk_358840_Self* outputs = &self->Outputs();
+    Unk_3592a0(outputs, id, &self->Sends().field_28, a, b, c);
+}
