@@ -15,7 +15,8 @@
 using Unk_fd7eb0_Ref = Unk_239a418_Ref<Unk_239a418>;
 
 // Copies a reference: the new one is added before the old one is dropped.
-inline void Unk_fd7eb0_Assign(Unk_fd7eb0_Ref& to, const Unk_fd7eb0_Ref& from) {
+template <class Ref>
+inline void Unk_fd7eb0_Assign(Ref& to, const Ref& from) {
     Unk_239a418* p = from.m_ptr;
     if (p)
         static_cast<Unk_239a458*>(p)->vf4();
@@ -112,7 +113,8 @@ struct Unk_fd7eb0_Range {
     u64 field_18;
 };
 
-// An entry of what the object's +0x68 holds at +0xf00: three references.
+// An entry of what the object's +0x68 holds at +0xf00: three references, whose copies test their
+// own pointers (0x7100f3c840).
 struct Unk_fd7eb0_Entry {
     Unk_fd7eb0_Entry(const Unk_fd7eb0_Entry& other) = default;
     Unk_fd7eb0_Entry& operator=(const Unk_fd7eb0_Entry& other) {
@@ -122,11 +124,22 @@ struct Unk_fd7eb0_Entry {
         return *this;
     }
 
-    Unk_fd7eb0_Ref field_0;
-    Unk_fd7eb0_Ref field_8;
-    Unk_fd7eb0_Ref field_10;
+    Unk_239a418_Ref2<Unk_239a418> field_0;
+    Unk_239a418_Ref2<Unk_239a418> field_8;
+    Unk_239a418_Ref2<Unk_239a418> field_10;
 };
 PKMN_SIZE_ASSERT(Unk_fd7eb0_Entry, 0x18);
+
+// Unk_239a418_Allocator's first slots, with the freed memory as a pointer (as Unk_239f910_Base's
+// in gflib3/Unk_65f110.h): made an integer, the memory's size is worked out too early in
+// 0x7100f3c840.
+class Unk_fd7eb0_Heap {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64 size, u64 alignment);
+    virtual void vf3(void* memory, u64 size, u64 alignment);
+};
 
 // The allocator of the entries: Unk_2771620_Allocator's, but a copy keeps only
 // the allocator (0x7100fc2480 zeroes the rest) and an assignment takes the
@@ -141,6 +154,10 @@ public:
     Unk_fd7eb0_Allocator& operator=(const Unk_fd7eb0_Allocator& other) {
         this->field_0 = other.field_0;
         return *this;
+    }
+
+    void deallocate(T* p, size_t n) {
+        reinterpret_cast<Unk_fd7eb0_Heap*>(this->field_0)->vf3(p, n * sizeof(T), alignof(T));
     }
 };
 

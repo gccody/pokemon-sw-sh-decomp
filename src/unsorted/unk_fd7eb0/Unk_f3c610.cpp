@@ -14,5 +14,3 @@ Unk_fd7eb0_Entries& Unk_fd7eb0_Entries::operator=(const Unk_fd7eb0_Entries& othe
 }
 
 // 0x7100f3c840 (the vector's assign, which the entries' assignment calls)
-// NON_MATCHING: the capacity's subtraction is used again for the memory's size
-// when the old elements are freed; the original subtracts a second time.
