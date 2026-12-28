@@ -411,9 +411,11 @@ struct Unk_174cac0_arg0 {
     u32 field_c;
     u32 field_10;
     s32 field_14;
+    u16 field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_174cac0_arg0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_174cac0_arg0, field_14, 0x14);
+PKMN_SIZE_ASSERT(Unk_174cac0_arg0, 0x20);
 
 // The system tick when it's constructed.
 struct Unk_174c9f0_tick : Unk_165c600 {

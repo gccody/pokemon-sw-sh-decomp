@@ -62,12 +62,3 @@ void Unk_6aa530(void* a0) {
     reinterpret_cast<Unk_NexMap<u8, u32>*>(self->field_40)->~Unk_NexMap();
     Unk_15b6e10(self);
 }
-
-// 0x71006aa960
-void Unk_6aa960(void* a0) {
-    Unk_6aa960_Self* self = static_cast<Unk_6aa960_Self*>(a0);
-    new (self) Unk_23a2ab0;
-    new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_10)->Unk_15bc310();
-    Unk_15b6e10(self);
-}
