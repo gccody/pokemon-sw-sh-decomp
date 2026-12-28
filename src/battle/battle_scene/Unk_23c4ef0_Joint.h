@@ -4,12 +4,13 @@
 #include "battle/battle_scene/Unk_23c4ef0_Callable.h"
 #include "battle/battle_scene/Unk_23c4ef0_Seq.h"
 
+class Unk_970170_Self;
 struct Unk_971650_Matrix4;
 struct Unk_976120_Result;
 struct Unk_cfa610_Model;
 Unk_976120_Result* Unk_976120(void*, void*);
 void Unk_612f70(Unk_cfa610_Model*, s32);
-Unk_971650_Matrix4 Unk_971650(void*, float32x4_t);
+Unk_971650_Matrix4 Unk_971650(Unk_970170_Self*, float32x4_t);
 Unk_239a418* Unk_a654d0(void*, void*, void*, void*, void*, void*, void*);
 
 // Starts what moves a value to another, a step a frame.
@@ -84,6 +85,7 @@ inline float32x4_t Unk_23c4ef0_JointPos(const Unk_239a418_Ref<Unk_23c4ef0_Poke>&
     Unk_976120_Result_120* model = joint->field_120;
     s32 index = joint->field_128->field_40;
     Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(model), index);
-    return Unk_971650(poke.m_ptr, static_cast<Unk_971650_Joint*>(model->field_1b8)[index].field_d0)
+    return Unk_971650(reinterpret_cast<Unk_970170_Self*>(poke.m_ptr),
+                      static_cast<Unk_971650_Joint*>(model->field_1b8)[index].field_d0)
         .field_30;
 }

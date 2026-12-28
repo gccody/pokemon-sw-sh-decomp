@@ -4,7 +4,7 @@
 // classes are known.
 #include "battle/battle_scene/Unk_23c4ef0_Joint.h"
 
-Unk_971650_Matrix4 Unk_972f70(void* poke);
+Unk_971650_Matrix4 Unk_972f70(Unk_970170_Self* poke);
 float32x4_t Unk_970390(void* poke);
 void Unk_9a5a30(void* self);
 void Unk_142a480(void* self, u32 arg1);
@@ -52,7 +52,8 @@ inline float32x4_t Unk_9a76e0_JointPos(Unk_23c4ef0_Poke* poke, Unk_976120_Result
     s32 index = joint->field_128->field_40;
     Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(model), index);
     Unk_971650_Joint* joints = static_cast<Unk_971650_Joint*>(model->field_1b8);
-    return Unk_9a76e0_Transform(Unk_972f70(poke), joints[index].field_d0);
+    return Unk_9a76e0_Transform(Unk_972f70(reinterpret_cast<Unk_970170_Self*>(poke)),
+                                joints[index].field_d0);
 }
 
 // 0x71009a76e0
