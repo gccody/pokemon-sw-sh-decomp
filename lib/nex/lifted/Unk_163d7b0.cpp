@@ -94,7 +94,9 @@ struct Unk_24562a8 {
 };
 Unk_15b6dc0_Result* Unk_15b6dc0(u64);
 void Unk_15cc990(void*, u64);
-void Unk_164b920(void*);
+struct Unk_164b920_Self {
+    void Unk_164b920();
+};
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern Unk_27f3840_Data Unk_27f3840;
@@ -157,7 +159,7 @@ void Unk_163d7b0() {
             r0->field_d0 = &r0->field_c0;
             r0->field_d8 = 0x10;
             Unk_15cc990(reinterpret_cast<nn::nex::PseudoSingleton*>(r0->field_10), reinterpret_cast<u64>(r0));
-            Unk_164b920(r0);
+            reinterpret_cast<Unk_164b920_Self*>(r0)->Unk_164b920();
         }
     }
     (&Unk_27f3840)->vf4();
