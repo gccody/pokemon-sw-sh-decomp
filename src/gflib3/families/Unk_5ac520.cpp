@@ -468,8 +468,7 @@ struct Unk_5fa710 {
     u64 field_0;
     u64 field_8;
 };
-template void Unk_2771620_Vector<Unk_5fa710>::__push_back_slow_path<Unk_5fa710 const&>(
-    Unk_5fa710 const&);
+template void Unk_2771620_Vector<Unk_5fa710>::__push_back_slow_path<Unk_5fa710>(Unk_5fa710&&);
 
 // 0x71005fe4e0
 struct Unk_5fe4e0 {
