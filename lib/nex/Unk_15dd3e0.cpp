@@ -164,3 +164,36 @@ void Unk_15e3df0(Unk_15dd3e0_Self* self, const Unk_Time& now) {
         }
     }
 }
+
+// 0x71015bc5d0: whether the two texts are equal.
+bool Unk_15bc5d0(const char* a, const char* b);
+// 0x7101618500
+u32 Unk_1618500(void* self);
+// 0x7101618510: writes the address as text.
+void Unk_1618510(void* self, void* out, u64 capacity);
+inline bool operator==(const nn::nex::String& a, const nn::nex::String& b) { return Unk_15bc5d0(a.m_ptr, b.m_ptr); }
+
+inline nn::nex::String Unk_AddressOf(nn::nex::StationURL& url) {
+    char text[0x80];
+    text[0] = '\0';
+    url.Parse();
+    if (Unk_1618500(url.m_address)) {
+        Unk_1618510(url.m_address, text, sizeof(text));
+    }
+    return nn::nex::String(text);
+}
+
+static bool Unk_IsSame(nn::nex::StationURL& a, nn::nex::StationURL& b) {
+    return Unk_AddressOf(a) == Unk_AddressOf(b) && static_cast<u32>(Unk_GetField(a, "RVCID")) == static_cast<u32>(Unk_GetField(b, "RVCID"));
+}
+
+// The probe of a station, if there is one.
+// 0x71015dfb50
+Unk_2451228* Unk_15dfb50(Unk_2451248* probes, nn::nex::StationURL* url) {
+    for (auto it = probes->begin(); probes->end() != it; ++it) {
+        if (Unk_IsSame(it->m_url, *url)) {
+            return &*it;
+        }
+    }
+    return nullptr;
+}
