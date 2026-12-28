@@ -5,8 +5,6 @@
 struct Unk_15d65c0;
 struct Unk_15d65d0;
 struct Unk_15d65e0;
-void Unk_15d5c80(void* self, void* url);
-void Unk_15d6280(void* self);
 const nn::nex::String* Unk_15d65c0_get(const Unk_15d65c0* self);
 const nn::nex::String* Unk_15d65d0_get(const Unk_15d65d0* self);
 u16 Unk_15d65e0_get(const Unk_15d65e0* self);
@@ -16,10 +14,12 @@ void Unk_15d6600(void* self, void* host, u32 port);
 
 class Unk_15d5c80_Url {
 public:
-    explicit Unk_15d5c80_Url(const nn::nex::String& url) {
-        Unk_15d5c80(this, const_cast<nn::nex::String*>(&url));
-    }
-    ~Unk_15d5c80_Url() { Unk_15d6280(this); }
+    // 0x71015d5c80
+    explicit Unk_15d5c80_Url(const nn::nex::String& url);
+    // 0x71015d6280
+    ~Unk_15d5c80_Url();
+    // 0x71015d5de0: reads the parts.
+    void Unk_15d5de0(const nn::nex::String& url);
     const nn::nex::String& Unk_GetScheme() const {
         return *Unk_15d65c0_get(reinterpret_cast<const Unk_15d65c0*>(this));
     }
@@ -38,5 +38,16 @@ public:
     // 0x71015d6310: the whole text.
     nn::nex::String Unk_15d6310() const;
 
-    u64 _0[0x150 / 8];
+    u64 field_0;
+    nn::nex::String field_8;    // the scheme
+    nn::nex::String field_30;   // the user
+    nn::nex::String field_58;   // the password
+    nn::nex::String field_80;   // the host
+    u32 field_a8;               // the port, 0 without one
+    nn::nex::String field_b0;   // the path
+    nn::nex::String field_d8;   // what stands after a ';'
+    nn::nex::String field_100;  // after a '?'
+    nn::nex::String field_128;  // after a '#'
 };
+PKMN_OFFSET_ASSERT(Unk_15d5c80_Url, field_b0, 0xb0);
+PKMN_SIZE_ASSERT(Unk_15d5c80_Url, 0x150);
