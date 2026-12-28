@@ -11,7 +11,7 @@ public:
     ~Unk_239a418_Ref();
     T* m_ptr;
 };
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -45,7 +45,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_23a0e68;
 struct Unk_e7a030_Self_10 {
     virtual void vf0();
     virtual void vf1();
@@ -209,7 +208,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e7b260(void*);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_e765a0(void*, void*);
 u64 Unk_e7b290(void*, void*, void*);
 void Unk_5d0e50(void*);
@@ -276,8 +275,8 @@ u64 Unk_e7a030(u64 a0, Unk_239a418_Ref<Unk_239a418> a1) {
     l0.field_18 = 9;
     l0.field_1c = 9;
     l0.field_28 = 7;
-    l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1));
-    u64 r2 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_));
+    l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1));
+    u64 r2 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_));
     l0.field_48 = &Unk_e78350;
     l0.field_50 = &l1;
     l0.field_58 = r2;

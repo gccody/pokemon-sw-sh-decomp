@@ -5,7 +5,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_762fd0;
 struct Unk_767550;
 struct Unk_767670;
@@ -22,7 +22,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_23a0e68;
 struct Unk_1048de0_Self_8 {
     virtual void vf0();
     virtual void vf1();
@@ -83,7 +82,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 u32 Unk_762fd0_call(const Unk_762fd0*);
 void Unk_767550_call(const Unk_767550*, void*);
 bool Unk_1100aa0(void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 s32 Unk_7bf770(void*, bool);
 void Unk_762890(void*);
 void Unk_767670_call(const Unk_767670*, void*);
@@ -117,15 +116,15 @@ void Unk_1048de0(void* a0, void* a1) {
     }
     u32 r2 = Unk_762fd0_call(static_cast<const Unk_762fd0*>(a1));
     Unk_767550_call(static_cast<const Unk_767550*>(a1), r1);
-    bool r3 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), r2);
+    bool r3 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), r2);
     if (!r3 ||
-        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), true) >= 1) {
+        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), true) >= 1) {
         Unk_762890(a1);
     }
     Unk_767670_call(static_cast<const Unk_767670*>(a1), r1);
-    bool r4 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), r2);
+    bool r4 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), r2);
     if (!r4 ||
-        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), true) >= 1) {
+        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), true) >= 1) {
         u32 l0[0x7];
         Unk_1100ad0(reinterpret_cast<u64>(l0), Unk_762fd0_call(static_cast<const Unk_762fd0*>(a1)));
         Unk_7676c0_call(static_cast<const Unk_7676c0*>(a1), l0);

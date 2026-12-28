@@ -6,7 +6,7 @@
 #include <new>
 
 struct Unk_17e9010_Result;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_771270;
 template <typename>
 struct Unk_239a418_Ref;
@@ -53,7 +53,6 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-struct Unk_23a0e68;
 struct Unk_767a10_Arg1 {
     virtual void vf0();
     virtual void vf1();
@@ -113,7 +112,7 @@ void Unk_77ac60(void*, u8);
 void Unk_76bb10(void*, u64, u32);
 u32 Unk_772950(void*);
 void Unk_77bec0(void*, u64);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_77adb0(void*, bool);
 u32 Unk_771ff0(void*);
 void Unk_76bc60(u32, u16);
@@ -172,7 +171,7 @@ void Unk_767a10(void* a0, void* a1) {
     void* p3 = self->field_98;
     Unk_76bb10(r0, 0x37b, Unk_772950(p3));
     void* p4 = self->field_98;
-    Unk_77bec0(p4, Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r0)));
+    Unk_77bec0(p4, Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r0)));
     void* p5 = self->field_98;
     Unk_77adb0(p5, false);
     void* p6 = self->field_98;

@@ -8,7 +8,7 @@
 struct Unk_1357640;
 struct Unk_14b2b20_Part;
 struct Unk_17b7510;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_767720;
 struct Unk_7863b0_Accessor;
 namespace nn {
@@ -65,7 +65,6 @@ PKMN_OFFSET_ASSERT(Unk_236d378, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_236d378, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_236d378, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_236d378, field_40, 0x40);
-struct Unk_23a0e68;
 struct Unk_242f3e0_48 {
     virtual void vf48_0();
     virtual void vf48_1();
@@ -259,7 +258,7 @@ void Unk_17b7520(void*, void*);
 extern u64 Unk_24ba5c8;
 class Unk_130b320_Font;
 s32 Unk_130b320(const u16*, Unk_130b320_Font*, f32, u32*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern "C" int __cxa_atexit(void (*)(void*), void*, void*);
 void Unk_177dd60(void*);
 extern Unk_246aa70 Unk_27ef2d0 __attribute__((visibility("hidden")));
@@ -571,7 +570,7 @@ void Unk_130b590(void* a0, Unk_14b2b20_Part* a1, u32) {
             }
             Unk_17b7510_Result* r4 = Unk_17b7510_get(reinterpret_cast<const Unk_17b7510*>(a1));
             Unk_130b320(
-                static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0))),
+                static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(a0))),
                 reinterpret_cast<Unk_130b320_Font*>(r4), v0, nullptr);
             return;
         }
@@ -585,7 +584,7 @@ void Unk_130b590(void* a0, Unk_14b2b20_Part* a1, u32) {
         Unk_17ac790(a1, "no_short");
     }
     Unk_17b7510_Result* r5 = Unk_17b7510_get(reinterpret_cast<const Unk_17b7510*>(a1));
-    Unk_130b320(static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a0))),
+    Unk_130b320(static_cast<const u16*>(Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(a0))),
                 reinterpret_cast<Unk_130b320_Font*>(r5), v0, nullptr);
 }
 

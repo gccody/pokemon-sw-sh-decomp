@@ -11,8 +11,8 @@
 struct Unk_acf300;
 void Unk_acf300_set(const Unk_acf300* self, bool value);
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 
 struct Unk_14e6d50;
 struct Unk_14e6d50_Pair {
@@ -82,7 +82,7 @@ static inline void Unk_ad6300_SetText(Unk_23c9470* self, u64 text) {
 // Puts the message in the pane of that name.
 static inline void Unk_ad6300_SetPane(Unk_23c9470* self, const char* pane) {
     Unk_e83ac0(&self->field_100, pane,
-               reinterpret_cast<void*>(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+               reinterpret_cast<void*>(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                    Unk_ad6300_Owner(self)->Unk_GetMessage().Get()))),
                10);
 }

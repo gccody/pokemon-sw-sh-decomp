@@ -6,8 +6,8 @@
 // Placeholder names: rename once the classes are known.
 #include "unsorted/Unk_adfc90.h"
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 
@@ -43,7 +43,7 @@ static inline void Unk_adf320_SetPane(Unk_23ca2e0* self, const char* pane) {
     Unk_239a418_Ref<Unk_239a418> object = Unk_adf320_GetOwner(self)->field_2f0;
     Unk_e83ac0(body, pane,
                reinterpret_cast<void*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.Get()))),
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(object.Get()))),
                10);
 }
 

@@ -24,8 +24,8 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_23a0ed0, 0x1d0);
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67c120(u64 dst, u64 src, u32 size);
 struct Unk_239a418;
 u16 Unk_67d080(Unk_23a0ed0* messages, u32 id, Unk_239a418* string);
@@ -60,7 +60,7 @@ inline u64 Unk_TextOf(const Unk_239a418_Ref2<Unk_23a0ed0>& messages,
                       u32 id,
                       const Unk_239a418_Ref2<Unk_23a0e68>& text) {
     Unk_67d080(messages.m_ptr, id, reinterpret_cast<Unk_239a418*>(text.m_ptr));
-    return Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr));
+    return Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text.m_ptr));
 }
 
 template <class T>

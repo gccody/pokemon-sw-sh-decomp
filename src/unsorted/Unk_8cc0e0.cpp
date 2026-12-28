@@ -7,11 +7,11 @@
 #include "gflib3/Unk_239a418.h"
 
 class Unk_23a0ed0;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_7ecc90_Con;
 struct Unk_7ef330;
 struct Unk_1311c60;
-const u16* Unk_67bdb0_getField58(const Unk_67bdb0* self);
+const u16* Unk_67bdb0_getField58(const Unk_23a0e68* self);
 const u16* Unk_67c470(const u16* tag);
 void Unk_67d080(Unk_23a0ed0* file, u32 index, Unk_239a418* text);
 u32 Unk_7cb490(u8 client);
@@ -83,7 +83,7 @@ void Unk_8cc0e0(void* arg0, u32 message, void* argsArg) {
 // 0x71008cc560
 // How many of the text's words name a Pokemon or a client.
 u8 Unk_8cc560(Unk_239a418_Ref2<Unk_239a418> text) {
-    const u16* at = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr));
+    const u16* at = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text.m_ptr));
     if (at == nullptr)
         return 0;
     u32 count = 0;

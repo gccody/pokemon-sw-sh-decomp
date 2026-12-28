@@ -6,13 +6,12 @@
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_23a0e68;
-struct Unk_67bdb0;
 struct Unk_1311c60;
 void Unk_67d450(Unk_239a418* messages, u64* label, Unk_239a418* text);
 void Unk_67be60_call(Unk_23a0e68* text, const u16* string);
 void Unk_1313430(Unk_239a418* words, u32 index, u64 text, u32 number, u32, u32);
 void Unk_1311c60_call(Unk_1311c60* words, void* text, Unk_239a418& message);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* text);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* text);
 void Unk_e83ac0(void* panes, const char* pane, void* string, u32);
 
 struct Unk_fd2650_Texts {
@@ -39,7 +38,7 @@ static inline Unk_239a418_Ref2<Unk_239a418> Unk_fd2650_Message(const Unk_fd2650_
     return Unk_239a418_Ref2<Unk_239a418>(self->field_5e0->field_2e8);
 }
 static inline u64 Unk_fd2650_String(const Unk_239a418* text) {
-    return Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text));
+    return Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text));
 }
 
 // 0x7100fd2650

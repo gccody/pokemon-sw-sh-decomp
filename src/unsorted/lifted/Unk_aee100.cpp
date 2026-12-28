@@ -5,7 +5,7 @@
 #include <types.h>
 
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_ec3340_Name;
 struct Unk_aee100_Self_5f8_2e8_48 {
     virtual void vf0();
@@ -38,7 +38,7 @@ struct Unk_aee100_Self_5f8_2e8 {
 PKMN_OFFSET_ASSERT(Unk_aee100_Self_5f8_2e8, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x7100aee100
 void Unk_aee100(void* a0) {
@@ -62,7 +62,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p2->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_L_rankmatch_button_00_T_button_l_00",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p2)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p2)), 0xa);
     if (p2 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p2->field_48)->vf3();
     }
@@ -81,7 +81,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p6->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_L_rankmatch_button_01_T_button_l_00",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p6)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p6)), 0xa);
     if (p6 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p6->field_48)->vf3();
     }
@@ -100,7 +100,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p9->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_L_rankmatch_rank_00_T_rank_02",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p9)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p9)), 0xa);
     if (p9 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p9->field_48)->vf3();
     }
@@ -119,7 +119,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p12->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_L_rankmatch_rank_00_T_rank_number_01",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p12)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p12)), 0xa);
     if (p12 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p12->field_48)->vf3();
     }
@@ -138,7 +138,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p15->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_T_rank_detail_00",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p15)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p15)), 0xa);
     if (p15 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p15->field_48)->vf3();
     }
@@ -157,7 +157,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p18->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_T_rank_detail_02",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p18)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p18)), 0xa);
     if (p18 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p18->field_48)->vf3();
     }
@@ -176,7 +176,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p21->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_T_rank_detail_04",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p21)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p21)), 0xa);
     if (p21 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p21->field_48)->vf3();
     }
@@ -195,7 +195,7 @@ void Unk_aee100(void* a0) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p24->field_48)->vf2();
     }
     Unk_e83ac0(p3, "pane_T_x_button_00",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p24)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p24)), 0xa);
     if (p24 != nullptr) {
         reinterpret_cast<Unk_aee100_Self_5f8_2e8_48*>(&p24->field_48)->vf3();
     }

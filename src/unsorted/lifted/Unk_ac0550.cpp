@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_ac0550_Self_0 {
     virtual void vf0();
     virtual void vf1();
@@ -61,7 +61,7 @@ PKMN_OFFSET_ASSERT(Unk_ac0550_Arg2, field_96, 0x96);
 PKMN_OFFSET_ASSERT(Unk_ac0550_Arg2, field_b4, 0xb4);
 void Unk_76f6c0(void*, void*);
 void Unk_67c120(u64, u64, u32);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_7c2af0(u8, bool);
 u32 Unk_7c2280();
 
@@ -77,7 +77,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_14 = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0xc) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     void* r1 = (*self)->vf10(1);
     if (r1 != nullptr) {
@@ -85,7 +85,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_2c = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0x24) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     void* r2 = (*self)->vf10(2);
     if (r2 != nullptr) {
@@ -93,7 +93,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_44 = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0x3c) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     void* r3 = (*self)->vf10(3);
     if (r3 != nullptr) {
@@ -101,7 +101,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_5c = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0x54) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     void* r4 = (*self)->vf10(4);
     if (r4 != nullptr) {
@@ -109,7 +109,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_74 = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0x6c) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     void* r5 = (*self)->vf10(5);
     if (r5 != nullptr) {
@@ -117,7 +117,7 @@ bool Unk_ac0550(void* a0, void* a1, void* a2) {
         p2_->field_8c = false;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p2_) + 0x84) = 0;
         Unk_67c120(reinterpret_cast<u64>(p0),
-                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p1_)), 0xb);
+                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p1_)), 0xb);
     }
     p2_->field_b4 = Unk_7c2af0(static_cast<u8>(Unk_7c2280()), false);
     return true;

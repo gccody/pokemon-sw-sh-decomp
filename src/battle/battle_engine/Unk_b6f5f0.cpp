@@ -17,12 +17,11 @@ struct Unk_b72950_Name {
 };
 const Unk_b72950_Name* Unk_b72950();
 
-struct Unk_67bdb0;
-struct Unk_67bdc0;
 struct Unk_23a0e68;
+struct Unk_67bdc0;
 // src/unsorted/leaf/Unk_67bdb0.cpp: a string of u16 units and its length
 // (kept as 32 bits by its callers).
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 // src/battle/battle_engine/Unk_137b540.cpp: copies a string of u16 units.
 u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
@@ -35,7 +34,7 @@ struct Unk_b6f8c0 {
     bool Unk_b6f920(const Unk_b6f8c0& other) const;
     Unk_b6f8c0& Unk_b6fa40();
     u32 Unk_b6fa70(Unk_23a0e68* target) const;
-    void Unk_b6fad0(const Unk_67bdb0* source);
+    void Unk_b6fad0(const Unk_23a0e68* source);
     void Unk_b6fb70(s32 index, u64 id);
     void Unk_b70d80();
     void Unk_Fill(const u8& kind, const u64& seed);
@@ -225,7 +224,7 @@ u32 Unk_b6f8c0::Unk_b6fa70(Unk_23a0e68* target) const {
 }
 
 // 0x7100b6fad0
-void Unk_b6f8c0::Unk_b6fad0(const Unk_67bdb0* source) {
+void Unk_b6f8c0::Unk_b6fad0(const Unk_23a0e68* source) {
     char code[4] = {};
     const u16* name = reinterpret_cast<const u16*>(Unk_67bdb0_getField58(source));
     Unk_67c7e0(code, 4, name, Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(source)));

@@ -246,12 +246,12 @@ void Unk_130ac20_call(void* self, u32 value) {
     Unk_67c4e0(self, value);
 }
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_130adb0(void*, u64, u64, u32, u32);
 
 // 0x710130ad50
-void Unk_130ad50_call(void* self, const Unk_67bdb0* value, u32 arg2, u32 arg3) {
+void Unk_130ad50_call(void* self, const Unk_23a0e68* value, u32 arg2, u32 arg3) {
     u64 r0 = Unk_67bdb0_getField58(value);
     Unk_130adb0(self, r0, 0, arg2, arg3);
 }
@@ -263,12 +263,11 @@ void Unk_130ada0_call(void* self, u64 value, u32 arg2, u32 arg3) {
     Unk_130adb0(self, value, 0, arg2, arg3);
 }
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_130adb0(void*, u64, u64, u32, u32);
 
 // 0x710130b180
-void Unk_130b180_call(void* self, const Unk_67bdb0* value, u64 arg2, u32 arg3, u32 arg4) {
+void Unk_130b180_call(void* self, const Unk_23a0e68* value, u64 arg2, u32 arg3, u32 arg4) {
     u64 r0 = Unk_67bdb0_getField58(value);
     Unk_130adb0(self, r0, arg2, arg3, arg4);
 }

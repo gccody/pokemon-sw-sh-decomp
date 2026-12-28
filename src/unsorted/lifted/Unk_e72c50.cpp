@@ -260,9 +260,8 @@ void Unk_e765a0(void* a0, void* a1) {
 }
 
 // The number queries below read a string through 0x7100e7b290 and parse it.
-struct Unk_67bdb0;
-struct Unk_67bdc0;
 struct Unk_23a0e68;
+struct Unk_67bdc0;
 
 struct Unk_e787b0_Allocator {
     virtual void vf0();
@@ -368,7 +367,7 @@ inline void Unk_Release(T*& slot) {
 struct Unk_239a418;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e7b260(void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u64 Unk_e7b290(void*, void*, void*);
 void Unk_5d0e50(void*);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
@@ -444,8 +443,8 @@ u64 Unk_e787b0(void* a0, void* a1) {
         l0.field_0 = 1;
         l0.field_20 = 0;
         l0.field_18 = 0x100000002;
-        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r0));
-        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1));
+        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r0));
+        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1));
         l0.field_48 = reinterpret_cast<u64>(&Unk_e78b80);
         l0.field_50 = &l1;
         Unk_e787b0_Object* l2;
@@ -460,7 +459,7 @@ u64 Unk_e787b0(void* a0, void* a1) {
                 for (u64 i = 0; i < Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(r1));
                      ++i) {
                     u32 digit = static_cast<const u16*>(Unk_67bdb0_getField58(
-                                    reinterpret_cast<const Unk_67bdb0*>(r1)))[i] -
+                                    reinterpret_cast<const Unk_23a0e68*>(r1)))[i] -
                                 '0';
                     v1 = v1 * 10 + (digit > 9 ? 0 : digit);
                 }
@@ -556,8 +555,8 @@ u64 Unk_e78da0(void* a0, u32 a1, void* a2) {
         l0.field_18 = 0x100000002;
         l0.field_0 = 1;
         l0.field_20 = 0;
-        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r0));
-        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1));
+        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r0));
+        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1));
         l0.field_48 = reinterpret_cast<u64>(&Unk_e79170);
         l0.field_50 = &l1;
         Unk_e787b0_Object* l2;
@@ -572,7 +571,7 @@ u64 Unk_e78da0(void* a0, u32 a1, void* a2) {
                 for (u64 i = 0; i < Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(r1));
                      ++i) {
                     u32 digit = static_cast<const u16*>(Unk_67bdb0_getField58(
-                                    reinterpret_cast<const Unk_67bdb0*>(r1)))[i] -
+                                    reinterpret_cast<const Unk_23a0e68*>(r1)))[i] -
                                 '0';
                     v1 = v1 * 10 + (digit > 9 ? 0 : digit);
                 }
@@ -656,8 +655,8 @@ u64 Unk_e79cd0(void* a0, void* a1) {
         l0.field_0 = 1;
         l0.field_20 = 0;
         l0.field_18 = 0x400000004;
-        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r0));
-        l0.field_58 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1));
+        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r0));
+        l0.field_58 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1));
         Unk_e787b0_Object* l1;
         Unk_e765a0(&l1, p0->field_10);
         r2 = Unk_e7b290(r1, p0->field_10, &l0);
@@ -669,7 +668,7 @@ u64 Unk_e79cd0(void* a0, void* a1) {
                 for (u64 i = 0; i < Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(r1));
                      ++i) {
                     u32 digit = static_cast<const u16*>(Unk_67bdb0_getField58(
-                                    reinterpret_cast<const Unk_67bdb0*>(r1)))[i] -
+                                    reinterpret_cast<const Unk_23a0e68*>(r1)))[i] -
                                 '0';
                     v1 = v1 * 10 + (digit > 9 ? 0 : digit);
                 }
@@ -748,8 +747,8 @@ u64 Unk_e7a6e0(void* a0, void* a1) {
         l0.field_0 = 1;
         l0.field_20 = 0;
         l0.field_18 = 0x300000003;
-        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r0));
-        l0.field_58 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1));
+        l0.field_8 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r0));
+        l0.field_58 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1));
         Unk_e787b0_Object* l1;
         Unk_e765a0(&l1, p0->field_10);
         r2 = Unk_e7b290(r1, p0->field_10, &l0);
@@ -761,7 +760,7 @@ u64 Unk_e7a6e0(void* a0, void* a1) {
                 for (u64 i = 0; i < Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(r1));
                      ++i) {
                     u32 digit = static_cast<const u16*>(Unk_67bdb0_getField58(
-                                    reinterpret_cast<const Unk_67bdb0*>(r1)))[i] -
+                                    reinterpret_cast<const Unk_23a0e68*>(r1)))[i] -
                                 '0';
                     v1 = v1 * 10 + (digit > 9 ? 0 : digit);
                 }

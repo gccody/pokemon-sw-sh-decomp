@@ -9,7 +9,7 @@ struct Unk_136b580;
 struct Unk_136b770;
 struct Unk_239a418_Handle;
 struct Unk_2430af8;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -116,7 +116,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_240, field_48, 0x48);
 template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 void** Unk_1331d50_getField1c0(const Unk_1331d50*);
-Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_67bdb0*);
+Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_784e40(void*, void*);
 namespace pkmn {
 u8 GetVersion();
@@ -157,7 +157,7 @@ void Unk_1336f90(void* a0, void* a1) {
     u32 v0 = self->field_2d8;
     void* p6 = *r0;
     Unk_67bdb0_Result* r1 = Unk_67bdb0_getField58(
-        static_cast<const Unk_67bdb0*>(static_cast<Unk_1336f90_S0*>(p6)[v0].field_8));
+        static_cast<const Unk_23a0e68*>(static_cast<Unk_1336f90_S0*>(p6)[v0].field_8));
     u64 v1 = r1->field_0;
     u64 v2 = r1->field_8;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0x34) =

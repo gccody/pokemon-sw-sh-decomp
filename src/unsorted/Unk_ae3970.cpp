@@ -26,7 +26,7 @@ void Unk_23ca420::Unk_ae3970() {
 void Unk_23ca420::Unk_ae3a90() {
     field_700.field_8 = "msg_ui_btlspot_win_69";
     field_700.field_30 =
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(field_b48.field_18.m_ptr));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(field_b48.field_18.m_ptr));
     field_700.field_38 = field_b48.field_c;
     field_700.field_3a = field_b48.field_10;
     Unk_ae3230_SetWords(this);

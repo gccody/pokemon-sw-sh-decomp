@@ -23,8 +23,8 @@ void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 void Unk_14ab0c0(u64 self, u64 key);
 void Unk_14ab440(u64 self, u64 key, f32 frame);
 
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 
 // Sets the pane of that name (hashed) of the view's member at +0x100.
 void Unk_e83ac0(void* self, const char* name, void* value, u32 kind);
@@ -73,7 +73,7 @@ public:
         Unk_239a418_Ref<Unk_239a418> object = Unk_ad9c20_Owner()->field_2e8;
         Unk_e83ac0(body, name,
                    reinterpret_cast<void*>(
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.m_ptr))),
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(object.m_ptr))),
                    10);
     }
 };

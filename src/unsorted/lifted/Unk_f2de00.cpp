@@ -8,7 +8,7 @@
 struct Unk_1377d60;
 struct Unk_14aaec0_Parts;
 struct Unk_23f4760;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_ffa4b0;
 struct Unk_239a418_Held {
@@ -216,7 +216,7 @@ void* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
 void Unk_14e1a00(void*, bool);
 bool Unk_eb8e80(u64);
 void Unk_e80580(u64, bool, bool);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 extern "C" int atoi(const char*);
@@ -295,7 +295,7 @@ void Unk_f31720(void* a0) {
         if (p4 != nullptr) {
             reinterpret_cast<Unk_f31720_S2*>(&p4->field_48)->vf2();
         }
-        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p4));
+        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p4));
         Unk_f31720_S3 l0;
         Unk_67c7e0(
             reinterpret_cast<char*>(&l0), 8, static_cast<const u16*>(r2),
@@ -345,7 +345,7 @@ void Unk_f32200(void* a0) {
         if (p4 != nullptr) {
             reinterpret_cast<Unk_f32200_S2*>(&p4->field_48)->vf2();
         }
-        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p4));
+        void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p4));
         Unk_f32200_S3 l0;
         Unk_67c7e0(
             reinterpret_cast<char*>(&l0), 8, static_cast<const u16*>(r2),

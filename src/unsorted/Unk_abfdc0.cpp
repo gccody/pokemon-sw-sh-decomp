@@ -10,7 +10,7 @@
 #include "unsorted/net_request/Unk_10a5510.h"
 #include "unsorted/unk_8bf520/Unk_8e0670.h"
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 
 // A name, or nothing.
 struct Unk_abfa30_Name {
@@ -124,7 +124,7 @@ u8 Unk_8e0b00(Unk_8e0670_Owner* self);
 u32 Unk_8e0b20(Unk_8e0670_Owner* self);
 bool Unk_8e1490(Unk_8e0670_Owner* self);
 Unk_239a418_Ref<Unk_239a418> Unk_8e0960(Unk_8e0670_Owner* self, u8 kind, u8 language);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 
 static inline Unk_8e0670_Owner* Unk_abfdc0_OwnerOf(const Unk_abfdc0_Ref& ref) {
     return reinterpret_cast<Unk_8e0670_Owner*>(ref.m_ptr);
@@ -137,7 +137,7 @@ static inline void Unk_abfdc0_CopyText(u16* out,
                                        const Unk_239a418_Ref<Unk_239a418>& text,
                                        u32 size) {
     Unk_67c120(reinterpret_cast<u64>(out),
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr)), size);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text.m_ptr)), size);
 }
 
 static inline std::tm Unk_abfdc0_ToTm(const nn::time::CalendarTime& calendar) {

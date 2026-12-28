@@ -66,7 +66,7 @@ void Unk_23ca420::Unk_ae1080() {
             Unk_67be60_call(
                 reinterpret_cast<Unk_23a0e68*>(field_908[option].m_ptr),
                 reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
-                    reinterpret_cast<const Unk_67bdb0*>(field_700.field_a8[option].m_ptr))));
+                    reinterpret_cast<const Unk_23a0e68*>(field_700.field_a8[option].m_ptr))));
             field_ae0[option] = field_908[option].m_ptr;
             field_990[option] = field_700.field_e0[option];
             any = true;
@@ -207,7 +207,7 @@ void Unk_23ca420::Unk_ae2e20() {
 void Unk_23ca420::Unk_ae3230() {
     field_700.field_8 = "msg_ui_btlspot_win_68";
     field_700.field_30 =
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(field_b48.field_18.m_ptr));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(field_b48.field_18.m_ptr));
     field_700.field_38 = field_b48.field_c;
     field_700.field_3a = field_b48.field_10;
     Unk_ae3230_SetWords(this);
@@ -233,7 +233,7 @@ void Unk_23ca420::Unk_ae3430() {
     field_700.field_0 = 2;
     field_700.field_8 = "msg_ui_btlspot_win_11";
     field_700.field_10 =
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(field_b48.field_18.m_ptr));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(field_b48.field_18.m_ptr));
     field_700.field_18 = field_b48.field_20;
     field_700.field_50.field_0 = false;
 
@@ -253,7 +253,7 @@ void Unk_23ca420::Unk_ae3570() {
     field_700.field_0 = 2;
     field_700.field_8 = "msg_ui_btlspot_win_12";
     field_700.field_10 =
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(field_b48.field_18.m_ptr));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(field_b48.field_18.m_ptr));
     field_700.field_18 = field_b48.field_20;
     field_700.field_50.field_0 = false;
 

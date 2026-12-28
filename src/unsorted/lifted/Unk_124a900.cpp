@@ -10,7 +10,7 @@ struct Unk_12532a0;
 struct Unk_12532a0_arg1;
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_7a3810;
 template <typename>
 struct Unk_239a418_Ref;
@@ -203,7 +203,7 @@ void Unk_1312f50(void*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern void* Unk_2426bc8;
 void Unk_eb8a30(void*, u32);
 class Unk_2432458;
@@ -287,7 +287,7 @@ void Unk_124a900(void* a0, u32 a1) {
         reinterpret_cast<Unk_124a900_Self_2b0_2f0_48*>(&p13->field_48)->vf2();
     }
     Unk_e83ac0(p10, static_cast<const char*>(p11),
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p13)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p13)), 0xa);
     if (p13 != nullptr) {
         reinterpret_cast<Unk_124a900_Self_2b0_2f0_48*>(&p13->field_48)->vf3();
     }

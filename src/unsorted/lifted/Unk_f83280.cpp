@@ -4,7 +4,7 @@
 #include <string.h>
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_e83b20;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -86,7 +86,7 @@ struct Unk_f83280_Self_5f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_f83280_Self_5f0, field_48, 0x48);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern u8 Unk_1f28b90 __attribute__((visibility("hidden")));
 extern u8 Unk_1f28b98 __attribute__((visibility("hidden")));
 extern u8 Unk_1f28ba0 __attribute__((visibility("hidden")));
@@ -108,14 +108,14 @@ void Unk_f83280(void* a0) {
     l0.field_10 = p3;
     self->field_608->vf0(&l0);
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p2), &Unk_1f28b90,
-                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                         Unk_239a418_Ref<Unk_f83280_Self_5e0>(self->field_5e0).m_ptr)),
                     0xa);
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p2), &Unk_1f28b98,
-                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                         Unk_239a418_Ref<Unk_f83280_Self_5e8>(self->field_5e8).m_ptr)),
                     0xa);
     Unk_239a418_Ref<Unk_f83280_Self_5f0> p6(self->field_5f0);
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p2), &Unk_1f28ba0,
-                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p6.m_ptr)), 0xa);
+                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p6.m_ptr)), 0xa);
 }

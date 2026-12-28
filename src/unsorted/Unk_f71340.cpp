@@ -1,7 +1,7 @@
 // Scope: common
 #include <string.h>
 #include <types.h>
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_e83b20;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -73,7 +73,7 @@ struct Unk_f71340_Self_5f0 {
     u64 field_48;
 };
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern u8 Unk_1f28780 __attribute__((visibility("hidden")));
 extern u8 Unk_1f28788 __attribute__((visibility("hidden")));
 extern u8 Unk_1f28790 __attribute__((visibility("hidden")));
@@ -99,17 +99,17 @@ void Unk_f71340(u64 a0, u32 a1) {
     p0->vf1(&l0, a1);
     Unk_e83b20_call(
         static_cast<const Unk_e83b20*>(p4), &Unk_1f28780,
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
             Unk_239a418_Ref<Unk_f71340_Self_5e0>(reinterpret_cast<Unk_f71340_Self*>(a0)->field_5e0)
                 .m_ptr)),
         0xa);
     Unk_e83b20_call(
         static_cast<const Unk_e83b20*>(p4), &Unk_1f28788,
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
             Unk_239a418_Ref<Unk_f71340_Self_5e8>(reinterpret_cast<Unk_f71340_Self*>(a0)->field_5e8)
                 .m_ptr)),
         0xa);
     Unk_239a418_Ref<Unk_f71340_Self_5f0> p7(reinterpret_cast<Unk_f71340_Self*>(a0)->field_5f0);
     Unk_e83b20_call(static_cast<const Unk_e83b20*>(p4), &Unk_1f28790,
-                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p7.m_ptr)), 0xa);
+                    Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p7.m_ptr)), 0xa);
 }

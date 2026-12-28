@@ -10,7 +10,7 @@ struct Unk_1268230;
 struct Unk_1268230_arg1;
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Type {
@@ -313,7 +313,7 @@ void Unk_1268220_set(const Unk_1268220*, Unk_1268220_arg1*) __attribute__((visib
 void Unk_1268230_set(const Unk_1268230*, Unk_1268230_arg1*) __attribute__((visibility("hidden")));
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern void* Unk_27ea710;
 
@@ -524,7 +524,7 @@ label43:;
     }
 label45:;
     Unk_e83ac0(p21, "pane_T_text_02",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p23)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p23)), 0xa);
     if (p23 != nullptr) {
     label46:;
         reinterpret_cast<Unk_1267310_Self_2b0_2f0_48*>(&p23->field_48)->vf3();

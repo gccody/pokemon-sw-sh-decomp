@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_7d30c0_Self;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_7c2d80_Main;
 struct Unk_7ecc90_Con;
 struct Unk_7ee6b0;
@@ -227,7 +227,7 @@ u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u8 Unk_7cb8c0(u64, u32);
 Unk_239a418_Ref<void> Unk_7cd020(const Unk_7c2d80_Main*, u8, u32);
 void Unk_67c960(void*, void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x71007d42a0
 u32 Unk_7d42a0(void* a0) {
@@ -348,7 +348,7 @@ void Unk_7d9010(void* a0, u32 a1, u32 a2) {
     if (p2 == nullptr) {
         return;
     }
-    Unk_67c960(Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(p2)), nullptr);
+    Unk_67c960(Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(p2)), nullptr);
     Unk_7d9010_Self_358* p3 = self->field_358;
     void* p4 = l0.m_ptr;
     p3->vf42(Unk_239a418_Ref<void>(p4));

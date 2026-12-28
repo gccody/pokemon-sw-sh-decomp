@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_770ce0;
 struct Unk_770eb0;
 struct Unk_771270;
@@ -1127,7 +1127,7 @@ void Unk_7806e0(u32, u32);
 u32 Unk_776530(void*);
 u32 Unk_772270(void*);
 bool Unk_777700(void*, void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_77c160(void*, void*);
 u8 Unk_7779a0(void*);
 void Unk_77e650(void*, u8);
@@ -1454,7 +1454,7 @@ bool Unk_7673c0(void* a0, void* a1) {
 // 0x7100767690
 void Unk_767690(void* a0, void* a1) {
     Unk_767690_Self* self = static_cast<Unk_767690_Self*>(a0);
-    void* r0 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a1));
+    void* r0 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(a1));
     void* p0 = self->field_98;
     Unk_77c160(p0, r0);
 }

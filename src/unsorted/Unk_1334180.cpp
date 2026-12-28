@@ -1,7 +1,7 @@
 // Scope: common
 #include <types.h>
 struct Unk_239a418_Handle;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -151,7 +151,7 @@ inline Unk_239a418_Ref<T> Unk_LockHandle(void* handle) {
         return Unk_239a418_Ref<T>();
     return Unk_Lock<T>(static_cast<Unk_239a418_Handle*>(handle));
 }
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_1335370(void*, void*);
 void Unk_132d490(void*);
 
@@ -176,7 +176,7 @@ void Unk_1334180(void* a0, void* a1) {
         memcpy(&l3, data, 0x880);
         l3.field_0 = id;
         *reinterpret_cast<Unk_Block2<0x1e>*>(l3.field_8) = *static_cast<Unk_Block2<0x1e>*>(
-            Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(name.m_ptr)));
+            Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(name.m_ptr)));
         Unk_1335370(owner->field_8, &l3);
         Unk_LockHandle<Unk_24307f8>(owner->field_88).m_ptr->Unk_Set(l3);
     }

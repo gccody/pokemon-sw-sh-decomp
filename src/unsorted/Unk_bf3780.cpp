@@ -8,7 +8,7 @@
 #include "unsorted/Unk_add740_Callable.h"
 #include "unsorted/Unk_c02350.h"
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 
 class Unk_bf3780_View : public Unk_239a418 {
@@ -21,7 +21,7 @@ PKMN_OFFSET_ASSERT(Unk_bf3780_View, field_380, 0x380);
 Unk_239a418_Ref<Unk_bf3780_View> Unk_bea510(void* object);
 u64 Unk_14aad40(const Unk_14aaec0_Parts* parts, const u64& name);
 void Unk_14ba7b0(void* icon, u64 allocator, u64 part, u32 arg);
-void* Unk_67bdb0_getField58(const Unk_67bdb0* self);
+void* Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 void Unk_67c7e0(char* to, u64 size, const u16* from, u64 length);
 Unk_23f4660_Name Unk_bf3a10(void* text);
@@ -77,7 +77,7 @@ void Unk_bf3780(void* a0) {
     char buffer[0x104];
     Unk_67c7e0(buffer, sizeof(buffer),
                static_cast<const u16*>(
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr))),
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text.m_ptr))),
                Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(text.m_ptr)));
     Unk_bf3780_Show(command->field_370,
                     Unk_bf3a10(Unk_AddressOf(static_cast<const char*>(buffer))));

@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 template <typename>
 struct Unk_239a418_Ref;
 struct Unk_239a418_Count {
@@ -71,7 +71,7 @@ struct Unk_ad8440_Texts {
 PKMN_OFFSET_ASSERT(Unk_ad8440_Texts, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_8f19b0(void*, const u64&, Unk_239a418_Ref<Unk_239a418>, const u64&, u32);
 
 // 0x7100ad8440
@@ -88,7 +88,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_00_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             object = self->field_5e0;
@@ -97,7 +97,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_01_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             break;
@@ -108,7 +108,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_02_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             object = self->field_5e0;
@@ -117,7 +117,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_03_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             break;
@@ -128,7 +128,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_02_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             object = self->field_5e0;
@@ -137,7 +137,7 @@ void Unk_ad8440(void* a0, u32 a1) {
                        reinterpret_cast<Unk_239a418*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr));
             Unk_e83ac0(self->field_100, "pane_L_menu_button_03_T_button_l_00",
-                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+                       Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                            Unk_239a418_Ref<Unk_ad8440_Texts>(self->field_5f8->field_2e8).m_ptr)),
                        10);
             break;

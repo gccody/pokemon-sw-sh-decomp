@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_fcfff0_Self_5e0_2e8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -47,7 +47,7 @@ struct Unk_fcfff0_Self_5e0_2e8 {
 PKMN_OFFSET_ASSERT(Unk_fcfff0_Self_5e0_2e8, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x7100fcfff0
 void Unk_fcfff0(void* a0, u8 a1) {
@@ -94,5 +94,5 @@ void Unk_fcfff0(void* a0, u8 a1) {
             return;
     }
     Unk_e83ac0(self->field_100, "pane_T_net_title_01",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p0)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p0)), 0xa);
 }

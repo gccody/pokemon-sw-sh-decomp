@@ -5,10 +5,10 @@
 // the class is known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_67bea0_Buffer;
-const u16* Unk_67bdb0_getField58(const Unk_67bdb0* self);
+const u16* Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 u32 Unk_67bea0(Unk_67bea0_Buffer* to, const Unk_67bea0_Buffer* from);
 bool Unk_67bf00(Unk_67bea0_Buffer* to, u16 unit);
@@ -64,7 +64,7 @@ struct Unk_1312a10_Self {
 PKMN_OFFSET_ASSERT(Unk_1312a10_Self, field_1a0, 0x1a0);
 
 inline const u16* Unk_UnitsOf(void* text) {
-    return Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(text));
+    return Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(text));
 }
 inline u32 Unk_LengthOf(void* text) {
     return Unk_67bdc0_getField7a(static_cast<const Unk_67bdc0*>(text));

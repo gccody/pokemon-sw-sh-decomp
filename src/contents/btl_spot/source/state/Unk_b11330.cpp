@@ -27,9 +27,9 @@ struct Unk_e7a030_Result {
 Unk_e7a030_Result Unk_e7a030(u64 handle, Unk_239a418_Ref<Unk_239a418> text);
 
 // The text: its characters and how many there are.
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 u64 Unk_67c7e0(char* out, u64 size, const u16* text, u64 length);
 
@@ -76,7 +76,7 @@ Unk_b11330_Result Unk_b11330(void* a0) {
         return {Unk_abfc40_Result(), checked};
     char text[0x20] = {};
     u64 characters =
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(self->field_98.Get()));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(self->field_98.Get()));
     Unk_67c7e0(text, sizeof(text), reinterpret_cast<const u16*>(characters),
                Unk_67bdc0_getField7a(reinterpret_cast<const Unk_67bdc0*>(self->field_98.Get())));
     nn::nex::String string(text);

@@ -17,7 +17,6 @@ struct Unk_14bfb80;
 struct Unk_14eebd0;
 struct Unk_14eebe0;
 struct Unk_239a418;
-struct Unk_67bdb0;
 struct Unk_23a0e68;
 struct Unk_67ea10;
 struct Unk_e7f7c0;
@@ -1898,7 +1897,7 @@ void Unk_1309a60_set(Unk_1309a60*, bool);
 bool Unk_685a50(void*, u32);
 bool Unk_685c60(u64, u32);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void* Unk_685270(void*, void*);
 void Unk_130ada0_call(void*, u64, u32, u32);
 void Unk_14ada70(void*, void*);
@@ -2514,13 +2513,13 @@ void Unk_14a95b0(void* a0, Unk_23a0e68* a1) {
     void* p0 = self->field_98;
     Unk_67be60_call(static_cast<Unk_23a0e68*>(p0),
                     reinterpret_cast<const u16*>(
-                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(a1))));
+                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(a1))));
     void* r0 = Unk_685270(self->field_c0, const_cast<char*>("T_name_00"));
     if (r0 == nullptr) {
         return;
     }
-    Unk_130ada0_call(r0, Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_98)), 0xa,
-                     0);
+    Unk_130ada0_call(r0, Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(self->field_98)),
+                     0xa, 0);
     if (self->field_78 != 6) {
         return;
     }

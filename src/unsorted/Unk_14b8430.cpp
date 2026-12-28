@@ -5,9 +5,9 @@
 // below it (nothing uses the counts). Placeholder names: rename once the classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_14b8430_Tag {};
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* string);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* string);
 const u16* Unk_67c470(const u16* tag);
 bool Unk_130a9c0(void* tag);
 bool Unk_130a6f0(const u16* tag);
@@ -30,7 +30,7 @@ inline void* Unk_Tag(const u16* tag) {
 }
 inline const u16* Unk_CharsOf(void* message) {
     return reinterpret_cast<const u16*>(
-        Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(message)));
+        Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(message)));
 }
 }  // namespace
 

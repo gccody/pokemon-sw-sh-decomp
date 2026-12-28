@@ -8,10 +8,10 @@
 
 struct Unk_136b580;
 struct Unk_7847d0;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 u8 Unk_136b580_getField105(const Unk_136b580* self);
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
-u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
+u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_1307680(void*, void*);
 extern void* Unk_24ba698;
 struct Unk_24ba4e0_Data {
@@ -120,6 +120,6 @@ Unk_1312d30_Return Unk_1312d30(void* a0, u32 index) {
     if (!result.field_0.hi.field_1)
         result.field_0.lo.field_2 = Unk_1307680(
             Unk_24ba698,
-            Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_1a0[at].field_0)));
+            Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(self->field_1a0[at].field_0)));
     return result;
 }

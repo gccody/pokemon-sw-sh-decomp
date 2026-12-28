@@ -10,11 +10,11 @@
 #include "gflib3/Unk_Random128.h"
 #include "unsorted/Unk_136af10.h"
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b770;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u8 Unk_136b580_getField105(const Unk_136b580* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 u32 Unk_136b770_getField12c(const Unk_136b770* self);
@@ -33,10 +33,10 @@ struct Unk_bbc5a0_Self {
     u8 _0[0x60];
     u32 field_60;
     u8 _64[0x14];
-    Unk_67bdb0* field_78;
+    Unk_23a0e68* field_78;
     u8 field_80;
     u8 _81[0x7];
-    Unk_67bdb0* field_88;
+    Unk_23a0e68* field_88;
     u8 field_90;
     u8 _91[0x7];
     Unk_239a418_Ref<Unk_239a418> field_98;
@@ -84,7 +84,7 @@ PKMN_OFFSET_ASSERT(Unk_bbc5a0_Packet, field_5b0, 0x5b0);
 PKMN_OFFSET_ASSERT(Unk_bbc5a0_Packet, field_640, 0x640);
 
 // Writes a name to the block.
-inline void Unk_bbc5a0_Name(Unk_bbc5a0_Packet* packet, u32 offset, Unk_67bdb0* name) {
+inline void Unk_bbc5a0_Name(Unk_bbc5a0_Packet* packet, u32 offset, Unk_23a0e68* name) {
     Unk_67c120(reinterpret_cast<u64>(reinterpret_cast<u8*>(packet) + offset),
                Unk_67bdb0_getField58(name), 0x25);
 }

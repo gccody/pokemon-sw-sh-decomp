@@ -6,10 +6,10 @@
 #include <types.h>
 
 struct Unk_67bea0_Buffer;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 void Unk_67bfa0(void* buffer);
 void Unk_67bf00(Unk_67bea0_Buffer* buffer, u16 c);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* buffer);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* buffer);
 bool Unk_1305dc0(u32 c, bool arg1);
 
 class Unk_130e6f0_Out {
@@ -74,7 +74,7 @@ void Unk_130e6f0(void* a0, void* a1, void* a2, u64 a3) {
     if (open) {
         Unk_67bf00(self->field_ac0, 0x1b);
         out->vf34(reinterpret_cast<const u16*>(
-                      Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(self->field_ac0))),
+                      Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(self->field_ac0))),
                   0, a3 + 1);
     } else {
         out->vf34(text, 0, a3);

@@ -2,7 +2,7 @@
 #include <arm_neon.h>
 #include <string.h>
 #include <types.h>
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdd0;
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -89,7 +89,7 @@ void* Unk_e76a20();
 bool Unk_e76980(void*);
 u64 Unk_e780a0(void*, void*);
 void Unk_e769b0(void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdd0_getField78(const Unk_67bdd0*);
 
@@ -136,7 +136,7 @@ bool Unk_f5cd50(void* a0) {
         if (static_cast<u32>(r1) == 0) {
             Unk_f5cd50_Local40 l0;
             memset(&l0, 0, 0x11);
-            void* r2 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_90));
+            void* r2 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(self->field_90));
             Unk_67c7e0(reinterpret_cast<char*>(&l0), 0x11, static_cast<const u16*>(r2),
                        static_cast<u64>(
                            Unk_67bdd0_getField78(static_cast<const Unk_67bdd0*>(self->field_90))));
