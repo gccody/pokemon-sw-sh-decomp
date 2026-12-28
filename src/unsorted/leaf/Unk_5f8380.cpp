@@ -118,13 +118,6 @@ void Unk_5fcff0_set(Unk_5fcff0* self, u8 value) {
     self->field_1e0 = 1;
 }
 
-void Unk_5fe110(void*);
-
-// 0x71005fe100
-void Unk_5fe100_call(void* self) {
-    Unk_5fe110(self);
-}
-
 // 0x7100600360
 void Unk_600360_update() {}
 
