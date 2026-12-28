@@ -129,8 +129,9 @@ library (`lib/sol`).
 - Write natural code, the way the original programmer would have. Don't reach
   for `volatile`, inline asm or meaningless temporaries to force a match without
   a `// NON_MATCHING` note explaining why. The one exception is a flag that other
-  threads change: it may be `volatile` when the original reads it again with
-  nothing in between (no call, no store). Say so in a comment.
+  threads change, or a start-up flag: it may be `volatile` when the original
+  reads it again with nothing in between (no call, no store but the flag's own).
+  Say so in a comment.
 - Python tooling: `ruff check .` must pass. Formatting isn't enforced, so
   match the style of the file you're editing.
 
