@@ -5,6 +5,8 @@
 // that the lookup doesn't keep the address of its result.
 #include <arm_neon.h>
 
+#include <array>
+
 #include "battle/battle_scene/Unk_23c4ef0_Turn.h"
 #include "contents/common/cast.h"
 #include "contents/common/framework.h"
@@ -778,6 +780,17 @@ public:
     virtual void vf51(bool shown);
     virtual void vf52();
     virtual bool vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
 };
 
 struct Unk_98b660_Self {
@@ -1277,25 +1290,76 @@ public:
     virtual void vf251();
     virtual void vf252();
     virtual const Unk_7ee6b0* vf253(u32 position);
+    virtual void vf254();
+    virtual void vf255();
+    virtual void vf256();
+    virtual void vf257();
+    virtual void vf258();
+    virtual void vf259();
+    virtual void vf260();
+    virtual void vf261();
+    virtual void vf262();
+    virtual void vf263();
+    virtual void vf264();
+    virtual void vf265();
+    virtual void vf266();
+    virtual void vf267();
+    virtual void vf268();
+    virtual void vf269();
+    virtual void vf270();
+    virtual void vf271();
+    virtual void vf272();
+    virtual void vf273();
+    virtual void vf274();
+    virtual void vf275();
+    virtual void vf276();
+    virtual void vf277();
+    virtual void vf278();
+    virtual void vf279();
+    virtual void vf280();
+    virtual void vf281();
+    virtual u32 vf282(u32 position);
+    virtual void vf283();
+    virtual void vf284();
+    virtual void vf285();
+    virtual u16 vf286(u32 value);
 
-    u8 _8[0x528 - 0x8];
+    u8 _8[0xb8 - 0x8];
+    std::array<Unk_5cfaf0_Name, 16> field_b8;
+    u8 _2b8[0x3f8 - 0x2b8];
+    Unk_239a418_Ref<Unk_239bd80> field_3f8;
+    Unk_239a418_Ref<Unk_23f78b8> field_400;
+    u8 _408[0x528 - 0x408];
     Unk_239a418_Ref<Unk_239a418> field_528;
     u8 _530[0x5c8 - 0x530];
     Unk_23c4ef0_Scene* field_5c8;
+    u8 _5d0[0x18f8 - 0x5d0];
+    Unk_1106320_Node field_18f8;
+    u8 _1908[0x1e18 - 0x1908];
+    Unk_98b660_Motions* field_1e18;
 };
+PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_b8, 0xb8);
+PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_3f8, 0x3f8);
 PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_528, 0x528);
+PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_18f8, 0x18f8);
+PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_1e18, 0x1e18);
 PKMN_OFFSET_ASSERT(Unk_97a010_Scene, field_5c8, 0x5c8);
 
 struct Unk_97a010_Self {
     // The third form of 0x37a, whose motions keep their speed.
     bool Unk_KeepsSpeed() const { return field_4e0 == 0x37a && field_4f4 == 2; }
 
-    u8 _0[0x3b0];
+    u8 _0[0x390];
+    float32x4_t field_390;  // the least corner
+    float32x4_t field_3a0;  // the greatest corner
     Unk_97a010_Scene* field_3b0;
     u32 field_3b8;
-    u8 _3bc[0x4c0 - 0x3bc];
+    u8 _3bc[0x4b1 - 0x3bc];
+    bool field_4b1;
+    u8 _4b2[0x4c0 - 0x4b2];
     u32 field_4c0;
-    u8 _4c4[0x4d4 - 0x4c4];
+    u8 _4c4[0x4d0 - 0x4c4];
+    bool field_4d0;
     u32 field_4d4;
     f32 field_4d8;
     bool field_4dc;
@@ -1304,19 +1368,31 @@ struct Unk_97a010_Self {
     u32 field_4f4;
     u8 _4f8[0x500 - 0x4f8];
     Unk_239a418_Ref<Unk_239a418> field_500;
-    u8 _508[0x541 - 0x508];
+    u8 _508[0x510 - 0x508];
+    Unk_1106320_Node field_510;
+    u8 _520[0x541 - 0x520];
     bool field_541;
     u8 _542[0x550 - 0x542];
     void* field_550;
+    u8 _558[0x560 - 0x558];
+    bool field_560;
+    bool field_561;
+    u8 _562[0x590 - 0x562];
+    u32 field_590;
 };
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_3b8, 0x3b8);
+PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4b1, 0x4b1);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4d0, 0x4d0);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4d8, 0x4d8);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4e0, 0x4e0);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_4f4, 0x4f4);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_500, 0x500);
+PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_510, 0x510);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_541, 0x541);
 PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_550, 0x550);
+PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_560, 0x560);
+PKMN_OFFSET_ASSERT(Unk_97a010_Self, field_590, 0x590);
 
 inline Unk_5b9220_Motion Unk_97a010_MotionOf(Unk_97dfd0_T* model, const Unk_59a930_Track& track) {
     return Unk_59a930(model, const_cast<Unk_59a930_Track*>(&track));
@@ -1406,4 +1482,153 @@ void Unk_97f790(void* a0, u32 kind) {
     if (kind != 1)
         self->field_4dc = true;
     Unk_97a010(self);
+}
+
+class Unk_23c4ef0_Poke;
+struct Unk_8a9060;
+struct Unk_7c56e0;
+struct Unk_1106200;
+struct Unk_1106200_arg1;
+void Unk_97c4e0(Unk_23c4ef0_Poke* self);
+void Unk_97d010(Unk_23c4ef0_Poke* self);
+void Unk_97d3f0(void* self, u32 index);
+void Unk_97f590(Unk_23c4ef0_Poke* self, const Unk_5cfaf0_Name& name, s32 value);
+void Unk_981f30(void* self, void* name, void* value);
+u64 Unk_8a9060_getField58(const Unk_8a9060* self);
+bool Unk_7c56e0_check(const Unk_7c56e0* self, u32 flag);
+void Unk_1106200_set(Unk_1106200* node, const Unk_1106200_arg1* other);
+
+// What the callable does with each part (0x7100985db0 on). Its class is a lambda's
+// (src/unsorted/clone/Unk_96f610.cpp).
+class __attribute__((visibility("hidden"))) Unk_23c1fb0 {
+public:
+    Unk_23c1fb0(Unk_239a418_Ref<Unk_239a418>* motion, u64* name)
+        : field_8(motion), field_10(name) {}
+    virtual ~Unk_23c1fb0();
+    virtual Unk_23c1fb0* vf2();
+    virtual void vf3(Unk_23c1fb0* p);
+    virtual void vf4();
+    virtual void vf5();
+
+    Unk_239a418_Ref<Unk_239a418>* field_8;
+    u64* field_10;
+};
+
+struct Unk_97ba90_Pokemon {
+    u8 _0[0x88];
+    u8* field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_97ba90_Pokemon, field_88, 0x88);
+
+// The model shown for the object's handle.
+inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_97ba90_Shown(Unk_97a010_Self* self) {
+    Unk_239a418_Ref<Unk_239a418> owner(self->field_3b0->field_528);
+    return Unk_97e1a0(reinterpret_cast<const Unk_239a418_Ref2<Unk_239a418_Handle>&>(
+        static_cast<const Unk_239a418_Ref<Unk_239a418_Handle>&>(
+            Unk_b33800(Unk_98b660_System(owner), self->field_500))));
+}
+inline Unk_239a418_Ref<Unk_239a418> Unk_97ba90_Play(Unk_239a418_Ref<Unk_239a418_Handle> model,
+                                                    Unk_239a418_Ref<Unk_239a418> motion,
+                                                    u32 value) {
+    return Unk_c51540(&model, &motion, value);
+}
+inline float32x4_t Unk_97ba90_Vector(f32 x, f32 y, f32 z) {
+    float32x4_t v;
+    v = vsetq_lane_f32(x, v, 0);
+    v = vsetq_lane_f32(y, v, 1);
+    v = vsetq_lane_f32(z, v, 2);
+    return v;
+}
+template <size_t N>
+inline f32 Unk_97ba90_Float(const Unk_1106320_Node& node, const char (&key)[N]) {
+    return node.Unk_11063e0(key).Unk_11067c0(0.0f);
+}
+
+// 0x710097ba90
+void Unk_97ba90(Unk_23c4ef0_Poke* a0) {
+    Unk_97a010_Self* self = reinterpret_cast<Unk_97a010_Self*>(a0);
+    if (!Unk_98b660_Alive(self->field_500))
+        return;
+    u64 name = self->field_3b0->field_b8.at(self->field_590).field_0;
+    Unk_b33760(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+               self->field_500,
+               Unk_98b660_HandleOf(Unk_239a418_Ref<Unk_239bd80>(self->field_3b0->field_3f8).m_ptr));
+    Unk_239a418_Ref<Unk_239a418> motion = self->field_3b0->field_1e18->field_3e8;
+    self->field_4d0 = true;
+    u32 index;
+    bool shown = true;
+    if (self->field_4c0 == 2) {
+        Unk_97c4e0(a0);
+        if (self->field_4f4 != 0) {
+            Unk_97ba90_Play(Unk_97ba90_Shown(self), motion, 2);
+            index = self->field_3b0->vf231(self->field_3b8) ? 8 : 9;
+            shown = false;
+        } else {
+            u32 kind = 1;
+            const u64 flags =
+                Unk_8a9060_getField58(reinterpret_cast<const Unk_8a9060*>(self->field_3b0));
+            if (flags != 0 &&
+                Unk_7c56e0_check(reinterpret_cast<const Unk_7c56e0*>(flags), 0x80000) &&
+                !self->field_3b0->vf231(self->field_3b8) &&
+                (self->field_4e0 == 0x378 || self->field_4e0 == 0x379))
+                kind = 2;
+            Unk_97ba90_Play(Unk_97ba90_Shown(self), motion, kind);
+            index = self->field_3b0->vf231(self->field_3b8) ? 6 : 7;
+        }
+    } else {
+        Unk_23cf990* object = Unk_DynamicCast<Unk_23cf990>(Unk_HandleObject(
+            Unk_b33c60(Unk_98b660_System(Unk_239a418_Ref<Unk_239a418>(self->field_3b0->field_528)),
+                       self->field_500)));
+        if (object != nullptr) {
+            Unk_b46d30(object, 0x40);
+            Unk_b46e30(object,
+                       Unk_239a418_Ref2<Unk_23f78b8>(self->field_3b0->field_400.m_ptr).m_ptr);
+        }
+        Unk_b99000_ForEach(self->field_500, Unk_b99000_Holder<Unk_23c1fb0>(&motion, &name));
+        const bool turned = self->field_3b0->vf231(self->field_3b8);
+        self->field_4b1 = Unk_97cdf0(self);
+        Unk_97a010_Scene* scene = self->field_3b0;
+        const u16 row = scene->vf286(scene->vf282(self->field_3b8));
+        {
+            // Its row of the table, and the box that gives.
+            Unk_1106320_Node entry =
+                self->field_3b0->field_18f8.Unk_11063e0("g_table").Unk_1106320(row);
+            Unk_1106200_set(reinterpret_cast<Unk_1106200*>(&self->field_510),
+                            reinterpret_cast<const Unk_1106200_arg1*>(&entry));
+            index = turned ? 4 : 5;
+            const f32 minX = Unk_97ba90_Float(self->field_510, "minX");
+            const f32 minY = Unk_97ba90_Float(self->field_510, "minY");
+            const f32 minZ = Unk_97ba90_Float(self->field_510, "minZ");
+            const float32x4_t least = Unk_97ba90_Vector(minX, minY, minZ);
+            const f32 maxX = Unk_97ba90_Float(self->field_510, "maxX");
+            const f32 maxY = Unk_97ba90_Float(self->field_510, "maxY");
+            const f32 maxZ = Unk_97ba90_Float(self->field_510, "maxZ");
+            self->field_390 = least;
+            self->field_3a0 = Unk_97ba90_Vector(maxX, maxY, maxZ);
+        }
+        switch (row) {
+            case 7:
+            case 0xbc:
+            case 0xc7:
+                Unk_97f590(a0, "ba_variation", 1);
+                break;
+            case 0xb8:
+                Unk_97f590(a0, "ba_variation", 2);
+                break;
+        }
+    }
+    Unk_97d010(a0);
+    const Unk_97ba90_Pokemon* pokemon = reinterpret_cast<const Unk_97ba90_Pokemon*>(
+        Unk_8a9060_getField58(reinterpret_cast<const Unk_8a9060*>(self->field_3b0)));
+    if (pokemon != nullptr)
+        Unk_981f30(self,
+                   const_cast<Unk_5cfaf0_Name*>(
+                       &static_cast<const Unk_5cfaf0_Name&>(Unk_5cfaf0_Name("GroundAttributes"))),
+                   pokemon->field_88 + 0x2c8);
+    if (reinterpret_cast<Unk_98b660_Object*>(self)->vf50()) {
+        self->field_560 = shown;
+        self->field_561 = shown;
+    }
+    Unk_97d3f0(self, index);
+    reinterpret_cast<Unk_98b660_Object*>(self)->vf64();
 }
