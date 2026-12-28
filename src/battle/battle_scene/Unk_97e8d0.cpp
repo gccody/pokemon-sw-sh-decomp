@@ -28,6 +28,7 @@ public:
     bool* field_8;
     bool* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23c2040, 0x18);
 class __attribute__((visibility("hidden"))) Unk_23c2088 {
 public:
     Unk_23c2088(bool* first, bool* second) : field_8(first), field_10(second) {}
@@ -40,6 +41,7 @@ public:
     bool* field_8;
     bool* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23c2088, 0x18);
 class __attribute__((visibility("hidden"))) Unk_23c20d0 {
 public:
     Unk_23c20d0(bool* first, bool* second) : field_8(first), field_10(second) {}
@@ -52,6 +54,7 @@ public:
     bool* field_8;
     bool* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23c20d0, 0x18);
 class __attribute__((visibility("hidden"))) Unk_23c2118 {
 public:
     Unk_23c2118(bool* first, bool* second) : field_8(first), field_10(second) {}
@@ -64,6 +67,7 @@ public:
     bool* field_8;
     bool* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23c2118, 0x18);
 
 struct Unk_97e8d0_Scene {
     u8 _0[0x528];

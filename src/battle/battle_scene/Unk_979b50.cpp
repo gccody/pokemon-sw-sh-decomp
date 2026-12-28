@@ -8,11 +8,13 @@
 struct Unk_Rotation {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_Rotation, 0x10);
 Unk_Rotation Unk_972c70(f32 y, f32 x, f32 z);
 float32x4_t Unk_970390(void* self);
 struct Unk_972c60_Angles {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_972c60_Angles, 0x10);
 Unk_972c60_Angles Unk_972c60(void* self);
 class Unk_970170_Self;
 void Unk_970170(Unk_970170_Self* self);
@@ -31,6 +33,7 @@ extern Unk_27d6a00_Data Unk_27d6a00 __attribute__((visibility("hidden")));
 struct Unk_979b50_Rotation {
     u64 field_0[2];
 };
+PKMN_SIZE_ASSERT(Unk_979b50_Rotation, 0x10);
 
 // What has a place.
 class Unk_979b50_Placed : public Unk_239a418 {

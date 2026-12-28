@@ -12,10 +12,12 @@ f32 Unk_962230(f32 y, f32 x);
 struct Unk_13bd600_Vector {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_13bd600_Vector, 0x10);
 float32x4_t Unk_9733f0(const Unk_13bd600_Vector& rotation);
 struct Unk_Rotation {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_Rotation, 0x10);
 Unk_Rotation Unk_972c70(f32 y, f32 x, f32 z);
 
 // Where the battle is, and the angles it's turned by.
@@ -34,6 +36,7 @@ struct Unk_971650_Matrix4 {
     float32x4_t field_20;
     float32x4_t field_30;
 };
+PKMN_SIZE_ASSERT(Unk_971650_Matrix4, 0x40);
 union Unk_970170_Vector {
     float32x4_t v;
     f32 field_0[4];

@@ -13,10 +13,12 @@ u32 Unk_794040(void* handle, void* arg1);
 struct Unk_972c60_Angles {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_972c60_Angles, 0x10);
 Unk_972c60_Angles Unk_972c60(void* self);
 struct Unk_Rotation {
     float32x4_t v;
 };
+PKMN_SIZE_ASSERT(Unk_Rotation, 0x10);
 Unk_Rotation Unk_972c70(f32 y, f32 x, f32 z);
 
 struct Unk_981ff0_Part {

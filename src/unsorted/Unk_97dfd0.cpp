@@ -1240,6 +1240,7 @@ void Unk_982660(void* a0, void* a1) {
 struct Unk_5b9220_Motion {
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_5b9220_Motion, 0x8);
 // Which motion is asked for.
 struct Unk_59a930_Track {
     explicit Unk_59a930_Track(u32 index) : field_0(true), field_4(index) {}
@@ -1247,6 +1248,7 @@ struct Unk_59a930_Track {
     bool field_0;
     u32 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_59a930_Track, 0x8);
 Unk_5b9220_Motion Unk_59a930(void* model, void* track);
 class Unk_7ee6b0;
 u32 Unk_7ef6a0(const Unk_7ee6b0* pokemon);
@@ -1543,6 +1545,7 @@ public:
     Unk_239a418_Ref<Unk_239a418>* field_8;
     Unk_239a418_Allocator** field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23c1fb0, 0x18);
 
 struct Unk_97ba90_Pokemon {
     u8 _0[0x88];
