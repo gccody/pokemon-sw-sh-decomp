@@ -270,65 +270,6 @@ inline Unk_236d378::Unk_236d378() {
     field_8 = p0;
 }
 
-// 0x7100680440
-void Unk_680440(void* a0, void* a1, u32 a2, u32 a3, void* a4, f32 a5) {
-    Unk_680440_Arg4* p4_ = static_cast<Unk_680440_Arg4*>(a4);
-    if (p4_ != nullptr && (a2 != a3 || a3 == 1)) {
-        if (a2 != a3 || a3 != 1) {
-            u64 v1;
-            void* p0;
-            f32 v2;
-            if (a2 == 0 && a3 - 1 <= 1) {
-                u64 v0 = p4_->field_20;
-                if (v0 == 0) {
-                    return;
-                }
-                v1 = v0;
-                reinterpret_cast<void (*)(void*, void*, f32)>(v1)(p4_->field_40, a1, v2);
-                v2 = a5;
-            } else {
-                f32 v4;
-                if (a2 - 1 > 1 || a3 != 3) {
-                    if (a2 != 0 || a3 != 3) {
-                        return;
-                    }
-                    u64 v3 = p4_->field_20;
-                    if (v3 != 0) {
-                        f32 r0 = reinterpret_cast<f32 (*)(void*, void*)>(v3)(p4_->field_40, a1);
-                        v4 = r0;
-                    } else {
-                        v4 = a5;
-                    }
-                } else {
-                    v4 = a5;
-                }
-                u64 v5 = p4_->field_120;
-                if (v5 == 0) {
-                    return;
-                }
-                v1 = v5;
-                reinterpret_cast<void (*)(void*, void*, f32)>(v1)(p4_->field_140, a1, v2);
-                v2 = v4;
-            }
-            return;
-        }
-        u64 v6 = p4_->field_a0;
-        if (v6 != 0) {
-            u32 r1 = Unk_680c40(a1);
-            u32 r2 = Unk_680c00(a1);
-            u32 v7 = r1 - r2;
-            u32 r3 = Unk_680c00(a1);
-            f32 v8 = static_cast<f32>(v7);
-            f32 v9 = (a5 - static_cast<f32>(r3)) / v8;
-            f32 l0;
-            l0 = v9;
-            u64 v10 = p4_->field_a0;
-            reinterpret_cast<void (*)(void*, void*, void*, f32, f32)>(v10)(p4_->field_c0, a1, &l0,
-                                                                           v9, v8);
-        }
-    }
-}
-
 // 0x7100684f90
 void Unk_684f90(void* a0, void* a1) {
     Unk_684f90_Self* self = static_cast<Unk_684f90_Self*>(a0);
