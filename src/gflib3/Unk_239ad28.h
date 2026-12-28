@@ -8,24 +8,8 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a4c0.h"
+#include "unsorted/Unk_5f5d20.h"
 #include "unsorted/Unk_5faec0.h"
-
-// The list of blocks (0x71005f46d0, 0x71005f48c0, 0x71005f4790).
-void Unk_5f46d0(void* self, u64 allocator, bool a2);
-void Unk_5f4790(void* self);
-void Unk_5f48c0(void* self, u64 size, void* start);
-class Unk_5f46d0_Blocks {
-public:
-    Unk_5f46d0_Blocks(Unk_239a418_Allocator* allocator, bool a1) {
-        Unk_5f46d0(this, reinterpret_cast<u64>(allocator), a1);
-    }
-    ~Unk_5f46d0_Blocks() { Unk_5f4790(this); }
-    // Hands out what's from `start` on.
-    void Unk_Set(u64 size, s64 start) { Unk_5f48c0(this, size, reinterpret_cast<void*>(start)); }
-
-    alignas(8) u8 _0[0xe0];
-};
-PKMN_SIZE_ASSERT(Unk_5f46d0_Blocks, 0xe0);
 
 // The interface at +0x58: its type. With a field, zeroed before the object's
 // vtables are set.
@@ -54,7 +38,7 @@ public:
     virtual void* vf12();
     const Unk_239a418_Type* vf_type() override;
 
-    Unk_5f46d0_Blocks field_68;
+    Unk_5f46d0 field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_239ad28, field_68, 0x68);
 PKMN_SIZE_ASSERT(Unk_239ad28, 0x148);

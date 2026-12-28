@@ -59,7 +59,11 @@ struct Unk_5eee60_Self {
     Unk_5eee60_Self_148* field_148;
 };
 PKMN_OFFSET_ASSERT(Unk_5eee60_Self, field_148, 0x148);
-void Unk_5f4fb0(void*, void*);
+struct Unk_5f5d20;
+class Unk_5f46d0 {
+public:
+    void Unk_5f4fb0(Unk_5f5d20*);
+};
 
 // 0x71005eb4b0
 Unk_5eb4b0_Self_90* Unk_5eb4b0(void* a0, void* a1) {
@@ -107,7 +111,7 @@ void Unk_5ee450(void* a0, void* a1) {
     if (p0 == nullptr) {
         return;
     }
-    Unk_5f4fb0(self->field_68, p0);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->Unk_5f4fb0(reinterpret_cast<Unk_5f5d20*>(p0));
 }
 
 // 0x71005eee60

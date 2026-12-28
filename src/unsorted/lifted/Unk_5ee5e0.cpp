@@ -95,7 +95,10 @@ struct Unk_239ad28 : Unk_239ad28_0, Unk_239ad28_48, Unk_239ad28_58 {
 };
 void Unk_1789ca0(Unk_1789c10_MemoryPool*, Unk_1791080_Device*);
 void Unk_1789c00_update(u64);
-void Unk_5f4790(void*);
+class Unk_5f46d0 {
+public:
+    ~Unk_5f46d0();
+};
 extern u8 Unk_2773708;
 
 // 0x71005ee5e0
@@ -111,5 +114,5 @@ void Unk_5ee5e0(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }

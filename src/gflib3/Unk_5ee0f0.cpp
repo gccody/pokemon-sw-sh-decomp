@@ -41,7 +41,7 @@ Unk_239ac50::Unk_239ac50(Unk_239a418_Allocator* allocator, u64 size, u32 flags)
     info.field_8 = field_148.get();
     info.field_4 = size;
     Unk_1789c10(pool, &Unk_2774108, &info);
-    field_68.Unk_Set(size, 0);
+    field_68.Unk_5f48c0(size, reinterpret_cast<void*>(0));
 }
 
 // 0x71005eeb80
@@ -51,5 +51,5 @@ Unk_239ae00::Unk_239ae00(Unk_239a418_Allocator* allocator,
                          u64 alignment)
     : Unk_239ad28(allocator), field_148(memory) {
     field_150 = memory->vf5(size, alignment);
-    field_68.Unk_Set(size, field_150.field_10);
+    field_68.Unk_5f48c0(size, reinterpret_cast<void*>(field_150.field_10));
 }

@@ -82,10 +82,13 @@ struct Unk_5eed20_Self_148 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_5eed20_Self_148, field_48, 0x48);
-void Unk_5f4790(void*);
+class Unk_5f46d0 {
+public:
+    ~Unk_5f46d0();
+};
 void Unk_5f7130(Unk_5faec0_Block*);
 inline Unk_239ad28::~Unk_239ad28() {
-    Unk_5f4790(static_cast<Unk_239ae00*>(this)->field_68);
+    reinterpret_cast<Unk_5f46d0*>(static_cast<Unk_239ae00*>(this)->field_68)->~Unk_5f46d0();
     return;
 }
 

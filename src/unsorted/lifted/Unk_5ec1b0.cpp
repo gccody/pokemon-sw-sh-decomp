@@ -275,9 +275,13 @@ struct Unk_5eedc0_Self_148 {
 PKMN_OFFSET_ASSERT(Unk_5eedc0_Self_148, field_48, 0x48);
 void Unk_1789ca0(Unk_1789c10_MemoryPool*, Unk_1791080_Device*);
 void Unk_1789c00_update(u64);
-void Unk_5f4790(void*);
+struct Unk_5f5d20;
+class Unk_5f46d0 {
+public:
+    ~Unk_5f46d0();
+    Unk_5f5d20* Unk_5f4a00(u64, u64);
+};
 extern u8 Unk_2773708;
-Unk_5ee3d0_Return_0* Unk_5f4a00(void*, u64, u64);
 void Unk_5f5780(void*);
 
 // 0x71005ec1b0
@@ -302,7 +306,7 @@ void Unk_5ee290(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005ee330
@@ -318,14 +322,15 @@ void Unk_5ee330(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005ee3d0
 Unk_5ee3d0_Return Unk_5ee3d0(void* a0, u64 a1, u64 a2) {
     Unk_5ee3d0_Self* self = static_cast<Unk_5ee3d0_Self*>(a0);
     Unk_5ee3d0_Return result;
-    Unk_5ee3d0_Return_0* r0 = Unk_5f4a00(self->field_68, a1, a2);
+    Unk_5ee3d0_Return_0* r0 = reinterpret_cast<Unk_5ee3d0_Return_0*>(
+        reinterpret_cast<Unk_5f46d0*>(self->field_68)->Unk_5f4a00(a1, a2));
     if (r0 == nullptr) {
         Unk_5f5780(self->field_68);
     }
@@ -352,7 +357,7 @@ void Unk_5ee540(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005ee770
@@ -368,7 +373,7 @@ void Unk_5ee770(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005ee810
@@ -384,19 +389,19 @@ void Unk_5ee810(void* a0) {
         self->field_150->vf3(v0, self->field_158, self->field_160);
     }
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005ee9a0
 void Unk_5ee9a0(void* a0) {
     Unk_5ee9a0_S0* self = reinterpret_cast<Unk_5ee9a0_S0*>(static_cast<u8*>(a0) - 0x48);
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
 
 // 0x71005eea90
 void Unk_5eea90(void* a0) {
     Unk_5eea90_S0* self = reinterpret_cast<Unk_5eea90_S0*>(static_cast<u8*>(a0) - 0x58);
     new (self) Unk_239ad28;
-    Unk_5f4790(self->field_68);
+    reinterpret_cast<Unk_5f46d0*>(self->field_68)->~Unk_5f46d0();
 }
