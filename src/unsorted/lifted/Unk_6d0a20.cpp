@@ -333,7 +333,10 @@ struct Unk_23a4978 : Unk_23a4978_Parent {
     Unk_23a4978(s32);
 };
 extern u32 Unk_2771620;
-void Unk_6be940(void*, void*, u8, u32);
+struct Unk_6be8b0_Target;
+struct Unk_23a3a80 {
+    void Unk_6be940(const Unk_6be8b0_Target&, u8, bool);
+};
 void Unk_6d61e0(void*, u64, u64);
 void Unk_6d6200(void*);
 void Unk_6ceef0(void*, u64, void*);
@@ -346,7 +349,7 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-extern void* Unk_2778c08;
+extern Unk_23a3a80* Unk_2778c08;
 struct Unk_2771620_Scope {
     struct Stack {
         void* items[16];
@@ -406,7 +409,9 @@ void Unk_6d0a20(Unk_6d0a20_Self* a0, u16 a1) {
     }
     a0->field_38 = r0;
     r0->field_168 = a0->field_18;
-    Unk_6be940(Unk_2778c08, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(a0->field_38->vf2())), 1, 0);
+    Unk_2778c08->Unk_6be940(*static_cast<const Unk_6be8b0_Target*>(static_cast<void*>(
+                                Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(a0->field_38->vf2())))),
+                            1, false);
     Unk_6d0a20_Self_20* p3 = a0->field_20;
     u8 v2 = a0->field_28;
     Unk_6d0a20_Self_38* r1 = p3->vf2(0x130, 0x10);

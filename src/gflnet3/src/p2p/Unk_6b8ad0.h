@@ -92,6 +92,14 @@ public:
         Take(other);
         return *this;
     }
+    Unk_6b89b0_Callable& operator=(const Unk_6b89b0_Callable& other) {
+        Reset();
+        if (other.field_0.field_10) {
+            other.field_0.field_10(const_cast<u8*>(other.field_20), field_20);
+            field_0 = other.field_0;
+        }
+        return *this;
+    }
     // Unk_23a3578's inline destructor (0x71006b7de0) has it inline.
     ~Unk_6b89b0_Callable() { Reset(); }
 

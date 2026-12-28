@@ -43,6 +43,14 @@ public:
     template <class T>
     bool Unk_6b8d70(const Unk_6b8ad0_Message<T>& message);
 
+    // What the messages are sent with.
+    void Unk_SetField60(const Unk_6b89b0_Callable<bool(u8*, size_t, u64, u16)>& callable) {
+        field_60 = callable;
+    }
+    void Unk_SetFieldE0(const Unk_6b89b0_Callable<bool(u8*, size_t, u16)>& callable) {
+        field_e0 = callable;
+    }
+
     // Sends to one peer: the bytes, their size, the peer and vf7's id.
     Unk_6b89b0_Callable<bool(u8*, size_t, u64, u16)> field_60;
     // Sends to every peer.
