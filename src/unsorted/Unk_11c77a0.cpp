@@ -34,9 +34,12 @@ struct Unk_11c77a0_Arg {
     void* field_0;
     Unk_11c77a0_Self field_8;
 };
+struct Unk_e4a650_Ref {
+    Unk_11c77a0_Arg* m_ptr;
+};
 // 0x71011c77a0
-bool Unk_11c77a0(void* a0, void* a1) {
-    Unk_11c77a0_Self* self = &(*static_cast<Unk_11c77a0_Arg**>(a1))->field_8;
+bool Unk_11c77a0(void*, const Unk_e4a650_Ref& ref) {
+    Unk_11c77a0_Self* self = &ref.m_ptr->field_8;
     Unk_239a418_Type* r0 = self->vf0();
     Unk_239a418_Type* p0 = Unk_2420fb0::Unk_GetType();
     if (r0 != nullptr) {

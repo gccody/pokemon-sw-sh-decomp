@@ -32,14 +32,14 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 };
 
-Unk_239a418_Type* Unk_11c7c70(void*);
+Unk_239a418_Type* Unk_11c7c70(Unk_239a498&);
 
 // 0x71011c9710
 Unk_2420e40* Unk_11c9710(void* a0, void*) {
     Unk_27771c8* owner = static_cast<Unk_27771c8*>(a0);
     auto takes = [](Unk_11c9710_Interface* object) {
         Unk_239a498& interface = *object;
-        return Unk_11c7c70(&interface) != nullptr;
+        return Unk_11c7c70(interface) != nullptr;
     };
     owner->field_e0.Lock();
     Unk_2420e40* found = nullptr;
