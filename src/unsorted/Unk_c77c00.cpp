@@ -53,9 +53,11 @@ inline bool Unk_IsKind(Unk_239a418_Type* type, Unk_239a418_Type* kind) {
     }
     return false;
 }
-struct Unk_c77c00_Self_a50_190;
+class Unk_2418ad0;
+class Unk_239a418_Allocator;
 struct Unk_New {
-    Unk_c77c00_Self_a50_190* Unk_1116b50(void*, void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
 };
 struct Unk_c77c00_Self_a50_190_80_60;
 struct Unk_c77c00_Self_a50_190_80 {
@@ -83,7 +85,7 @@ struct Unk_c77c00_Self_a50 {
     u64 _0[0x11];
     u64 field_88;
     u8 _90[0x100];
-    Unk_c77c00_Self_a50_190* field_190;
+    Unk_2418ad0* field_190;
     u8 _198[0x88];
     u32 field_220;
     u8 _224[0xc];
@@ -98,14 +100,15 @@ struct Unk_c77c00_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_c77c00_Self, field_a50, 0xa50);
 PKMN_OFFSET_ASSERT(Unk_c77c00_Self, field_a58, 0xa58);
-struct Unk_c77c00_Self_a50_190 {
+class Unk_2418ad0 {
+public:
     u64 _0[0x10];
     Unk_c77c00_Self_a50_190_80* field_80;
     u8 _88[0x20];
     u32 field_a8;
 };
-PKMN_OFFSET_ASSERT(Unk_c77c00_Self_a50_190, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_c77c00_Self_a50_190, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_2418ad0, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_2418ad0, field_a8, 0xa8);
 void Unk_5d99d0(Unk_239a418*, const Unk_239a418_Ref<Unk_23c1b18>&);
 void Unk_5cbf10_update(Unk_5cbf10*, const Unk_5cbf10_arg1*, u64);
 void Unk_11161b0(void*, u32);
@@ -129,7 +132,8 @@ void Unk_c77c00(void* a0, void* a1, u64 a2) {
     }
     Unk_c77c00_Self_a50* p2 = p0;
     do {
-        Unk_c77c00_Self_a50_190* r0 = Unk_New().Unk_1116b50(a1, &l0);
+        Unk_2418ad0* r0 =
+            Unk_New().Create<Unk_2418ad0>(static_cast<Unk_239a418_Allocator*>(a1), l0);
         Unk_AddPart<Unk_23c1b18>(self, r0);
         Unk_c77c00_Self_a50_190_80* p3 = r0->field_80;
         if (p3 != nullptr) {

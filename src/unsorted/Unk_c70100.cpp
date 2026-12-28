@@ -52,7 +52,7 @@ public:
     float32x4_t field_3e0;
     f32 field_3f0;
     float32x4_t field_400;
-    Unk_2399bf0* field_410;
+    Unk_2418ad0* field_410;
     Unk_Items field_418;
     u64 field_448;
 };

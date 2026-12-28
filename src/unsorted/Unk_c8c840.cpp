@@ -33,7 +33,7 @@ public:
     u32 field_530;
     u32 field_534;
     f32 field_538;
-    Unk_2399bf0* field_540;
+    Unk_2418ad0* field_540;
     u32 field_548;
     float32x4_t field_550;
     float32x4_t field_560;
