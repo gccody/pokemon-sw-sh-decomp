@@ -127,6 +127,7 @@ struct __attribute__((visibility("hidden"))) Unk_23a23d0 {
     virtual void vf3();
     Unk_23a23d0() {}
 };
+class Unk_24141d8;
 extern u32 Unk_2771620;
 void Unk_69eb70(void*, void*);
 namespace nn {
@@ -152,9 +153,9 @@ struct Unk_2771620_Scope {
 };
 
 // 0x710069e3c0
-u64 Unk_69e3c0(void* a0, void* a1) {
+u64 Unk_69e3c0(void* a0, const Unk_239a418_Ref<Unk_24141d8>& a1) {
     Unk_69e3c0_Self* self = static_cast<Unk_69e3c0_Self*>(a0);
-    Unk_69e3c0_Arg1_0** p1_ = static_cast<Unk_69e3c0_Arg1_0**>(a1);
+    Unk_69e3c0_Arg1_0* const* p1_ = reinterpret_cast<Unk_69e3c0_Arg1_0* const*>(&a1.m_ptr);
     Unk_69e3c0_Local60 l0;
     Unk_69e3c0_Self_50* p0;
     Unk_69e3c0_Self_8* p1;

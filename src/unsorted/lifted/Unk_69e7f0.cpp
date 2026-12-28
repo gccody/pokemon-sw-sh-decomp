@@ -3,6 +3,11 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_239a418.h"
+
+class Unk_2414368;
+class Unk_24142a0;
+
 struct Unk_69e7f0_Arg1_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -70,9 +75,12 @@ PKMN_OFFSET_ASSERT(Unk_69e8d0_Self, field_50, 0x50);
 u64 Unk_69e570(void*, void*, void*, u64, u32);
 
 // 0x710069e7f0
-u64 Unk_69e7f0(void* a0, void* a1, void* a2, u64 a3) {
-    Unk_69e7f0_Arg1_0** p1_ = static_cast<Unk_69e7f0_Arg1_0**>(a1);
-    Unk_69e7f0_Arg2_0** p2_ = static_cast<Unk_69e7f0_Arg2_0**>(a2);
+u64 Unk_69e7f0(void* a0,
+               Unk_239a418_Ref<Unk_2414368> a1,
+               const Unk_239a418_Ref<Unk_24142a0>& a2,
+               u64 a3) {
+    Unk_69e7f0_Arg1_0* const* p1_ = reinterpret_cast<Unk_69e7f0_Arg1_0* const*>(&a1.m_ptr);
+    Unk_69e7f0_Arg2_0* const* p2_ = reinterpret_cast<Unk_69e7f0_Arg2_0* const*>(&a2.m_ptr);
     Unk_69e7f0_Arg1_0* p0 = *p1_;
     Unk_69e7f0_Arg1_0* l0;
     l0 = p0;
