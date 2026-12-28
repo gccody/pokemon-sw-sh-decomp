@@ -21,6 +21,15 @@ struct Unk_14e4250_Name {
     u64 field_0 = 0;
 };
 
+// A vector (a class: vf9's callers keep the order of an addition that they wouldn't for a
+// float32x4_t).
+struct Unk_14e4250_Vector {
+    operator float32x4_t() const { return m_value; }
+
+    float32x4_t m_value;
+};
+PKMN_SIZE_ASSERT(Unk_14e4250_Vector, 0x10);
+
 class Unk_14e4250_Layout {
 public:
     virtual void vf0();
@@ -32,7 +41,7 @@ public:
     virtual void vf6();
     virtual void vf7();
     virtual void vf8(const Unk_14e4250_Name& pane, const float32x4_t& size);
-    virtual float32x4_t vf9(const Unk_14e4250_Name& pane);
+    virtual Unk_14e4250_Vector vf9(const Unk_14e4250_Name& pane);
     virtual void vf10(const Unk_14e4250_Name& pane, bool shown);
     virtual void vf11();
     virtual void vf12(const Unk_14e4250_Name& animation);
@@ -116,7 +125,7 @@ public:
         if (!field_150.IsSet())
             return 0;
         float32x4_t size = Layout()->vf9(field_120);
-        s32 right = static_cast<s32>(size[0] + field_1e0[0]);
+        s32 right = static_cast<s32>(field_1e0[0] + size[0]);
         s32 bottom = static_cast<s32>(field_1e0[1] - size[1]);
         if (right >= 960 && bottom < -540)
             return 0;

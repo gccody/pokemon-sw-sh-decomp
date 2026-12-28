@@ -120,7 +120,6 @@ void Unk_14e4250(Unk_24449a0* self) {
 }
 
 // 0x71014e4720
-// NON_MATCHING: one addition in Corner has its operands the other way round.
 void Unk_14e4720(Unk_24449a0* self, u32 corner) {
     if (corner == 4)
         corner = self->Corner();
