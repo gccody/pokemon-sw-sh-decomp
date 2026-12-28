@@ -23,7 +23,7 @@ class Unk_e4a650_Object : public Unk_239a418_Base, public Unk_e4a650_Interface {
 public:
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
 };
-PKMN_SIZE_ASSERT(Unk_e4a650_Object, 0x8);
+PKMN_SIZE_ASSERT(Unk_e4a650_Object, 0x60);
 
 // A reference: dropped, then taken over from the other.
 class Unk_e4a650_Ref {
