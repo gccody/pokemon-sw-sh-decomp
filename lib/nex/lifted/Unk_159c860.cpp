@@ -70,16 +70,6 @@ void Unk_15bc5d0(const char*, const char*);
 void Unk_15a5a50_write(nn::nex::ByteStream*, const Unk_15a5a50&);
 Unk_244d888* Unk_15b6dc0(u64);
 
-// 0x710159c860
-void Unk_159c860(void* a0) {
-    Unk_159c860_Self* self = static_cast<Unk_159c860_Self*>(a0);
-    new (self) Unk_244d3a0;
-    if (self->field_50 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_28));
-    }
-    reinterpret_cast<nn::account::AsyncContext*>(self->field_8)->~AsyncContext();
-}
-
 // 0x710159d330
 void Unk_159d330(void* a0) {
     Unk_159d330_Self* self = static_cast<Unk_159d330_Self*>(a0);
