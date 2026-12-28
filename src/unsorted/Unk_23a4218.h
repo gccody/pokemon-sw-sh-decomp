@@ -19,6 +19,7 @@ struct Unk_23a4218_Random {
     u64 field_0 = 0x0f4b17a579f18960ull;
     u64 field_8 = 0x82a2b175229d6a5bull;
 };
+PKMN_SIZE_ASSERT(Unk_23a4218_Random, 0x10);
 
 class Unk_23a4218;
 
@@ -56,6 +57,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a43c8, 0x18);
 class Unk_23a4408 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -67,6 +69,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4408, 0x18);
 class Unk_23a4448 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -78,6 +81,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4448, 0x18);
 class Unk_23a4488 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -89,6 +93,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4488, 0x18);
 class Unk_23a44c8 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -100,6 +105,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a44c8, 0x18);
 class Unk_23a4508 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -111,6 +117,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4508, 0x18);
 class Unk_23a4308 : public Unk_23a2cd8_State {
 public:
     Unk_23a4308() { field_18.Unk_Seed(time(nullptr)); }
@@ -136,6 +143,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4548, 0x18);
 class Unk_23a4588 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -147,6 +155,7 @@ public:
 
     Unk_23a4218* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a4588, 0x18);
 PKMN_SIZE_ASSERT(Unk_23a4348, 0x20);
 PKMN_SIZE_ASSERT(Unk_23a4388, 0x18);
 PKMN_SIZE_ASSERT(Unk_23a4308, 0x30);

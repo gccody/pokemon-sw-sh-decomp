@@ -24,6 +24,7 @@ struct Unk_5e6350_Name : Unk_5cfaf0_Name {
         return *this;
     }
 };
+PKMN_SIZE_ASSERT(Unk_5e6350_Name, 0x20);
 
 struct Unk_5e6350_User {
     Unk_5e6350_User(u64 a, u64 b) : field_0(a), field_8(b) {}
@@ -31,6 +32,7 @@ struct Unk_5e6350_User {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_5e6350_User, 0x10);
 
 struct Unk_5e6350_Save {
     Unk_5e6350_Save(s32 number, u64 a2, const u64& a3, const Unk_5e6350_User& user);

@@ -37,6 +37,7 @@ struct Unk_6903b0_Refs {
     u64 field_0;
     u64 field_8[10];
 };
+PKMN_SIZE_ASSERT(Unk_6903b0_Refs, 0x58);
 struct Unk_6903b0_Item {
     // Whether what it's for is still there.
     bool Unk_IsAlive() const {

@@ -42,6 +42,7 @@ struct Unk_6801e0_List {
     Unk_6811a0_State* field_8;
     Unk_6811a0_State* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_6801e0_List, 0x18);
 
 struct Unk_6801e0_Self {
     Unk_6811a0_Owner* Find(Unk_6811a0_State& state) const {

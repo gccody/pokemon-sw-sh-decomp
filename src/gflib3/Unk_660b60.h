@@ -27,6 +27,7 @@ public:
 
     void* field_0;
 };
+PKMN_SIZE_ASSERT(MediaData, 0x8);
 }  // namespace movie
 
 // Something it owns, with the allocator it's from.

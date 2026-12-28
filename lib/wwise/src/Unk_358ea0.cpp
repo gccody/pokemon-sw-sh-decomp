@@ -15,6 +15,7 @@ struct Unk_358ea0_Key {
         return field_0 > other.field_0 || (field_0 == other.field_0 && field_8 > other.field_8);
     }
 };
+PKMN_SIZE_ASSERT(Unk_358ea0_Key, 0x10);
 struct Unk_358ea0_Item {
     Unk_358ea0_Key field_0;
     u32 field_10;
@@ -71,6 +72,7 @@ struct Unk_358ea0_Items : Unk_SortedKeyArray<Unk_358ea0_Key, Unk_358ea0_Item, Un
         }
     }
 };
+PKMN_SIZE_ASSERT(Unk_358ea0_Items, 0x10);
 struct Unk_358ea0_Ids : Unk_SortedKeyArray<u64, Unk_358ea0_Id, Unk_358ea0_IdKey, Unk_PoolDefault> {
     Iterator Erase(Iterator& it) {
         Unk_358ea0_Id* last = this->field_0 + this->field_8 - 1;
@@ -89,6 +91,7 @@ struct Unk_358ea0_Ids : Unk_SortedKeyArray<u64, Unk_358ea0_Id, Unk_358ea0_IdKey,
         }
     }
 };
+PKMN_SIZE_ASSERT(Unk_358ea0_Ids, 0x10);
 struct Unk_358ea0_Self {
     u8 _0[0x18];
     Unk_358ea0_Items field_18;

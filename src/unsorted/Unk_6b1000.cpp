@@ -27,6 +27,7 @@ struct Unk_6b1000_Error {
     bool field_0;
     alignas(Unk_165e060) u8 field_4[sizeof(Unk_165e060)];
 };
+PKMN_SIZE_ASSERT(Unk_6b1000_Error, 0x14);
 
 // An error to report, if there is one.
 struct Unk_23a24f0_Error {
@@ -41,6 +42,7 @@ struct Unk_23a24f0_Error {
     bool field_0;
     Unk_165e060 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_23a24f0_Error, 0x14);
 class Unk_23a24f0 {
 public:
     void Unk_6abee0(const Unk_23a24f0_Error& error);

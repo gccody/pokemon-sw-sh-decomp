@@ -40,6 +40,7 @@ enum Language {
 struct LanguageCode {
     char string[8];
 };
+PKMN_SIZE_ASSERT(LanguageCode, 0x8);
 bool operator==(const LanguageCode& left, const Language& right);
 }  // namespace settings
 namespace oe {

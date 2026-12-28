@@ -21,6 +21,7 @@ struct Unk_23a2c48_Uid {
     u64 field_0 = 0;
     u64 field_8 = 0;
 };
+PKMN_SIZE_ASSERT(Unk_23a2c48_Uid, 0x10);
 
 // A player: a name, a number and the account's id.
 struct Unk_23a2c48_Player {
