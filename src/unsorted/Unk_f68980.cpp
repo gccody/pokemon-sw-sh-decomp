@@ -3,6 +3,7 @@
 // that were. Placeholder names: rename once the classes are known.
 #include <types.h>
 
+#include "contents/btl_spot/source/state/Unk_1386fc0_Data.h"
 #include "gflib3/Unk_239a418.h"
 
 struct Unk_138a340;
@@ -111,6 +112,254 @@ struct Unk_f68980_Item {
     u8 field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_f68980_Item, field_10, 0x10);
+
+u32 Unk_f68980(void*, const Unk_f68980_Item* item);
+
+// The saved flags of five kinds.
+struct Unk_1389810_T {
+    u32 field_0 = 0;
+    u8 field_4[5] = {};
+    u8 field_9[15] = {};
+    u8 field_18 = 0;
+};
+PKMN_SIZE_ASSERT(Unk_1389810_T, 0x1c);
+void Unk_13871e0(Unk_1389810_T* data);
+
+struct Unk_13872c0_T;
+struct Unk_138b700_Record;
+struct Unk_138b700_Self;
+void Unk_138b6d0(void* a0, void* a1);
+void Unk_138b700(Unk_138b700_Self* self, const Unk_138b700_Record* record);
+void Unk_138b7c0(void* a0, void* a1);
+bool Unk_1387260(Unk_13872c0_T* data);
+
+struct Unk_f68410_Self {
+    u8 _0[0x60];
+    bool field_60;
+    u32 field_64;
+    bool field_68;
+    u64 field_70;
+    u8 _78[0x60];
+    u64 field_d8;
+    u8 _e0[0x8];
+    u8 field_e8;
+    u8 field_e9;
+    bool field_ea;
+    u8 _eb[0x9];
+    u8 field_f4;
+    u8 _f5;
+    u8 field_f6;
+};
+PKMN_OFFSET_ASSERT(Unk_f68410_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_f68410_Self, field_d8, 0xd8);
+PKMN_OFFSET_ASSERT(Unk_f68410_Self, field_ea, 0xea);
+PKMN_OFFSET_ASSERT(Unk_f68410_Self, field_f6, 0xf6);
+
+// Marks one of an entry's five flags.
+static inline void Unk_f68410_Mark(Unk_1386fc0_Block& block, u8 kind, u32 index) {
+    switch (kind) {
+        case 1:
+            block.field_34[index] = 3;
+            break;
+        case 2:
+            block.field_64[index] = 3;
+            break;
+        case 3:
+            block.field_94[index] = 3;
+            break;
+        case 4:
+            block.field_c4[index] = 3;
+            break;
+        case 5:
+            block.field_f4[index] = 3;
+            break;
+    }
+}
+
+// 0x7100f68410
+void Unk_f68410(void* a0) {
+    Unk_f68410_Self* self = static_cast<Unk_f68410_Self*>(a0);
+    if (!self->field_60 || !self->field_68)
+        return;
+    switch (self->field_64) {
+        case 0:
+        case 1:
+        case 2: {
+            Unk_239a418_Ref<Unk_239a418> object = Unk_24ba4e0->field_210;
+            if (self->field_e8 & 1)
+                Unk_138b6d0(object.Get(), &self->field_70);
+            if (!(self->field_e8 & 1) && self->field_ea)
+                Unk_138b700(reinterpret_cast<Unk_138b700_Self*>(object.Get()),
+                            reinterpret_cast<const Unk_138b700_Record*>(&self->field_d8));
+            if (self->field_e8 & 4)
+                Unk_138b7c0(object.Get(), &self->field_d8);
+            break;
+        }
+        case 3: {
+            const u32 index = self->field_f4;
+            if (index >= 0x30)
+                return;
+            Unk_1386fc0_Data data;
+            Unk_1386fc0(reinterpret_cast<Unk_1389190_T*>(&data));
+            if (self->field_f6 == 0) {
+                Unk_f68410_Mark(data.field_0[0], self->field_e9, index);
+            } else {
+                Unk_f68410_Mark(data.field_0[1], self->field_e9, index);
+            }
+            Unk_1387040(reinterpret_cast<Unk_13870a0_T*>(&data));
+            break;
+        }
+        case 4: {
+            Unk_1389810_T local;
+            Unk_13871e0(&local);
+            switch (self->field_e9) {
+                case 1:
+                    local.field_4[0] = 3;
+                    break;
+                case 2:
+                    local.field_4[1] = 3;
+                    break;
+                case 3:
+                    local.field_4[2] = 3;
+                    break;
+                case 4:
+                    local.field_4[3] = 3;
+                    break;
+                case 5:
+                    local.field_4[4] = 3;
+                    break;
+            }
+            Unk_1387260(reinterpret_cast<Unk_13872c0_T*>(&local));
+            break;
+        }
+    }
+}
+
+struct Unk_f686d0_Self {
+    u8 _0[0xe9];
+    u8 field_e9;
+};
+PKMN_OFFSET_ASSERT(Unk_f686d0_Self, field_e9, 0xe9);
+
+struct Unk_f686d0_Arg {
+    u8 _0[0x68];
+    u8 field_68[0x1c];
+    u8 field_84;
+    u8 _85;
+    u8 field_86;
+};
+PKMN_OFFSET_ASSERT(Unk_f686d0_Arg, field_84, 0x84);
+PKMN_OFFSET_ASSERT(Unk_f686d0_Arg, field_86, 0x86);
+
+static inline bool Unk_f686d0_Is3(Unk_f686d0_Self* self, Unk_f686d0_Arg* arg) {
+    u32 index = arg->field_84;
+    if (index >= 0x30) {
+        return true;
+    }
+    Unk_1386fc0_Data data;
+    Unk_1386fc0(reinterpret_cast<Unk_1389190_T*>(&data));
+    u8 f;
+    if (arg->field_86 == 0) {
+        Unk_1386fc0_Block& block = data.field_0[0];
+        switch (self->field_e9) {
+            case 1:
+                f = block.field_34[index];
+                break;
+            case 2:
+                f = block.field_64[index];
+                break;
+            case 3:
+                f = block.field_94[index];
+                break;
+            case 4:
+                f = block.field_c4[index];
+                break;
+            case 5:
+                f = block.field_f4[index];
+                break;
+            default:
+                return true;
+        }
+    } else {
+        Unk_1386fc0_Block& block = data.field_0[1];
+        switch (self->field_e9) {
+            case 1:
+                f = block.field_34[index];
+                break;
+            case 2:
+                f = block.field_64[index];
+                break;
+            case 3:
+                f = block.field_94[index];
+                break;
+            case 4:
+                f = block.field_c4[index];
+                break;
+            case 5:
+                f = block.field_f4[index];
+                break;
+            default:
+                return true;
+        }
+    }
+    if (f == 2) {
+        return false;
+    }
+    if (f == 4) {
+        return false;
+    }
+    return true;
+}
+
+static inline bool Unk_f686d0_Is4(Unk_f686d0_Self* self) {
+    u8 e9 = self->field_e9;
+    Unk_1389810_T local;
+    Unk_13871e0(&local);
+    u8 f;
+    switch (e9) {
+        case 1:
+            f = local.field_4[0];
+            break;
+        case 2:
+            f = local.field_4[1];
+            break;
+        case 3:
+            f = local.field_4[2];
+            break;
+        case 4:
+            f = local.field_4[3];
+            break;
+        case 5:
+            f = local.field_4[4];
+            break;
+        default:
+            return true;
+    }
+    if (f == 2) {
+        return false;
+    }
+    if (f == 4) {
+        return false;
+    }
+    return true;
+}
+
+// 0x7100f686d0
+u32 Unk_f686d0(void* a0, u32 a1, void* a2) {
+    Unk_f686d0_Arg* arg = static_cast<Unk_f686d0_Arg*>(a2);
+    Unk_f686d0_Self* self = static_cast<Unk_f686d0_Self*>(a0);
+    switch (a1) {
+        case 0:
+        case 1:
+        case 2:
+            return Unk_f68980(self, reinterpret_cast<const Unk_f68980_Item*>(arg->field_68));
+        case 3:
+            return Unk_f686d0_Is3(self, arg);
+        case 4:
+            return Unk_f686d0_Is4(self);
+    }
+    return true;
+}
 
 // 0: it can be had; 1: it was, for good; 2: it was, that day; 3: its date is too early.
 // 0x7100f68980
