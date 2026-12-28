@@ -9,6 +9,30 @@ struct Unk_Chain {
     static T*& Next(T* element) { return element->m_chainNext; }
     static T*& Prev(T* element) { return element->m_chainPrev; }
 
+    // A place in the list, as qChain's.
+    class Iterator {
+    public:
+        Iterator(T* element) : m_element(element) {}
+
+        T* operator*() const { return m_element; }
+        Iterator& operator++() {
+            m_element = Next(m_element);
+            return *this;
+        }
+        bool operator!=(const Iterator& other) const { return m_element != other.m_element; }
+
+        T* m_element;
+    };
+    Iterator Begin() { return Iterator(m_first); }
+    Iterator End() { return Iterator(m_end); }
+    // Takes an element out: the one after it.
+    Iterator Erase(Iterator it) {
+        T* element = *it;
+        ++it;
+        Remove(element);
+        return it;
+    }
+
     // Unlinks every element.
     void Clear() {
         for (T *element = m_first, *end = m_end; end != element;) {
