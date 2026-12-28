@@ -47,6 +47,33 @@ inline T* Unk_Cast(Unk_27effd0_Owner* object) {
     return Unk_61a530<T>(&interface) ? &static_cast<T&>(interface) : nullptr;
 }
 
+void Unk_d27000(void*, void*, void*, f32);
+void Unk_d27650(void*, void*, u32, u32, u32, u32);
+
+template <typename T>
+inline void* Unk_ByValue(T value) {
+    return &value;
+}
+
+// 0x7100c9de70
+void Unk_c9de70(void* a0, void* a1, bool a2) {
+    Unk_c9e0d0_Self* self = static_cast<Unk_c9e0d0_Self*>(a0);
+    Unk_239a418_Ref<Unk_239a418_Handle> handle = self->field_70->vf2();
+    Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
+    self->field_a0 = true;
+    if (a2) {
+        Unk_d27000(Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system.Get())),
+                   Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0087266462f);
+        if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
+            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 4, 0, 1, 1);
+    } else {
+        Unk_d27000(Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system)),
+                   Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0174532924f);
+        if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
+            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 2, 0, 1, 1);
+    }
+}
+
 // 0x7100c9e0d0
 void Unk_c9e0d0(void* a0, bool a1) {
     Unk_c9e0d0_Self* self = static_cast<Unk_c9e0d0_Self*>(a0);

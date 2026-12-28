@@ -203,7 +203,10 @@ struct Unk_239fac0 {
     Unk_239fac0();
 };
 extern u32 Unk_2771620;
-void Unk_660b60(void*);
+class Unk_660b60 {
+public:
+    Unk_660b60();
+};
 void Unk_660cc0(void*);
 namespace nn {
 namespace os {
@@ -264,7 +267,7 @@ Unk_239fa10::Unk_239fa10(void* a0, u32, u32) : Unk_239a418() {
     void* r0 = p0->vf2(0x858, 8);
     {
         Unk_2771620_Scope s0(p0);
-        Unk_660b60(r0);
+        new (r0) Unk_660b60;
     }
     field_60 = std::unique_ptr<void, Unk_6602c0_Freer>(reinterpret_cast<void*>(r0),
                                                        Unk_6602c0_Freer{p0, 0x858, 8});
