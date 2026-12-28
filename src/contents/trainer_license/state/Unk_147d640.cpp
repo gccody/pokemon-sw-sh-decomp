@@ -49,6 +49,7 @@ PKMN_OFFSET_ASSERT(Unk_243ef40, field_90, 0x90);
 struct Unk_147d640_Keys {
     u64 field_0[6];
 };
+PKMN_SIZE_ASSERT(Unk_147d640_Keys, 0x30);
 extern const Unk_147d640_Keys Unk_1f35968 __attribute__((visibility("hidden")));
 
 static inline void Unk_147d640_SetText(Unk_239a418* messages,
