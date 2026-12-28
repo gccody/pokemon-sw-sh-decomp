@@ -2,6 +2,7 @@
 // NintendoWare Font: a buffer of characters. Each one gets a record; before drawing, the records
 // are sorted by texture and written to the constant buffers, the shadows before the characters.
 // Placeholder names.
+#include <arm_neon.h>
 #include <types.h>
 
 struct Unk_1779480_Color {
@@ -137,6 +138,16 @@ struct Unk_1779480_Info {
     u32 flags;
 };
 PKMN_SIZE_ASSERT(Unk_1779480_Info, 0x78);
+
+// What the shaders get for a buffer.
+struct Unk_1779ad0_Constants {
+    float32x4_t matrix[4];
+    Unk_1779480_FloatColor colorRange;
+    Unk_1779480_FloatColor colorLow;
+    Unk_1779480_FloatColor shadowRange;
+    Unk_1779480_FloatColor shadowLow;
+};
+PKMN_SIZE_ASSERT(Unk_1779ad0_Constants, 0x80);
 
 struct Unk_1779480_Group {
     const Unk_1779480_Texture* texture;
@@ -320,6 +331,96 @@ void Unk_1779c50(Unk_1779480_Buffer* self,
     }
     self->groupCount = groupCount;
     Unk_1779de0(self, self->field_4, transforms, origin, center, shadow, reverse, centered);
+}
+
+struct Unk_1779ad0_Matrix44 {
+    float32x4_t v[4];
+};
+PKMN_SIZE_ASSERT(Unk_1779ad0_Matrix44, 0x40);
+
+struct Unk_1779ad0_Matrix34 {
+    float32x4_t v[3];
+};
+PKMN_SIZE_ASSERT(Unk_1779ad0_Matrix34, 0x30);
+
+inline Unk_1779ad0_Matrix44 Unk_Load44(const f32* from) {
+    Unk_1779ad0_Matrix44 r;
+    r.v[0] = vld1q_f32(from);
+    r.v[1] = vld1q_f32(from + 4);
+    r.v[2] = vld1q_f32(from + 8);
+    r.v[3] = vld1q_f32(from + 12);
+    return r;
+}
+inline Unk_1779ad0_Matrix34 Unk_Load34(const f32* from) {
+    Unk_1779ad0_Matrix34 r;
+    r.v[0] = vld1q_f32(from);
+    r.v[1] = vld1q_f32(from + 4);
+    r.v[2] = vld1q_f32(from + 8);
+    return r;
+}
+// The last row of a 3x4 matrix is 0, 0, 0, 1.
+inline float32x4_t Unk_MultiplyRow(float32x4_t row, const Unk_1779ad0_Matrix34& m) {
+    float32x4_t last = {0.0f, 0.0f, 0.0f, 1.0f};
+    float32x4_t r = vmulq_laneq_f32(m.v[0], row, 0);
+    r = vfmaq_laneq_f32(r, m.v[1], row, 1);
+    r = vfmaq_laneq_f32(r, m.v[2], row, 2);
+    return vfmaq_laneq_f32(r, last, row, 3);
+}
+inline Unk_1779ad0_Matrix44 Unk_Multiply(const Unk_1779ad0_Matrix44& a,
+                                         const Unk_1779ad0_Matrix34& b) {
+    Unk_1779ad0_Matrix44 r;
+    r.v[0] = Unk_MultiplyRow(a.v[0], b);
+    r.v[1] = Unk_MultiplyRow(a.v[1], b);
+    r.v[2] = Unk_MultiplyRow(a.v[2], b);
+    r.v[3] = Unk_MultiplyRow(a.v[3], b);
+    return r;
+}
+
+// 0x7101779ad0
+void Unk_1779ad0(const Unk_1779480_Buffer* self,
+                 void* out,
+                 const f32* projection,
+                 const Unk_1779480_Info* info) {
+    if (self->capacity < 1)
+        return;
+    Unk_1779ad0_Constants* constants = static_cast<Unk_1779ad0_Constants*>(out);
+    Unk_1779ad0_Matrix44 matrix;
+    if (info->matrix != nullptr) {
+        Unk_1779ad0_Matrix34 view = Unk_Load34(info->matrix);
+        matrix = Unk_Multiply(Unk_Load44(projection), view);
+    } else {
+        matrix = Unk_Load44(projection);
+    }
+    if (info->matrix2 != nullptr) {
+        Unk_1779ad0_Matrix34 model = Unk_Load34(info->matrix2);
+        matrix = Unk_Multiply(matrix, model);
+    }
+    constants->matrix[0] = matrix.v[0];
+    constants->matrix[1] = matrix.v[1];
+    constants->matrix[2] = matrix.v[2];
+    constants->matrix[3] = matrix.v[3];
+    Unk_1779480_Vec3 low = info->color.low.rgb;
+    Unk_1779480_FloatColor high = info->color.high;
+    f32 alpha = info->color.alpha;
+    Unk_1779480_Vec3 shadowLow = info->shadowColor.low.rgb;
+    Unk_1779480_FloatColor shadowHigh = info->shadowColor.high;
+    f32 shadowAlpha = info->shadowColor.alpha;
+    constants->colorLow.v[0] = low.x;
+    constants->colorLow.v[1] = low.y;
+    constants->colorLow.v[2] = low.z;
+    constants->colorLow.v[3] = 0.0f;
+    constants->colorRange.v[0] = high.v[0] - low.x;
+    constants->colorRange.v[1] = high.v[1] - low.y;
+    constants->colorRange.v[3] = high.v[3] * (alpha * (1.0f / 255.0f));
+    constants->colorRange.v[2] = high.v[2] - low.z;
+    constants->shadowLow.v[0] = shadowLow.x;
+    constants->shadowLow.v[1] = shadowLow.y;
+    constants->shadowLow.v[2] = shadowLow.z;
+    constants->shadowLow.v[3] = 0.0f;
+    constants->shadowRange.v[0] = shadowHigh.v[0] - shadowLow.x;
+    constants->shadowRange.v[1] = shadowHigh.v[1] - shadowLow.y;
+    constants->shadowRange.v[3] = shadowHigh.v[3] * (shadowAlpha * (1.0f / 255.0f));
+    constants->shadowRange.v[2] = shadowHigh.v[2] - shadowLow.z;
 }
 
 // 0x71017798a0
