@@ -1,6 +1,8 @@
 // Scope: common
-// Two functions on the record of 0x7100838300 (Unk_8383b0_Record): the message
-// for the one entry it has, and which one that is.
+// Functions on the record of 0x7100838300 (Unk_8383b0_Record): the messages for
+// the entries it has, and which one there is.
+#include <tuple>
+
 #include "unsorted/unk_82e410/Blocks.h"
 
 struct Unk_803c70;
@@ -13,10 +15,9 @@ bool Unk_838600(const Unk_8383b0_Record* self, u8 index);
 u8 Unk_8385e0(const Unk_8383b0_Record* self, u8 index);
 
 // A kind and its message.
-struct Unk_838020_Message {
-    u32 field_0;
-    u16 field_4;
-};
+// A kind and the message for it.
+using Unk_838020_Message = std::tuple<u32, u16>;
+PKMN_SIZE_ASSERT(Unk_838020_Message, 0x8);
 const Unk_838020_Message Unk_1f13040[] = {{1, 0x17c},
                                           {2, 0x1a8},
                                           {3, 0x190},
@@ -25,15 +26,57 @@ const Unk_838020_Message Unk_1f13040[] = {{1, 0x17c},
 
 inline const Unk_838020_Message* Unk_FindMessage(u32 kind) {
     for (const Unk_838020_Message& message : Unk_1f13040) {
-        if (message.field_0 == kind)
+        if (std::get<0>(message) == kind)
             return &message;
     }
     return nullptr;
 }
 
+// A stat, and the messages for one Pokémon and for several.
+using Unk_837d10_Row = std::tuple<u16, u16, u16>;
+PKMN_SIZE_ASSERT(Unk_837d10_Row, 0x6);
+
+// 0x7101f13014
+static const Unk_837d10_Row Unk_1f13014[] = {
+    {0x2e, 0x174, 0x1bd}, {0x2a, 0x1a0, 0x1be}, {0x2d, 0x188, 0x1bf}, {0x2c, 0x15c, 0x1c0},
+    {0x2b, 0x140, 0x1bc}, {0x2f, 0x1d4, 0x1c1}, {0x30, 0x1bc, 0x1c2}};
+
+inline const Unk_837d10_Row* Unk_FindRow(u16 id) {
+    for (const Unk_837d10_Row& row : Unk_1f13014) {
+        if (std::get<0>(row) == id)
+            return &row;
+    }
+    return nullptr;
+}
+
+void Unk_837930(u8*, u8*, u8*, u16*, const Unk_8383b0_Record*);
+
+// 0x7100837d10
+void Unk_837d10(Unk_803c70* out, const Unk_8383b0_Record* record) {
+    u8 count;
+    u8 same;
+    u8 pokeId;
+    u16 id;
+    Unk_837930(&count, &same, &pokeId, &id, record);
+    if (count == 0)
+        return;
+    if (count == 1) {
+        const u8 poke = pokeId;
+        if (const Unk_837d10_Row* row = Unk_FindRow(id)) {
+            Unk_803d20_set(reinterpret_cast<Unk_803d20*>(out), 2, std::get<1>(*row));
+            Unk_803d60(reinterpret_cast<Unk_840b50_List*>(out), poke);
+        }
+        return;
+    }
+    if (same == 1) {
+        if (const Unk_837d10_Row* row = Unk_FindRow(id))
+            Unk_803d20_set(reinterpret_cast<Unk_803d20*>(out), 1, std::get<2>(*row));
+        return;
+    }
+    Unk_803d20_set(reinterpret_cast<Unk_803d20*>(out), 1, 0x1c3);
+}
+
 // 0x7100838020
-// NON_MATCHING: the compiler makes a table of the search; the original has a
-// switch of it.
 void Unk_838020(Unk_803c70* out, const Unk_8383b0_Record* record) {
     u8 count;
     u8 pokeId;
@@ -44,7 +87,7 @@ void Unk_838020(Unk_803c70* out, const Unk_8383b0_Record* record) {
     if (count == 1) {
         const u8 id = pokeId;
         if (const Unk_838020_Message* message = Unk_FindMessage(kind)) {
-            Unk_803d20_set(reinterpret_cast<Unk_803d20*>(out), 2, message->field_4);
+            Unk_803d20_set(reinterpret_cast<Unk_803d20*>(out), 2, std::get<1>(*message));
             Unk_803d60(reinterpret_cast<Unk_840b50_List*>(out), id);
         }
         return;
