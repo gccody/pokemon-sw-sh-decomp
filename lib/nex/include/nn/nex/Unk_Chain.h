@@ -33,6 +33,14 @@ struct Unk_Chain {
         return it;
     }
 
+    // Where an element is, or the end.
+    static Iterator Find(Iterator first, Iterator last, T* element) {
+        while (last != first && *first != element) {
+            ++first;
+        }
+        return first;
+    }
+
     // Unlinks every element.
     void Clear() {
         for (T *element = m_first, *end = m_end; end != element;) {
