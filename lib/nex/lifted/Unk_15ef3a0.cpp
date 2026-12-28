@@ -117,11 +117,6 @@ struct Unk_24519a8 {
     virtual void vf1();
     Unk_24519a8() {}
 };
-struct Unk_1610120_Self_10;
-struct Unk_1610120_Self_10 {
-    virtual void vf0();
-    virtual void vf1();
-};
 struct Unk_1611ec0_Arg1 {
     void* field_0;
     void* field_8;
@@ -143,44 +138,9 @@ struct PseudoGlobalVariableRoot {
     u8 _8[0x8];
 };
 } }
-struct Unk_24537f8 : nn::nex::PseudoGlobalVariableRoot {
-    virtual void vf7();
-    ~Unk_24537f8();
-    Unk_24537f8();
-    u64 field_10;
-    u8 _18[0x8];
-    u8 field_20[0x48];
-    u32 field_68;
-    u8 field_6c[0xf0];
-    u32 field_15c;
-    u8 _160[0x8];
-    u8 field_168[0x48];
-    u32 field_1b0;
-    u8 field_1b4[0xf0];
-    u32 field_2a4;
-};
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_6c, 0x6c);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_15c, 0x15c);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_168, 0x168);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_1b0, 0x1b0);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_1b4, 0x1b4);
-PKMN_OFFSET_ASSERT(Unk_24537f8, field_2a4, 0x2a4);
 struct nn::nex::CriticalSection {
     CriticalSection(u32, bool);
     void operator=(const nn::nex::CriticalSection&);
-};
-struct Unk_244f438 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    Unk_244f438() {}
 };
 struct Unk_1617940_Self {
     u64 _0[0x2];
@@ -338,9 +298,6 @@ void Unk_15b9390(void*);
 void Unk_1611ec0(u64, void*);
 extern u8 Unk_27f9198 __attribute__((visibility("hidden")));
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_15cee20(void*, nn::nex::PseudoGlobalVariableRoot*);
-extern u8 Unk_27f3828;
-extern u64 Unk_244fbf0;
 void Unk_1628340(void*);
 extern Unk_27f9000_Data Unk_27f9000 __attribute__((visibility("hidden")));
 namespace nn { namespace socket { u32 InetHtonl(u32); }}
@@ -437,32 +394,6 @@ void Unk_1611ec0(u64 a0, void* a1) {
 // 0x7101616910
 void Unk_1616910() {
     memset(&Unk_27f9198, 0, 0x10);
-}
-
-// 0x7101616930
-Unk_24537f8::Unk_24537f8() : nn::nex::PseudoGlobalVariableRoot() {
-    new (reinterpret_cast<nn::nex::CriticalSection*>(field_20)) nn::nex::CriticalSection(0x20000000, true);
-    new (reinterpret_cast<u8*>(this) + 0x20) Unk_244f438;
-    void* p0 = field_6c;
-    void* p1 = &field_68;
-    field_68 = 0;
-    field_15c = 0;
-    memset(p0, 0, 0xf0);
-    new (reinterpret_cast<nn::nex::CriticalSection*>(field_168)) nn::nex::CriticalSection(0x20000000, true);
-    void* p2 = field_1b4;
-    new (reinterpret_cast<u8*>(this) + 0x168) Unk_244f438;
-    void* p3 = &field_1b0;
-    field_1b0 = 0;
-    field_2a4 = 0;
-    memset(p2, 0, 0xf0);
-    reinterpret_cast<nn::nex::CriticalSection*>(field_20)->operator=(*reinterpret_cast<nn::nex::CriticalSection*>(field_168));
-    memcpy(p1, static_cast<const void*>(p3), 0xf8);
-    field_10 = 0;
-    Unk_15cee20(&Unk_27f3828, this);
-    if (Unk_244fbf0 >= 2) {
-        vf2();
-        return;
-    }
 }
 
 // 0x7101617940
