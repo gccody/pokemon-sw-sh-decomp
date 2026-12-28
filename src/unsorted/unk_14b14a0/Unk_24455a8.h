@@ -36,23 +36,22 @@ public:
     // The cell at a place, and a cell's place.
     s32 Index(const Unk_14f5fb0_Pair& place) const {
         if (field_1c != 0)
-            return place.field_0 * field_10 + place.field_4;
-        return place.field_0 + place.field_4 * field_c;
+            return place.field_0 * field_c[1] + place.field_4;
+        return place.field_0 + place.field_4 * field_c[0];
     }
-    // The same, line by line.
     s32 Index(s32 x, s32 y) const {
-        return (field_1c == 0 ? y : x) * (field_1c == 0 ? field_c : field_10) +
-               (field_1c == 0 ? x : y);
+        if (field_1c != 0)
+            return x * field_c[1] + y;
+        return y * field_c[0] + x;
     }
     Unk_14f5fb0_Pair Place(s32 index) const {
         if (field_1c != 0)
-            return Unk_14f5fb0_Pair(index / field_10, index % field_10);
-        return Unk_14f5fb0_Pair(index % field_c, index / field_c);
+            return Unk_14f5fb0_Pair(index / field_c[1], index % field_c[1]);
+        return Unk_14f5fb0_Pair(index % field_c[0], index / field_c[0]);
     }
 
-    s32 field_8 = 0;   // the cell that's chosen
-    s32 field_c = 0;   // columns
-    s32 field_10 = 0;  // rows
+    s32 field_8 = 0;      // the cell that's chosen
+    s32 field_c[2] = {};  // columns, rows
     u32 field_14 = 0;
     u32 field_18 = 0;
     u32 field_1c = 0;  // whether it's filled by columns

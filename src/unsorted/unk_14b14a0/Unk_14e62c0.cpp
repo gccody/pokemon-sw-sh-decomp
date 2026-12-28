@@ -59,10 +59,9 @@ inline Unk_239a418* Unk_Move(void* allocator,
 }  // namespace
 
 // 0x71014e62c0
-// NON_MATCHING: the index's multiplication has its operands the other way round (three times).
 void Unk_14e62c0(u64 a0, const u64& name, Unk_14e62c0_Cell* origin, Unk_14e62c0_Cell* size) {
     const Unk_2444ca0* self = reinterpret_cast<const Unk_2444ca0*>(a0);
-    const s32 columns = self->field_408->field_c;
+    const s32 columns = self->field_408->field_c[0];
     auto at = [self](s32 x, s32 y) {
         return Unk_14f4510(self->field_408.get(), self->field_408->Index(x, y));
     };
@@ -71,7 +70,7 @@ void Unk_14e62c0(u64 a0, const u64& name, Unk_14e62c0_Cell* origin, Unk_14e62c0_
     s32 left = -1;
     s32 width = 0;
     if (columns > 0) {
-        const s32 rows = self->field_408->field_10;
+        const s32 rows = self->field_408->field_c[1];
         for (s32 x = 0; x < columns; x++) {
             for (s32 y = 0; y < rows; y++) {
                 if (at(x, y) == name) {
