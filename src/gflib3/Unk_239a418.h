@@ -32,6 +32,9 @@ public:
     // (0x71006227d0).
     Unk_239a418_Ref(T* ptr);
     Unk_239a418_Ref(const Unk_239a418_Ref& other);
+    // Holds the object that a reference to another of its classes does.
+    template <class U>
+    Unk_239a418_Ref(const Unk_239a418_Ref<U>& other);
     // Takes over the other's reference. Not noexcept: a vector that grows
     // copies its references (adding one each, then dropping the old ones).
     Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.Release()) {}
@@ -372,6 +375,13 @@ template <class T>
 Unk_239a418_Ref<T>::Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
     if (other.m_ptr)
         static_cast<Unk_239a458*>(other.m_ptr)->vf4();
+}
+
+template <class T>
+template <class U>
+Unk_239a418_Ref<T>::Unk_239a418_Ref(const Unk_239a418_Ref<U>& other) : m_ptr(other.Get()) {
+    if (m_ptr)
+        static_cast<Unk_239a458*>(m_ptr)->vf4();
 }
 
 template <class T>
