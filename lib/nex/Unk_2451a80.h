@@ -40,6 +40,7 @@ struct Unk_244f0b0_Time {
 
     u64 m_value;
 };
+PKMN_SIZE_ASSERT(Unk_244f0b0_Time, 0x8);
 // 0x71015bde80, 0x71015be030: the time.
 Unk_244f0b0_Time Unk_15bde80(bool arg);
 Unk_244f0b0_Time Unk_15be030();
@@ -57,6 +58,7 @@ struct Unk_160de70_Queue {
     u8 _0[0x10];
     const void* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_160de70_Queue, 0x18);
 inline bool Unk_IsFirst(const void* queue, const void* packet) {
     return static_cast<const Unk_160de70_Queue*>(queue)->field_10 == packet;
 }
@@ -68,6 +70,7 @@ struct Unk_2451a80_Iterator {
 
     Unk_2453168_Element* m_element;
 };
+PKMN_SIZE_ASSERT(Unk_2451a80_Iterator, 0x8);
 
 class Unk_2451a80 : public nn::nex::Unk_15b6dc0_Object {
 public:

@@ -19,11 +19,13 @@ namespace nex {
 struct Unk_160dfa0_Settings {
     u8 _0[0x28];
 };
+PKMN_SIZE_ASSERT(Unk_160dfa0_Settings, 0x28);
 struct Unk_160dfa0_Emulation {
     u8 _0[0xa0];
     Unk_160dfa0_Settings field_a0;
     Unk_160dfa0_Settings field_c8;
 };
+PKMN_SIZE_ASSERT(Unk_160dfa0_Emulation, 0xf0);
 
 class NetworkEmulator {
 public:

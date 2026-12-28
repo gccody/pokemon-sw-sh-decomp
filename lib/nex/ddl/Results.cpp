@@ -277,6 +277,7 @@ struct Unk_15b7b20;
 struct Unk_15b7b20_arg1 {
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_15b7b20_arg1, 0x8);
 void Unk_15b7a70_set(Unk_15b7a70* self);
 void Unk_15b7b20_set(Unk_15b7b20* self, const Unk_15b7b20_arg1* value);
 bool Unk_162d000_read(nn::nex::ByteStream* s, nn::nex::String& v);
