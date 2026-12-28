@@ -164,7 +164,7 @@ bool Unk_7cbf80(void* self, u8 a1, u8 a2);
 bool Unk_7ef2b0_call(void* poke);
 
 // 0x710082d0a0
-Unk_82cde0_Item* Unk_82d0a0(void* a0, void* a1, u32 a2, u8 a3) {
+Unk_82cde0_Item* Unk_82d0a0(void* a0, void* a1, u32 a2, u8 a3, u32) {
     Unk_82cde0_Self* self = static_cast<Unk_82cde0_Self*>(a0);
     Unk_82cde0_Item* item = Unk_82d3f0_Find(self, 0, a2);
     while (item != nullptr) {

@@ -9,6 +9,8 @@
 #include "battle/battle_scene/Unk_9901f0.h"
 
 bool Unk_960610(void*, u32, u32);
+void Unk_961fd0(void*, void*, u32, u32, void*, bool);
+f32 Unk_962230(f32 y, f32 x);
 void Unk_9619d0(void* owner, u32 place, void* pos, void* rot);
 void Unk_960730(void*, void*, void*, void*, void*, u32);
 void Unk_960bc0(void*, void*, void*, void*, void*, u32);
@@ -278,4 +280,31 @@ void Unk_a626b0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
         Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
         list.m_ptr->Unk_142a660(object, 0x40);
     }
+}
+
+// 0x7100a3a770
+void Unk_a3a770(void* seq, void* self, void* cmd, u32 kind) {
+    Unk_23c4ef0_Owner* owner = static_cast<Unk_23c4ef0_Owner*>(self);
+    s32 frames = Unk_23c4ef0_Frames(static_cast<const u64*>(cmd)) / 2;
+    s32 id;
+    s32 ease;
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_23c4ef0_ReadS32(seq, &ease);
+    Unk_9a71a0* camera = Unk_23c4ef0_Camera(owner, kind);
+    u32 pos = owner->Unk_952670(id, 0);
+    Unk_23c4ef0_Vec to = {};
+    Unk_23c4ef0_Vec position = camera->field_30;
+    Unk_23c4ef0_Vec target = camera->field_40;
+    Unk_961fd0(owner, &position, pos, 0, &to, false);
+    float32x4_t delta = target.v - position.v;
+    f32 turn = Unk_962230(vgetq_lane_f32(delta, 0), vgetq_lane_f32(delta, 2));
+    f32 diff = vgetq_lane_f32(to.v, 1) - turn;
+    static const f32 kBase[2] = {-0.0f, -360.0f};
+    f32 wrapped = kBase[diff < -180.0f] - diff;
+    f32 angle = wrapped < -180.0f ? wrapped + 360.0f : wrapped;
+    Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_Make<Unk_23c3398>(
+        static_cast<Unk_239a418_Allocator*>(owner->field_d8), camera, &position, &target,
+        Unk_23c4ef0_Radian(angle), frames, static_cast<u32>(ease)));
+    Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
+    list.m_ptr->Unk_142a660(object, 0x40);
 }

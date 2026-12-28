@@ -63,12 +63,18 @@ struct Unk_179a310_arg3;
 void Unk_179a310_call(void* info, Unk_179a310_arg1* buffer, const Unk_179a310_arg2* position,
                       const Unk_179a310_arg3* size);
 
+struct Unk_17bd080_Pair {
+    u64 field_0;
+    u64 field_8;
+};
+
 // A material's constant buffer.
 struct Unk_17bd080_Buffer {
     u8 _0[0x1a0];
     f32 field_1a0[4];  // the frame
     Unk_17bd080_Vec2 field_1b0;  // the window's size
-    u8 _1b8[0x18];
+    u8 _1b8[8];
+    Unk_17bd080_Pair field_1c0;
     f32 field_1d0[4][4];  // the corners' colours
     u8 _210[0x1c];
     u32 field_22c;  // the shader's variation
@@ -450,6 +456,79 @@ extern const u32 Unk_1f4997c[];
 
 static inline u32 Unk_17be540_Variation(u32 variation, bool window) {
     return window ? variation : variation | 0x40000000;
+}
+
+extern const u32 Unk_1f49994[8];
+extern const u32 Unk_1f499b4[];
+
+// A frame of eight parts.
+// 0x71017bdb40
+void Unk_17bdb40(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha) {
+    const f32 ax = at->field_0;
+    const f32 left = frame->field_0;
+    const f32 width = self->field_50.field_0;
+    const f32 ay = at->field_4;
+    const f32 right = frame->field_4;
+    const f32 height = self->field_50.field_4;
+    const f32 top = frame->field_8;
+    const f32 bottom = frame->field_c;
+    const f32 x1 = ax + left;
+    const f32 x2 = ax + width - right;
+    const f32 y1 = ay - top;
+    const f32 y2 = ay - height + bottom;
+    const f32 w = width - left - right;
+    const f32 h = height - top - bottom;
+    const f32 quads[8][4] = {
+        {ax, ay, left, top},
+        {x2, ay, right, top},
+        {ax, y2, left, bottom},
+        {x2, y2, right, bottom},
+        {ax, y1, left, h},
+        {x2, y1, right, h},
+        {x1, ay, w, top},
+        {x1, y2, w, bottom},
+    };
+
+    bool window = self->field_10a_0;
+    bool copy = self->field_10a_1;
+    bool color = self->Unk_HasColor();
+    for (int i = 0; i < 8; i++) {
+        Unk_17a7450* material = parts[i].field_8;
+        if ((material->field_14 & 3) == 0)
+            continue;
+        bool plain = color || material->field_12_1;
+        if (plain) {
+            self->Unk_SetUpMaterial(material, info, alpha, false);
+            if (window) {
+                parts[i].field_8->Unk_GetBuffer(info)->Unk_SetWindow(self->field_50, *frame);
+                self->Unk_SetColors(parts[i].field_8->Unk_GetBuffer(info));
+            }
+        } else {
+            self->Unk_SetUpMaterial(material, info, alpha, true);
+            if (window)
+                parts[i].field_8->Unk_GetBuffer(info)->Unk_SetWindow(self->field_50, *frame);
+        }
+        material = parts[i].field_8;
+        if (copy && i != 0) {
+            Unk_17bd080_Buffer* buffer = material->Unk_GetBuffer(info);
+            Unk_17bd080_Pair keep = buffer->field_1c0;
+            memcpy(buffer, parts[0].field_8->Unk_GetBuffer(info), sizeof(Unk_17bd080_Buffer));
+            buffer->field_1c0 = keep;
+            buffer->field_22c = Unk_17be540_Variation(Unk_1f49994[i] | Unk_1f499b4[parts[i].field_0], window);
+        } else {
+            u8 flip = parts[i].field_0;
+            material->Unk_SetVariation(info, Unk_17be540_Variation(Unk_1f49994[i] | Unk_1f499b4[flip], window));
+        }
+        Unk_17bd080_Buffer* buffer = parts[i].field_8->Unk_GetBuffer(info);
+        const f32 x = quads[i][0];
+        const f32 quadWidth = quads[i][2];
+        const f32 y = quads[i][1];
+        const f32 quadHeight = quads[i][3];
+        Unk_17bd080_Vec2 position = {x, y};
+        Unk_17bd080_Vec2 size = {quadWidth, quadHeight};
+        buffer->Unk_SetQuad(info, position, size);
+    }
 }
 
 // A left and a right part, each with a material of its own.
