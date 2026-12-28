@@ -38,9 +38,9 @@ static inline bool Unk_6ad340_Check(Unk_23a2c48* manager, const Unk_6ad340_Peer*
     if (manager->field_219 && manager->field_1c0.m_ptr != nullptr &&
         Unk_6b77a0(manager->field_1c0.m_ptr, &id))
         return false;
-    if (manager->field_58.field_0 == nullptr)
+    if (manager->field_58.get() == nullptr)
         return false;
-    if (!Unk_6b1560(manager->field_58.field_0, &peer))
+    if (!Unk_6b1560(manager->field_58.get(), &peer))
         return false;
     if (peer.field_10 != 0 && !Unk_6ad340_IsFree(manager, peer.field_10))
         return false;

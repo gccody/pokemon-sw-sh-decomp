@@ -4,6 +4,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_23a2c48_Settings.h"
 #include "unsorted/Unk_23a2cd8.h"
 
 class Unk_23a33b8 : public Unk_239a418 {
@@ -29,15 +30,6 @@ public:
     virtual void vf2();
     virtual void vf3();
 };
-
-// An owned object, with what it was allocated with.
-struct Unk_23a2c48_Owned {
-    void* field_0 = nullptr;
-    Unk_239a418_Allocator* field_8 = nullptr;
-    u64 field_10 = 0;
-    u64 field_18 = 0;
-};
-PKMN_SIZE_ASSERT(Unk_23a2c48_Owned, 0x20);
 
 // What's told when a peer joins or leaves.
 class Unk_23b8fb8 {
@@ -65,17 +57,14 @@ public:
     void vf3() override;
 
     Unk_239a418_Allocator* field_50;
-    Unk_23a2c48_Owned field_58;
+    Unk_23a2c48_Owned<Unk_23a2cd8> field_58;  // the session
     Unk_23a2cd8_List<Unk_23a2c48_Listener> field_80;
     Unk_23a2cd8_List<u64> field_120;  // the peers
     Unk_239a418_Ref<Unk_23a33b8> field_1c0;
-    u64 field_1c8 = 0;
-    u64 field_1d0 = 0;
-    u64 field_1d8 = 0;
-    u64 field_1e0 = 0;
+    Unk_23a2c48_Id field_1c8;
     Unk_239a418_Ref<Unk_239a418> field_1e8;
     Unk_239a418_Ref<Unk_239a418> field_1f0;
-    Unk_23a2c48_Owned field_1f8;
+    Unk_23a2c48_Owned<Unk_23a2c48_Settings> field_1f8;
     bool field_218 = false;
     bool field_219 = true;
     u16 field_21a = 0;                // the own group

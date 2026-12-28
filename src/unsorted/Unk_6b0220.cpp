@@ -2,7 +2,7 @@
 #include "unsorted/Unk_23a2cd8.h"
 
 // 0x71006b0220
-Unk_23a2cd8::Unk_23a2cd8(Unk_239a418_Allocator* allocator, u64 a1, Unk_239a418_Ref<Unk_239a418> a2)
+Unk_23a2cd8::Unk_23a2cd8(Unk_239a418_Allocator* allocator, u64 a1, Unk_239a418_Ref<Unk_239a418_Handle> a2)
     : field_8(allocator),
       field_10(allocator, 0x10),
       field_b0(field_10.field_0, 0x10),

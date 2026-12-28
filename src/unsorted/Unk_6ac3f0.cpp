@@ -38,7 +38,8 @@ PKMN_SIZE_ASSERT(Unk_6ac3f0_Settings, 0x18);
 void Unk_6ac530(void* self, u64 memory, u32 size);
 void Unk_6acf50(Unk_6acf50_Self* self);
 void Unk_6ace20(Unk_6ace20_Self* self);
-void Unk_6ad0b0(void* self);
+struct Unk_6ad0b0_Self;
+void Unk_6ad0b0(Unk_6ad0b0_Self* self);
 void Unk_6ac610(void* self);
 Unk_165e060 Unk_1722340();
 Unk_165e060 Unk_1722420();
@@ -60,7 +61,7 @@ void Unk_6ac3f0(void* a0, u8 kind) {
             Unk_6ace20(static_cast<Unk_6ace20_Self*>(a0));
             break;
         case 3:
-            Unk_6ad0b0(self);
+            Unk_6ad0b0(reinterpret_cast<Unk_6ad0b0_Self*>(self));
             break;
         case 0:
             Unk_6acf50(static_cast<Unk_6acf50_Self*>(a0));

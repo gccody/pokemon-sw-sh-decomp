@@ -307,9 +307,9 @@ PKMN_SIZE_ASSERT(Unk_23a2cd8_Timer, 0x20);
 
 class Unk_23a2cd8 {
 public:
-    Unk_23a2cd8(Unk_239a418_Allocator* allocator, u64 a1, Unk_239a418_Ref<Unk_239a418> a2);
+    Unk_23a2cd8(Unk_239a418_Allocator* allocator, u64 a1, Unk_239a418_Ref<Unk_239a418_Handle> a2);
     virtual ~Unk_23a2cd8();
-    virtual void vf2() = 0;
+    virtual u8 vf2() = 0;  // its kind
     virtual void vf3() = 0;
     virtual bool vf4(bool a1);
     virtual void vf5() = 0;
@@ -378,7 +378,7 @@ public:
     Unk_23a2cd8_27c field_27c;
     u64 field_3e8 = 0;
     bool field_3f0 = false;
-    Unk_239a418_Ref2<Unk_239a418> field_3f8;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_3f8;
     Unk_23a2cd8_Timer field_400;
     Unk_239a418_Ref<Unk_239a418> field_420;
     Unk_239a418_Ref<Unk_239a418> field_428;
