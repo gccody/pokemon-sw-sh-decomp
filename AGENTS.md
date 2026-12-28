@@ -56,7 +56,9 @@ count. A function is done only when `tools/check.py` reports `OK`.
    MIT-compatible, and don't copy from leaked material at all.
 8. Don't force matches with `volatile`, inline asm or meaningless temporaries.
    If it won't match with natural code, submit it as `M`/`m` with
-   `// NON_MATCHING: <reason>`.
+   `// NON_MATCHING: <reason>`. The one exception: a flag that other threads
+   change may be `volatile` when the original reads it again with nothing in
+   between (no call, no store), which no other source gives. Say so in a comment.
 
 ## Commands
 
