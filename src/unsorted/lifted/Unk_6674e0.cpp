@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <types.h>
 
+#include "gflib3/Unk_674120.h"
+
 struct Unk_17e9010_Result;
 struct Unk_675be0;
 template <typename>
@@ -323,7 +325,7 @@ u32 Unk_6674e0(void* a0, u64 a1, u64 a2) {
 }
 
 // 0x7100674120
-void Unk_674120(void* a0, u64 a1, void* a2) {
+void Unk_674120(void* a0, u64 a1, Unk_674120_Placement a2) {
     Unk_674120_Self* self = static_cast<Unk_674120_Self*>(a0);
     u64 l0;
     l0 = a1;
@@ -375,7 +377,7 @@ void Unk_674120(void* a0, u64 a1, void* a2) {
                                         Unk_2771620_Allocator<
                                             std::__1::pair<const u64, Unk_675be0>>>*>(p0)
                                         ->operator[](static_cast<u64&&>(l0))) =
-                                    *static_cast<Unk_Block<0x24>*>(a2);
+                                    *reinterpret_cast<Unk_Block<0x24>*>(&a2);
                                 nn::os::UnlockMutex(
                                     reinterpret_cast<nn::os::MutexType*>(self->field_2d0));
                                 return;
@@ -408,7 +410,7 @@ void Unk_674120(void* a0, u64 a1, void* a2) {
                                     Unk_2771620_Allocator<std::__1::pair<const u64, Unk_675be0>>>*>(
                                     p0)
                                     ->operator[](static_cast<u64&&>(l0))) =
-                                *static_cast<Unk_Block<0x24>*>(a2);
+                                *reinterpret_cast<Unk_Block<0x24>*>(&a2);
                             nn::os::UnlockMutex(
                                 reinterpret_cast<nn::os::MutexType*>(self->field_2d0));
                             return;
@@ -489,7 +491,8 @@ void Unk_674120(void* a0, u64 a1, void* a2) {
     {
         Unk_2771620_Scope s0(self->field_2a8);
         r0->field_10 = l0;
-        *reinterpret_cast<Unk_Block<0x24>*>(r0->field_18) = *static_cast<Unk_Block<0x24>*>(a2);
+        *reinterpret_cast<Unk_Block<0x24>*>(r0->field_18) =
+            *reinterpret_cast<Unk_Block<0x24>*>(&a2);
     }
     r0->field_0 = nullptr;
     r0->field_8 = a1;
