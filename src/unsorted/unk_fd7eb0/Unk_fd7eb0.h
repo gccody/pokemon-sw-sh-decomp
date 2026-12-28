@@ -284,7 +284,9 @@ struct Unk_fd7eb0 {
     Unk_fd7eb0_Ref field_70;
     u64 field_78;
     Unk_fd7eb0_Info field_80;
+    bool field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_fd7eb0, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_fd7eb0, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_fd7eb0, field_98, 0x98);
