@@ -431,7 +431,9 @@ void Unk_65dd50_clearFieldd(Unk_65dd50*);
 void* Unk_65dd60(void*);
 bool Unk_65e010_get(const Unk_65e010*);
 void Unk_65eba0(void*, void*);
-void* Unk_65ddb0(void*);
+struct Unk_65dc10_Block {
+    Unk_65dc10_Block* Unk_65ddb0();
+};
 void Unk_65e210(void*, void*);
 void* Unk_65dd90(void*);
 void* Unk_65e360(void*, u64, u64, bool);
@@ -510,14 +512,14 @@ void Unk_65ea10(void* a0, void* a1) {
     void* r0 = Unk_65dd60(a1);
     if (r0 != a1 && !Unk_65e010_get(static_cast<const Unk_65e010*>(r0))) {
         Unk_65eba0(a0, a1);
-        Unk_65eba0(a0, Unk_65ddb0(a1));
+        Unk_65eba0(a0, static_cast<Unk_65dc10_Block*>(a1)->Unk_65ddb0());
         Unk_65e210(a0, a1);
     }
     void* r1 = Unk_65dd90(a1);
     void* p0;
     if (r1 != a1 && !Unk_65e010_get(static_cast<const Unk_65e010*>(r1))) {
         Unk_65eba0(a0, r1);
-        Unk_65eba0(a0, Unk_65ddb0(r1));
+        Unk_65eba0(a0, static_cast<Unk_65dc10_Block*>(r1)->Unk_65ddb0());
         Unk_65e210(a0, r1);
         p0 = r1;
     } else {

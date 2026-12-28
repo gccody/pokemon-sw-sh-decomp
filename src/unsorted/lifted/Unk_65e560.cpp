@@ -31,7 +31,9 @@ u64 Unk_65dcf0(u64, u64);
 u64 Unk_65dc80_get(const Unk_65dc80*);
 bool Unk_65dfe0(void*, u64);
 void Unk_65eba0(void*, void*);
-void* Unk_65dea0(void*, u64);
+struct Unk_65dc10_Block {
+    Unk_65dc10_Block* Unk_65dea0(u64);
+};
 void Unk_65e210(void*, void*);
 void Unk_65e020(void*, bool);
 void Unk_65dd10(void*, u64);
@@ -49,14 +51,14 @@ void* Unk_65e560(void* a0, void* a1, u64 a2, u64 a3) {
         bool r2 = Unk_65dfe0(a1, v0);
         if (r2) {
             Unk_65eba0(a0, a1);
-            void* r3 = Unk_65dea0(a1, v0);
+            void* r3 = static_cast<Unk_65dc10_Block*>(a1)->Unk_65dea0(v0);
             Unk_65e210(a0, r3);
             Unk_65e020(a1, true);
         }
         if (r0 >= 0x100) {
             u64 v1 = r0 - 0x18;
             Unk_65eba0(a0, a1);
-            void* r4 = Unk_65dea0(a1, v1);
+            void* r4 = static_cast<Unk_65dc10_Block*>(a1)->Unk_65dea0(v1);
             Unk_65e210(a0, a1);
             Unk_65e020(r4, true);
             return r4;
@@ -68,7 +70,7 @@ void* Unk_65e560(void* a0, void* a1, u64 a2, u64 a3) {
     bool r5 = Unk_65dfe0(a1, a2);
     Unk_65eba0(a0, a1);
     if (r5) {
-        void* r6 = Unk_65dea0(a1, a2);
+        void* r6 = static_cast<Unk_65dc10_Block*>(a1)->Unk_65dea0(a2);
         Unk_65e210(a0, r6);
         Unk_65e020(a1, true);
         return a1;
