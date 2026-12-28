@@ -8,7 +8,9 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "sync_ping_data_holder.pb.h"
+#include "unsorted/Unk_23a2cd8.h"
 #include "unsorted/Unk_2771620.h"
 
 class Unk_23a3660;
@@ -48,21 +50,22 @@ public:
 
     void Unk_6b9260();
     void Unk_6b92c0();
+    bool Unk_6b9560();
     void Unk_6b9a20();
     bool Unk_6b9910(const u64& peer);
     void Unk_6b9f50(const u64& peer);
     bool Unk_6ba2b0(const u64& peer);
 
     Unk_239a418_Allocator* field_8;
-    u8 _10[0x8];
+    u8 field_10;
     Unk_239a418_Ref<Unk_23a3660> field_18;  // the channel
     std::vector<u64, Unk_2771620_Allocator<u64>> field_20;
     std::vector<Unk_23a3638_Peer, Unk_2771620_Allocator<Unk_23a3638_Peer>> field_50;
-    bool field_80;
-    u8 _81[0x4f];
-    u8 field_d0[0x60];  // a vector of callables that are still to be called
+    bool field_80 = false;
+    Unk_23a2cd8_List<Unk_6b89b0_Callable<bool()>> field_90;  // what is still to be sent
 };
 PKMN_SIZE_ASSERT(Unk_23a3638, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_23a3638, field_90, 0x90);

@@ -203,35 +203,6 @@ inline Unk_23a3638_Base::Unk_23a3638_Base(Unk_239a418_Allocator* a0, u8 a1) {
     field_18 = 0;
 }
 
-// 0x71006b9030
-Unk_23a3638::Unk_23a3638(Unk_239a418_Allocator* a0,
-                         u8 a1,
-                         const std::__1::vector<u64, Unk_2771620_Allocator<u64>>& a2)
-    : Unk_23a3638_Base(a0, a1) {
-    Unk_6b9030_Arg1* p1_ = reinterpret_cast<Unk_6b9030_Arg1*>(a0);
-    Unk_6ba5a0(field_20, const_cast<std::__1::vector<u64, Unk_2771620_Allocator<u64>>*>(&a2));
-    Unk_6b9030_Arg1* p0 = field_8;
-    field_58 = 0;
-    field_68 = p0;
-    field_70 = 0;
-    field_60 = 0;
-    field_50 = 0;
-    field_78 = 0;
-    void* p1 = &field_d0;
-    field_80 = false;
-    field_c0 = 0;
-    field_100 = 0;
-    field_110 = nullptr;
-    field_90 = p0;
-    field_98 = 0x1ffffffffffffff;
-    field_d0 = p0;
-    field_d8 = 0x1ffffffffffffff;
-    field_118 = 0;
-    field_120 = 0;
-    Unk_6ba830(p1, p0->vf2(0x400, 0x10), 8, static_cast<Unk_Stride<0x80>*>(field_110) + field_118,
-               0, nullptr);
-}
-
 // 0x71006b9da0
 void Unk_6b9da0(void* a0, void* a1) {
     Unk_6b9da0_Self* self = static_cast<Unk_6b9da0_Self*>(a0);

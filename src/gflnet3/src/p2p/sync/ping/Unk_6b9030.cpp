@@ -36,8 +36,99 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23a3660, field_168, 0x168);
 
-// The vector's push_back.
-void Unk_6bbc20(void* self, void* callable);
+// Who is in the session.
+class Unk_1061830_Peers {
+public:
+    Unk_1061830_Peers(const Unk_1061830_Peers& other);
+
+    Unk_23a2cd8_Vector<u64> field_0;
+};
+PKMN_SIZE_ASSERT(Unk_1061830_Peers, 0x60);
+void* Unk_6ae890(void*);
+extern void* Unk_24ba170;
+
+// 0x71006b9030
+Unk_23a3638::Unk_23a3638(Unk_239a418_Allocator* allocator,
+                         u8 arg1,
+                         const std::vector<u64, Unk_2771620_Allocator<u64>>& peers)
+    : field_8(allocator),
+      field_10(arg1),
+      field_20(peers),
+      field_50(Unk_2771620_Allocator<Unk_23a3638_Peer>(field_8)),
+      field_90(field_8, 8) {}
+
+// 0x71006b90e0
+Unk_23a3638::~Unk_23a3638() {
+    Unk_6b9260();
+}
+
+// 0x71006b9260
+void Unk_23a3638::Unk_6b9260() {
+    if (field_18.m_ptr != nullptr)
+        field_18.m_ptr->field_168 = nullptr;
+    field_18.Reset();
+    field_50.clear();
+    field_80 = false;
+}
+
+// 0x71006b9d40: whether every peer answered and was answered
+bool Unk_6b9d40(u64 a0) {
+    const Unk_23a3638* self = reinterpret_cast<const Unk_23a3638*>(a0);
+    bool synced = self->field_80;
+    return std::all_of(self->field_50.begin(), self->field_50.end(),
+                       [synced](const Unk_23a3638_Peer& peer) {
+                           return synced && peer.field_a && peer.field_8 && peer.field_9;
+                       });
+}
+
+// 0x71006b9560: pings the peers that haven't answered (whoever isn't in the
+// session starts again), tells them when everyone has and sends what couldn't
+// be sent. Whether everyone is done.
+bool Unk_23a3638::Unk_6b9560() {
+    if (field_18.m_ptr == nullptr || field_50.empty())
+        return false;
+    void* session = Unk_24ba170;
+    if (session == nullptr)
+        return false;
+    Unk_1061830_Peers peers(*static_cast<const Unk_1061830_Peers*>(Unk_6ae890(session)));
+    for (Unk_23a3638_Peer& peer : field_50) {
+        if (std::find(peers.field_0.cbegin(), peers.field_0.cend(), peer.field_0) ==
+            peers.field_0.cend()) {
+            peer.field_8 = false;
+            peer.field_9 = false;
+            peer.field_a = false;
+            peer.field_c = 30;
+        }
+    }
+    for (Unk_23a3638_Peer& peer : field_50) {
+        const u64 id = peer.field_0;
+        if (!peer.field_8) {
+            ++peer.field_c;
+            if (peer.field_c > 30 && Unk_6b9910(id))
+                peer.field_c = 0;
+        }
+    }
+    bool synced = field_80;
+    if (std::all_of(field_50.begin(), field_50.end(),
+                    [](const Unk_23a3638_Peer& peer) { return peer.field_8 && peer.field_9; })) {
+        field_80 = true;
+        if (!synced)
+            Unk_6b9a20();
+    } else {
+        field_80 = false;
+        if (synced)
+            field_90.field_40.clear();
+    }
+    auto it = field_90.field_40.begin();
+    while (it != field_90.field_40.end()) {
+        if ((*it)()) {
+            it = field_90.field_40.erase(it);
+            continue;
+        }
+        ++it;
+    }
+    return Unk_6b9d40(reinterpret_cast<u64>(this));
+}
 
 // 0x71006b9a20
 void Unk_23a3638::Unk_6b9a20() {
@@ -49,7 +140,7 @@ void Unk_23a3638::Unk_6b9a20() {
             return field_18.m_ptr->Unk_6bba00(*pingSynced.get(), peer);
         });
         if (!callable())
-            Unk_6bbc20(field_d0, &callable);
+            field_90.field_40.push_back(std::move(callable));
     }
 }
 
@@ -156,29 +247,10 @@ bool Unk_23a3638::Unk_6ba2b0(const u64& peer) {
     return field_18.m_ptr->Unk_6ba3c0(*reply.get(), peer);
 }
 
-// 0x71006b9d40: whether every peer answered and was answered
-bool Unk_6b9d40(u64 a0) {
-    const Unk_23a3638* self = reinterpret_cast<const Unk_23a3638*>(a0);
-    bool synced = self->field_80;
-    return std::all_of(self->field_50.begin(), self->field_50.end(),
-                       [synced](const Unk_23a3638_Peer& peer) {
-                           return synced && peer.field_a && peer.field_8 && peer.field_9;
-                       });
-}
-
 // 0x71006b9f50
 void Unk_23a3638::Unk_6b9f50(const u64& peer) {
     field_20.erase(std::remove(field_20.begin(), field_20.end(), peer), field_20.end());
     field_50.erase(std::remove_if(field_50.begin(), field_50.end(),
                                   [peer](const Unk_23a3638_Peer& p) { return p.field_0 == peer; }),
                    field_50.end());
-}
-
-// 0x71006b9260
-void Unk_23a3638::Unk_6b9260() {
-    if (field_18.m_ptr != nullptr)
-        field_18.m_ptr->field_168 = nullptr;
-    field_18.Reset();
-    field_50.clear();
-    field_80 = false;
 }

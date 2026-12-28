@@ -66,30 +66,45 @@ class Unk_6b89b0_Callable;
 template <class R, class... Args>
 class Unk_6b89b0_Callable<R(Args...)> {
 public:
-    Unk_6b89b0_Callable() : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {}
-    // Holds a functor, with its four functions.
+    // What it calls, each with the storage: what runs the functor, and what
+    // disposes of it, copies it and moves it to another storage.
+    struct Table {
+        R (*field_0)(void* storage, Args&&... args);
+        void (*field_8)(void* storage);
+        void (*field_10)(void* storage, void* to);
+        void (*field_18)(void* storage, void* to);
+    };
+
+    Unk_6b89b0_Callable() : field_0() {}
+    // Holds a functor.
     template <class F>
     Unk_6b89b0_Callable(const F& functor) {
         ::new (static_cast<void*>(field_20)) F(functor);
-        field_0 = &Invoke<F>;
-        field_8 = &Destroy<F>;
-        field_10 = &Copy<F>;
-        field_18 = &Move<F>;
+        field_0.field_0 = &Invoke<F>;
+        field_0.field_8 = &Destroy<F>;
+        field_0.field_10 = &Copy<F>;
+        field_0.field_18 = &Move<F>;
     }
-    // The manager, if there is one, disposes of the storage once the four
-    // words are cleared (Unk_23a3578's inline destructor, 0x71006b7de0).
-    ~Unk_6b89b0_Callable() {
-        if (void (*manager)(void*) = field_8) {
-            field_18 = nullptr;
-            field_10 = nullptr;
-            field_8 = nullptr;
-            field_0 = nullptr;
+    // Moving one leaves the other empty.
+    Unk_6b89b0_Callable(Unk_6b89b0_Callable&& other) : field_0() { Take(other); }
+    Unk_6b89b0_Callable& operator=(Unk_6b89b0_Callable&& other) {
+        Reset();
+        Take(other);
+        return *this;
+    }
+    // Unk_23a3578's inline destructor (0x71006b7de0) has it inline.
+    ~Unk_6b89b0_Callable() { Reset(); }
+
+    // The functor is disposed of once the four words are cleared.
+    void Reset() {
+        if (void (*manager)(void*) = field_0.field_8) {
+            field_0 = Table();
             manager(field_20);
         }
     }
 
-    explicit operator bool() const { return field_0 != nullptr; }
-    R operator()(Args... args) { return field_0(field_20, std::forward<Args>(args)...); }
+    explicit operator bool() const { return field_0.field_0 != nullptr; }
+    R operator()(Args... args) { return field_0.field_0(field_20, std::forward<Args>(args)...); }
 
     template <class F>
     static R Invoke(void* storage, Args&&... args) {
@@ -108,9 +123,15 @@ public:
         ::new (to) F(std::move(*static_cast<F*>(storage)));
     }
 
-    R (*field_0)(void* storage, Args&&... args);
-    void (*field_8)(void*);
-    void (*field_10)(void* storage, void* to);
-    void (*field_18)(void* storage, void* to);
+    Table field_0;
     alignas(16) u8 field_20[0x60];
+
+private:
+    void Take(Unk_6b89b0_Callable& other) {
+        if (other.field_0.field_18) {
+            other.field_0.field_18(other.field_20, field_20);
+            field_0 = other.field_0;
+            other.Reset();
+        }
+    }
 };
