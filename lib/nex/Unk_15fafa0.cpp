@@ -1,11 +1,13 @@
 // Scope: common
 //
 // NEX: how a connection starts, ends and sends a packet.
+#include "Unk_15fc6f0.h"
 #include "Unk_2451a60.h"
 
 #include <map>
 #include <set>
 
+#include <nn/nex/ByteStream.h>
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/PseudoGlobalVariable.h>
@@ -58,7 +60,9 @@ extern u64 Unk_27f3570;
 struct Unk_27f3b38_t {
     u8 _0[0xb4];
     bool field_b4;
-    u8 _b5[0x4b];
+    u8 _b5[0x33];
+    u64 field_e8;  // the times of packets that were sent again fewer times count
+    u8 _f0[0x10];
     void* field_100;
     u8 _108[0x38];
     u32 field_140;
@@ -126,10 +130,41 @@ struct Unk_15fafa0_Transport {
     Unk_15fa9f0_Self field_40;
 };
 
-struct Unk_15fc6f0_Packet;
-struct Unk_15fc6f0_Self {
-    bool Unk_15fc6f0(Unk_15fc6f0_Packet* packet);
+// The packets that wait, as lib/nex/Unk_1602860.cpp has them.
+struct Unk_16058e0_Packet;
+struct Unk_16058e0_Packets {
+    bool Unk_15f8d10(Unk_16058e0_Packet* packet);
 };
+
+// How long the answers take (as TCP estimates it: the mean times 8, the deviation times 4).
+struct Unk_15ff770_Times {
+    void Unk_Add(u64 time) {
+        if (time > 60000) {
+            return;
+        }
+        u32 mean, deviation;
+        if (field_c) {
+            mean = static_cast<u32>(time) * 8;
+            field_c = false;
+            deviation = static_cast<u32>(time) * 2;
+        } else {
+            s32 difference = static_cast<u32>(time) - (field_0 >> 3);
+            mean = field_0 + difference;
+            deviation = field_4 - (field_4 >> 2) + (difference < 0 ? -difference : difference);
+        }
+        field_8 = time;
+        field_0 = mean;
+        field_4 = deviation;
+    }
+    u32 Unk_Get() const { return (field_0 >> 3) + std::max(field_4 & ~3u, 33u); }
+
+    u32 field_0;
+    u32 field_4;
+    u32 field_8;  // the last
+    bool field_c;  // there's none yet
+};
+PKMN_SIZE_ASSERT(Unk_15ff770_Times, 0x10);
+
 
 struct Unk_15fafa0_Encoder {
     virtual void vf0();
@@ -244,7 +279,14 @@ struct Unk_15fafa0_Self {
     void Unk_15fda30();                     // tells the other end that it's over
     Unk_2451a60* Unk_MakeAnswer(u32 type, Unk_2451a60* packet);
     void Unk_15fdf50(Unk_2451a60* packet);  // answers a packet  // the connection failed: tells what waits for it
+    void Unk_15ff770(const Unk_15bde80_Time& time, const Unk_2452af8& id, u8 channel);
+    void Unk_15ffb50(Unk_2451a60* packet);
+    void Unk_Measure(const Unk_15bde80_Time& now, const u64& then, u16 times);
     Unk_15fc6f0_Self* Unk_GetChannel(u8 channel) { return field_e0[channel]; }
+    // A channel's packet, or null at the end.
+    Unk_2451a60* Unk_At(u8 channel, Unk_2452af8_Map<Unk_2451a60*>::iterator it) {
+        return field_e0[channel]->field_8.end() != it ? it->second : nullptr;
+    }
 
     Unk_15fafa0_Transport* field_8;
     Unk_15fafa0_Url field_10;
@@ -261,14 +303,15 @@ struct Unk_15fafa0_Self {
     bool field_108;
     u8 _109[0xb];
     u32 field_114;
-    u8 _118[0x20];
+    u8 _118[0x10];
+    Unk_15ff770_Times field_128;
     u64 field_138;
     u8 _140[0x8];
     Unk_2452af8 field_148;
     u8 _158[0x10];
     Unk_2452af8* field_168;
     u8 _170[0x10];
-    u8 field_180;
+    u16 field_180;
     Unk_2451a00_Signature field_188;
     u8 _1a0[0x49];
     u8 field_1e9;
@@ -296,12 +339,18 @@ struct Unk_15fafa0_Self {
     u64 field_3c8;
     u8 _3d0[0x48];
     u64 field_418;
-    u8 _420[0x20];
+    u64 field_420;
+    u8 _428[0x18];
     u64 field_440;
     u64 field_448;
     u8 _450[0x28];
     u64 field_478;
     u64 field_480;
+    u8 _488[0x10];
+    u32 field_498;  // the longest of field_128's
+    u32 field_49c;  // the shortest
+    u8 _4a0[0x10];
+    Unk_16000c0_Counts field_4b0;
 };
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_148, 0x148);
@@ -313,6 +362,10 @@ PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_328, 0x328);
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_360, 0x360);
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_440, 0x440);
 PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_480, 0x480);
+PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_128, 0x128);
+PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_420, 0x420);
+PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_498, 0x498);
+PKMN_OFFSET_ASSERT(Unk_15fafa0_Self, field_4b0, 0x4b0);
 
 inline u16 Unk_PayloadSize(Unk_2451a60* packet) {
     Unk_15fafa0_Payload* payload = reinterpret_cast<Unk_15fafa0_Payload*>(packet->field_138);
@@ -473,7 +526,7 @@ Unk_15bbc10 Unk_15fafa0(void* self_, Unk_2451a60* packet) {
         if (static_cast<u16>(packet->field_200) == 0) {
             ++self->field_478;
             if (!self->field_328->vf2(packet, self->field_8->field_8, true)) return self->Unk_15fc580();
-            if (!self->Unk_GetChannel(packet->field_a4)->Unk_15fc6f0(reinterpret_cast<Unk_15fc6f0_Packet*>(packet))) return self->Unk_15fc580();
+            if (!self->Unk_GetChannel(packet->field_a4)->Unk_15fc6f0(packet)) return self->Unk_15fc580();
         }
         Unk_15fc9f0(self, packet->field_a4);
     } else {
@@ -637,4 +690,225 @@ void Unk_15fa9f0_Self::Unk_15fa9f0(Unk_2451a60* packet) {
     }
     field_8.insert(packet);
     field_20.insert(std::pair<const u64, Unk_2451a60*>(packet->field_1f0->field_10, packet));
+}
+
+// The core's lock, held for the scope; the core is looked up again at its end.
+struct Unk_15ff770_Lock {
+    static nn::nex::CriticalSection* Unk_Get() { return &GetInstance()->m_holder->m_core->m_cs; }
+    Unk_15ff770_Lock() { Unk_Get()->vf2(); }
+    ~Unk_15ff770_Lock() { Unk_Get()->vf4(); }
+};
+
+inline Unk_2452af8 Unk_Before(const Unk_2452af8& id, u16 n) {
+    Unk_2452af8 value;
+    value.field_8 = id.field_8 - n;
+    return value;
+}
+
+inline u64 Unk_Since(const Unk_15bde80_Time& now, u64 then) { return now.m_value - then; }
+inline void Unk_15fafa0_Self::Unk_Measure(const Unk_15bde80_Time& now, const u64& then, u16 times) {
+    if (times < Unk_GetValue(Unk_27f3b38[field_8->field_8]).field_e8) {
+        field_128.Unk_Add(Unk_Since(now, then));
+        u32 timeout = field_128.Unk_Get();
+        if (field_498 < timeout) field_498 = timeout;
+        if (field_49c > timeout) field_49c = timeout;
+    }
+}
+
+// NON_MATCHING: the estimate's three stores (0x128, 0x12c, 0x130) are in another order.
+// 0x71015ff770: a packet was received by the other end: forgets it, and sends the ones before it again.
+void Unk_15fafa0_Self::Unk_15ff770(const Unk_15bde80_Time& time, const Unk_2452af8& id, u8 channel) {
+    Unk_2451a60* packet = field_e0[channel]->Unk_15fff90(id);
+    if (packet == nullptr ||
+        !reinterpret_cast<Unk_16058e0_Packets&>(field_8->field_40).Unk_15f8d10(reinterpret_cast<Unk_16058e0_Packet*>(packet))) {
+        ++field_420;
+        return;
+    }
+    Unk_Measure(time, packet->field_1d0, packet->field_200);
+    u64 sent = packet->field_1d0;
+    field_e0[channel]->Unk_16000c0(id, field_4b0);
+    Unk_15fc6f0_Self* window = field_e0[channel];
+    {
+        Unk_15ff770_Lock lock;
+        auto it = window->field_8.begin();
+        Unk_2451a60* other = Unk_At(channel, it);
+        s32 count = 0;
+        Unk_2452af8 limit = Unk_Before(id, 2);
+        while (other != nullptr) {
+            if (limit < other->field_68) break;
+            if (other->field_1d0 < sent && other->field_200 <= 4) {
+                reinterpret_cast<Unk_16058e0_Packets&>(field_8->field_40).Unk_15f8d10(reinterpret_cast<Unk_16058e0_Packet*>(other));
+                Unk_15f99f0(this, other);
+                ++count;
+            }
+            ++it;
+            other = Unk_At(channel, it);
+            if (count > 1) break;
+        }
+    }
+    Unk_15fc9f0(this, channel);
+}
+
+inline Unk_15bde80_Time Unk_TimeOf(Unk_2451a60* packet) {
+    Unk_15bde80_Time time;
+    time.m_value = packet->field_1d0;
+    return time;
+}
+inline Unk_2452af8 Unk_IdOf(u16 id) {
+    Unk_2452af8 value;
+    value.field_8 = id;
+    return value;
+}
+
+// The stream of a packet's data: a ByteStream without the fields that
+// <nn/nex/ByteStream.h> has from 0x20 on.
+struct Unk_15ffb50_Data {
+    u8 _0[0x10];
+    u8* m_data;
+    size_t m_size;
+    size_t m_capacity;
+    size_t m_offset;
+};
+PKMN_OFFSET_ASSERT(Unk_15ffb50_Data, m_offset, 0x28);
+struct Unk_15ffb50_Stream {
+    explicit Unk_15ffb50_Stream(nn::nex::Buffer* data) { new (this) nn::nex::ByteStream(data); }
+    ~Unk_15ffb50_Stream() { reinterpret_cast<nn::nex::ByteStream*>(this)->nn::nex::ByteStream::~ByteStream(); }
+
+    bool IsAtEnd() const { return m_pos >= m_data->m_size; }
+    template <class T>
+    bool Read(T& v) {
+        const Unk_15ffb50_Data* b = m_data;
+        if (b->m_size - m_pos < sizeof(T)) {
+            m_error = true;
+            v = 0;
+            return false;
+        }
+        v = *reinterpret_cast<const T*>(b->m_data + b->m_offset + m_pos);
+        m_pos += sizeof(T);
+        return true;
+    }
+    bool Read(u16& v) {
+        const Unk_15ffb50_Data* b = m_data;
+        if (b->m_size - m_pos < 2) {
+            m_error = true;
+            v = 0;
+            return false;
+        }
+        const u8* p = b->m_data + b->m_offset + m_pos;
+        v = p[0] | (p[1] << 8);
+        m_pos += 2;
+        return true;
+    }
+    void Skip(size_t size) {
+        if (m_data->m_size >= m_pos + size) {
+            m_pos += size;
+        }
+    }
+
+    void* field_0;
+    bool m_error;
+    Unk_15ffb50_Data* m_data;
+    size_t m_pos;
+};
+PKMN_SIZE_ASSERT(Unk_15ffb50_Stream, 0x20);
+
+inline bool operator<=(const Unk_2452af8& a, const Unk_2452af8& b) { return a == b || a < b; }
+
+// NON_MATCHING: the store of the new position and the copy of it are swapped where the IDs are skipped.
+// 0x71015ffb50: reads which packets the other end received.
+void Unk_15fafa0_Self::Unk_15ffb50(Unk_2451a60* packet) {
+    Unk_15ffb50_Stream stream(reinterpret_cast<nn::nex::Buffer*>(packet->field_138));
+    while (!stream.IsAtEnd()) {
+        u8 channel;
+        u8 count;
+        u16 last;
+        stream.Read(channel);
+        stream.Read(count);
+        stream.Read(last);
+        if (stream.m_error) {
+            break;
+        }
+        size_t size = count * sizeof(u16);
+        if (stream.m_data->m_size - stream.m_pos < size) {
+            stream.m_error = true;
+            break;
+        }
+        if (channel > field_180) {
+            stream.Skip(size);
+            continue;
+        }
+        Unk_15fc6f0_Self* window = field_e0[channel];
+        Unk_15ff770_Lock::Unk_Get()->vf2();
+        auto it = window->field_8.begin();
+        Unk_2451a60* other = Unk_At(channel, it);
+        nn::nex::qVector<Unk_2452af8> ids;
+        while (other != nullptr && other->field_68 <= Unk_IdOf(last)) {
+            ids.push_back(it->first);
+            ++it;
+            other = Unk_At(channel, it);
+        }
+        Unk_15ff770_Lock::Unk_Get()->vf4();
+        for (u32 i = 0; i < ids.size(); ++i) {
+            Unk_15ff770(Unk_TimeOf(packet), ids[i], channel);
+        }
+        for (u32 i = 0; i < count; ++i) {
+            u16 id;
+            if (!stream.Read(id)) {
+                break;
+            }
+            Unk_15ff770(Unk_TimeOf(packet), Unk_IdOf(id), channel);
+        }
+    }
+}
+
+// 0x71015fff90: the packet with an ID, or null.
+Unk_2451a60* Unk_15fc6f0_Self::Unk_15fff90(Unk_2452af8 id) {
+    Unk_ScopedCoreLock lock;
+    auto it = field_8.find(id);
+    return it != field_8.end() ? it->second : nullptr;
+}
+
+// What the transport keeps, as far as it's used here.
+struct Unk_16000c0_Transport {
+    u8 _0[0x490];
+    nn::nex::qVector<u32> field_490;  // the messages that were received
+};
+PKMN_OFFSET_ASSERT(Unk_16000c0_Transport, field_490, 0x490);
+struct Unk_16000c0_Holder {
+    u8 _0[0x10];
+    Unk_16000c0_Transport* field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_16000c0_Holder, field_10, 0x10);
+
+// 0x71016000c0: a packet was received: forgets it.
+void Unk_15fc6f0_Self::Unk_16000c0(Unk_2452af8 id, Unk_16000c0_Counts& counts) {
+    Unk_ScopedCoreLock lock;
+    auto it = field_8.find(id);
+    if (it == field_8.end()) {
+        return;
+    }
+    Unk_2451a60* packet = it->second;
+    u32 message = packet->field_230;
+    if (message != 0) {
+        auto count = counts.find(message);
+        if (count != counts.end() && --count->second == 0) {
+            Unk_GetSingleton<Unk_16000c0_Holder, 1>()->field_10->field_490.push_back(message);
+            counts.erase(message);
+        }
+    }
+    packet->field_211 = true;
+    auto next = it;
+    ++next;
+    field_8.erase(it);
+    if (id == field_48) {
+        if (next == field_8.end()) {
+            field_48 = field_28;
+        } else {
+            field_48 = next->first;
+        }
+    }
+    if ((packet->field_60 & 0xf) == 2) {
+        --field_58;
+    }
+    packet->Release();
 }

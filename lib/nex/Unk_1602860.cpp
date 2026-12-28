@@ -287,6 +287,7 @@ struct Unk_16058e0_Packet : nn::nex::RefCountedObject {
 PKMN_OFFSET_ASSERT(Unk_16058e0_Packet, field_1f0, 0x1f0);
 struct Unk_16058e0_Packets {
     void Unk_16058e0(const u64* now);
+    bool Unk_15f8d10(Unk_16058e0_Packet* packet);
     u64 field_0;
     std::set<Unk_16058e0_Packet*,
              std::less<Unk_16058e0_Packet*>,
@@ -319,6 +320,22 @@ void Unk_16058e0_Packets::Unk_16058e0(const u64* now) {
         Unk_1600670(packet->field_1f8, packet, const_cast<u64*>(now));
         packet->Release();
     }
+}
+
+// 0x71015f8d10: forgets a packet; false when it isn't there.
+bool Unk_16058e0_Packets::Unk_15f8d10(Unk_16058e0_Packet* packet) {
+    Unk_ScopedCoreLock lock;
+    const u64 time = packet->field_1f0->field_10;
+    auto range = field_20.equal_range(time);
+    for (auto it = range.first; it != range.second; ++it) {
+        if (it->second == packet) {
+            field_20.erase(it);
+            field_8.erase(packet);
+            packet->Release();
+            return true;
+        }
+    }
+    return false;
 }
 
 struct Unk_1602860_Self {

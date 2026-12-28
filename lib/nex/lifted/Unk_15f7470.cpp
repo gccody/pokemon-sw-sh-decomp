@@ -461,7 +461,10 @@ void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
 extern void* Unk_27f3830;
-void Unk_15f8d10(void*, void*);
+struct Unk_16058e0_Packet;
+struct Unk_16058e0_Packets {
+    bool Unk_15f8d10(Unk_16058e0_Packet*);
+};
 Unk_1600de0_Local28 Unk_15b8d60();
 bool Unk_15fde50(void*, void*);
 extern u8 Unk_244fa11;
@@ -517,7 +520,7 @@ bool Unk_15f7470(void* a0) {
     reinterpret_cast<Unk_15f7470_S3*>(&p3->field_78)->vf2();
     Unk_15f7470_Self_f8* p4 = self->field_f8;
     if (p4 != nullptr) {
-        Unk_15f8d10(self->field_8->field_40, p4);
+        reinterpret_cast<Unk_16058e0_Packets*>(self->field_8->field_40)->Unk_15f8d10(reinterpret_cast<Unk_16058e0_Packet*>(p4));
         Unk_15f7470_Self_f8* p5 = self->field_f8;
         u32 v0 = Unk_CountBy<u32>(reinterpret_cast<std::atomic<u32>&>(p5->field_8), -1);
         if (v0 == 0 && p5->field_c == 0) {
