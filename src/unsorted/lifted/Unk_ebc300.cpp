@@ -4,7 +4,7 @@
 #include <string.h>
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 template <u32 N>
 struct Unk_Block {
     u32 words[N / 4];
@@ -52,7 +52,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_130ada0_call(void*, u64, u32, u32);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_ebc3f0(void*, u32, u32);
 
 // 0x7100ebc300
@@ -81,7 +81,7 @@ void Unk_ebc300(void* a0, void* a1, void* a2, u32 a3, u32 a4) {
     if (p2 != nullptr) {
         p1->field_58 = v2 | 1;
         Unk_ebc300_Self_660* p3 = self->field_660;
-        Unk_130ada0_call(p3, Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*p2_)), 0xa, 0);
+        Unk_130ada0_call(p3, Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*p2_)), 0xa, 0);
     } else {
         p1->field_58 = v2 & 0xfe;
     }

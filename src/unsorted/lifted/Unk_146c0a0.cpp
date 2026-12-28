@@ -6,7 +6,7 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdd0;
 struct Unk_67bea0_Buffer;
 struct Unk_146c0a0_Self_60;
@@ -119,7 +119,7 @@ struct Unk_146c0a0_S0 {
     u64 _0[0x8];
 };
 u64 Unk_e79810(void*, void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdd0_getField78(const Unk_67bdd0*);
 Unk_146c0a0_Localb0 Unk_e7eb10(u64, u32);
@@ -155,7 +155,7 @@ u64 Unk_243d7a0::Unk_146c0a0() {
     }
     Unk_146c0a0_S0 l1;
     memset(&l1, 0, 0x40);
-    void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(field_600));
+    void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(field_600));
     Unk_67c7e0(
         reinterpret_cast<char*>(&l1), 0x40, static_cast<const u16*>(r2),
         static_cast<u64>(Unk_67bdd0_getField78(reinterpret_cast<const Unk_67bdd0*>(field_600))));

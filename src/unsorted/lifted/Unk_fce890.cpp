@@ -5,7 +5,6 @@
 
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
 struct Unk_23a0e68;
 struct Unk_e83b20;
 template <u32 N>
@@ -48,7 +47,7 @@ struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x7100fce890
 void Unk_fce890(void* a0, u32 a1, void* a2) {
@@ -75,7 +74,7 @@ void Unk_fce890(void* a0, u32 a1, void* a2) {
                     static_cast<Unk_Stride<0x8>*>(reinterpret_cast<void*>(self->field_708)) +
                     static_cast<s32>(a1)) +
                 0x2a0)),
-            Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_720)), 0xa);
+            Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(self->field_720)), 0xa);
     } else {
         Unk_67be60_call(static_cast<Unk_23a0e68*>(self->field_718),
                         reinterpret_cast<const u16*>(p2_));
@@ -94,6 +93,6 @@ void Unk_fce890(void* a0, u32 a1, void* a2) {
                     static_cast<Unk_Stride<0x8>*>(reinterpret_cast<void*>(self->field_708)) +
                     static_cast<s32>(a1)) +
                 0x290)),
-            Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(self->field_720)), 0xa);
+            Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(self->field_720)), 0xa);
     }
 }

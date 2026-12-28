@@ -407,7 +407,7 @@ struct Unk_7c9ca0_Party : public Unk_239a418 {
 
 // What it holds at +0x750, and the clients, by the names of their leaf functions
 // (src/unsorted/leaf).
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_762930;
 struct Unk_762d70;
 struct Unk_7847d0;
@@ -429,7 +429,7 @@ struct Unk_895550;
 struct Unk_8a7ab0_Handle;
 struct Unk_8ad930;
 struct Unk_8ad940;
-const u16* Unk_67bdb0_getField58(const Unk_67bdb0* self);
+const u16* Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762930* self);
 u16 Unk_762d70_call(const Unk_762d70* self);
@@ -557,7 +557,7 @@ bool Unk_7c2d80_Main::Unk_7c6850(s32* seq) {
 static inline void Unk_7c6f10_SetText(Unk_239a4c0_Ref<Unk_23a0e68>* to,
                                       Unk_239a418_Allocator* heap,
                                       Unk_239a4c0_Ref<Unk_23a0e68> from) {
-    const u16* text = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(from.m_ptr));
+    const u16* text = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(from.m_ptr));
     *to = Unk_239a4c0_Ref<Unk_23a0e68>(Unk_New().Create<Unk_23a0e68>(heap, text));
 }
 

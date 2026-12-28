@@ -6,7 +6,7 @@
 #include <new>
 
 struct Unk_136b590;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bde0;
 namespace nn {
 namespace os {
@@ -20,7 +20,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_23a0e68;
 struct Unk_1048f70_Self_8 {
     virtual void vf0();
     virtual void vf1();
@@ -84,7 +83,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 u32 Unk_136b590_getField107(const Unk_136b590*);
 bool Unk_1100aa0(void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 s32 Unk_7bf770(void*, bool);
 void Unk_1100ad0(u64, u32);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
@@ -116,9 +115,9 @@ void Unk_1048f70(void* a0, void* a1) {
     }
     u32 r2 = Unk_136b590_getField107(static_cast<const Unk_136b590*>(a1));
     static_cast<Unk_2432540*>(a1)->Unk_136b520(r1);
-    bool r3 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), r2);
+    bool r3 = Unk_1100aa0(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), r2);
     if (!r3 ||
-        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), true) >= 1) {
+        Unk_7bf770(Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), true) >= 1) {
         u32 l0[0x7];
         Unk_1100ad0(reinterpret_cast<u64>(l0), static_cast<u8>(r2));
         Unk_67be60_call(r1, reinterpret_cast<const u16*>(l0));

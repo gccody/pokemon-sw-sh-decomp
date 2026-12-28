@@ -4,7 +4,7 @@
 // are known.
 #include "contents/pokebox/Unk_box.h"
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_1354890;
 
@@ -28,7 +28,7 @@ struct Unk_e77960_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_e77960_Result, field_4, 0x4);
 
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 void Unk_13530b0(u64 other, u64 value, u32 index);
 u32 Unk_1354890_getField56e(const Unk_1354890* self);
@@ -85,7 +85,7 @@ u32 Unk_23c6d90::vf8() {
             const u32 kind =
                 Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(other.m_ptr));
             Unk_13530b0(reinterpret_cast<u64>(other.m_ptr),
-                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(object.m_ptr)),
+                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(object.m_ptr)),
                         kind);
             Unk_a9aba0(field_78, kind, false);
         }

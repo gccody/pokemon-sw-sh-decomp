@@ -7,7 +7,7 @@
 #include "gflib3/Unk_New.h"
 
 class Unk_23f6218;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_1311c60;
 struct Unk_93c570_Find {
     Unk_239a418** field_0;
@@ -24,7 +24,7 @@ namespace detail {
 
 void Unk_eb7e10(Unk_23f6218* view);
 void Unk_93c570(Unk_239a418* root, Unk_93c570_Find* query, bool);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* text);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* text);
 void Unk_67be60_call(Unk_23a0e68* text, const u16* characters);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 struct Unk_239a418;
@@ -180,7 +180,7 @@ void Unk_fd3e30(Unk_2403e60* self) {
             Unk_67be60_call(
                 self->field_8f8[option].m_ptr,
                 reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
-                    reinterpret_cast<const Unk_67bdb0*>(self->field_700.field_98[option].m_ptr))));
+                    reinterpret_cast<const Unk_23a0e68*>(self->field_700.field_98[option].m_ptr))));
             self->field_950.field_0.field_0[option] =
                 reinterpret_cast<Unk_239a418*>(self->field_8f8[option].m_ptr);
             self->field_9c0[option] = self->field_700.field_d0[option];

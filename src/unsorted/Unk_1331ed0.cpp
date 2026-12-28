@@ -3,7 +3,7 @@
 #include <types.h>
 struct Unk_136b580;
 struct Unk_136b770;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -85,7 +85,7 @@ struct Unk_24ba4e0_Data_0 {
     Unk_2432540* field_1e8;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1e8, 0x1e8);
-Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_67bdb0*);
+Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_784e40(void*, void*);
 namespace pkmn {
 u8 GetVersion();
@@ -107,7 +107,7 @@ void Unk_1331ed0(void* a0, void* a1) {
     Unk_1331ed0_Arg1* p1_ = static_cast<Unk_1331ed0_Arg1*>(a1);
     self->field_260 = 0;
     memcpy(reinterpret_cast<u8*>(self) + 0x286,
-           Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(p1_->field_8)),
+           Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(p1_->field_8)),
            sizeof(Unk_1331ed0_Name));
     Unk_239a418_Ref<Unk_2432540> p0(
         reinterpret_cast<const Unk_239a418_Ref<Unk_2432540>&>(Unk_24ba4e0->field_1e8));

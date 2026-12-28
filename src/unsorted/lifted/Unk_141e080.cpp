@@ -5,7 +5,7 @@
 
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_141e080_Self_630_2e8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -91,7 +91,7 @@ class Unk_2432458;
 u32 Unk_1367a30(Unk_2432458*, u16);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x710141e080
@@ -157,7 +157,7 @@ void Unk_141e080(void* a0) {
         reinterpret_cast<Unk_141e080_Self_630_2f0_48*>(&p12->field_48)->vf2();
     }
     Unk_e83ac0(p11, "pane_T_num_01",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p12)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p12)), 0xa);
     if (p12 != nullptr) {
         reinterpret_cast<Unk_141e080_Self_630_2f0_48*>(&p12->field_48)->vf3();
     }

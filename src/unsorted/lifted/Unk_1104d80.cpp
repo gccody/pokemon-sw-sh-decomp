@@ -6,7 +6,7 @@
 struct Unk_1311c60;
 struct Unk_239a418;
 struct Unk_239a418_Allocator;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -122,7 +122,7 @@ u32 Unk_130b1d0_get();
 void Unk_1307de0(void*, void*, u32, bool);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
-void Unk_130ad50_call(void*, const Unk_67bdb0*, u32, u32);
+void Unk_130ad50_call(void*, const Unk_23a0e68*, u32, u32);
 void* Unk_685270(void*, void*);
 extern Unk_5cfad0_Literal Unk_24187d0 __attribute__((visibility("hidden")));
 extern u8 Unk_24187e8 __attribute__((visibility("hidden")));
@@ -152,6 +152,6 @@ void Unk_1104d80(u64 a0) {
     Unk_130ad50_call(
         Unk_685270(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_258,
                    const_cast<char*>("T_save_00")),
-        static_cast<const Unk_67bdb0*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298), r0, 0);
+        static_cast<const Unk_23a0e68*>(reinterpret_cast<Unk_1104d80_Self*>(a0)->field_298), r0, 0);
     reinterpret_cast<Unk_1104d80_Self*>(a0)->field_280 = r0;
 }

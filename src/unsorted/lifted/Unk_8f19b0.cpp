@@ -7,7 +7,7 @@ struct Unk_14aaec0_Parts;
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
 struct Unk_23f4760;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_67be10;
 struct Unk_67be10_arg1;
@@ -271,7 +271,7 @@ struct Unk_2778990 {
 };
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
@@ -291,7 +291,7 @@ void Unk_8f19b0(void* a0, const u64& a1, Unk_239a418_Ref<Unk_239a418> a2, const 
         Unk_67d450(static_cast<Unk_239a418*>((&a2)->field_0), const_cast<u64*>(&a3),
                    reinterpret_cast<Unk_239a418*>(p0));
         Unk_e83b20_call(reinterpret_cast<const Unk_e83b20*>(self), const_cast<u64*>(&a1),
-                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p0)), a4);
+                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p0)), a4);
         reinterpret_cast<Unk_8f19b0_Self_1b0_2e8_48*>(&p0->field_48)->vf3();
         return;
     }

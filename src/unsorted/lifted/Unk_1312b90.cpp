@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_1312b90_Self {
     u64 _0[0x34];
     void* field_1a0;
@@ -11,7 +11,7 @@ struct Unk_1312b90_Self {
 PKMN_OFFSET_ASSERT(Unk_1312b90_Self, field_1a0, 0x1a0);
 u64 Unk_1312d30(void*, u32);
 u32 Unk_1307740(void*, void*);
-u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
+u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 bool Unk_67c270(const u16*, const u16*);
 extern void* Unk_24ba698;
 extern u8 Unk_1f1ea0c __attribute__((visibility("hidden")));
@@ -31,7 +31,7 @@ u32 Unk_1312b90(void* a0, u32 a1, u32 a2) {
             return v1 == 1 ? 3 : v2;
         case 4: {
             void* p0 = Unk_24ba698;
-            return Unk_1307740(p0, Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(
+            return Unk_1307740(p0, Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(
                                        *reinterpret_cast<u64*>(static_cast<u8*>(self->field_1a0) +
                                                                static_cast<u64>(a2) * 0x18))));
         }
@@ -39,7 +39,7 @@ u32 Unk_1312b90(void* a0, u32 a1, u32 a2) {
             return (r0 & 0x200000) == 0 ? v1 : 2;
         case 6: {
             u16* r1 =
-                Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(*reinterpret_cast<u64*>(
+                Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(*reinterpret_cast<u64*>(
                     static_cast<u8*>(self->field_1a0) + static_cast<u64>(a2) * 0x18)));
             if (*r1 == 0) {
                 return 1;

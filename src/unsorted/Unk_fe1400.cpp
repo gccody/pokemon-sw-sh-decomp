@@ -32,7 +32,7 @@ public:
     T* m_ptr;
 };
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 // Of the rules (src/unsorted/unk_8bf520): a number, a kind, two flags, and their name in a
 // language.
 u32 Unk_8dfba0(u64 rules, u32 which);
@@ -42,7 +42,7 @@ bool Unk_8e0730(Unk_8e0670_Owner* self, u8 kind);
 void Unk_8e0840(Unk_8e0670_Owner* self, u8 kind, u8 language, Unk_8e0670_Ref<Unk_23a0e68> out);
 // The language the game is in.
 u8 Unk_7c2280();
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67c120(u64 to, u64 from, u32 size);
 
 struct Unk_fe1400_Page {
@@ -323,7 +323,7 @@ bool Unk_fe1400(Unk_fe1400_Self* self, Unk_239a418_Ref<Unk_239a418> rulesOf) {
         Unk_8e0670_Ref<Unk_23a0e68> text(Unk_New().Create<Unk_23a0e68>(self->field_8, 37));
         Unk_8e0840(rules, 0, Unk_7c2280(), text);
         Unk_67c120(reinterpret_cast<u64>(page->field_56),
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text.m_ptr)), 37);
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text.m_ptr)), 37);
     }
     return true;
 }

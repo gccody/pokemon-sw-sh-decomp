@@ -5,13 +5,13 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_14abe00_Part;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_e7f7c0;
 struct Unk_1311c60;
 u64 Unk_e7f7c0_get(const Unk_e7f7c0* self);
 void Unk_67d450(Unk_239a418* object, u64* name, Unk_239a418* arg2);
 void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
-void Unk_14ac280(Unk_14abe00_Parts* self, Unk_14abe00_Part* part, const Unk_67bdb0* arg, u32 arg2);
+void Unk_14ac280(Unk_14abe00_Parts* self, Unk_14abe00_Part* part, const Unk_23a0e68* arg, u32 arg2);
 
 // What Unk_e7eb10 returns a reference to: a reference of its own.
 class Unk_e7eb10_Object : public Unk_239a418 {
@@ -65,6 +65,6 @@ void Unk_1428330(void* a0, u32 a1, u64 a2) {
                          *reinterpret_cast<Unk_239a418*>(text));
     }
     Unk_14ac280(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr), part,
-                reinterpret_cast<const Unk_67bdb0*>(self->field_5d0), 0xa);
+                reinterpret_cast<const Unk_23a0e68*>(self->field_5d0), 0xa);
     self->field_838[slot] = name;
 }

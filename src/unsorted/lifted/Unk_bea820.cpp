@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_239a418_Handle;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_bc7280;
 template <typename>
 struct Unk_239a418_Ref;
@@ -134,7 +134,7 @@ template <class T0>
 Unk_239a418_Ref<T0> Unk_Lock(Unk_239a418_Handle*);
 Unk_239a418_Ref<Unk_bea820_Local28__0> Unk_bea510(void*);
 void Unk_14abe00(void*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x7100bea820
 void Unk_bea820(void* a0) {
@@ -186,7 +186,7 @@ void Unk_bea820(void* a0) {
     }
     u64 l3;
     l3 = v5;
-    Unk_14abe00(p3, &l3, Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p2)), 0xa);
+    Unk_14abe00(p3, &l3, Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p2)), 0xa);
     if (p3 != nullptr) {
         reinterpret_cast<Unk_bea820_Local28__0_380_48*>(&p3->field_48)->vf3();
     }

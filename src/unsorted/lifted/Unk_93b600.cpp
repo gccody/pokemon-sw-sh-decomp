@@ -6,7 +6,7 @@
 #include <new>
 
 struct Unk_23f4660_Name;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_93cbb0;
 struct Unk_93cbc0;
@@ -205,7 +205,7 @@ PKMN_OFFSET_ASSERT(Unk_95ae30_Arg1_0, field_60, 0x60);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
-Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_67bdb0*);
+Unk_67bdb0_Result* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_93b7e0(void*, void*, void*);
 u32 Unk_93cbf0(void*);
 bool Unk_93cbe0_call(const Unk_93cbe0*, void*);
@@ -231,7 +231,7 @@ void Unk_93b600(void* a0, void* a1, void* a2) {
     u32 r0 = Unk_67bdc0_getField7a(static_cast<const Unk_67bdc0*>(a1));
     bool v6;
     if (r0 != 0) {
-        Unk_67bdb0_Result* r1 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(a1));
+        Unk_67bdb0_Result* r1 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(a1));
         if (r1->field_0 == 0x10) {
             u16 v0 = r1->field_2;
             if (static_cast<u64>(v0) != 0) {

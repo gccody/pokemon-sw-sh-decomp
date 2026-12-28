@@ -18,7 +18,6 @@ struct Unk_14aaec0_Parts;
 struct Unk_239a418;
 struct Unk_23f4660;
 struct Unk_23f4760;
-struct Unk_67bdb0;
 struct Unk_23a0e68;
 struct Unk_e83b20;
 struct Unk_eb5fb0_Params;
@@ -938,7 +937,7 @@ void Unk_eaec80(void*);
 Unk_eb5ee0_Self_5d0* Unk_e83fe0(void*, u64);
 void Unk_e806b0(Unk_23f4660*, bool, bool);
 void Unk_e83930(Unk_23f4760*, const u64&, f32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void* Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
 struct Unk_e807f0;
 void* Unk_eb6230(Unk_e807f0*, u32);
@@ -1248,7 +1247,7 @@ void* Unk_23f5fa8::Unk_eb5fb0(const Unk_eb5fb0_Params& a0) {
     void* p1;
     if (p0 != nullptr) {
         void* r0 = Unk_e83b20_call(reinterpret_cast<const Unk_e83b20*>(field_100), &Unk_1f266f8,
-                                   Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(p0)), 0xa);
+                                   Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(p0)), 0xa);
         p1 = r0;
     } else {
         p1 = p0;

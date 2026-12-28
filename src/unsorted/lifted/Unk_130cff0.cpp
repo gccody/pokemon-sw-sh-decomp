@@ -13,7 +13,7 @@ struct Unk_1310150;
 struct Unk_239a418;
 struct Unk_23f4660_Name;
 struct Unk_23f4760;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdc0;
 struct Unk_67bea0_Buffer;
 namespace nn {
@@ -166,7 +166,6 @@ struct Unk_130d1a0_Self_b18 {
     u8 field_170;
 };
 PKMN_OFFSET_ASSERT(Unk_130d1a0_Self_b18, field_170, 0x170);
-struct Unk_23a0e68;
 struct Unk_130eab0_Return {
     Unk_130eab0_Return() {}
     Unk_130eab0_Return(const Unk_130eab0_Return&);
@@ -393,7 +392,7 @@ Unk_130cff0_Local60 Unk_130dae0(const char*);
 void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 bool Unk_130ff50(void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 Unk_1310150_Result* Unk_1310150_getField60Ptr(Unk_1310150*);
 bool Unk_1780a10(void*, u32, u16);
@@ -506,7 +505,7 @@ Unk_130eab0_Return Unk_130eab0(u64, void* a1, void* a2, u32 a3) {
     void** p2_ = static_cast<void**>(a2);
     Unk_130eab0_Return result;
     void* p0 = *p2_;
-    void* r0 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(p0));
+    void* r0 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(p0));
     void* p1 = *p2_;
     if (Unk_67bdc0_getField7a(static_cast<const Unk_67bdc0*>(p1)) != 0) {
         s64 v0 = static_cast<s64>(static_cast<s32>(a3));

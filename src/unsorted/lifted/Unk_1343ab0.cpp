@@ -7,7 +7,7 @@
 
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -20,7 +20,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_23a0e68;
 struct Unk_1343ab0_Self_8 {
     virtual void vf0();
     virtual void vf1();
@@ -130,7 +129,7 @@ void Unk_13149a0(void*, u32, void*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_e83c60(u64, void*);
 extern u32 Unk_2771620;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -191,7 +190,7 @@ void Unk_1343ab0(void* a0) {
     Unk_1311c60_call(static_cast<Unk_1311c60*>(p6), r1, *reinterpret_cast<Unk_239a418*>(p8));
     p7->vf3();
     Unk_e83ac0(self->field_100, "pane_T_message_00",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), 0xa);
     Unk_e83c60(reinterpret_cast<u64>(self->field_100), self->field_650);
     if (r1 == nullptr) {
         return;

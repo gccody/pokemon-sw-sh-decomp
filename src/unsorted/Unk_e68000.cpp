@@ -14,7 +14,7 @@
 struct Unk_1311c60;
 struct Unk_23f4760;
 struct Unk_27789b0;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_685dd0;
 struct Unk_e83430;
 struct Unk_e83850;
@@ -58,7 +58,7 @@ UNK_LOCAL extern const u64 Unk_1f26040;
 UNK_LOCAL extern const u64 Unk_1f26048;
 
 void Unk_1311c60_call(Unk_1311c60* message, void* buffer, Unk_239a418& text);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* text);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* text);
 u32 Unk_67bfc0(void* text);
 void Unk_685dd0_call(const Unk_685dd0* self, void*);
 void Unk_e83430_call(const Unk_e83430* view, void* name);
@@ -89,7 +89,7 @@ namespace {
 
 inline void* Unk_Chars(const Unk_239a418* text) {
     return reinterpret_cast<void*>(
-        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(text)));
+        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(text)));
 }
 inline void Unk_SetText(Unk_23f4760* view, const u64& name, const Unk_239a418* text) {
     Unk_e83b20_call(reinterpret_cast<const Unk_e83b20*>(view), const_cast<u64*>(&name),

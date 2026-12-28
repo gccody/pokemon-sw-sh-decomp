@@ -5,8 +5,8 @@
 
 #include <types.h>
 
-struct Unk_67bdb0;
-u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
+struct Unk_23a0e68;
+u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 const u16* Unk_67c410(const u16* string, u32 line);
 const u16* Unk_67c470(const u16* tag);
 u16 Unk_67c490(const void* tag);
@@ -98,7 +98,7 @@ struct Self {
     u8 _8[0x50];
     Line* field_58;
     u8 _60[0x18];
-    const Unk_67bdb0* field_78;  // the message
+    const Unk_23a0e68* field_78;  // the message
     u8 _80[0x18];
     u8 field_98;  // how many lines the window has
     u8 _99[0x2];

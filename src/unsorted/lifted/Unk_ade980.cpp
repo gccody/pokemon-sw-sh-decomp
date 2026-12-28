@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_ade980_Self_5f8_2e8_48 {
     virtual void vf0();
     virtual void vf1();
@@ -61,7 +61,7 @@ struct Unk_adeab0_Self_5f8_2e8 {
 PKMN_OFFSET_ASSERT(Unk_adeab0_Self_5f8_2e8, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 
 // 0x7100ade980
 void Unk_ade980(void* a0, bool a1, void* a2) {
@@ -86,7 +86,7 @@ void Unk_ade980(void* a0, bool a1, void* a2) {
             reinterpret_cast<Unk_ade980_Self_5f8_2e8_48*>(&p3->field_48)->vf2();
         }
         Unk_e83ac0(p2, static_cast<const char*>(a2),
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p3)), 0xa);
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p3)), 0xa);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_ade980_Self_5f8_2e8_48*>(&p3->field_48)->vf3();
         }
@@ -108,7 +108,7 @@ void Unk_ade980(void* a0, bool a1, void* a2) {
         reinterpret_cast<Unk_ade980_Self_5f8_2e8_48*>(&p6->field_48)->vf2();
     }
     Unk_e83ac0(p5, static_cast<const char*>(a2),
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p6)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p6)), 0xa);
     if (p6 != nullptr) {
         reinterpret_cast<Unk_ade980_Self_5f8_2e8_48*>(&p6->field_48)->vf3();
     }
@@ -137,7 +137,7 @@ void Unk_adeab0(void* a0, bool a1, void* a2) {
             reinterpret_cast<Unk_adeab0_Self_5f8_2e8_48*>(&p3->field_48)->vf2();
         }
         Unk_e83ac0(p2, static_cast<const char*>(a2),
-                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p3)), 0xa);
+                   Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p3)), 0xa);
         if (p3 != nullptr) {
             reinterpret_cast<Unk_adeab0_Self_5f8_2e8_48*>(&p3->field_48)->vf3();
         }
@@ -159,7 +159,7 @@ void Unk_adeab0(void* a0, bool a1, void* a2) {
         reinterpret_cast<Unk_adeab0_Self_5f8_2e8_48*>(&p6->field_48)->vf2();
     }
     Unk_e83ac0(p5, static_cast<const char*>(a2),
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p6)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p6)), 0xa);
     if (p6 != nullptr) {
         reinterpret_cast<Unk_adeab0_Self_5f8_2e8_48*>(&p6->field_48)->vf3();
     }

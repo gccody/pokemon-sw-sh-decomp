@@ -23,8 +23,6 @@ struct Unk_1052c20_Result {
 struct Unk_240b460;
 Unk_1052c20_Result Unk_1052c20(Unk_240b460* self);
 extern Unk_240b460* Unk_27f0358;
-// The same, by the functions that read it.
-struct Unk_67bdb0 : public Unk_239a418 {};
 struct Unk_136b580;
 struct Unk_136b590;
 
@@ -37,7 +35,7 @@ struct Unk_23a0e68 : public Unk_239a418 {
 PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_106eb00;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u8 Unk_136b580_getField105(const Unk_136b580* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 
@@ -71,8 +69,8 @@ struct Unk_ffa860_Self {
 PKMN_OFFSET_ASSERT(Unk_ffa860_Self, field_68, 0x68);
 
 // Who the player is: a name, and two numbers of the save.
-inline void Unk_ffa860_SetPlayer(void* packet, Unk_2432540* player, Unk_67bdb0* name) {
-    player->Unk_136b520(reinterpret_cast<Unk_23a0e68*>(name));
+inline void Unk_ffa860_SetPlayer(void* packet, Unk_2432540* player, Unk_23a0e68* name) {
+    player->Unk_136b520(name);
     const u64 string = Unk_67bdb0_getField58(name);
     const bool isFirst = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player)) != 0;
     Unk_106ea50(packet, string, isFirst,
@@ -92,8 +90,8 @@ void Unk_ffa860(void* a0, u32 number, u32 flag) {
         if (found.m_ptr != nullptr) {
             Unk_239a418_Ref<Unk_2432540> player = found.m_ptr->field_8;
             if (player.m_ptr != nullptr) {
-                Unk_239a418_Ref<Unk_67bdb0> name(reinterpret_cast<Unk_67bdb0*>(
-                    Unk_New().Create<Unk_23a0e68>(self->field_68, 0xd)));
+                Unk_239a418_Ref<Unk_23a0e68> name(
+                    Unk_New().Create<Unk_23a0e68>(self->field_68, 0xd));
                 Unk_ffa860_SetPlayer(&packet, player.m_ptr, name.m_ptr);
             }
         }

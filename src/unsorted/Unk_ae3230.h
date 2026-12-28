@@ -164,8 +164,8 @@ void Unk_13133a0(void* self, u32 index, void* object, u32 a3, u32 a4);
 void Unk_1313430(Unk_239a418* self, u32 index, u64 object, u32 a3, u32 a4, u32 a5);
 
 // The calls these make on the text objects (gflib3's message words).
-struct Unk_67bdb0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+struct Unk_23a0e68;
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 

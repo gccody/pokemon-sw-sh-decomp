@@ -6,9 +6,8 @@
 class Unk_239a418;
 struct Unk_17919c0;
 struct Unk_23f4760;
-struct Unk_67bdb0;
-struct Unk_67bdc0;
 struct Unk_23a0e68;
+struct Unk_67bdc0;
 struct Unk_ffa4b0;
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
@@ -144,7 +143,7 @@ void Unk_14e1a00(void*, bool);
 struct Unk_14e1b40_Self;
 void Unk_14e1b40(Unk_14e1b40_Self*);
 void Unk_f3abe0(void*, u64);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 extern "C" int atoi(const char*);
@@ -242,7 +241,7 @@ void Unk_f3a5a0(void* a0) {
                 if (p8 != nullptr) {
                     reinterpret_cast<Unk_f3a5a0_S2*>(&p8->field_48)->vf2();
                 }
-                void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p8));
+                void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p8));
                 Unk_f3a5a0_S3 l0;
                 Unk_67c7e0(reinterpret_cast<char*>(&l0), 8, static_cast<const u16*>(r2),
                            static_cast<u64>(

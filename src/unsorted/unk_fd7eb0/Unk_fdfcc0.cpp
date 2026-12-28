@@ -23,7 +23,7 @@ struct Unk_fd87a0;
 struct Unk_fd8770;
 struct Unk_fd8650;
 struct Unk_fd8130;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_fff170;
 struct Unk_fff710;
 struct Unk_fff730;
@@ -122,7 +122,7 @@ void Unk_fd8720_notify(Unk_fd7eb0* self);
 void Unk_fe0050(void* state);
 bool Unk_ffd7e0_check(const Unk_ffd7e0* session);
 void Unk_fffa10(void* session);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 bool Unk_8e0730(Unk_8e0670_Owner* self, u8 kind);
 Unk_fd7eb0_Optional<Unk_fd7eb0_Ref> Unk_ffe120(void* session);
 void Unk_ffe500(void* session);
@@ -374,7 +374,7 @@ u32 Unk_24051e8::vf8() {
             const u8 kind = Unk_fd8770_get(reinterpret_cast<Unk_fd8770*>(field_a0));
             Unk_fd8600_setName(field_a0,
                                reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
-                                   reinterpret_cast<Unk_67bdb0*>(name.m_ptr))),
+                                   reinterpret_cast<Unk_23a0e68*>(name.m_ptr))),
                                kind);
             Unk_fd8650_set(reinterpret_cast<Unk_fd8650*>(field_a0), true);
             field_80 = 3;

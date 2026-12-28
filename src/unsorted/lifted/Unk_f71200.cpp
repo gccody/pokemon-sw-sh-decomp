@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_e83b20;
 struct Unk_f71200_Self_5e0;
 struct Unk_f71200_Local58 {
@@ -68,7 +68,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));
 
 // 0x7100f71200
@@ -99,7 +99,7 @@ void Unk_f71200(u64 a0, u32 a1, u64 a2, u32 a3) {
             &static_cast<Unk_f71200_S0*>(reinterpret_cast<Unk_f71200_Self*>(a0)->field_608)[a3];
         void* p4 = p3->field_10;
         Unk_e83b20_call(static_cast<const Unk_e83b20*>(p4), reinterpret_cast<u8*>(p3) + 0x80,
-                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p2)), 0xa);
+                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p2)), 0xa);
         return;
     }
     Unk_f71200_S1* p5 =

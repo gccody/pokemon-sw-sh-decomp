@@ -3,7 +3,7 @@
 struct Unk_15bbc10;
 struct Unk_239a418;
 struct Unk_5cfaf0_Name;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 namespace nn {
 namespace settings {
 enum Language : s32;
@@ -114,7 +114,7 @@ namespace util {
 u32 ConvertStringUtf16NativeToUtf8(char*, s32, const u16*);
 }
 }  // namespace nn
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_e764f0(void*, u32, u64, u64, u64);
 
 // 0x710105ec60
@@ -161,7 +161,7 @@ void Unk_105ec60(void* a0, void* a1) {
             if (nn::util::ConvertStringUtf16NativeToUtf8(
                     reinterpret_cast<char*>(self->field_80), 0x800,
                     static_cast<const u16*>(Unk_67bdb0_getField58(
-                        static_cast<const Unk_67bdb0*>(self->field_78)))) != 0) {
+                        static_cast<const Unk_23a0e68*>(self->field_78)))) != 0) {
                 return;
             }
             Unk_e764f0(self->field_68, v1, reinterpret_cast<u64>(self->field_80),

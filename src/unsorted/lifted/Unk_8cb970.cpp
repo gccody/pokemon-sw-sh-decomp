@@ -6,7 +6,7 @@
 
 struct Unk_1311c60;
 struct Unk_23a0ed0;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_7c2d80_Main;
 struct Unk_7c56e0;
 struct Unk_7cb850;
@@ -136,7 +136,7 @@ struct Unk_27d17f8_Data_48_60 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_27d17f8_Data_48_60, field_48, 0x48);
-u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
+u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 bool Unk_130a9c0(void*);
 u32 Unk_130ac20_call(void*, u32);
 u8 Unk_130abf0_call(void*);
@@ -175,7 +175,7 @@ void Unk_8cb970(void* a0, void* a1) {
     void** self = static_cast<void**>(a0);
     Unk_8cb970_S0 l0;
     memset(&l0, 0, 0x14);
-    u16* r0 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*self));
+    u16* r0 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*self));
     u16* p0 = r0;
     for (;;) {
         u16 v0 = *p0;
@@ -203,7 +203,7 @@ void Unk_8cb970(void* a0, void* a1) {
             p0 = r3;
         }
     }
-    u16* r4 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(*self));
+    u16* r4 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(*self));
     u16* p1 = r4;
     for (;;) {
         u16 v5 = *p1;
@@ -408,7 +408,7 @@ void Unk_8cb7b0(void* a0, u32 a1, void* a2) {
         Unk_1314160(Unk_27d17f8.field_10, 0, static_cast<u16>(p2_->field_0));
         Unk_8cb080(1, static_cast<u8>(p2_->field_4));
         Unk_8cb080(2, static_cast<u8>(p2_->field_8));
-        r0 = Unk_67bdb0_getField58(static_cast<const Unk_67bdb0*>(Unk_27d17f8.field_18));
+        r0 = Unk_67bdb0_getField58(static_cast<const Unk_23a0e68*>(Unk_27d17f8.field_18));
         p1 = r0;
         for (;;) {
             p2 = p1;

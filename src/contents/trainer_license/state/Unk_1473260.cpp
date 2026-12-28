@@ -50,9 +50,9 @@ struct Unk_23a0e68 : public Unk_239a418 {
     u8 _60[0x20];
 };
 PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdd0;
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
 u32 Unk_67bdd0_getField78(const Unk_67bdd0* self);
 u64 Unk_67c7e0(char* dst, u64 dstSize, const u16* src, u64 srcCount);
 void* Unk_105b2c0_get();
@@ -149,8 +149,8 @@ u32 Unk_243dfe0::vf8() {
             Unk_239a418_Ref<Unk_239a418> typed(static_cast<Unk_239a418*>(field_80->field_600));
             char code[0x40] = {};
             Unk_67c7e0(code, sizeof(code),
-                       reinterpret_cast<const u16*>(
-                           Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(typed.m_ptr))),
+                       reinterpret_cast<const u16*>(Unk_67bdb0_getField58(
+                           reinterpret_cast<const Unk_23a0e68*>(typed.m_ptr))),
                        Unk_67bdd0_getField78(reinterpret_cast<const Unk_67bdd0*>(typed.m_ptr)));
             nn::nex::String first(static_cast<const char*>(Unk_105b2c0_get()));
             nn::nex::String second(code);

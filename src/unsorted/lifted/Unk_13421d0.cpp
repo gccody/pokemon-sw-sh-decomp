@@ -9,7 +9,7 @@ struct Unk_1311c60;
 struct Unk_136f5a0;
 struct Unk_136f5b0;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -22,7 +22,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_23a0e68;
 struct Unk_13421d0_Self_8 {
     virtual void vf0();
     virtual void vf1();
@@ -131,7 +130,7 @@ u8 Unk_136f5b0_getField62(const Unk_136f5b0*);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern u32 Unk_2771620;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -188,7 +187,7 @@ void Unk_13421d0(void* a0) {
     Unk_1311c60_call(static_cast<Unk_1311c60*>(p8), r1, *reinterpret_cast<Unk_239a418*>(p6));
     p7->vf3();
     Unk_e83ac0(self->field_100, "pane_T_param_06",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(r1)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(r1)), 0xa);
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_298_48*>(&p1->field_48)->vf3();
     }

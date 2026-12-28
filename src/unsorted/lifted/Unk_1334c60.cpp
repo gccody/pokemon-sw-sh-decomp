@@ -6,7 +6,7 @@
 #include <new>
 
 struct Unk_16305b0;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_67bdd0;
 namespace nn {
 namespace nex {
@@ -91,7 +91,7 @@ struct Unk_239a418_Ref {
 };
 u64 Unk_e79560(void*, Unk_239a418_Ref<Unk_239a418>);
 void Unk_e769b0(void*);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67c7e0(char*, u64, const u16*, u64);
 u32 Unk_67bdd0_getField78(const Unk_67bdd0*);
 void* Unk_105b2c0_get();
@@ -128,7 +128,7 @@ bool Unk_1334c60(void* a0) {
         if (static_cast<u32>(r1) == 0) {
             Unk_1334c60_S0 l1;
             memset(&l1, 0, 0x100);
-            void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(self->field_80));
+            void* r2 = Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(self->field_80));
             Unk_67c7e0(reinterpret_cast<char*>(&l1), 0x100, static_cast<const u16*>(r2),
                        static_cast<u64>(Unk_67bdd0_getField78(
                            reinterpret_cast<const Unk_67bdd0*>(self->field_80))));

@@ -8,7 +8,6 @@ struct Unk_1311c60;
 struct Unk_14aaec0_Parts;
 struct Unk_239a418;
 struct Unk_23f4760;
-struct Unk_67bdb0;
 struct Unk_23a0e68;
 struct Unk_abf400;
 struct Unk_ace0e0;
@@ -333,7 +332,7 @@ Unk_e83d70_Result* Unk_e83d70(Unk_23f4760*, const char*);
 void Unk_e80580(u64, bool, bool);
 extern Unk_5cfad0_Literal Unk_23ca2b0 __attribute__((visibility("hidden")));
 void Unk_eb8a30(void*, u32);
-u64 Unk_67bdb0_getField58(const Unk_67bdb0*);
+u64 Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
@@ -449,7 +448,7 @@ void Unk_ae17c0(void* a0) {
 void Unk_ae30e0(void* a0) {
     static_cast<Unk_23ca420*>(a0)->field_708 = "msg_ui_btlspot_win_67";
     u64 r0 = Unk_67bdb0_getField58(
-        static_cast<const Unk_67bdb0*>(static_cast<Unk_23ca420*>(a0)->field_b60));
+        static_cast<const Unk_23a0e68*>(static_cast<Unk_23ca420*>(a0)->field_b60));
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(static_cast<Unk_23ca420*>(a0)) + 0x738) =
         static_cast<Unk_23ca420*>(a0)->field_b54;
     static_cast<Unk_23ca420*>(a0)->field_730 = r0;

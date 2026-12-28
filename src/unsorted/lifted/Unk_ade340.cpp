@@ -5,7 +5,6 @@
 
 struct Unk_1311c60;
 struct Unk_239a418;
-struct Unk_67bdb0;
 struct Unk_23a0e68;
 struct Unk_abf2c0;
 template <typename>
@@ -328,7 +327,7 @@ void Unk_67be60_call(Unk_23a0e68*, const u16*);
 void Unk_13133a0(void*, u32, void*, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
 Unk_ac4880_Result* Unk_ac4880(void*);
 void* Unk_ac4a90(void*);
@@ -456,7 +455,7 @@ void Unk_ade340(void* a0, u32 a1, u64 a2, void* a3) {
         reinterpret_cast<Unk_ade340_Self_5f8_2e8_48*>(&p20->field_48)->vf2();
     }
     Unk_e83ac0(p19, static_cast<const char*>(a3),
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p20)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p20)), 0xa);
     if (p20 != nullptr) {
         reinterpret_cast<Unk_ade340_Self_5f8_2e8_48*>(&p20->field_48)->vf3();
     }
@@ -520,7 +519,7 @@ void Unk_aeec10(void* a0, u32 a1) {
         reinterpret_cast<Unk_aeec10_Self_5f8_2f0_48*>(&p11->field_48)->vf2();
     }
     Unk_e83ac0(p10, "pane_T_rank_detail_01",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p11)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p11)), 0xa);
     if (p11 != nullptr) {
         reinterpret_cast<Unk_aeec10_Self_5f8_2f0_48*>(&p11->field_48)->vf3();
     }
@@ -584,7 +583,7 @@ void Unk_aeee50(void* a0, u32 a1) {
         reinterpret_cast<Unk_aeee50_Self_5f8_2f0_48*>(&p11->field_48)->vf2();
     }
     Unk_e83ac0(p10, "pane_T_rank_detail_03",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p11)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p11)), 0xa);
     if (p11 != nullptr) {
         reinterpret_cast<Unk_aeee50_Self_5f8_2f0_48*>(&p11->field_48)->vf3();
     }
@@ -648,7 +647,7 @@ void Unk_aef090(void* a0, u32 a1) {
         reinterpret_cast<Unk_aef090_Self_5f8_2f0_48*>(&p11->field_48)->vf2();
     }
     Unk_e83ac0(p10, "pane_T_rank_detail_05",
-               Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p11)), 0xa);
+               Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p11)), 0xa);
     if (p11 != nullptr) {
         reinterpret_cast<Unk_aef090_Self_5f8_2f0_48*>(&p11->field_48)->vf3();
     }

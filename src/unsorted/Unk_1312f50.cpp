@@ -43,7 +43,7 @@ void Unk_67bc30(u64, u64);
 void Unk_1311cc0(void*, void*);
 void Unk_67bfa0(void*);
 void Unk_13120e0(void*, void*, void*, bool, bool);
-class Unk_67bdb0;
+class Unk_23a0e68;
 class Unk_67bea0_Buffer;
 class Unk_13077f0;
 struct Unk_1307060_Result {
@@ -53,7 +53,7 @@ struct Unk_1307060_Result {
 bool Unk_13077f0_check(const Unk_13077f0*, u32);
 Unk_1307060_Result* Unk_1307060(void*, u32, u32);
 u32 Unk_1307740(void*, void*);
-u16* Unk_67bdb0_getField58(const Unk_67bdb0*);
+u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 void Unk_67bf00(Unk_67bea0_Buffer*, u16);
 bool Unk_67c270(const u16*, const u16*);
 u16* Unk_67c470(const u16*);

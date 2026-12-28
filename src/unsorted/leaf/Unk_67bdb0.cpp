@@ -3,14 +3,21 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_67bdb0 {
+struct Unk_23a0e68 {
     u8 _0[0x58];
     u64 field_58;
+    u8 _60[0x18];
+    u16 field_78;
+    u16 field_7a;
+    u8 field_7c;
 };
-PKMN_OFFSET_ASSERT(Unk_67bdb0, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_78, 0x78);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_7a, 0x7a);
+PKMN_OFFSET_ASSERT(Unk_23a0e68, field_7c, 0x7c);
 
 // 0x710067bdb0
-u64 Unk_67bdb0_getField58(const Unk_67bdb0* self) {
+u64 Unk_67bdb0_getField58(const Unk_23a0e68* self) {
     return self->field_58;
 }
 
@@ -66,21 +73,6 @@ u32 Unk_67be10_call(Unk_67be10* self, const Unk_67be10_arg1* value) {
     self->field_7a = r0;
     return r0 & 0xffff;
 }
-
-struct Unk_23a0e68 {
-    u8 _0[0x58];
-    u64 field_58;
-    u8 _60[0x18];
-    u16 field_78;
-    u16 field_7a;
-    u8 field_7c;
-};
-PKMN_OFFSET_ASSERT(Unk_23a0e68, field_58, 0x58);
-PKMN_OFFSET_ASSERT(Unk_23a0e68, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_23a0e68, field_7a, 0x7a);
-PKMN_OFFSET_ASSERT(Unk_23a0e68, field_7c, 0x7c);
-
-u32 Unk_67c120(u64, u64, u32);
 
 // 0x710067be60
 u32 Unk_67be60_call(Unk_23a0e68* self, const u16* value) {

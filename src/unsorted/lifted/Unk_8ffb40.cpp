@@ -5,7 +5,7 @@
 
 struct Unk_14abe00_Parts;
 struct Unk_239a418;
-struct Unk_67bdb0;
+struct Unk_23a0e68;
 struct Unk_e83b20;
 struct Unk_8ffb40_Self_8_1b0_48 {
     virtual void vf0();
@@ -157,7 +157,7 @@ void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 void Unk_67bfa0(void*);
 void Unk_e83b20_call(const Unk_e83b20*, void*, void*, u32);
-void* Unk_67bdb0_getField58(const Unk_67bdb0*);
+void* Unk_67bdb0_getField58(const Unk_23a0e68*);
 extern u8 Unk_1f1acd8 __attribute__((visibility("hidden")));
 
 // 0x71008ffb40
@@ -188,7 +188,7 @@ void Unk_8ffb40(void* a0, u64 a1, void* a2) {
         Unk_67bfa0(p2);
         Unk_8ffb40_Self_8* p4 = self->field_8;
         Unk_e83b20_call(reinterpret_cast<const Unk_e83b20*>(p4), &l0,
-                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_67bdb0*>(p2)), 0xa);
+                        Unk_67bdb0_getField58(reinterpret_cast<const Unk_23a0e68*>(p2)), 0xa);
     }
     if (p3 != nullptr) {
         reinterpret_cast<Unk_8ffb40_Self_8_1b0_2e0_48*>(&p3->field_48)->vf3();
