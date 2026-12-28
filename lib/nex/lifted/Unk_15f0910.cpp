@@ -113,16 +113,6 @@ void Unk_160f680(void* a0, void* a1, void* a2) {
     Unk_161e5f0(a0, a1, a2);
 }
 
-// 0x7101610950
-void Unk_1610950(void* a0) {
-    Unk_15b6e10(a0);
-}
-
-// 0x7101610960
-void Unk_1610960(void* a0) {
-    Unk_15b6e10(a0);
-}
-
 // 0x7101612510
 void Unk_1612510() {
 

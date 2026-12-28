@@ -18,6 +18,7 @@ public:
         bool operator()(const value_type& a, const K& b) const { return a.first < b; }
     };
 
+    void reserve(size_t count) { m_items.reserve(count); }
     iterator begin() { return m_items.begin(); }
     iterator end() { return m_items.end(); }
     iterator find(const K& key) {

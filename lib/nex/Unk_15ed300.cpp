@@ -5,24 +5,7 @@
 
 #include <nn/nex/PseudoGlobalVariable.h>
 
-#include "Unk_15f1fc0_Map.h"
-
-// The end of a stream as a map's key: whose it is, and which one.
-struct Unk_15ed300_Key {
-    Unk_15ed300_Key() : field_0(0) {}
-    Unk_15ed300_Key(u8 a, u8 b) : field_0(a | b << 8) {}
-    Unk_15ed300_Key(const Unk_15ed300_Key& other) : field_0(0) { field_0 = other.field_0; }
-    Unk_15ed300_Key& operator=(const Unk_15ed300_Key& other) {
-        field_0 = other.field_0;
-        return *this;
-    }
-    bool operator<(const Unk_15ed300_Key& other) const { return field_0 < other.field_0; }
-
-    union {
-        u16 field_0;
-        u8 m_bytes[2];
-    };
-};
+#include "Unk_2450fd0.h"
 
 struct Unk_15ed300_Self {
     u8 _0[0x10];
