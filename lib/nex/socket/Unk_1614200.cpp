@@ -7,6 +7,7 @@
 
 #include <nn/nex/qVector.h>
 
+#include "../Unk_15b8d60.h"
 #include "Unk_1611330.h"
 
 using nn::nex::InetAddress;
@@ -37,25 +38,22 @@ u16 Unk_1618110(void*);
 template <typename K, typename V>
 using Unk_1614200_Map = std::map<K, V, std::less<K>, nn::nex::MemAllocator<std::pair<const K, V>>>;
 
-// The mapped types of three maps aren't known (nothing here reads them).
+// The mapped type of one map isn't known (nothing here reads it).
 struct Unk_1614200_Value;
 // 0x7101614200
 template Unk_1614200_Map<InetAddress, Unk_1614200_Value*>::__base::iterator
 Unk_1614200_Map<InetAddress, Unk_1614200_Value*>::__base::find<InetAddress>(const InetAddress&);
 
-struct Unk_1615a50_Value;
 // 0x7101615a50
-template Unk_1614200_Map<InetAddress, Unk_1615a50_Value*>::__base::iterator
-Unk_1614200_Map<InetAddress, Unk_1615a50_Value*>::__base::find<InetAddress>(const InetAddress&);
+template Unk_1614200_Map<InetAddress, u16>::__base::iterator
+Unk_1614200_Map<InetAddress, u16>::__base::find<InetAddress>(const InetAddress&);
 
-struct Unk_1615b60_Value;
 // 0x7101615b60
-template Unk_1614200_Map<InetAddress, Unk_1615b60_Value*>::__base::iterator
-Unk_1614200_Map<InetAddress, Unk_1615b60_Value*>::__base::find<InetAddress>(const InetAddress&);
+template Unk_1614200_Map<InetAddress, Unk_15b8d60_Time>::__base::iterator
+Unk_1614200_Map<InetAddress, Unk_15b8d60_Time>::__base::find<InetAddress>(const InetAddress&);
 
 typedef std::pair<InetAddress, InetAddress> Unk_1615c70_Key;
-struct Unk_1615c70_Value;
-typedef Unk_1614200_Map<Unk_1615c70_Key, Unk_1615c70_Value*> Unk_1615c70_Map;
+typedef Unk_1614200_Map<Unk_1615c70_Key, Unk_15b8d60_Time> Unk_1615c70_Map;
 
 // 0x7101615c70, and the __lower_bound it calls (0x7101615db0)
 template Unk_1615c70_Map::__base::iterator Unk_1615c70_Map::__base::find<Unk_1615c70_Key>(
@@ -64,9 +62,9 @@ template Unk_1615c70_Map::__base::iterator Unk_1615c70_Map::__base::find<Unk_161
 template std::pair<Unk_1615c70_Map::__base::iterator, bool>
 Unk_1615c70_Map::__base::__emplace_unique_key_args<Unk_1615c70_Key,
                                                    const std::piecewise_construct_t&,
-                                                   std::tuple<const Unk_1615c70_Key&>,
+                                                   std::tuple<Unk_1615c70_Key&&>,
                                                    std::tuple<>>(
-    const Unk_1615c70_Key&, const std::piecewise_construct_t&, std::tuple<const Unk_1615c70_Key&>&&,
+    const Unk_1615c70_Key&, const std::piecewise_construct_t&, std::tuple<Unk_1615c70_Key&&>&&,
     std::tuple<>&&);
 // 0x7101615fd0
 template Unk_1615c70_Map::__base::__node_base_pointer&
