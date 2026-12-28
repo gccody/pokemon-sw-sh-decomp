@@ -80,6 +80,7 @@ public:
 
     Unk_23a3f28* field_10 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a41d8, 0x18);
 
 class Unk_23a3f28 : public Unk_23a2cd8 {
 public:

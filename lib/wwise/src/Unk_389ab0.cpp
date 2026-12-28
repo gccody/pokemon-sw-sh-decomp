@@ -10,6 +10,7 @@ struct Unk_389ab0_Vec3 {
     f32 y;
     f32 z;
 };
+PKMN_SIZE_ASSERT(Unk_389ab0_Vec3, 0xc);
 struct Unk_389ab0_Point {
     Unk_389ab0_Vec3 field_0;
     s32 field_c;  // how long it takes to the next

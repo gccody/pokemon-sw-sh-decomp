@@ -78,6 +78,7 @@ struct Unk_23a2cd8_Next {
     u8 field_0;
     Unk_23a2cd8_State* field_8;
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_Next, 0x10);
 
 // One of the session's states: each has its class.
 class Unk_23a2cd8_State {
@@ -91,6 +92,7 @@ public:
 
     Unk_23a2cd8* field_8 = nullptr;
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_State, 0x10);
 class Unk_23a2dc8 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -253,6 +255,7 @@ struct Unk_23a2cd8_Range {
     u32 field_0;
     u32 field_4;
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_Range, 0x8);
 struct Unk_23a2cd8_Attribute {
     u32 field_0;
     Unk_23a2cd8_Optional<Unk_23a2cd8_Range> field_4;
@@ -263,6 +266,7 @@ struct Unk_23a2cd8_Password {
     bool field_0 = false;
     u16 field_2;
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_Password, 0x4);
 // What a session is made with.
 struct Unk_23a2cd8_1f0 {
     u32 field_0 = 0;
@@ -278,10 +282,12 @@ PKMN_SIZE_ASSERT(Unk_23a2cd8_1f0, 0x8c);
 struct Unk_23a2cd8_27c {
     u32 field_0[0x5a];
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_27c, 0x168);
 struct Unk_23a2cd8_16 {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_23a2cd8_16, 0x10);
 
 // The time since it was started, and the most there may be, in seconds.
 struct Unk_23a2cd8_Timer {

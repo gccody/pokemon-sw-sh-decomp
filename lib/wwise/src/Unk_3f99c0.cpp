@@ -28,6 +28,7 @@ struct Unk_3f99c0_Value {
     void* field_0;
     Unk_3f99c0_Data* field_8;
 };
+PKMN_SIZE_ASSERT(Unk_3f99c0_Value, 0x10);
 struct Unk_3f99c0_Self {
     void* field_0;
     Unk_KeyArray<u32, Unk_3f99c0_Value> field_8;

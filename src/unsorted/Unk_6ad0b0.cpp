@@ -12,6 +12,7 @@ struct in_addr {
     u32 s_addr;
     u32 field_4;
 };
+PKMN_SIZE_ASSERT(in_addr, 0x8);
 
 namespace nn {
 namespace nifm {

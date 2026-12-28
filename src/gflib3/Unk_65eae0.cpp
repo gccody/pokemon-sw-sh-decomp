@@ -16,6 +16,7 @@ struct Unk_65ed00_Pair {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_65ed00_Pair, 0x10);
 struct Unk_65ed00_Local48 {
     Unk_65ed00_Pair field_0;
     u64 field_10;

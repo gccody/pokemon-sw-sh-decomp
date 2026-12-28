@@ -10,6 +10,7 @@ struct Unk_6ad340_Id {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_6ad340_Id, 0x10);
 struct Unk_6ad340_Peer {
     Unk_6ad340_Id field_0;
     u16 field_10;

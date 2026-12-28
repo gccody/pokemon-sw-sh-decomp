@@ -5,6 +5,7 @@ struct Unk_2773ff0_Data {
     u8 _0[0x10];
     u64 field_10;
 };
+PKMN_SIZE_ASSERT(Unk_2773ff0_Data, 0x18);
 extern Unk_2773ff0_Data* Unk_2773ff0;
 
 // 0x7100612020

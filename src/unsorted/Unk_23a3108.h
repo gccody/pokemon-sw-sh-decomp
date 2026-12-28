@@ -41,6 +41,7 @@ public:
 
     u32 field_10;
 };
+PKMN_SIZE_ASSERT(Unk_23a32b8, 0x18);
 class Unk_23a32f8 : public Unk_23a2cd8_State {
 public:
     bool vf0() override;
@@ -72,6 +73,7 @@ public:
     u64 field_18 = 0xf4b17a579f18960;
     u64 field_20 = 0x82a2b175229d6a5b;
 };
+PKMN_SIZE_ASSERT(Unk_23a3378, 0x28);
 
 class Unk_23a3108 : public Unk_23a2cd8 {
 public:

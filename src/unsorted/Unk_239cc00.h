@@ -77,6 +77,7 @@ struct Unk_239cc00_Functions {
     void* field_10;
     void* field_18;
 };
+PKMN_SIZE_ASSERT(Unk_239cc00_Functions, 0x20);
 void Unk_619b70(void*, void*);
 void Unk_619b80_update();
 struct Unk_619b90;
