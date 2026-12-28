@@ -109,7 +109,7 @@ void Unk_15a4c70(void*, void*);
 void Unk_15a4d00(void*, void*);
 void Unk_15af680(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15af720_update();
-void Unk_15af730(void*, void*);
+void Unk_15af730(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15af830(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context);
 void Unk_15af8c0(void*, void*);
 void Unk_15b3ce0(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* ctx);

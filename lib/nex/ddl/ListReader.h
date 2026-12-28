@@ -53,9 +53,7 @@ __attribute__((always_inline)) inline bool ReadElement(nn::nex::ByteStream* s, L
 }
 
 template <class T>
-__attribute__((always_inline)) inline void ReadList(void* stream, void* target) {
-    nn::nex::ByteStream* s = static_cast<nn::nex::ByteStream*>(stream);
-    List<T>& list = *static_cast<List<T>*>(target);
+__attribute__((always_inline)) inline void ReadList(nn::nex::ByteStream* s, List<T>& list) {
     list.clear();
     u32 size;
     if (!nn::nex::ReadLength(s, size)) {
@@ -70,4 +68,8 @@ __attribute__((always_inline)) inline void ReadList(void* stream, void* target) 
             return;
         }
     }
+}
+template <class T>
+__attribute__((always_inline)) inline void ReadList(void* s, void* list) {
+    ReadList<T>(static_cast<nn::nex::ByteStream*>(s), *static_cast<List<T>*>(list));
 }
