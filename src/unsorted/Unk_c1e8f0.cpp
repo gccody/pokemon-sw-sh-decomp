@@ -77,7 +77,8 @@ struct Unk_c1e8f0_Local38_0_48 {
 struct Unk_c1e8f0_Local58_0 {
     u64 _0[0x6];
     void* field_30;
-    u8 _38[0x8];
+    u8 field_38;
+    u8 _39[0x7];
     u8 field_40[0x8];
     Unk_239a360* field_48;
     u64 field_50;
@@ -115,6 +116,7 @@ struct Unk_c1e8f0_Local58_0 {
     u64 field_620;
 };
 PKMN_OFFSET_ASSERT(Unk_c1e8f0_Local58_0, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_c1e8f0_Local58_0, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_c1e8f0_Local58_0, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_c1e8f0_Local58_0, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_c1e8f0_Local58_0, field_50, 0x50);
@@ -337,4 +339,203 @@ void Unk_c1e8f0(void* a0, u64 a1, void* a2, u32 a3) {
     }
     Unk_c1f910(p21);
     l0.field_8->vf3(p21, l0.field_10, l0.field_18);
+}
+
+struct Unk_5e3870 {
+    Unk_5e3870(Unk_239a418* a, const u8* b);
+    void* field_0;
+    Unk_239a418_Ref<Unk_239a360> field_8;
+};
+struct Unk_c20550_Obj {
+    u8 _0[0x190];
+    const u8* field_190;
+};
+PKMN_OFFSET_ASSERT(Unk_c20550_Obj, field_190, 0x190);
+struct Unk_c20550_Self : Unk_c1e8f0_Local58_0 {
+    u8 _628[0x80];
+    Unk_c20550_Obj* field_6a8;
+    u8 _6b0[0x100];
+    void* field_7b0;
+    Unk_239a360* field_7b8;
+};
+PKMN_OFFSET_ASSERT(Unk_c20550_Self, field_6a8, 0x6a8);
+PKMN_OFFSET_ASSERT(Unk_c20550_Self, field_7b0, 0x7b0);
+PKMN_OFFSET_ASSERT(Unk_c20550_Self, field_7b8, 0x7b8);
+struct Unk_c20550_Arg {
+    Unk_c20550_Self* field_0;
+    u32 field_8;
+    u8 _c[0x4];
+    u8 field_10[0x30];
+    Unk_239a418_Allocator* field_40;
+};
+PKMN_OFFSET_ASSERT(Unk_c20550_Arg, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_c20550_Arg, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_c20550_Arg, field_40, 0x40);
+inline void Unk_c20550_Load0(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made = Unk_24ba738->Load<Unk_96a5a0_File>(
+        1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_48 != nullptr) {
+        Unk_CountOf(self->field_48)->vf3();
+        self->field_48 = nullptr;
+    }
+    self->field_48 = made.Release();
+}
+inline void Unk_c20550_Load1(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made = Unk_24ba738->Load<Unk_b77710_File>(
+        1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_158 != nullptr) {
+        Unk_CountOf(self->field_158)->vf3();
+        self->field_158 = nullptr;
+    }
+    self->field_158 = made.Release();
+}
+inline void Unk_c20550_Load2(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made =
+        Unk_24ba738->Load<Unk_23a1db8>(1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_268 != nullptr) {
+        Unk_CountOf(self->field_268)->vf3();
+        self->field_268 = nullptr;
+    }
+    self->field_268 = made.Release();
+}
+inline void Unk_c20550_Load3(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made =
+        Unk_24ba738->Load<Unk_239e300>(1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_378 != nullptr) {
+        Unk_CountOf(self->field_378)->vf3();
+        self->field_378 = nullptr;
+    }
+    self->field_378 = made.Release();
+}
+inline void Unk_c20550_Load4(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made =
+        Unk_24ba738->Load<Unk_2399fa8>(1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_488 != nullptr) {
+        Unk_CountOf(self->field_488)->vf3();
+        self->field_488 = nullptr;
+    }
+    self->field_488 = made.Release();
+}
+inline void Unk_c20550_Load5(Unk_c20550_Self* self,
+                             void* key,
+                             Unk_239a418_Allocator* alloc,
+                             const Unk_239a360_Weak* weak) {
+    Unk_239a418_Ref<Unk_239a360> made =
+        Unk_24ba738->Load<Unk_239b5e8>(1, *reinterpret_cast<Unk_5e5840_Key*>(key), 0, alloc, weak);
+    if (self->field_598 != nullptr) {
+        Unk_CountOf(self->field_598)->vf3();
+        self->field_598 = nullptr;
+    }
+    self->field_598 = made.Release();
+}
+// 0x7100c20550
+void Unk_c20550(Unk_c20550_Arg* a0) {
+    Unk_c20550_Self* self = a0->field_0;
+    {
+        Unk_5e3870 l0(reinterpret_cast<Unk_239a418*>(self->field_6a8), self->field_6a8->field_190);
+        self->field_7b0 = l0.field_0;
+        Unk_239a360* copy = Unk_239a418_Ref<Unk_239a360>(l0.field_8).Release();
+        Unk_239a360* old = self->field_7b8;
+        self->field_7b8 = copy;
+        if (old != nullptr) {
+            Unk_CountOf(old)->vf3();
+        }
+    }
+    switch (a0->field_8) {
+        case 0: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            Unk_c20550_Load0(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_48 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_48);
+                if (self->field_50 != 0 || self->field_d0 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_40, 1);
+            }
+            break;
+        }
+        case 1: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            self->field_30 = alloc;
+            Unk_c20550_Load1(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_158 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_158);
+                if (self->field_160 != 0 || self->field_1e0 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_150, 1);
+            }
+            break;
+        }
+        case 2: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            Unk_c20550_Load2(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_268 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_268);
+                if (self->field_270 != 0 || self->field_2f0 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_260, 1);
+            }
+            break;
+        }
+        case 3: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            Unk_c20550_Load3(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_378 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_378);
+                if (self->field_380 != 0 || self->field_400 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_370, 1);
+            }
+            break;
+        }
+        case 4: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            Unk_c20550_Load4(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_488 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_488);
+                if (self->field_490 != 0 || self->field_510 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_480, 1);
+            }
+            break;
+        }
+        case 5: {
+            void* key = a0->field_10;
+            Unk_239a418_Allocator* alloc = a0->field_40;
+            Unk_5e5560(self, key);
+            Unk_c20550_Load5(self, key, alloc,
+                             reinterpret_cast<const Unk_239a360_Weak*>(&self->field_7b0));
+            if (self->field_598 != nullptr) {
+                Unk_239a418_Ref<Unk_239a360> file(self->field_598);
+                if (self->field_5a0 != 0 || self->field_620 != 0)
+                    Unk_5e2930(reinterpret_cast<Unk_239a418*>(file.m_ptr), self->field_590, 1);
+            }
+            break;
+        }
+    }
+    self->field_38 = 0;
 }
