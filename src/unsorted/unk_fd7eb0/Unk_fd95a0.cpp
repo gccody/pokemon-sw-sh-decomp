@@ -70,6 +70,7 @@ struct Unk_1052c20_Name {
     Unk_1052c20_Name(const Unk_1052c20_Name& other);
     const Unk_1052c20_Data* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_1052c20_Name, 0x8);
 
 struct Unk_24ba4e0_Self {
     u8 _0[0x288];
