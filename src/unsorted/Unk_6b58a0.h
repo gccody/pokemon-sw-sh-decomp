@@ -14,6 +14,7 @@
 using nn::pia::Unk_165e060;
 
 class Unk_23a33b8;
+class Unk_23a3ec0;
 
 // Pia's error, if there is one.
 class Unk_6b58a0_Error {
@@ -135,7 +136,7 @@ public:
     Unk_239a418_Ref<Unk_239a418_Handle> field_3f8;
     u8 _400[0x20];
     Unk_6b58a0_Callback* field_420;
-    void* field_428;
+    Unk_23a3ec0* field_428;
     u8 _430[0x50];
     Unk_6b8610_Table<Unk_6b58a0_Id> field_480;
     u32 field_4e0;  // the chosen session

@@ -3,6 +3,7 @@
 #include <types.h>
 #include <new>
 
+#include "Unk_23a3ec0.h"
 #include "Unk_6c2200.h"
 
 using nn::pia::Unk_165e060;
@@ -45,7 +46,6 @@ struct Unk_172b550;
 bool Unk_172b1c0_check(const Unk_172b1c0*);
 Unk_165e060 Unk_172b1f0(void*);
 bool Unk_6c2090(const Unk_23a3d58_Base*);
-void Unk_6c5860(void*, void*);
 Unk_165e060 Unk_1733d80(void*, u32, u32);
 Unk_165e060 Unk_172b050(void*, void*);
 Unk_165e060 Unk_172b460(void*, void*);
@@ -141,7 +141,7 @@ public:
     }
 
     u8 _8[0x420];
-    void* field_428;
+    Unk_23a3ec0* field_428;
     u8 _430[0xb4];
     u32 field_4e4;
     bool field_4e8;
@@ -180,7 +180,7 @@ u32 Unk_6b4ba0(void* a0) {
         (*it)->vf8(data, sizeof(data));
         Unk_23a3d88 found(data, static_cast<const Unk_23a3d58_Value&>(Unk_6c2020(*it)));
         if (Unk_6c2090(&found) && self->field_8->field_428 != nullptr)
-            Unk_6c5860(self->field_8->field_428, &found);
+            self->field_8->field_428->Unk_6c5860(found);
     }
     return 1;
 }

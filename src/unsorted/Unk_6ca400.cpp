@@ -7,6 +7,7 @@
 #include <new>
 #include <vector>
 
+#include "gflnet3/src/p2p/sync/ping/Unk_23a3ec0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_6c2200.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_6b58a0.h"
@@ -19,7 +20,6 @@ u16 Unk_172be60_get(const Unk_172be60*);
 struct Unk_6b7660;
 u32 Unk_6b7660_getField160(const Unk_6b7660*);
 bool Unk_6c2090(const Unk_23a3d58_Base*);
-void Unk_6c5860(void*, void*);
 Unk_6c2200_Header Unk_6c2200(const Unk_23a3d58_Base& data);
 struct Unk_6c2010;
 struct Unk_6c1f30;
@@ -68,7 +68,7 @@ u32 Unk_6ca400(void* a0) {
             (*it)->vf8(data.field_0, sizeof(data));
             Unk_23a3d88 found(data.field_0, static_cast<const Unk_23a3d58_Value&>(Unk_6c2020(*it)));
             if (Unk_6c2090(&found) && self->field_8->field_428 != nullptr)
-                Unk_6c5860(self->field_8->field_428, &found);
+                self->field_8->field_428->Unk_6c5860(found);
         }
     }
     return 1;
