@@ -38,12 +38,12 @@ struct Unk_161be70_Self {
 };
 extern u64 Unk_24533a0;
 void Unk_161bf00(Unk_161be70_Target* self, u64 a1);
-void Unk_1619ac0(void* self, u32 a1);
+bool Unk_1619ac0(void* self, u32 a1);
 
 // 0x710161be70
-void Unk_161be70(Unk_161be70_Self* self) {
+bool Unk_161be70(Unk_161be70_Self* self) {
     if (self->field_d0) {
         Unk_161bf00(self->field_d0.m_ptr->field_10, Unk_24533a0);
     }
-    Unk_1619ac0(self, self->field_b0->field_10->vf8());
+    return Unk_1619ac0(self, self->field_b0->field_10->vf8());
 }

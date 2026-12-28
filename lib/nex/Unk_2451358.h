@@ -7,23 +7,14 @@
 #include <nn/nex/RefCountedObject.h>
 #include <nn/nex/Unk_Chain.h>
 
+#include "Unk_15f1fc0.h"
+#include "Unk_15f1fc0_Map.h"
 #include "Unk_2450fd0.h"
 #include "Unk_2451170.h"
 #include "Unk_24510d8.h"
 #include "Unk_24519c8.h"
 #include "Unk_2451a80.h"
-
-// Two numbers for each entry, room for two of them.
-struct Unk_2451358_Entry {
-    u64 field_0;
-    u64 field_8;
-};
-struct Unk_2451358_Entries {
-    Unk_2451358_Entries() { m_items.reserve(2); }
-
-    std::vector<Unk_2451358_Entry, nn::nex::MemAllocator<Unk_2451358_Entry>> m_items;
-};
-PKMN_SIZE_ASSERT(Unk_2451358_Entries, 0x18);
+#include "Unk_2451ac8.h"
 
 // What the transport's chain keeps.
 struct Unk_2452e38_Element : public nn::nex::RefCountedObject {
@@ -84,11 +75,13 @@ public:
     ~Unk_2451358() override;
     void vf2() override;
     void vf3() override;
-    void vf4() override;
+    // 0x71015f2220
+    bool vf4(u16 port, u16* bound, bool advertise, u32 kind, bool a5, bool a6, bool a7, bool onlyExisting) override;
     void vf5() override;
     void vf6() override;
     void vf7() override;
-    void vf8() override;
+    // 0x71015f2a80
+    bool vf8(u32 kind, u16 port) override;
     void vf9() override;
     void vf10() override;
     void vf11() override;
@@ -104,7 +97,10 @@ public:
     void vf20() override;
     void vf21() override;
 
-    Unk_2451358_Entries field_2c8;
+    // 0x71015f1910: opens a socket.
+    bool Unk_15f1910(u16 port, u16* bound, u32 kind, bool a4, bool a5, bool a6);
+
+    Unk_15f1fc0_Map<Unk_15f1fc0_Key, Unk_2451ac8*> field_2c8;  // the sockets
     bool field_2e0;
     nn::nex::Unk_1618a20_Interfaces field_2e8;
     Unk_2451a80 field_2f8;

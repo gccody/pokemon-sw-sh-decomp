@@ -8,13 +8,6 @@
 
 #include "Unk_15f1fc0_Map.h"
 
-inline bool operator<(const Unk_15f1fc0_Key& a, const Unk_15f1fc0_Key& b) {
-    if (a.field_4 == b.field_4) {
-        return a.field_0 < b.field_0;
-    }
-    return a.field_4 < b.field_4;
-}
-
 struct Unk_15f1fc0_Self {
     u8 _0[0x2c8];
     Unk_15f1fc0_Map<Unk_15f1fc0_Key, void*> field_2c8;

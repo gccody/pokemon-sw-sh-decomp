@@ -8,90 +8,7 @@
 
 #include <list>
 
-#include "Unk_2451a80.h"
-
-// 0x71015b8d60: the time.
-Unk_244f0b0_Time Unk_15b8d60();
-
-namespace nn {
-namespace nex {
-
-// What a direction of the emulated network does to the packets.
-struct Unk_160dfa0_Settings {
-    u8 _0[0x28];
-};
-struct Unk_160dfa0_Emulation {
-    u8 _0[0xa0];
-    Unk_160dfa0_Settings field_a0;
-    Unk_160dfa0_Settings field_c8;
-};
-
-class NetworkEmulator {
-public:
-    // N2nn3nex15NetworkEmulator13NetworkPacketE
-    struct NetworkPacket {
-        NetworkPacket(const NetworkPacket&);
-        ~NetworkPacket() { m_data->Release(); }
-
-        Buffer* m_data;
-        InetAddress m_address;
-    };
-
-    explicit NetworkEmulator(const Unk_160dfa0_Settings* settings)
-        : m_modem(settings, Unk_15b8d60()), m_internet(settings), m_settings(settings) {}
-    ~NetworkEmulator();
-
-    // (vtable 0x7102452a28) A list of packets under way.
-    class Unk_2452a28 {
-    public:
-        explicit Unk_2452a28(const Unk_160dfa0_Settings* settings) : m_settings(settings) {}
-        virtual ~Unk_2452a28() {
-            while (!m_packets.empty()) {
-                m_packets.pop_front();
-            }
-        }
-        virtual void vf2();
-
-        std::list<NetworkPacket, MemAllocator<NetworkPacket>> m_packets;
-        const Unk_160dfa0_Settings* m_settings;
-    };
-    // N2nn3nex12VirtualModemINS0_15NetworkEmulator13NetworkPacketEEE
-    class Unk_2453028 : public Unk_2452a28 {
-    public:
-        Unk_2453028(const Unk_160dfa0_Settings* settings, const Unk_244f0b0_Time& time)
-            : Unk_2452a28(settings), m_time(time) {}
-        void vf2() override;
-
-        Unk_244f0b0_Time m_time;
-    };
-    // N2nn3nex15VirtualInternetINS0_15NetworkEmulator13NetworkPacketEEE
-    class Unk_2453088 : public Unk_2452a28 {
-    public:
-        explicit Unk_2453088(const Unk_160dfa0_Settings* settings) : Unk_2452a28(settings) {}
-        void vf2() override;
-    };
-
-    u64 _0;
-    Unk_2453028 m_modem;
-    Unk_2453088 m_internet;
-    const Unk_160dfa0_Settings* m_settings;
-};
-PKMN_SIZE_ASSERT(NetworkEmulator, 0x68);
-
-}  // namespace nex
-}  // namespace nn
-
-// N2nn3nex6SocketE's (vtable 0x71024533a8).
-class Unk_24533a8 {
-public:
-    Unk_24533a8(u32 kind, u32 a2);
-    virtual ~Unk_24533a8();
-    virtual void vf2();
-
-    u8 _8[0xd0];
-};
-PKMN_SIZE_ASSERT(Unk_24533a8, 0xd8);
-void Unk_1619730(void* socket);
+#include "Unk_2451ac8.h"
 
 // Another of the instances' tables: the one with the sockets' values.
 struct Unk_160dfa0_Values {
@@ -133,22 +50,6 @@ inline Unk_160dfa0_Instance* Unk_GetInstance() {
     }
     return *slot;
 }
-
-// N2nn3nex13QueuingSocketE: a socket through an emulated network.
-class Unk_2451ac8 : public Unk_24533a8 {
-public:
-    Unk_2451ac8(u32 kind, const nn::nex::Unk_160dfa0_Emulation* emulation, u32 a3);
-    ~Unk_2451ac8() override;
-
-    u32 field_d8;
-    nn::nex::NetworkEmulator field_e0;
-    nn::nex::NetworkEmulator field_148;
-    void* field_1b0;
-    Unk_2451a80 field_1b8;
-    bool field_1e8;
-};
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_1b8, 0x1b8);
-PKMN_OFFSET_ASSERT(Unk_2451ac8, field_1e8, 0x1e8);
 
 // 0x710160dfa0
 // NON_MATCHING: two of the second emulator's stores are in the other order.
