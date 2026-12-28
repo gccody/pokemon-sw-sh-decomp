@@ -5,6 +5,10 @@
 
 struct Unk_8947d0;
 struct Unk_8946f0_Self_88;
+class Unk_23a3638 {
+public:
+    bool Unk_6b9560();
+};
 struct Unk_8946f0_Self {
     u64 _0[0x11];
     Unk_8946f0_Self_88* field_88;
@@ -21,7 +25,7 @@ struct Unk_8946f0_Self {
     bool field_3ab;
     u8 _3ac[0xc];
     void* field_3b8;
-    void* field_3c0;
+    Unk_23a3638* field_3c0;
 };
 PKMN_OFFSET_ASSERT(Unk_8946f0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_8946f0_Self, field_148, 0x148);
@@ -40,17 +44,16 @@ PKMN_OFFSET_ASSERT(Unk_8946f0_Self_88, field_a50, 0xa50);
 void Unk_8a6520(void*);
 template <class T0>
 void Unk_fe43a0_Update(void*);
-u64 Unk_6b9560(void*);
-u64 Unk_898860(void*);
+void Unk_898860(void*);
 namespace nn {
 namespace oe {
-u64 GetCurrentFocusState();
+u32 GetCurrentFocusState();
 }
 }  // namespace nn
-u64 Unk_8985d0(void*, u32, u32);
+bool Unk_8985d0(void*, u32, u32);
 
 // 0x71008946f0
-u64 Unk_8946f0(void* a0) {
+void Unk_8946f0(void* a0) {
     Unk_8946f0_Self* self = static_cast<Unk_8946f0_Self*>(a0);
     void* p0 = self->field_3b8;
     if (p0 != nullptr) {
@@ -60,50 +63,27 @@ u64 Unk_8946f0(void* a0) {
     if (p1 != nullptr) {
         Unk_fe43a0_Update<Unk_8947d0>(p1);
     }
-    void* p2 = self->field_3c0;
-    u64 v0;
-    if (p2 != nullptr) {
-        u64 r0 = Unk_6b9560(p2);
-        v0 = r0;
-    } else {
-        v0 = 0;
-    }
+    if (self->field_3c0 != nullptr)
+        self->field_3c0->Unk_6b9560();
     Unk_8946f0_Self_88* p3 = self->field_88;
-    if (p3 == nullptr) {
-        return v0;
-    }
-    if (p3->field_a50 == 0) {
-        return v0;
-    }
+    if (p3 == nullptr || p3->field_a50 == 0)
+        return;
     if (self->field_3a9 != 0) {
-        return Unk_898860(self);
+        Unk_898860(self);
+        return;
     }
-    u64 r1 = nn::oe::GetCurrentFocusState();
-    u64 v1;
-    if (static_cast<u32>(r1) == 3) {
+    const u32 state = nn::oe::GetCurrentFocusState();
+    if (state == 3) {
         if (self->field_3a8 != 0) {
             self->field_3a8 = 0;
-            u64 r2 = Unk_8985d0(self, 1, 0);
-            v1 = r2;
-        } else {
-            v1 = r1;
+            Unk_8985d0(self, 1, 0);
         }
-    } else {
-        if (static_cast<u32>(r1) == 1 && self->field_3a8 == 0) {
-            self->field_3a8 = 1;
-            u64 r3 = Unk_8985d0(self, 0, 0);
-            v1 = r3;
-        } else {
-            v1 = r1;
-        }
+    } else if (state == 1 && self->field_3a8 == 0) {
+        self->field_3a8 = 1;
+        Unk_8985d0(self, 0, 0);
     }
-    if (self->field_368 != 1) {
-        return v1;
-    }
-    if (self->field_370 != 1) {
-        return v1;
-    }
+    if (self->field_368 != 1 || self->field_370 != 1)
+        return;
     *reinterpret_cast<u16*>(reinterpret_cast<u8*>(self) + 0x3a9) = 0x101;
     self->field_3ab = false;
-    return v1;
 }

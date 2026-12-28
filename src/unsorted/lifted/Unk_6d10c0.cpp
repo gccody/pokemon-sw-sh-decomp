@@ -78,7 +78,10 @@ PKMN_OFFSET_ASSERT(Unk_6d10c0_Self_40_0, field_80, 0x80);
 struct Unk_6d10c0_Self_1b0 {
     u64 _0[0x6];
 };
-void Unk_6b9560(void*);
+class Unk_23a3638 {
+public:
+    bool Unk_6b9560();
+};
 bool Unk_6b9d40(u64);
 bool Unk_6d18e0(void*, void*);
 extern "C" void* memmove(void*, const void*, unsigned long);
@@ -110,7 +113,7 @@ void Unk_6d10c0(void* a0) {
     if (self->field_f0 == nullptr) {
         return;
     }
-    Unk_6b9560(p0);
+    reinterpret_cast<Unk_23a3638*>(p0)->Unk_6b9560();
     if (!Unk_6b9d40(reinterpret_cast<u64>(p0))) {
         return;
     }
