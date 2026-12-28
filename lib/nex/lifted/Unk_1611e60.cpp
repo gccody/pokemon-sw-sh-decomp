@@ -10,17 +10,6 @@ namespace nn { namespace nex { struct String; } }
 struct nn::nex::InetAddress {
     ~InetAddress();
 };
-struct Unk_1611e60_Arg1 {
-    void* field_0;
-    void* field_8;
-    u8 _10[0x10];
-    u8 field_20[0x90];
-    u8 field_b0[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1611e60_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_1611e60_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_1611e60_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_1611e60_Arg1, field_b0, 0xb0);
 struct Unk_1618510_Self {
     u32 _0[0x3];
     u8 field_c[0x8];
@@ -93,8 +82,6 @@ PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_161e5f0_Arg1, field_28, 0x28);
-void Unk_1611e60(u64, void*);
-void Unk_15b9390(void*);
 namespace nn { namespace socket { void InetNtop(s32, const void*, char*, u32); }}
 void Unk_15bd510(void*, void*, u64);
 void Unk_15bbf60(void*);
@@ -104,21 +91,6 @@ Unk_15bbf10_Result* Unk_15bbf10(u64);
 namespace nn { namespace socket { u32 InetHtonl(u32); }}
 namespace nn { namespace socket { u32 InetNtohl(u32); }}
 u32 Unk_161e220(void*, void*, u64, void*, void*, u32);
-
-// 0x7101611e60
-void Unk_1611e60(u64 a0, void* a1) {
-    Unk_1611e60_Arg1* p1_ = static_cast<Unk_1611e60_Arg1*>(a1);
-    if (p1_ == nullptr) {
-        return;
-    }
-    Unk_1611e60(a0, p1_->field_0);
-    Unk_1611e60(a0, p1_->field_8);
-    nn::nex::InetAddress* p0 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_b0);
-    nn::nex::InetAddress* p1 = reinterpret_cast<nn::nex::InetAddress*>(p1_->field_20);
-    p0->~InetAddress();
-    p1->~InetAddress();
-    Unk_15b9390(p1_);
-}
 
 // 0x7101618510
 bool Unk_1618510(void* a0, void* a1, u64 a2) {
