@@ -58,6 +58,7 @@ struct Unk_24533a8_Driver {
     u8 _0[0x10];
     Unk_24533a8_User* field_10;
 };
+PKMN_SIZE_ASSERT(Unk_24533a8_Driver, 0x18);
 
 inline void Unk_SetTpt(nn::nex::StationURL& url, u32 kind) { Unk_15ea440(&url, reinterpret_cast<u64>("Tpt"), kind); }
 

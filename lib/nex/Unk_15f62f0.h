@@ -62,6 +62,7 @@ struct Unk_15f62f0_Guard {
     ~Unk_15f62f0_Guard() { m_section.vf4(); }
     nn::nex::CriticalSection& m_section;
 };
+PKMN_SIZE_ASSERT(Unk_15f62f0_Guard, 0x8);
 // Buffers to use again.
 class Unk_15f62f0_Pool {
 public:

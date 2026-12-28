@@ -40,6 +40,7 @@ public:
         }
         return false;
     }
+    void erase(iterator it) { m_items.erase(it); }
     void erase(const K& key) {
         iterator it = find(key);
         if (it != m_items.end()) {

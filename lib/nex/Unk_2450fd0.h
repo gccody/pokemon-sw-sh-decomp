@@ -63,10 +63,11 @@ PKMN_SIZE_ASSERT(Unk_24511e8, 0x30);
 
 // What the emulated network does to the packets in one direction
 // (N2nn3nex21OutputEmulationDeviceE names the class of its slot 2).
-class Unk_24527f8_Base : public nn::nex::RootObject {
+class Unk_24527f8_Base : public nn::nex::Unk_15b6dc0_Object {
 public:
     Unk_24527f8_Base() : field_8(false), field_10(0), field_18(0xffffffff), field_20(0) {}
-    ~Unk_24527f8_Base() override {}
+    // 0x71015e8a50
+    virtual ~Unk_24527f8_Base() {}
     // 0x710160fdc0
     virtual void vf2();
 

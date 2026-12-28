@@ -20,6 +20,7 @@ struct Unk_15c0230_Event {
 
     u8 _0[0x10];
 };
+PKMN_SIZE_ASSERT(Unk_15c0230_Event, 0x10);
 
 class Unk_2451268_Base {
 public:
