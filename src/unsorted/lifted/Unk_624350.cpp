@@ -2183,22 +2183,6 @@ void FinalizeTimerEvent(nn::os::TimerEventType*);
 }
 }  // namespace nn
 
-// 0x7100624350
-void Unk_624350(void* a0, u64 a1) {
-    new (a0) Unk_239cc70(a1, 0);
-    static_cast<Unk_239cc70*>(a0)->field_70 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_6240a0));
-    static_cast<Unk_239cc70*>(a0)->field_50 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_619b70));
-    static_cast<Unk_239cc70*>(a0)->field_58 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_619b80_update));
-    static_cast<Unk_239cc70*>(a0)->field_60 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_619b90_set));
-    static_cast<Unk_239cc70*>(a0)->field_68 =
-        reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_619ba0_set));
-    new (a0) Unk_239d3f8;
-}
-
 // 0x7100635340
 Unk_635340_Self_58* Unk_635340(void* a0) {
     Unk_635340_Self* self = static_cast<Unk_635340_Self*>(a0);

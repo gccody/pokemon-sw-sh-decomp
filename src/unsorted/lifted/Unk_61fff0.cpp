@@ -1406,11 +1406,6 @@ u64 Unk_621100(void* a0) {
     return r3;
 }
 
-// 0x71006222b0
-Unk_239d210::Unk_239d210(u64 a0, u32 a1) : Unk_239cc70(a0, 0) {
-    field_44 = a1;
-}
-
 // 0x7100623590
 void Unk_623590(void* a0, void* a1) {
     Unk_623590_Self* self = static_cast<Unk_623590_Self*>(a0);

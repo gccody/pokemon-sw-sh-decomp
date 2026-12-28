@@ -13,6 +13,7 @@
 #include "gflib3/Unk_5cf870.h"
 #include "gflib3/Unk_63e320.h"
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_239cc00.h"
 #include "unsorted/Unk_d0c0.h"
 
 // gflib3's class with vtable 0x710239c110 (src/unsorted/Unk_ed9250.cpp).
@@ -101,9 +102,12 @@ Unk_239e8d0::Unk_239e8d0(const Unk_239e8d0_Kind& kind)
     field_130 = Unk_239a418_Ref<Unk_239a418>();
 }
 
-// What makes the constants (vtables 0x710239c7b8 and 0x710239e9e8).
-void Unk_612020(void* self, u64 heap, u32 count);
-extern void* const Unk_239e9d8[];
+// What makes the constants.
+class Unk_239e9d8 : public Unk_239c7a8 {
+public:
+    Unk_239e9d8(u64 allocator, u32 count) : Unk_239c7a8(allocator, count) {}
+    void vf2() override;
+};
 
 void Unk_689160(void* self, void* callbacks, u64 source);
 void Unk_602710(void* self, void* pass);
@@ -133,14 +137,6 @@ inline u8* Unk_Put(u8* to, const s32& stride, const T& item) {
     return to + stride;
 }
 
-struct Unk_645e70_Source {
-    Unk_645e70_Source(Unk_239a418_Allocator* allocator, u32 count) {
-        Unk_612020(this, reinterpret_cast<u64>(allocator), count);
-        field_0[0] = reinterpret_cast<u64>(Unk_239e9d8 + 2);
-    }
-    u64 field_0[4];
-};
-
 static inline void Unk_SetVertices(Unk_239c568& drawn,
                                    const Unk_239c490_Attribute* attributes,
                                    s32 count,
@@ -162,7 +158,7 @@ void Unk_239e8d0::Unk_645e70(void* arg1) {
         Unk_236d2e8 shader;
         Unk_LoadShader(shader, Unk_5be980_Path(Unk_27736f8, "shader/blend_cubemap.bnsh").Name(),
                        Unk_LoaderAllocator(), Unk_Memory());
-        Unk_645e70_Source source(allocator, 1);
+        Unk_239e9d8 source(reinterpret_cast<u64>(allocator), 1);
         Unk_689160(field_270.m_ptr, &shader, reinterpret_cast<u64>(&source));
         const u32 count = field_268 * 6;
         field_278 = Unk_239a4c0_Ref<Unk_239c658>(Unk_New().Create<Unk_239c658>(field_8, count));
