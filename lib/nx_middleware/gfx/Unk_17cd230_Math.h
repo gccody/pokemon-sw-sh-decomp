@@ -67,9 +67,11 @@ static inline void Unk_17cd230_SinCos(f32* sin, f32* cos, f32 radian) {
     }
     f32 x2 = x * x;
     const f32* s = SinCoefficients;
+    f32 sine = x * (((((-s[0] * x2 + s[1]) * x2 - s[2]) * x2 + s[3]) * x2 - s[4]) * x2 + 1.0f);
     const f32* c = CosCoefficients;
-    *sin = x * (((((-s[0] * x2 + s[1]) * x2 - s[2]) * x2 + s[3]) * x2 - s[4]) * x2 + 1.0f);
-    *cos = sign * (((((-c[0] * x2 + c[1]) * x2 - c[2]) * x2 + c[3]) * x2 - c[4]) * x2 + 1.0f);
+    f32 cosine = sign * (((((-c[0] * x2 + c[1]) * x2 - c[2]) * x2 + c[3]) * x2 - c[4]) * x2 + 1.0f);
+    *sin = sine;
+    *cos = cosine;
 }
 
 static inline void Unk_17cd230_PutX(float32x4_t* v, f32 x) { *v = vsetq_lane_f32(x, *v, 0); }
