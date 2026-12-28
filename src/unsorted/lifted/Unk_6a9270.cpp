@@ -151,14 +151,6 @@ Unk_23a2970::Unk_23a2970() {
     field_40 = 0;
 }
 
-// 0x71006aa4c0
-void Unk_6aa4c0(void* a0) {
-    Unk_6aa4c0_Self* self = static_cast<Unk_6aa4c0_Self*>(a0);
-    new (self) Unk_23a2ab0;
-    new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_10)->Unk_15bc310();
-}
-
 // 0x71006aa4f0
 void Unk_6aa4f0(void* a0) {
     Unk_6aa4f0_Self* self = static_cast<Unk_6aa4f0_Self*>(a0);
@@ -228,14 +220,5 @@ void Unk_6aa8d0(void* a0) {
         self->field_18 = v0;
         Unk_15b9390(reinterpret_cast<void*>(v0));
     }
-    Unk_15b6e10(self);
-}
-
-// 0x71006aa910
-void Unk_6aa910(void* a0) {
-    Unk_6aa910_Self* self = static_cast<Unk_6aa910_Self*>(a0);
-    new (self) Unk_23a2ab0;
-    new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_10)->Unk_15bc310();
     Unk_15b6e10(self);
 }
