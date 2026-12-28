@@ -69,14 +69,17 @@ struct Unk_15dcdc0_Self_318 {
     u8 field_10[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_15dcdc0_Self_318, field_10, 0x10);
-void Unk_15daa60(void*, bool);
+class Unk_2450be8 {
+public:
+    void Unk_15daa60(bool ok);
+};
 u64 Unk_15ea560(void*, u64, u64);
 void Unk_15dd760(void*, u32, Unk_15bbc10);
 extern u8 Unk_1f3c0ff __attribute__((visibility("hidden")));
 
 // 0x71015dcdc0
 void Unk_15dcdc0(void* a0) {
-    Unk_15daa60(a0, true);
+    static_cast<Unk_2450be8*>(a0)->Unk_15daa60(true);
     u32 v0 = Unk_15ea560(static_cast<nn::nex::Job*>(a0)->field_318->field_10, reinterpret_cast<u64>(&Unk_1f3c0ff), 0);
     if (v0 != 0) {
         Unk_15dcdc0_Self_c0* p0 = static_cast<nn::nex::Job*>(a0)->field_c0;

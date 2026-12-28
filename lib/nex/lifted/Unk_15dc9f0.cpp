@@ -165,15 +165,6 @@ PKMN_OFFSET_ASSERT(Unk_15dc9f0_Self_318, field_79, 0x79);
 struct nn::nex::InetAddress {
     void Unk_1618170();
 };
-struct Unk_15dc9f0_Local60 {
-    u64 _0[0x1];
-    u64 field_8;
-    u64 field_10;
-    const char* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15dc9f0_Local60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15dc9f0_Local60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15dc9f0_Local60, field_18, 0x18);
 struct Unk_15dc9f0_Self_e0_118 {
     Unk_15dc9f0_Self_e0_118_Links field_0;
     Unk_15dc9f0_Self_e0_118_10* field_10;
@@ -191,11 +182,6 @@ PKMN_OFFSET_ASSERT(Unk_15dc9f0_Self_e0, field_110, 0x110);
 struct Unk_15dc9f0_Local60_ {
     u64 _0[0x4];
 };
-struct Unk_244dbc8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244dbc8() {}
-};
 void Unk_15d7110(void*, void*);
 void Unk_15dadb0(void*, void*, void*);
 bool Unk_15bbc90_check(const Unk_15bbc90*, const Unk_15bbc90_arg1*);
@@ -204,10 +190,16 @@ void Unk_15dcc60(void*);
 void Unk_15e9b40(void*);
 void Unk_1618200(void*, void*);
 void Unk_1618410_call(Unk_1618410*, u16);
-void Unk_15db1b0(void*);
+class Unk_2450be8 {
+public:
+    void Unk_15db1b0();
+    void Unk_15dc9f0();
+};
+inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 
 // 0x71015dc9f0
-void Unk_15dc9f0(void* a0) {
+void Unk_2450be8::Unk_15dc9f0() {
+    void* a0 = this;
     Unk_15dc9f0_Self_e0* p0 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_e0;
     Unk_15dc9f0_Self_e0_118* p1 = reinterpret_cast<Unk_15dc9f0_Self_e0_118*>(p0->field_110.field_8);
     Unk_15dc9f0_Self_318* p2 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_318;
@@ -269,5 +261,5 @@ void Unk_15dc9f0(void* a0) {
         static_cast<nn::nex::StepSequenceJob*>(a0)->field_310 = 0;
     }
     static_cast<nn::nex::StepSequenceJob*>(a0)->field_318 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_318->field_8;
-    static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(nn::nex::StepSequenceJob::Step(&Unk_15db1b0, ""));
+    static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(nn::nex::StepSequenceJob::Step(reinterpret_cast<void (*)(void*)>(Unk_StepAddress(&Unk_2450be8::Unk_15db1b0)), ""));
 }
