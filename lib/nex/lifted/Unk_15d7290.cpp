@@ -107,11 +107,11 @@ struct Unk_244dbc8 {
     virtual void vf1();
     Unk_244dbc8() {}
 };
-bool Unk_15dc500(void*);
-void Unk_15db1b0(void*);
 class Unk_2450be8 {
 public:
     void Unk_15da450();
+    void Unk_15db1b0();
+    bool Unk_15dc500();
 };
 inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 u32* Unk_6a5230(void*);
@@ -156,7 +156,7 @@ void Unk_15dd0c0(void* a0) {
         if (Unk_GetInstance<Unk_15dd0c0_S2, 0x18>()->field_10->field_198 != 0) {
             {
                 nn::nex::StationURL l0;
-                if (!Unk_15dc500(a0)) {
+                if (!static_cast<Unk_2450be8*>(a0)->Unk_15dc500()) {
                     if (static_cast<nn::nex::StepSequenceJob*>(a0)->field_310 != 0) {
                         Unk_15dd0c0_Self_318* p1 = static_cast<nn::nex::StepSequenceJob*>(a0)->field_318;
                         nn::nex::InetAddress* p2 = reinterpret_cast<nn::nex::InetAddress*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_280);
@@ -179,7 +179,7 @@ void Unk_15dd0c0(void* a0) {
                 }
                 Unk_15dd0c0_Locald0 l1;
                 new (&l1) Unk_244dbc8;
-                l1.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_15db1b0));
+                l1.field_8 = Unk_StepAddress(&Unk_2450be8::Unk_15db1b0);
                 l1.field_10 = 0;
                 l1.field_18 = "";
                 static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l1));
