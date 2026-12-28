@@ -23,6 +23,7 @@ class Unk_e4a650_Object : public Unk_239a418_Base, public Unk_e4a650_Interface {
 public:
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Object, 0x8);
 
 // A reference: dropped, then taken over from the other.
 class Unk_e4a650_Ref {
@@ -46,6 +47,7 @@ public:
 
     Unk_e4a650_Interface* m_ptr;
 };
+PKMN_SIZE_ASSERT(Unk_e4a650_Ref, 0x8);
 using Unk_e4a650_List = std::vector<Unk_e4a650_Ref, Unk_2771620_Allocator<Unk_e4a650_Ref>>;
 
 // A lock with an owner thread, as Unk_2778770.

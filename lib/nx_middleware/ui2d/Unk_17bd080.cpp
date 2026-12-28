@@ -67,6 +67,7 @@ struct Unk_17bd080_Pair {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_17bd080_Pair, 0x10);
 
 // A material's constant buffer.
 struct Unk_17bd080_Buffer {

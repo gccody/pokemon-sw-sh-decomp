@@ -261,6 +261,8 @@ struct Unk_2771620_Scope {
     ~Unk_2771620_Scope() { m_stack->count--; }
     Stack* m_stack;
 };
+PKMN_SIZE_ASSERT(Unk_2771620_Scope::Stack, 0x88);
+PKMN_SIZE_ASSERT(Unk_2771620_Scope, 0x8);
 
 template <class T>
 inline void Unk_1030020_Add(T* object, u64 id) {

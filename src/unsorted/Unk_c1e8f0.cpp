@@ -346,6 +346,7 @@ struct Unk_5e3870 {
     void* field_0;
     Unk_239a418_Ref<Unk_239a360> field_8;
 };
+PKMN_SIZE_ASSERT(Unk_5e3870, 0x10);
 struct Unk_c20550_Obj {
     u8 _0[0x190];
     const u8* field_190;

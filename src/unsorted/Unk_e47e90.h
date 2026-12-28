@@ -20,6 +20,7 @@ class Unk_e47e90_Object : public Unk_239a418_Base, public Unk_e47e90_Interface {
 public:
     Unk_239a418_Ref<Unk_239a418_Handle> m_handle;
 };
+PKMN_SIZE_ASSERT(Unk_e47e90_Object, 0x8);
 using Unk_e47e90_List =
     std::vector<Unk_e47e90_Interface*, Unk_2771620_Allocator<Unk_e47e90_Interface*>>;
 class Unk_27771c8 : public Unk_239a418 {

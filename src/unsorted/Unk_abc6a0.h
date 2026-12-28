@@ -33,10 +33,12 @@ struct Unk_abc6a0_Entry {
     void* field_0;
     Unk_239a418_Ref<Unk_2432540> field_8;
 };
+PKMN_SIZE_ASSERT(Unk_abc6a0_Entry, 0x10);
 struct Unk_abc6a0_EntryRef {
     Unk_abc6a0_EntryRef(const Unk_abc6a0_EntryRef&);
     const Unk_abc6a0_Entry* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_abc6a0_EntryRef, 0x8);
 void Unk_13149a0(void* a0, u32 a1, void* a2);
 struct Unk_1311c60;
 void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);

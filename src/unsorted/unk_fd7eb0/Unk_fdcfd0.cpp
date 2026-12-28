@@ -32,6 +32,7 @@ struct Unk_1052ca0_Return {
     Unk_1052ca0_Return(const Unk_1052ca0_Return&);
     const Unk_1052ca0_Entry* field_0;
 };
+PKMN_SIZE_ASSERT(Unk_1052ca0_Return, 0x8);
 
 struct Unk_fdcfd0_State {
     u8 _0[0x8];
