@@ -5,6 +5,18 @@
 #include <types.h>
 #include "Unk_15b7a90.h"
 
+namespace nn {
+namespace time {
+struct PosixTime {
+    u64 value;
+};
+PKMN_SIZE_ASSERT(PosixTime, 0x8);
+struct StandardUserSystemClock {
+    static u32 GetCurrentTime(PosixTime* time);
+};
+}  // namespace time
+}  // namespace nn
+
 struct Unk_b077d0_Time {
     u64 field_0;
 };
@@ -46,8 +58,6 @@ u64 Unk_15b8140(const Unk_b077d0_Time* date) {
 // The date of a number of seconds since a day, which is given by its Julian day number.
 inline u64 Unk_Date(u64 seconds, s32 epoch) {
     const s32 days = static_cast<s64>(seconds) / 86400;
-    const u64 minutes = seconds / 60;
-    const u64 hours = seconds / 3600;
     s32 l = days + 68569 + epoch;
     const s32 n = 4 * l / 146097;
     l -= (146097 * n + 3) / 4;
@@ -58,19 +68,35 @@ inline u64 Unk_Date(u64 seconds, s32 epoch) {
     l = j / 11;
     const s32 month = j + 2 - 12 * l;
     const s32 year = 100 * (n - 49) + i + l;
-    return ((static_cast<u64>(year) << 26) & 0xfffc000000) | ((month << 22) & 0x3c00000) | ((day << 17) & 0x3e0000) |
-           ((hours % 24) << 12) | ((minutes % 60) << 6) | ((seconds % 60) & 0x3f);
+
+    u64 date = 0;
+    date |= (static_cast<u64>(day) << 17) & 0x3e0000;
+    date |= (static_cast<u64>(month) << 22) & 0x3c00000;
+    date |= (static_cast<u64>(year) << 26) & 0xfffc000000;
+    date |= (seconds / 3600 % 24) << 12;
+    date |= (seconds / 60 % 60) << 6;
+    date |= (seconds % 60) & 0x3f;
+    return date;
 }
 
 // The date of a number of seconds since 1970.
-// NON_MATCHING: the same operations, scheduled in another order.
 // 0x71015b7b30
 void Unk_15b7b30(void* date, void* seconds) {
     static_cast<Unk_15b7b20*>(date)->m_value = Unk_Date(*static_cast<const u64*>(seconds), 2440588);
 }
 
+// The present time, or the date that stands for none if the clock can't be read.
+// 0x71015b83e0
+void Unk_15b83e0(void* time) {
+    nn::time::PosixTime now;
+    if (nn::time::StandardUserSystemClock::GetCurrentTime(&now) != 0) {
+        *static_cast<u64*>(time) = *Unk_27f2a18;
+    } else {
+        *static_cast<u64*>(time) = Unk_Date(now.value, 2440588);
+    }
+}
+
 // The date of a number of seconds since 2000.
-// NON_MATCHING: the same operations, scheduled in another order.
 // 0x71015b85e0
 Unk_15b7b20 Unk_15b85e0(u64 seconds) {
     return Unk_15b7b20(Unk_Date(seconds, 2451545));
