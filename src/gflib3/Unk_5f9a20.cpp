@@ -18,10 +18,12 @@
 struct Unk_5fa4e0_Value {
     u64 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_5fa4e0_Value, 0x8);
 struct Unk_5fa710 {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_5fa710, 0x10);
 extern template size_t Unk_2771620_Map<u64, Unk_5fa4e0_Value>::__table::__erase_unique(const u64&);
 extern template void
 std::vector<Unk_5fa710, Unk_2771620_Allocator<Unk_5fa710>>::__push_back_slow_path<Unk_5fa710>(

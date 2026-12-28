@@ -76,6 +76,7 @@ struct Unk_6984c0_Params {
     f32 field_8;
     f32 field_c;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_Params, 0x10);
 struct Unk_6984c0_Light {
     u8 _0[0x2a0];
     bool field_2a0;
@@ -90,6 +91,7 @@ struct Unk_6984c0_Object {
     u8 _0[0x78];
     Unk_6984c0_Light* field_78;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_Object, 0x80);
 struct Unk_6984c0_Constants {
     f32 field_0[4];
     f32 field_10;
@@ -97,20 +99,24 @@ struct Unk_6984c0_Constants {
     f32 field_18;
     f32 field_1c;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_Constants, 0x20);
 struct Unk_6984c0_Size {
     u8 _0[0xc8];
     f32 field_c8;
     f32 field_cc;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_Size, 0xd0);
 struct Unk_6984c0_View {
     u8 _0[0x270];
     Unk_6984c0_Size* field_270;
     Unk_239a418_Handle* field_278;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_View, 0x280);
 struct Unk_6984c0_Shader {
     u8 _0[0xe0];
     void* field_e0;
 };
+PKMN_SIZE_ASSERT(Unk_6984c0_Shader, 0xe8);
 struct Unk_6984c0_Self {
     u8 _0[0x60];
     Unk_5efcd0_CommandList* field_60;
