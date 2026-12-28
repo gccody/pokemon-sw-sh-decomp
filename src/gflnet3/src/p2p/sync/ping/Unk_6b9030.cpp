@@ -36,6 +36,23 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23a3660, field_168, 0x168);
 
+// The vector's push_back.
+void Unk_6bbc20(void* self, void* callable);
+
+// 0x71006b9a20
+void Unk_23a3638::Unk_6b9a20() {
+    for (u64 peer : field_20) {
+        Unk_6b89b0_Callable<bool()> callable([this, peer] {
+            if (field_18.m_ptr == nullptr)
+                return true;
+            Unk_6b8ad0_Message<pb::PingSynced> pingSynced(field_8);
+            return field_18.m_ptr->Unk_6bba00(*pingSynced.get(), peer);
+        });
+        if (!callable())
+            Unk_6bbc20(field_d0, &callable);
+    }
+}
+
 // 0x71006ba1e0
 bool Unk_23a3660::Unk_6ba1e0(const pb::Ping& ping, u64 peer) {
     return Unk_6b89b0(Unk_6bb510(ping, field_8), peer);
