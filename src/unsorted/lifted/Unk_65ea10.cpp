@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_674120.h"
+
 struct Unk_65dc80;
 struct Unk_65dcc0;
 struct Unk_65dd50;
@@ -486,7 +488,7 @@ void StartThread(ThreadType*);
 }  // namespace nn
 void Unk_668bc0(void*, u32, u32);
 void Unk_3047c0(s32, void*);
-void Unk_674120(void*, u64, void*);
+void Unk_674120(void*, u64, Unk_674120_Placement);
 extern u32 Unk_2385820;
 extern u8 Unk_27787b8;
 bool Unk_67b6c0(u64, void*);
@@ -759,7 +761,7 @@ bool Unk_674f30(void* a0, u64 a1, void* a2) {
     l1.field_10 = 0x3f800000;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l1) + 0x1c) = 0;
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l1) + 0x14) = 0;
-    Unk_674120(p4, a1, &l1);
+    Unk_674120(p4, a1, reinterpret_cast<const Unk_674120_Placement&>(l1));
     return true;
 }
 
