@@ -5,9 +5,11 @@
 #include <nn/util.h>
 
 #include "battle/battle_scene/Unk_23c4ef0_Seq.h"
+#include "battle/battle_scene/Unk_23c4ef0_Turn.h"
 #include "battle/battle_scene/Unk_9901f0.h"
 
 bool Unk_960610(void*, u32, u32);
+void Unk_9619d0(void* owner, u32 place, void* pos, void* rot);
 void Unk_960730(void*, void*, void*, void*, void*, u32);
 void Unk_960bc0(void*, void*, void*, void*, void*, u32);
 
@@ -148,6 +150,54 @@ void Unk_a39390(void* seq, void* self, void* cmd, u32 kind) {
         position.v = Unk_960730_Mix(camera->field_30.v, position.v, info.field_20 * 0.01f);
         target.v = Unk_960730_Mix(camera->field_40.v, target.v, info.field_20 * 0.01f);
     }
+    if (frames == 0) {
+        Unk_9a71a0_set(camera, reinterpret_cast<const Unk_9a71a0_arg1*>(&position),
+                       reinterpret_cast<const Unk_9a71a0_arg2*>(&target));
+        if (value != 0.0f)
+            Unk_9a7240_set(reinterpret_cast<Unk_9a7240*>(camera), value);
+    } else {
+        Unk_239a418_Ref<Unk_239a418> object(Unk_23c4ef0_Make<Unk_23c32e0>(
+            static_cast<Unk_239a418_Allocator*>(owner->field_d8), camera, &position, &target,
+            value != 0.0f ? static_cast<f32>(value) : camera->field_54, frames,
+            static_cast<u32>(ease)));
+        Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
+        list.m_ptr->Unk_142a660(object, 0x40);
+    }
+}
+
+// 0x7100a39eb0
+void Unk_a39eb0(void* seq, void* self, void* cmd, u32 kind) {
+    Unk_23c4ef0_Owner* owner = static_cast<Unk_23c4ef0_Owner*>(self);
+    s32 frames = Unk_23c4ef0_Frames(static_cast<const u64*>(cmd)) / 2;
+    Unk_23c4ef0_Vec position;
+    Unk_23c4ef0_Vec target;
+    f32 value;
+    s32 place;
+    s32 ease;
+    bool flip;
+    bool turn;
+    Unk_23c4ef0_ReadS32(seq, &place);
+    Unk_23c4ef0_ReadVec(seq, &position);
+    Unk_23c4ef0_ReadVec(seq, &target);
+    Unk_23c4ef0_ReadF32(seq, &value);
+    Unk_23c4ef0_ReadBool(seq, &flip);
+    Unk_23c4ef0_ReadBool(seq, &turn);
+    Unk_23c4ef0_ReadS32(seq, &ease);
+    Unk_9a71a0* camera = Unk_23c4ef0_Camera(owner, kind);
+    Unk_23c4ef0_Vec pos;
+    Unk_23c4ef0_Vec rot;
+    Unk_9619d0(owner, place, &pos, &rot);
+    u32 side = owner->Unk_952670(place == 1 || place == 2 ? 2 : 0, 0);
+    if (flip && Unk_960610(owner, side, side)) {
+        Unk_23c4ef0_FlipX(position.v);
+        Unk_23c4ef0_FlipX(target.v);
+    }
+    if (turn) {
+        Unk_23c4ef0_Turn(position.v, -vgetq_lane_f32(rot.v, 1));
+        Unk_23c4ef0_Turn(target.v, -vgetq_lane_f32(rot.v, 1));
+    }
+    position.v = position.v + pos.v;
+    target.v = pos.v + target.v;
     if (frames == 0) {
         Unk_9a71a0_set(camera, reinterpret_cast<const Unk_9a71a0_arg1*>(&position),
                        reinterpret_cast<const Unk_9a71a0_arg2*>(&target));
