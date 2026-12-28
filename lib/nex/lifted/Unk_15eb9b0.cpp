@@ -32,64 +32,8 @@ struct nn::nex::CriticalSection {
     virtual void vf4();
     ~CriticalSection();
 };
-struct Unk_2452d08 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    Unk_2452d08() {}
-};
-struct Unk_2451110 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2451110() {}
-};
-struct Unk_2451130 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_2451130() {}
-};
-struct Unk_15eba50_Self {
-    u8 _0[0x28];
-    u8 field_28[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15eba50_Self, field_28, 0x28);
-struct Unk_15ebba0_Self {
-    u8 _0[0x60];
-    u8 field_60[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ebba0_Self, field_60, 0x60);
-struct Unk_15ebfc0_Self {
-    u8 _0[0x10];
-    u8 field_10[0x90];
-    u8 field_a0[0x90];
-    u8 field_130[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ebfc0_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15ebfc0_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_15ebfc0_Self, field_130, 0x130);
 struct nn::nex::InetAddress {
     ~InetAddress();
-};
-struct Unk_2451170 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    Unk_2451170() {}
 };
 struct Unk_15eddd0_Self_320;
 struct Unk_2451268_0 {
@@ -245,33 +189,6 @@ struct Unk_23a2630 {
     virtual void vf1();
     Unk_23a2630() {}
 };
-struct Unk_1618a40_Self {
-    u8 _0[0x10];
-    u8 field_10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_1618a40_Self, field_10, 0x10);
-struct Unk_24534e8 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    Unk_24534e8() {}
-};
-void Unk_15ceec0(void*, nn::nex::PseudoGlobalVariableRoot*);
-extern u8 Unk_27f3828;
 void Unk_15bbef0_signal(Unk_15bbdb0*);
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
 void Unk_15ee6e0(void*, u16);
@@ -413,12 +330,4 @@ void Unk_16178e0(void* a0) {
     new (reinterpret_cast<u8*>(self) + 0x140) Unk_23a2630;
     reinterpret_cast<nn::nex::String*>(self->field_140)->Unk_15bc310();
     Unk_1628340(self->field_10);
-}
-
-// 0x7101618a40
-void Unk_1618a40(void* a0) {
-    Unk_1618a40_Self* self = static_cast<Unk_1618a40_Self*>(a0);
-    new (self) Unk_24534e8;
-    new (reinterpret_cast<u8*>(self) + 0x10) Unk_23a2630;
-    reinterpret_cast<nn::nex::String*>(self->field_10)->Unk_15bc310();
 }
