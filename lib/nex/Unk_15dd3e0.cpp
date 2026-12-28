@@ -9,6 +9,7 @@
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/StationURL.h>
+#include <nn/nex/Unk_15bbc10.h>
 
 #include "core/Pacer.h"
 
@@ -66,15 +67,31 @@ struct Unk_15dd3e0_Entry {
     nn::nex::StationURL field_8;
 };
 
+// What keeps the stations' URLs and their probes.
 struct Unk_15dd3e0_Self {
-    u8 _0[0x50];
+    // 0x71015dbdc0
+    bool Unk_15dbdc0(nn::nex::StationURL url);
+    bool Unk_HasRelay() const;
+
+    u8 _0[0x10];
+    void* field_10;
+    u8 _18[0x20];
+    std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>> field_38;
     Unk_2451248 field_50;
     Unk_2451248 field_70;
-    u8 _90[0xc0];
+    u8 _90[0xb8];
+    u32 field_148;
     std::map<u32, Unk_15dd3e0_Entry, std::less<u32>, nn::nex::MemAllocator<std::pair<const u32, Unk_15dd3e0_Entry>>> field_150;
+    nn::nex::String field_168;
+    u16 field_190;
+    bool field_192;
 };
+PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_150, 0x150);
+PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_168, 0x168);
+PKMN_OFFSET_ASSERT(Unk_15dd3e0_Self, field_190, 0x190);
 
 // The first with bit 1 of its type unset.
 inline const Unk_2451228* Unk_FindType(const Unk_2451248& found) {
@@ -196,4 +213,118 @@ Unk_2451228* Unk_15dfb50(Unk_2451248* probes, nn::nex::StationURL* url) {
         }
     }
     return nullptr;
+}
+
+// What the transport's object says of itself.
+struct Unk_15dbdc0_Settings {
+    u8 _0[0x10];
+    bool field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_15dbdc0_Settings, field_10, 0x10);
+class Unk_15dbdc0_Object {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual Unk_15dbdc0_Settings* vf16();
+};
+struct Unk_15dbdc0_Transport {
+    u8 _0[0xe8];
+    Unk_15dbdc0_Object* field_e8;
+};
+PKMN_OFFSET_ASSERT(Unk_15dbdc0_Transport, field_e8, 0xe8);
+struct Unk_15dbdc0_Holder {
+    u8 _0[0x10];
+    Unk_15dbdc0_Transport* field_10;
+};
+PKMN_OFFSET_ASSERT(Unk_15dbdc0_Holder, field_10, 0x10);
+
+struct Unk_15bacc0;
+struct Unk_15bacd0;
+struct Unk_15b9280;
+void Unk_15bacc0_set(Unk_15bacc0*, u32);
+void Unk_15bacd0_set(Unk_15bacd0*, u32);
+void* Unk_15b9280_get(const Unk_15b9280*);
+void* Unk_15b8ec0();
+Unk_15bbc10 Unk_15ea440(void* url, u64 name, u64 value);
+
+inline void Unk_Log() {
+    Unk_15bacc0_set(static_cast<Unk_15bacc0*>(Unk_15b9280_get(reinterpret_cast<const Unk_15b9280*>(Unk_15b8ec0()))), 2);
+    Unk_15bacd0_set(static_cast<Unk_15bacd0*>(Unk_15b9280_get(reinterpret_cast<const Unk_15b9280*>(Unk_15b8ec0()))), 2);
+}
+inline void Unk_SetField(nn::nex::StationURL& url, const char* name, u64 value) {
+    Unk_15ea440(&url, reinterpret_cast<u64>(name), value);
+}
+inline void Unk_SetText(nn::nex::StationURL& url, const char* name, const nn::nex::String& value) {
+    {
+        nn::nex::String key(name);
+        url.field_30.erase(key);
+    }
+    nn::nex::String key;
+    Unk_15bc1e0(&key, name, static_cast<size_t>(-1));
+    url.field_30[std::move(key)] = value;
+}
+inline u32 Unk_GetId(const nn::nex::StationURL& url) { return Unk_GetField(url, "RVCID"); }
+typedef std::list<nn::nex::StationURL, nn::nex::MemAllocator<nn::nex::StationURL>> Unk_Urls;
+inline bool Unk_Has(const Unk_2451248& probes, u32 id) {
+    for (auto it = probes.begin(); probes.end() != it; ++it) {
+        if (Unk_GetId(it->m_url) == id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline Unk_Urls::iterator Unk_FindUrl(Unk_Urls::iterator it, Unk_Urls::iterator end, const nn::nex::StationURL& url) {
+    for (; end != it; ++it) {
+        if (Unk_GetId(*it) == Unk_GetId(url)) {
+            break;
+        }
+    }
+    return it;
+}
+inline bool Unk_HasUrl(Unk_Urls& urls, const nn::nex::StationURL& url) {
+    return urls.end() != Unk_FindUrl(urls.begin(), urls.end(), url);
+}
+inline bool Unk_15dd3e0_Self::Unk_HasRelay() const {
+    return !Unk_15bc5d0(field_168.m_ptr, "") && field_190 != 0 && field_192;
+}
+
+// Keeps the station's URL unless it, or a probe of it, is kept already. The
+// URL gets the number "PRID" and, if they're set, the fields "Rsa" and "Rsp".
+// 0x71015dbdc0
+bool Unk_15dd3e0_Self::Unk_15dbdc0(nn::nex::StationURL url) {
+    Unk_ScopedCoreLock lock;
+    if (field_10 == nullptr || Unk_GetId(url) == 0) {
+        return false;
+    }
+    Unk_Log();
+    Unk_SetField(url, "PRID", field_148++);
+    if (Unk_GetSingleton<Unk_15dbdc0_Holder, 1>()->field_10->field_e8->vf16()->field_10 && Unk_HasRelay()) {
+        Unk_Log();
+        Unk_SetField(url, "R", 1);
+        Unk_SetText(url, "Rsa", field_168);
+        Unk_SetField(url, "Rsp", field_190);
+    }
+    if (Unk_HasUrl(field_38, url)) {
+        return false;
+    }
+    if (Unk_Has(field_50, Unk_GetId(url)) || Unk_Has(field_70, Unk_GetId(url))) {
+        return false;
+    }
+    field_38.push_back(url);
+    return true;
 }

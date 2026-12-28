@@ -197,9 +197,6 @@ struct Unk_15d8140_Return {
 PKMN_OFFSET_ASSERT(Unk_15d8140_Return, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_15d8140_Return, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_15d8140_Return, field_10, 0x10);
-struct Unk_2450a20 {
-    ~Unk_2450a20();
-};
 struct Unk_2450a40 {
     virtual void vf0();
     virtual void vf1();
@@ -610,9 +607,6 @@ PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_15dff40_Arg1, field_70, 0x70);
-struct Unk_2450ee8 {
-    ~Unk_2450ee8();
-};
 struct nn::nex::RC4PacketEncDec {
     ~RC4PacketEncDec();
 };
@@ -873,12 +867,6 @@ Unk_15bbc10 Unk_15d8290() {
     return result;
 }
 
-// 0x71015d8580
-void Unk_15d8580(void* a0) {
-    static_cast<Unk_2450a20*>(a0)->~Unk_2450a20();
-    Unk_15b6e10(a0);
-}
-
 // 0x71015d8af0
 Unk_2450a40::Unk_2450a40() {
     new (reinterpret_cast<u8*>(this) + 0x8) Unk_23a2630;
@@ -1113,12 +1101,6 @@ void Unk_15dff40(void* a0, void* a1) {
 // 0x71015e02a0
 bool Unk_15e02a0(void* a0) {
     return Unk_15ea560(a0, reinterpret_cast<u64>(&Unk_1f3c149), 0) != 0;
-}
-
-// 0x71015e6f90
-void Unk_15e6f90(void* a0) {
-    static_cast<Unk_2450ee8*>(a0)->~Unk_2450ee8();
-    Unk_15b6e10(a0);
 }
 
 // 0x71015e77e0
