@@ -35,9 +35,36 @@ u32 Unk_63a9a0(Unk_239e4b0* self, const Unk_236d2e8& callbacks, const u32& id) {
     return index;
 }
 
-struct Unk_63c2c0_Vertex {
-    f32 field_0[0x10];
+struct Unk_63c2c0_Vec2 {
+    Unk_63c2c0_Vec2(f32 x, f32 y) : x(x), y(y) {}
+    f32 x, y;
 };
+struct Unk_63c2c0_Vec3 {
+    Unk_63c2c0_Vec3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
+    f32 x, y, z;
+};
+struct Unk_63c2c0_Vec4 {
+    Unk_63c2c0_Vec4(f32 x, f32 y, f32 z, f32 w) : x(x), y(y), z(z), w(w) {}
+    f32 x, y, z, w;
+};
+struct Unk_63c2c0_Vertex {
+    Unk_63c2c0_Vertex(const Unk_63c2c0_Vec3& position, const Unk_63c2c0_Vec2& uv)
+        : position(position),
+          color(1.0f, 1.0f, 1.0f, 1.0f),
+          normal(0.0f, 0.0f, 1.0f),
+          uv0(uv),
+          uv1(uv),
+          uv2(uv) {}
+
+    Unk_63c2c0_Vec3 position;
+    Unk_63c2c0_Vec4 color;
+    Unk_63c2c0_Vec3 normal;
+    Unk_63c2c0_Vec2 uv0;
+    Unk_63c2c0_Vec2 uv1;
+    Unk_63c2c0_Vec2 uv2;
+};
+PKMN_SIZE_ASSERT(Unk_63c2c0_Vertex, 0x40);
+PKMN_OFFSET_ASSERT(Unk_63c2c0_Vertex, normal, 0x1c);
 
 // What gflib3's objects keep their memory in.
 struct Unk_2773ff0_Memory {
@@ -106,4 +133,27 @@ u32 Unk_63c2c0(Unk_239e4b0* self,
     }
     list.push_back(item);
     return size;
+}
+
+// Makes the shapes that are always there: the outline of a square, its diagonal, and a line from
+// the origin.
+// 0x71006425a0
+void Unk_6425a0(void* a0) {
+    Unk_239e4b0* self = static_cast<Unk_239e4b0*>(a0);
+    const Unk_63c2c0_Vertex outline[] = {
+        {{-1.0f, 1.0f, 0.0f}, {0.0f, 0.0f}}, {{1.0f, 1.0f, 0.0f}, {1.0f, 0.0f}},
+        {{1.0f, -1.0f, 0.0f}, {1.0f, 1.0f}}, {{-1.0f, -1.0f, 0.0f}, {0.0f, 1.0f}},
+        {{-1.0f, 1.0f, 0.0f}, {0.0f, 0.0f}},
+    };
+    self->field_89c = Unk_63c2c0(self, 7, outline, 5, nullptr, 0);
+    const Unk_63c2c0_Vertex diagonal[] = {
+        {{-1.0f, 1.0f, 0.0f}, {0.0f, 0.0f}},
+        {{1.0f, -1.0f, 0.0f}, {1.0f, 0.0f}},
+    };
+    self->field_8a0 = Unk_63c2c0(self, 6, diagonal, 2, nullptr, 0);
+    const Unk_63c2c0_Vertex line[] = {
+        {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f}},
+        {{1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}},
+    };
+    self->field_8a4 = Unk_63c2c0(self, 0, line, 2, nullptr, 0);
 }
