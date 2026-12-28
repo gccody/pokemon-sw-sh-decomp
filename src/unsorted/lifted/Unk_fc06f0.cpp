@@ -252,7 +252,7 @@ struct Unk_fc2d10_Self_8 {
     virtual void vf23();
 };
 struct Unk_24067f8 {
-    Unk_24067f8(void*, u32);
+    Unk_24067f8(Unk_239a418_Allocator*, bool);
     u64 _0[0x1];
     Unk_fc2d10_Self_8* field_8;
     Unk_24067f8* field_10;
@@ -645,7 +645,7 @@ void Unk_fc2d10(void* a0, void* a1) {
     if (r1 == nullptr) {
         p1->vf23();
     }
-    new (r1) Unk_24067f8(p1, v0 == 2);
+    new (r1) Unk_24067f8(reinterpret_cast<Unk_239a418_Allocator*>(p1), v0 == 2);
     r1->field_8 = p1;
     r1->field_10 = r1;
     r1->field_18 = 0x388;
