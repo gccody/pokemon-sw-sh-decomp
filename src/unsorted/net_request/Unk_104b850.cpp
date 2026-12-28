@@ -84,12 +84,15 @@ Unk_240b178_OptionalValue Unk_240b178::vf3() const {
 Unk_240b1a8::Unk_240b1a8(const u8* data, const Unk_240b178_OptionalValue& value)
     : field_8(data), field_10(value) {}
 
-// 0x710104be50 is in src/unsorted/virtual/Unk_104bdf0.cpp.
+// claims Unk_240b1a8
+// 0x710104be50
+const u8* Unk_240b1a8::vf2() const {
+    return field_8;
+}
 
 // 0x710104be60
 Unk_240b178_OptionalValue Unk_240b1a8::vf3() const {
     return field_10;
 }
 
-// 0x710104bea0 (and the deleting one, 0x710104bec0)
-Unk_240b1a8::~Unk_240b1a8() {}
+// Its destructor, 0x710104bea0 (and the deleting one, 0x710104bec0), is inline too.

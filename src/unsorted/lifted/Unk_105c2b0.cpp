@@ -23,7 +23,10 @@ PKMN_OFFSET_ASSERT(Unk_105c2b0_Self, field_d0, 0xd0);
 void Unk_6a0ab0();
 void Unk_104f5e0(void*);
 void Unk_104dbe0(void*);
-void Unk_10496c0(void*);
+class Unk_240b028 {
+public:
+    void Unk_10496c0();
+};
 void Unk_10f6720(void*);
 void Unk_1063ea0(void*);
 u64 Unk_ff96c0(void*);
@@ -39,7 +42,7 @@ u64 Unk_105c2b0(void* a0) {
     Unk_6a0ab0();
     Unk_104f5e0(Unk_27f0358);
     Unk_104dbe0(Unk_24ba598);
-    Unk_10496c0(Unk_27d92e8);
+    static_cast<Unk_240b028*>(Unk_27d92e8)->Unk_10496c0();
     Unk_10f6720(Unk_27e1870);
     Unk_1063ea0(Unk_24ba5b8);
     u64 r0 = Unk_ff96c0(self->field_c0);

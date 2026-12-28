@@ -9,7 +9,7 @@ struct Unk_6c1cd0 {
 PKMN_OFFSET_ASSERT(Unk_6c1cd0, field_0, 0x0);
 
 // 0x71006c1cd0
-u32 Unk_6c1cd0_get(const Unk_6c1cd0* self) {
+u8 Unk_6c1cd0_get(const Unk_6c1cd0* self) {
     return (self->field_0 >> 4) & 0xf;
 }
 

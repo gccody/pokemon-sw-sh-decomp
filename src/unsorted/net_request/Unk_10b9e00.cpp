@@ -7,7 +7,10 @@
 
 // src/unsorted/leaf/Unk_1049aa0.cpp: it tail-calls a test, a flag.
 bool Unk_1049aa0_call(u64 object);
-void Unk_10499c0(void* object);
+class Unk_240b028 {
+public:
+    void Unk_10499c0();
+};
 
 extern void* Unk_27d92e8;
 
@@ -35,7 +38,7 @@ Unk_2412a88::~Unk_2412a88() = default;
 bool Unk_2412a88::vf2() {
     Unk_10b96e0_Callable* target = vf11();
     if (!Unk_1049aa0_call(reinterpret_cast<u64>(Unk_27d92e8)))
-        Unk_10499c0(Unk_27d92e8);
+        static_cast<Unk_240b028*>(Unk_27d92e8)->Unk_10499c0();
     target->vf0();
     return true;
 }
