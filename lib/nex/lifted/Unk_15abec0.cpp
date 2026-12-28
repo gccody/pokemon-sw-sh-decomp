@@ -4,11 +4,6 @@
 #include <types.h>
 #include <vector>
 
-struct Unk_15acea0_T {
-    Unk_15acea0_T() : field_0() {}
-    Unk_15acea0_T(const Unk_15acea0_T& other) : field_0(other.field_0) {}
-    u16 field_0;
-};
 void* Unk_15b9340(size_t);
 void Unk_15b9390(void*);
 
@@ -38,6 +33,3 @@ template void std::vector<u32, nn::nex::MemAllocator<u32>>::assign<const u32*>(c
 
 // 0x71015ac880
 template void std::vector<u32, nn::nex::MemAllocator<u32>>::assign<u32*>(u32*, u32*);
-
-// 0x71015acea0
-template void std::vector<Unk_15acea0_T, nn::nex::MemAllocator<Unk_15acea0_T>>::assign<const Unk_15acea0_T*>(const Unk_15acea0_T*, const Unk_15acea0_T*);

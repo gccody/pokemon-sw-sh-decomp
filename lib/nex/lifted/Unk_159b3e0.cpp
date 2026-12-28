@@ -10,7 +10,6 @@ struct Unk_15a7420;
 struct Unk_15b2f20;
 struct Unk_15caa30;
 struct Unk_16345b0;
-struct Unk_240ea28_Value;
 namespace nn { namespace account { struct AsyncContext; } }
 namespace nn { namespace nex { struct ByteStream; } }
 namespace nn { namespace nex { struct ClientProtocol; } }
@@ -214,23 +213,6 @@ struct Unk_15a7a10_Arg1 {
     void* field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_15a7a10_Arg1, field_18, 0x18);
-struct Unk_15a7d00_Self {
-    u64 _0[0x1];
-    u8 field_8;
-    u8 _9[0x3];
-    u32 field_c;
-    void* field_10;
-    u64 field_18;
-    u8 _20[0x8];
-    void* field_28;
-    u64 field_30;
-};
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_c, 0xc);
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_15a7d00_Self, field_30, 0x30);
 struct nn::nex::_DDL_MatchmakeSession {
     ~_DDL_MatchmakeSession();
 };
@@ -301,7 +283,6 @@ bool Unk_15b3460(const Unk_15b2f20*, const nn::nex::String&);
 void Unk_15a5ca0_read(nn::nex::ByteStream*, Unk_15a5ca0&);
 void Unk_15a7420_write(nn::nex::ByteStream*, const Unk_15a7420&);
 void Unk_15a75f0(void*, void*);
-void Unk_15acad0(void*, void*, u64);
 extern "C" int strcmp(const char*, const char*);
 
 // 0x710159b3e0
@@ -569,20 +550,6 @@ void Unk_15a7a60(void* a0, void* a1) {
 // 0x71015a7a70
 void Unk_15a7a70(void* a0, void* a1) {
     Unk_15a75f0(a1, a0);
-}
-
-// 0x71015a7d00
-Unk_15a7d00_Self* Unk_15a7d00(Unk_240ea28_Value* a0, const Unk_240ea28_Value* a1) {
-    Unk_15a7d00_Self* self = reinterpret_cast<Unk_15a7d00_Self*>(a0);
-    Unk_15a7d00_Self* p1_ = reinterpret_cast<Unk_15a7d00_Self*>(const_cast<Unk_240ea28_Value*>(a1));
-    self->field_8 = p1_->field_8;
-    self->field_c = p1_->field_c;
-    if (self != p1_) {
-        Unk_15acad0(&self->field_10, p1_->field_10, p1_->field_18);
-        Unk_15acad0(&self->field_28, p1_->field_28, p1_->field_30);
-        return self;
-    }
-    return self;
 }
 
 // 0x71015a8fb0
