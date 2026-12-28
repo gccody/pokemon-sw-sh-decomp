@@ -29,6 +29,7 @@ public:
             dispose(field_20);
         }
     }
+    explicit operator bool() const { return field_0.field_0 != nullptr; }
     void operator()(Args... args) { field_0.field_0(field_20, args...); }
 
 private:
