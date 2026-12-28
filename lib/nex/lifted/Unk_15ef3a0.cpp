@@ -117,17 +117,6 @@ struct Unk_24519a8 {
     virtual void vf1();
     Unk_24519a8() {}
 };
-struct Unk_160c220_Self {
-    u64 _0[0x8];
-    u64 field_40;
-};
-PKMN_OFFSET_ASSERT(Unk_160c220_Self, field_40, 0x40);
-struct Unk_160c220_Local28 {
-    Unk_160c220_Local28() {}
-    Unk_160c220_Local28(const Unk_160c220_Local28&);
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_160c220_Local28, field_0, 0x0);
 struct Unk_1610120_Self_10;
 struct Unk_1610120_Self_10 {
     virtual void vf0();
@@ -345,9 +334,6 @@ Unk_2452778* Unk_15bbf80(u64, u32);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_1611dc0(void*, Unk_1611dc0_Node*);
 void Unk_1611e10(void*, Unk_1611e10_Node*);
-Unk_160c220_Local28 Unk_15b8d60();
-void Unk_160bf20(void*);
-extern u32 Unk_27f3b18;
 void Unk_15b9390(void*);
 void Unk_1611ec0(u64, void*);
 extern u8 Unk_27f9198 __attribute__((visibility("hidden")));
@@ -434,29 +420,6 @@ void Unk_160b190(void* a0) {
         p3->vf1();
     }
     Unk_15b6e10(self);
-}
-
-// 0x710160c220
-void Unk_160c220(void* a0, void* a1) {
-    Unk_160c220_Self* self = static_cast<Unk_160c220_Self*>(a0);
-    u64* p1_ = static_cast<u64*>(a1);
-    if (Unk_27f3b18 == 0) {
-        return;
-    }
-    u64 v1;
-    if (p1_ != nullptr) {
-        u64 v0 = *p1_;
-        v1 = v0;
-    } else {
-        Unk_160c220_Local28 l0 = Unk_15b8d60();
-        u64 v2 = l0.field_0;
-        v1 = v2;
-    }
-    if (static_cast<s64>(v1 - self->field_40) <= static_cast<s64>(static_cast<u64>(Unk_27f3b18))) {
-        return;
-    }
-    self->field_40 = v1;
-    Unk_160bf20(self);
 }
 
 // 0x7101611ec0

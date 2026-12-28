@@ -2,38 +2,9 @@
 // N2nn3nex10StationURLE: a URL of a station, kept as its fields, as its text,
 // or as both. Placeholder names but for the class's own (RTTI) and the maps'.
 #include <cstring>
+#include <nn/nex/InetAddress.h>
 #include <nn/nex/Unk_StringMap.h>
 #include <nn/nex/qList.h>
-
-void Unk_1618200(void* self, void* other);
-
-namespace nn {
-namespace nex {
-
-// As lib/nex/socket/InetAddress.cpp has it.
-class InetAddress : public RootObject {
-public:
-    InetAddress();
-    // 0x7101618240
-    InetAddress(const char* text, u16 port);
-    // 0x7101618440
-    InetAddress(u32 host, u16 port);
-    InetAddress(const InetAddress& other);
-    virtual ~InetAddress();
-    void Unk_1618170();
-    s64 Unk_16180e0() const;
-    InetAddress& operator=(const InetAddress& other) {
-        Unk_1618200(this, const_cast<InetAddress*>(&other));
-        return *this;
-    }
-    u8 m_sockaddr[16];  // a sockaddr_in: length, family, port, address
-    u8 _18[0x70];
-    u32 field_88;
-};
-PKMN_SIZE_ASSERT(InetAddress, 0x90);
-
-}  // namespace nex
-}  // namespace nn
 
 // 0x71016182b0: sets an address from its text, whether it could.
 bool Unk_16182b0(void* self, void* text);
