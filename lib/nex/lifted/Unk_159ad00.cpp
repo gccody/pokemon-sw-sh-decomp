@@ -8,6 +8,7 @@
 struct Unk_15cc220;
 namespace nn { namespace account { struct AsyncContext; } }
 namespace nn { namespace account { struct UserHandle; } }
+namespace nn { namespace nex { class ProtocolCallContext; } }
 namespace nn { namespace nex { struct StepSequenceJob; } }
 namespace nn { namespace nex { struct String; } }
 namespace nn { namespace nex { struct _DDL_MatchmakeSession; } }
@@ -164,13 +165,13 @@ extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 
 // 0x710159ad00
-Unk_159ad00_Return Unk_159ad00(void* a0, void* a1, u32 a2, void* a3, void* a4, void* a5, u32 a6) {
+Unk_159ad00_Return Unk_159ad00(void* a0, nn::nex::ProtocolCallContext* a1, u32 a2, void* a3, void* a4, void* a5, u32 a6) {
     u64* p4_ = static_cast<u64*>(a4);
     return Unk_159a690(a0, a1, a2, a3, 0, 0, 0, a5, a6, *p4_, 0);
 }
 
 // 0x710159ae30
-Unk_15bbc10 Unk_159ae30(void* a0, void* a1) {
+Unk_15bbc10 Unk_159ae30(void* a0, nn::nex::ProtocolCallContext* a1) {
     Unk_159ae30_Self* self = static_cast<Unk_159ae30_Self*>(a0);
     Unk_15bbc10 result;
     if (a1 != nullptr) {
