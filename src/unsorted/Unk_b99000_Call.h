@@ -11,12 +11,16 @@
 
 void Unk_b99000(void* object, void* call);
 
-// A std::function of a lambda that captures one pointer.
+// A std::function of a lambda that captures one pointer or two.
 template <class Callable>
 struct Unk_b99000_Holder {
     template <class A>
     explicit Unk_b99000_Holder(A* captured) : m_function(nullptr) {
         m_function = new (m_storage) Callable(captured);
+    }
+    template <class A, class B>
+    Unk_b99000_Holder(A* first, B* second) : m_function(nullptr) {
+        m_function = new (m_storage) Callable(first, second);
     }
     ~Unk_b99000_Holder() {
         // (Compared as std::function's destructor does.)
