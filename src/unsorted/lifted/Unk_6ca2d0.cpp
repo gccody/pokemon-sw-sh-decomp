@@ -351,6 +351,8 @@ struct nn::pia::local::LdnUpdateSessionSetting {
 u64* Unk_6a0d90();
 Unk_6ca2d0_Local70 Unk_1733d80(void*, u32, u32);
 Unk_6ca2d0_Local70_ Unk_172b050(void*, void*);
+// 16 bytes a session on the local network is made with (not in this repository).
+extern const u8 Unk_1b06792[0x10] __attribute__((visibility("hidden")));
 extern void* Unk_27fc0a8;
 Unk_2457030 Unk_167c2b0(void*, void*, u8);
 u64 Unk_6b2b10(u64, u32);
@@ -485,7 +487,7 @@ bool Unk_6cac80(void* a0) {
     p7->field_3f0 = false;
     new (&l1) Unk_1652940();
     l1.field_0 = 1;
-    memcpy(l1.field_4, reinterpret_cast<const void*>("p1frXqxmeCZWFv0X"), 0x10);
+    memcpy(l1.field_4, Unk_1b06792, 0x10);
     Unk_6cac80_Local298_ l4 = Unk_172b2a0(p0, &l0);
     u32 v8 = l4.field_0;
     if (v8 != 0) {
