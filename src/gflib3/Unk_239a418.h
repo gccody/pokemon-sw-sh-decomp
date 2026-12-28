@@ -108,6 +108,10 @@ public:
 // allocators call when it returns nothing.
 class Unk_239a418_Allocator {
 public:
+    // Slot 3 with a pointer: clang keeps whether a moved owner is empty in a flag of its own only
+    // when what's freed isn't made an integer (0x71006add00).
+    inline void Unk_Free(void* p, u64 size, u64 alignment);
+
     virtual void vf0();
     virtual void vf1();
     virtual void* vf2(u64 size, u64 alignment);
@@ -133,6 +137,16 @@ public:
     virtual void vf22();
     virtual void vf23();
 };
+class Unk_239a418_Allocator_Pointers {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64 size, u64 alignment);
+    virtual void vf3(void* p, u64 size, u64 alignment);
+};
+inline void Unk_239a418_Allocator::Unk_Free(void* p, u64 size, u64 alignment) {
+    reinterpret_cast<Unk_239a418_Allocator_Pointers*>(this)->vf3(p, size, alignment);
+}
 
 // A container allocator that frees through Unk_239a418_Allocator::vf3 (the
 // memory, its size and its alignment).

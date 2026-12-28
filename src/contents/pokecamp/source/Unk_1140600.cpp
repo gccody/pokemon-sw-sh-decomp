@@ -56,6 +56,7 @@ public:
 
     explicit Unk_1140600_Allocator(Unk_239a418_Allocator* allocator)
         : Unk_2771620_Allocator<T>(allocator) {}
+    void deallocate(T* p, size_t n) { this->field_0->Unk_Free(p, n * sizeof(T), alignof(T)); }
     Unk_1140600_Allocator& operator=(const Unk_1140600_Allocator& other) {
         this->field_0 = other.field_0;
         return *this;
@@ -64,8 +65,6 @@ public:
 using Unk_1140600_Calls =
     std::vector<Unk_1140600_Callable, Unk_1140600_Allocator<Unk_1140600_Callable>>;
 // 0x7101145810
-// NON_MATCHING: the size freed is computed in both paths before they meet; the
-// original computes it once, after them.
 template void Unk_1140600_Calls::assign<Unk_1140600_Callable*>(Unk_1140600_Callable*,
                                                                Unk_1140600_Callable*);
 
