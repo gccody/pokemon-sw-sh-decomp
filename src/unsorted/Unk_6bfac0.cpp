@@ -8,7 +8,6 @@
 #include "unsorted/Unk_6b8610.h"
 #include "unsorted/unk_b2b110/Unk_b6d300_Element.h"
 
-void Unk_6bfc20(void*, void*, u64, void*, u64, void*);
 void Unk_6aff90(void*, void*, u64, void*, u64, void*);
 void Unk_104e740(void*, void*, u64, void*, u64, void*);
 void Unk_14ad090(void*, void*, u64, void*, u64, void*);
@@ -19,12 +18,6 @@ struct Unk_b6d480_Element;
 struct Unk_b6ded0_Element;
 void Unk_b6d480(void*, void*, u64, Unk_b6d480_Element*, u64, void*);
 void Unk_b6ded0(void*, void*, u64, Unk_b6ded0_Element*, u64, void*);
-
-struct Unk_6bfac0_Element {
-    Unk_239a418_Ref2<Unk_239a418> field_0;
-    u16 field_8;
-};
-PKMN_SIZE_ASSERT(Unk_6bfac0_Element, 0x10);
 
 struct Unk_6afe30_Element {
     Unk_239a418_Ref2<Unk_239a418> field_0;
@@ -42,12 +35,6 @@ Unk_239a418_Ref2<Unk_239a418>& Unk_65a3c0(void* a0, const Unk_239a418_Ref2<Unk_2
 void Unk_6afe30(void* a0, void* a1) {
     static_cast<Unk_6b8610_Table<Unk_6afe30_Element>*>(a0)->PushBackWith(
         *static_cast<const Unk_6afe30_Element*>(a1), Unk_6aff90);
-}
-
-// 0x71006bfac0
-void Unk_6bfac0(void* a0, void* a1) {
-    static_cast<Unk_6b8610_Table<Unk_6bfac0_Element>*>(a0)->PushBackWith(
-        *static_cast<const Unk_6bfac0_Element*>(a1), Unk_6bfc20);
 }
 
 // 0x7100b6d300
