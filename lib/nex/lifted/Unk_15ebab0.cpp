@@ -1531,14 +1531,6 @@ Unk_2451150::~Unk_2451150() {
     } while (p5 != p0);
 }
 
-// 0x71015ec640
-void Unk_15ec640(void*, void* a1) {
-    Unk_15c5370(static_cast<nn::nex::ProtocolCallContext*>(a1));
-    u32 l0;
-    l0 = 0x10001;
-    Unk_Pass(Unk_15c95d0, static_cast<nn::nex::CallContext*>(a1), 2, Unk_15bbc10(l0), true);
-}
-
 // 0x71015f1240
 bool Unk_15f1240(void* a0) {
     Unk_15f1240_Self* self = static_cast<Unk_15f1240_Self*>(a0);

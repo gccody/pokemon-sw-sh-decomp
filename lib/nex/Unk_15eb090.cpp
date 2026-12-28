@@ -10,6 +10,8 @@
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/PseudoGlobalVariable.h>
 
+#include "Unk_2451170.h"
+
 namespace nn {
 namespace nex {
 
@@ -152,24 +154,6 @@ Unk_2451110::~Unk_2451110() {}
 
 // 0x71015ebba0, 0x71015ebbd0
 StreamSettings::~StreamSettings() {}
-
-// Three addresses. Its other functions are in lib/nex/lifted.
-class Unk_2451170 : public RootObject {
-public:
-    Unk_2451170() : field_1c0(0) { field_8 = 0; }
-    ~Unk_2451170() override;
-
-    u32 field_8;
-    InetAddress field_10;
-    InetAddress field_a0;
-    InetAddress field_130;
-    u64 field_1c0;
-};
-PKMN_OFFSET_ASSERT(Unk_2451170, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_2451170, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_2451170, field_130, 0x130);
-PKMN_OFFSET_ASSERT(Unk_2451170, field_1c0, 0x1c0);
-PKMN_SIZE_ASSERT(Unk_2451170, 0x1c8);
 
 // 0x71015ebfc0, 0x71015ec010
 Unk_2451170::~Unk_2451170() {}

@@ -92,30 +92,6 @@ struct Unk_2451170 {
     virtual void vf12();
     Unk_2451170() {}
 };
-struct Unk_15ec580_Self {
-    u64 _0[0x2];
-    u8 field_10[0x90];
-    u8 field_a0[0x90];
-    u8 field_130[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ec580_Self, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_15ec580_Self, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_15ec580_Self, field_130, 0x130);
-struct Unk_15ec600_Arg1 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_15ec600_Arg1, field_18, 0x18);
-struct Unk_15ec600_Self {
-    u64 _0[0x26];
-    u8 field_130[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ec600_Self, field_130, 0x130);
-struct Unk_15ec620_Self {
-    u64 _0[0x26];
-    u8 field_130[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_15ec620_Self, field_130, 0x130);
 struct Unk_15ed940_Local48 {
     Unk_15ed940_Local48() {}
     Unk_15ed940_Local48(const Unk_15ed940_Local48&);
@@ -786,31 +762,6 @@ Unk_15bbc10 Unk_15ebe10(void* a0, u32 a1) {
     l0 = 0x10001;
     new (&result) Unk_15bbc10(*&l0);
     return result;
-}
-
-// 0x71015ec580
-bool Unk_15ec580(void* a0, void* a1) {
-    Unk_15ec580_Self* self = static_cast<Unk_15ec580_Self*>(a0);
-    Unk_1618570_set(reinterpret_cast<Unk_1618570*>(self->field_130), Unk_1618830_get(static_cast<const Unk_1618830*>(a1)));
-    Unk_1618570_set(reinterpret_cast<Unk_1618570*>(self->field_10), Unk_1618840_get(static_cast<const Unk_1618840*>(a1)));
-    Unk_16182b0(self->field_a0, const_cast<char*>("0.0.0.1"));
-    Unk_1618410_call(reinterpret_cast<Unk_1618410*>(self->field_a0), static_cast<u16>(Unk_1616be0_get()));
-    return true;
-}
-
-// 0x71015ec600
-bool Unk_15ec600(void* a0, void* a1) {
-    Unk_15ec600_Self* self = static_cast<Unk_15ec600_Self*>(a0);
-    Unk_15ec600_Arg1* p1_ = static_cast<Unk_15ec600_Arg1*>(a1);
-    Unk_16182b0(self->field_130, p1_->field_18);
-    return true;
-}
-
-// 0x71015ec620
-bool Unk_15ec620(void* a0, u32 a1) {
-    Unk_15ec620_Self* self = static_cast<Unk_15ec620_Self*>(a0);
-    Unk_1618410_call(reinterpret_cast<Unk_1618410*>(self->field_130), static_cast<u16>(a1));
-    return true;
 }
 
 // 0x71015ee330
