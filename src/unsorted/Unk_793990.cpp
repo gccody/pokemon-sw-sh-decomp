@@ -22,6 +22,7 @@ struct Unk_6757f0;
 struct Unk_6757f0_arg1;
 struct Unk_6757f0_arg2;
 
+bool Unk_675390(void* self, u64 index, f32);
 bool Unk_6753e0(void* self, s64 index, const Unk_5cfaf0_Name* name, f32 volume);
 bool Unk_6755b0(void* self, u32 value);
 bool Unk_675720_call(const Unk_675720* self, u64 value);
@@ -35,6 +36,14 @@ bool Unk_6757f0_call(const Unk_6757f0* self,
                      const Unk_6757f0_arg1* value,
                      const Unk_6757f0_arg2* arg2);
 bool Unk_675780(void* self, const Unk_5cfaf0_Name* name, s64 index, u32 arg3, f32 arg4);
+
+// 0x7100793930
+bool Unk_793930(Unk_793990_Manager* self, f32 arg1, s64 index) {
+    nn::os::LockMutex(&self->field_90);
+    bool result = Unk_675390(self->field_70, index, arg1);
+    nn::os::UnlockMutex(&self->field_90);
+    return result;
+}
 
 // 0x7100793990
 bool Unk_793990(Unk_793990_Manager* self, const Unk_5cfaf0_Name* name, f32 decibels, s64 index) {

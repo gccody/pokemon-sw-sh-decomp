@@ -12,7 +12,7 @@ PKMN_OFFSET_ASSERT(Unk_80e880_Self, field_18, 0x18);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u8 Unk_7cb490(u8);
 void Unk_816320(u64, u16, ...);
-void Unk_8150c0(u64, u32, ...);
+void Unk_8150c0(u64, u16, ...);
 
 // 0x710080e880
 void Unk_80e880(void* a0, void* a1, u32 /*move*/) {

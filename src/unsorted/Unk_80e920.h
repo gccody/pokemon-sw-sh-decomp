@@ -22,6 +22,6 @@ PKMN_OFFSET_ASSERT(Unk_80e920_Self, field_20, 0x20);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 
 // Queues command `cmd` with its arguments (variadic).
-void Unk_8150c0(u64 que, u32 cmd, ...);
+void Unk_8150c0(u64 que, u16 cmd, ...);
 // Queues message `id` with its arguments, ended by 0xffff0000 (variadic).
 void Unk_816320(u64 que, u16 id, ...);

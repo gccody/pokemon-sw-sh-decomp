@@ -90,7 +90,7 @@ bool Unk_82ad20(void*, u32);
 u32 Unk_7cac80_call(const Unk_7cac80*, u8);
 u8 Unk_7cb850_getField174(const Unk_7cb850*);
 Unk_84d3a0_Local50_ Unk_7caed0(const Unk_7c2d80_Main*);
-void Unk_8150c0(u64, u32, ...);
+void Unk_8150c0(u64, u16, ...);
 u64 Unk_82a9d0_getField18(const Unk_82a9d0*);
 u64 Unk_82ac20(const Unk_23acc98*, u8);
 void Unk_846b80(void*, void*, void*);
