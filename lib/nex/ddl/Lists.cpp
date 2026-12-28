@@ -8,6 +8,7 @@
 #include "ListReader.h"
 
 #include <nn/nex/String.h>
+#include <nn/nex/Unk_15bbc10.h>
 
 #include "Unk_15913f0.h"
 
@@ -369,6 +370,26 @@ void Unk_15a7030(void* a0, void* a1) {
     ReadList<nn::nex::String>(a0, a1);
 }
 
+// 0x71015b0760
+void Unk_15b0760(nn::nex::ByteStream* s, List<Unk_23a2b20>* list) {
+    ReadList<Unk_23a2b20>(s, *list);
+}
+
+// 0x71015bbbe0: a result that isn't one yet.
+void Unk_15bbbe0(Unk_15bbc10* self);
+void Unk_162d130(nn::nex::ByteStream* s, Unk_15bbc10* result);
+struct Unk_15b0a30_Result : Unk_15bbc10 {
+    Unk_15b0a30_Result() { Unk_15bbbe0(this); }
+};
+inline void Read(nn::nex::ByteStream* s, Unk_15b0a30_Result& v) {
+    Unk_162d130(s, &v);
+}
+
+// 0x71015b0a30
+void Unk_15b0a30(void* a0, void* a1) {
+    ReadList<Unk_15b0a30_Result>(a0, a1);
+}
+
 // 0x7101593a50: a list of lists. (Its loop is ReadList's, but it breaks where
 // that returns.)
 void Unk_1593a50(void* a0, void* a1) {
@@ -490,6 +511,31 @@ void Unk_158dd40(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) 
         }
     }
     ReadResult<bool>(s, context, 1);
+}
+
+inline void Read(nn::nex::ByteStream* s, List<Unk_23a2b20>& v) {
+    Unk_15b0760(s, &v);
+}
+inline void Read(nn::nex::ByteStream* s, List<Unk_15b0a30_Result>& v) {
+    Unk_15b0a30(s, &v);
+}
+
+// 0x71015af730
+void Unk_15af730(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    List<Unk_23a2b20>* result = static_cast<List<Unk_23a2b20>*>(Unk_16340b0(context, 0));
+    if (result != nullptr) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        List<Unk_23a2b20> value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    ReadResult<List<Unk_15b0a30_Result>>(s, context, 1);
 }
 
 // 0x710158ea10
