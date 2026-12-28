@@ -129,16 +129,26 @@ void* Unk_17ac750(void*);
 struct Unk_17bd080_Window {
     u8 _0[0x50];
     Unk_17bd080_Vec2 field_50;  // size
-    u8 _58[2];
+    u8 field_58;
+    u8 _59;
     u8 field_5a;  // alpha
     u8 _5b[0x15];
     f32 field_70[12];  // matrix
-    u8 _a0[0x48];
+    u8 _a0[0x3a];
+    u16 field_da;
+    u16 field_dc;
+    u16 field_de;
+    u16 field_e0;
+    u8 _e2[6];
     u8 field_e8[4][4];  // the corners' colours
-    u8 _f8[0x12];
+    u8 _f8[0x11];
+    s8 field_109;  // the mode
     u8 field_10a_0 : 1;
     u8 field_10a_1 : 1;
-    u8 _10b[0x15];
+    u8 field_10a_2 : 1;
+    u8 _10b[5];
+    Unk_17bd080_Part* field_110;  // the parts
+    Unk_17a7450* field_118;  // the material
     u32* field_120;  // the offsets of the parts' constant buffers
 
     // Whether the corners or the window have another colour than white.
@@ -168,7 +178,113 @@ struct Unk_17bd080_Window {
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_5a, 0x5a);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_e8, 0xe8);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_da, 0xda);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_109, 0x109);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_120, 0x120);
+
+Unk_17bd080_Vec2 Unk_17ab140(void* self);
+struct Unk_17be010_T;
+struct Unk_17be010_Vec2;
+struct Unk_17be010_Rect;
+void Unk_17be010(Unk_17be010_T* self, void* info, const Unk_17be010_Vec2* position, const Unk_17be010_Rect* frame);
+void Unk_17bd080(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+void Unk_17bd6a0(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+void Unk_17bdb40(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+void Unk_17be110(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+void Unk_17be540(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
+                 Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+
+// 0x71017bc480
+void Unk_17bc480(Unk_17bd080_Window* self, Unk_17a7450_arg1* info) {
+    Unk_17bd080_Frame frame = {f32(self->field_da), f32(self->field_dc), f32(self->field_de),
+                               f32(self->field_e0)};
+    f32 left = frame.field_0;
+    f32 right = frame.field_4;
+    f32 top = frame.field_8;
+    f32 bottom = frame.field_c;
+    Unk_17bd080_Vec2 at = Unk_17ab140(self);
+    switch (self->field_109) {
+        case 1:
+            Unk_17bd080(self, info, &at, self->field_110, &frame, self->field_5a);
+            break;
+        case 4:
+            Unk_17bd6a0(self, info, &at, self->field_110, &frame, self->field_5a);
+            break;
+        case 8:
+            Unk_17bdb40(self, info, &at, self->field_110, &frame, self->field_5a);
+            break;
+    }
+    if (self->field_10a_2)
+        return;
+    Unk_17a7450* material = self->field_118;
+    u32 variation;
+    if (material->field_12_1 || self->Unk_HasColor()) {
+        const f32* matrix = self->field_70;
+        const Unk_17bd080_Vec2* size = &self->field_50;
+        material->vf4(info, self->field_5a, false, 1, matrix, size, Unk_17ac750(self),
+                      Unk_17ac720_get(reinterpret_cast<const Unk_17ac720*>(self)));
+        if (self->field_10a_0) {
+            self->field_118->Unk_GetBuffer(info)->Unk_SetWindow(self->field_50, Unk_17bd080_Frame{left, right, top, bottom});
+            self->Unk_SetColors(self->field_118->Unk_GetBuffer(info));
+            variation = 0xd00;
+        } else {
+            self->Unk_SetColors(self->field_118->Unk_GetBuffer(info));
+            variation = 0;
+        }
+    } else {
+        const f32* matrix = self->field_70;
+        const Unk_17bd080_Vec2* size = &self->field_50;
+        material->vf4(info, 0xff, true, 1, matrix, size, Unk_17ac750(self),
+                      Unk_17ac720_get(reinterpret_cast<const Unk_17ac720*>(self)));
+        variation = 0;
+    }
+    self->field_118->Unk_GetBuffer(info)->field_22c = variation;
+    Unk_17be010(reinterpret_cast<Unk_17be010_T*>(self), info, reinterpret_cast<const Unk_17be010_Vec2*>(&at),
+                reinterpret_cast<const Unk_17be010_Rect*>(&frame));
+}
+
+// 0x71017bc850
+void Unk_17bc850(Unk_17bd080_Window* self, Unk_17a7450_arg1* info) {
+    Unk_17bd080_Frame frame = {f32(self->field_da), f32(self->field_dc), 0, 0};
+    f32 left = frame.field_0;
+    f32 right = frame.field_4;
+    self->field_50.field_4 = self->field_de;
+    self->field_58 |= 0x10;
+    Unk_17bd080_Vec2 at = Unk_17ab140(self);
+    switch (self->field_109) {
+        case 1:
+            Unk_17be110(self, info, &at, self->field_110, &frame, self->field_5a);
+            break;
+        case 2:
+            Unk_17be540(self, info, &at, self->field_110, &frame, self->field_5a);
+            break;
+    }
+    if (self->field_10a_2)
+        return;
+    Unk_17a7450* material = self->field_118;
+    bool color = material->field_12_1 || self->Unk_HasColor();
+    bool white = !color;
+    const Unk_17bd080_Vec2* size = &self->field_50;
+    const f32* matrix = self->field_70;
+    material->vf4(info, self->field_5a, white, 0, matrix, size, Unk_17ac750(self),
+                  Unk_17ac720_get(reinterpret_cast<const Unk_17ac720*>(self)));
+    if (color) {
+        self->field_118->Unk_GetBuffer(info)->Unk_SetWindow(self->field_50,
+                                                            Unk_17bd080_Frame{left, right, 0, 0});
+        self->Unk_SetColors(self->field_118->Unk_GetBuffer(info));
+    }
+    u32 variation = self->field_10a_0 ? 0xd00 : 0;
+    self->field_118->Unk_GetBuffer(info)->field_22c = variation;
+    Unk_17be010(reinterpret_cast<Unk_17be010_T*>(self), info, reinterpret_cast<const Unk_17be010_Vec2*>(&at),
+                reinterpret_cast<const Unk_17be010_Rect*>(&frame));
+}
 
 // Memory for a constant buffer of the part `index`.
 static inline Unk_17bd080_Buffer* Unk_17bd080_Copy(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, int index) {
