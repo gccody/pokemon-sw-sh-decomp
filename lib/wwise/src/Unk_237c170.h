@@ -146,7 +146,7 @@ struct Unk_NodeA {
     virtual void vf29();
     virtual void vf30(void* a1, void* a2, void* a3);
     virtual void vf31(u32 a1, u32 a2, void* a3, void* a4);
-    virtual void vf32();
+    virtual bool vf32(f32* value);  // 0x7100388950
     virtual Unk_2382098* vf33();  // 0x7100382cb0
     virtual void vf34(u32 a1);
     virtual u32 vf35(Unk_NodeArg35* a1, bool a2, bool a3);
