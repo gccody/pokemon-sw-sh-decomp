@@ -32,6 +32,7 @@ public:
         field_18 = reinterpret_cast<u64>(move);
     }
 };
+PKMN_SIZE_ASSERT(Unk_2427f68_Callable, 0x80);
 
 class Unk_2427f68 {
 public:

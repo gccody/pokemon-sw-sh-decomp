@@ -89,6 +89,7 @@ public:
     Unk_10cb4e0_Callable* field_20;
     Unk_239a418_Ref<Unk_239a418_Handle> field_28;
 };
+PKMN_SIZE_ASSERT(Unk_2414498, 0x30);
 class Unk_2414428 : public Unk_2414498 {
 public:
     ~Unk_2414428() override;
