@@ -10,7 +10,10 @@
 #include "unsorted/unk_fd7eb0/Unk_fd7eb0.h"
 
 class Unk_240adf8;
-class Unk_24067f8 : public Unk_239a418 {};
+class Unk_24067f8 : public Unk_239a418 {
+public:
+    void Unk_ffbb70();
+};
 class Unk_2404b58 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
@@ -64,7 +67,6 @@ void Unk_fd8190_setInfo(Unk_fd7eb0* self, const Unk_fd7eb0_Info& info);
 bool Unk_fdc260(void* type);
 bool Unk_fdcee0(void* state);
 bool Unk_fdcfd0(void* state);
-void Unk_ffbb70(void* session);
 bool Unk_ffce00(void* session);
 bool Unk_ffc570_getFielda0(const Unk_ffc570* self);
 bool Unk_ffd310_check(const Unk_ffd310* self);
@@ -140,7 +142,7 @@ u32 Unk_2404da8::vf8() {
                     return true;
                 }
                 Unk_10459a0_update(reinterpret_cast<Unk_10459a0*>(players));
-                Unk_ffbb70(Unk_fdca10_Lock(field_80).Get());
+                Unk_fdca10_Lock(field_80).Get()->Unk_ffbb70();
                 field_78 = 1;
             }
             break;
