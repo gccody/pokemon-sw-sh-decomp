@@ -4,6 +4,7 @@
 // (src/gflib3/Unk_2399348.h), and so does a class that is given a model
 // (Unk_2418a20). Placeholder names: rename once the classes are known.
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <arm_neon.h>
@@ -66,11 +67,11 @@ public:
 
     // Allocates a T and constructs it with the allocator current, which it
     // stays until the owner is made.
-    template <class T>
-    static Unk_1114150_Ptr<T> Make(Unk_239a418_Allocator* allocator) {
+    template <class T, class... Args>
+    static Unk_1114150_Ptr<T> Make(Unk_239a418_Allocator* allocator, Args&&... args) {
         void* p = allocator->vf2(sizeof(T), alignof(T));
         Unk_2771620_Scope scope(allocator);
-        return Unk_1114150_Ptr<T>(::new (p) T(),
+        return Unk_1114150_Ptr<T>(::new (p) T(std::forward<Args>(args)...),
                                   Unk_23f4660_Deleter{allocator, sizeof(T), alignof(T)});
     }
 
