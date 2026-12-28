@@ -48,6 +48,7 @@ public:
 
     void Unk_6b9260();
     void Unk_6b92c0();
+    void Unk_6b9a20();
     bool Unk_6b9910(const u64& peer);
     void Unk_6b9f50(const u64& peer);
     bool Unk_6ba2b0(const u64& peer);
@@ -58,7 +59,8 @@ public:
     std::vector<u64, Unk_2771620_Allocator<u64>> field_20;
     std::vector<Unk_23a3638_Peer, Unk_2771620_Allocator<Unk_23a3638_Peer>> field_50;
     bool field_80;
-    u8 _81[0xaf];
+    u8 _81[0x4f];
+    u8 field_d0[0x60];  // a vector of callables that are still to be called
 };
 PKMN_SIZE_ASSERT(Unk_23a3638, 0x130);
 PKMN_OFFSET_ASSERT(Unk_23a3638, field_18, 0x18);

@@ -6,6 +6,7 @@
 // net_contents, battle_logic, btl_spot, pokecamp ...). Placeholder names:
 // rename once the classes are known.
 #include <memory>
+#include <new>
 #include <utility>
 
 #include <types.h>
@@ -65,13 +66,22 @@ class Unk_6b89b0_Callable;
 template <class R, class... Args>
 class Unk_6b89b0_Callable<R(Args...)> {
 public:
-    Unk_6b89b0_Callable() : field_0(nullptr), field_8(nullptr), field_10(0), field_18(0) {}
+    Unk_6b89b0_Callable() : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {}
+    // Holds a functor, with its four functions.
+    template <class F>
+    Unk_6b89b0_Callable(const F& functor) {
+        ::new (static_cast<void*>(field_20)) F(functor);
+        field_0 = &Invoke<F>;
+        field_8 = &Destroy<F>;
+        field_10 = &Copy<F>;
+        field_18 = &Move<F>;
+    }
     // The manager, if there is one, disposes of the storage once the four
     // words are cleared (Unk_23a3578's inline destructor, 0x71006b7de0).
     ~Unk_6b89b0_Callable() {
         if (void (*manager)(void*) = field_8) {
-            field_18 = 0;
-            field_10 = 0;
+            field_18 = nullptr;
+            field_10 = nullptr;
             field_8 = nullptr;
             field_0 = nullptr;
             manager(field_20);
@@ -81,9 +91,26 @@ public:
     explicit operator bool() const { return field_0 != nullptr; }
     R operator()(Args... args) { return field_0(field_20, std::forward<Args>(args)...); }
 
+    template <class F>
+    static R Invoke(void* storage, Args&&... args) {
+        return (*static_cast<F*>(storage))(std::forward<Args>(args)...);
+    }
+    template <class F>
+    static void Destroy(void* storage) {
+        static_cast<F*>(storage)->~F();
+    }
+    template <class F>
+    static void Copy(void* storage, void* to) {
+        ::new (to) F(*static_cast<const F*>(storage));
+    }
+    template <class F>
+    static void Move(void* storage, void* to) {
+        ::new (to) F(std::move(*static_cast<F*>(storage)));
+    }
+
     R (*field_0)(void* storage, Args&&... args);
     void (*field_8)(void*);
-    u64 field_10;
-    u64 field_18;
+    void (*field_10)(void* storage, void* to);
+    void (*field_18)(void* storage, void* to);
     alignas(16) u8 field_20[0x60];
 };

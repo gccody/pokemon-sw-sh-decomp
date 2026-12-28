@@ -354,29 +354,3 @@ void Unk_6b9da0(void* a0, void* a1) {
     }
     goto label1;
 }
-
-// 0x71006bb8e0
-bool Unk_6bb8e0(void* a0) {
-    Unk_6bb8e0_Self* self = static_cast<Unk_6bb8e0_Self*>(a0);
-    Unk_6bb8e0_Self_0* p0 = self->field_0;
-    if (p0->field_18 == nullptr) {
-        return true;
-    }
-    Unk_6bb8e0_Self_0_8* p1 = p0->field_8;
-    gflnet::p2p::sync::ping::pb::PingSynced* r0 = p1->vf2(0x18, 8);
-    Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r1->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(p1);
-    ++r1->field_80;
-    new (r0) gflnet::p2p::sync::ping::pb::PingSynced();
-    --r1->field_80;
-    bool r2 = p0->field_18->Unk_6bba00(*r0, self->field_8);
-    Unk_65da00_Scope l0(reinterpret_cast<Unk_239a418_Allocator*>(p1), false, true);
-    r0->vf0();
-    p1->vf3(r0, 0x18, 8);
-    u32 v1 = r2;
-    return v1 != 0;
-}
