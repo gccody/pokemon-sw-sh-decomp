@@ -14,7 +14,6 @@
 
 struct Unk_5cf0f0_Item : Unk_5cf0f0_Name {};
 struct Unk_5de630_Item : Unk_5cf0f0_Name {};
-struct Unk_1117690_Item : Unk_5cf0f0_Name {};
 
 // 0x71005cf0f0
 template void std::vector<Unk_5cf0f0_Item, Unk_2771620_Allocator<Unk_5cf0f0_Item>>::__append(
@@ -31,10 +30,6 @@ template void std::vector<Unk_5de630_Item, Unk_2771620_Allocator<Unk_5de630_Item
 // 0x710062d630
 template void std::vector<Unk_62d4f0_Item, Unk_2771620_Allocator<Unk_62d4f0_Item>>::
     __push_back_slow_path<Unk_62d4f0_Item>(Unk_62d4f0_Item&&);
-
-// 0x7101117690
-template void std::vector<Unk_1117690_Item, Unk_2771620_Allocator<Unk_1117690_Item>>::
-    __push_back_slow_path<Unk_1117690_Item>(Unk_1117690_Item&&);
 
 // Items made from a table with a name.
 struct Unk_5b32b0_Table : flatbuffers::Table {

@@ -138,18 +138,6 @@ struct alignas(8) Unk_106b1d0 {
 struct alignas(8) Unk_106b350 {
     u8 _0[0x28];
 };
-struct alignas(4) Unk_1115d40 {
-    u8 _0[0xc];
-};
-struct alignas(2) Unk_1115fa0 {
-    u8 _0[0x2];
-};
-struct alignas(4) Unk_1117e20 {
-    u8 _0[0xc];
-};
-struct alignas(2) Unk_1118010 {
-    u8 _0[0x2];
-};
 struct alignas(8) Unk_1131490 {
     u8 _0[0x10];
 };
@@ -317,16 +305,6 @@ template void Unk_2771620_Vector<Unk_10473b0>::__push_back_slow_path<const Unk_1
 template void Unk_2771620_Vector<Unk_106b1d0>::reserve(size_t);
 // 0x710106b350
 template void Unk_2771620_Vector<Unk_106b350>::reserve(size_t);
-// 0x7101115d40
-template void Unk_2771620_Vector<Unk_1115d40>::assign<Unk_1115d40*>(Unk_1115d40*, Unk_1115d40*);
-// 0x7101115fa0
-template void Unk_2771620_Vector<Unk_1115fa0>::assign<Unk_1115fa0*>(Unk_1115fa0*, Unk_1115fa0*);
-// 0x7101117e20
-template void Unk_2771620_Vector<Unk_1117e20>::__push_back_slow_path<const Unk_1117e20&>(
-    const Unk_1117e20&);
-// 0x7101118010
-template void Unk_2771620_Vector<Unk_1118010>::__push_back_slow_path<const Unk_1118010&>(
-    const Unk_1118010&);
 // 0x7101131490
 template void Unk_2771620_Vector<Unk_1131490>::reserve(size_t);
 // 0x7101133f40

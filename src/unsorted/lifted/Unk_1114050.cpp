@@ -59,6 +59,7 @@ struct Unk_2418a20 : Unk_239a418 {
     virtual void vf6();
     void vf0();
     Unk_2418a20(Unk_1114050_Arg&);
+    void Unk_1114480(Unk_1114050_Arg&);
     u64 field_60;
     bool field_68;
     u8 _69[0x23];
@@ -278,7 +279,6 @@ struct Unk_1114150 {
 PKMN_SIZE_ASSERT(Unk_1114150, 0xc0);
 void Unk_5cf8c0(nn::os::LightEventType*, nn::os::EventClearMode, bool);
 void Unk_1114250(void*, void*);
-void Unk_1114480(void*, void*);
 extern u32 Unk_2771620;
 namespace nn {
 namespace os {
@@ -359,7 +359,7 @@ Unk_2418a20::Unk_2418a20(Unk_1114050_Arg& a0) : Unk_239a418() {
                static_cast<nn::os::EventClearMode>(1), false);
     field_180 = 0;
     Unk_1114250(this, &a0);
-    Unk_1114480(this, &a0);
+    Unk_1114480(a0);
 }
 
 // 0x7101115800
