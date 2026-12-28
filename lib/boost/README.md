@@ -1,7 +1,7 @@
 # lib/boost: Boost 1.68.0 (part)
 
-The headers of Boost.DynamicBitset, those of Boost.Intrusive's red-black tree
-algorithms (`boost/intrusive/rbtree_algorithms.hpp`), and what they include,
+The headers of Boost.DynamicBitset, those of Boost.Intrusive's list and sets
+(`boost/intrusive/list.hpp`, `boost/intrusive/set.hpp`), and what they include,
 unchanged, from the release's repositories (Boost Software License 1.0,
 `LICENSE_1_0.txt`).
 
@@ -11,6 +11,7 @@ strings of `main`). Its animation code finds the bits of a
 (`src/gflib3/Unk_5a5070.cpp`). Which release the game has isn't known: these
 two functions didn't change for years.
 
-A cache of entries keeps them in a tree of Boost.Intrusive's
-(`src/unsorted/Unk_5f48c0.cpp`): `rbtree_algorithms::rebalance_after_insertion`
-is 0x71005f5a50, and `push_back` is inlined in 0x71005f48c0.
+gflib3's list of a memory range's blocks (`src/unsorted/Unk_5f48c0.cpp`) is of
+Boost.Intrusive's: a `list` of them all, one of the unused entries and a
+`multiset` of the free ones. Three functions of the red-black tree are in the
+executable (`src/unsorted/Unk_5f5a50.cpp`), and the rest is inlined.

@@ -68,7 +68,10 @@ struct Unk_239ad28 : Unk_239ad28_0, Unk_239ad28_48, Unk_239ad28_58 {
     u8 field_68[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_239ad28, field_68, 0x68);
-void Unk_5f4790(void*);
+class Unk_5f46d0 {
+public:
+    ~Unk_5f46d0();
+};
 
 // 0x71005ec200
 Unk_5ec200_Self_50* Unk_5ec200(void* a0) {
@@ -85,5 +88,5 @@ Unk_5ec200_Self_50* Unk_5ec200(void* a0) {
 
 // 0x71005ee8b0
 Unk_239ad28::~Unk_239ad28() {
-    Unk_5f4790(field_68);
+    reinterpret_cast<Unk_5f46d0*>(field_68)->~Unk_5f46d0();
 }
