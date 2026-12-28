@@ -13,6 +13,7 @@
 struct Unk_b6f8c0 {
     Unk_b6f8c0();
     void Unk_b70d80();
+    void Unk_b6ff20(s32 index);
 
     u8 _0[0x90];
 };
@@ -26,7 +27,7 @@ struct Unk_136b2b0_T {
     u32 field_a0;
     u8 field_a4;
     u8 field_a5;
-    u8 _a6;
+    u8 field_a6;
     u8 field_a7;
     u64 field_a8;
     u16 field_b0[13];

@@ -103,6 +103,35 @@ struct Unk_b334e0_Arg {
         field_159 = false;
     }
 
+    // The same with no place given.
+    Unk_b334e0_Arg(Unk_239a418_Allocator* allocator,
+                   const u64& value,
+                   u32 value_38,
+                   Unk_239a418_Ref<Unk_239a418> ref,
+                   const Unk_b334e0_Pair& pair,
+                   const Unk_b334e0_Names& names)
+        : field_0(0),
+          field_8(allocator),
+          field_10(names),
+          field_30(value),
+          field_38(value_38),
+          field_40(ref),
+          field_48(pair),
+          field_58(0) {
+        field_140 = 0;
+        field_148 = 0;
+        field_150 = 0;
+        field_15a = true;
+        field_15b = true;
+        field_15c = true;
+        field_15d = true;
+        field_58.field_20 = false;
+        field_58.field_22 = true;
+        field_58.field_23 = true;
+        field_158 = false;
+        field_159 = false;
+    }
+
     u32 field_0;
     Unk_239a418_Allocator* field_8;
     Unk_b334e0_Names field_10;
