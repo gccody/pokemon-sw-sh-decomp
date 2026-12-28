@@ -81,44 +81,11 @@ PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_f8, 0xf8);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_108, 0x108);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_168, 0x168);
 PKMN_OFFSET_ASSERT(nn::nex::StepSequenceJob, field_228, 0x228);
-struct Unk_244dbc8 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244dbc8() {}
-};
-struct Unk_27f3770_Data_28_0_10 {
-    u64 _0[0x3];
-    void* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_28_0_10, field_18, 0x18);
-struct Unk_27f3770_Data_28_0 {
-    u64 _0[0x2];
-    Unk_27f3770_Data_28_0_10* field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_28_0, field_10, 0x10);
-struct Unk_27f3770_Data_a0 {
-    void* field_0;
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_8, 0x8);
-struct Unk_27f3770_Data {
-    u64 _0[0x5];
-    u8 field_28[0x78];
-    Unk_27f3770_Data_a0* field_a0;
-};
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_27f3770_Data, field_a0, 0xa0);
 struct Unk_159cac0_Self_108 {
     u64 _0[0x1];
     u8 field_8[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_159cac0_Self_108, field_8, 0x8);
-struct Unk_159cac0_S0 {
-    u64 _0[0x4];
-    u8 field_20[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_159cac0_S0, field_20, 0x20);
 struct nn::nex::_DDL_MatchmakeSession {
     ~_DDL_MatchmakeSession();
     u64 _0[0xd];
@@ -152,17 +119,8 @@ struct nn::nex::String {
 };
 Unk_159ad00_Return Unk_159a690(void*, void*, u32, void*, u64, u64, u64, void*, u32, u64, u64);
 bool Unk_1647dc0_call(void*, void*, void*);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
-u64 Unk_15c5e40(void*, u32);
-void Unk_15cc220_set(Unk_15cc220*);
-void Unk_15cc270(void*);
 namespace nn { namespace account { u32 EnsureNetworkServiceAccountIdTokenCacheAsync(nn::account::AsyncContext*, const nn::account::UserHandle&); }}
-void Unk_159cd50(void*);
-void Unk_159cc10(void*, void*);
-extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
-extern Unk_27f3770_Data Unk_27f3770;
 
 // 0x710159ad00
 Unk_159ad00_Return Unk_159ad00(void* a0, nn::nex::ProtocolCallContext* a1, u32 a2, void* a3, void* a4, void* a5, u32 a6) {
@@ -189,46 +147,4 @@ Unk_15bbc10 Unk_159ae30(void* a0, nn::nex::ProtocolCallContext* a1) {
     }
     new (&result) Unk_15bbc10(0x8001000a);
     return result;
-}
-
-// 0x710159cac0
-void Unk_159cac0(void* a0) {
-    Unk_27f3770_Data_28_0** p2;
-    if (Unk_27f3838 != 0) {
-        u32 v0 = *Unk_6a5230(Unk_27f3830);
-        if (v0 != 0) {
-            Unk_27f3770_Data_a0* p0 = Unk_27f3770.field_a0;
-            void* p1 = p0->field_0;
-            if (static_cast<u64>(static_cast<s64>(p0->field_8 - reinterpret_cast<u64>(p1)) >> 3) <= static_cast<u64>(v0)) {
-                Unk_15b8dc0("..\\..\\..\\..\\.\\OnlineCore/src/Core/InstanceTable.h", 0x47, 0xe0000003, 0);
-            }
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(reinterpret_cast<Unk_159cac0_S0*>(static_cast<u64*>(p1)[v0])->field_20);
-        } else {
-            p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-        }
-    } else {
-        p2 = reinterpret_cast<Unk_27f3770_Data_28_0**>(Unk_27f3770.field_28);
-    }
-    Unk_15bbc10 l0;
-    u32 v1;
-    if (Unk_15c5e40((*p2)->field_10->field_18, static_cast<nn::nex::StepSequenceJob*>(a0)->field_a0) != 0) {
-        Unk_15cc220_set(reinterpret_cast<Unk_15cc220*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_b0));
-        Unk_15cc270(static_cast<nn::nex::StepSequenceJob*>(a0)->field_b0);
-        u32 r0 = nn::account::EnsureNetworkServiceAccountIdTokenCacheAsync(reinterpret_cast<nn::account::AsyncContext*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_108->field_8), *static_cast<nn::account::UserHandle*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_e0));
-        static_cast<nn::nex::StepSequenceJob*>(a0)->field_a8 = r0;
-        if (r0 == 0) {
-            static_cast<nn::nex::StepSequenceJob*>(a0)->field_a4 = 1;
-            new (&l0) Unk_244dbc8;
-            l0.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_159cd50));
-            l0.field_10 = 0;
-            l0.field_18 = "";
-            static_cast<nn::nex::StepSequenceJob*>(a0)->Unk_15cc060(*reinterpret_cast<nn::nex::StepSequenceJob::Step*>(&l0));
-            return;
-        }
-        v1 = 0x80680010;
-    } else {
-        v1 = 0x80010004;
-    }
-    new (&l0) Unk_15bbc10(static_cast<u32>(v1));
-    Unk_159cc10(a0, &l0);
 }

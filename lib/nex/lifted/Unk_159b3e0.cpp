@@ -86,22 +86,8 @@ struct Unk_244d288 {
     virtual void vf12();
     Unk_244d288() {}
 };
-struct Unk_159c8a0_Self {
-    u64 _0[0x1];
-    u8 field_8[0x20];
-    u8 field_28[0x28];
-    u8 field_50;
-};
-PKMN_OFFSET_ASSERT(Unk_159c8a0_Self, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_159c8a0_Self, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_159c8a0_Self, field_50, 0x50);
 struct nn::account::AsyncContext {
     ~AsyncContext();
-};
-struct Unk_244d3a0 {
-    virtual void vf0();
-    virtual void vf1();
-    Unk_244d3a0() {}
 };
 struct Unk_159d160_Self {
     u64 _0[0x28];
@@ -339,17 +325,6 @@ void Unk_159bca0(void* a0) {
     reinterpret_cast<Unk_244f928*>(static_cast<nn::nex::StepSequenceJob*>(a0)->field_b0)->~Unk_244f928();
     static_cast<nn::nex::StepSequenceJob*>(a0)->~StepSequenceJob();
     Unk_15b6e10(a0);
-}
-
-// 0x710159c8a0
-void Unk_159c8a0(void* a0) {
-    Unk_159c8a0_Self* self = static_cast<Unk_159c8a0_Self*>(a0);
-    new (self) Unk_244d3a0;
-    if (self->field_50 != 0) {
-        nn::os::DestroySystemEvent(reinterpret_cast<nn::os::SystemEventType*>(self->field_28));
-    }
-    reinterpret_cast<nn::account::AsyncContext*>(self->field_8)->~AsyncContext();
-    Unk_15b6e10(self);
 }
 
 // 0x710159d160

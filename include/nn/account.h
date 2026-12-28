@@ -3,6 +3,10 @@
 #include <types.h>
 
 namespace nn {
+namespace os {
+class SystemEvent;
+}  // namespace os
+
 namespace account {
 
 struct UserHandle {
@@ -13,7 +17,11 @@ class AsyncContext {
 public:
     AsyncContext();
     ~AsyncContext();
-    u32 HasDone(bool* done);  // an nn::Result
+    // These return an nn::Result.
+    u32 GetSystemEvent(os::SystemEvent* event);
+    u32 HasDone(bool* done);
+    u32 GetResult();
+    u32 Cancel();
 
 private:
     u64 m_Data[2];

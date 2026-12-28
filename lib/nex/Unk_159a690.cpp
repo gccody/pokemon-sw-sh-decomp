@@ -6,6 +6,7 @@
 // (N2nn3nex23AcquireNsaIdTokenClientE). The classes' names are their RTTI's.
 #include <cstdio>
 
+#include "JobAcquireNsaIdToken.h"
 #include "Unk_1585020.h"
 #include "Unk_164e150.h"
 
@@ -58,24 +59,7 @@ inline void operator<<(nn::nex::StringStream& stream, u64 value) {
     Unk_15bad10(reinterpret_cast<Unk_244f198*>(&stream), value);
 }
 
-// 0x71015cc220 (N2nn3nex6ChronoE's reset), 0x71015cc270 (its start), 0x71015cc320 (the time that
-// passed)
-struct Unk_15cc220;
-void Unk_15cc220_set(Unk_15cc220* self);
-bool Unk_15cc270(void* self);
-u64 Unk_15cc320(void* self);
-
 namespace nn {
-namespace account {
-class AsyncContext {
-public:
-    // 0x71017ea570
-    AsyncContext() noexcept;
-    ~AsyncContext() noexcept;
-
-    u8 _0[0x20];
-};
-}  // namespace account
 namespace nsd {
 struct Fqdn {
     char m_name[0x100];
@@ -85,22 +69,6 @@ Result ResolveEx(Fqdn* out, const Fqdn& name) noexcept;
 }  // namespace nsd
 
 namespace nex {
-
-// N2nn3nex6ChronoE
-class Chrono : public RootObject {
-public:
-    // 0x71015cc1c0
-    Chrono();
-    // 0x71015cc230
-    ~Chrono() override;
-    void Unk_Start() {
-        Unk_15cc220_set(reinterpret_cast<Unk_15cc220*>(this));
-        Unk_15cc270(this);
-    }
-
-    u8 _8[0x28];
-};
-PKMN_SIZE_ASSERT(Chrono, 0x30);
 
 // N2nn3nex23_DDL_AuthenticationInfoE
 class _DDL_AuthenticationInfo : public Unk_162fa40 {
@@ -223,8 +191,6 @@ struct Unk_159b7f0_Token {
     u16 m_port;
 };
 
-// 0x710159c710: a job's arguments and first step (its text has them untyped).
-bool Unk_159c710(void* job, u32 callId, u64 user, u64 token, u64 a4, u64 error, u32 a6);
 // 0x710163f880, 0x710163f860
 struct Unk_163f880;
 struct Unk_163f860;
@@ -293,44 +259,6 @@ inline void* Unk_GetE8() {
 
 namespace nn {
 namespace nex {
-
-// N2nn3nex18SigloAccountFacadeE
-class SigloAccountFacade : public RootObject {
-public:
-    SigloAccountFacade() : field_50(false) {}
-    // 0x710159c860
-    ~SigloAccountFacade() override;
-
-    account::AsyncContext m_context;
-    u8 m_event[0x28];
-    bool field_50;
-};
-PKMN_SIZE_ASSERT(SigloAccountFacade, 0x58);
-
-// N2nn3nex20JobAcquireNsaIdTokenINS0_18SigloAccountFacadeEEE
-template <class T>
-class JobAcquireNsaIdToken : public StepSequenceJob {
-public:
-    JobAcquireNsaIdToken()
-        : StepSequenceJob(2, Unk_15c5880_arg()), m_callId(0), field_a4(false), field_a8(0), m_user(0),
-          m_token(nullptr), field_f0(nullptr), m_error(nullptr), field_100(0), field_104(0),
-          m_account(new T) {}
-    // 0x710159c9e0
-    ~JobAcquireNsaIdToken() override;
-
-    u32 m_callId;
-    bool field_a4;
-    u32 field_a8;
-    Chrono m_chrono;
-    u64 m_user;
-    String* m_token;
-    u64* field_f0;
-    u32* m_error;
-    u32 field_100;
-    u32 field_104;
-    T* m_account;
-};
-PKMN_OFFSET_ASSERT(JobAcquireNsaIdToken<SigloAccountFacade>, m_account, 0x108);
 
 // N2nn3nex8JobLoginE
 class JobLogin : public StepSequenceJob {
@@ -577,8 +505,7 @@ bool AcquireNsaIdTokenClient::vf2(ProtocolCallContext* context, u64 user, String
         return Unk_ToBool(static_cast<s32>(Unk_15bbc10(0x8001000d).m_code) >= 0) != nullptr;
     }
     JobAcquireNsaIdToken<SigloAccountFacade>* job = Unk_New<JobAcquireNsaIdToken<SigloAccountFacade>>();
-    if (!Unk_159c710(job, context->m_callId, user, reinterpret_cast<u64>(token),
-                     reinterpret_cast<u64>(a4), reinterpret_cast<u64>(error), a6)) {
+    if (!job->Unk_159c710(context->m_callId, reinterpret_cast<const account::UserHandle*>(user), token, a4, error, a6)) {
         job->Release();
         return false;
     }
