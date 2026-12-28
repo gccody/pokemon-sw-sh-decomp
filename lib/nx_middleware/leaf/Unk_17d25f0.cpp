@@ -179,7 +179,7 @@ PKMN_OFFSET_ASSERT(Unk_17df790, field_1188, 0x1188);
 PKMN_OFFSET_ASSERT(Unk_17df790, field_11a8, 0x11a8);
 
 // 0x71017df790
-void Unk_17df790_set(Unk_17df790* self, u32 value, u64 arg2) {
+void Unk_17df790_set(Unk_17df790* self, u64 value, u64 arg2) {
     self->field_1188 = value;
     self->field_11a8 = arg2;
 }
