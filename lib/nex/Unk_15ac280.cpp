@@ -3,6 +3,11 @@
 // text was in the other's.
 #include <nn/nex/Unk_15ac280.h>
 
+// 0x71015ac280
+void nn::nex::String::Unk_15ac280(String& other) {
+    Unk_SwapStrings(*this, other);
+}
+
 // 0x71015bc910: the first `length` characters.
 nn::nex::String Unk_15bc910(const nn::nex::String& self, size_t length);
 
