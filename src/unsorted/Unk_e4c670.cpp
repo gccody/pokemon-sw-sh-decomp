@@ -19,6 +19,9 @@ struct Unk_1078410;
 struct Unk_10784a0;
 struct Unk_d699f0;
 
+// A record, by the function that gives its id.
+struct Unk_10783f0 : Unk_10783c0_Record {};
+
 namespace {
 
 // An object that shows a record.
@@ -62,6 +65,7 @@ void* Unk_1076260_getField10Ptr(Unk_1076260*);
 float32x4_t Unk_10759a0(void*);
 u8 Unk_10759b0_getField1(const Unk_10759b0*);
 f32 Unk_10759c0_getField20(const Unk_10759c0*);
+Unk_106dcb0_Return* Unk_10783f0_getField1e8Ptr(Unk_10783f0*);
 u32* Unk_10784a0_getField230Ptr(Unk_10784a0*);
 u64 Unk_106deb0_getField20(const Unk_106deb0*);
 float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
@@ -140,7 +144,7 @@ struct Unk_e4c670_Object {
         return Unk_10759b0_getField1(static_cast<Unk_10759b0*>(Unk_Place())) == 4;
     }
 
-    Unk_10783c0_Record field_0;
+    Unk_10783f0 field_0;
     u64 field_240[4];
     Handle field_260;
     Handle field_268;
@@ -206,6 +210,7 @@ void Unk_e509f0(void* a0, void* a1);
 void Unk_e50d30(void* a0, void* a1);
 
 // 0x7100e53a40, 0x7100e55a20: std::vector::push_back
+// 0x7100e53a40, 0x7100e55a20: std::vector::push_back
 // 0x7100e4c670
 // 0x7100e53c00, 0x7100e54a70, 0x7100e54eb0, 0x7100e551e0, 0x7100e55600: std::sort
 void Unk_e4c670(void* a0) {
@@ -237,6 +242,20 @@ void Unk_e4c670(void* a0) {
                   });
         Unk_e509f0(self, &objects);
         Unk_e50d30(self, &objects);
+    }
+}
+
+// 0x7100e50240
+void Unk_e50240(void* a0, void* a1) {
+    Self* self = static_cast<Self*>(a0);
+    const Unk_106dcb0_Return& id = *static_cast<const Unk_106dcb0_Return*>(a1);
+    auto it = std::find_if(self->field_68.begin(), self->field_68.end(),
+                           [&id](Unk_e4c670_Object& object) {
+                               return Unk_106dd10(*Unk_10783f0_getField1e8Ptr(&object.field_0), id);
+                           });
+    if (it != self->field_68.end()) {
+        Unk_e506b0(self, &*it);
+        self->field_68.erase(it);
     }
 }
 
