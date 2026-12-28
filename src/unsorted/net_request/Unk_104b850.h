@@ -104,7 +104,7 @@ PKMN_SIZE_ASSERT(Unk_240b178, 0x178);
 class Unk_240b1a8 : public Unk_240b178_Base {
 public:
     Unk_240b1a8(const u8* data, const Unk_240b178_OptionalValue& value);
-    ~Unk_240b1a8() override;
+    ~Unk_240b1a8() override {}
     const u8* vf2() const override;
     Unk_240b178_OptionalValue vf3() const override;
 

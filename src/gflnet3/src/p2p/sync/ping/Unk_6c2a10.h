@@ -126,13 +126,10 @@ public:
 };
 
 // What the thread is started with (copied into it at +0x300): the first word
-// goes to its base's constructor, the thread's name (?) is at +0x8.
+// goes to its base's constructor, the thread's name is at +0x8.
 struct Unk_23a3db8_Config {
     u64 field_0;
-    u64 field_8;
-    u64 field_10;
-    u64 field_18;
-    u64 field_20;
+    char field_8[0x20];
     u64 field_28;
     u64 field_30;
     u64 field_38;
