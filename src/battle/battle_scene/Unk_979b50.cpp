@@ -14,7 +14,8 @@ struct Unk_972c60_Angles {
     float32x4_t v;
 };
 Unk_972c60_Angles Unk_972c60(void* self);
-void Unk_970170(void* self);
+class Unk_970170_Self;
+void Unk_970170(Unk_970170_Self* self);
 void Unk_972af0(void* self, u32 kind, void* position);
 void Unk_979ef0(void* self);
 void Unk_97a010(void* self);
@@ -208,7 +209,7 @@ void Unk_979b50(void* a0) {
         self->field_3d0 = vsetq_lane_f32(0.0f, self->field_3d0, 1);
         self->field_440 = vsetq_lane_f32(vgetq_lane_f32(self->field_440, 1), vdupq_n_f32(0.0f), 1);
     }
-    Unk_970170(self);
+    Unk_970170(reinterpret_cast<Unk_970170_Self*>(self));
     if (self->field_4b8.m_ptr != nullptr) {
         const float32x4_t position = Unk_970390(self);
         self->field_4b8.m_ptr->Unk_SetPosition(Unk_979b50_Place(position));

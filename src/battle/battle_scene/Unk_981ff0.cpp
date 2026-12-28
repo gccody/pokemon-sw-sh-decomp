@@ -153,8 +153,9 @@ void Unk_981ff0(void* a0, void* what, u64 name) {
     float32x4_t front = {0.0f, 0.0f, -1.0f, 0.0f};
     float32x4_t top = {0.0f, 1.0f, 0.0f, 0.0f};
     if (Unk_976120_Result* joint = self->vf65(name))
-        reinterpret_cast<float32x4_t&>(at) =
-            Unk_981ff0_Place(Unk_971650(self, Unk_23c4ef0_JointRow(joint)).field_30);
+        reinterpret_cast<float32x4_t&>(at) = Unk_981ff0_Place(
+            Unk_971650(reinterpret_cast<Unk_970170_Self*>(self), Unk_23c4ef0_JointRow(joint))
+                .field_30);
     const float32x4_t turn = Unk_972c60(self).v;
     const Unk_Rotation rotation = Unk_981ff0_Rotate(Unk_27d6a00.field_10 + turn);
     front = Unk_Normalize(Unk_Rotate(front, rotation.v));
