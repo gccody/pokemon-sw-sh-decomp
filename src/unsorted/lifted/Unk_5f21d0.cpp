@@ -198,37 +198,3 @@ void Unk_5f21d0(void* a0, void* a1) {
                 reinterpret_cast<const Unk_178dfa0_Sync*>(
                     reinterpret_cast<Unk_Stride<0x58>*>(self->field_720) + v7));
 }
-
-// 0x71005f32b0
-Unk_5f32b0_S0 Unk_5f32b0(void* a0) {
-    Unk_5f32b0_Self* self = static_cast<Unk_5f32b0_Self*>(a0);
-    Unk_5f32b0_S0 result;
-    Unk_5f32b0_Local48 l0;
-    l0.field_0 = Unk_5f8c10(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 0);
-    l0.field_4 = Unk_5f8c90(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 0);
-    l0.field_8 = 1;
-    l0.field_10 = self->field_588;
-    l0.field_c = self->field_58c;
-    l0.field_14 = self->field_74;
-    Unk_5f32b0_Local60 l1;
-    l1.field_0 = Unk_5f8c10(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 1);
-    l1.field_4 = Unk_5f8c90(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 1);
-    l1.field_8 = 1;
-    l1.field_10 = self->field_588;
-    l1.field_c = self->field_58c;
-    l1.field_14 = self->field_68;
-    Unk_5f32b0_Local78 l2;
-    l2.field_0 = Unk_5f8c10(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 2);
-    l2.field_4 = Unk_5f8c90(reinterpret_cast<const Unk_5f8bc0_Self*>(self), 2);
-    l2.field_8 = 1;
-    l2.field_10 = self->field_588;
-    l2.field_c = self->field_58c;
-    l2.field_14 = self->field_74;
-    {
-        Unk_239a418_Ref<void> l3((self->field_240));
-        Unk_239a418_Ref<void> l4((self->field_3d8));
-        Unk_239a418_Ref<void> l5((self->field_570));
-        Unk_5fc870(&result, &l3, &l4, &l5, &l0, &l1, &l2);
-    }
-    return result;
-}

@@ -63,6 +63,24 @@ Unk_611bd0_Fields::Unk_611bd0_Fields(const Unk_236d1d8& callbacks, const Unk_5cf
     field_190[2] = field_190[0];
 }
 
+// 0x71005fc870
+Unk_611bd0_Fields::Unk_611bd0_Fields(Unk_239a418_Ref2<Unk_239a418> texture0,
+                                     Unk_239a418_Ref2<Unk_239a418> texture1,
+                                     Unk_239a418_Ref2<Unk_239a418> texture2,
+                                     const Unk_5fc600_Size& size0,
+                                     const Unk_5fc600_Size& size1,
+                                     const Unk_5fc600_Size& size2)
+    : field_1d8(6), field_1dc(0xffffffff), field_1e0(true) {
+    field_150[0] = std::move(texture0);
+    field_150[1] = std::move(texture1);
+    field_150[2] = std::move(texture2);
+    field_190[0] = size0;
+    field_190[1] = size1;
+    field_190[2] = size2;
+    Unk_17873f0(&field_170);
+    field_1e0 = true;
+}
+
 // 0x71005fc9d0 = _ZN17Unk_611bd0_FieldsC2ERKS_jjRK15Unk_5cf0f0_Name
 Unk_611bd0_Fields::Unk_611bd0_Fields(const Unk_611bd0_Fields& other,
                                      u32 arg1,
