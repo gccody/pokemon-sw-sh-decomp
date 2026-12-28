@@ -44,7 +44,9 @@ struct Unk_163ed00_S0 {
     Unk_163ed00_S1* field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_163ed00_S0, field_10, 0x10);
-void Unk_164b920(void*);
+struct Unk_164b920_Self {
+    void Unk_164b920();
+};
 u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
@@ -86,7 +88,7 @@ Unk_163ed00_Self_c0* Unk_163ed00(void* a0) {
     u64 v0 = p2->field_78;
     p2->field_78 = v0 - 1;
     if (v0 - 1 == 0) {
-        Unk_164b920(p2);
+        reinterpret_cast<Unk_164b920_Self*>(p2)->Unk_164b920();
     }
     reinterpret_cast<Unk_163ed00_S2*>(&p2->field_30)->vf4();
     Unk_163ed00_Self_c0* p3 = self->field_c0;
