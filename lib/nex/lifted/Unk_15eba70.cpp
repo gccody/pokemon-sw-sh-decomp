@@ -766,23 +766,6 @@ void Unk_1610970(u64, void*);
 void Unk_15ceec0(void*, nn::nex::PseudoGlobalVariableRoot*);
 extern u8 Unk_27f3828;
 
-// 0x71015eba70
-void Unk_15eba70(void* a0) {
-    Unk_15eba70_Self* self = static_cast<Unk_15eba70_Self*>(a0);
-    new (self) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(self->field_28)->~CriticalSection();
-    Unk_15b6e10(self);
-}
-
-// 0x71015ebbd0
-void Unk_15ebbd0(void* a0) {
-    Unk_15ebbd0_Self* self = static_cast<Unk_15ebbd0_Self*>(a0);
-    new (self) Unk_2451130;
-    new (reinterpret_cast<u8*>(self) + 0x38) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(self->field_60)->~CriticalSection();
-    Unk_15b6e10(self);
-}
-
 // 0x71015ebde0
 Unk_15bbc10 Unk_15ebde0(void* a0, u32 a1) {
     Unk_15ebde0_Self* self = static_cast<Unk_15ebde0_Self*>(a0);
@@ -803,16 +786,6 @@ Unk_15bbc10 Unk_15ebe10(void* a0, u32 a1) {
     l0 = 0x10001;
     new (&result) Unk_15bbc10(*&l0);
     return result;
-}
-
-// 0x71015ec010
-void Unk_15ec010(void* a0) {
-    Unk_15ec010_Self* self = static_cast<Unk_15ec010_Self*>(a0);
-    new (self) Unk_2451170;
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_130)->~InetAddress();
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_a0)->~InetAddress();
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_10)->~InetAddress();
-    Unk_15b6e10(self);
 }
 
 // 0x71015ec580
@@ -1370,21 +1343,6 @@ void Unk_1610970(u64 a0, void* a1) {
 // 0x7101612700
 void Unk_1612700(void* a0) {
     static_cast<nn::nex::ObjectThreadRoot*>(a0)->~ObjectThreadRoot();
-    Unk_15b6e10(a0);
-}
-
-// 0x7101613690
-void Unk_1613690(void* a0) {
-    new (a0) Unk_2452d08;
-    Unk_15ceec0(&Unk_27f3828, static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0));
-    static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->vf3();
-    new (static_cast<u8*>(a0) + 0x160) Unk_2451130;
-    new (static_cast<u8*>(a0) + 0x198) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->field_1c0)->~CriticalSection();
-    new (static_cast<u8*>(a0) + 0x18) Unk_2451130;
-    new (static_cast<u8*>(a0) + 0x50) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->field_78)->~CriticalSection();
-    static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->~PseudoGlobalVariableRoot();
     Unk_15b6e10(a0);
 }
 

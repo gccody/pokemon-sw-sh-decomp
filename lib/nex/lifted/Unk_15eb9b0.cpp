@@ -281,44 +281,6 @@ void Unk_1611ec0(u64, void*);
 void Unk_1611e60(u64, void*);
 void Unk_1628340(void*);
 
-// 0x71015eb9b0
-void Unk_15eb9b0(void* a0) {
-    new (a0) Unk_2452d08;
-    Unk_15ceec0(&Unk_27f3828, static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0));
-    static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->vf3();
-    new (static_cast<u8*>(a0) + 0x160) Unk_2451130;
-    new (static_cast<u8*>(a0) + 0x198) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->field_1c0)->~CriticalSection();
-    new (static_cast<u8*>(a0) + 0x18) Unk_2451130;
-    new (static_cast<u8*>(a0) + 0x50) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->field_78)->~CriticalSection();
-    static_cast<nn::nex::PseudoGlobalVariableRoot*>(a0)->~PseudoGlobalVariableRoot();
-}
-
-// 0x71015eba50
-void Unk_15eba50(void* a0) {
-    Unk_15eba50_Self* self = static_cast<Unk_15eba50_Self*>(a0);
-    new (self) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(self->field_28)->~CriticalSection();
-}
-
-// 0x71015ebba0
-void Unk_15ebba0(void* a0) {
-    Unk_15ebba0_Self* self = static_cast<Unk_15ebba0_Self*>(a0);
-    new (self) Unk_2451130;
-    new (reinterpret_cast<u8*>(self) + 0x38) Unk_2451110;
-    reinterpret_cast<nn::nex::CriticalSection*>(self->field_60)->~CriticalSection();
-}
-
-// 0x71015ebfc0
-void Unk_15ebfc0(void* a0) {
-    Unk_15ebfc0_Self* self = static_cast<Unk_15ebfc0_Self*>(a0);
-    new (self) Unk_2451170;
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_130)->~InetAddress();
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_a0)->~InetAddress();
-    reinterpret_cast<nn::nex::InetAddress*>(self->field_10)->~InetAddress();
-}
-
 // 0x71015eddd0
 Unk_2451268::~Unk_2451268() {
     nn::nex::CriticalSection* p0;
