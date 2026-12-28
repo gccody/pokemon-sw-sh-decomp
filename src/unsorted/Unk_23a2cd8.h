@@ -11,6 +11,7 @@
 #include <boost/container/vector.hpp>
 
 #include "gflib3/Unk_239a418.h"
+#include "unsorted/Unk_2771620.h"
 
 // gflib3's allocator for containers, for elements of T: the allocator it
 // takes the memory from, the largest count and a callable.
@@ -30,6 +31,12 @@ struct Unk_23a2cd8_Allocator {
         field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), alignof(T));
     }
     u64 max_size() const { return field_8; }
+    // Constructs with the allocator current.
+    template <class U, class... Args>
+    void construct(U* p, Args&&... args) {
+        Unk_2771620_Scope scope(field_0);
+        ::new (static_cast<void*>(p)) U(std::forward<Args>(args)...);
+    }
 
     Unk_239a418_Allocator* field_0;
     u64 field_8;
@@ -68,7 +75,7 @@ class Unk_23a2cd8_State;
 
 // The state that comes after one, if there is one.
 struct Unk_23a2cd8_Next {
-    bool field_0;
+    u8 field_0;
     Unk_23a2cd8_State* field_8;
 };
 
@@ -207,19 +214,66 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_23a2fc8, 0x20);
 
-struct Unk_23a2cd8_1f0_Item {
+// A value that may not be there.
+template <class T>
+struct Unk_23a2cd8_Optional {
+    Unk_23a2cd8_Optional() : field_0(false) {}
+    Unk_23a2cd8_Optional(const Unk_23a2cd8_Optional& other) : field_0(false) {
+        if (other.field_0) {
+            ::new (field_4) T(*other);
+            field_0 = true;
+        }
+    }
+    ~Unk_23a2cd8_Optional() { Unk_Reset(); }
+    Unk_23a2cd8_Optional& operator=(const Unk_23a2cd8_Optional& other) {
+        if (field_0) {
+            if (other.field_0)
+                **this = *other;
+            else
+                Unk_Reset();
+        } else if (other.field_0) {
+            ::new (field_4) T(*other);
+            field_0 = true;
+        }
+        return *this;
+    }
+    void Unk_Reset() {
+        if (field_0) {
+            reinterpret_cast<T*>(field_4)->~T();
+            field_0 = false;
+        }
+    }
+    T& operator*() { return *reinterpret_cast<T*>(field_4); }
+    const T& operator*() const { return *reinterpret_cast<const T*>(field_4); }
+
     bool field_0;
-    u8 _1[7];
-    bool field_8;
-    u8 _9[3];
-    u32 field_c;
-    u32 field_10;
+    alignas(T) u8 field_4[sizeof(T)];
 };
+struct Unk_23a2cd8_Range {
+    u32 field_0;
+    u32 field_4;
+};
+struct Unk_23a2cd8_Attribute {
+    u32 field_0;
+    Unk_23a2cd8_Optional<Unk_23a2cd8_Range> field_4;
+};
+PKMN_SIZE_ASSERT(Unk_23a2cd8_Attribute, 0x10);
+// A number, if there is one.
+struct Unk_23a2cd8_Password {
+    bool field_0 = false;
+    u16 field_2;
+};
+// What a session is made with.
 struct Unk_23a2cd8_1f0 {
-    u32 field_0[4];
-    Unk_23a2cd8_1f0_Item field_10[6];
-    u32 field_88;
+    u32 field_0 = 0;
+    u32 field_4 = 0;
+    u16 field_8 = 0;
+    u32 field_c = 0;
+    Unk_23a2cd8_Optional<Unk_23a2cd8_Attribute> field_10[6];
+    Unk_23a2cd8_Password field_88;
 };
+PKMN_OFFSET_ASSERT(Unk_23a2cd8_1f0, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_23a2cd8_1f0, field_88, 0x88);
 PKMN_SIZE_ASSERT(Unk_23a2cd8_1f0, 0x8c);
 struct Unk_23a2cd8_27c {
     u32 field_0[0x5a];
@@ -320,7 +374,7 @@ public:
     Unk_23a3048 field_1c0;
     Unk_23a3088 field_1d0;
     Unk_23a30c8 field_1e0;
-    Unk_23a2cd8_1f0 field_1f0 = {};
+    Unk_23a2cd8_1f0 field_1f0 = Unk_23a2cd8_1f0();
     Unk_23a2cd8_27c field_27c;
     u64 field_3e8 = 0;
     bool field_3f0 = false;
