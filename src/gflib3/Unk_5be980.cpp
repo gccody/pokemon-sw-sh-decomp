@@ -116,9 +116,7 @@ public:
         return &type;
     }
 
-    Unk_239a418_Allocator* GetAllocator() const {
-        return field_178 ? reinterpret_cast<Unk_239a418_Allocator*>(field_178) : field_8;
-    }
+    Unk_239a418_Allocator* GetAllocator() const { return field_178 ? field_178 : field_8; }
 
     ~Unk_2398f00() override;
     const Unk_239a418_Type* vf_type() override;

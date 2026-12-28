@@ -410,7 +410,7 @@ public:
     void Unk_628100(const Unk_239d4d8_Tables<Unk_239d4d8_File::Group>* groups);
 
     Unk_239a418_Allocator* Unk_GetAllocator() const {
-        auto* allocator = reinterpret_cast<Unk_239a418_Allocator*>(field_178);
+        auto* allocator = field_178;
         if (allocator == nullptr)
             allocator = field_8;
         return allocator;
