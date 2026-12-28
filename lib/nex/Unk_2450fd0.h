@@ -13,6 +13,8 @@
 #include <nn/nex/StringStream.h>
 
 #include "Unk_15f1fc0_Map.h"
+#include "Unk_15f62f0.h"
+#include "Unk_2451268.h"
 
 // 0x71015ece10
 bool Unk_15ece10(void* a0, u32 a1, u8 a2);
@@ -37,17 +39,6 @@ struct Unk_15ed300_Key {
 };
 PKMN_SIZE_ASSERT(Unk_15ed300_Key, 0x2);
 
-// A flag that several threads use, stored as it's made.
-class Unk_Flag {
-public:
-    Unk_Flag() { m_value.store(false, std::memory_order_relaxed); }
-
-    union {
-        std::atomic<bool> m_value;
-    };
-};
-PKMN_SIZE_ASSERT(Unk_Flag, 0x1);
-
 class Unk_2450fd0;
 class Unk_24519a8;
 class Unk_2451a60;
@@ -55,7 +46,7 @@ class Unk_2451a60;
 // (vtable 0x71024511f8) The ends of the transport's streams.
 class Unk_24511e8 : public nn::nex::RootObject {
 public:
-    Unk_24511e8() { m_ends.reserve(32); }
+    Unk_24511e8() : m_ends(32) {}
     // 0x71015ecd90
     ~Unk_24511e8() override {
         while (m_ends.begin() != m_ends.end()) {
@@ -157,11 +148,11 @@ public:
     // 0x710160fe20
     virtual void vf2();
     virtual void vf3() = 0;
-    virtual void vf4() = 0;
+    virtual bool vf4(u16 port, u16* bound, bool advertise, u32 kind, bool a5, bool a6, bool a7, bool onlyExisting) = 0;
     virtual void vf5() = 0;
     virtual void vf6() = 0;
     virtual void vf7() = 0;
-    virtual void vf8() = 0;
+    virtual bool vf8(u32 kind, u16 port) = 0;
     virtual void vf9() = 0;
     virtual void vf10() = 0;
     virtual void vf11() = 0;
@@ -196,7 +187,7 @@ public:
     std::vector<nn::nex::StringStream*, nn::nex::MemAllocator<nn::nex::StringStream*>> field_1e0;
     nn::nex::InetAddress field_1f8;
     nn::nex::String field_288;
-    u64 field_2b0;
+    Unk_2451268* field_2b0;
     u64 field_2b8;
     u64 field_2c0;
 };

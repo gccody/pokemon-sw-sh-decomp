@@ -18,11 +18,12 @@ inline u32 Unk_GetContext() { return Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0;
 
 // 0x71015f0920
 Unk_2451358::Unk_2451358()
-    : field_358(const_cast<char*>("Transport Job"), 1000, const_cast<char*>("")), field_508(0), field_518(field_98, 0) {
+    : field_2c8(2),
+      field_358(const_cast<char*>("Transport Job"), 1000, const_cast<char*>("")), field_508(0), field_518(field_98, 0) {
     Unk_15cd770();
     field_328 = new Unk_2451a80;
     field_2e0 = false;
-    field_2b0 = 0;
+    field_2b0 = nullptr;
     field_2b8 = 0;
     field_430 = Unk_GetContext();
     field_510 = nullptr;
