@@ -1,8 +1,8 @@
 // Scope: common
 //
-// The start of the battle app's "select_action" state (vtable 0x71023bf9e0): the view of the
-// actions, which of them can be chosen, and what the view beside it shows. Placeholder names:
-// rename once the classes are known.
+// The starts of the battle app's states "select_action" (vtable 0x71023bf9e0) and
+// "raid_capture_top" (0x71023bfad8): the view of the actions, which of them can be chosen, and
+// what the view beside it shows. Placeholder names: rename once the classes are known.
 #include "contents/common/views.h"
 
 // The app's battle. Two of its virtual functions are called by their slots: it has more than 268
@@ -44,12 +44,19 @@ public:
     u32 field_680;
     u32 field_684;
     u32 field_688;
+    u8 _68c[0xac8 - 0x68c];
+    bool field_ac8;
+    bool field_ac9;
+    u32 field_acc;
+    u16 field_ad0;
 };
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_370, 0x370);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_380, 0x380);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_418, 0x418);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_670, 0x670);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_688, 0x688);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_ac8, 0xac8);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_ad0, 0xad0);
 
 // The views. The lookups of two are out of line (0x71008eb250, 0x710092c000).
 class Unk_23bda50 : public Unk_23f4660 {};
@@ -92,11 +99,18 @@ PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_90, 0x90);
 extern Unk_24ba5a8_Type* Unk_24ba5a8;
 
 struct Unk_91c480_Self;
-struct Unk_91c540_State;
+struct Unk_91c540_State {
+    bool field_0 = true;
+    bool field_1 = false;
+    bool field_2 = false;
+};
+PKMN_SIZE_ASSERT(Unk_91c540_State, 0x3);
 struct Unk_9082d0;
 struct Unk_925490;
 void Unk_908160(void* app);
 bool Unk_8ebd00(void* battle, u32);
+bool Unk_8ebe10(void* battle, u32);
+void Unk_91c480(void* view);
 void* Unk_906480(void* view, u32);
 void Unk_91c540(Unk_91c480_Self* self, bool on, const Unk_91c540_State* state);
 void Unk_91c7c0(Unk_91c480_Self* self, s32 index, u32 kind, bool shown);
@@ -204,4 +218,45 @@ void Unk_23bf9d0::vf12() {
     Unk_931520(this);
     Unk_91c900_call(field_88);
     Unk_ViewE807f0(field_88, false);
+}
+
+class Unk_23bfac8 : public Unk_23f43c8 {
+public:
+    const Unk_239a418_Type* vf_type() override;
+    void vf7() override;
+    u32 vf8() override;
+    void vf9() override;
+
+    Unk_23be300* field_78;
+    u8 _80[0x8];
+};
+PKMN_SIZE_ASSERT(Unk_23bfac8, 0x88);
+
+// 0x7100931bc0
+// The start of the state "raid_capture_top" (vtable 0x71023bfad8).
+void Unk_23bfac8::vf7() {
+    Unk_a7bb80_Views* views = Unk_StateViews(this);
+    Unk_23bdd98* app = Unk_DynamicCast<Unk_23bdd98>(Unk_HandleObject(field_68));
+    field_70 = Unk_d0c0_String("raid_capture_top");
+    field_78 = views->Unk_a7bb80<Unk_23be300>("View_SelectAction");
+    Unk_23bee08* side = views->Unk_a7bb80<Unk_23bee08>("ActionSelectSubView");
+    Unk_908160(app);
+    {
+        Unk_91c540_State state;
+        state.field_0 = app->field_418 != 0 && Unk_8ebe10(field_8, 1);
+        state.field_1 = app->field_ac9;
+        state.field_2 = app->field_ac8;
+        Unk_91c540(reinterpret_cast<Unk_91c480_Self*>(field_78), true, &state);
+    }
+    Unk_91c480(field_78);
+    Unk_925490_clearField5cc(reinterpret_cast<Unk_925490*>(side));
+    {
+        Unk_930fa0_Side shown = Unk_930fa0_Side();
+        Unk_925140(side, &shown);
+    }
+    reinterpret_cast<Unk_23be300_Fields*>(field_78)->field_5d4 = 0;
+    Unk_ViewE807f0(field_78, false);
+    Unk_91c900_call(field_78);
+    app->field_acc = 0;
+    app->field_ad0 = 0;
 }
