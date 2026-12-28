@@ -8,9 +8,30 @@
 
 #include <cstring>
 
+// Writes the low `Count` bits of a value from bit `Start` on and marks the field.
+template <u32 Start, u32 Count>
+inline void Unk_WriteBits(Unk_6c2450_Context* context, u32 value, u32 field) {
+    if (context == nullptr || context->m_data == nullptr || context->m_size * 8 < Start + Count)
+        return;
+    u8* data = context->m_data;
+    for (u32 i = 0; i < Count; ++i) {
+        if (value >> i & 1)
+            data[(Start + i) / 8] |= 1 << (Start + i) % 8;
+    }
+    context->Mark(field);
+}
+
+// 0x71006c1ce0: writes the id.
+void Unk_6c1ce0(const Unk_6c2450_Id& id, Unk_6c2450_Context* context) {
+    Unk_WriteBits<0, 3>(context, id.field_0, 0);
+    Unk_WriteBits<3, 1>(context, id.field_3, 1);
+    Unk_WriteBits<4, 4>(context, id.field_4, 2);
+    Unk_WriteBits<8, 4>(context, id.field_8, 3);
+}
+
 // NON_MATCHING: the original reads the id and the flag a byte at a time
 // (byte 2, the low 4 bits of byte 3, bit 0 of byte 4: the bit reader of the
-// serialiser that writes them, 0x71006c1ce0, not recovered) and inserts them
+// serialiser that writes them, Unk_6c1ce0) and inserts them
 // into the result with bfi; this loads them as one 32-bit word.
 // 0x71006c2200
 Unk_6c2200_Header Unk_6c2200(const Unk_23a3d58_Base& data) {
@@ -95,9 +116,6 @@ bool Unk_6aed90(u64 object);
 
 // The checksum of the data after it.
 u16 Unk_65c700(const void* data, s64 size);
-
-// Writes the id (0x71006c1ce0), a bit at a time.
-void Unk_6c1ce0(const Unk_6c2450_Id& id, Unk_6c2450_Context* context);
 
 // Writes the flags.
 static void Unk_6c2450_Write(const Unk_6c2450_Flags& flags, Unk_6c2450_Context* context) {
