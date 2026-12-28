@@ -909,7 +909,8 @@ extern s32 Unk_2777120;
 void Unk_66c130(void*);
 struct Unk_672d70_Element;
 void Unk_672d70(void*, void*, u64, Unk_672d70_Element*, u64, void*);
-void Unk_672f70(void*, void*);
+struct Unk_672a50_Stack;
+void Unk_672f70(Unk_672a50_Stack*, void*);
 
 // 0x710065e020
 void Unk_65e020(void* a0, bool a1) {
@@ -1589,7 +1590,7 @@ u32 Unk_6729b0(Unk_672950_Object* a0) {
             reinterpret_cast<Unk_6729b0_S0**>(reinterpret_cast<u8*>(self->field_100) - 0x8)[v0]
                 ->vf12();
         }
-        Unk_672f70(p0, &self->field_68);
+        Unk_672f70(reinterpret_cast<Unk_672a50_Stack*>(p0), &self->field_68);
         self->field_62 = 0;
         self->field_60 = 0;
         self->field_64 = 3;

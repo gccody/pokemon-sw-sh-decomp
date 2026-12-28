@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <stdlib.h>
 #include <types.h>
+
+struct Unk_672a50_Stack;
 #include <new>
 
 namespace nn {
@@ -434,8 +436,8 @@ void Unk_671ad0(void* a0, void* a1) {
 }
 
 // 0x7100672f70
-void Unk_672f70(void* a0, void* a1) {
-    Unk_672f70_Self* self = static_cast<Unk_672f70_Self*>(a0);
+void Unk_672f70(Unk_672a50_Stack* a0, void* a1) {
+    Unk_672f70_Self* self = reinterpret_cast<Unk_672f70_Self*>(a0);
     u64* p1_ = static_cast<u64*>(a1);
     void* p0 = self->field_40;
     u64 v0 = self->field_48;
