@@ -28,6 +28,7 @@ struct Unk_984250_Entry {
     u8 _0[0x18];
     Unk_239a418_Allocator* field_18;
 };
+PKMN_SIZE_ASSERT(Unk_984250_Entry, 0x20);
 
 struct Unk_984250_Scene {
     u8 _0[0xa0];
