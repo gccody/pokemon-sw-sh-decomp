@@ -246,6 +246,19 @@ pkmn_library_settings(lib/wwise
   DEFINES NDEBUG
   OPTIONS -ffast-math)
 
+# Nintendo's nlib, at the end of the middleware block, and the LZ4 1.8.3 in it:
+# clang 6.0.1 -O3, and the only library built without -mno-implicit-float: it
+# copies and stores constants with vector registers. Its noexcept functions
+# have landing pads that call __clang_call_terminate.
+pkmn_library_settings(lib/nlib
+  EVIDENCE "docs/compiler.md, section nlib"
+  COMPILER_VERSION 6.0.1
+  OPTIONS -mimplicit-float $<$<COMPILE_LANGUAGE:CXX>:-fexceptions>)
+pkmn_library_settings(lib/lz4
+  EVIDENCE "docs/compiler.md, section nlib"
+  COMPILER_VERSION 6.0.1
+  OPTIONS -mimplicit-float)
+
 # libcurl 7.55.1, Nintendo's SDK build (NintendoSDK_libcurl-7_3_2-Release in
 # the middleware block): clang 7.0.x -O3 with the game's global flags, like
 # Game Freak's code (84 functions byte for byte). The defines are curl's own

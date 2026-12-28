@@ -41,8 +41,3 @@ void Unk_1723af0() {
 void Unk_17399d0() {
     nn::util::ReferSymbol("SDK MW+Nintendo+PiaTransport-5_18_0");
 }
-
-// 0x7101750e80
-void Unk_1750e80() {
-    nn::util::ReferSymbol("SDK MW+NINTENDO+nlib_LZ4-19_0226");
-}

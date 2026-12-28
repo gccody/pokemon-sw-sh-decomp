@@ -2832,11 +2832,11 @@ public libraries named in the post-Lua block:
   library itself, with its `deflate 1.2.11 Copyright` and `inflate 1.2.11
   Copyright` strings, is in the `sdk` NSO (`nnSdk-7_3_2-Release`). The zlib
   in `main` (`incorrect header check`) is YEBIS's 1.2.5.
-- **LZ4 code isn't found in `main`.** Nothing in `main` builds LZ4's hash
-  prime (`0x9E3779B1`, also xxHash's), and no `lz4.c` 1.8.3 function, the
-  decompressors included, has a counterpart above similarity 0.36. Only the
-  `nlib_LZ4` tag is there. It isn't in the `sdk` NSO's strings either, so its
-  version wasn't identified and it wasn't swept.
+- **LZ4 1.8.3** is in `main`, in nlib: only its `LZ4_decompress_fast`
+  (`0x71017506d0`), vendored in `lib/lz4`. Nothing builds LZ4's hash prime
+  (`0x9E3779B1`), because the compressor isn't linked in. A sweep with clang
+  7.0.1 and the game's flags doesn't find the decoder (similarity below 0.36):
+  nlib was built differently (see "nlib").
 
 ### libcurl 7.55.1 (`main`, Sword `0x7101750ea0`-`0x7101779270`)
 
@@ -3378,12 +3378,53 @@ zlib one about 3.
   measured. NEX turned out to differ in one flag, strict aliasing (see "NEX
   4.6.8"). NintendoSDK_gfx's decompiled code (see above) matches with the
   game's flags.
-- **LZ4 (`nlib_LZ4-19_0226`).** No LZ4 code was found in `main` (see above).
 - **The rest of libcurl.** The configuration is reconstructed (see
   "libcurl 7.55.1"). What's left needs Nintendo's changes to curl's own
   files (`urldata.h`, `curl_memory.h`, the `nn::ssl` backend, the socket,
   time and resolver glue), which aren't public.
 - **`-g`.** Neither corpus distinguishes it.
+
+## nlib
+
+**Result: Nintendo's nlib (Sword `0x710174fd80`-`0x7101750e9c`, the end of the
+middleware block, SDK MW tag `nlib_LZ4-19_0226`) was built with clang 6.0.x at
+`-O3` and without `-mno-implicit-float`. Every function of it matches except
+`__clang_call_terminate` (`data/foreign_copies.csv`): its own code is in
+`lib/nlib`, LZ4 1.8.3 in `lib/lz4`.**
+
+It has POSIX threads' extras (the threads nobody has joined, whether a thread may
+be ended), a base64 decoder with NEON intrinsics, and LZ4's
+`LZ4_decompress_fast`, unchanged but for the `pthread_once` that refers to the
+tag. LZ4 is public, so it's the corpus: 1,964 bytes, equal in both games. The
+version is 1.8.3: it stores 0 before it copies a match
+(`LZ4_write32(op, 0)`), 1.8.2 stores the offset.
+
+Instructions that differ after lining both listings up, of the functions that
+depend on the flags (`-fexceptions` on in every row):
+
+| Compiler and flags | `174fef0` | `174ff60` | `1750160` | `17502d0` | `LZ4_decompress_fast` |
+|---|---|---|---|---|---|
+| **6.0.1 `-O3 -mimplicit-float`** | **0** | **0** | **0** | **0** | **0** |
+| 6.0.1 `-O3 -mno-implicit-float` | 0 | 40 | 40 | 0 | 364 |
+| 6.0.1 `-O2 -mimplicit-float` | 7 | 47 | 15 | 12 | 17 |
+| 6.0.1 `-O3 -mimplicit-float -fno-builtin` | 0 | 43 | 0 | 0 | 453 |
+| 7.0.1 `-O3 -mimplicit-float` | 4 | 60 | 80 | 67 | 402 |
+| 7.0.1 `-O3 -mno-implicit-float` | 4 | 93 | 101 | 67 | 366 |
+
+- **Compiler.** clang 7 replaces a copied register by its source where it's
+  read (`ldr w8, [x0]` after `mov x19, x0`), which also lets it save the
+  registers after an early return. The original does neither:
+  `mov x19, x0; ldr w8, [x19]`.
+- **Implicit float.** The decoder's table is filled with `str q0`/`str d0` of
+  constants, and LZ4's copy loops are vectorized (`ldp q0, q1`).
+- **Exceptions.** `0x710174fdd0` is `noexcept` and has a landing pad with
+  `bl __clang_call_terminate` for each of its calls.
+- **Strict aliasing** can't be told: the same code with and without it.
+- **Where it starts.** `0x710174fd20`, just before it, matches with 7.0.1 and
+  not with 6.0.1.
+- **Nothing else is like it.** The 534 files that had a near miss (860
+  functions) were compiled again with 6.0.1, with and without vector registers:
+  `0x710174fef0` is the only function that a different compiler makes match.
 
 ## NEX 4.6.8
 

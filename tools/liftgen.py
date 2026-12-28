@@ -155,7 +155,7 @@ FLAGS: dict[str, list[str]] = {}
 
 # area -> a source whose compile command the area's code uses
 MODELS = {"": "src/unsorted/leaf/", "wwise": "lib/wwise/", "middleware/nex": "lib/nex/",
-          "middleware/pia": "lib/pia/", "middleware-nw": "lib/nx_middleware/"}
+          "middleware/pia": "lib/pia/", "nlib": "lib/nlib/", "middleware-nw": "lib/nx_middleware/"}
 
 # gflib3's root class (Unk_236d378, src/gflib3/Unk_239a418.h) has members up to its objects' second vtable: scalars,
 # which a thunk's `this` may land on
