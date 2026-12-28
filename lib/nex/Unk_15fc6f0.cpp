@@ -12,7 +12,7 @@ bool Unk_15fc6f0_Self::Unk_15fc6f0(Unk_2451a60* packet) {
     if (field_8.find(field_28) != field_8.end()) {
         return false;
     }
-    if (field_60 <= static_cast<s32>(field_8.size())) {
+    if (static_cast<s32>(field_60) <= static_cast<s32>(field_8.size())) {
         return false;
     }
     packet->AddRef();

@@ -11,6 +11,7 @@
 #include <nn/nex/MemAllocator.h>
 #include <nn/nex/InstanceTable.h>
 #include <nn/nex/PseudoGlobalVariable.h>
+#include <nn/nex/qVector.h>
 #include <nn/nex/Unk_15bbc10.h>
 
 struct Unk_15bbc90;
@@ -38,7 +39,6 @@ inline Unk_15fc580_Truth Unk_Succeeded(const Unk_15bbc10& result) {
 
 struct Unk_1618410;
 u32 Unk_15baeb0(u32 a0);
-void Unk_15f76d0(void* self, u8 a1);
 void Unk_1618200(void* self, void* other);
 u16 Unk_1618110(void* address);
 void Unk_1618410_call(Unk_1618410* self, u16 port);
@@ -60,7 +60,11 @@ extern u64 Unk_27f3570;
 struct Unk_27f3b38_t {
     u8 _0[0xb4];
     bool field_b4;
-    u8 _b5[0x33];
+    u8 _b5[0xb];
+    u16 field_c0;
+    u8 _c2[0x6];
+    u64 field_c8;
+    u8 _d0[0x18];
     u64 field_e8;  // the times of packets that were sent again fewer times count
     u8 _f0[0x10];
     void* field_100;
@@ -175,6 +179,7 @@ struct Unk_15fafa0_Encoder {
     virtual void vf5();
     virtual void vf6();
     virtual u64 vf7();
+    virtual void vf8(u16 channel);
 };
 
 // The call that waits for the connection.
@@ -251,6 +256,16 @@ void Unk_15f99f0(void* self, void* packet);
         if (!Unk_15baa20(&timeout, reinterpret_cast<u64>("C:/home/ws/hac-appor/Pack/7923402a/OnlineCore/src/Transport/PRUDP/PRUDPEndPoint.cpp"), line, reinterpret_cast<u64>(#condition))) break; \
     }
 
+// What a channel received.
+struct Unk_15f76d0_Received : nn::nex::Unk_15b6dc0_Object {
+    Unk_15f76d0_Received() : field_20(1) {}
+
+    u64 field_0;
+    Unk_2452af8_Map<Unk_2451a60*> field_8;
+    Unk_2452af8 field_20;  // the next packet's
+};
+PKMN_SIZE_ASSERT(Unk_15f76d0_Received, 0x30);
+
 struct Unk_15fafa0_Self {
 #define VF(n) virtual void vf##n();
     VF(0) VF(1) VF(2) VF(3) VF(4) VF(5) VF(6) 
@@ -279,6 +294,7 @@ struct Unk_15fafa0_Self {
     void Unk_15fda30();                     // tells the other end that it's over
     Unk_2451a60* Unk_MakeAnswer(u32 type, Unk_2451a60* packet);
     void Unk_15fdf50(Unk_2451a60* packet);  // answers a packet  // the connection failed: tells what waits for it
+    void Unk_15f76d0(u16 last);  // makes the channels
     void Unk_15ff770(const Unk_15bde80_Time& time, const Unk_2452af8& id, u8 channel);
     void Unk_15ffb50(Unk_2451a60* packet);
     void Unk_Measure(const Unk_15bde80_Time& now, const u64& then, u16 times);
@@ -295,9 +311,9 @@ struct Unk_15fafa0_Self {
     Unk_15fafa0_Call* field_a8;
     u8 _b0[0x10];
     u16 field_c0;
-    u8 _c2[0x1e];
-    Unk_15fc6f0_Self** field_e0;
-    u8 _e8[0x10];
+    u8 _c2[0x6];
+    nn::nex::qVector<Unk_15f76d0_Received*> field_c8;  // the channels, as they receive
+    nn::nex::qVector<Unk_15fc6f0_Self*> field_e0;      // and as they send
     Unk_2451a60* field_f8;
     Unk_2451a60* field_100;
     bool field_108;
@@ -313,13 +329,18 @@ struct Unk_15fafa0_Self {
     u8 _170[0x10];
     u16 field_180;
     Unk_2451a00_Signature field_188;
-    u8 _1a0[0x49];
+    u8 _1a0[0x18];
+    nn::nex::qVector<Unk_2451a60*> field_1b8;
+    nn::nex::qVector<u8> field_1d0;
+    u8 _1e8[0x1];
     u8 field_1e9;
     u8 _1ea;
     u8 field_1eb;
     u32 field_1ec;
     u64 field_1f0;
-    u8 _1f8[0x100];
+    u8 _1f8[0x8];
+    nn::nex::qVector<bool> field_200;
+    u8 _218[0xe0];
     Unk_15f9430_Callback field_2f8;
     u8 _318[8];
     Unk_15fafa0_Keys* field_320;
@@ -414,6 +435,22 @@ void Unk_15f7600(void* self_) {
         self->field_f8->field_1f0->Unk_Set8(1000);
     }
     self->field_8->field_40.Unk_15fa9f0(self->field_f8);
+}
+
+// 0x71015f76d0
+void Unk_15fafa0_Self::Unk_15f76d0(u16 last) {
+    const u32 count = last + 1;
+    field_180 = last;
+    field_c8.reserve(count);
+    field_e0.reserve(count);
+    field_200.resize(count, false);
+    field_1b8.resize(count, nullptr);
+    field_1d0.resize(count, 1);
+    field_328->vf8(last);
+    for (u32 i = 0; i < count; ++i) {
+        field_c8.push_back(new Unk_15f76d0_Received);
+        field_e0.push_back(new Unk_15fc6f0_Self(Unk_GetValue(Unk_27f3b38[field_8->field_8]).field_c0, Unk_GetValue(Unk_27f3b38[field_8->field_8]).field_c8));
+    }
 }
 
 // 0x71015f9430
@@ -629,7 +666,7 @@ void Unk_15fafa0_Self::Unk_15fdf50(Unk_2451a60* packet) {
         answer->field_40 = field_1eb;
         field_1ec = packet->field_d0;
         field_1f0 = field_320->vf3(field_1eb, field_1ec);
-        Unk_15f76d0(this, packet->field_a1[2]);
+        Unk_15f76d0(packet->field_a1[2]);
         answer->field_d0 = field_1ec;
         answer->field_a1[2] = field_180;
         if (answer->field_40 && field_148.field_8 == 0) {

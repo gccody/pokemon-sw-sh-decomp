@@ -9,6 +9,7 @@
 class Unk_2452af8 : public nn::nex::RootObject {
 public:
     Unk_2452af8() : field_8(0) {}
+    explicit Unk_2452af8(u16 value) : field_8(value) {}
     Unk_2452af8(const Unk_2452af8& other) : field_8(other.field_8) {}
     ~Unk_2452af8() override {}
 
