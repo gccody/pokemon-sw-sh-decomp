@@ -339,6 +339,43 @@ bool Unk_17cbf50(float32x4_t* position,
     return true;
 }
 
+// 0x71017cc100: in a box with a hollow core. The place is picked in an eighth of the box, then mirrored.
+bool Unk_17cc100(float32x4_t* position, float32x4_t* velocity, Unk_17cd230_Particles* emitter, s32 index, s32 count,
+                 const Unk_17ca1f0_State* state, f32 random) {
+    const Unk_17cd230_Settings* settings = emitter->settings;
+    float32x4_t size = Unk_17cd230_Make(settings->size.x * state->size.x, settings->size.y * state->size.y, settings->size.z * state->size.z);
+    f32 core = 1.0f - settings->hollow;
+    if (core == 1.0f)
+        core = 0.999f;
+    f32 pick = emitter->generator.Unk_Next();
+    f32 coreVolume = core * core * core;
+    f32 wall = 1.0f - core;
+    pick *= 1.0f - coreVolume;
+    f32 x = emitter->generator.Unk_Next();
+    f32 y = emitter->generator.Unk_Next();
+    f32 z = emitter->generator.Unk_Next();
+    if (pick < wall) {
+        y = core + wall * y;
+    } else if (pick < wall + core * wall) {
+        x = core + wall * x;
+        y = core * y;
+    } else {
+        x = core * x;
+        y = core * y;
+        z = core + wall * z;
+    }
+    *position = Unk_17cd230_Make(x, y, z);
+    if (emitter->generator.Unk_Next() < 0.5f)
+        Unk_17cd230_PutX(position, -vgetq_lane_f32(*position, 0));
+    if (emitter->generator.Unk_Next() < 0.5f)
+        Unk_17cd230_PutY(position, -vgetq_lane_f32(*position, 1));
+    if (emitter->generator.Unk_Next() < 0.5f)
+        Unk_17cd230_PutZ(position, -vgetq_lane_f32(*position, 2));
+    *position = size * *position;
+    *velocity = Unk_17ca1f0_Direction(*position) * vdupq_n_f32(state->speed);
+    return true;
+}
+
 // 0x71017cc3b0
 bool Unk_17cc3b0(float32x4_t* position, float32x4_t* velocity, Unk_17cd230_Particles* emitter, s32 index, s32 count,
                  const Unk_17ca1f0_State* state, f32 random) {
