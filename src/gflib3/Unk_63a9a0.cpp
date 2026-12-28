@@ -22,7 +22,7 @@ u32 Unk_63a9a0(Unk_239e4b0* self, const Unk_236d2e8& callbacks, const u32& id) {
     const u32 count = list.size();
     u32 index = count;
     for (u32 i = 0; i < count; ++i) {
-        if (list[i].field_0.field_8.m_ptr == nullptr) {
+        if (list[i].field_0.field_8.Get() == nullptr) {
             list[i] = Unk_6408c0_Item(callbacks, id);
             index = i;
             break;
@@ -98,8 +98,9 @@ u32 Unk_63c2c0(Unk_239e4b0* self,
     Unk_239e4b0_List<Unk_63f450_Item>& list = self->field_788;
     const u32 size = list.size();
     for (u32 i = 0; i < size; ++i) {
-        if (list[i].field_8.m_ptr == nullptr) {
-            list[i] = item;
+        Unk_63f450_Item& place = list[i];
+        if (place.field_8.Get() == nullptr) {
+            place = item;
             return i;
         }
     }
