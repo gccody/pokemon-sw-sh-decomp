@@ -271,3 +271,99 @@ void Unk_1595c40(void* a0, void* a1) {
         list.push_back(value);
     }
 }
+
+struct Unk_15b7a70;
+struct Unk_15b7b20;
+struct Unk_15b7b20_arg1 {
+    u64 field_0;
+};
+void Unk_15b7a70_set(Unk_15b7a70* self);
+void Unk_15b7b20_set(Unk_15b7b20* self, const Unk_15b7b20_arg1* value);
+bool Unk_162d000_read(nn::nex::ByteStream* s, nn::nex::String& v);
+
+// A date (placeholder name).
+struct Unk_Date {
+    Unk_Date() { Unk_15b7a70_set(reinterpret_cast<Unk_15b7a70*>(this)); }
+    void Set(const Unk_15b7b20_arg1& value) { Unk_15b7b20_set(reinterpret_cast<Unk_15b7b20*>(this), &value); }
+
+    u64 field_0;
+};
+PKMN_SIZE_ASSERT(Unk_Date, 8);
+inline void Read(nn::nex::ByteStream* s, Unk_Date& v) {
+    u64 value;
+    nn::nex::ReadField(s, value);
+    v.Set(Unk_15b7b20_arg1{value});
+}
+inline void Read(nn::nex::ByteStream* s, nn::nex::String& v) {
+    Unk_162d000_read(s, v);
+}
+inline void Read(nn::nex::ByteStream* s, u16& v) {
+    nn::nex::ReadField(s, v);
+}
+
+// 0x71015b5a00: several results, up to the first that can't be read.
+void Unk_15b5a00(nn::nex::ByteStream* s, nn::nex::ProtocolCallContext* context) {
+    if (u32* result = static_cast<u32*>(Unk_16340b0(context, 0))) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        u32 value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    if (Unk_Date* result = static_cast<Unk_Date*>(Unk_16340b0(context, 1))) {
+        Read(s, *result);
+    } else {
+        Unk_Date value;
+        Read(s, value);
+    }
+    if (s->m_error) {
+        return;
+    }
+    if (nn::nex::String* result = static_cast<nn::nex::String*>(Unk_16340b0(context, 2))) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        nn::nex::String value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    if (u16* result = static_cast<u16*>(Unk_16340b0(context, 3))) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        u16 value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    if (u32* result = static_cast<u32*>(Unk_16340b0(context, 4))) {
+        Read(s, *result);
+        if (s->m_error) {
+            return;
+        }
+    } else {
+        u32 value;
+        Read(s, value);
+        if (s->m_error) {
+            return;
+        }
+    }
+    if (u32* result = static_cast<u32*>(Unk_16340b0(context, 5))) {
+        Read(s, *result);
+    } else {
+        u32 value;
+        Read(s, value);
+    }
+}

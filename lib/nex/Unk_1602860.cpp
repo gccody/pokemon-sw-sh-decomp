@@ -4,6 +4,7 @@
 #include "Unk_2451a60.h"
 #include "socket/Unk_1611690.h"
 
+#include <atomic>
 #include <list>
 #include <map>
 #include <set>
@@ -582,6 +583,36 @@ inline Unk_1604180_Encoder* Unk_GetEncoder(Unk_2451a60* packet) {
     Unk_1604180_Context* context = Unk_1604180_GetContext();
     if (packet->field_1e8 == 1 || packet->field_1e8 == 2) return context->field_1b0;
     return context->field_1a8;
+}
+
+extern std::atomic<u8> Unk_27f9068;  // read as the flags other threads set are
+
+// 0x71015fcb00: signs a packet, and sends it.
+bool Unk_15fcb00(void* self_, u32 port, u32 sid, Unk_2451a60* packet, u64 key) {
+    Unk_1602860_Self* self = static_cast<Unk_1602860_Self*>(self_);
+    packet->field_42 = Unk_2451a00_Port(self->field_8, self->field_20);
+    packet->field_44 = Unk_2451a00_Port(self->field_8, sid);
+    self->vf17();
+    Unk_1602860_Connection* connection = Unk_Find(self->field_98, packet->field_140, sid);
+    self->vf18();
+    u32 size;
+    if (connection != nullptr) {
+        packet->field_40 = connection->field_1eb;
+        size = Unk_GetEncoder(packet)->vf4(packet, self->field_8, key != 0);
+    } else {
+        size = Unk_GetEncoder(packet)->vf4(packet, self->field_8, key != 0);
+    }
+    if (size != 1) {
+        Unk_2451a00_Signature signature;
+        void* c = connection != nullptr ? &connection->field_1a0 : nullptr;
+        if (!Unk_GetEncoder(packet)->vf2(packet, size, key, self->field_8, &self->field_e8, c,
+                                        &signature)) {
+            return false;
+        }
+        packet->field_48 = signature;
+    }
+    return self->field_18->vf13(packet->field_1e8, port, self->field_8, self->field_20, sid, packet,
+                                Unk_27f9068.load(std::memory_order_relaxed));
 }
 
 // 0x7101604180

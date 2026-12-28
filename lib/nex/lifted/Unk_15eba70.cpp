@@ -682,12 +682,6 @@ void Unk_15fd920(void* a0, u32 a1) {
     self->vf22(0);
 }
 
-// 0x71016019e0
-void Unk_16019e0(void* a0) {
-    static_cast<Unk_2451550*>(a0)->~Unk_2451550();
-    Unk_15b6e10(a0);
-}
-
 // 0x7101601cc0
 bool Unk_1601cc0(void* a0, void* a1) {
     Unk_1601cc0_Self* self = static_cast<Unk_1601cc0_Self*>(a0);
