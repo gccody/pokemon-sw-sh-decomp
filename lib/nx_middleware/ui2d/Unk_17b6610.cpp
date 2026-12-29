@@ -100,7 +100,8 @@ void Unk_17b6810(Unk_17b6810_Self*, Unk_17b6810_Processor<char>*);
 
 void Unk_17b6b90(Unk_17b6810_Self*, Unk_17b6810_Processor<u16>*);
 
-void Unk_17b6350(Unk_17b6610_Self*, Unk_17b6610_Info*);
+struct Unk_27789b0;
+void Unk_17b6350(const Unk_27789b0*, Unk_17b6610_Info*);
 
 struct Unk_17b6610_A : Unk_17b6610_Writer<char> {
     Unk_17b6610_A() { Unk_1782330(this); }
@@ -124,7 +125,7 @@ void Unk_17b6610(Unk_17b6610_Self* self, Unk_17b6610_Info* info, void* a2, bool 
     Unk_1779890_set(self->field_148, info->field_d0);
     Unk_17a6560(self->field_140, info);
     if (!self->field_114_2) {
-        Unk_17b6350(self, info);
+        Unk_17b6350(reinterpret_cast<const Unk_27789b0*>(self), info);
         return;
     }
     self->field_114_2 = false;
@@ -161,5 +162,5 @@ void Unk_17b6610(Unk_17b6610_Self* self, Unk_17b6610_Info* info, void* a2, bool 
                 Unk_17b6b90(reinterpret_cast<Unk_17b6810_Self*>(self), writer.field_58);
         }
     }
-    Unk_17b6350(self, info);
+    Unk_17b6350(reinterpret_cast<const Unk_27789b0*>(self), info);
 }
