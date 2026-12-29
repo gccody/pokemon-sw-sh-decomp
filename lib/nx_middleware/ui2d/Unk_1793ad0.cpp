@@ -1,7 +1,10 @@
 // Scope: common
 // How far a pane and the ones in it reach, in the space of a matrix. Placeholder names.
+#include <arm_neon.h>
 #include <float.h>
 #include <types.h>
+
+#include "nx_middleware/ui2d/Unk_17a8790_Matrix.h"
 
 // A class's type: the one of its base class (src/gflib3/Unk_239a418.h).
 struct Unk_239a418_Type {
@@ -140,7 +143,7 @@ bool Unk_17acea0(const Unk_17ac650_Self* pane);  // whether alignments pass over
 // The room the text takes.
 Unk_17b5e50_Rect Unk_17b5e50(const Unk_27789b0* pane);
 // The rectangle of a size and a corner, turned by the pane's matrix and `matrix`.
-void Unk_1793fd0(Unk_1793ad0_Rect* out, const Unk_1793ad0_Pane* pane, const void* matrix, f32 width, f32 height,
+void Unk_1793fd0(Unk_1793ad0_Rect* __restrict out, const Unk_1793ad0_Pane* pane, const void* matrix, f32 width, f32 height,
                  f32 left, f32 top);
 
 inline f32 Unk_27789b0::Unk_TextWidth() const {
@@ -154,6 +157,32 @@ static inline void Unk_1793ad0_GetRect(Unk_1793ad0_Rect* out, const Unk_1793ad0_
     f32 width = pane->field_50.field_0;
     f32 height = pane->field_50.field_4;
     Unk_1793fd0(out, pane, matrix, width, height, pane->Unk_Left(width), pane->Unk_Top(height));
+}
+
+// What a pane has of its place: the one it's in, and its matrix.
+struct Unk_1793930_Self {
+    u8 _0[0x18];
+    const Unk_1793930_Self* field_18;
+    u8 _20[0x50];
+    Unk_17a8790_Matrix field_70;
+};
+PKMN_OFFSET_ASSERT(Unk_1793930_Self, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_1793930_Self, field_70, 0x70);
+
+// The pane's matrix, as seen from the pane it's in.
+// 0x7101793930
+Unk_17a8790_Matrix Unk_1793930(const Unk_1793930_Self* self) {
+    if (self->field_18 == nullptr)
+        return self->field_70;
+    Unk_17a9050_Rows inverse;
+    Unk_17a8790_Matrix from = self->field_18->field_70;
+    Unk_Invert(&inverse, from);
+    Unk_17a8790_Matrix to = self->field_70;
+    Unk_17a8790_Matrix r;
+    r.v[0] = Unk_Row(inverse.v[0], to);
+    r.v[1] = Unk_Row(inverse.v[1], to);
+    r.v[2] = Unk_Row(inverse.v[2], to);
+    return r;
 }
 
 // In x.
@@ -201,6 +230,90 @@ void Unk_1793ad0(Unk_1793ad0_Pane* pane, f32* left, f32* right, const void* matr
     }
     for (Unk_1793ad0_Node* node = pane->field_20.field_8; node != &pane->field_20; node = node->field_8)
         Unk_1793ad0(reinterpret_cast<Unk_1793ad0_Pane*>(reinterpret_cast<u8*>(node) - 8), left, right, matrix);
+}
+
+static inline float32x4_t Unk_1793fd0_Row(float32x4_t a, const Unk_17a8790_Matrix& b) {
+    float32x2_t low = vget_low_f32(a);
+    float32x4_t r = vmulq_lane_f32(b.v[0], low, 0);
+    r = vfmaq_lane_f32(r, b.v[1], low, 1);
+    float32x2_t high = vget_high_f32(a);
+    f32 move = vget_lane_f32(high, 1);
+    r = vfmaq_lane_f32(r, b.v[2], high, 0);
+    return vaddq_f32(r, vsetq_lane_f32(move, vdupq_n_f32(0.0f), 3));
+}
+static inline Unk_17a8790_Matrix Unk_1793fd0_Multiply(const Unk_17a8790_Matrix& a, const Unk_17a8790_Matrix& b) {
+    Unk_17a8790_Matrix r;
+    r.v[0] = Unk_1793fd0_Row(a.v[0], b);
+    r.v[1] = Unk_1793fd0_Row(a.v[1], b);
+    r.v[2] = Unk_1793fd0_Row(a.v[2], b);
+    return r;
+}
+static inline float32x4_t Unk_1793fd0_Vector(f32 x, f32 y, f32 z) {
+    float32x4_t r = vdupq_n_f32(0.0f);
+    r = vsetq_lane_f32(x, r, 0);
+    r = vsetq_lane_f32(y, r, 1);
+    r = vsetq_lane_f32(z, r, 2);
+    return r;
+}
+// The matrix that moves by `v`.
+static inline Unk_17a8790_Matrix Unk_1793fd0_Move(float32x4_t v) {
+    static const float32x4_t x = {1.0f, 0.0f, 0.0f, 0.0f};
+    static const float32x4_t y = {0.0f, 1.0f, 0.0f, 0.0f};
+    static const float32x4_t z = {0.0f, 0.0f, 1.0f, 0.0f};
+    Unk_17a8790_Matrix r;
+    r.v[0] = vsetq_lane_f32(vgetq_lane_f32(v, 0), x, 3);
+    r.v[1] = vsetq_lane_f32(vgetq_lane_f32(v, 1), y, 3);
+    r.v[2] = vsetq_lane_f32(vgetq_lane_f32(v, 2), z, 3);
+    return r;
+}
+static inline float32x2_t Unk_1793fd0_Pairs(float32x4_t v) {
+    return vpadd_f32(vget_low_f32(v), vget_high_f32(v));
+}
+// x and y of the point `v` after `m`.
+static inline float32x2_t Unk_1793fd0_Transform(const Unk_17a8790_Matrix& m, float32x4_t v) {
+    v = vsetq_lane_f32(1.0f, v, 3);
+    float32x4_t x = vmulq_f32(m.v[0], v);
+    float32x4_t y = vmulq_f32(m.v[1], v);
+    return vpadd_f32(Unk_1793fd0_Pairs(x), Unk_1793fd0_Pairs(y));
+}
+static inline f32 Unk_1793fd0_Min(f32 a, f32 b) {
+    return a < b ? a : b;
+}
+static inline f32 Unk_1793fd0_Max(f32 a, f32 b) {
+    return b < a ? a : b;
+}
+
+// The stores through `out` don't hold back the loads of the saved registers, so nothing else
+// points to it.
+// 0x7101793fd0
+void Unk_1793fd0(Unk_1793ad0_Rect* __restrict out, const Unk_1793ad0_Pane* pane, const void* matrix, f32 width,
+                 f32 height, f32 left, f32 top) {
+    f32 w = width * 0.5f;
+    f32 h = height * 0.5f;
+    Unk_17a8790_Matrix place = Unk_1793930(reinterpret_cast<const Unk_1793930_Self*>(pane));
+    if (matrix != nullptr)
+        place = Unk_1793fd0_Multiply(*static_cast<const Unk_17a8790_Matrix*>(matrix), place);
+    Unk_17a8790_Matrix centre =
+        Unk_1793fd0_Multiply(place, Unk_1793fd0_Move(Unk_1793fd0_Vector(left + w, top - h, 0.0f)));
+    float32x4_t corners[4] = {Unk_1793fd0_Vector(-w, h, 0.0f), Unk_1793fd0_Vector(w, h, 0.0f),
+                              Unk_1793fd0_Vector(w, -h, 0.0f), Unk_1793fd0_Vector(-w, -h, 0.0f)};
+    float32x2_t points[4];
+    for (int i = 0; i < 4; ++i)
+        points[i] = Unk_1793fd0_Transform(centre, corners[i]);
+    f32 x0 = FLT_MAX;
+    f32 x1 = -FLT_MAX;
+    f32 y0 = FLT_MAX;
+    f32 y1 = -FLT_MAX;
+    for (int i = 0; i < 4; ++i) {
+        x1 = Unk_1793fd0_Max(x1, vget_lane_f32(points[i], 0));
+        y1 = Unk_1793fd0_Max(y1, vget_lane_f32(points[i], 1));
+        x0 = Unk_1793fd0_Min(x0, vget_lane_f32(points[i], 0));
+        y0 = Unk_1793fd0_Min(y0, vget_lane_f32(points[i], 1));
+    }
+    out->field_8 = x1;
+    out->field_c = y0;
+    out->field_0 = x0;
+    out->field_4 = y1;
 }
 
 // In y, which points up.
