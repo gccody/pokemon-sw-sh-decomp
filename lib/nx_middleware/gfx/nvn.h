@@ -770,14 +770,32 @@ extern NvnProc Unk_27fd0f8;  // nvnDepthStencilStateGetDepthFunc
 extern NvnProc Unk_27fd100;  // nvnDepthStencilStateGetStencilTestEnable
 extern NvnProc Unk_27fd108;  // nvnDepthStencilStateGetStencilFunc
 extern NvnProc Unk_27fd110;  // nvnDepthStencilStateGetStencilOp
-extern NvnProc Unk_27fd118;  // nvnVertexAttribStateSetDefaults
-extern NvnProc Unk_27fd120;  // nvnVertexAttribStateSetFormat
-extern NvnProc Unk_27fd128;  // nvnVertexAttribStateSetStreamIndex
+extern void (*Unk_27fd118)(void* attribute);  // nvnVertexAttribStateSetDefaults
+inline void nvnVertexAttribStateSetDefaults(void* attribute) {
+    Unk_27fd118(attribute);
+}
+extern void (*Unk_27fd120)(void* attribute, u32 format, s64 offset);  // nvnVertexAttribStateSetFormat
+inline void nvnVertexAttribStateSetFormat(void* attribute, u32 format, s64 offset) {
+    Unk_27fd120(attribute, format, offset);
+}
+extern void (*Unk_27fd128)(void* attribute, int stream);  // nvnVertexAttribStateSetStreamIndex
+inline void nvnVertexAttribStateSetStreamIndex(void* attribute, int stream) {
+    Unk_27fd128(attribute, stream);
+}
 extern NvnProc Unk_27fd130;  // nvnVertexAttribStateGetFormat
 extern NvnProc Unk_27fd138;  // nvnVertexAttribStateGetStreamIndex
-extern NvnProc Unk_27fd140;  // nvnVertexStreamStateSetDefaults
-extern NvnProc Unk_27fd148;  // nvnVertexStreamStateSetStride
-extern NvnProc Unk_27fd150;  // nvnVertexStreamStateSetDivisor
+extern void (*Unk_27fd140)(void* stream);  // nvnVertexStreamStateSetDefaults
+inline void nvnVertexStreamStateSetDefaults(void* stream) {
+    Unk_27fd140(stream);
+}
+extern void (*Unk_27fd148)(void* stream, s64 stride);  // nvnVertexStreamStateSetStride
+inline void nvnVertexStreamStateSetStride(void* stream, s64 stride) {
+    Unk_27fd148(stream, stride);
+}
+extern void (*Unk_27fd150)(void* stream, int divisor);  // nvnVertexStreamStateSetDivisor
+inline void nvnVertexStreamStateSetDivisor(void* stream, int divisor) {
+    Unk_27fd150(stream, divisor);
+}
 extern NvnProc Unk_27fd158;  // nvnVertexStreamStateGetStride
 extern NvnProc Unk_27fd160;  // nvnVertexStreamStateGetDivisor
 extern bool (*Unk_27fd168)(void* commandBuffer, void* device);  // nvnCommandBufferInitialize
