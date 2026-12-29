@@ -54,7 +54,8 @@ struct Unk_1793ad0_Pane {
     Unk_1793ad0_Node field_8;
     Unk_1793ad0_Pane* field_18;
     Unk_1793ad0_Node field_20;  // the panes in it
-    u8 _30[0x20];
+    Unk_1793ad0_Vec2 field_30;  // position
+    u8 _38[0x18];
     Unk_1793ad0_Vec2 field_50;  // size
     u8 field_58;  // flags: 1 visible
     u8 _59[2];
@@ -84,6 +85,7 @@ struct Unk_1793ad0_Pane {
         }
     }
 };
+PKMN_OFFSET_ASSERT(Unk_1793ad0_Pane, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_1793ad0_Pane, field_50, 0x50);
 
 // A pane of text.
@@ -118,6 +120,37 @@ struct Unk_27789c0 : Unk_1793ad0_Pane {
     }
 };
 
+// The type 0x71027789e0.
+struct Unk_27789e0 : Unk_1793ad0_Pane {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27789a0::Unk_GetType());
+        return &type;
+    }
+};
+
+// The type 0x71027e0610: an alignment (Unk_1791a80.cpp).
+struct Unk_27e0610 : Unk_1793ad0_Pane {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27789a0::Unk_GetType());
+        return &type;
+    }
+
+    u8 _5c[0x7c];
+    f32 field_d8;  // the room between two panes
+};
+PKMN_OFFSET_ASSERT(Unk_27e0610, field_d8, 0xd8);
+
+struct Unk_1791a80_Pane;  // the same pane, as Unk_1791a80.cpp has it
+
+// How much room a pane takes (Unk_1791a80.cpp).
+struct Unk_1791a80_Extent {
+    f32 field_0;              // its size
+    f32 field_4;              // the room before it
+    f32 field_8;              // from its centre to its position
+    Unk_1793ad0_Pane* field_10; // the pane whose size it is
+};
+PKMN_OFFSET_ASSERT(Unk_1791a80_Extent, field_10, 0x10);
+
 // The pane as a T, or null when it isn't one.
 template <class T>
 static inline T* Unk_1793ad0_As(Unk_1793ad0_Pane* pane) {
@@ -142,6 +175,11 @@ static inline const T& Unk_1793ad0_Max(const T& a, const T& b) {
 
 struct Unk_17ac650_Self;
 bool Unk_17acea0(const Unk_17ac650_Self* pane);  // whether alignments pass over it
+bool Unk_17acf00(const Unk_17ac650_Self* pane);  // whether it has a room of its own before it
+f32 Unk_17acfc0(const Unk_17ac650_Self* pane);   // that room
+bool Unk_17acf60(const Unk_17ac650_Self* pane);  // whether its room is that of the panes in it
+void Unk_1793ad0(Unk_1793ad0_Pane* pane, f32* left, f32* right, const void* matrix);
+void Unk_1794220(Unk_1793ad0_Pane* pane, f32* top, f32* bottom, const void* matrix);
 // The room the text takes.
 Unk_17b5e50_Rect Unk_17b5e50(const Unk_27789b0* pane);
 // The rectangle of a size and a corner, turned by the pane's matrix and `matrix`.
@@ -246,13 +284,17 @@ static inline void Unk_1793fd0_Bounds(Unk_1793ad0_Rect* out, const float32x4_t* 
 // The pane's matrix, as seen from the pane it's in.
 // 0x7101793930
 Unk_17a8790_Matrix Unk_1793930(const Unk_1793930_Self* self) {
-    if (self->field_18 == nullptr)
-        return self->field_70;
-    Unk_17a9050_Rows inverse;
-    Unk_17a8790_Matrix from = self->field_18->field_70;
-    Unk_Invert(&inverse, from);
-    Unk_17a8790_Matrix to = self->field_70;
     Unk_17a8790_Matrix r;
+    if (self->field_18 == nullptr) {
+        Unk_Copy(&r, &self->field_70);
+        return r;
+    }
+    Unk_17a9050_Rows inverse;
+    Unk_17a8790_Matrix from;
+    Unk_Copy(&from, &self->field_18->field_70);
+    Unk_Invert(&inverse, from);
+    Unk_17a8790_Matrix to;
+    Unk_Copy(&to, &self->field_70);
     r.v[0] = Unk_Row(inverse.v[0], to);
     r.v[1] = Unk_Row(inverse.v[1], to);
     r.v[2] = Unk_Row(inverse.v[2], to);
@@ -315,6 +357,185 @@ void Unk_1793370(Unk_1793ad0_Rect* __restrict out, Unk_1793ad0_Pane* pane, f32 w
     for (int i = 0; i < 4; ++i)
         corners[i] = Unk_1793fd0_Transform(centre, corners[i]);
     Unk_1793fd0_Bounds(out, corners);
+}
+
+static inline const Unk_17ac650_Self* Unk_1791d30_Of(const Unk_1793ad0_Pane* pane) {
+    return reinterpret_cast<const Unk_17ac650_Self*>(pane);
+}
+static inline Unk_17a8790_Matrix Unk_1791d30_Matrix(const Unk_1793ad0_Pane* pane) {
+    return Unk_1793930(reinterpret_cast<const Unk_1793930_Self*>(pane));
+}
+static inline bool Unk_1791d30_IsForChildren(const Unk_1793ad0_Pane* pane) {
+    return Unk_17acf60(Unk_1791d30_Of(pane)) && pane->field_20.field_8 != &pane->field_20;
+}
+
+// The room the text of a pane takes.
+static inline void Unk_1791d30_TextRect(Unk_1793ad0_Rect* out, Unk_27789b0* text) {
+    f32 textWidth = text->Unk_TextWidth();
+    f32 textHeight = text->Unk_TextHeight();
+    f32 width = text->field_50.field_0;
+    f32 height = text->field_50.field_4;
+    Unk_1793370(out, text, width, height, text->Unk_Left(width), text->Unk_Top(height), textWidth, textHeight);
+}
+
+// The rectangle of a pane.
+static inline void Unk_1791d30_Rect(Unk_1793ad0_Rect* out, const Unk_1793ad0_Pane* pane, f32 width, f32 height,
+                                    f32 left, f32 top) {
+    f32 w = width * 0.5f;
+    f32 h = height * 0.5f;
+    Unk_17a8790_Matrix place = Unk_1791d30_Matrix(pane);
+    Unk_17a8790_Matrix centre =
+        Unk_1793fd0_Multiply(place, Unk_1793fd0_Move(Unk_1793fd0_Vector(left + w, top - h, 0.0f)));
+    float32x4_t corners[4] = {
+        Unk_1793fd0_Vector(width * -0.5f, h, 0.0f), Unk_1793fd0_Vector(w, h, 0.0f),
+        Unk_1793fd0_Vector(w, height * -0.5f, 0.0f), Unk_1793fd0_Vector(width * -0.5f, height * -0.5f, 0.0f)};
+    for (int i = 0; i < 4; ++i)
+        corners[i] = Unk_1793fd0_Transform(centre, corners[i]);
+    Unk_1793fd0_Bounds(out, corners);
+}
+
+// From a pane's position to its centre, turned as the pane is.
+static inline float32x4_t Unk_1791d30_Centre(const Unk_1793ad0_Pane* pane) {
+    f32 left = pane->Unk_Left(pane->field_50.field_0);
+    f32 top = pane->Unk_Top(pane->field_50.field_4);
+    f32 x = left + pane->field_50.field_0 * 0.5f;
+    f32 y = top - pane->field_50.field_4 * 0.5f;
+    Unk_17a8790_Matrix place = Unk_1791d30_Matrix(pane);
+    place.v[0] = vsetq_lane_f32(0.0f, place.v[0], 3);
+    place.v[1] = vsetq_lane_f32(0.0f, place.v[1], 3);
+    place.v[2] = vsetq_lane_f32(0.0f, place.v[2], 3);
+    return Unk_1793fd0_Transform(place, Unk_1793fd0_Vector(x, y, 0.0f));
+}
+
+// The room of the panes in a pane. Whether there's any.
+static inline bool Unk_1791d30_Children(Unk_1793ad0_Pane* pane, Unk_1791a80_Extent* extent) {
+    bool visible = pane->field_58 & 1;
+    f32 left = FLT_MAX;
+    f32 right = -FLT_MAX;
+    Unk_17a8790_Matrix matrix = Unk_1791d30_Matrix(pane);
+    for (Unk_1793ad0_Node* node = pane->field_20.field_8; node != &pane->field_20; node = node->field_8)
+        Unk_1793ad0(reinterpret_cast<Unk_1793ad0_Pane*>(reinterpret_cast<u8*>(node) - 8), &left, &right, &matrix);
+    f32 size = 0.0f;
+    if (!(left > right)) {
+        f32 x = vgetq_lane_f32(matrix.v[0], 3);
+        right -= x;
+        left -= x;
+        size = right - left;
+        extent->field_8 = (right + left) * 0.5f;
+    }
+    extent->field_0 = size;
+    return visible && size != 0.0f;
+}
+
+static inline bool Unk_1791d30_Measure(Unk_1793ad0_Pane* pane, Unk_1791a80_Extent* extent) {
+    bool visible = pane->field_58 & 1;
+    if (Unk_1793ad0_As<Unk_27789e0>(pane) != nullptr)
+        return Unk_1791d30_Children(pane, extent);
+    if (Unk_1791d30_IsForChildren(pane))
+        return Unk_1791d30_Children(pane, extent);
+    if (Unk_27789b0* text = Unk_1793ad0_As<Unk_27789b0>(pane)) {
+        Unk_1793ad0_Rect rect;
+        Unk_1791d30_TextRect(&rect, text);
+        extent->field_0 = rect.Unk_Width();
+        extent->field_8 = rect.field_0 - text->field_30.field_0 + extent->field_0 * 0.5f;
+        return visible;
+    }
+    Unk_1793ad0_Rect rect;
+    f32 width = pane->field_50.field_0;
+    f32 height = pane->field_50.field_4;
+    Unk_1791d30_Rect(&rect, pane, width, height, pane->Unk_Left(width), pane->Unk_Top(height));
+    extent->field_0 = rect.Unk_Width();
+    if (pane->field_5b_0 != 0 || pane->field_5b_2 != 0)
+        extent->field_8 += vgetq_lane_f32(Unk_1791d30_Centre(pane), 0);
+    return visible;
+}
+
+// The room a pane takes from left to right in its alignment. Whether it takes any.
+// 0x7101791d30
+bool Unk_1791d30(Unk_1791a80_Pane* a0, Unk_1791a80_Extent* extent) {
+    Unk_1793ad0_Pane* pane = reinterpret_cast<Unk_1793ad0_Pane*>(a0);
+    if (Unk_17acea0(Unk_1791d30_Of(pane)))
+        return false;
+    Unk_27e0610* alignment = Unk_1793ad0_As<Unk_27e0610>(pane->field_18);
+    extent->field_10 = pane;
+    extent->field_0 = pane->field_50.field_0;
+    extent->field_4 = 0.0f;
+    extent->field_8 = 0.0f;
+    if (!Unk_1791d30_Measure(pane, extent)) {
+        extent->field_4 = 0.0f;
+        return false;
+    }
+    if (Unk_17acf00(Unk_1791d30_Of(pane)))
+        extent->field_4 = Unk_17acfc0(Unk_1791d30_Of(extent->field_10));
+    else
+        extent->field_4 = alignment->field_d8;
+    return true;
+}
+
+// The same in y.
+static inline bool Unk_1792950_Children(Unk_1793ad0_Pane* pane, Unk_1791a80_Extent* extent) {
+    bool visible = pane->field_58 & 1;
+    f32 top = -FLT_MAX;
+    f32 bottom = FLT_MAX;
+    Unk_17a8790_Matrix matrix = Unk_1791d30_Matrix(pane);
+    for (Unk_1793ad0_Node* node = pane->field_20.field_8; node != &pane->field_20; node = node->field_8)
+        Unk_1794220(reinterpret_cast<Unk_1793ad0_Pane*>(reinterpret_cast<u8*>(node) - 8), &top, &bottom, &matrix);
+    f32 size = 0.0f;
+    if (!(top < bottom)) {
+        f32 y = vgetq_lane_f32(matrix.v[1], 3);
+        top -= y;
+        bottom -= y;
+        size = top - bottom;
+        extent->field_8 = (top + bottom) * 0.5f;
+    }
+    extent->field_0 = size;
+    return visible && size != 0.0f;
+}
+
+static inline bool Unk_1792950_Measure(Unk_1793ad0_Pane* pane, Unk_1791a80_Extent* extent) {
+    bool visible = pane->field_58 & 1;
+    if (Unk_1793ad0_As<Unk_27789e0>(pane) != nullptr)
+        return Unk_1792950_Children(pane, extent);
+    if (Unk_1791d30_IsForChildren(pane))
+        return Unk_1792950_Children(pane, extent);
+    if (Unk_27789b0* text = Unk_1793ad0_As<Unk_27789b0>(pane)) {
+        Unk_1793ad0_Rect rect;
+        Unk_1791d30_TextRect(&rect, text);
+        extent->field_0 = rect.Unk_Height();
+        f32 y = rect.field_4 - text->field_30.field_4;
+        extent->field_8 = -(extent->field_0 * 0.5f - y);
+        return visible;
+    }
+    Unk_1793ad0_Rect rect;
+    f32 width = pane->field_50.field_0;
+    f32 height = pane->field_50.field_4;
+    Unk_1791d30_Rect(&rect, pane, width, height, pane->Unk_Left(width), pane->Unk_Top(height));
+    extent->field_0 = rect.Unk_Height();
+    if (pane->field_5b_0 != 0 || pane->field_5b_2 != 0)
+        extent->field_8 += vgetq_lane_f32(Unk_1791d30_Centre(pane), 1);
+    return visible;
+}
+
+// The room a pane takes from top to bottom in its alignment. Whether it takes any.
+// 0x7101792950
+bool Unk_1792950(Unk_1791a80_Pane* a0, Unk_1791a80_Extent* extent) {
+    Unk_1793ad0_Pane* pane = reinterpret_cast<Unk_1793ad0_Pane*>(a0);
+    if (Unk_17acea0(Unk_1791d30_Of(pane)))
+        return false;
+    Unk_27e0610* alignment = Unk_1793ad0_As<Unk_27e0610>(pane->field_18);
+    extent->field_10 = pane;
+    extent->field_0 = pane->field_50.field_4;
+    extent->field_4 = 0.0f;
+    extent->field_8 = 0.0f;
+    if (!Unk_1792950_Measure(pane, extent)) {
+        extent->field_4 = 0.0f;
+        return false;
+    }
+    if (Unk_17acf00(Unk_1791d30_Of(pane)))
+        extent->field_4 = Unk_17acfc0(Unk_1791d30_Of(extent->field_10));
+    else
+        extent->field_4 = alignment->field_d8;
+    return true;
 }
 
 // In x.

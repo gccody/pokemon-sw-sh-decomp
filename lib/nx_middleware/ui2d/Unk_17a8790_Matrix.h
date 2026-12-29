@@ -11,6 +11,15 @@ struct Unk_17a8790_Matrix {
 };
 PKMN_SIZE_ASSERT(Unk_17a8790_Matrix, 0x30);
 
+inline void Unk_Copy(Unk_17a8790_Matrix* to, const Unk_17a8790_Matrix* from) {
+    float32x4_t x = from->v[0];
+    float32x4_t y = from->v[1];
+    float32x4_t z = from->v[2];
+    to->v[0] = x;
+    to->v[1] = y;
+    to->v[2] = z;
+}
+
 struct Unk_17a9050_Rows {
     f32 v[3][4];
 };
