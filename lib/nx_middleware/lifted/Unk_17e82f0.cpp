@@ -5,6 +5,7 @@ struct Unk_17e83a0_Address {
     u64 field_0;
     u64 field_8;
 };
+PKMN_SIZE_ASSERT(Unk_17e83a0_Address, 0x10);
 struct Unk_17e82f0_Buffer {
     u64 _0[0x9];
     u64 field_48;
