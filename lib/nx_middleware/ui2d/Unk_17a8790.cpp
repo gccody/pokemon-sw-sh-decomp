@@ -254,15 +254,6 @@ void Unk_17a8ea0(void* a0, void* a1) {
         Unk_SetColor(&constants->field_30[i], Unk_Entry11Of(self)->Unk_Color(i));
 }
 
-inline void Unk_Copy(Unk_17a8790_Matrix* to, const Unk_17a8790_Matrix* from) {
-    float32x4_t x = from->v[0];
-    float32x4_t y = from->v[1];
-    float32x4_t z = from->v[2];
-    to->v[0] = x;
-    to->v[1] = y;
-    to->v[2] = z;
-}
-
 // 0x71017a9050: the matrices, and the one between them
 void Unk_17a9050(void*, void* a1, void* a2) {
     Unk_17a8d80_Constants* constants = static_cast<Unk_17a8d80_Constants*>(a1);
