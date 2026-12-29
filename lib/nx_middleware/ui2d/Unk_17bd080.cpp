@@ -2,6 +2,7 @@
 // nn::ui2d::Window: draws a window's frame when it only has a left and a right part, or one that goes
 // around. Each part is a quad with a constant buffer of its own; the parts that share a material get a
 // copy of it in the command buffer's memory. Placeholder names.
+#include <arm_neon.h>
 #include <types.h>
 #include <string.h>
 
@@ -20,8 +21,8 @@ struct Unk_17bd080_Frame {
 
 // Where constant buffers are allocated.
 struct Unk_17bd080_Allocator {
-    u8 field_0_0 : 1;  // several threads use it
-    u8 _1[0x37];
+    u32 field_0;  // flags: 1 = several threads use it
+    u8 _4[0x34];
     u8* field_38;  // the memory
     union {
         u64 field_40;  // the offset
@@ -30,7 +31,7 @@ struct Unk_17bd080_Allocator {
 
     u32 Unk_Allocate(u64 bytes, u64 alignment) {
         u64 size = (bytes + alignment - 1) & -alignment;
-        if (field_0_0)
+        if (field_0 & 1)
             return __atomic_fetch_add(field_40p, size, __ATOMIC_ACQ_REL);
         u64 offset = field_40;
         field_40 = offset + size;
@@ -46,14 +47,21 @@ struct Unk_17bd080_Device {
 };
 PKMN_OFFSET_ASSERT(Unk_17bd080_Device, field_68, 0x68);
 
+struct Unk_17bd080_Window;
 struct Unk_17a7450_arg1 {
     u8 _0[0xb8];
     const Unk_17bd080_Device* field_b8;
     u8 _c0[8];
     Unk_17bd080_Allocator* field_c8;
-    u8 _d0[0xbd];
+    u8 _d0[0x98];
+    // Called when a window has been updated.
+    void (*field_168)(Unk_17a7450_arg1* info, Unk_17bd080_Window* window, void* userData);
+    void* field_170;
+    u8 _178[0x15];
     u8 field_18d_0 : 4;
 };
+PKMN_OFFSET_ASSERT(Unk_17a7450_arg1, field_168, 0x168);
+PKMN_OFFSET_ASSERT(Unk_17a7450_arg1, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_17a7450_arg1, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_17a7450_arg1, field_c8, 0xc8);
 
@@ -134,12 +142,40 @@ u16 Unk_17ac720_get(const Unk_17ac720*);
 void* Unk_17ac750(void*);
 
 struct Unk_17bd080_Window {
-    u8 _0[0x50];
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23(Unk_17a7450_arg1* info);
+
+    u8 _8[0x48];
     Unk_17bd080_Vec2 field_50;  // size
     u8 field_58;
     u8 _59;
     u8 field_5a;  // alpha
-    u8 _5b[0x15];
+    u8 _5b[7];
+    u8 field_62_0 : 1;
+    u8 field_62_1 : 1;
+    u8 _63[0xd];
     f32 field_70[12];  // matrix
     u8 _a0[0x3a];
     u16 field_da;
@@ -148,7 +184,8 @@ struct Unk_17bd080_Window {
     u16 field_e0;
     u8 _e2[6];
     u8 field_e8[4][4];  // the corners' colours
-    u8 _f8[0x11];
+    u8 _f8[0x10];
+    u8 field_108;  // which parts there are
     s8 field_109;  // the mode
     u8 field_10a_0 : 1;
     u8 field_10a_1 : 1;
@@ -157,6 +194,7 @@ struct Unk_17bd080_Window {
     Unk_17bd080_Part* field_110;  // the parts
     Unk_17a7450* field_118;  // the material
     u32* field_120;  // the offsets of the parts' constant buffers
+    u32 field_128;  // how many of them
 
     // Whether the corners or the window have another colour than white.
     bool Unk_HasColor() const {
@@ -187,10 +225,12 @@ PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_e8, 0xe8);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_da, 0xda);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_108, 0x108);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_109, 0x109);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_120, 0x120);
+PKMN_OFFSET_ASSERT(Unk_17bd080_Window, field_128, 0x128);
 
 Unk_17bd080_Vec2 Unk_17ab140(void* self);
 struct Unk_17be010_T;
@@ -207,6 +247,106 @@ void Unk_17be110(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17b
                  Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
 void Unk_17be540(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, const Unk_17bd080_Vec2* at,
                  Unk_17bd080_Part* parts, const Unk_17bd080_Frame* frame, u32 alpha);
+
+// The matrices at the start of a constant buffer.
+struct Unk_17bc190_Matrices {
+    float32x4_t field_0[4];  // projection
+    float32x4_t field_40[3];  // view
+
+    void Unk_Set(const float32x4_t (&projection)[4]) {
+        float32x4_t r0 = projection[0], r1 = projection[1], r2 = projection[2], r3 = projection[3];
+        field_0[0] = r0;
+        field_0[1] = r1;
+        field_0[2] = r2;
+        field_0[3] = r3;
+        field_40[0] = (float32x4_t){1.0f, 0.0f, 0.0f, 0.0f};
+        field_40[1] = (float32x4_t){0.0f, 1.0f, 0.0f, 0.0f};
+        field_40[2] = (float32x4_t){0.0f, 0.0f, 1.0f, 0.0f};
+    }
+};
+PKMN_SIZE_ASSERT(Unk_17bc190_Matrices, 0x70);
+PKMN_OFFSET_ASSERT(Unk_17bc190_Matrices, field_40, 0x40);
+
+struct Unk_17a8770;
+struct Unk_17a8770_arg1;
+struct Unk_17a9850_Self;
+struct Unk_17a9850_Info;
+struct Unk_17acae0_T;
+struct Unk_17acbc0_Self;
+void Unk_17a6560(void*, void*);
+void* Unk_17a8770_get(const Unk_17a8770*, const Unk_17a8770_arg1*);
+void Unk_17a9850(Unk_17a9850_Self*, Unk_17a9850_Info*);
+void Unk_17ab570(void*, void*, void*, bool);
+bool Unk_17ac9d0(void*);
+void Unk_17acae0(const Unk_17acae0_T*, float32x4_t* projection);
+void Unk_17acbc0(Unk_17acbc0_Self*, const Unk_17a7450_arg1*);
+void Unk_17bc480(Unk_17bd080_Window* self, Unk_17a7450_arg1* info);
+void Unk_17bc850(Unk_17bd080_Window* self, Unk_17a7450_arg1* info);
+void Unk_17bcb90(void* self, void* info);
+
+// How many constant buffers of its own a window with one material for its frame needs.
+static inline int Unk_17bc190_Count(s8 kind) {
+    switch (kind) {
+        case 0:
+            return 3;
+        case 1:
+        case 2:
+            return 1;
+    }
+    return 0;
+}
+
+// Updates a window: its materials, then the quads of its parts.
+// 0x71017bc190
+void Unk_17bc190(Unk_17bd080_Window* self, Unk_17a7450_arg1* info, void* a2, bool a3) {
+    Unk_17ab570(self, info, a2, a3);
+    self->vf23(info);
+    if (Unk_17ac9d0(self))
+        return;
+    Unk_17a9850(reinterpret_cast<Unk_17a9850_Self*>(self->field_118),
+                reinterpret_cast<Unk_17a9850_Info*>(info));
+    Unk_17a6560(self->field_118, info);
+    for (int i = 0; i < self->field_109; i++) {
+        Unk_17a9850(reinterpret_cast<Unk_17a9850_Self*>(self->field_110[i].field_8),
+                    reinterpret_cast<Unk_17a9850_Info*>(info));
+        Unk_17a6560(self->field_110[i].field_8, info);
+    }
+    if (self->field_118->Unk_GetBuffer(info) != nullptr &&
+        Unk_17a8770_get(reinterpret_cast<const Unk_17a8770*>(self->field_118),
+                        reinterpret_cast<const Unk_17a8770_arg1*>(info)) != nullptr) {
+        switch (self->field_108) {
+            case 0:
+                Unk_17bc480(self, info);
+                break;
+            case 1:
+                Unk_17bc850(self, info);
+                break;
+            case 2:
+                Unk_17bcb90(self, info);
+                break;
+        }
+        if (self->field_62_1) {
+            Unk_17acbc0(reinterpret_cast<Unk_17acbc0_Self*>(self), info);
+            float32x4_t projection[4];
+            Unk_17acae0(reinterpret_cast<const Unk_17acae0_T*>(self), projection);
+            for (int i = 0; i < self->field_109; i++) {
+                Unk_17bd080_Buffer* buffer = self->field_110[i].field_8->Unk_GetBuffer(info);
+                reinterpret_cast<Unk_17bc190_Matrices*>(buffer)->Unk_Set(projection);
+            }
+            for (u32 i = 0; i < self->field_128; i++) {
+                u8* buffer = info->field_c8->field_38 + self->field_120[i];
+                reinterpret_cast<Unk_17bc190_Matrices*>(buffer)->Unk_Set(projection);
+            }
+        }
+        if (info->field_168 != nullptr)
+            info->field_168(info, self, info->field_170);
+    } else if (info->field_c8->field_0 & 2 && self->field_109 == 1) {
+        int count = Unk_17bc190_Count(self->field_108);
+        u64 alignment = info->field_b8->field_68;
+        for (int i = 0; i < count; i++)
+            info->field_c8->Unk_Allocate(sizeof(Unk_17bd080_Buffer), alignment);
+    }
+}
 
 // 0x71017bc480
 void Unk_17bc480(Unk_17bd080_Window* self, Unk_17a7450_arg1* info) {
