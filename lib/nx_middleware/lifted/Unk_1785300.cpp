@@ -287,6 +287,7 @@ struct Unk_1799700_Self {
     virtual void vf8();
     virtual void vf9(u64, u32, u64);
 };
+struct Unk_179a0f0;
 struct Unk_179a130_Self {
     u8 field_0;
     u8 _1[0x7];
@@ -1374,8 +1375,8 @@ void Unk_1799700(void* a0, u32 a1, u64 a2) {
 }
 
 // 0x710179a130
-void Unk_179a130(void* a0, u32 a1) {
-    Unk_179a130_Self* self = static_cast<Unk_179a130_Self*>(a0);
+void Unk_179a130(Unk_179a0f0* a0, u32 a1) {
+    Unk_179a130_Self* self = reinterpret_cast<Unk_179a130_Self*>(a0);
     if (self->field_0 >= static_cast<s32>(a1)) {
         return;
     }
