@@ -161,8 +161,19 @@ struct Unk_17b8310_ViewportScissorState {
     Unk_17b8310_ViewportScissorState() { Unk_1790130_set(reinterpret_cast<Unk_1790130*>(this)); }
     ~Unk_17b8310_ViewportScissorState() { Unk_1790150_update(reinterpret_cast<u64>(this)); }
 
-    u64 field_0[9];
+    void* field_0;  // memory for the viewports, depths and scissors after the first
+    s32 field_8;    // how many
+    u32 _c;
+    f32 field_10[4];
+    f64 field_20;
+    f64 field_28;
+    s32 field_30[4];
+    bool field_40;
+    u8 field_41;
 };
+PKMN_OFFSET_ASSERT(Unk_17b8310_ViewportScissorState, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_17b8310_ViewportScissorState, field_30, 0x30);
+PKMN_OFFSET_ASSERT(Unk_17b8310_ViewportScissorState, field_41, 0x41);
 PKMN_SIZE_ASSERT(Unk_17b8310_ViewportScissorState, 0x48);
 
 namespace nn {
