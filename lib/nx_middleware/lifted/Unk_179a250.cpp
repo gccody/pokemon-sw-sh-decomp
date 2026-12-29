@@ -8,6 +8,7 @@ inline const T& Unk_Max(const T& a, const T& b) {
 }
 
 template <u32 N> struct Unk_Stride { u8 _0[N]; };
+struct Unk_179a0f0;
 struct Unk_179a250_Self {
     u8 _0[0x1];
     u8 field_1;
@@ -64,8 +65,8 @@ PKMN_OFFSET_ASSERT(Unk_179a250_S0, field_1c, 0x1c);
 extern "C" unsigned long strlen(const char*);
 
 // 0x710179a250
-void Unk_179a250(void* a0, u64 a1, u32 a2) {
-    Unk_179a250_Self* self = static_cast<Unk_179a250_Self*>(a0);
+void Unk_179a250(Unk_179a0f0* a0, u64 a1, u32 a2) {
+    Unk_179a250_Self* self = reinterpret_cast<Unk_179a250_Self*>(a0);
     u8 v0 = self->field_1;
     self->field_1 = Unk_Max<u8>(v0, static_cast<u8>(a2));
     if (static_cast<s32>(a2) < 1) {
