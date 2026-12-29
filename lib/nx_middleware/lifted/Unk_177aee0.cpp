@@ -60,7 +60,11 @@ struct Unk_177aee0_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_177aee0_S0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_177aee0_S0, field_8, 0x8);
-void Unk_177b000(void*, void*, void*, u32, u64, void*);
+struct Unk_177b000_Self;
+struct Unk_1787d90_CommandBuffer;
+struct Unk_177b000_Batches;
+struct Unk_178d730_Address;
+void Unk_177b000(Unk_177b000_Self*, Unk_1787d90_CommandBuffer*, const Unk_177b000_Batches*, u32, const Unk_178d730_Address*, const Unk_178d730_Address*);
 
 // 0x710177aee0
 void Unk_177aee0(void* a0, void* a1, void* a2) {
@@ -80,7 +84,9 @@ void Unk_177aee0(void* a0, void* a1, void* a2) {
     l0.field_0 = 0;
     l0.field_8 = 0;
     Unk_177aee0_S0* p1 = &static_cast<Unk_177aee0_S0*>(p0->field_10)[p0->field_30];
-    void* p2 = p2_->field_10;
+    Unk_177b000_Self* drawer = reinterpret_cast<Unk_177b000_Self*>(self);
+    Unk_1787d90_CommandBuffer* command = static_cast<Unk_1787d90_CommandBuffer*>(a1);
+    const Unk_177b000_Batches* p2 = reinterpret_cast<const Unk_177b000_Batches*>(p2_->field_10);
     *reinterpret_cast<Unk_Block<0x10>*>(&l0) = *reinterpret_cast<Unk_Block<0x10>*>(p1);
     l0.field_0 += static_cast<u64>(p2_->field_0);
     Unk_177aee0_Local60 l1;
@@ -88,11 +94,11 @@ void Unk_177aee0(void* a0, void* a1, void* a2) {
     u32 v3 = p2_->field_8;
     l1.field_0 += p2_->field_4;
     if (p2_->field_b9 != 0) {
-        Unk_177b000(self, a1, p2, v3 & -2, reinterpret_cast<u64>(&l0), &l1);
+        Unk_177b000(drawer, command, p2, v3 & -2, reinterpret_cast<const Unk_178d730_Address*>(&l0), reinterpret_cast<const Unk_178d730_Address*>(&l1));
         u64 v4 = p2_->field_b0->field_20;
         l0.field_0 = (v4 + 0x7f & -v4) + l0.field_0;
-        Unk_177b000(self, a1, p2, (v3 | 1), reinterpret_cast<u64>(&l0), &l1);
+        Unk_177b000(drawer, command, p2, (v3 | 1), reinterpret_cast<const Unk_178d730_Address*>(&l0), reinterpret_cast<const Unk_178d730_Address*>(&l1));
     } else {
-        Unk_177b000(self, a1, p2, v3, reinterpret_cast<u64>(&l0), &l1);
+        Unk_177b000(drawer, command, p2, v3, reinterpret_cast<const Unk_178d730_Address*>(&l0), reinterpret_cast<const Unk_178d730_Address*>(&l1));
     }
 }
