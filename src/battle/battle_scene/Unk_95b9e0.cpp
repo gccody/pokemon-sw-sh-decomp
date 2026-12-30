@@ -21,13 +21,13 @@ PKMN_OFFSET_ASSERT(Unk_95b9e0_Self, field_1d70, 0x1d70);
 PKMN_OFFSET_ASSERT(Unk_95b9e0_Self, field_1dc8, 0x1dc8);
 
 // 0x710095b9e0
-// NON_MATCHING: the original's ways out share two returns; here each has its own.
 bool Unk_95b9e0(Unk_95b9e0_Self* self) {
     if (self->field_1734)
         return false;
-    if (self->field_1d70.count(self->field_1dc8) == 0)
+    const auto& entries = self->field_1d70;
+    if (entries.count(self->field_1dc8) == 0)
         return false;
-    if (self->field_1d70.find(self->field_1dc8)->second < 0)
-        return false;
-    return self->field_1760 == 0;
+    if (entries.find(self->field_1dc8)->second >= 0 && self->field_1760 == 0)
+        return true;
+    return false;
 }
