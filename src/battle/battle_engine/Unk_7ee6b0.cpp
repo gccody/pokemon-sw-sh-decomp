@@ -163,20 +163,22 @@ static inline void Unk_7ee6b0_SetMove(Unk_7ee6b0_Move* m, u32 move, u8 maxPP) {
     m->field_7 = 0;
     m->field_8 = 0;
     m->field_9 = 0;
-    u8 pp = move != 0 ? Unk_780ca0(move, 0) : 0;
-    if (pp > maxPP && maxPP != 0)
-        pp = maxPP;
-    m->field_5 = pp;
-    m->field_4 = pp;
+    m->field_5 = move != 0 ? Unk_780ca0(move, 0) : 0;
+    if (maxPP != 0 && m->field_5 > maxPP)
+        m->field_5 = maxPP;
+    m->field_4 = m->field_5;
+}
+
+static inline void Unk_7ee6b0_SyncMove(Unk_7ee6b0_Slot* slot) {
+    if (slot->field_18)
+        slot->field_c = slot->field_0;
 }
 
 // 0x71007f03e0
-// NON_MATCHING: the slot address is computed with two madds in the original
 void Unk_7f03e0(Unk_7ee6b0* self, u8 slot, u32 move, u8 maxPP, bool original) {
     if (original) {
         Unk_7ee6b0_SetMove(&self->field_2c8[slot].field_0, move, maxPP);
-        if (self->field_2c8[slot].field_18)
-            self->field_2c8[slot].field_c = self->field_2c8[slot].field_0;
+        Unk_7ee6b0_SyncMove(&self->field_2c8[slot]);
     } else {
         Unk_7ee6b0_SetMove(&self->field_2c8[slot].field_c, move, maxPP);
         self->field_2c8[slot].field_18 = false;
@@ -956,8 +958,15 @@ void Unk_7f2590(Unk_7ee6b0* self, const Unk_7ee6b0_Action* action) {
         (*count)++;
 }
 
+// Apply the per-stat limit and return the increase to add to the total.
+static inline u8 Unk_7ee6b0_AddEffort(u8* value, u8 amount) {
+    u32 next = *value + amount;
+    amount -= next > 252 ? next - 252 : 0;
+    *value += amount;
+    return amount;
+}
+
 // 0x71007f2fe0
-// NON_MATCHING: the adjusted amount is masked into a new register in the original
 void Unk_7f2fe0(Unk_7ee6b0* self, u32 stat, u8 amount) {
     if (amount == 0)
         return;
@@ -991,9 +1000,7 @@ void Unk_7f2fe0(Unk_7ee6b0* self, u32 stat, u8 amount) {
         default:
             return;
     }
-    u32 next = *value + amount;
-    amount -= next > 252 ? next - 252 : 0;
-    *value += amount;
+    amount = Unk_7ee6b0_AddEffort(value, amount);
     self->field_2bc = total + amount;
     self->field_2c6 = 1;
 }
