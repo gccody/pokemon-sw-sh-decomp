@@ -17,7 +17,7 @@ void Unk_763e00(void*, u32);
 bool Unk_7690e0_call(const Unk_7690e0* self);
 u32 Unk_765dd0_call(const Unk_765dd0* pokemon, u8 index);
 u8 Unk_765ae0_call(const Unk_765ae0* pokemon, u8 index);
-u32 Unk_765b70(u64 pokemon, u32 index);
+u32 Unk_765b70(u64 pokemon, u8 index);
 u32 Unk_765d90_call(const Unk_765d90* self, u8 slot);
 
 // The stats, in order.

@@ -19,7 +19,7 @@ Unk_13e8120_Ref Unk_134f490(u64 boxes, u32 box, u32 slot, void* heap);
 u32 Unk_1354700(u64 self);
 bool Unk_765670(void* pokemon);
 u32 Unk_765ae0_call(const Unk_765ae0* pokemon, u8 index);
-u32 Unk_765b70(u64 pokemon, u32 index);
+u32 Unk_765b70(u64 pokemon, u8 index);
 bool Unk_765a90_call(const Unk_765a90* pokemon);
 
 class Unk_2432540 {

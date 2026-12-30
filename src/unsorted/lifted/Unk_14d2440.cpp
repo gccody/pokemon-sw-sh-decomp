@@ -370,7 +370,7 @@ void Unk_1502120(const Unk_5cfaf0_Name&);
 extern Unk_5cfad0_Literal Unk_2443f18 __attribute__((visibility("hidden")));
 u32 Unk_765ae0_call(const Unk_765ae0*, u8);
 void Unk_14daf40(void*, u32, u32);
-u32 Unk_765b70(u64, u32);
+u32 Unk_765b70(u64, u8);
 void Unk_7c2da0_set(Unk_7c2da0*);
 bool Unk_7c2db0(void*, u32);
 extern void* Unk_27d21c0;

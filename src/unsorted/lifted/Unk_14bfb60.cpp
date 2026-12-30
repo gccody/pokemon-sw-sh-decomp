@@ -467,7 +467,7 @@ bool Unk_1308340(void*);
 extern void* Unk_24ba738;
 void Unk_14da890(void*, u32);
 u32 Unk_765dd0_call(const Unk_765dd0*, u8);
-u32 Unk_765b70(u64, u32);
+u32 Unk_765b70(u64, u8);
 void Unk_14daf40(void*, u32, u32);
 void Unk_14db370(void*, void*, u32);
 void Unk_14db600(void*);
