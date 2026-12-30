@@ -8,6 +8,15 @@
 
 #include "gflib3/Unk_239a418.h"
 
+struct Unk_24307f8_Info {
+    u8 field_0;  // the game
+    u8 field_1;  // the language
+    u8 field_2;  // the trainer's gender
+    u8 field_3;  // the icon
+    Unk_24307f8_Info() : field_0(0), field_1(0), field_2(0), field_3(0) {}
+};
+PKMN_SIZE_ASSERT(Unk_24307f8_Info, 0x4);
+
 // One entry. Its first word is 0 while it is empty. Its last byte is at
 // 0x87e: an assignment copies 0x87f bytes (clang copies an object that may be
 // a base subobject without its tail padding). Its members' initialisers make
@@ -16,14 +25,19 @@
 // a memset that isn't a tail call (it comes from a temporary's copy).
 struct Unk_24307f8_Entry {
     u64 field_0 = 0;
-    u8 _8[0x862];
-    u16 field_86a = 0;
-    u16 field_86c = 0;
-    u8 field_86e = 0;
+    u8 _8[0x1e];
+    u16 field_26[11];    // the team's name
+    u16 field_3c[13];    // the trainer's name
+    u8 field_56[0x814];  // the party
+    Unk_24307f8_Info field_86a;
+    u8 field_86e = 0;  // the number of a ready-made team
     u8 _86f[0xf];
     u8 field_87e;
 };
 PKMN_SIZE_ASSERT(Unk_24307f8_Entry, 0x880);
+PKMN_OFFSET_ASSERT(Unk_24307f8_Entry, field_26, 0x26);
+PKMN_OFFSET_ASSERT(Unk_24307f8_Entry, field_3c, 0x3c);
+PKMN_OFFSET_ASSERT(Unk_24307f8_Entry, field_56, 0x56);
 PKMN_OFFSET_ASSERT(Unk_24307f8_Entry, field_86a, 0x86a);
 PKMN_OFFSET_ASSERT(Unk_24307f8_Entry, field_86e, 0x86e);
 
