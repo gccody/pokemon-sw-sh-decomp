@@ -39,10 +39,11 @@ struct Unk_239a418 : Unk_239a418_0, Unk_239a418_48, Unk_239a418_50 {
     Unk_239a418();
     u8 _58[0x8];
 };
+class Unk_239a418_Allocator;
 struct Unk_24371a8 : Unk_239a418 {
     virtual void vf6();
     void vf0();
-    Unk_24371a8(u64, void*);
+    Unk_24371a8(Unk_239a418_Allocator* allocator, const u64& name);
     u64 field_60;
     u64 field_68;
     u64 field_70;
@@ -439,9 +440,9 @@ Unk_1400350_Local40 Unk_1401b50(u64);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x71013fdfa0
-Unk_24371a8::Unk_24371a8(u64 a0, void* a1) : Unk_239a418() {
-    u64* p2_ = static_cast<u64*>(a1);
-    field_60 = a0;
+Unk_24371a8::Unk_24371a8(Unk_239a418_Allocator* allocator, const u64& name) : Unk_239a418() {
+    const u64* p2_ = &name;
+    field_60 = reinterpret_cast<u64>(allocator);
     u64 v0 = *p2_;
     field_80 = 0;
     field_88 = 0;
