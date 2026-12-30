@@ -8,7 +8,7 @@
 struct Unk_14abe00_Parts;
 struct Unk_765ae0;
 u8 Unk_765ae0_call(const Unk_765ae0* pokemon, u8 index);
-u32 Unk_765b70(u64 pokemon, u32 index);
+u32 Unk_765b70(u64 pokemon, u8 index);
 u8 Unk_780ca0(u32 move, u8 arg);
 u8 Unk_780d40(u32 move);
 u64 Unk_8f3180(void* parts, void* key);

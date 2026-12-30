@@ -303,11 +303,10 @@ void Unk_7655b0(void* a0, u32 a1) {
 }
 
 // 0x7100765b70
-u32 Unk_765b70(u64 a0, u32 a1) {
-    u32 r0 = Unk_773210(reinterpret_cast<Unk_765b70_Self*>(a0)->field_98, static_cast<u8>(a1));
+u32 Unk_765b70(u64 a0, u8 a1) {
+    u32 r0 = Unk_773210(reinterpret_cast<Unk_765b70_Self*>(a0)->field_98, a1);
     return Unk_780ca0(
-        r0, static_cast<u8>(
-                Unk_7734d0(reinterpret_cast<Unk_765b70_Self*>(a0)->field_98, static_cast<u8>(a1))));
+        r0, static_cast<u8>(Unk_7734d0(reinterpret_cast<Unk_765b70_Self*>(a0)->field_98, a1)));
 }
 
 // 0x7100766da0
