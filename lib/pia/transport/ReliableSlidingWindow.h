@@ -344,6 +344,11 @@ public:
         return false;
     }
 
+    // Compare station addresses as 64-bit values in both vf5 implementations.
+    bool IsThisStation(const Station* station) const {
+        return reinterpret_cast<u64>(field_8) == reinterpret_cast<u64>(station);
+    }
+
     Station* field_8;  // this station
     u8 field_10;       // its index
     u16 field_12;      // the stations there may be
