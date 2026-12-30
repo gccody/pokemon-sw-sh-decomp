@@ -55,3 +55,14 @@ void Unk_382630(void* a0, Unk_382630_Counts counts) {
         Unk_382630(self->field_78, counts);
     }
 }
+
+// 0x7100382ce0: the node's own bus, or the nearest one up the parent chain.
+u64 Unk_382ce0(void* object) {
+    Unk_2382098* node = static_cast<Unk_2382098*>(object);
+    while (node->field_80 == nullptr) {
+        node = node->field_78;
+        if (node == nullptr)
+            return 0;
+    }
+    return reinterpret_cast<u64>(node->field_80);
+}
