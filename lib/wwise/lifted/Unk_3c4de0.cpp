@@ -245,7 +245,7 @@ struct Unk_2385800 {
     Unk_2385800() {}
 };
 struct Unk_3e6310_Arg1_70_0 {
-    virtual void vf0(f64);
+    virtual void vf0();
     u8 _8[0x48];
     u32 field_50;
 };
@@ -292,7 +292,7 @@ extern Unk_24bcb38_Data Unk_24bcb38;
 u64 Unk_348f10(void*, u32, void*);
 void Unk_3490d0(u64, u32);
 extern void* Unk_24bbbe0;
-f64 Unk_3047c0(s32, void*);
+void Unk_3047c0(s32, void*);
 void* Unk_3e67c0(u64, void*, void*);
 void Unk_3e8b40(void*, void*, u32);
 void Unk_3edf30(void*, void*, u32);
@@ -459,27 +459,20 @@ void Unk_3e2cc0(void* a0) {
 }
 
 // 0x71003e6310
-void Unk_3e6310(void* a0, void* a1, f64 a2) {
+void Unk_3e6310(void* a0, void* a1) {
     Unk_3e6310_Self* self = static_cast<Unk_3e6310_Self*>(a0);
     Unk_3e6310_Arg1* p1_ = static_cast<Unk_3e6310_Arg1*>(a1);
     if (p1_->field_78 != 0) {
-        Unk_3e6310_Arg1_70_0** p0 = p1_->field_70;
-        f64 v0 = a2;
-        Unk_3e6310_Arg1_70_0** p1 = p0;
+        Unk_3e6310_Arg1_70_0** p1 = p1_->field_70;
         do {
             Unk_3e6310_Arg1_70_0* p2 = *p1;
             u32 v1 = p2->field_50;
             p2->field_50 = v1 - 1;
-            f64 v3;
             if (v1 == 1) {
                 u32 v2 = Unk_237e820;
-                p2->vf0(v0);
-                f64 r0 = Unk_3047c0(v2, p2);
-                v3 = r0;
-            } else {
-                v3 = v0;
+                p2->vf0();
+                Unk_3047c0(v2, p2);
             }
-            v0 = v3;
             p1 = p1 + 1;
         } while (p1 != &p1_->field_70[p1_->field_78]);
     }
