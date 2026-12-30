@@ -251,7 +251,7 @@ struct Unk_662c20_Self_d8 {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8(f64);
+    virtual void vf8();
 };
 struct Unk_662c20_Self_b0 {
     virtual void vf0();
@@ -1043,8 +1043,8 @@ struct MutexType;
 void FinalizeMutex(MutexType*);
 }  // namespace os
 }  // namespace nn
-f64 Unk_667b80(void*);
-f64 Unk_666240(void*);
+void Unk_667b80(void*);
+void Unk_666240(void*);
 void Unk_663c20(void*);
 void Unk_667630(void*, u32, u32);
 void Unk_6658b0(void*);
@@ -1383,27 +1383,19 @@ void Unk_661140(void* a0) {
 }
 
 // 0x7100662c20
-u32 Unk_662c20(void* a0, f64 a1) {
+u32 Unk_662c20(void* a0) {
     Unk_662c20_Self* self = static_cast<Unk_662c20_Self*>(a0);
     void* p0 = self->field_120;
-    f64 v0;
     if (p0 != nullptr) {
-        f64 r0 = Unk_667b80(p0);
-        v0 = r0;
-    } else {
-        v0 = a1;
+        Unk_667b80(p0);
     }
     void* p1 = self->field_160;
-    f64 v1;
     if (p1 != nullptr) {
-        f64 r1 = Unk_666240(p1);
-        v1 = r1;
-    } else {
-        v1 = v0;
+        Unk_666240(p1);
     }
     Unk_662c20_Self_d8* p2 = self->field_d8;
     if (p2 != nullptr) {
-        p2->vf8(v1);
+        p2->vf8();
     }
     Unk_662c20_Self_b0* p3 = self->field_b0;
     if (p3 != nullptr) {

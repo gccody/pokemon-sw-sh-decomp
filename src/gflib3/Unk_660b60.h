@@ -23,6 +23,7 @@ public:
     ~MediaData();
     bool FindString(const char* name, const char** value) const;
     bool FindInt32(const char* name, s32* value) const;
+    bool FindInt64(const char* name, s64* value) const;
     void Clear();
 
     void* field_0;
@@ -45,7 +46,7 @@ struct Unk_660b60_Source {
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4();
+    virtual u32 vf4(s32* count);
     virtual void vf5(u32 track, movie::MediaData* format);
     virtual u32 vf6(u32 track);
 };
@@ -151,7 +152,7 @@ public:
     bool field_798 = false;
     nn::os::MutexType field_7a0;
     nn::os::MutexType field_7c0;
-    u64 field_7e0;
+    s64 field_7e0;  // how long it is, in microseconds
     u32 field_7e8;
     u32 field_7ec;
     u32 field_7f0;
