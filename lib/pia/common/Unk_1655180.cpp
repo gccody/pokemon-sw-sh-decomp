@@ -97,8 +97,6 @@ Unk_165e060 FixedString<N>::vf5(const void* text, u32 length, u32 encoding) {
 }
 
 // 0x7101655760
-// NON_MATCHING: the original stores field_8 and field_c separately (as it would
-// atomic or volatile members), after the vtable; here they're paired.
 Unk_1655760::Unk_1655760()
     : field_8(0), field_c(0), field_10(nullptr), field_18(nullptr), field_20(nullptr) {}
 

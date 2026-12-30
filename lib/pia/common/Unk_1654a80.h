@@ -17,6 +17,21 @@
 // names are placeholders (lib/pia/README.md).
 #include "pia/common/Unk_165e060.h"
 
+// A member that threads share: read and written atomically, with no ordering
+// (as Job's vf2, 0x71016557e0, in lib/pia/lifted/Unk_16557e0.cpp has it).
+template <class T>
+class Unk_Shared {
+public:
+    explicit Unk_Shared(T value) { *this = value; }
+    operator T() const { return __atomic_load_n(&m_value, __ATOMIC_RELAXED); }
+    void operator=(T value) { __atomic_store_n(&m_value, value, __ATOMIC_RELAXED); }
+
+private:
+    T m_value;
+};
+PKMN_SIZE_ASSERT(Unk_Shared<u32>, 4);
+PKMN_SIZE_ASSERT(Unk_Shared<bool>, 1);
+
 // What a job reports back to (placeholder type, after its constructor): a
 // state (1 running, 2 done, 3 failed, 4 cancelled), a result and a callback.
 // The functions that release it (0x7101655170, empty) and start it
@@ -143,10 +158,11 @@ public:
     virtual void vf2(bool arg);
     virtual void vf3() = 0;
 
+    u32 Unk_1655950();
     void Unk_1655850(bool arg);  // starts it
     bool Unk_1655a80();          // whether it's running
 
-    u32 field_8;
+    Unk_Shared<u32> field_8;  // its state
     u32 field_c;
     void* field_10;
     void* field_18;
@@ -176,6 +192,7 @@ PKMN_SIZE_ASSERT(Unk_165bb20_result, 0x4);
 
 // A job that runs one step at a time: the member function in m_Step, with its
 // name (as lib/pia/common/Unk_16998e0.h declares it).
+// claims nn::pia::common::StepSequenceJob::Step
 class StepSequenceJob : public Unk_1655760 {
 public:
     typedef Unk_165bb20_result (StepSequenceJob::*StepFunc)();
@@ -199,7 +216,7 @@ public:
     // RTTI N2nn3pia6common15StepSequenceJob4StepE.
     class Step {
     public:
-        virtual ~Step();
+        virtual ~Step() {}
         virtual void vf2();
 
         StepFunc m_Func;
@@ -212,12 +229,21 @@ public:
         m_Step.m_Name = name;
     }
 
+    PKMN_SIZE_ASSERT(Step, 0x20);
+    PKMN_OFFSET_ASSERT(Step, m_Func, 0x8);
+    PKMN_OFFSET_ASSERT(Step, m_Name, 0x18);
+
     Step m_Step;
-    u8 field_48;
-    u8 _49[0x58 - 0x49];
+    Unk_Shared<bool> field_48;  // asks the running step to stop
+    u32 field_4c;
+    u32 field_50;
+    u32 field_54;
 };
 PKMN_OFFSET_ASSERT(StepSequenceJob, m_Step, 0x28);
 PKMN_OFFSET_ASSERT(StepSequenceJob, field_48, 0x48);
+PKMN_OFFSET_ASSERT(StepSequenceJob, field_4c, 0x4c);
+PKMN_OFFSET_ASSERT(StepSequenceJob, field_50, 0x50);
+PKMN_OFFSET_ASSERT(StepSequenceJob, field_54, 0x54);
 PKMN_SIZE_ASSERT(StepSequenceJob, 0x58);
 
 class MonitoringDataSendJob : public StepSequenceJob {
