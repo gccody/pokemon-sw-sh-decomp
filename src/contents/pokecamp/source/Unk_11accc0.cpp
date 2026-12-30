@@ -137,7 +137,6 @@ struct Unk_11b1730;
 struct Unk_11b1730_arg1;
 struct Unk_11b1740;
 struct Unk_11b1740_arg1;
-[[gnu::visibility("hidden")]] void Unk_11b0d20_call(void* captures, void* event);
 [[gnu::visibility("hidden")]] void Unk_11b14d0_update();
 [[gnu::visibility("hidden")]] void Unk_11b1730_set(const Unk_11b1730* self,
                                                    Unk_11b1730_arg1* value);
@@ -148,7 +147,7 @@ struct Unk_11b1740_arg1;
 class Unk_116ebf0_Callable {
 public:
     explicit Unk_116ebf0_Callable(void* self)
-        : field_0(reinterpret_cast<void*>(&Unk_11b0d20_call)),
+        : field_0(reinterpret_cast<void*>(&Unk_11b0d20)),
           field_8(reinterpret_cast<void (*)(void*)>(&Unk_11b14d0_update)),
           field_10(reinterpret_cast<void*>(&Unk_11b1730_set)),
           field_18(reinterpret_cast<void*>(&Unk_11b1740_set)) {
