@@ -8,9 +8,10 @@
 // and names three of its elements, its slot 69, which tests the object its
 // owner's handle holds while its field_570 is set, a random draw of its
 // field_574, its slots 34 and 35, which save its values in the state and
-// restore them, and its destructor's D0 and thunks. Its slot 19
-// (0x7100d0f3e0) isn't decompiled yet.
+// restore them, its slot 19, which starts and ends its effect by how far the
+// player is, and its destructor's D0 and thunks.
 // Placeholder names: rename once the classes are known.
+#include <arm_neon.h>
 #include <types.h>
 
 #include <algorithm>
@@ -20,6 +21,11 @@
 #include "unsorted/Unk_13630d0.h"
 #include "unsorted/Unk_23dcdd0.h"
 #include "unsorted/Unk_Table.h"
+
+// A vector of four floats held in a NEON register.
+struct Unk_d0f270_Vector {
+    float32x4_t value;
+};
 
 // What the objects are made from: the owner's field_78 and the table the
 // class was made with (src/unsorted/Unk_23e14a8.h).
@@ -36,11 +42,26 @@ public:
                 Unk_ccb8c0_Field78& field_78,
                 const Unk_Table* table);
 
-    u8 _4b0[0x518 - 0x4b0];
+    f32 field_4b0;
+    f32 field_4b4;  // how near the player starts it
+    u8 _4b8[8];
+    float32x4_t field_4c0;  // where that is measured from
+    f32 field_4d0;          // how far the player ends it
+    u8 _4d4[0xc];
+    float32x4_t field_4e0;  // where that is measured from
+    f32 field_4f0;          // how near the player has to come
+    u8 _4f4[0xc];
+    float32x4_t field_500;  // where that is measured from
+    u32 field_510;
+    u8 _514[4];
 };
 // 0x518 bytes, padded to 0x520 by the 16-byte alignment Unk_23c1a68's vectors
 // give it: the object's fields start in that padding, at 0x518.
 static_assert(sizeof(Unk_23df130) == 0x520, "Unk_23df130");
+PKMN_OFFSET_ASSERT(Unk_23df130, field_4c0, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_23df130, field_4e0, 0x4e0);
+PKMN_OFFSET_ASSERT(Unk_23df130, field_500, 0x500);
+PKMN_OFFSET_ASSERT(Unk_23df130, field_510, 0x510);
 
 // Unk_23dcdd0's function on the elements of its field_448 whose first word is
 // the name given (0x7100c6cf50, not decompiled; as src/unsorted/Unk_d10200.cpp
@@ -105,12 +126,63 @@ struct Unk_d0f270_Saved {
 PKMN_OFFSET_ASSERT(Unk_d0f270_Saved, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_d0f270_Saved, field_54, 0x54);
 
-// The global generator (as src/field/content/Unk_e36970.cpp declares it).
+// The object at +0x790 of the global's field_90, as slot 19 uses it.
+struct Unk_cb33d0;
+class Unk_d0f3e0_Object790 : public Unk_239a418 {
+public:
+    void Unk_Clear();
+
+    u8 _60[0x30];
+    u64 field_90;  // the field_1a0 of the object it was set for
+};
+PKMN_OFFSET_ASSERT(Unk_d0f3e0_Object790, field_90, 0x90);
+class Unk_d0f3e0_Holder : public Unk_239a418 {
+public:
+    u8 _60[0x730];
+    Unk_239a418_Ref<Unk_d0f3e0_Object790> field_790;
+};
+PKMN_OFFSET_ASSERT(Unk_d0f3e0_Holder, field_790, 0x790);
+
+// The global with the generator (as src/field/content/Unk_e36970.cpp declares it).
 struct Unk_d0fad0_Owner {
-    u8 _0[0x98];
+    u8 _0[0x90];
+    Unk_239a418_Ref<Unk_d0f3e0_Holder> field_90;
     Unk_ead0f0_Random* field_98;
 };
 PKMN_OFFSET_ASSERT(Unk_d0fad0_Owner, field_98, 0x98);
+
+// What 0x7100cb20e0 is called with.
+struct Unk_cb20e0_Arg {
+    u32 field_0;
+    u64 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_cb20e0_Arg, 0x10);
+
+Unk_23dc940* Unk_d25bd0();
+bool Unk_d42e80_call(void* player);
+bool Unk_d46a20(void* player);
+bool Unk_c44210(u64 a0, u32 a1);
+void Unk_c6ceb0(Unk_23dcdd0* self, const u64& name);
+void Unk_c6ccb0(Unk_23dcdd0* self, const u64& name, bool a2, bool a3, bool a4);
+void Unk_c6d380(void* self, void* name, void* offset);
+void Unk_cb33d0_set(Unk_cb33d0* self);
+// 0x7100cb20e0, not decompiled.
+bool Unk_cb20e0(Unk_d0f3e0_Object790* self, u32 a1, const void* a2, const Unk_cb20e0_Arg* a3);
+// 0x7100d0f7d0: starts or ends it.
+void Unk_d0f7d0(void* self, bool on);
+extern u64 Unk_24ba638;
+extern f32 Unk_1f24fdc;
+
+inline void Unk_d0f3e0_Object790::Unk_Clear() {
+    Unk_cb33d0_set(reinterpret_cast<Unk_cb33d0*>(this));
+}
+
+// How far apart two places are on the ground, squared.
+inline f32 Unk_GroundSq(float32x4_t v) {
+    const f32 x = vgetq_lane_f32(v, 0);
+    const f32 z = vgetq_lane_f32(v, 2);
+    return x * x + z * z;
+}
 
 extern Unk_d0fad0_Owner* Unk_24ba5a8;
 
@@ -125,6 +197,7 @@ public:
                       Unk_ccb8c0_Arg* arg);
     // Inline: the class has nothing of its own to destroy.
     ~Unk_d0f270_Object() override {}
+    void vf19() override;
     Unk_239a418_Ref<Unk_2433620> vf34(Unk_239a418_Allocator* allocator) override;
     void vf35(Unk_239a418_Ref<Unk_2433620> state) override;
     virtual bool vf69();
@@ -220,8 +293,7 @@ public:
     bool field_570;
     u32 field_574;
     u8 _578[8];
-    u64 field_580;
-    u64 field_588;
+    Unk_d0f270_Vector field_580;  // where the other effect is
     bool field_590;
 };
 static_assert(sizeof(Unk_d0f270_Object) == 0x5a0, "Unk_d0f270_Object");
@@ -244,13 +316,78 @@ Unk_d0f270_Object::Unk_d0f270_Object(Unk_239a418_Allocator* allocator,
     Unk_Reset();
     field_570 = false;
     field_574 = 0;
-    field_580 = 0;
-    field_588 = 0;
+    field_580 = {};
     field_590 = false;
     Unk_c6cf50(this, 0x5f17fc11021c480f, -1);
     Unk_c6cf50(this, 0x0538b73ebb59bd5b, -1);
     Unk_c6cf50(this, 0x4097643d8e475f13, -1);
     field_378 |= 0x10;
+}
+
+// 0x7100d0f3e0: the base's, then by how far the player is on the ground: ends
+// it once the player is near or too far, starts it when the time is over.
+void Unk_d0f270_Object::vf19() {
+    Unk_23df130::vf19();
+    Unk_23dc940* player = Unk_d25bd0();
+    Unk_239a418_Ref<Unk_d0f3e0_Holder> holder = Unk_24ba5a8->field_90;
+    Unk_239a418_Ref<Unk_d0f3e0_Object790> target = holder.m_ptr->field_790;
+    if (field_590) {
+        field_590 = false;
+        Unk_d0f7d0(this, field_570);
+    }
+    if (player == nullptr)
+        return;
+    const float32x4_t start = field_4c0;
+    const float32x4_t own = field_b0.field_0;
+    const float32x4_t place = player->field_b0.field_0;
+    const f32 startSq = Unk_GroundSq(place - (start + own));
+    const f32 endSq = Unk_GroundSq(place - (own + field_4e0));
+    const f32 nearSq = Unk_GroundSq(place - (own + field_500));
+    const f32 near = field_4f0 + Unk_1f24fdc;
+    if (field_570) {
+        const bool flag = Unk_d42e80_call(player);
+        if (nearSq < near * near && flag) {
+            field_570 = false;
+            Unk_c6ceb0(this, 0x5f17fc11021c480f);
+            Unk_c6ceb0(this, 0x0538b73ebb59bd5b);
+            Unk_d0f270_Vector offset = field_580;
+            offset.value = vsetq_lane_f32(vgetq_lane_f32(offset.value, 1) + 25.0f, offset.value, 1);
+            Unk_c6ccb0(this, 0x4097643d8e475f13, false, false, false);
+            u64 name = 0x4097643d8e475f13;
+            Unk_c6d380(this, &name, &offset);
+            target.m_ptr->Unk_Clear();
+            Unk_d0fad0();
+        }
+        if (endSq > field_4d0 * field_4d0) {
+            field_570 = false;
+            Unk_c6ceb0(this, 0x5f17fc11021c480f);
+            Unk_c6ceb0(this, 0x0538b73ebb59bd5b);
+            target.m_ptr->Unk_Clear();
+            Unk_d0fad0();
+        }
+        return;
+    }
+    if (!Unk_c44210(Unk_24ba638, 0) || Unk_d46a20(player))
+        return;
+    if (static_cast<s32>(field_574) > 0) {
+        if (!Unk_d42e80_call(player) || (near != 0.0f && nearSq > near * near))
+            --field_574;
+    } else if (startSq <= field_4b4 * field_4b4) {
+        const bool flag = Unk_d42e80_call(player);
+        if (nearSq > near * near || !flag) {
+            Unk_cb20e0_Arg arg;
+            arg.field_0 = field_510;
+            arg.field_8 = field_1f0;
+            target.m_ptr->field_90 = field_1a0;
+            if (Unk_cb20e0(target.m_ptr, 1, &field_518, &arg)) {
+                if (field_562)
+                    target.m_ptr->Unk_Clear();
+                Unk_d0f7d0(this, true);
+            }
+        }
+    }
+    if (endSq > field_4d0 * field_4d0 && target.m_ptr->field_90 == field_1a0)
+        target.m_ptr->Unk_Clear();
 }
 
 // 0x7100d0fb20: while field_570 is set, whether the object field_350's handle
