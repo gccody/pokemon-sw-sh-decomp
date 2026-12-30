@@ -259,9 +259,11 @@ Unk_1401b50_Return Unk_14017f0(void*, void*);
 void Unk_1401990(void*, u64, u64, u64, u64, u64, u64);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
+struct Unk_13fdd10;
+
 // 0x71013fe720
-void Unk_13fe720(void* a0, bool a1) {
-    Unk_13fe720_Self* self = static_cast<Unk_13fe720_Self*>(a0);
+void Unk_13fe720(Unk_13fdd10* a0, bool a1) {
+    Unk_13fe720_Self* self = reinterpret_cast<Unk_13fe720_Self*>(a0);
     Unk_24ba5a8_Data_0_b8* p0 = Unk_24ba5a8->field_b8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_b8_48*>(&p0->field_48)->vf2();

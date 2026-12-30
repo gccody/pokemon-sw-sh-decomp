@@ -16,7 +16,7 @@
 Unk_d0c0_String Unk_cc9fd0(void* prefix, void* path);
 void Unk_c49fc0(void* self, void* path, u32 kind);
 s64 Unk_5e3980(void* archive, u64 name);
-void Unk_13fcf70(void* self, const u64* place, u32 arg2);
+void Unk_13fcf70(void* self, const u64* area, bool arg2);
 
 // The path of a file as a name (inline here).
 struct Unk_cc0210_Path {
@@ -100,6 +100,6 @@ void Unk_cc0210(Unk_cc0210_Self* self, void* heap, bool enter) {
     if (enter) {
         Unk_239a418_Ref<Unk_cc0210_World> world = Unk_24ba5a8->field_b8;
         Unk_239a418_Ref<Unk_239a418> object(world.m_ptr->field_1e8.m_ptr);
-        Unk_13fcf70(object.Get(), &area, 1);
+        Unk_13fcf70(object.Get(), &area, true);
     }
 }
