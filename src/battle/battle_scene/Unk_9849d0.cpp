@@ -6,15 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "battle/battle_scene/Unk_23c4ef0_Owner.h"
-
-struct Unk_984ba0_Localb8 {
-    char field_0[0x40];
-    char field_40[0x10];
-    char field_50[0x10];
-    bool field_60 = false;
-};
-PKMN_SIZE_ASSERT(Unk_984ba0_Localb8, 0x61);
+#include "battle/battle_scene/Unk_9849d0.h"
 
 namespace {
 // A voice's number: the next one for the cry it goes down with.

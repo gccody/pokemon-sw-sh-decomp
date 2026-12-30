@@ -174,9 +174,12 @@ public:
     std::unique_ptr<Unk_975390_Attached, Unk_975390_Deleter> field_488;
     Unk_239a418_Ref<Unk_239a418> field_4a8;
     bool field_4b0;
-    u8 _4b1[0x4fc - 0x4b1];
+    u8 _4b1[0x4c5 - 0x4b1];
+    bool field_4c5;
+    u8 _4c6[0x4fc - 0x4c6];
     u8 field_4fc;
-    u8 _4fd[0x500 - 0x4fd];
+    u8 field_4fd;
+    u8 _4fe[0x500 - 0x4fe];
     Unk_239a418_Ref<Unk_239a418> field_500;
     u8 _508[0x510 - 0x508];
     Unk_1106320_Node field_510;
@@ -200,7 +203,9 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_450, 0x450);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_463, 0x463);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4a8, 0x4a8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4b0, 0x4b0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4c5, 0x4c5);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4fc, 0x4fc);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_4fd, 0x4fd);
 
 // A pointer and a count, iterated as a range.
 template <class T>
