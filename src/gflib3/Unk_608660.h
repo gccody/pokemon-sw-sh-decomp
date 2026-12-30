@@ -7,12 +7,15 @@
 
 #include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_VectorMath.h"
 
 struct Unk_608660_Matrix {
     float32x4_t field_0[4];
 };
-struct Unk_608660_Vector {
+// As a union it's passed by value in general registers.
+union Unk_608660_Vector {
     float32x4_t field_0;
+    f32 field_0_lanes[4];
 };
 
 // What a projection is made on (vtable 0x710239c060).
@@ -21,16 +24,31 @@ public:
     Unk_239c050()
         : field_60(Unk_ConstantAs<Unk_608660_Matrix>(Unk_1f07b50)),
           field_a0(Unk_ConstantAs<Unk_608660_Vector>(Unk_1f07bd0)),
-          field_b0(0),
-          field_b8(0),
+          field_b0{},
           field_c0(false) {}
     ~Unk_239c050() override {}
     const Unk_239a418_Type* vf_type() override;
 
+    // Its rotation and its place.
+    void Unk_SetPlace(const Unk_608660_Vector& rotation, const Unk_608660_Vector& place) {
+        field_a0 = rotation;
+        field_b0 = place;
+        field_c0 = true;
+    }
+
+    // The matrix of them, made again when they have changed.
+    const Unk_608660_Matrix& Unk_GetMatrix() {
+        if (field_c0) {
+            field_c0 = false;
+            const Unk_Rows rows = Unk_RowsOf(field_a0.field_0);
+            field_60 = {{rows.x, rows.y, rows.z, field_b0.field_0}};
+        }
+        return field_60;
+    }
+
     Unk_608660_Matrix field_60;
     Unk_608660_Vector field_a0;
-    u64 field_b0;
-    u64 field_b8;
+    Unk_608660_Vector field_b0;
     bool field_c0;
 };
 PKMN_OFFSET_ASSERT(Unk_239c050, field_60, 0x60);
@@ -40,6 +58,16 @@ PKMN_OFFSET_ASSERT(Unk_239c050, field_c0, 0xc0);
 struct Unk_239bfa0_Kind {
     u32 field_0;
 };
+PKMN_SIZE_ASSERT(Unk_239bfa0_Kind, 0x4);
+
+// The sides of an orthogonal one.
+struct Unk_239bfa0_Sides {
+    f32 field_0;
+    f32 field_4;
+    f32 field_8;
+    f32 field_c;
+};
+PKMN_SIZE_ASSERT(Unk_239bfa0_Sides, 0x10);
 
 // A projection: its kind, then what a perspective one needs (the near and far planes, the angle
 // and the aspect), then the sides of an orthogonal one.
@@ -49,6 +77,14 @@ public:
     ~Unk_239bfa0() override;
     const Unk_239a418_Type* vf_type() override;
 
+    void Unk_Setc8(f32 value) { field_c8 = value; }
+    void Unk_Setcc(f32 value) { field_cc = value; }
+    void Unk_Setd0(f32 value) { field_d0 = value; }
+    void Unk_Setd4(f32 value) { field_d4 = value; }
+    void Unk_Setdc(u32 value) { field_dc = value; }
+    void Unk_Sete0(const Unk_239bfa0_Sides& value) { field_e0 = value; }
+    void Unk_Setf0(const Unk_608660_Vector& value) { field_f0 = value; }
+
     u32 field_c4;
     f32 field_c8;
     f32 field_cc;
@@ -56,11 +92,8 @@ public:
     f32 field_d4;
     bool field_d8;
     u32 field_dc;
-    f32 field_e0;
-    f32 field_e4;
-    f32 field_e8;
-    f32 field_ec;
-    float32x4_t field_f0;
+    Unk_239bfa0_Sides field_e0;
+    Unk_608660_Vector field_f0;
 };
 PKMN_SIZE_ASSERT(Unk_239bfa0, 0x100);
 PKMN_OFFSET_ASSERT(Unk_239bfa0, field_c4, 0xc4);
