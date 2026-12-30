@@ -1,5 +1,5 @@
 // Scope: common
-// Held item and mark selection for wild encounters.
+// Held item, mark and slot selection for wild encounters.
 // Placeholder names until the field classes are known.
 #include <array>
 
@@ -134,4 +134,34 @@ u16 Unk_cdea20(void* object) {
     if (fishing == 0 && self->field_278 == 1)
         return 66;
     return 255;
+}
+
+struct Unk_cdf480_Slot {
+    u16 field_0;
+    u16 field_2;  // species
+    u16 field_4;  // form
+};
+PKMN_SIZE_ASSERT(Unk_cdf480_Slot, 6);
+PKMN_OFFSET_ASSERT(Unk_cdf480_Slot, field_2, 2);
+PKMN_OFFSET_ASSERT(Unk_cdf480_Slot, field_4, 4);
+
+// Pick uniformly among occupied slots with a fixed form and either type matching.
+// 0x7100cdf480 (Shield 0x7100cdf4b0)
+s8 Unk_cdf480(void*, const Unk_cdf480_Slot* entries, u32 type) {
+    std::array<s8, 10> matches;
+    matches.fill(-1);
+    u32 count = 0;
+    for (u32 i = 0; i < 10; ++i) {
+        const auto& entry = entries[i];
+        if (entry.field_2 == 0 || entry.field_4 == 31)
+            continue;
+        Unk_76bc60(entry.field_2, entry.field_4);
+        const u32 first = Unk_76bc80(6);
+        const u32 second = Unk_76bc80(7);
+        if (first == type || second == type)
+            matches.at(count++) = i;
+    }
+    if (!count)
+        return -1;
+    return matches.at(Unk_RandomBelow(count));
 }
