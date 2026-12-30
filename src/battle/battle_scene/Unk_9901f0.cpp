@@ -175,10 +175,6 @@ void Unk_23c3450::vf7(s32 arg) {
         Unk_142a1b0();
 }
 
-// NON_MATCHING: the frame is 0x10 bytes smaller. The original copies the
-// settings' last 16 bytes (+0x30..+0x40, of which only +0x30 is assigned
-// back) to the stack as two words; here that dead tail is dropped. Same
-// code otherwise, but for register allocation and a scheduling swap.
 // 0x7100991e60
 Unk_23c3ac8::Unk_23c3ac8(Unk_23c3ac8_Object* object,
                          s32 arg2,
@@ -190,39 +186,51 @@ Unk_23c3ac8::Unk_23c3ac8(Unk_23c3ac8_Object* object,
                          f32 value5,
                          s32 frames,
                          u32 ease)
-    : field_80(object), field_88(), field_b8(ease), field_bc(0), field_c0(frames) {
+    : field_80(object),
+      field_88(0.0f),
+      field_8c(0.0f),
+      field_90(0.0f),
+      field_94(0.0f),
+      field_98(0.0f),
+      field_9c(0.0f),
+      field_a0(0.0f),
+      field_a4(0.0f),
+      field_a8(0.0f),
+      field_ac(0.0f),
+      field_b0(0.0f),
+      field_b4(0.0f),
+      field_b8(ease),
+      field_bc(0),
+      field_c0(frames) {
     Unk_23c3ac8_Param param = object->field_2a0;
-    field_88[0][0] = param.field_8;
-    field_88[0][1] = value0;
-    field_88[1][0] = param.field_c;
-    field_88[1][1] = value1;
-    field_88[2][0] = param.field_10;
-    field_88[2][1] = value2;
-    field_88[3][0] = vgetq_lane_f32(param.field_20.v, 0);
-    field_88[3][1] = value3;
-    field_88[4][0] = vgetq_lane_f32(param.field_20.v, 1);
-    field_88[4][1] = value4;
-    field_88[5][0] = vgetq_lane_f32(param.field_20.v, 2);
-    field_88[5][1] = value5;
+    field_88 = param.field_8;
+    field_8c = value0;
+    field_90 = param.field_c;
+    field_94 = value1;
+    field_98 = param.field_10;
+    field_9c = value2;
+    field_a0 = vgetq_lane_f32(param.field_20, 0);
+    field_a4 = value3;
+    field_a8 = vgetq_lane_f32(param.field_20, 1);
+    field_ac = value4;
+    field_b0 = vgetq_lane_f32(param.field_20, 2);
+    field_b4 = value5;
     param.field_4 = arg2;
-    object->field_2a0 = param;
+    object->SetField_2a0(param);
 }
 
-// NON_MATCHING: as the constructor: the original keeps the settings' dead
-// tail (+0x30..+0x40) in a stack copy, a frame 0x10 bytes larger.
 // 0x7100991fb0
 void Unk_23c3ac8::vf7(s32 arg) {
     field_bc = field_c0 < field_bc + arg ? field_c0 : field_bc + arg;
     f32 t = Unk_9901f0_Ratio(field_bc, field_c0);
     Unk_23c3ac8_Param param = field_80->field_2a0;
-    param.field_8 = Unk_9901f0_Ease(field_b8, t, field_88[0][0], field_88[0][1]);
-    param.field_c = Unk_9901f0_Ease(field_b8, t, field_88[1][0], field_88[1][1]);
-    param.field_10 = Unk_9901f0_Ease(field_b8, t, field_88[2][0], field_88[2][1]);
-    param.field_20.v =
-        Unk_23c4ef0_MakeVec(Unk_9901f0_Ease(field_b8, t, field_88[3][0], field_88[3][1]),
-                            Unk_9901f0_Ease(field_b8, t, field_88[4][0], field_88[4][1]),
-                            Unk_9901f0_Ease(field_b8, t, field_88[5][0], field_88[5][1]));
-    field_80->field_2a0 = param;
+    param.field_8 = Unk_9901f0_Ease(field_b8, t, field_88, field_8c);
+    param.field_c = Unk_9901f0_Ease(field_b8, t, field_90, field_94);
+    param.field_10 = Unk_9901f0_Ease(field_b8, t, field_98, field_9c);
+    param.field_20 = Unk_23c4ef0_MakeVec(Unk_9901f0_Ease(field_b8, t, field_a0, field_a4),
+                                         Unk_9901f0_Ease(field_b8, t, field_a8, field_ac),
+                                         Unk_9901f0_Ease(field_b8, t, field_b0, field_b4));
+    field_80->SetField_2a0(param);
     if (field_bc >= field_c0)
         Unk_142a1b0();
 }
