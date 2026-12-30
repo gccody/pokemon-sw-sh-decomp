@@ -208,6 +208,137 @@ u32 Unk_351550(Unk_32c5b0_Self* self) {
     return self->field_154_0;
 }
 
+struct Unk_38ddf0_Data;
+
+// Finds where the sound is, when it has a place and that isn't known yet.
+static inline void Unk_34ee20_Place(Unk_32c5b0_Self* self) {
+    if (self->field_154_11) {
+        self->field_154_0 = 0;
+        self->field_110 = Unk_32c5b0_Levels();
+    } else if (self->field_154_0 == 1 && self->field_140 == nullptr) {
+        u32 first;
+        u32 second;
+        Unk_3887d0(self->field_148, &self->field_140, &self->field_10, &first, &second, &self->field_110);
+        self->field_154_2 = second;
+        self->field_154_0 = first;
+        if (self->field_140 == nullptr)
+            self->field_154_0 = 0;
+    }
+}
+
+// Takes what the curves say of the place, and the curves of parameters.
+static inline u32 Unk_34ee20_Use(Unk_32c5b0_Self* self, Unk_32c870_T* curves) {
+    self->field_140->Set10(curves->field_20);
+    self->field_140->Set14(curves->field_24);
+    self->field_140->Set18(curves->field_28);
+    if (!self->field_154_11) {
+        for (Unk_Array<Unk_32c870_Param>::Iterator it = curves->field_a8.Begin(); it != curves->field_a8.End(); ++it) {
+            Unk_32c870_Param& p = *it;
+            u32 result = Unk_39b150(Unk_24bbbf8, reinterpret_cast<Unk_362360_T*>(self), p.field_0, p.field_4, p.field_8, p.field_c, p.field_10, p.field_24, p.field_18, p.field_20, reinterpret_cast<u64*>(&self->field_10), 0, true);
+            if (result != 1)
+                return result;
+        }
+    }
+    return 1;
+}
+
+// 0x710034ee20: the curves of the sound's distance, and what follows from
+// them when they are wanted again
+u32 Unk_34ee20(void* a0, Unk_38ddf0_Data** out_) {
+    Unk_32c5b0_Self* self = static_cast<Unk_32c5b0_Self*>(a0);
+    Unk_32c870_T** out = reinterpret_cast<Unk_32c870_T**>(out_);
+    Unk_34ee20_Place(self);
+    Unk_32c5b0_Position* position = self->field_140;
+    if (position == nullptr)
+        return 2;
+    if (position->field_50 == nullptr)
+        position->field_50 = static_cast<Unk_32c870_T*>(reinterpret_cast<Unk_334be0_T*>(Unk_24bbbb8)->field_150.GetAndAddRef(position->field_c));
+    *out = position->field_50;
+    if (self->field_154_10) {
+        self->field_154_10 = 0;
+        if (self->field_100 == nullptr) {
+            u32 result = Unk_34f2d0(self, nullptr);
+            if (result != 1)
+                return result;
+            if (self->field_100 != nullptr) {
+                result = Unk_38a980(Unk_24bbbf0, self->field_100, self);
+                if (result == 2) {
+                    self->field_100 = nullptr;
+                    return result;
+                }
+                self->vf12(self->field_100);
+                if (result != 1)
+                    return result;
+                if (self->field_100 != nullptr) {
+                    u64 item = reinterpret_cast<u64>(self->field_100);
+                    u64 all = Unk_24bbbf0;
+                    Unk_38add0(all, item, Unk_3887b0(reinterpret_cast<u64>(self->field_148)));
+                }
+            }
+        }
+        Unk_32c870_T* curves = *out;
+        if (curves != nullptr) {
+            u32 result = Unk_34ee20_Use(self, curves);
+            if (result != 1)
+                return result;
+        } else if (self->field_140->field_c != 0) {
+            return 2;
+        }
+    }
+    return 1;
+}
+
+extern f32 Unk_2384978;  // the level that can't be heard any more
+
+// 0x710034f0f0, inline (Unk_34f0f0.cpp)
+static inline bool Unk_34ea40_IsQuiet(Unk_32c5b0_Self* self, void* a1) {
+    if (!self->field_154_5)
+        self->vf10(a1);
+    else if (self->field_154_9)
+        self->vf11();
+    return Unk_FromDecibels(self->field_60) * self->field_64 * Unk_FromDecibels(self->field_88) <=
+           Unk_2384978;
+}
+
+// 0x710034ea40: readies the sound for playing at `level`; what keeps it from
+// that goes to `reason`, and whether it is too quiet to hear to `quiet`
+u32 Unk_34ea40(Unk_32c5b0_Self* self, void* a1, bool a2, u32* reason, void* a4, bool* quiet, f32 level) {
+    self->field_150 = level;
+    Unk_34ee20_Place(self);
+    u32 result = 1;
+    if (self->field_140 != nullptr) {
+        Unk_32c870_T* curves;
+        if (Unk_34ee20(self, reinterpret_cast<Unk_38ddf0_Data**>(&curves)) == 2)
+            return 2;
+        if (curves != nullptr) {
+            result = Unk_34ee20_Use(self, curves);
+            if (result != 1)
+                return result;
+        }
+        if (self->field_100 == nullptr) {
+            result = Unk_34f2d0(self, a1);
+            if (result == 1 && self->field_100 != nullptr) {
+                result = Unk_38a980(Unk_24bbbf0, self->field_100, self);
+                if (result == 2)
+                    self->field_100 = nullptr;
+                else
+                    self->vf12(self->field_100);
+            }
+        }
+    } else {
+        self->field_154_0 = 0;
+    }
+    bool isQuiet = Unk_34ea40_IsQuiet(self, a4);
+    *quiet = isQuiet;
+    if (result == 1 && !a2 && isQuiet) {
+        if (!self->field_154_11) {
+            *reason = 0x29;
+            result = 3;
+        }
+    }
+    return result;
+}
+
 static inline f32 Unk_32df70_Max(f32 a, f32 b) {
     return a > b ? a : b;
 }

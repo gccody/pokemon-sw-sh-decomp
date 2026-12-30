@@ -219,7 +219,7 @@ extern void* Unk_24bbbb8;
 Unk_385430_Parent* Unk_3351b0(void* self, u32 id, u32 type);
 
 // 0x7100384e80
-u32 Unk_384e80(Unk_385430_Node* self, u8*& data) {
+u32 Unk_384e80(Unk_385430_Node* self, u8*& data, u32& size) {
     u8 flags = Unk_ReadBank<u8>(data);
     bool on = flags & 1;
     if (on)
@@ -323,7 +323,7 @@ u32 Unk_385430(void* a0, u8** cursor, u32* left, bool a3) {
     result = self->vf64(data, size);
     if (result != 1)
         return result;
-    result = Unk_384e80(self, data);
+    result = Unk_384e80(self, data, size);
     if (result != 1)
         return result;
     result = self->vf66(data, size);
