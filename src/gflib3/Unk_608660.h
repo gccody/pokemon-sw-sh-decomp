@@ -41,7 +41,10 @@ public:
         if (field_c0) {
             field_c0 = false;
             const Unk_Rows rows = Unk_RowsOf(field_a0.field_0);
-            field_60 = {{rows.x, rows.y, rows.z, field_b0.field_0}};
+            field_60.field_0[2] = rows.z;
+            field_60.field_0[3] = field_b0.field_0;
+            field_60.field_0[0] = rows.x;
+            field_60.field_0[1] = rows.y;
         }
         return field_60;
     }
@@ -84,6 +87,9 @@ public:
     void Unk_Setdc(u32 value) { field_dc = value; }
     void Unk_Sete0(const Unk_239bfa0_Sides& value) { field_e0 = value; }
     void Unk_Setf0(const Unk_608660_Vector& value) { field_f0 = value; }
+
+    // 0x7100608750: where a point of the world is in its picture, by the perspective.
+    float32x4_t Unk_608750(const Unk_608660_Vector& point);
 
     u32 field_c4;
     f32 field_c8;
