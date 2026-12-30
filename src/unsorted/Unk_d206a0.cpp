@@ -4,6 +4,7 @@
 // Placeholder names: rename once the classes are known.
 #include <types.h>
 #include "unsorted/Unk_13ca950.h"
+#include "unsorted/Unk_d20850.h"
 
 struct Unk_239a418_Allocator;
 struct Unk_239a418_Type {
@@ -95,19 +96,6 @@ struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
 };
-struct alignas(16) Unk_d20850_Place {
-    u64 a, b;
-};
-struct Unk_d20850_Request {
-    u32 field_0;
-    Unk_d20850_Place field_10;
-    bool field_20 = false;
-    f32 field_24 = 0.0f;
-    u32 field_28 = 0;
-    bool field_2c = false;
-    u32 field_30 = 0;
-    bool field_34 = true;
-};
 struct Unk_d206a0_Object;
 struct Unk_23e8f80 {
     virtual void vf0();
@@ -123,7 +111,6 @@ struct Unk_23e8f80 {
 
     Unk_d20850_Request field_80;
 };
-PKMN_OFFSET_ASSERT(Unk_d20850_Request, field_34, 0x34);
 PKMN_OFFSET_ASSERT(Unk_23e8f80, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23e8f80, field_80, 0x80);
 struct Unk_d206a0_Object {
