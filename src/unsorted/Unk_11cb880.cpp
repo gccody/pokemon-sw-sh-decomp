@@ -50,6 +50,9 @@ public:
             return nullptr;
         return Unk_DynamicCast<Unk_27771c8>(reinterpret_cast<Unk_239a498*>(handle->field_60));
     }
+    f32 Unk_Heat(f32 average, s64 step) const {
+        return average * field_90 * Unk_1f2f0fc[static_cast<s32>(step)] * Unk_Time();
+    }
     f32 Unk_Time() const {
         return Unk_112eaf0_getField78(reinterpret_cast<const Unk_112eaf0*>(this));
     }
@@ -80,10 +83,6 @@ inline s64 Unk_11cb880_Speed(f32 value) {
     return it - std::begin(Unk_1f2f0e8);
 }
 
-inline f32 Unk_11cb880_Heat(f32 average, f32 heat, s64 step, f32 time) {
-    return average * heat * Unk_1f2f0fc[static_cast<s32>(step)] * time;
-}
-
 inline void Unk_11cb880_SetNumber(Unk_23982a8* model,
                                   const Unk_5cfaf0_Name& name,
                                   const f32& value) {
@@ -94,8 +93,6 @@ inline void Unk_11cb880_SetNumber(Unk_23982a8* model,
 }
 
 // 0x71011cb880
-// NON_MATCHING: the operands of the last product (the heat by the time) are the
-// other way around.
 void Unk_11cb880(void* a0) {
     Unk_11cb880_Self* self = static_cast<Unk_11cb880_Self*>(a0);
     const f32 speed = Unk_1b136a0[self->field_2bc - 1] * self->field_2b8;
@@ -108,7 +105,7 @@ void Unk_11cb880(void* a0) {
     const s64 step = Unk_11cb880_Speed(average);
     const f32& lowest = self->field_8c;
     const f32& highest = self->field_88;
-    self->field_94 += Unk_11cb880_Heat(average, self->field_90, step, self->Unk_Time());
+    self->field_94 += self->Unk_Heat(average, step);
     self->field_94 = std::clamp(self->field_94, lowest, highest);
     Unk_11cbb50(self);
     Unk_11cbee0(self);
