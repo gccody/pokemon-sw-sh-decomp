@@ -3,6 +3,7 @@
 // The lists the Pokedex shows in every language, and their messages: loading them one step at a
 // time, and taking them down. Placeholder names: rename once the classes are known.
 #include "gflib3/Unk_New.h"
+#include "unsorted/Unk_23f43c8.h"
 #include "unsorted/Unk_611bd0.h"
 
 struct Unk_13083a0;
@@ -55,10 +56,67 @@ struct Unk_151d5d0_Language {
     Unk_239a418_Ref2<Unk_242f498> field_18;
     Unk_239a418_Ref2<Unk_242f498> field_20;
     Unk_239a418_Ref2<Unk_242f498> field_28;
-    u32 field_30;  // the language
+    u32 field_30 = 10;  // the language
 };
 PKMN_SIZE_ASSERT(Unk_151d5d0_Language, 0x38);
 
+struct Unk_2447af8_Entry {
+    u64 field_0 = 0xcbf29ce484222645;
+    u32 field_8 = 0;
+};
+PKMN_SIZE_ASSERT(Unk_2447af8_Entry, 0x10);
+PKMN_OFFSET_ASSERT(Unk_2447af8_Entry, field_8, 0x8);
+
+class Unk_2447af8 : public Unk_23f4318 {
+public:
+    explicit Unk_2447af8(u64 arg);
+    ~Unk_2447af8() override;
+    const Unk_239a418_Type* vf_type() override;
+
+    u64 field_60 = 0;
+    u32 field_68 = 0;
+    u32 field_6c = 1;
+    u32 field_70[4]{};
+    void* field_80 = nullptr;
+    Unk_239a418_Ref<Unk_239a418> field_88[4];
+    u8 field_a8[0x640]{};
+    Unk_239a418_Ref2<Unk_239a418> field_6e8;
+    u32 field_6f0 = 0;
+    u16 field_6f4 = 0;
+    u32 field_6f8 = 0;
+    u8 field_6fc = 0;
+    u8 field_6fd = 0;
+    u32 field_700 = 0;
+    u32 field_704 = 0;
+    s32 field_708 = -1;
+    u32 field_70c = 0;
+    bool field_710 = false;
+    u8 _711[0x1f];
+    u32 field_730 = 0;
+    bool field_734 = false;
+    Unk_239a418_Ref<Unk_239a418> field_738;
+    u32 field_740 = 0;
+    Unk_2447af8_Entry field_748[49];
+    u32 field_a58 = 0;
+    bool field_a5c = false;
+    Unk_151d5d0_Language field_a60[8];
+    u16 field_c20 = 0;
+    u8 field_c22 = 0;
+    u8 field_c23 = 0;
+};
+PKMN_SIZE_ASSERT(Unk_2447af8, 0xc28);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_6e8, 0x6e8);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_738, 0x738);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_748, 0x748);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_a60, 0xa60);
+PKMN_OFFSET_ASSERT(Unk_2447af8, field_c20, 0xc20);
+
+// 0x710151bfb0 (Shield 0x710151c050)
+Unk_2447af8::Unk_2447af8(u64 arg) : Unk_23f4318(reinterpret_cast<void*>(arg)), field_748() {}
+
+// The language functions only use the tail of the app.
 struct Unk_151d5d0_Self {
     u8 _0[0xa60];
     Unk_151d5d0_Language field_a60[8];
