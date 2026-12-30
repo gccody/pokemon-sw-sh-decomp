@@ -131,12 +131,6 @@ public:
     T* m_ptr;
 };
 
-// 0x7100682dd0 destroys it.
-void Unk_682dd0(void* self);
-struct Unk_9a5a30_Item {
-    ~Unk_9a5a30_Item() { Unk_682dd0(this); }
-};
-
 struct Unk_239e300_Data;
 struct Unk_976120_Result;
 class Unk_23c1b18;
@@ -198,8 +192,8 @@ public:
     alignas(16) Unk_23c1480 field_180;
     Unk_236d308 field_290;
     Unk_236d308 field_3a0;
-    Unk_9a5a30_Owned<Unk_9a5a30_Item> field_4b0;
-    Unk_9a5a30_Owned<Unk_9a5a30_Item> field_4d0;
+    Unk_9a5a30_Owned<Unk_611bd0_Record> field_4b0;
+    Unk_9a5a30_Owned<Unk_611bd0_Record> field_4d0;
     Unk_23c1480 field_4f0;
     Unk_23c1440 field_600;
     Unk_239a418_Ref<Unk_239a418> field_710;
