@@ -513,18 +513,30 @@ void Unk_7f1460(Unk_7ee6b0* self, u32 flag) {
     self->field_35c[static_cast<u8>(flag >> 3)] &= ~(1 << (flag & 7));
 }
 
-static inline void Unk_7ee6b0_ClearCondition(Unk_7ee6b0* self, u32 condition) {
-    self->field_60.field_30[condition].field_0 = Unk_7f8780_get();
+static inline void Unk_7ee6b0_SetCondition(Unk_7ee6b0* self, u32 condition, u64 value) {
+    self->field_60.field_30[condition].field_0 = value;
     self->field_60.field_198[condition] = 0;
 }
 
-// 0x71007f1530
-void Unk_7f1530(Unk_7ee6b0* self) {
+static inline void Unk_7ee6b0_ClearCondition(Unk_7ee6b0* self, u32 condition) {
+    u64& slot = self->field_60.field_30[condition].field_0;
+    slot = Unk_7f8780_get();
+    self->field_60.field_198[condition] = 0;
+}
+
+// Both ways of clearing the group handle slot 5 last. Unk_7f1820 shares
+// that final store with the single-condition case.
+static inline void Unk_7ee6b0_ClearMajorConditionsExcept5(Unk_7ee6b0* self) {
     Unk_7ee6b0_ClearCondition(self, 1);
     Unk_7ee6b0_ClearCondition(self, 2);
     Unk_7ee6b0_ClearCondition(self, 9);
     Unk_7ee6b0_ClearCondition(self, 3);
     Unk_7ee6b0_ClearCondition(self, 4);
+}
+
+// 0x71007f1530
+void Unk_7f1530(Unk_7ee6b0* self) {
+    Unk_7ee6b0_ClearMajorConditionsExcept5(self);
     Unk_7ee6b0_ClearCondition(self, 5);
 }
 
@@ -549,6 +561,20 @@ bool Unk_7f17c0(Unk_7ee6b0* self) {
         }
     }
     return false;
+}
+
+// 0x71007f1820
+void Unk_7f1820(void* object, u32 condition) {
+    auto* self = static_cast<Unk_7ee6b0*>(object);
+    u64 value;
+    if (Unk_7f7c40(condition)) {
+        Unk_7ee6b0_ClearMajorConditionsExcept5(self);
+        condition = 5;
+        value = Unk_7f8780_get();
+    } else {
+        value = Unk_7f8780_get();
+    }
+    Unk_7ee6b0_SetCondition(self, condition, value);
 }
 
 // 0x71007f18b0
