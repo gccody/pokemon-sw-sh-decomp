@@ -22,8 +22,8 @@ public:
 };
 
 void Unk_d281c0_call(u32 type,
-                     Unk_d281c0_Target target,
+                     const Unk_d281c0_Target& target,
                      const float32x4_t& offset,
                      const void* arg3,
-                     Unk_5cfaf0_Name name,
+                     const Unk_5cfaf0_Name& name,
                      float scale);
