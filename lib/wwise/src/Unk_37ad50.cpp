@@ -47,7 +47,7 @@ static inline void Unk_37ad50_Delete(Unk_24df148_Bus* bus) {
 // 0x710037ad50: the output's bus, created when there is none.
 Unk_24df148_Bus* Unk_37ad50(Unk_37c450_Device* self, bool* created) {
     *created = false;
-    if (self->field_3c) {
+    if (self->field_3c.field_0_0 != 0) {
         if (self->field_124 && self->field_118 == nullptr) {
             Unk_37ad50_Key key = {0, self->field_10};
             self->field_118 = static_cast<Unk_24df148_Bus*>(Unk_3c6930(&key));
