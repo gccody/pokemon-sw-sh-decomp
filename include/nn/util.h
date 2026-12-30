@@ -37,6 +37,8 @@ extern const uint32_t AngleIndexThreeQuarterRound;
 // The coefficients of the polynomials for a sine and a cosine.
 extern const float SinCoefficients[5];
 extern const float CosCoefficients[5];
+// The coefficients of the polynomial for an arc tangent of -1 to 1.
+extern const float AtanCoefficients[8];
 // 256 samples of a full turn: cos, sin and the differences to the next.
 struct Unk_SinCosSample {
     float field_0;
