@@ -9,6 +9,7 @@
 // which it would inline). Placeholder names: rename once the classes are known.
 #include <atomic>
 #include <new>
+#include <type_traits>
 #include <utility>
 
 #include <nn/os.h>
@@ -40,7 +41,7 @@ public:
     explicit Unk_23a3db8_Optional(const T& value) : m_has(false) { Construct(value); }
     Unk_23a3db8_Optional(const Unk_23a3db8_Optional& other) : m_has(false) {
         if (other.m_has)
-            Construct(other.m_value);
+            Construct(*other);
     }
     ~Unk_23a3db8_Optional() { Reset(); }
 
@@ -48,34 +49,33 @@ public:
         bool has = other.m_has;
         if (m_has) {
             if (has)
-                m_value = other.m_value;
+                **this = *other;
             else
                 Reset();
         } else if (has) {
-            Construct(other.m_value);
+            Construct(*other);
         }
         return *this;
     }
 
     void Construct(const T& value) {
-        ::new (&m_value) T(value);
+        ::new (&m_storage) T(value);
         m_has = true;
     }
 
     void Reset() {
         if (m_has) {
-            m_value.~T();
+            (**this).~T();
             m_has = false;
         }
     }
 
     explicit operator bool() const { return m_has; }
-    const T& operator*() const { return m_value; }
+    T& operator*() { return *reinterpret_cast<T*>(&m_storage); }
+    const T& operator*() const { return *reinterpret_cast<const T*>(&m_storage); }
 
     bool m_has;
-    union {
-        T m_value;
-    };
+    std::aligned_storage_t<sizeof(T), alignof(T)> m_storage;
 };
 
 // A request, 8 bytes, set and taken as a whole: whether there is one, and its

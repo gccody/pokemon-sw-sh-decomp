@@ -453,8 +453,6 @@ static inline bool Unk_6c3c20_Check() {
 }
 
 // 0x71006c4120
-// NON_MATCHING: the first null test of the owner (in Unk_6c3c20_Check) jumps
-// past the test of the error's flag; the original's jumps to it.
 bool Unk_23a3e08::Unk_6c4120() {
     if (!Unk_6c3c20_CanStart())
         return false;
@@ -524,8 +522,6 @@ bool Unk_23a3e08::Unk_6c4530() {
 }
 
 // 0x71006c4620
-// NON_MATCHING: the first null test of the owner (in Unk_6c3c20_Check) jumps
-// past the test of the error's flag; the original's jumps to it.
 bool Unk_23a3e08::Unk_6c4620() {
     if (!Unk_6c3c20_CanStart())
         return false;
@@ -566,8 +562,6 @@ bool Unk_23a3e08::Unk_6c4620() {
 }
 
 // 0x71006c4a00
-// NON_MATCHING: the first null test of the owner (in Unk_6c3c20_Check) jumps
-// past the test of the error's flag; the original's jumps to it.
 bool Unk_23a3e08::Unk_6c4a00() {
     if (!Unk_6c3c20_CanStart())
         return false;
@@ -611,8 +605,6 @@ bool Unk_23a3e08::Unk_6c4a00() {
 }
 
 // 0x71006c4de0
-// NON_MATCHING: the first null test of the owner (in Unk_6c3c20_Check) jumps
-// past the test of the error's flag; the original's jumps to it.
 bool Unk_23a3e08::Unk_6c4de0() {
     if (!Unk_6c3c20_CanStart())
         return false;

@@ -46,9 +46,6 @@ static u32 Unk_6c3460_Rank(const Unk_165e060& result) {
 }
 
 // 0x71006c3460
-// NON_MATCHING: register allocation. The original keeps the two values'
-// addresses in x23 (the kept one) and x22 (the new one); here they're swapped,
-// and the original recomputes the kept one's address on its last path.
 void Unk_23a3db8::Unk_6c3460(const Unk_23a3db8_Optional<Unk_165e060>& result) {
     Unk_23a3db8_Lock lock(field_188);
     if (!result || !field_168) {
@@ -57,8 +54,19 @@ void Unk_23a3db8::Unk_6c3460(const Unk_23a3db8_Optional<Unk_165e060>& result) {
     }
     Unk_165e060 kept = *field_168;
     Unk_165e060 other = *result;
-    if (Unk_6c3460_Rank(other) >= Unk_6c3460_Rank(kept))
-        field_168 = result;
+    if (Unk_6c3460_Rank(other) < Unk_6c3460_Rank(kept))
+        return;
+
+    // The result copies above call into Pia. Check which values are still present
+    // before assigning an existing result or constructing a new one.
+    if (field_168) {
+        if (result)
+            *field_168 = *result;
+        else
+            field_168.Reset();
+    } else if (result) {
+        field_168.Construct(*result);
+    }
 }
 
 // 0x71006c3550
