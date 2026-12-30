@@ -1075,7 +1075,7 @@ PKMN_OFFSET_ASSERT(Unk_9626e0_Self, field_1f3a, 0x1f3a);
 PKMN_OFFSET_ASSERT(Unk_9626e0_Self, field_1f3b, 0x1f3b);
 float32x4_t Unk_9a7250(void*);
 f32 Unk_9a72a0(void*);
-bool Unk_975b90(Unk_23c4ef0_Vec, f32, void*);
+bool Unk_975b90(void*, Unk_23c4ef0_Vec, f32);
 
 // 0x71009626e0
 void Unk_9626e0(void* a0, u32 a1) {
@@ -1086,7 +1086,7 @@ void Unk_9626e0(void* a0, u32 a1) {
     f32 r1 = Unk_9a72a0(p0);
     if (self->field_1f3a != 0) {
         if (self->field_580->vf50()) {
-            bool r2 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_580);
+            bool r2 = Unk_975b90(self->field_580, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_580* p1 = self->field_580;
             if (r2) {
                 p1->vf61(0, a1);
@@ -1095,7 +1095,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_588->vf50()) {
-            bool r3 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_588);
+            bool r3 = Unk_975b90(self->field_588, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_588* p2 = self->field_588;
             if (r3) {
                 p2->vf61(0, a1);
@@ -1104,7 +1104,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_590->vf50()) {
-            bool r4 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_590);
+            bool r4 = Unk_975b90(self->field_590, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_590* p3 = self->field_590;
             if (r4) {
                 p3->vf61(0, a1);
@@ -1113,7 +1113,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_598->vf50()) {
-            bool r5 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_598);
+            bool r5 = Unk_975b90(self->field_598, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_598* p4 = self->field_598;
             if (r5) {
                 p4->vf61(0, a1);
@@ -1122,7 +1122,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_5a0->vf50()) {
-            bool r6 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_5a0);
+            bool r6 = Unk_975b90(self->field_5a0, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_5a0* p5 = self->field_5a0;
             if (r6) {
                 p5->vf61(0, a1);
@@ -1131,7 +1131,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_5a8->vf50()) {
-            bool r7 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_5a8);
+            bool r7 = Unk_975b90(self->field_5a8, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_5a8* p6 = self->field_5a8;
             if (r7) {
                 p6->vf61(0, a1);
@@ -1140,7 +1140,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_5b0->vf50()) {
-            bool r8 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_5b0);
+            bool r8 = Unk_975b90(self->field_5b0, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_5b0* p7 = self->field_5b0;
             if (r8) {
                 p7->vf61(0, a1);
@@ -1151,7 +1151,7 @@ void Unk_9626e0(void* a0, u32 a1) {
     }
     if (self->field_1f39 != 0) {
         if (self->field_548->vf50()) {
-            bool r9 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_548);
+            bool r9 = Unk_975b90(self->field_548, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_548* p8 = self->field_548;
             if (r9) {
                 p8->vf61(0, a1);
@@ -1160,7 +1160,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_550->vf50()) {
-            bool r10 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_550);
+            bool r10 = Unk_975b90(self->field_550, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_550* p9 = self->field_550;
             if (r10) {
                 p9->vf61(0, a1);
@@ -1169,7 +1169,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_558->vf50()) {
-            bool r11 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_558);
+            bool r11 = Unk_975b90(self->field_558, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_558* p10 = self->field_558;
             if (r11) {
                 p10->vf61(0, a1);
@@ -1178,7 +1178,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_560->vf50()) {
-            bool r12 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_560);
+            bool r12 = Unk_975b90(self->field_560, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_560* p11 = self->field_560;
             if (r12) {
                 p11->vf61(0, a1);
@@ -1187,7 +1187,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_568->vf50()) {
-            bool r13 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_568);
+            bool r13 = Unk_975b90(self->field_568, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_568* p12 = self->field_568;
             if (r13) {
                 p12->vf61(0, a1);
@@ -1196,7 +1196,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_570->vf50()) {
-            bool r14 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_570);
+            bool r14 = Unk_975b90(self->field_570, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_570* p13 = self->field_570;
             if (r14) {
                 p13->vf61(0, a1);
@@ -1205,7 +1205,7 @@ void Unk_9626e0(void* a0, u32 a1) {
             }
         }
         if (self->field_578->vf50()) {
-            bool r15 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_578);
+            bool r15 = Unk_975b90(self->field_578, Unk_23c4ef0_Vec{r0}, r1);
             Unk_9626e0_Self_578* p14 = self->field_578;
             if (r15) {
                 p14->vf61(0, a1);
@@ -1219,7 +1219,7 @@ void Unk_9626e0(void* a0, u32 a1) {
     }
     Unk_9626e0_Self_bd0* p15 = self->field_bd0;
     if (p15 != nullptr && p15->vf50()) {
-        bool r16 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_bd0);
+        bool r16 = Unk_975b90(self->field_bd0, Unk_23c4ef0_Vec{r0}, r1);
         Unk_9626e0_Self_bd0* p16 = self->field_bd0;
         if (r16) {
             p16->vf61(0, a1);
@@ -1234,7 +1234,7 @@ void Unk_9626e0(void* a0, u32 a1) {
     if (!p17->vf50()) {
         return;
     }
-    bool r17 = Unk_975b90(Unk_23c4ef0_Vec{r0}, r1, self->field_bd8);
+    bool r17 = Unk_975b90(self->field_bd8, Unk_23c4ef0_Vec{r0}, r1);
     Unk_9626e0_Self_bd8* p18 = self->field_bd8;
     if (r17) {
         p18->vf61(0, a1);
