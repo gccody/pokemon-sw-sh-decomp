@@ -19,7 +19,7 @@ void Unk_791d50(u64 world, void* place, u64 front, u64 up);
 void Unk_791da0(u64 world, f32 value);
 void Unk_9a5a30(void* self);
 void Unk_9a5e90(void* self);
-void Unk_9a6500(void* self);
+void Unk_9a6500(Unk_23c45b0& self);
 
 // The direction of a vector, or `other` for none.
 inline float32x4_t Unk_9a5a30_Direction(float32x4_t v, float32x4_t other) {
@@ -55,7 +55,7 @@ void Unk_9a5a30(void* a0) {
     Unk_23c45b0* self = static_cast<Unk_23c45b0*>(a0);
     Unk_9a5e90(self);
     if (self->field_81) {
-        Unk_9a6500(self);
+        Unk_9a6500(*self);
     } else if (self->field_80) {
         float32x4_t place = Unk_9a5a30_InScene(vaddq_f32(self->field_30.v, self->field_60.v));
         float32x4_t target = Unk_9a5a30_InScene(vaddq_f32(self->field_40.v, self->field_70.v));
