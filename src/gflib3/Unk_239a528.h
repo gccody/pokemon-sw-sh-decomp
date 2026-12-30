@@ -204,7 +204,10 @@ public:
     Unk_239a528_Queue* field_140;
     u8 _148[3];
     bool field_14b;
+    u8 _14c[0x94];
+    void* field_1e0;
 };
+PKMN_OFFSET_ASSERT(Unk_239a528, field_1e0, 0x1e0);
 PKMN_OFFSET_ASSERT(Unk_239a528, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_239a528, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_239a528, field_14b, 0x14b);
