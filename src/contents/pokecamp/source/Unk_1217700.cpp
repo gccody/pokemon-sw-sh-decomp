@@ -9,62 +9,11 @@
 #include "contents/pokecamp/source/Unk_1139900.h"
 #include "contents/pokecamp/source/Unk_1139f10.h"
 #include "contents/pokecamp/source/Unk_1172690.h"
+#include "contents/pokecamp/source/Unk_1217700.h"
 #include "gflib3/Unk_239a418.h"
 #include "nn/util.h"
 #include "unsorted/Unk_c6e010_Callable.h"
 #include "unsorted/Unk_d0c0.h"
-
-class Unk_241cb78 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType();
-};
-class Unk_241c218;
-class Unk_241f068;
-struct Unk_1217700_Camp {
-    u8 _0[0x80];
-    u32 field_80;
-    u8 _84[0x350 - 0x84];
-    Unk_239a418* field_350;
-};
-PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_80, 0x80);
-PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_350, 0x350);
-struct Unk_1217700_Self {
-    u8 _0[0x68];
-    Unk_239a418_Ref<Unk_239a418_Handle> field_68;
-    u8 _70[0x78 - 0x70];
-    u64 field_78;
-    u32 field_80;
-    u8 _84[0x90 - 0x84];
-    Unk_241c218* field_90;
-    Unk_241f068* field_98;
-};
-PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_68, 0x68);
-PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_78, 0x78);
-PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_98, 0x98);
-
-// The camera, kept while it's used.
-class Unk_1217700_CameraRef {
-public:
-    explicit Unk_1217700_CameraRef(Unk_239a418* camera) : m_ptr(camera) {
-        if (camera != nullptr)
-            Unk_241c218_Ref::Add(camera);
-    }
-    Unk_1217700_CameraRef(const Unk_1217700_CameraRef& other) : m_ptr(other.m_ptr) {
-        if (m_ptr != nullptr)
-            Unk_241c218_Ref::Add(m_ptr);
-    }
-    Unk_1217700_CameraRef(Unk_1217700_CameraRef&& other) : m_ptr(other.m_ptr) {
-        other.m_ptr = nullptr;
-    }
-    ~Unk_1217700_CameraRef() {
-        Unk_239a418* camera = m_ptr;
-        if (camera != nullptr) {
-            Unk_241c218_Ref::Drop(camera);
-            m_ptr = nullptr;
-        }
-    }
-    Unk_239a418* m_ptr;
-};
 
 // What the listener stores: a member function with the object it's called on.
 struct Unk_121f8d0 {
@@ -95,7 +44,6 @@ extern u64 Unk_24ba638;
 [[gnu::visibility("hidden")]] extern const Unk_241c218_Pair Unk_27ecfe0;
 [[gnu::visibility("hidden")]] extern const Unk_241c218_Pair Unk_27ecff0;
 Unk_239a418_Ref<Unk_239a418> Unk_1180360(void* camp);
-Unk_239a418_Ref<Unk_239a418> Unk_11f2be0();
 void Unk_120f9e0_setField70(Unk_120f9e0* self, u64 value);
 void Unk_115c230(void* self);
 void Unk_115bfb0_set(Unk_115bfb0* self, bool value);
@@ -128,16 +76,6 @@ T* Unk_113d860(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
                                                Unk_12202f0_Bound* out);
 [[gnu::visibility("hidden")]] void Unk_1220530_set(Unk_1220530* self, Unk_1220530_arg1* value);
 
-inline Unk_1217700_Camp* Unk_1217700_CampOf(const Unk_1217700_Self* self) {
-    Unk_239a418_Handle* handle = self->field_68.m_ptr;
-    if (handle == nullptr)
-        return nullptr;
-    return reinterpret_cast<Unk_1217700_Camp*>(
-        Unk_DynamicCast<Unk_241cb78>(reinterpret_cast<Unk_239a498*>(handle->field_60)));
-}
-inline Unk_239a418* Unk_1217700_Player() {
-    return Unk_11f2be0().m_ptr;
-}
 inline Unk_27771c8* Unk_1217700_Owner(Unk_239a418* object) {
     Unk_239a418_Handle* handle = reinterpret_cast<const Unk_1217700_Self*>(object)->field_68.m_ptr;
     if (handle == nullptr)
