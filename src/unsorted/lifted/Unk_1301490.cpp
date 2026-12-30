@@ -91,7 +91,7 @@ void Unk_786410(Unk_7863b0_Accessor*);
 bool Unk_1302280(void*, void*, u32);
 u32 Unk_768ef0_call(const Unk_768ef0*);
 u32 Unk_7635d0(void*, u32);
-void Unk_13034f0(u32, u32, u32, u32, u32, u32, u32);
+u8 Unk_13034f0(u32, u32, u32, u32, u32, u32, u32);
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 u8 Unk_130abd0(u32);
@@ -139,14 +139,14 @@ bool Unk_1302df0(void* a0, u16 a1, u8 a2, u8 a3, u32 a4) {
 }
 
 // 0x7101303430
-void Unk_1303430(void* a0) {
+u8 Unk_1303430(void* a0) {
     u32 r0 = Unk_768ef0_call(static_cast<const Unk_768ef0*>(a0));
     u32 r1 = Unk_7635d0(a0, 0);
     u32 r2 = Unk_7635d0(a0, 1);
     u32 r3 = Unk_7635d0(a0, 2);
     u32 r4 = Unk_7635d0(a0, 3);
     u32 r5 = Unk_7635d0(a0, 4);
-    Unk_13034f0(r0, r1, r2, r3, r4, r5, Unk_7635d0(a0, 5));
+    return Unk_13034f0(r0, r1, r2, r3, r4, r5, Unk_7635d0(a0, 5));
 }
 
 // 0x7101307aa0
