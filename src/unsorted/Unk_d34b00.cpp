@@ -9,6 +9,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_d37610.h"
 
 // The table the object is made from: three lists.
 struct Unk_d34b00_Table : flatbuffers::Table {
@@ -204,25 +205,7 @@ inline std::unique_ptr<T, Unk_d34b00_Deleter> Unk_d34b00_Make(Unk_d34b00_Allocat
         object, Unk_d34b00_Deleter{allocator, sizeof(T), alignof(T)});
 }
 
-// What Unk_d37610 sets up, and what from.
-struct alignas(16) Unk_d37610_Self {
-    u64 field_0[20];
-    f32 field_a0;
-    f32 field_a4 = 1.0f;
-    f32 field_a8 = 0.0f;
-    f32 field_ac;
-    u64 field_b0[4];
-};
-PKMN_SIZE_ASSERT(Unk_d37610_Self, 0xd0);
-struct Unk_d37610_Arg {
-    f32 field_0;
-    f32 field_4;
-    f32 field_8;
-    f32 field_c;
-    f32 field_10;
-};
 void Unk_d34f60(void* list, void* table);
-void Unk_d37610(void* self, void* arg);
 extern const Unk_d37610_Arg Unk_1f24fc4 __attribute__((visibility("hidden")));
 
 // vtable 0x71023e9640.
