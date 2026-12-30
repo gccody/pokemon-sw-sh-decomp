@@ -630,7 +630,7 @@ struct Unk_67a1e0_Self_248_10 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_67a1e0_Self_248_10, field_48, 0x48);
-void Unk_665940(void*);
+u32 Unk_665940(void*);
 namespace nn {
 namespace os {
 void SleepThread(nn::TimeSpan);
