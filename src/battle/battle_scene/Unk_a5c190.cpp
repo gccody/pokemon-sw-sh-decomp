@@ -115,12 +115,6 @@ void Unk_a5c190(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
     }
 }
 
-inline float32x4_t Unk_23c4ef0_Mul(float32x4_t a, float32x4_t b) {
-    return Unk_23c4ef0_MakeVec(vgetq_lane_f32(a, 0) * vgetq_lane_f32(b, 0),
-                               vgetq_lane_f32(a, 1) * vgetq_lane_f32(b, 1),
-                               vgetq_lane_f32(a, 2) * vgetq_lane_f32(b, 2));
-}
-
 // 0x7100a618a0
 void Unk_a618a0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
     Unk_23c4ef0_Unk_a654d0 maker;
