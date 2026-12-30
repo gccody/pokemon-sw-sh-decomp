@@ -1,6 +1,7 @@
 // Scope: common
-// Where an effect goes that names a point of the Pokemon it can do without: at a fixed distance
-// from a joint that every model has. Placeholder names: rename once the class is known.
+// Where the points that effects go to are on a Pokemon: for some forms of some Pokemon at a fixed
+// distance from a joint, for the others where the model has them. Placeholder names: rename once
+// the class is known.
 #include "battle/battle_scene/Unk_23c4ef0_Joint.h"
 
 // The Pokemon's object, as these see it: it finds a joint by its name.
@@ -66,6 +67,9 @@ public:
     virtual void vf64();
     virtual void vf65();
     virtual Unk_976120_Result* vf66(const Unk_5cfaf0_Name& name);
+    virtual void vf67();
+    virtual void vf68();
+    virtual Unk_23c4ef0_Info vf69();
 };
 
 namespace {
@@ -119,6 +123,41 @@ inline bool Unk_976170_Place(Unk_976120_Result* point,
     return true;
 }
 
+// The places 0x71009726e0 has for two Pokemon, by their numbers. The first has one for a point
+// whose name isn't known.
+inline bool Unk_9726e0_Place2a9(Unk_976170_Self* self,
+                                const Unk_5cfaf0_Name& name,
+                                Unk_971650_Matrix4* out) {
+    if (name.field_0 != 0x75797448eae3ec55)
+        return false;
+    Unk_976120_Result* point = self->vf66(name);
+    Unk_976120_Result* joint = self->vf66("Origin");
+    return Unk_976170_Place(point, joint, float32x4_t{0.0f, 270.0f, 0.0f, 0.0f}, out);
+}
+
+inline bool Unk_9726e0_Place34d(Unk_976170_Self* self,
+                                const Unk_5cfaf0_Name& name,
+                                Unk_971650_Matrix4* out) {
+    Unk_976120_Result* joint;
+    Unk_976120_Result* point;
+    float32x4_t from;
+    switch (name.field_0) {
+        case Unk_5cfaf0_Name::Hash("EffAttack01_01"):
+            point = self->vf66(name);
+            joint = self->vf66("RToeC1");
+            from = float32x4_t{1.6f, 2.0f, -0.7f, 0.0f};
+            break;
+        case Unk_5cfaf0_Name::Hash("EffShoot01_01"):
+            point = self->vf66(name);
+            joint = self->vf66("Origin");
+            from = float32x4_t{0.0f, 94.9f, 42.3f, 0.0f};
+            break;
+        default:
+            return false;
+    }
+    return Unk_976170_Place(point, joint, from, out);
+}
+
 }  // namespace
 
 // 0x7100976170
@@ -164,7 +203,7 @@ bool Unk_9763f0(Unk_976170_Self* self, const Unk_5cfaf0_Name& name, Unk_971650_M
             joint = self->vf66("Head");
             from = float32x4_t{6.5f, -4.5f, -2.8f, 0.0f};
             break;
-        case 0xc14dcb702c1835b2:  // a point whose name is not known
+        case Unk_5cfaf0_Name::Hash("EffShoot01_01"):
             point = self->vf66(name);
             joint = self->vf66("Origin");
             from = float32x4_t{-2.6f, 22.7f, 16.0f, 0.0f};
@@ -173,4 +212,174 @@ bool Unk_9763f0(Unk_976170_Self* self, const Unk_5cfaf0_Name& name, Unk_971650_M
             return false;
     }
     return Unk_976170_Place(point, joint, from, out);
+}
+
+// 0x7100976670
+bool Unk_976670(Unk_976170_Self* self, const Unk_5cfaf0_Name& name, Unk_971650_Matrix4* out) {
+    Unk_976120_Result* joint;
+    Unk_976120_Result* point;
+    float32x4_t from;
+    const Unk_23c4ef0_Info info = self->vf69();
+    switch (info.field_4) {
+        case 1:
+            switch (name.field_0) {
+                case Unk_5cfaf0_Name::Hash("EffAttack01_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("LFinger");
+                    from = float32x4_t{-2.0f, 2.0f, 3.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffAttack02_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Origin");
+                    from = float32x4_t{0.0f, 0.0f, 0.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffShoot01_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Origin");
+                    from = float32x4_t{-1.0f, 100.0f, 61.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffShoot02_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Origin");
+                    from = float32x4_t{1.0f, 145.0f, 43.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffEye01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{10.0f, 8.0f, 17.3f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffEye02"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{10.0f, -8.0f, 17.3f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffMouth01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Jaw");
+                    from = float32x4_t{5.0f, 0.0f, -1.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffHeadCenter01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{10.0f, 0.0f, 2.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffFront01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Spine1");
+                    from = float32x4_t{23.0f, 0.0f, 26.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffCenter01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Spine2");
+                    from = float32x4_t{0.0f, 0.0f, 0.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffOverHead01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{33.0f, 0.0f, 7.0f, 0.0f};
+                    break;
+                default:
+                    return false;
+            }
+            break;
+        case 0:
+            switch (name.field_0) {
+                case Unk_5cfaf0_Name::Hash("EffAttack01_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{60.0f, 0.0f, 5.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffAttack02_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("LFinger");
+                    from = float32x4_t{-2.0f, 2.0f, 3.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffShoot01_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Origin");
+                    from = float32x4_t{-1.226868f, 90.68093f, 86.00821f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffShoot02_01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Origin");
+                    from = float32x4_t{0.0f, 0.0f, 0.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffEye01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{23.5f, 18.3f, 42.6f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffEye02"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{23.5f, -18.3f, 42.6f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffMouth01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{6.7f, 0.0f, 51.5f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffHeadCenter01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{23.0f, 0.0f, 2.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffFront01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Spine2");
+                    from = float32x4_t{-2.0f, 0.0f, 34.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffCenter01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Spine2");
+                    from = float32x4_t{10.0f, 0.0f, 0.0f, 0.0f};
+                    break;
+                case Unk_5cfaf0_Name::Hash("EffOverHead01"):
+                    point = self->vf66(name);
+                    joint = self->vf66("Head");
+                    from = float32x4_t{74.0f, 0.0f, 19.0f, 0.0f};
+                    break;
+                default:
+                    return false;
+            }
+            break;
+        default:
+            return false;
+    }
+    return Unk_976170_Place(point, joint, from, out);
+}
+
+// 0x71009726e0
+bool Unk_9726e0(Unk_976170_Self* self, const Unk_5cfaf0_Name& name, Unk_971650_Matrix4* out) {
+    const Unk_23c4ef0_Info info = self->vf69();
+    switch (info.field_0) {
+        case 0x2a9:
+            if (info.field_4 == 1 && Unk_9726e0_Place2a9(self, name, out))
+                return true;
+            break;
+        case 0x30a:
+            if (info.field_4 == 1 && Unk_976170(self, name, out))
+                return true;
+            break;
+        case 0x34d:
+            if ((info.field_4 == 1 || info.field_4 == 2) && Unk_9726e0_Place34d(self, name, out))
+                return true;
+            break;
+        case 0x36b:
+            if (Unk_976670(self, name, out))
+                return true;
+            break;
+        case 0x36d:
+            if (info.field_4 == 1 && Unk_9763f0(self, name, out))
+                return true;
+            break;
+    }
+    Unk_976120_Result* joint = self->vf66(name);
+    if (joint == nullptr)
+        return false;
+    Unk_976120_Result_120* model = joint->field_120;
+    s32 index = joint->field_128->field_40;
+    Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(model), index);
+    *out = static_cast<Unk_976170_Joint*>(model->field_1b8)[index].field_a0;
+    return true;
 }
