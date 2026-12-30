@@ -8,10 +8,6 @@
 #include "gflib3/Unk_5e2bc0.h"
 
 struct Unk_1796d40;
-template <u32 N>
-struct Unk_Block {
-    u32 words[N / 4];
-};
 struct Unk_23a0ca0_0 {
     virtual void vf0();
     virtual ~Unk_23a0ca0_0() {}
@@ -183,16 +179,6 @@ PKMN_OFFSET_ASSERT(Unk_239b788, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_239b788, field_18, 0x18);
 PKMN_OFFSET_ASSERT(Unk_239b788, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_239b788, field_48, 0x48);
-struct Unk_683b00_Self {
-    u64 _0[0x6];
-    struct {
-        u8 field_30[0x1c];
-    };
-    u8 _4c[0x1];
-    u8 field_4d;
-};
-PKMN_OFFSET_ASSERT(Unk_683b00_Self, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_683b00_Self, field_4d, 0x4d);
 struct Unk_686e10_Self {
     u32 field_0;
     bool field_4;
@@ -209,7 +195,6 @@ PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_686e10_Self, field_38, 0x38);
-void Unk_683830();
 void Unk_1796d40_set(Unk_1796d40*);
 inline Unk_239a418::~Unk_239a418() {
     Unk_67f550_Self_58* p0 = static_cast<Unk_23a1008*>(this)->field_58;
@@ -223,14 +208,6 @@ inline Unk_239a418::~Unk_239a418() {
 // 0x710067a5d0
 Unk_23a0ca0::~Unk_23a0ca0() {
     reinterpret_cast<Unk_23a0cc8*>(field_10)->~Unk_23a0cc8();
-}
-
-// 0x7100683b00
-void Unk_683b00(void* a0, void* a1) {
-    Unk_683b00_Self* self = static_cast<Unk_683b00_Self*>(a0);
-    *reinterpret_cast<Unk_Block<0x1c>*>(self->field_30) = *static_cast<Unk_Block<0x1c>*>(a1);
-    self->field_4d = 1;
-    Unk_683830();
 }
 
 // 0x7100686e10

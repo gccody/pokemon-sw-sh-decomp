@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_6836a0.h"
+
 struct Unk_1787440_Info;
 struct Unk_1787490_Info;
 struct Unk_17874c0_Info;
@@ -138,7 +140,7 @@ PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
 struct Unk_23f2df0_1e0 {
     Unk_23f2df0_1e0();
     u64 _0[0x2];
-    u8 field_10[0xc0];
+    Unk_6836a0 field_10;
     u64 field_d0;
 };
 PKMN_OFFSET_ASSERT(Unk_23f2df0_1e0, field_10, 0x10);
@@ -504,11 +506,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 extern u32 Unk_2771620;
-void Unk_6836a0(void*);
-void Unk_683b00(void*, void*);
-void Unk_683b30(void*, void*);
-extern u8 Unk_1f08188;
-extern u8 Unk_1f081b0;
+extern const Unk_6836a0::Projection Unk_1f08188;
+extern const Unk_6836a0::View Unk_1f081b0;
 u64 Unk_65d700();
 void Unk_683f70(void*);
 void Unk_6861b0(void*, void*);
@@ -809,10 +808,9 @@ f32 Unk_680790(void* a0, void* a1) {
 
 // 0x71006835f0
 Unk_23f2df0_1e0::Unk_23f2df0_1e0() {
-    Unk_6836a0(field_10);
     field_d0 = 0;
-    Unk_683b00(field_10, &Unk_1f08188);
-    Unk_683b30(field_10, &Unk_1f081b0);
+    field_10.SetProjection(Unk_1f08188);
+    field_10.SetView(Unk_1f081b0);
 }
 
 // 0x7100683ce0

@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <types.h>
 
+#include "gflib3/Unk_6836a0.h"
+
 struct Unk_178f8d0;
 struct Unk_178fb40;
 struct Unk_178fd20;
@@ -248,7 +250,7 @@ struct Unk_6829a0_Self_498 {
 PKMN_OFFSET_ASSERT(Unk_6829a0_Self_498, field_48, 0x48);
 struct Unk_683640_Self {
     u8 _0[0x10];
-    u8 field_10[0x8];
+    Unk_6836a0 field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_683640_Self, field_10, 0x10);
 struct Unk_683f70_Self {
@@ -413,8 +415,6 @@ bool Unk_67c270(const u16*, const u16*);
 struct Unk_23a0ed0;
 void Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_67fb20_setField0(Unk_67fb20*, u64);
-void Unk_683b00(void*, void*);
-void Unk_683b30(void*, void*);
 void Unk_178fd20_set(Unk_178fd20*, u64);
 void Unk_178f8d0_set(Unk_178f8d0*, u64);
 void Unk_178fb40_set(Unk_178fb40*, u64);
@@ -632,8 +632,8 @@ u32 Unk_680c40(void* a0) {
 // 0x7100683640
 void Unk_683640(void* a0, void* a1, void* a2) {
     Unk_683640_Self* self = static_cast<Unk_683640_Self*>(a0);
-    Unk_683b00(self->field_10, a1);
-    Unk_683b30(self->field_10, a2);
+    self->field_10.SetProjection(*static_cast<const Unk_6836a0::Projection*>(a1));
+    self->field_10.SetView(*static_cast<const Unk_6836a0::View*>(a2));
 }
 
 // 0x7100683f70
