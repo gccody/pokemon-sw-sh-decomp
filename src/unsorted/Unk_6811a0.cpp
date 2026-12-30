@@ -154,15 +154,17 @@ Unk_23a10b8::~Unk_23a10b8() {
     field_50.Reset();
 }
 
+// A list's entry for a value and a reference.
+inline Unk_239a418_Ref2<Unk_681b90> Unk_Make(Unk_239a418_Allocator* a,
+                                             u64& value,
+                                             Unk_239a418_Ref<Unk_239a418>& ref) {
+    return Unk_239a418_Ref2<Unk_681b90>(
+        reinterpret_cast<Unk_681b90*>(Unk_New().Create<Unk_23a1108>(a, value, std::move(ref))));
+}
+
 // 0x71006814f0: adds an entry.
-// NON_MATCHING: stack slots: the original keeps Unk_New's temporary above
-// `value` and the entry below it, apart; here the temporary shares the
-// entry's slot (an inlined helper returning the entry may be what keeps them
-// apart).
 void Unk_6814f0(Unk_23a10b8* self, u64 value, Unk_239a418_Ref<Unk_239a418> ref) {
-    Unk_239a418_Ref2<Unk_681b90> entry(
-        reinterpret_cast<Unk_681b90*>(self->Unk_Create<Unk_23a1108>(value, std::move(ref))));
-    self->field_58.push_back(std::move(entry));
+    self->field_58.push_back(Unk_Make(self->field_8, value, ref));
 }
 
 // 0x71006815e0: the handle of the object it made for ui2d.
