@@ -113,7 +113,7 @@ struct Unk_27771c8 {
     }
 };
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
-void Unk_ea5dd0_call(const Unk_ea5dd0*, u64);
+void Unk_ea5dd0_call(const Unk_ea5dd0*, u32);
 Unk_11f2870_Local28 Unk_11f2be0();
 bool Unk_115ba20_getField3b0(const Unk_115ba20*);
 void Unk_112e3e0(void*, bool);
