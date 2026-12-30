@@ -25,10 +25,11 @@ struct Unk_76f990_Desc {
     bool field_35 = true;
     s16 field_36[6];
     u32 field_44 = 0xffff;
-    bool field_48 = false;
+    u8 field_48 = 0;
     u16 field_4a = 0x100;
     u16 field_4c = 0x100;
 };
 PKMN_OFFSET_ASSERT(Unk_76f990_Desc, field_36, 0x36);
+PKMN_OFFSET_ASSERT(Unk_76f990_Desc, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_76f990_Desc, field_4c, 0x4c);
 PKMN_SIZE_ASSERT(Unk_76f990_Desc, 0x50);
