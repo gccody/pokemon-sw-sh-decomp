@@ -130,7 +130,7 @@ void Unk_3d05f0(Unk_2384980_T* self, void* second, Unk_24df148_Config config, f3
                         item->field_10[0] = 0.0f;
                 }
             }
-            sound->field_120 = sound->field_110;
+            memcpy(&sound->field_120, &sound->field_110, sizeof(sound->field_120));
         }
         self->field_60_1 = false;
         sound->field_154_4 = false;
