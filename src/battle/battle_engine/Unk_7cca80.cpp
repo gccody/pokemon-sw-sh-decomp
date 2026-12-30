@@ -60,13 +60,9 @@ bool Unk_7ccca0(u64 address, u8 client) {
 }
 
 // 0x71007ccd20
-// NON_MATCHING: the original sets the 0 once, before the checks, and shares one `ret`; this
-// duplicates `mov w0, wzr; ret` into both checks
 u16 Unk_7ccd20(const Unk_7c2d80_Main* self, u8 client, u8 index) {
-    if (index > 3)
-        return 0;
     const Unk_7cca80_Client& entry = self->field_1e8[client];
-    if (entry.field_0.m_ptr != nullptr)
+    if (entry.field_0.m_ptr != nullptr || index > 3)
         return 0;
     return entry.field_34[index];
 }
