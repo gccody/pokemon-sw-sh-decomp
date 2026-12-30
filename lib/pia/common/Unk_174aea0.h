@@ -227,6 +227,7 @@ public:
     explicit Unk_174bc30(u32 capacity);
     ~Unk_174bc30();
 
+    void Unk_174be20();  // empties the list
     bool Unk_174bcc0(u32 capacity);
     Unk_165e060 Unk_174bfc0(Unk_1660390* packet);
 
@@ -270,14 +271,24 @@ public:
     void Unk_174f970();
     bool Unk_174fb80(const Unk_1652c70& address);
 
-    u8 _8[0x30 - 0x8];
+    u8 field_8[0x30 - 0x8];
     Unk_173bd40 field_30;
-    u8 _44[0xc4 - 0x44];
+    u8 _44[0x78 - 0x44];
+    u8 field_78[0x48];  // pead::Event
+    // The stream thread (0x710174efa0) changes this state while the caller
+    // polls it. Unk_174f810 reads it twice after sleeping, with only a compare
+    // and branch between reads. A plain member drops the second read and a
+    // relaxed atomic changes how the compiler addresses this member.
+    volatile u32 field_c0;
     u32 field_c4;
-    u8 _c8[0xd8 - 0xc8];
+    Unk_165e060 field_c8;  // the result when the thread fails
     Unk_174bc30* field_d8;
     u8 _e0[0x4f0 - 0xe0];
 };
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_8, 0x8);
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_78, 0x78);
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(TransportThreadStream, field_c8, 0xc8);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_30, 0x30);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_c4, 0xc4);
 PKMN_OFFSET_ASSERT(TransportThreadStream, field_d8, 0xd8);
