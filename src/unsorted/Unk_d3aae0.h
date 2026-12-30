@@ -7,6 +7,7 @@
 // it) and interpolates between them. Placeholder names: rename once
 // the classes are known.
 #include <arm_neon.h>
+#include <cstring>
 
 #include <types.h>
 
@@ -18,6 +19,17 @@
 // that (0x34 bytes).
 struct Unk_ce9be0_Value {
     Unk_ce9be0_Value() {}
+
+    // Update the two vectors, angles and scalars without replacing a derived target's easing.
+    void Set(const Unk_ce9be0_Value& from) {
+        std::memcpy(&field_0, &from.field_0, sizeof(field_0));
+        std::memcpy(&field_10, &from.field_10, sizeof(field_10));
+        field_20[0] = from.field_20[0];
+        field_20[1] = from.field_20[1];
+        field_20[2] = from.field_20[2];
+        field_2c = from.field_2c;
+        field_30 = from.field_30;
+    }
 
     float32x4_t field_0 = {};
     float32x4_t field_10 = {};

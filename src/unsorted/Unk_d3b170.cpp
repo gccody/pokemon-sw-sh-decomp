@@ -53,9 +53,6 @@ void Unk_23e9b60::vf5(Unk_d39c60_Desc& desc) {
 // 0x7100d3b350
 Unk_23e9b60::~Unk_23e9b60() {}
 
-// NON_MATCHING: the original splits the target's copy at 0x20 (the first
-// 0x20 bytes kept in memory, the rest in registers) and copies field_60 after
-// the interpolation; its own Value copies (memcpy of 0x34 bytes) match.
 // 0x7100d3b3a0
 void Unk_23e9c18::vf5(Unk_d39c60_Desc& base) {
     Unk_d3b3a0_Desc* desc = base.Unk_Cast<Unk_d3b3a0_Desc>();
@@ -63,21 +60,17 @@ void Unk_23e9c18::vf5(Unk_d39c60_Desc& base) {
     field_f0 = desc->field_50;
     field_130 = desc->field_90;
     Unk_d39c60_Target target = desc->field_50;
-    static_cast<Unk_ce9be0_Value&>(target) = Unk_ce9be0(field_f0, field_130, field_170);
+    target.Set(Unk_ce9be0(field_f0, field_130, field_170));
     field_60 = desc->field_10;
     field_a0 = target;
     field_e0 = 0;
     field_e4 = target.field_38;
 }
 
-// NON_MATCHING: the original copies the interpolated value as 0x20 bytes
-// in 64-bit halves and then five floats one by one; Unk_ce9be0_Value's
-// assignment here is one 0x34-byte copy (six 64-bit pieces and a float), as
-// in vf5's copies of it.
 // 0x7100d3b5e0
 void Unk_23e9c18::vf10() {
     if (field_170 != field_174)
-        static_cast<Unk_ce9be0_Value&>(field_a0) = Unk_ce9be0(field_f0, field_130, field_170);
+        field_a0.Set(Unk_ce9be0(field_f0, field_130, field_170));
     field_174 = field_170;
     Unk_23e99f0::vf10();
 }

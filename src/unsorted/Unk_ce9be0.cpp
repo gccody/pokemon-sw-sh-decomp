@@ -10,6 +10,37 @@ float32x4_t Unk_65d220(const float32x4_t& from, const float32x4_t& to, f32 ratio
 float32x4_t Unk_971950(const Unk_e36820_Rotation& rotation);
 float32x4_t Unk_972c70(f32 y, f32 x, f32 z);
 
+struct Unk_ce9b20_Self {
+    u8 _0[0x3a0];
+    Unk_ce9be0_Value field_3a0;
+    u8 _3e0[0xec];
+    bool field_4cc;
+    Unk_ce9be0_Value field_4d0;
+    Unk_d39c60_Target field_510;
+    f32 field_550;
+};
+PKMN_SIZE_ASSERT(Unk_ce9b20_Self, 0x560);
+PKMN_OFFSET_ASSERT(Unk_ce9b20_Self, field_3a0, 0x3a0);
+PKMN_OFFSET_ASSERT(Unk_ce9b20_Self, field_4cc, 0x4cc);
+PKMN_OFFSET_ASSERT(Unk_ce9b20_Self, field_4d0, 0x4d0);
+PKMN_OFFSET_ASSERT(Unk_ce9b20_Self, field_510, 0x510);
+PKMN_OFFSET_ASSERT(Unk_ce9b20_Self, field_550, 0x550);
+
+// 0x7100ce9b20 (Shield 0x7100ce9b50)
+void Unk_ce9b20(Unk_ce9b20_Self* self, const Unk_ce9be0_Value& value, s32 easing, f32 step) {
+    if (easing == -1)
+        return;
+    if (step <= 0 || step >= 1)
+        return;
+    self->field_4d0 = value;
+    const auto start = self->field_3a0;
+    self->field_510.Set(start);
+    self->field_510.field_38 = easing;
+    self->field_510.field_3c = step;
+    self->field_550 = 0;
+    self->field_4cc = true;
+}
+
 // 0x7100ce9be0
 Unk_ce9be0_Value Unk_ce9be0(const Unk_ce9be0_Value& from, const Unk_ce9be0_Value& to, f32 t) {
     Unk_ce9be0_Value value;
