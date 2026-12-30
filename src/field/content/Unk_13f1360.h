@@ -95,6 +95,13 @@ struct Unk_d01720_Entry {
 };
 PKMN_SIZE_ASSERT(Unk_d01720_Entry, 0x10);
 
+// An entry of the table at +0x550: a hash and how often of 100 it's drawn.
+struct Unk_d00e00_Entry {
+    u64 field_0;
+    s32 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_d00e00_Entry, 0x10);
+
 // The leaf placeholders (src/unsorted/leaf/Unk_cf41f0.cpp) the object is passed
 // to.
 struct Unk_d00dd0;
@@ -137,11 +144,19 @@ public:
     // 0x7100d019c0
     void Unk_d019c0();
 
-    u8 _1a8[0x6a8 - 0x1a8];
-    s32 field_6a8;  // what Unk_d00dd0_set sets
+    static constexpr u64 Unk_kNone = 0xcbf29ce484222645;  // the hash of the empty name
+
+    u8 _1a8[0x550 - 0x1a8];
+    Unk_d00e00_Entry field_550[10];
+    Unk_d01720_Entry field_5f0[10];
+    u64 field_690[3];  // what Unk_d00e00 drew
+    s32 field_6a8;     // what Unk_d00dd0_set sets
     u8 _6ac[0x6bc - 0x6ac];
     s32 field_6bc;
 };
+static_assert(__builtin_offsetof(Unk_13f6c00_Object, field_550) == 0x550, "field_550");
+static_assert(__builtin_offsetof(Unk_13f6c00_Object, field_5f0) == 0x5f0, "field_5f0");
+static_assert(__builtin_offsetof(Unk_13f6c00_Object, field_690) == 0x690, "field_690");
 static_assert(__builtin_offsetof(Unk_13f6c00_Object, field_6a8) == 0x6a8, "field_6a8");
 static_assert(__builtin_offsetof(Unk_13f6c00_Object, field_6bc) == 0x6bc, "field_6bc");
 
