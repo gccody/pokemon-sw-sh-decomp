@@ -31,6 +31,16 @@ struct Unk_402fb0_Buffer {
 };
 PKMN_OFFSET_ASSERT(Unk_402fb0_Buffer, field_10, 0x10);
 
+// A place in a list.
+struct Unk_402fb0_Iterator {
+    Unk_402fb0_Buffer* field_0;
+    Unk_402fb0_Buffer* field_8;  // the one before it
+
+    Unk_402fb0_Iterator() {}
+    Unk_402fb0_Iterator(const Unk_402fb0_Iterator& other) : field_0(other.field_0), field_8(other.field_8) {}
+    bool operator!=(const Unk_402fb0_Iterator& other) const { return field_0 != other.field_0; }
+};
+
 // The buffers in flight.
 struct Unk_402fb0_List {
     Unk_402fb0_Buffer* field_0;  // last
@@ -41,15 +51,29 @@ struct Unk_402fb0_List {
         return field_8 != nullptr && field_8->field_14_0 != 0 ? field_8 : nullptr;
     }
 
-    // Takes the item after `prev` out and returns the next.
-    Unk_402fb0_Buffer* Erase(Unk_402fb0_Buffer* item, Unk_402fb0_Buffer* prev) {
-        Unk_402fb0_Buffer* next = item->field_0;
-        if (item == field_8)
-            field_8 = next;
+    Unk_402fb0_Iterator Begin() {
+        Unk_402fb0_Iterator it;
+        it.field_0 = field_8;
+        it.field_8 = nullptr;
+        return it;
+    }
+    Unk_402fb0_Iterator End() {
+        Unk_402fb0_Iterator it;
+        it.field_0 = nullptr;
+        it.field_8 = nullptr;
+        return it;
+    }
+
+    // Takes the item out and returns the next.
+    Unk_402fb0_Iterator Erase(const Unk_402fb0_Iterator& it) {
+        Unk_402fb0_Iterator next = it;
+        next.field_0 = it.field_0->field_0;
+        if (it.field_0 == field_8)
+            field_8 = next.field_0;
         else
-            prev->field_0 = next;
-        if (item == field_0)
-            field_0 = prev;
+            it.field_8->field_0 = next.field_0;
+        if (field_0 == it.field_0)
+            field_0 = it.field_8;
         return next;
     }
 
@@ -152,7 +176,6 @@ struct Unk_402fb0_Self : Unk_402fb0_Base {
 
     Unk_402fb0_Lists& Lists() { return field_b0; }
     void Finish(Unk_402fb0_Buffer* buffer, bool done) { Unk_3fbd50(this, buffer, done); }
-    void Cancelled(Unk_402fb0_Buffer*) {}
     void Finish(u32 result) { Unk_3fbe70(this, result); }
 };
 PKMN_SIZE_ASSERT(Unk_402fb0_Self, 0xc8);
@@ -164,10 +187,6 @@ struct Unk_403270_Self : Unk_402fb0_Base {
     Unk_402fb0_Lists& Lists() { return field_c0; }
     void Finish(Unk_402fb0_Buffer* buffer, bool done) {
         Unk_3fde80(reinterpret_cast<Unk_2385cf8*>(this), reinterpret_cast<Unk_3fde80_View*>(buffer), done);
-    }
-    void Cancelled(Unk_402fb0_Buffer* buffer) {
-        field_94 -= buffer->Size(field_8c);
-        buffer->field_10 = buffer->field_8->field_18;
     }
     void Finish(u32 result) { Unk_3fcd40_call(reinterpret_cast<Unk_3fcd40*>(this), result); }
 };
@@ -253,22 +272,22 @@ bool Unk_403270(Unk_403270_Self* self, Unk_402fb0_Buffer* buffer, u32 result, bo
 }
 
 // Takes the buffers of `list`: the ones in flight are cancelled, the others
-// given back.
-template <class T>
-static inline void Unk_4020c0_Cancel(T* self, Unk_402fb0_List* list, bool flag) {
-    Unk_402fb0_Buffer* prev = nullptr;
-    Unk_402fb0_Buffer* item = list->field_8;
-    while (item != nullptr) {
-        Unk_402fb0_Buffer* next = list->Erase(item, prev);
+// given back. Unk_4025b0 (Unk_4028c0.cpp) is the other class's.
+// 0x71004020c0
+void Unk_4020c0(void* a0, void* a1, bool flag) {
+    Unk_402fb0_Self* self = static_cast<Unk_402fb0_Self*>(a0);
+    Unk_402fb0_List* list = static_cast<Unk_402fb0_List*>(a1);
+    Unk_402fb0_Iterator it = list->Begin();
+    while (it != list->End()) {
+        Unk_402fb0_Buffer* item = list->field_8;
+        it = list->Erase(it);
         if (item->field_14_0 == 0) {
             item->field_14_0 = 2;
-            self->Cancelled(item);
             self->Lists().field_10.AddFirst(item);
         } else {
             self->Finish(item, false);
             Unk_3ffe00_call(self->field_50);
         }
-        item = next;
     }
     Unk_402fb0_GiveBack(self);
     bool first = true;
@@ -278,17 +297,4 @@ static inline void Unk_4020c0_Cancel(T* self, Unk_402fb0_List* list, bool flag) 
         first = !flag;
         p = next;
     }
-}
-
-// NON_MATCHING: the original compares the first buffer with itself before the
-// loop, a test that is worked out here.
-// 0x71004020c0
-void Unk_4020c0(void* self, void* list, bool flag) {
-    Unk_4020c0_Cancel(static_cast<Unk_402fb0_Self*>(self), static_cast<Unk_402fb0_List*>(list), flag);
-}
-
-// NON_MATCHING: see 0x71004020c0.
-// 0x71004025b0
-void Unk_4025b0(void* self, void* list, bool flag) {
-    Unk_4020c0_Cancel(static_cast<Unk_403270_Self*>(self), static_cast<Unk_402fb0_List*>(list), flag);
 }
