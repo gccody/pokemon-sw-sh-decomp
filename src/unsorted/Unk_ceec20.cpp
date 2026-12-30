@@ -3,49 +3,13 @@
 #include <flatbuffers/flatbuffers.h>
 #include <types.h>
 #include "gflib3/Unk_VectorMath.h"
-struct Unk_239a418;
-struct Unk_23c1b18;
+#include "unsorted/Unk_23dd820.h"
+
 struct Unk_27771c8;
-template <typename>
-struct Unk_239a418_Ref;
+class Unk_23c1b18;
 template <typename>
 struct Unk_59bee0_Tag {};
-struct Unk_239a418_Count {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-inline Unk_239a418_Count* Unk_CountOf(void* ptr) {
-    return reinterpret_cast<Unk_239a418_Count*>(static_cast<u8*>(ptr) + 0x48);
-}
-template <typename T>
-struct Unk_239a418_Ref {
-    Unk_239a418_Ref() : m_ptr(nullptr) {}
-    explicit Unk_239a418_Ref(T* ptr) : m_ptr(ptr) {
-        if (ptr != nullptr)
-            Unk_CountOf(ptr)->vf2();
-    }
-    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
-        if (other.m_ptr != nullptr)
-            Unk_CountOf(other.m_ptr)->vf2();
-    }
-    Unk_239a418_Ref(Unk_239a418_Ref&& other) : m_ptr(other.m_ptr) { other.m_ptr = nullptr; }
-    template <typename U>
-    Unk_239a418_Ref(Unk_239a418_Ref<U>&& other) : m_ptr(reinterpret_cast<T*>(other.Release())) {}
-    T* Release() {
-        T* ptr = m_ptr;
-        m_ptr = nullptr;
-        return ptr;
-    }
-    ~Unk_239a418_Ref() {
-        if (m_ptr != nullptr) {
-            Unk_CountOf(m_ptr)->vf3();
-            m_ptr = nullptr;
-        }
-    }
-    T* m_ptr;
-};
+
 template <typename T>
 inline void* Unk_ByValue(T value) {
     return &value;
@@ -124,8 +88,11 @@ inline void Unk_ceec20_Add(Unk_ceec20_Self* self, Unk_ceec20_Arg2_0** p2, Unk_ce
         Unk_ceec20_S0 l1;
         r0 = Unk_cf2bc0(&l1, self->field_8, p2, &l0);
     }
+    Unk_239a418_Ref<Unk_239a418> held(static_cast<Unk_239a418*>(r0));
     Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self),
-               Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<void>(r0)));
+               reinterpret_cast<const Unk_239a418_Ref<Unk_23c1b18>&>(
+                   static_cast<const Unk_239a418_Ref<Unk_239a418>&>(
+                       Unk_239a418_Ref<Unk_239a418>(std::move(held)))));
 }
 inline void* Unk_ceec20_Add2(Unk_ceec20_Self* self, Unk_ceec20_Self* p1_, Unk_ceec20_Self*& l0) {
     void* r0;
@@ -133,22 +100,28 @@ inline void* Unk_ceec20_Add2(Unk_ceec20_Self* self, Unk_ceec20_Self* p1_, Unk_ce
         Unk_ceec20_S0 l1;
         r0 = Unk_cf2ef0(&l1, p1_, &l0);
     }
+    Unk_239a418_Ref<Unk_239a418> held(static_cast<Unk_239a418*>(r0));
     Unk_5d99d0(reinterpret_cast<Unk_239a418*>(self),
-               Unk_239a418_Ref<Unk_23c1b18>(Unk_239a418_Ref<void>(r0)));
+               reinterpret_cast<const Unk_239a418_Ref<Unk_23c1b18>&>(
+                   static_cast<const Unk_239a418_Ref<Unk_239a418>&>(
+                       Unk_239a418_Ref<Unk_239a418>(std::move(held)))));
     return r0;
 }
 // 0x7100ceec20
-bool Unk_ceec20(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6) {
-    Unk_ceec20_Self* self = static_cast<Unk_ceec20_Self*>(a0);
-    Unk_ceec20_Self* p1_ = static_cast<Unk_ceec20_Self*>(a1);
-    Unk_ceec20_Arg2_0** p2_ = static_cast<Unk_ceec20_Arg2_0**>(a2);
-    void** p3_ = static_cast<void**>(a3);
-    void** p4_ = static_cast<void**>(a4);
-    if (!Unk_c829d0(self, p1_, Unk_ByValue(Unk_239a418_Ref<Unk_ceec20_Arg2_0>(*p2_)),
-                    Unk_ByValue(Unk_239a418_Ref<void>(*p3_)),
-                    Unk_ByValue(Unk_239a418_Ref<void>(*p4_)), a5, a6))
+bool Unk_23e4758::vf13(void* arg,
+                       Unk_239a418_Ref<Unk_239a418> first,
+                       Unk_239a418_Ref<Unk_239a418> second,
+                       Unk_239a418_Ref<Unk_239a418> third,
+                       u64 a5,
+                       u64 a6) {
+    Unk_ceec20_Self* self = reinterpret_cast<Unk_ceec20_Self*>(this);
+    Unk_ceec20_Self* p1_ = static_cast<Unk_ceec20_Self*>(arg);
+    Unk_ceec20_Arg2_0** p2_ = reinterpret_cast<Unk_ceec20_Arg2_0**>(&first);
+    if (!Unk_c829d0(self, p1_, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(first)),
+                    Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(second)),
+                    Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(third)), a5, a6))
         return false;
-    Unk_ceef40(self, p1_, Unk_ByValue(Unk_239a418_Ref<void>(*p3_)));
+    Unk_ceef40(self, p1_, Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(second)));
     u32 v0 = self->field_4d8;
     f32 v1;
     if (v0 == 2) {

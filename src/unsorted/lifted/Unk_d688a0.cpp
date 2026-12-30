@@ -447,7 +447,9 @@ struct Unk_d6b480_Self_70_408_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_d6b480_Self_70_408_0, field_60, 0x60);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-void Unk_ceeb40(void*, void*, void*, void*);
+struct Unk_23e4758 {
+    Unk_23e4758(void*, void*, void*);
+};
 void Unk_106dc30_set(Unk_106dc30*);
 namespace nn {
 namespace os {
@@ -474,7 +476,7 @@ extern u8 Unk_27dc5d0;
 // 0x7100d688a0
 void Unk_d688a0(void* a0, void* a1, void* a2, void* a3) {
     Unk_d688a0_Self* self = static_cast<Unk_d688a0_Self*>(a0);
-    Unk_ceeb40(self, a1, a2, a3);
+    new (self) Unk_23e4758(a1, a2, a3);
     new (self) Unk_23ecd18;
     Unk_106dc30_set(reinterpret_cast<Unk_106dc30*>(self->field_5c0));
     self->field_5e8 = 0;
