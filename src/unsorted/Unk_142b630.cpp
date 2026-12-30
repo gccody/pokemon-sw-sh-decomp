@@ -47,7 +47,7 @@ public:
     u64 field_170 = 0;
     u32 field_178 = 0;
     u16 field_17c = 0;
-    bool field_17e;
+    u8 _17e[0x1];
     u8 field_17f[0x100] = {};
     u32 field_280 = 0;
     u32 field_284 = 0;
