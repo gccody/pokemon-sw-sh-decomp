@@ -84,7 +84,8 @@ struct Unk_400a30_Self_50 {
 PKMN_OFFSET_ASSERT(Unk_400a30_Self_50, field_268, 0x268);
 namespace nn { namespace os { void LockMutex(nn::os::MutexType*); }}
 namespace nn { namespace os { void UnlockMutex(nn::os::MutexType*); }}
-u64 Unk_400340(void*, void*, u32, u64, u32, u64, u32, bool, u64, u64);
+struct Unk_400340_Info;
+void* Unk_400340(void*, void*, u32, u64, u32, u32, bool, bool, u32&, Unk_400340_Info*&);
 void Unk_3fcb30(void*);
 
 // 0x7100400a30
@@ -142,7 +143,7 @@ u64 Unk_400a30(void* a0, void* a1, void* a2, void* a3, bool a4) {
             l0 = v9;
             if (v9 != 0) {
                 u32 v10 = self->field_98;
-                u64 r2 = Unk_400340(Unk_Get(self->field_50), self, self->field_80, v4, v10 < v9 ? v10 : v9, static_cast<u64>(self->field_9c), v7, a4, reinterpret_cast<u64>(&l0), reinterpret_cast<u64>(p2_));
+                u64 r2 = reinterpret_cast<u64>(Unk_400340(Unk_Get(self->field_50), self, self->field_80, v4, v10 < v9 ? v10 : v9, self->field_9c, v7, a4, l0, *reinterpret_cast<Unk_400340_Info**>(p2_)));
                 if (r2 != 0) {
                     self->field_c0 = r2;
                     u32 v11 = self->field_8c;
