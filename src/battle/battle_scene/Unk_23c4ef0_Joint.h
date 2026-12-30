@@ -34,7 +34,7 @@ struct Unk_23c4ef0_Placed {
     Unk_23c4ef0_Vec field_3f0;
     u8 _400[0x420 - 0x400];
     Unk_23c4ef0_Vec field_420;
-    u8 _430[0x440 - 0x430];
+    Unk_23c4ef0_Vec field_430;
     Unk_23c4ef0_Vec field_440;
     Unk_23c4ef0_Vec field_450;
 };
@@ -88,4 +88,10 @@ inline float32x4_t Unk_23c4ef0_JointPos(const Unk_239a418_Ref<Unk_23c4ef0_Poke>&
     return Unk_971650(reinterpret_cast<Unk_970170_Self*>(poke.m_ptr),
                       static_cast<Unk_971650_Joint*>(model->field_1b8)[index].field_d0)
         .field_30;
+}
+// The product of two vectors, lane by lane.
+inline float32x4_t Unk_23c4ef0_Mul(float32x4_t a, float32x4_t b) {
+    return Unk_23c4ef0_MakeVec(vgetq_lane_f32(a, 0) * vgetq_lane_f32(b, 0),
+                               vgetq_lane_f32(a, 1) * vgetq_lane_f32(b, 1),
+                               vgetq_lane_f32(a, 2) * vgetq_lane_f32(b, 2));
 }

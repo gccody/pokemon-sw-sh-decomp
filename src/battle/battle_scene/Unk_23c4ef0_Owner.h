@@ -163,7 +163,9 @@ public:
     u8 _3e0[0x3f0 - 0x3e0];
     Unk_23c4ef0_Float4 field_3f0;  // the scale
     float32x4_t field_400;
-    u8 _410[0x440 - 0x410];
+    u8 _410[0x420 - 0x410];
+    Unk_23c4ef0_Float4 field_420;
+    u8 _430[0x440 - 0x430];
     Unk_23c4ef0_Float4 field_440;
     Unk_23c4ef0_Vec field_450;
     u8 _460[0x463 - 0x460];
@@ -191,6 +193,7 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_5c0, 0x5c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3d0, 0x3d0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_3f0, 0x3f0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_420, 0x420);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_488, 0x488);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_440, 0x440);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Poke, field_450, 0x450);
