@@ -5,6 +5,7 @@
 #include <arm_neon.h>
 #include <types.h>
 
+#include "gflib3/Unk_Matrix4.h"
 #include "gflib3/Unk_VectorMath.h"
 
 struct Unk_ed3100_Object {
@@ -19,7 +20,9 @@ struct Unk_ed3100_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_ed3100_Self, field_150, 0x150);
 
-void Unk_5e1550(void* a0, u64 a1, u64 a2, u32 a3);
+// 0x71005e1550 (src/gflib3/Unk_5e1550.cpp): asks for the texel where the matrix puts a point.
+struct Unk_239a1f8_Self;
+void Unk_5e1550(Unk_239a1f8_Self* self, const Unk_Matrix4& m, const float32x4_t& point, u32 layer);
 
 namespace {
 
@@ -144,11 +147,11 @@ struct Unk_ed3140_Self {
 PKMN_OFFSET_ASSERT(Unk_ed3140_Self, field_148, 0x148);
 
 // 0x7100ed3100
-void Unk_ed3100(Unk_ed3100_Self* self, u64 a1, u64 a2, u32 a3) {
+void Unk_ed3100(Unk_ed3100_Self* self, const Unk_Matrix4& m, const float32x4_t& point, u32 layer) {
     Unk_ed3100_Object* object = self->field_150;
     // Laid out as the likely case.
     if (__builtin_expect(object->field_78 == -1, true))
-        Unk_5e1550(object, a1, a2, a3);
+        Unk_5e1550(reinterpret_cast<Unk_239a1f8_Self*>(object), m, point, layer);
 }
 
 // 0x7100ed3140

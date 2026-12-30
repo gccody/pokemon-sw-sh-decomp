@@ -19,30 +19,10 @@
 // (src/gflib3/Unk_239a418.h). Copying it adds a reference to the handle,
 // dropping it drops one.
 struct Unk_239a360_Weak {
-    Unk_239a360_Weak() : field_0(0), field_8(nullptr) {}
-    Unk_239a360_Weak(const Unk_239a360_Weak& other)
-        : field_0(other.field_0), field_8(other.field_8) {
-        if (field_8)
-            static_cast<Unk_239a458*>(field_8)->vf4();
-    }
-    ~Unk_239a360_Weak() {
-        if (field_8)
-            static_cast<Unk_239a458*>(field_8)->vf5();
-    }
-    Unk_239a360_Weak& operator=(const Unk_239a360_Weak& other) {
-        field_0 = other.field_0;
-        Unk_239a418_Handle* handle = other.field_8;
-        if (handle)
-            static_cast<Unk_239a458*>(handle)->vf4();
-        Unk_239a418_Handle* old = field_8;
-        field_8 = handle;
-        if (old)
-            static_cast<Unk_239a458*>(old)->vf5();
-        return *this;
-    }
+    Unk_239a360_Weak() : field_0(0) {}
 
     u64 field_0;
-    Unk_239a418_Handle* field_8;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_8;
 };
 PKMN_SIZE_ASSERT(Unk_239a360_Weak, 0x10);
 
