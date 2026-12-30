@@ -3,7 +3,7 @@
 // servers what this console's address looks like from outside, then has a third thing told of what it
 // found. Names are placeholders (lib/pia/README.md).
 #include "pia/common/Unk_1653bb0_flags.h"
-#include "pia/common/Unk_165fb10.h"
+#include "pia/common/Unk_16c9290.h"
 #include "pia/common/Unk_16ce030.h"
 
 using nn::pia::Unk_165e060;
@@ -11,23 +11,6 @@ using nn::pia::Unk_165e060Value;
 using nn::pia::Unk_1652c70;
 using nn::pia::transport::StationLocation;
 
-// What a job reports back to (lib/pia/common/Unk_1654a80.h).
-struct Unk_1655180;
-struct Unk_1655190;
-struct Unk_1655080 {
-    void Unk_1655110();                 // reset
-    void Unk_1655220(Unk_165e060 result);  // state 3, callback
-
-    bool Unk_IsRunning() const { return m_State == 1; }
-    Unk_165e060 Unk_GetResult() const { return m_Result; }
-
-    u32 m_State;
-    Unk_165e060 m_Result;
-    void* m_Callback;
-    void* m_CallbackArg;
-    bool field_28;
-};
-PKMN_SIZE_ASSERT(Unk_1655080, 0x30);
 void Unk_1655180_set(Unk_1655180* self, u64 callback, u64 argument);
 u32 Unk_1655190_update(Unk_1655190* self);  // state 1
 void Unk_1655290(Unk_1655080* self);        // state 4 (cancelled), callback
@@ -35,22 +18,6 @@ void Unk_1655290(Unk_1655080* self);        // state 4 (cancelled), callback
 struct Unk_1653860;
 struct Unk_1653860_arg1;
 bool Unk_1653860_call(const Unk_1653860* self, const Unk_1653860_arg1* other);  // the same host
-
-// What a server found out about this console's address (lib/pia/Unk_16c9290.cpp clears them).
-struct Unk_16c9290_Entry {
-    u16 field_0;
-    Unk_1652c70 field_8;
-    u32 field_28;
-    s32 field_2c;
-    u32 field_30;
-    u32 field_34;
-    u32 field_38;
-    u8 field_3c;
-    u8 field_3d;
-};
-PKMN_OFFSET_ASSERT(Unk_16c9290_Entry, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_16c9290_Entry, field_3c, 0x3c);
-PKMN_SIZE_ASSERT(Unk_16c9290_Entry, 0x40);
 
 // One of the detecters (nn::pia::nex::NatDetecter).
 struct Unk_16c93a0_Detecter {
@@ -185,16 +152,16 @@ static inline void Unk_SetCallback(Unk_1655080* job, void (*function)(Unk_165e06
                     reinterpret_cast<u64>(argument));
 }
 
-// 0x71016c93a0
-// NON_MATCHING: the original keeps the address in x21 from the test of field_20 on, not from its first use.
+// 0x71016c93a0 (Shield 0x71016c9440)
 Unk_165e060 Unk_16c93a0(Unk_16c93a0_Self* self, Unk_1655080* job, u32 arg2, u16 arg3, u16 arg4, u16 arg5,
                         const Unk_1652c70* address) {
     if (job == nullptr) return Unk_165e060Value<0x10c07>();
-    if (self->field_8 != nullptr || self->field_1a0[0].Unk_IsRunning() || self->field_1a0[1].Unk_IsRunning() ||
-        self->field_208.Unk_IsRunning() || self->field_20 != 0) {
-        return Unk_165e060Value<0x10c08>();
+    if (self->field_8 != nullptr) return Unk_165e060Value<0x10c08>();
+    for (const auto& task : self->field_1a0) {
+        if (task.Unk_IsRunning()) return Unk_165e060Value<0x10c08>();
     }
-    if (self->field_18 == nullptr) return Unk_165e060Value<0x10c08>();
+    if (self->field_208.Unk_IsRunning()) return Unk_165e060Value<0x10c08>();
+    if (self->field_20 != 0 || self->field_18 == nullptr) return Unk_165e060Value<0x10c08>();
     self->field_8 = job;
     self->field_24 = arg2;
     self->field_28 = arg3;
