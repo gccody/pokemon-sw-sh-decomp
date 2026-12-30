@@ -178,7 +178,7 @@ void Unk_23ca420::Unk_ae2b60() {
     {
         Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_23a0e68>(field_8, 0x400));
         Unk_ae3c70(field_b48.field_10, Unk_239a418_Ref<Unk_239a418>(words.Get()), field_b28);
-        Unk_13133a0(field_b38.m_ptr, 1, words.m_ptr, 0, 0);
+        Unk_13133a0(field_b38.m_ptr, 1, *reinterpret_cast<Unk_23a0e68*>(words.m_ptr), 0, 0);
         static_cast<Unk_239a458&>(*words.Release()).vf5();
     }
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,
@@ -194,7 +194,7 @@ void Unk_23ca420::Unk_ae2e20() {
     {
         Unk_239a418_Ref<Unk_239a418> words(Unk_New().Create<Unk_23a0e68>(field_8, 0x400));
         Unk_ae3c70(field_b48.field_10, Unk_239a418_Ref<Unk_239a418>(words.Get()), field_b28);
-        Unk_13133a0(field_b38.m_ptr, 1, words.m_ptr, 0, 0);
+        Unk_13133a0(field_b38.m_ptr, 1, *reinterpret_cast<Unk_23a0e68*>(words.m_ptr), 0, 0);
         static_cast<Unk_239a458&>(*words.Release()).vf5();
     }
     Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(field_b38.m_ptr), field_900.m_ptr,

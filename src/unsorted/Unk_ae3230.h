@@ -160,7 +160,7 @@ static_assert(sizeof(Unk_23a0e68) == 0x80, "Unk_23a0e68");
 void Unk_ae3c70(u32 index,
                 Unk_239a418_Ref<Unk_239a418> object,
                 Unk_239a418_Ref<Unk_239a418> target);
-void Unk_13133a0(void* self, u32 index, void* object, u32 a3, u32 a4);
+void Unk_13133a0(void* self, u32 index, Unk_23a0e68& object, u32 a3, u32 a4);
 void Unk_1313430(Unk_239a418* self, u32 index, u64 object, u32 a3, u32 a4, u32 a5);
 
 // The calls these make on the text objects (gflib3's message words).

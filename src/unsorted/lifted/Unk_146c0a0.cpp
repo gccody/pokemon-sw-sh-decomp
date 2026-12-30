@@ -125,7 +125,7 @@ u32 Unk_67bdd0_getField78(const Unk_67bdd0*);
 Unk_146c0a0_Localb0 Unk_e7eb10(u64, u32);
 void Unk_67bfa0(void*);
 void Unk_67bf00(Unk_67bea0_Buffer*, u16);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
 extern u8 Unk_1f35830 __attribute__((visibility("hidden")));
@@ -191,7 +191,7 @@ u64 Unk_243d7a0::Unk_146c0a0() {
     do {
         Unk_67bfa0(p6);
         Unk_67bf00(reinterpret_cast<Unk_67bea0_Buffer*>(p6), reinterpret_cast<u8*>(&l1)[v2]);
-        Unk_13133a0(p7, 0, p6, 0, 0);
+        Unk_13133a0(p7, 0, *reinterpret_cast<Unk_23a0e68*>(p6), 0, 0);
         Unk_146c0a0_Self_2b0_2e8* p8 = p5->field_2e8;
         if (p8 != nullptr) {
             reinterpret_cast<Unk_146c0a0_Self_2b0_2e8_48*>(&p8->field_48)->vf2();

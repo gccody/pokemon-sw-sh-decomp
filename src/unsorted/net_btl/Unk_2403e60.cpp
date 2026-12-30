@@ -29,7 +29,7 @@ void Unk_67be60_call(Unk_23a0e68* text, const u16* characters);
 void Unk_67d450(Unk_239a418* target, u64* hash, Unk_239a418* object);
 struct Unk_239a418;
 void Unk_1311c60_call(Unk_1311c60* self, void* value, Unk_239a418& arg2);
-void Unk_13133a0(void* self, u32 index, void* object, u32 a3, u32 a4);
+void Unk_13133a0(void* self, u32 index, Unk_23a0e68& object, u32 a3, u32 a4);
 void Unk_1314a80(void* self, u32 index, Unk_239a418& words, u8 arg3, u8 arg4);
 void Unk_1315b90(void* self, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5);
 void Unk_fc90a0(void* message);
@@ -146,7 +146,8 @@ void Unk_fd3e30(Unk_2403e60* self) {
                 Unk_67be60_call(words.m_ptr, self->field_700.field_10);
                 Unk_fd3e30_SetPane(self->field_b18.m_ptr,
                                    Unk_5cfaf0_Name::Hash(self->field_700.field_8), self->field_b20);
-                Unk_13133a0(self->field_b28.m_ptr, 0, words.m_ptr, 0, 0);
+                Unk_13133a0(self->field_b28.m_ptr, 0, *reinterpret_cast<Unk_23a0e68*>(words.m_ptr),
+                            0, 0);
                 Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(self->field_b28.m_ptr),
                                  self->field_8f0.m_ptr,
                                  *reinterpret_cast<Unk_239a418*>(self->field_b20.m_ptr));

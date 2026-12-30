@@ -120,7 +120,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern u64 Unk_2403760[] __attribute__((visibility("hidden")));
 struct Unk_239a418;
@@ -218,7 +218,7 @@ void Unk_fce6b0(void* a0, u8 a1) {
     void* p3 = self->field_5d0;
     l0 = 0xcf177e9705ae4de5;
     Unk_67d450(static_cast<Unk_239a418*>(p3), &l0, static_cast<Unk_239a418*>(self->field_728));
-    Unk_13133a0(self->field_710, 0, self->field_718, 0, 0);
+    Unk_13133a0(self->field_710, 0, *reinterpret_cast<Unk_23a0e68*>(self->field_718), 0, 0);
     Unk_1311c60_call(static_cast<Unk_1311c60*>(self->field_710), self->field_720,
                      *reinterpret_cast<Unk_239a418*>(self->field_728));
     Unk_e83b20_call(

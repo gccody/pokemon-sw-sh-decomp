@@ -113,7 +113,8 @@ struct Unk_23fd658 {
 };
 void Unk_f4c940(void*, u32, u64, u64);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+struct Unk_23a0e68;
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 extern const u64 Unk_1b140f0[] __attribute__((visibility("hidden")));
 extern const u64 Unk_1f27858[] __attribute__((visibility("hidden")));
 extern const u64 Unk_1b14010[] __attribute__((visibility("hidden")));
@@ -186,7 +187,7 @@ void Unk_f4c3d0(void* a0, void* a1) {
                 reinterpret_cast<Unk_f4c3d0_Self_2b0_2e0_48*>(&p1->field_48)->vf3();
                 return;
             }
-            Unk_13133a0(p1, 0, p2, 0, 0);
+            Unk_13133a0(p1, 0, *reinterpret_cast<Unk_23a0e68*>(p2), 0, 0);
             v5 = 0xcfa6d07f00d1f26b;
         } else {
             v6 = Unk_1f27840[v0];

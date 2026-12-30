@@ -284,12 +284,12 @@ void Unk_1313270(void* arg0, u32 index, void* a2, void* a3, u32 a4) {
 }
 
 // 0x71013133a0
-void Unk_13133a0(void* arg0, u32 index, void* a2, u32 a3, u32 a4) {
+void Unk_13133a0(void* arg0, u32 index, Unk_23a0e68& a2, u32 a3, u32 a4) {
     Unk_1312f50_Attr word(0);
     word.Set_18_3(a4);
     word.Set_0_2(a3);
-    static_cast<Unk_1312f50_Self*>(arg0)->SetWord(index, static_cast<const Unk_67be10_arg1*>(a2),
-                                                  word.m_value);
+    static_cast<Unk_1312f50_Self*>(arg0)->SetWord(
+        index, reinterpret_cast<const Unk_67be10_arg1*>(&a2), word.m_value);
 }
 
 // 0x7101313430

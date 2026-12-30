@@ -147,7 +147,8 @@ void* Unk_e84250(void*, void*);
 u32 Unk_14eebd0_get(const Unk_14eebd0*);
 u32 Unk_14eebe0_get(const Unk_14eebe0*);
 void Unk_1313270(void*, u32, void*, void*, u8);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+struct Unk_23a0e68;
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 extern u8 Unk_1f338a0 __attribute__((visibility("hidden")));
@@ -214,10 +215,12 @@ label10:;
                 reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x30>*>(self) + v0) + 0x5d8, 0);
         } else {
         label13:;
-            Unk_13133a0(
-                p2, 0,
-                reinterpret_cast<Unk_ItemsAt<Unk_131ed40_S1, 0x5d0>*>(self)->Unk_At(v0).field_10, 0,
-                0);
+            Unk_13133a0(p2, 0,
+                        *reinterpret_cast<Unk_23a0e68*>(
+                            reinterpret_cast<Unk_ItemsAt<Unk_131ed40_S1, 0x5d0>*>(self)
+                                ->Unk_At(v0)
+                                .field_10),
+                        0, 0);
         }
     }
 label14:;

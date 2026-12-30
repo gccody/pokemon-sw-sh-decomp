@@ -226,7 +226,8 @@ struct Unk_efcf50_Self_78 {
 };
 PKMN_OFFSET_ASSERT(Unk_efcf50_Self_78, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+struct Unk_23a0e68;
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_ef4730(void*, void*, void*, void*);
 bool Unk_ef3f20(void*, u32);
 bool Unk_eb7830(void*);
@@ -280,7 +281,7 @@ void Unk_ef4850(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5) {
     if (p5 != nullptr) {
         p6->vf2();
     }
-    Unk_13133a0(p3, 0, p5, 0, 0);
+    Unk_13133a0(p3, 0, *reinterpret_cast<Unk_23a0e68*>(p5), 0, 0);
     p6->vf3();
     reinterpret_cast<Unk_ef4850_Self_2b0_48*>(&p4->field_48)->vf3();
     Unk_ef4730(self, a1, a3, a5);

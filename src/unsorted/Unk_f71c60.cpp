@@ -24,7 +24,7 @@ void Unk_1313970(void* words, u32 index, u32 id, u32 species);
 void Unk_12fa3a0(void* label, u32 size, u32 species, u16 form);
 void Unk_12fa420(void* label, u32 size, u32 species, u16 form, u32 kind);
 void Unk_67d450(Unk_239a418* messages, u64* label, Unk_239a418* text);
-void Unk_13133a0(void* words, u32 index, void* text, u32, u32);
+void Unk_13133a0(void* words, u32 index, Unk_23a0e68& text, u32, u32);
 void Unk_67be60_call(Unk_23a0e68* text, const u16* string);
 void Unk_1314a80(void* words, u32 index, Unk_239a418& text, u8, u8);
 void Unk_1314fd0(void* words, u32 index, u32);
@@ -112,7 +112,7 @@ void Unk_f71c60(void* a0) {
             u64 key = Unk_Hash(label);
             Unk_67d450(species, &key, text);
         }
-        Unk_13133a0(words, 1, text, 0, 0);
+        Unk_13133a0(words, 1, *reinterpret_cast<Unk_23a0e68*>(text), 0, 0);
         {
             char label[0x40] = {};
             const u16 id = entry->field_30.species;
@@ -120,7 +120,7 @@ void Unk_f71c60(void* a0) {
             u64 key = Unk_Hash(label);
             Unk_67d450(forms, &key, text);
         }
-        Unk_13133a0(words, 2, text, 0, 0);
+        Unk_13133a0(words, 2, *reinterpret_cast<Unk_23a0e68*>(text), 0, 0);
         Unk_67be60_call(reinterpret_cast<Unk_23a0e68*>(text), entry->field_48);
         Unk_1314a80(words, 3, *text, entry->field_34, entry->field_62);
         Unk_1314fd0(words, 4, entry->field_38);

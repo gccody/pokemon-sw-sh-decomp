@@ -240,7 +240,7 @@ PKMN_OFFSET_ASSERT(Unk_f31e80_Local38_0, field_48, 0x48);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
 u64 Unk_e79ac0(void*, void*);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_f33060(void*, u64, bool, bool, bool);
 extern Unk_1f27450_Data Unk_1f27450 __attribute__((visibility("hidden")));
 extern u8 Unk_1f1ebc4 __attribute__((visibility("hidden")));
@@ -316,7 +316,7 @@ void Unk_f313a0(void* a0) {
     if (r4 & 0x100000000 && static_cast<u32>(r4) == 0) {
         p7->field_80 = true;
         self->field_7c = 0x17;
-        Unk_13133a0(self->field_a8->field_5d8, 0, p8.m_ptr, 0, 0);
+        Unk_13133a0(self->field_a8->field_5d8, 0, *reinterpret_cast<Unk_23a0e68*>(p8.m_ptr), 0, 0);
         v6 = 0x3d116882b196f0aa;
     } else {
         p7->field_80 = false;
@@ -397,7 +397,7 @@ void Unk_f31e80(void* a0) {
     if (r4 & 0x100000000 && static_cast<u32>(r4) == 0) {
         self->field_7c = 0x1f;
         p7->field_80 = true;
-        Unk_13133a0(self->field_a8->field_5d8, 0, p8.m_ptr, 0, 0);
+        Unk_13133a0(self->field_a8->field_5d8, 0, *reinterpret_cast<Unk_23a0e68*>(p8.m_ptr), 0, 0);
         v6 = 0x3d116882b196f0aa;
     } else {
         p7->field_80 = false;
