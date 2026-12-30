@@ -40,9 +40,9 @@ public:
 
     // What the constants are taken from.
     void Unk_SetSource(u64 a0, u64 a2, u64 a1, void* a3) {
-        field_38 = a3;
         field_20 = a0;
         field_28 = a1;
+        field_38 = a3;
         field_30 = a2;
     }
 
