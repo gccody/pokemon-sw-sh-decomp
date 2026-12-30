@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_68ac20.h"
+
 struct Unk_7c2da0;
 template <typename>
 struct Unk_239a418_Ref;
@@ -111,7 +113,7 @@ struct Unk_23edfd0 : Unk_23f5318 {
     u8 field_228[0x118];
     u64 field_340;
     u8 _348[0x8];
-    u8 field_350[0x2c0];
+    alignas(Unk_ed32d0_Settings) u8 field_350[sizeof(Unk_ed32d0_Settings)];
     u64 field_610;
     bool field_618;
     u8 _619[0x7];
@@ -157,7 +159,6 @@ struct Unk_239a418 {
     Unk_239a418(const Unk_239a418&);
 };
 void Unk_7c2da0_set(Unk_7c2da0*);
-void Unk_68ac20(void*);
 
 // 0x7100d84cd0
 Unk_23edfd0::Unk_23edfd0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_239a418> a1)
@@ -179,9 +180,8 @@ Unk_23edfd0::Unk_23edfd0(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_23
     field_108 = 0;
     new (p1) Unk_2399178();
     new (reinterpret_cast<Unk_2399178*>(field_228)) Unk_2399178();
-    void* p2 = field_350;
     field_340 = 0;
-    Unk_68ac20(p2);
+    new (field_350) Unk_ed32d0_Settings;
     field_620 = 0xf4b17a579f18960;
     field_668 = 0;
     field_628 = 0x82a2b175229d6a5b;

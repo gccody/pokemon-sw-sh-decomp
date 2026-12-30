@@ -13,6 +13,7 @@
 
 #include <types.h>
 
+#include "battle/battle_scene/Unk_23c4ef0_Vec.h"
 #include "gflib3/Unk_239a4c0.h"
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_23f4660.h"
@@ -30,14 +31,6 @@ struct Unk_23c4ef0_Flags {
     u8 _0[0x71];
     bool field_71;
 };
-
-// A vector of three floats in a NEON register (the reader sets its lanes one
-// by one, the fourth to 0). Copies go through two general registers: the game
-// is built with -mno-implicit-float (docs/compiler.md).
-struct Unk_23c4ef0_Vec {
-    float32x4_t v;
-};
-static_assert(sizeof(Unk_23c4ef0_Vec) == 0x10, "Unk_23c4ef0_Vec");
 
 // Four floats with 4-byte alignment: copies go through two general
 // registers, the second word stored first.

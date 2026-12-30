@@ -6,6 +6,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_68ac20.h"
+
 struct Unk_17e9010_Result;
 template <typename>
 struct Unk_239a418_Ref;
@@ -92,7 +94,7 @@ struct Unk_ed8b90_Result {
     u8 _44[0xc];
     u32 field_50;
     u8 _54[0xc];
-    u8 field_60[0x2c0];
+    alignas(Unk_ed32d0_Settings) u8 field_60[sizeof(Unk_ed32d0_Settings)];
     u64 field_320;
 };
 PKMN_OFFSET_ASSERT(Unk_ed8b90_Result, field_8, 0x8);
@@ -130,7 +132,6 @@ struct Unk_23f7a60 : Unk_23f7a60_0, Unk_23f7a60_48 {
 };
 extern u32 Unk_2771620;
 extern "C" void* memset(void*, int, unsigned long);
-void Unk_68ac20(void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -170,7 +171,7 @@ inline void Unk_ed8b90_Make(Unk_ed8b90_Result* r0) {
     r0->field_8 = p0;
     r0->field_50 = 0;
     new (r0) Unk_23f7a60;
-    Unk_68ac20(r0->field_60);
+    new (r0->field_60) Unk_ed32d0_Settings;
     r0->field_320 = 0;
 }
 
