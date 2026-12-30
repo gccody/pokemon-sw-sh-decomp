@@ -6,29 +6,6 @@
 
 #include "unsorted/Unk_24ba6f8_Queue.h"
 
-struct Unk_136b690;
-struct Unk_cdd6b0_Self {
-    u8 _0[0x2a0];
-    u32 field_2a0;
-};
-PKMN_OFFSET_ASSERT(Unk_cdd6b0_Self, field_2a0, 0x2a0);
-struct Unk_24ba4e0_Data_0_1e8_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_24ba4e0_Data_0_1e8;
-struct Unk_24ba4e0_Data_0 {
-    u8 _0[0x1e8];
-    Unk_24ba4e0_Data_0_1e8* field_1e8;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0, field_1e8, 0x1e8);
-struct Unk_24ba4e0_Data_0_1e8 {
-    u8 _0[0x48];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1e8, field_48, 0x48);
 struct Unk_cde050_Arg2_0_48 {
     virtual void vf0();
     virtual void vf1();
@@ -68,25 +45,8 @@ struct Unk_ce0480_S0 {
 };
 PKMN_OFFSET_ASSERT(Unk_ce0480_S0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_ce0480_S0, field_16, 0x16);
-void Unk_cdd480(void*);
-u32 Unk_136b690_getField100(const Unk_136b690*);
-extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_cde110(void*, void*, void*, void*);
 extern u8 Unk_27dad58 __attribute__((visibility("hidden")));
-
-// 0x7100cdd6b0
-void Unk_cdd6b0(void* a0) {
-    Unk_cdd6b0_Self* self = static_cast<Unk_cdd6b0_Self*>(a0);
-    Unk_cdd480(self);
-    Unk_24ba4e0_Data_0_1e8* p0 = Unk_24ba4e0->field_1e8;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p0->field_48)->vf2();
-        self->field_2a0 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(p0));
-        reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p0->field_48)->vf3();
-        return;
-    }
-    self->field_2a0 = Unk_136b690_getField100(nullptr);
-}
 
 // 0x7100cde050
 void Unk_cde050(void* a0, void* a1, Unk_239a4c0_Ref<Unk_23a7be8> a2) {
