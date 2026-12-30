@@ -991,7 +991,8 @@ static inline void Unk_7c6850_Send(Unk_7c2d80_Main* self) {
         Unk_8a7a10(Unk_7d0b90_getFieldf0(reinterpret_cast<Unk_7d0b90*>(self->field_198[client])));
 }
 
-static inline bool Unk_7ca1f0_Stopped(Unk_7c2d80_Main* self) {
+static inline bool Unk_7ca1f0_Stopped(void* object) {
+    auto* self = static_cast<Unk_7c2d80_Main*>(object);
     if (self->field_183_0)
         return self->field_183_1;
     if (Unk_894ca0_call(Unk_7c6850_Net<Unk_894ca0>(self)))
@@ -1000,7 +1001,6 @@ static inline bool Unk_7ca1f0_Stopped(Unk_7c2d80_Main* self) {
 }
 
 // 0x71007ca1f0
-// NON_MATCHING: +0x750's address is kept in a register here, read from the object twice there.
 bool Unk_7c2d80_Main::Unk_7ca1f0() {
     if (Unk_7ca1f0_Stopped(this))
         return true;

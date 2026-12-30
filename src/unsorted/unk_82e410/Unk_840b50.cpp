@@ -12,17 +12,19 @@ struct Unk_803e20;
 bool Unk_803e20_check(const Unk_803e20* self);
 
 // 0x7100840b50
-// NON_MATCHING: the original keeps the test of the object as a value.
 void Unk_840b50(Unk_23adad8* self, Unk_23acc98_Result& /*result*/, const Unk_840b50_Arg& arg) {
+    u8 shown = 0;
     const Unk_7ee6b0* poke = nullptr;
-    if (arg.field_0 != 0x1f)
+    if (arg.field_0 != 0x1f) {
         poke = static_cast<const Unk_7ee6b0*>(Unk_23acc98_Object(self, arg.field_0));
-    const bool shown = poke != nullptr;
-    if (shown && arg.field_1)
+        shown = poke != nullptr;
+    }
+    if (arg.field_1 && shown)
         Unk_810a90(static_cast<const Unk_811d90_Self*>(Unk_23acc98_Field20(self)), poke);
+    void* view = Unk_23acc98_Field20(self);
     const Unk_840b50_List& list = arg.field_4;
-    Unk_80dd60(Unk_23acc98_Field20(self), reinterpret_cast<const Unk_23acc98_Message*>(&list));
-    if (shown && arg.field_1)
+    Unk_80dd60(view, reinterpret_cast<const Unk_23acc98_Message*>(&list));
+    if (shown != 0 && arg.field_1)
         Unk_810b00(static_cast<const Unk_811d90_Self*>(Unk_23acc98_Field20(self)), poke);
     if (Unk_803e20_check(reinterpret_cast<const Unk_803e20*>(&list)))
         Unk_23acc98_Data(self)->field_34 = 1;
