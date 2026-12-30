@@ -144,7 +144,8 @@ extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_5cfad0_Literal Unk_23c8348 __attribute__((visibility("hidden")));
 u32 Unk_aaf040(void*, u32, u32, u32, bool);
 bool Unk_aa8470(void*, u32, u32, u32);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 void* Unk_aac6b0_call(void*, u32, u32, u32);
 template <class T0, class T1, class T2, class T3, class T4, class T5, class T6>
 inline void Unk_aa0990_Part(T0& r0, T1& v0, T2& v1, T3& v2, T4& l0, T5& l1, T6& a0) {
@@ -343,5 +344,6 @@ void Unk_aaac40(void* a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2, void* a3, v
     }
     *p4_ = v4;
     void* p2 = *p1_;
-    Unk_76f6c0(p2, Unk_aac6b0_call(self->field_5e8, *p2_, *p3_, v4));
+    Unk_76f6c0(p2,
+               *reinterpret_cast<Unk_23a7aa8*>(Unk_aac6b0_call(self->field_5e8, *p2_, *p3_, v4)));
 }

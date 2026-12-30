@@ -243,7 +243,7 @@ namespace detail {
 }
 }  // namespace diag
 }  // namespace nn
-void Unk_76f6c0(void*, void*);
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 f64 Unk_7691d0(void*, u32);
 u64 Unk_785ce0(u64, u16);
 extern u64 Unk_27cecf0;
@@ -365,17 +365,17 @@ void Unk_784c10(void* a0, void* a1) {
     Unk_784c10_Self* self = static_cast<Unk_784c10_Self*>(a0);
     Unk_784c10_Arg1* p1_ = static_cast<Unk_784c10_Arg1*>(a1);
     void* r0 = self->vf10(0);
-    Unk_76f6c0(r0, p1_->vf11(0));
+    Unk_76f6c0(r0, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(0)));
     void* r1 = self->vf10(1);
-    Unk_76f6c0(r1, p1_->vf11(1));
+    Unk_76f6c0(r1, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(1)));
     void* r2 = self->vf10(2);
-    Unk_76f6c0(r2, p1_->vf11(2));
+    Unk_76f6c0(r2, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(2)));
     void* r3 = self->vf10(3);
-    Unk_76f6c0(r3, p1_->vf11(3));
+    Unk_76f6c0(r3, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(3)));
     void* r4 = self->vf10(4);
-    Unk_76f6c0(r4, p1_->vf11(4));
+    Unk_76f6c0(r4, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(4)));
     void* r5 = self->vf10(5);
-    Unk_76f6c0(r5, p1_->vf11(5));
+    Unk_76f6c0(r5, *reinterpret_cast<Unk_23a7aa8*>(p1_->vf11(5)));
     self->field_88 = p1_->field_88;
 }
 

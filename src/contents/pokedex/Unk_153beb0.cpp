@@ -4,7 +4,8 @@
 #include "contents/pokedex/Unk_register.h"
 
 // Copies a Pokemon.
-void Unk_76f6c0(void* self, void* pokemon);
+class Unk_23a7aa8;
+void Unk_76f6c0(void* self, Unk_23a7aa8& pokemon);
 // What the save data holds: the boxes' Pokemon (+0x220) and which box is shown
 // (+0x228).
 struct Unk_24ba4e0_Type {
@@ -75,7 +76,8 @@ bool Unk_153beb0(void* app, u32 kind, u32 slot) {
         case 2: {
             if (slot > 5)
                 return false;
-            Unk_76f6c0(self->field_80, Unk_AsParty(party)->vf10(slot));
+            Unk_76f6c0(self->field_80,
+                       *reinterpret_cast<Unk_23a7aa8*>(Unk_AsParty(party)->vf10(slot)));
             Unk_AsParty(party)->vf6(slot, self->field_60->field_8);
             return Unk_153c0b0(app, Unk_239a418_Ref<Unk_239a418>(self->field_80));
         }

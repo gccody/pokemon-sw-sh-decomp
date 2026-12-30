@@ -78,7 +78,8 @@ bool Unk_12d3700(void* a0) {
     return false;
 }
 
-void Unk_76f6c0(void* object, void* from);
+class Unk_23a7aa8;
+void Unk_76f6c0(void* object, Unk_23a7aa8& from);
 void Unk_134f3e0(u64 boxes, void* object, u32 box, u32 index);
 // Puts a Pokémon in a box's slot.
 inline void Unk_PutInBox(Unk_239a418* boxes,
@@ -99,7 +100,7 @@ void Unk_12d8f90(void* a0, void* pokemon) {
     switch (slot->field_0) {
         case 2: {
             if (slot->field_28.m_ptr != pokemon)
-                Unk_76f6c0(slot->field_28.m_ptr, pokemon);
+                Unk_76f6c0(slot->field_28.m_ptr, *reinterpret_cast<Unk_23a7aa8*>(pokemon));
             Unk_239a418_Ref<Unk_239a418> all = Unk_BoxPokemon();
             Unk_PutInBox(all.m_ptr, slot->field_28,
                          Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(
@@ -109,7 +110,7 @@ void Unk_12d8f90(void* a0, void* pokemon) {
         }
         case 6: {
             if (slot->field_28.m_ptr != pokemon)
-                Unk_76f6c0(slot->field_28.m_ptr, pokemon);
+                Unk_76f6c0(slot->field_28.m_ptr, *reinterpret_cast<Unk_23a7aa8*>(pokemon));
             Unk_239a418_Ref<Unk_239a418> all = Unk_BoxPokemon();
             Unk_PutInBox(
                 all.m_ptr, slot->field_28,

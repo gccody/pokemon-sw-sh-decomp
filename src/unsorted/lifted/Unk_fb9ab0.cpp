@@ -974,7 +974,8 @@ extern u64 Unk_24ba150;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 u32 Unk_765520(void*);
 void Unk_7655b0(void*, u32);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -1322,7 +1323,7 @@ void Unk_fbeb60(void* a0) {
             if (p3 != nullptr) {
                 reinterpret_cast<Unk_24ba5a8_Data_0_90_58_48*>(&p3->field_48)->vf3();
             }
-            Unk_76f6c0(r1, r0);
+            Unk_76f6c0(r1, *reinterpret_cast<Unk_23a7aa8*>(r0));
         }
         if (self->field_1ac != 0) {
             Unk_24ba560_Data_0_68* p4 = Unk_24ba560->field_68;

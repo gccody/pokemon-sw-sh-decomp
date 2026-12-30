@@ -377,7 +377,7 @@ void Unk_aaea10(void* a0, u32 kind, u32 box, u32 index, u32 toBox, u32 width, u3
     } else {
         for (u32 i = 0; i < height; ++i) {
             void* object = self->field_60->vf11(index);
-            Unk_76f6c0(self->field_78.Get(), object);
+            Unk_76f6c0(self->field_78.Get(), *reinterpret_cast<Unk_23a7aa8*>(object));
             u32 at = 0;
             const bool found = Unk_134fe60(self->field_68, Unk_aac6c0_Own(self->field_78),
                                            self->field_58, toBox, &at);
@@ -543,7 +543,7 @@ void Unk_aad520(void* a0,
         }
         for (u32 i = fromIndex; i != fromIndex + height; ++i) {
             void* object = self->field_60->vf11(fromIndex);
-            Unk_76f6c0(self->field_78.Get(), object);
+            Unk_76f6c0(self->field_78.Get(), *reinterpret_cast<Unk_23a7aa8*>(object));
             Unk_1350010(self->field_68, self->field_78, self->field_58, box, index);
             self->field_60->vf7(fromIndex);
             index += 6;

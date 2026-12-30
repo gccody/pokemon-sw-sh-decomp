@@ -8,7 +8,8 @@ void Unk_7eeda0(Unk_7eeda0_Tag, void*, void*);
 struct Unk_7ed7d0;
 struct Unk_7ed7d0_arg1;
 struct Unk_7f3610_Self;
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 void Unk_7ed7d0_set(Unk_7ed7d0*, const Unk_7ed7d0_arg1*);
 void Unk_7f3610(Unk_7f3610_Self*, const Unk_7f3610_Self*);
 #pragma pack(push, 1)
@@ -161,7 +162,7 @@ void Unk_7eebd0(Unk_7ee6b0* a0, const Unk_7ee6b0* a1) {
 void Unk_7eeda0(Unk_7eeda0_Tag, void* a1, void* a2) {
     Unk_7eeda0_Params* to = static_cast<Unk_7eeda0_Params*>(a1);
     const Unk_7eeda0_Params* from = static_cast<const Unk_7eeda0_Params*>(a2);
-    Unk_76f6c0(to->field_0, from->field_0);
+    Unk_76f6c0(to->field_0, *reinterpret_cast<Unk_23a7aa8*>(from->field_0));
     to->field_c = from->field_c;
     to->field_10 = from->field_10;
     to->field_12 = from->field_12;

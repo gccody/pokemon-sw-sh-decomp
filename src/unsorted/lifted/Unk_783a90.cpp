@@ -42,7 +42,8 @@ u16 Unk_762d70_call(const Unk_762d70*);
 bool Unk_767950(void*, u32);
 u32 Unk_762930_call(const Unk_762930*);
 bool Unk_762d50_call(const Unk_762d50*);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 
 // 0x7100783a90
 bool Unk_783a90(void* a0, void* a1, void* a2, void* a3) {
@@ -95,7 +96,8 @@ bool Unk_7840a0(void* a0, void* a1) {
     u8 v0 = self->field_88;
     if (v0 <= 5) {
         if (self->vf10(v0) != 0) {
-            Unk_76f6c0(reinterpret_cast<void*>(self->vf10(self->field_88)), a1);
+            Unk_76f6c0(reinterpret_cast<void*>(self->vf10(self->field_88)),
+                       *reinterpret_cast<Unk_23a7aa8*>(a1));
             ++self->field_88;
             if (Unk_767950(reinterpret_cast<void*>(self->vf10(self->field_89)), 2)) {
                 if (self->field_88 != 0) {
