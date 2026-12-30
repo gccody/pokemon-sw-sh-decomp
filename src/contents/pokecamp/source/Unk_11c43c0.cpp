@@ -99,7 +99,7 @@ inline void Unk_11c43c0_Show(Unk_11c43c0_Game* game,
 void Unk_11c43c0(void* a0) {
     Unk_11c43c0_Self* self = static_cast<Unk_11c43c0_Self*>(a0);
     Unk_241cb78* camp = Unk_11c43c0_CampOf(self);
-    void* peers = camp->field_90;
+    void* peers = &camp->field_90;
     const Unk_239a418_Ref<Unk_11c43c0_Resources> resources = camp->field_3c0;
     const s32 index = Unk_117a970(peers, Unk_1061810(Unk_27d1048));
     self->field_298 = Unk_239a418_Ref<Unk_23c1a68>(Unk_New().Create<Unk_23c1a68>(self->field_8));
