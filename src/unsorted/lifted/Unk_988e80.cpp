@@ -750,7 +750,8 @@ void Unk_b477b0(void*, u64);
 void Unk_b46f20(void*, u64, u32);
 Unk_ed32d0_Result* Unk_ed32d0(void*);
 bool Unk_952930_call(const Unk_952930*);
-void Unk_9a8a80(void*);
+class Unk_23c45b0;
+void Unk_9a8a80(Unk_23c45b0*);
 void Unk_981a20(void*, bool);
 bool Unk_5a08f0_getField18(const Unk_5a08f0*);
 void* Unk_5c5490_getField120Ptr(Unk_5c5490*);
@@ -1022,7 +1023,7 @@ void Unk_9a5e90(void* a0) {
             if (!v2) {
                 return;
             }
-            Unk_9a8a80(self);
+            Unk_9a8a80(reinterpret_cast<Unk_23c45b0*>(self));
             if (self->field_101 != 0) {
                 if (self->field_100 != 0 && self->field_28 == 0) {
                     Unk_9a5e90_Self_8_548* p9 = self->field_8->field_548;
