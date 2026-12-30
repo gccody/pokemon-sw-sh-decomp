@@ -153,7 +153,6 @@ static inline size_t Unk_179ad20_Alignment(Unk_1791080_Device* device, u32 acces
 }
 
 // 0x710179ad20 (Shield: 0x710179adc0)
-// NON_MATCHING: the registers of `count` and `offset` are swapped.
 void Unk_179ad20(Unk_179ad20_T* self,
                  Unk_1791080_Device* device,
                  u32 count,
@@ -168,7 +167,8 @@ void Unk_179ad20(Unk_179ad20_T* self,
     memcpy(self->field_40, Unk_246c000, sizeof(Unk_246c000));
     Unk_17b3620_call(self, reinterpret_cast<u64>(device), reinterpret_cast<u64>(self->field_40));
 
-    size_t size = pool != nullptr ? Unk_177aa20(device, count) : 0;
+    void* gfxDevice = device;
+    size_t size = pool != nullptr ? Unk_177aa20(gfxDevice, count) : 0;
     if (buffer != nullptr) {
         self->field_80 = buffer;
         self->field_3b5 = false;
@@ -177,7 +177,7 @@ void Unk_179ad20(Unk_179ad20_T* self,
         self->field_80 = memory != nullptr ? new (memory) Unk_246a438 : nullptr;
         self->field_3b5 = true;
         size_t bufferAlignment = Unk_177a920();
-        size_t total = Unk_177a930(device, count);
+        size_t total = Unk_177a930(gfxDevice, count);
         if (pool != nullptr) {
             size_t rest = total - size;
             self->field_80->vf2(device, Unk_179ccf0(rest, bufferAlignment), count, pool, offset,
@@ -187,9 +187,9 @@ void Unk_179ad20(Unk_179ad20_T* self,
         }
     }
     if (pool != nullptr)
-        Unk_179b280(self, device, pool, size + offset);
+        Unk_179b280(self, gfxDevice, pool, size + offset);
     else
-        Unk_179b280(self, device, nullptr, 0);
+        Unk_179b280(self, gfxDevice, nullptr, 0);
 
     size_t samplersSize = Unk_179ad20_SamplerCount * sizeof(Unk_179ad20_Sampler);
     self->field_258 = static_cast<Unk_179ad20_Sampler*>(Unk_179cd10(samplersSize));
