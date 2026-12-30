@@ -11,7 +11,9 @@ void Unk_382f60(void* a0);
 
 // What the list holds.
 struct Unk_387510_Limiter {
-    u8 _0[0x28];
+    u8 _0[0x10];
+    u16 field_10;  // the limit
+    u8 _12[0x16];
     u16 field_28;
     u16 field_2a;
 };
@@ -38,6 +40,45 @@ struct Unk_387510_70 {
     Unk_387510_Limiter field_60;
 };
 PKMN_OFFSET_ASSERT(Unk_387510_70, field_60, 0x60);
+
+// The voices of one object: they have a limit of their own.
+struct Unk_23823a0 {
+    virtual ~Unk_23823a0();
+    virtual void vf2();
+
+    u8 _8[0x40];
+    Unk_Array<void*> field_48;
+    u16 field_58;  // the limit
+    u8 _5a[0x16];
+    u16 field_70;
+    u16 field_72;
+
+    bool IsUnused() const { return field_70 == 0 && field_72 == 0; }
+    Unk_387510_Limiter* Limiter() { return reinterpret_cast<Unk_387510_Limiter*>(&field_48); }
+};
+PKMN_OFFSET_ASSERT(Unk_23823a0, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_23823a0, field_72, 0x72);
+
+// The voices of a node by the object, and all of them together.
+struct Unk_3877c0_70 {
+    Unk_KeyArray<void*, Unk_23823a0*> field_0;
+    void* field_10;
+    u8 _18[0x70];
+    u16 field_88;
+    u16 field_8a;
+    u8 _8c[4];
+    s16 field_90;
+    u8 _92[2];
+    s16 field_94;
+
+    bool IsUnused() const {
+        return field_90 <= 0 && field_94 <= 0 && field_88 == 0 && field_8a == 0 && field_10 == nullptr && field_0.IsEmpty();
+    }
+};
+PKMN_OFFSET_ASSERT(Unk_3877c0_70, field_88, 0x88);
+PKMN_OFFSET_ASSERT(Unk_3877c0_70, field_94, 0x94);
+
+void Unk_381f40(void* self);
 
 // The node's own limit, or what its parameter gives for `object`.
 static inline u16 Unk_Limit(Unk_2382098* self, void* object) {
@@ -81,4 +122,30 @@ u32 Unk_387510(Unk_2382098* self, Unk_NodeArg35* a1, bool a2) {
         }
     }
     return 1;
+}
+
+// 0x7100387d70: lets go of the voices of an object
+void Unk_387d70(void* a0, u64 a1) {
+    Unk_2382098* self = static_cast<Unk_2382098*>(a0);
+    void* object = reinterpret_cast<void*>(a1);
+    auto it = reinterpret_cast<Unk_3877c0_70*>(self->field_70)->field_0.FindEx(object);
+    if (it == reinterpret_cast<Unk_3877c0_70*>(self->field_70)->field_0.End())
+        return;
+    Unk_23823a0* voices = it.item->item;
+    if (voices == nullptr || voices->IsUnused()) {
+        if (voices != nullptr) {
+            voices->field_48.Term();
+            Unk_23823a0* old = it.item->item;
+            if (old != nullptr) {
+                u32 pool = Unk_237e820;
+                old->~Unk_23823a0();
+                Unk_3047c0(pool, old);
+            }
+            it.item->item = nullptr;
+        }
+        reinterpret_cast<Unk_3877c0_70*>(self->field_70)->field_0.Unset(object);
+    }
+    Unk_3877c0_70* all = reinterpret_cast<Unk_3877c0_70*>(self->field_70);
+    if (all != nullptr && all->IsUnused())
+        Unk_381f40(self);
 }
