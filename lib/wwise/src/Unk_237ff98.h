@@ -210,7 +210,8 @@ public:
     bool vf37(bool a1) override;
     void vf38(bool a1) override;
     void vf41(void* a1, void* a2, bool a3) override;
-    void vf42() override;
+    u32 vf42(void* params, u32 which, void* a3, const Unk_NodeKey* key, void* a5, void* a6, bool a7,
+             Unk_2382098* last) override;
     void vf43(u32 a1, void* a2, u32 a3, f32 a4, u32 a5, u32 a6) override;
     void vf45(void* a1, u32 a2, u32 a3) override;
     void vf47(u32 a1, u32 a2) override;

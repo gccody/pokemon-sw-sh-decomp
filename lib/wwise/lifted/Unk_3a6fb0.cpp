@@ -26,7 +26,8 @@ struct Unk_3a7f80_Self {
 PKMN_OFFSET_ASSERT(Unk_3a7f80_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_3a7f80_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_3a7f80_Self, field_10, 0x10);
-u32 Unk_37e4d0(void*, void*, u32, void*, void*, void*, void*, u32, u64);
+class Unk_2382098;
+u32 Unk_37e4d0(void*, void*, u32, void*, void*, void*, void*, bool, Unk_2382098*);
 bool Unk_388080(void*, void*);
 void Unk_349940(void*, u32);
 extern void* Unk_24bbbe0;
@@ -35,7 +36,7 @@ extern void* Unk_24bbbe0;
 u32 Unk_3a6fb0(void* a0, void* a1, u32 a2, void* a3, void* a4, void* a5, void* a6, u32 a7, u64 a8) {
     Unk_3a6fb0_Arg1* p1_ = static_cast<Unk_3a6fb0_Arg1*>(a1);
     Unk_3a6fb0_Arg4* p4_ = static_cast<Unk_3a6fb0_Arg4*>(a4);
-    u32 r0 = Unk_37e4d0(a0, p1_, a2, a3, p4_, a5, a6, a7 & 1, a8);
+    u32 r0 = Unk_37e4d0(a0, p1_, a2, a3, p4_, a5, a6, a7 & 1, reinterpret_cast<Unk_2382098*>(a8));
     if (p4_->field_18 != 0xff) {
         s32 l0;
         l0 = 0;
