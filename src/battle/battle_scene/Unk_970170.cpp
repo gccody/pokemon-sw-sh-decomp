@@ -5,8 +5,12 @@
 // is known.
 #include <cmath>
 
+#include "battle/battle_scene/Unk_23c4ef0_Joint.h"
+#include "gflib3/Unk_Frame.h"
+#include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_SinCos.h"
 #include "gflib3/Unk_VectorMath.h"
+#include "unsorted/Unk_23f4660.h"
 
 f32 Unk_962230(f32 y, f32 x);
 struct Unk_13bd600_Vector {
@@ -19,6 +23,15 @@ struct Unk_Rotation {
 };
 PKMN_SIZE_ASSERT(Unk_Rotation, 0x10);
 Unk_Rotation Unk_972c70(f32 y, f32 x, f32 z);
+struct Unk_e36820_Rotation {
+    float32x4_t v;
+};
+float32x4_t Unk_971950(const Unk_e36820_Rotation& rotation);
+class Unk_976170_Self;
+bool Unk_9726e0(Unk_976170_Self* self, const Unk_5cfaf0_Name& name, Unk_971650_Matrix4* out);
+bool Unk_9773f0(void* self, u32 point, void* out);
+Unk_239a418_Type* Unk_96c4a0();
+extern const Unk_971650_Matrix4 Unk_1f07b50;
 
 // Where the battle is, and the angles it's turned by.
 inline float32x4_t Unk_970170_Make(f32 x, f32 y, f32 z) {
@@ -30,13 +43,6 @@ inline float32x4_t Unk_970170_Make(f32 x, f32 y, f32 z) {
 const float32x4_t kUnk_970170_Place = Unk_970170_Make(20000.0f, 0.0f, 20000.0f);
 const float32x4_t kUnk_970170_Angles = Unk_970170_Make(0.0f, -90.0f, 0.0f);
 
-struct Unk_971650_Matrix4 {
-    float32x4_t field_0;
-    float32x4_t field_10;
-    float32x4_t field_20;
-    float32x4_t field_30;
-};
-PKMN_SIZE_ASSERT(Unk_971650_Matrix4, 0x40);
 union Unk_970170_Vector {
     float32x4_t v;
     f32 field_0[4];
@@ -47,14 +53,30 @@ struct Unk_970170_Box {
 };
 PKMN_SIZE_ASSERT(Unk_970170_Box, 0x20);
 
-class Unk_970170_Self {
+// What an object follows: another object, or a joint of its model, in what the flags say.
+struct Unk_9703c0_Joint {
+    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
+    Unk_976120_Result* field_8;
+    bool field_10;  // its place
+    bool field_11;  // its angles
+    bool field_12;  // its scale
+    bool field_13;  // the joint's scale, with its model's
+    bool field_14;  // the joint's own scale
+};
+PKMN_OFFSET_ASSERT(Unk_9703c0_Joint, field_10, 0x10);
+struct Unk_9703c0_Point {
+    Unk_239a418_Ref<Unk_239a418_Handle> field_0;
+    u32 field_8;
+    Unk_976120_Result* field_10;
+    bool field_18;  // its place
+    bool field_19;  // its angles
+    bool field_1a;  // its scale
+    bool field_1b;  // the joint's angles
+};
+PKMN_OFFSET_ASSERT(Unk_9703c0_Point, field_18, 0x18);
+
+class Unk_970170_Self : public Unk_239a418 {
 public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
@@ -99,7 +121,7 @@ public:
     virtual void vf47();
     virtual void vf48();
     virtual void vf49();
-    virtual void vf50();
+    virtual bool vf50();
     virtual void vf51();
     virtual void vf52();
     virtual void vf53();
@@ -110,7 +132,8 @@ public:
     // Its position: what each of five sources adds.
     float32x4_t Unk_At() const { return field_3c0 + field_3d0 + field_3e0 + field_420 + field_430; }
 
-    u8 _8[0x60 - 0x8];
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_96c4a0(); }
+
     Unk_971650_Matrix4 field_60;
     Unk_13bd600_Vector field_a0;
     float32x4_t field_b0;
@@ -130,6 +153,8 @@ public:
     u8 _460[2];
     bool field_462;
     bool field_463;
+    std::unique_ptr<Unk_9703c0_Joint, Unk_23f4660_Deleter> field_468;
+    std::unique_ptr<Unk_9703c0_Point, Unk_23f4660_Deleter> field_488;
 };
 PKMN_OFFSET_ASSERT(Unk_970170_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_970170_Self, field_a0, 0xa0);
@@ -137,6 +162,17 @@ PKMN_OFFSET_ASSERT(Unk_970170_Self, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_970170_Self, field_3c0, 0x3c0);
 PKMN_OFFSET_ASSERT(Unk_970170_Self, field_450, 0x450);
 PKMN_OFFSET_ASSERT(Unk_970170_Self, field_462, 0x462);
+PKMN_OFFSET_ASSERT(Unk_970170_Self, field_468, 0x468);
+PKMN_OFFSET_ASSERT(Unk_970170_Self, field_488, 0x488);
+
+// The type of the object a position has.
+class Unk_23c1bf0 : public Unk_970170_Self {
+public:
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_96c4a0());
+        return &type;
+    }
+};
 
 // Degrees as the angle of nn::util's table.
 inline f32 Unk_970170_Angle(f32 degree) {
@@ -181,22 +217,20 @@ inline Unk_Rotation Unk_970170_Rotate(float32x4_t degrees) {
     return Unk_972c70(y, x, z);
 }
 
-// 0x7100970170
-void Unk_970170(Unk_970170_Self* self) {
-    if (self->field_462)
-        return;
-    if (self->field_463) {
-        // Turned to where it has gone since.
-        const float32x4_t way = self->Unk_At() - self->field_410;
-        const f32 x = vgetq_lane_f32(way, 0);
-        const f32 z = vgetq_lane_f32(way, 2);
-        const f32 up = Unk_962230(std::sqrt(x * x + z * z), vgetq_lane_f32(way, 1));
-        const f32 round = Unk_962230(x, z);
-        float32x4_t angles = vdupq_n_f32(0.0f);
-        angles = vsetq_lane_f32(up, angles, 0);
-        angles = vsetq_lane_f32(round, angles, 1);
-        self->field_440 = angles;
-    }
+// Turned to where it has gone since.
+inline void Unk_970170_Face(Unk_970170_Self* self) {
+    const float32x4_t way = self->Unk_At() - self->field_410;
+    const f32 x = vgetq_lane_f32(way, 0);
+    const f32 z = vgetq_lane_f32(way, 2);
+    const f32 up = Unk_962230(std::sqrt(x * x + z * z), vgetq_lane_f32(way, 1));
+    const f32 round = Unk_962230(x, z);
+    float32x4_t angles = vdupq_n_f32(0.0f);
+    angles = vsetq_lane_f32(up, angles, 0);
+    angles = vsetq_lane_f32(round, angles, 1);
+    self->field_440 = angles;
+}
+// Hands the model what the sums and products are.
+inline void Unk_970170_Put(Unk_970170_Self* self) {
     const float32x4_t position =
         Unk_970170_Turned(self->Unk_At(),
                           -Unk_970170_Angle(vgetq_lane_f32(kUnk_970170_Angles, 1))) +
@@ -211,6 +245,207 @@ void Unk_970170(Unk_970170_Self* self) {
     self->field_c0 = true;
     self->field_a0.v = rotation.v;
     self->field_410 = self->Unk_At();
+}
+
+// 0x7100970170
+void Unk_970170(Unk_970170_Self* self) {
+    if (self->field_462)
+        return;
+    if (self->field_463)
+        Unk_970170_Face(self);
+    Unk_970170_Put(self);
+}
+
+struct Unk_9703c0_JointData {
+    u8 _0[0xa0];
+    Unk_Frame field_a0;
+    u8 _e0[0x50];
+};
+PKMN_SIZE_ASSERT(Unk_9703c0_JointData, 0x130);
+struct Unk_9703c0_Model {
+    u8 _0[0x60];
+    Unk_Frame field_60;
+};
+
+template <class T>
+inline Unk_239a418_Ref<T> Unk_9703c0_Lock(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+    return handle.m_ptr != nullptr ? Unk_Lock<T>(handle.m_ptr) : Unk_239a418_Ref<T>();
+}
+template <class T>
+inline bool Unk_9703c0_Shown(T* object) {
+    return object->vf50();
+}
+
+// How a joint is turned and scaled, with its model.
+// A function of its own: with the original's -g, its argument's debug value keeps the loads of the
+// model and of the joint's data from being paired.
+inline s32 Unk_9703c0_IndexOf(const Unk_976120_Result* joint) {
+    return joint->field_128->field_40;
+}
+inline Unk_Frame Unk_9703c0_FrameOf(Unk_976120_Result* joint) {
+    Unk_976120_Result_120* model = joint->field_120;
+    const s32 index = Unk_9703c0_IndexOf(joint);
+    Unk_612f70(reinterpret_cast<Unk_cfa610_Model*>(model), index);
+    return Unk_Multiply(static_cast<Unk_9703c0_JointData*>(model->field_1b8)[index].field_a0,
+                        reinterpret_cast<Unk_9703c0_Model*>(model)->field_60);
+}
+inline Unk_Rows Unk_9703c0_Unit() {
+    Unk_Rows rows;
+    rows.x = float32x4_t{1.0f, 0.0f, 0.0f, 0.0f};
+    rows.y = float32x4_t{0.0f, 1.0f, 0.0f, 0.0f};
+    rows.z = float32x4_t{0.0f, 0.0f, 1.0f, 0.0f};
+    return rows;
+}
+inline float32x4_t Unk_9703c0_ScaleOf(const Unk_Rows& rows) {
+    const f32 x = Unk_Length(rows.x);
+    const f32 y = Unk_Length(rows.y);
+    const f32 z = Unk_Length(rows.z);
+    return vcombine_f32(float32x2_t{x, y}, float32x2_t{z, 0.0f});
+}
+// A matrix without its scale.
+inline Unk_Rows Unk_9703c0_Unscaled(Unk_Rows rows) {
+    const f32 x = Unk_Length(rows.x);
+    const f32 y = Unk_Length(rows.y);
+    const f32 z = Unk_Length(rows.z);
+    Unk_Frame scale;
+    scale.rows.x = vmulq_n_f32(float32x4_t{1.0f, 0.0f, 0.0f, 0.0f}, x);
+    scale.rows.y = vmulq_n_f32(float32x4_t{0.0f, 1.0f, 0.0f, 0.0f}, y);
+    scale.rows.z = vmulq_n_f32(float32x4_t{0.0f, 0.0f, 1.0f, 0.0f}, z);
+    scale.place = vdupq_n_f32(0.0f);
+    return Unk_MultiplyRows(Unk_Invert(scale).rows, rows);
+}
+// The angles of a rotation, as the object's.
+inline float32x4_t Unk_9703c0_AnglesOf(const Unk_e36820_Rotation& rotation) {
+    const float32x4_t euler = Unk_971950(rotation);
+    const f32 degree = nn::util::detail::FloatDegree180 / nn::util::detail::FloatPi;
+    const float32x4_t degrees = vcombine_f32(
+        float32x2_t{degree * vgetq_lane_f32(euler, 0), degree * vgetq_lane_f32(euler, 1)},
+        float32x2_t{degree * vgetq_lane_f32(euler, 2), 0.0f});
+    return degrees - kUnk_970170_Angles;
+}
+inline void Unk_9703c0_Copy(float32x4_t& to, const float32x4_t& from) {
+    reinterpret_cast<Unk_23c4ef0_Vec&>(to) = reinterpret_cast<const Unk_23c4ef0_Vec&>(from);
+}
+// Its matrix as the model has it.
+inline const Unk_971650_Matrix4& Unk_9703c0_Matrix(Unk_970170_Self* self) {
+    if (self->field_c0) {
+        self->field_c0 = false;
+        const Unk_Rows rows = Unk_RowsOf(self->field_a0.v, self->field_d0);
+        self->field_60.field_20 = rows.z;
+        self->field_60.field_30 = self->field_b0;
+        self->field_60.field_0 = rows.x;
+        self->field_60.field_10 = rows.y;
+    }
+    return self->field_60;
+}
+// Where a point of an object is, or the object without one.
+inline float32x4_t Unk_9703c0_PlaceOf(Unk_970170_Self* self, u32 point) {
+    Unk_971650_Matrix4 matrix;
+    bool found = Unk_9773f0(self, point, &matrix);
+    if (!found) {
+        found = Unk_9773f0(self, point - 7 < 3 ? 4 : 5, &matrix);
+        point = 1;
+    }
+    if (!found)
+        return self->Unk_At();
+    matrix = Unk_971650(self, matrix.field_30);
+    float32x4_t place = matrix.field_30;
+    if (point == 0) {
+        const f32 y = vgetq_lane_f32(self->field_3e0, 1);
+        if (y < 0.0f) {
+            const f32 height = y * vgetq_lane_f32(self->field_3f0, 1);
+            place = vsetq_lane_f32(vgetq_lane_f32(place, 1) - height, place, 1);
+        }
+    }
+    return place;
+}
+inline bool Unk_9703c0_Find(Unk_970170_Self* self,
+                            Unk_976120_Result* joint,
+                            Unk_971650_Matrix4* out) {
+    *out = Unk_1f07b50;
+    return Unk_9726e0(reinterpret_cast<Unk_976170_Self*>(self), joint->field_128->field_0, out);
+}
+inline float32x4_t Unk_9703c0_PlaceOf(Unk_970170_Self* self, Unk_976120_Result* joint) {
+    Unk_971650_Matrix4 matrix;
+    if (!Unk_9703c0_Find(self, joint, &matrix))
+        return self->Unk_At();
+    return Unk_971650(self, matrix.field_30).field_30;
+}
+
+// 0x71009703c0: the same for an object that may follow a joint of another one (field_468) or a
+// point of another one (field_488), as long as that one is there and shown.
+void Unk_9703c0(void* p) {
+    Unk_970170_Self* self = static_cast<Unk_970170_Self*>(p);
+    if (self->field_462)
+        return;
+    if (self->field_463)
+        Unk_970170_Face(self);
+    if (self->field_468 != nullptr) {
+        const Unk_239a418_Ref<Unk_239a418_Handle> handle(self->field_468->field_0);
+        if (Unk_9703c0_Lock<Unk_970170_Self>(handle).m_ptr != nullptr &&
+            Unk_9703c0_Shown(Unk_9703c0_Lock<Unk_970170_Self>(handle).m_ptr)) {
+            const Unk_9703c0_Joint* what = self->field_468.get();
+            const Unk_239a418_Ref<Unk_970170_Self> object =
+                Unk_9703c0_Lock<Unk_970170_Self>(handle);
+            Unk_Rows rows;
+            float32x4_t at;
+            if (what->field_8 != nullptr) {
+                at = Unk_23c4ef0_JointRow(what->field_8);
+                rows = Unk_9703c0_FrameOf(what->field_8).rows;
+            } else {
+                at = vdupq_n_f32(0.0f);
+                rows = Unk_9703c0_Unit();
+            }
+            if (what->field_10)
+                self->field_3c0 = Unk_971650(object.m_ptr, at).field_30;
+            if (what->field_11)
+                self->field_440 = Unk_9703c0_AnglesOf({Unk_RotationOf(Unk_9703c0_Unscaled(rows))});
+            if (what->field_14) {
+                if (what->field_8 != nullptr)
+                    self->field_3f0 = what->field_8->field_30;
+            } else if (what->field_13) {
+                self->field_3f0 = Unk_9703c0_ScaleOf(rows);
+            } else if (what->field_12) {
+                Unk_9703c0_Copy(self->field_3f0, object.m_ptr->field_3f0);
+            }
+        } else {
+            self->field_468.reset();
+        }
+    }
+    if (self->field_488 != nullptr) {
+        const Unk_239a418_Ref<Unk_239a418_Handle> handle(self->field_488->field_0);
+        if (Unk_9703c0_Lock<Unk_23c1bf0>(handle).m_ptr != nullptr &&
+            Unk_9703c0_Shown(Unk_9703c0_Lock<Unk_23c1bf0>(handle).m_ptr)) {
+            const Unk_9703c0_Point* what = self->field_488.get();
+            const Unk_239a418_Ref<Unk_23c1bf0> object = Unk_9703c0_Lock<Unk_23c1bf0>(handle);
+            if (what->field_18)
+                self->field_3c0 = what->field_10 != nullptr
+                                      ? Unk_9703c0_PlaceOf(object.m_ptr, what->field_10)
+                                      : Unk_9703c0_PlaceOf(object.m_ptr, what->field_8);
+            if (what->field_1b) {
+                Unk_Rows rows = Unk_9703c0_Unit();
+                if (what->field_10 != nullptr) {
+                    Unk_971650_Matrix4 matrix;
+                    if (Unk_9703c0_Find(object.m_ptr, what->field_10, &matrix)) {
+                        const Unk_971650_Matrix4& by = Unk_9703c0_Matrix(object.m_ptr);
+                        rows = Unk_Multiply(reinterpret_cast<const Unk_Frame&>(matrix),
+                                            reinterpret_cast<const Unk_Frame&>(by))
+                                   .rows;
+                    } else {
+                        rows = Unk_9703c0_FrameOf(what->field_10).rows;
+                    }
+                }
+                self->field_440 = Unk_9703c0_AnglesOf({Unk_RotationOf(Unk_9703c0_Unscaled(rows))});
+            } else if (what->field_19) {
+                Unk_9703c0_Copy(self->field_440, object.m_ptr->field_440);
+            }
+            if (what->field_1a)
+                Unk_9703c0_Copy(self->field_3f0, object.m_ptr->field_3f0);
+        } else {
+            self->field_488.reset();
+        }
+    }
+    Unk_970170_Put(self);
 }
 
 // 0x7100971650

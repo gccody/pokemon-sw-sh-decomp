@@ -55,14 +55,19 @@ struct Unk_976120_Result_120 {
     void* field_1b8;
 };
 struct Unk_976120_Result_128 {
-    u8 _0[0x40];
+    Unk_5cfaf0_Name field_0;
+    u8 _20[0x40 - 0x20];
     s32 field_40;
 };
+PKMN_OFFSET_ASSERT(Unk_976120_Result_128, field_40, 0x40);
 struct Unk_976120_Result {
-    u8 _0[0x120];
+    u8 _0[0x30];
+    float32x4_t field_30;
+    u8 _40[0x120 - 0x40];
     Unk_976120_Result_120* field_120;
     Unk_976120_Result_128* field_128;
 };
+PKMN_OFFSET_ASSERT(Unk_976120_Result, field_120, 0x120);
 struct Unk_971650_Joint {
     u8 _0[0xd0];
     float32x4_t field_d0;
