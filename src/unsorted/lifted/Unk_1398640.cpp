@@ -173,6 +173,7 @@ struct Unk_1399b40_Arg3 {
 };
 struct Unk_239a720 {
     Unk_239a720(void*, u64, bool);
+    u64 Unk_5e8730();
     u64 _0[0x1];
     Unk_1399b40_Arg3* field_8;
     Unk_239a720* field_10;
@@ -206,7 +207,6 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-u64 Unk_5e8730(void*);
 extern u32 Unk_2771620;
 extern Unk_24ba738_Data_0* Unk_24ba738;
 
@@ -271,7 +271,7 @@ u64 Unk_1399b40(void* a0, void* a1, u64 a2, void* a3) {
         *self = nullptr;
     }
     *self = p0;
-    u64 r4 = Unk_5e8730(p0);
+    u64 r4 = p0->Unk_5e8730();
     if (static_cast<u32>(r4) != 0) {
         Unk_239a720* p3 = *self;
         if (p3 != nullptr) {
