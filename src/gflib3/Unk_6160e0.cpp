@@ -4,12 +4,17 @@
 // Unk_ee3500.cpp. Placeholder names: rename once the classes are known.
 #include <algorithm>
 #include <atomic>
+#include <cstring>
 #include <vector>
 
 #include <types.h>
 
+#include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_2399d08.h"
+#include "gflib3/Unk_239c970.h"
+#include "gflib3/Unk_239d4d8.h"
 #include "gflib3/Unk_5e8f80.h"
+#include "gflib3/Unk_613bd0.h"
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
@@ -27,12 +32,18 @@ struct Unk_6160e0_Group {
 };
 PKMN_SIZE_ASSERT(Unk_6160e0_Group, 0x38);
 struct Unk_6160e0_Material {
-    u8 _0[0xa8];
+    u8 _0[0x40];
+    const Unk_239d4d8_Material* field_40;  // what it's made of, in the file
+    u8 _48[0xa8 - 0x48];
     std::vector<Unk_5cfaf0_Name> field_a8;  // its numbers' names
-    u8 _c0[0x4c0 - 0xc0];
+    u8 _c0[0x108 - 0xc0];
+    std::vector<Unk_5cfaf0_Name> field_108;  // its flags' names
+    u8 _120[0x4c0 - 0x120];
 };
 PKMN_SIZE_ASSERT(Unk_6160e0_Material, 0x4c0);
+PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_108, 0x108);
 class Unk_6160e0_Model : public Unk_239a418 {
 public:
     u8 _60[0x290 - 0x60];
@@ -43,29 +54,6 @@ public:
 PKMN_SIZE_ASSERT(Unk_6160e0_Model, 0x2d8);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Model, field_290, 0x290);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Model, field_2c0, 0x2c0);
-
-// The model's materials, each with values of its own.
-struct Unk_6160e0_Slot {
-    u64 _0[0x19];
-};
-PKMN_SIZE_ASSERT(Unk_6160e0_Slot, 0xc8);
-class Unk_613bd0_Slots : public Unk_23c1440 {
-public:
-    Unk_613bd0_Slots(const Unk_23c1460& model, Unk_239a418_Allocator* allocator);
-
-    std::vector<Unk_6160e0_Slot, Unk_2771620_Allocator<Unk_6160e0_Slot>> field_110;
-};
-PKMN_SIZE_ASSERT(Unk_613bd0_Slots, 0x140);
-
-// The model's bones.
-class alignas(16) Unk_239c970 : public Unk_239a4c0 {
-public:
-    explicit Unk_239c970(void* model);
-    ~Unk_239c970() override;
-
-    u8 _58[0x220 - 0x58];
-};
-PKMN_SIZE_ASSERT(Unk_239c970, 0x220);
 
 // Which of its meshes are shown.
 class alignas(16) Unk_239c9d8 : public Unk_239a4c0 {
@@ -79,22 +67,42 @@ PKMN_SIZE_ASSERT(Unk_239c9d8, 0x1d0);
 void Unk_615c50(void* self, u32 index, bool value, u32 channel);
 void Unk_615d70(void* self, u32 index, u32 value);
 
+class Unk_239ca40_368_Item : public Unk_239a418 {
+public:
+    u8 _60[0x1d8 - 0x60];
+    bool field_1d8;  // whether it has changed
+    u32 field_1dc;
+};
+PKMN_OFFSET_ASSERT(Unk_239ca40_368_Item, field_1d8, 0x1d8);
+PKMN_OFFSET_ASSERT(Unk_239ca40_368_Item, field_1dc, 0x1dc);
 struct Unk_239ca40_368 {
-    u64 _0[9];
+    std::vector<Unk_239a418_Ref<Unk_239ca40_368_Item>,
+                Unk_2771620_Allocator<Unk_239a418_Ref<Unk_239ca40_368_Item>>>
+        field_0;
+    u64 _30[3];
 };
 PKMN_SIZE_ASSERT(Unk_239ca40_368, 0x48);
-struct Unk_239ca40_398 {
-    u32 _0[5];
+// Two materials with the same number, and what they're told apart from the others by.
+struct Unk_619d00 {
+    u32 field_0;  // a material,
+    s32 field_4;  // and where its number is
+    u32 field_8;  // the other,
+    s32 field_c;  // and where its own is
+    s32 field_10;
 };
-PKMN_SIZE_ASSERT(Unk_239ca40_398, 0x14);
-struct Unk_239ca40_470 {
-    u64 _0[2];
+PKMN_SIZE_ASSERT(Unk_619d00, 0x14);
+// A matrix.
+struct alignas(16) Unk_61a320_Item {
+    Unk_61a320_Item() {}
+
+    f32 field_0[16];
 };
-PKMN_SIZE_ASSERT(Unk_239ca40_470, 0x10);
-// An index and its value.
+PKMN_SIZE_ASSERT(Unk_61a320_Item, 0x40);
+// Flags, all set at first.
 struct Unk_239ca40_4c8 {
-    s32 field_0 = -1;
-    u32 field_4 = 0;
+    void Unk_Set(u64 flags) { field_0 |= flags; }
+
+    u64 field_0 = 0xffffffff;
 };
 PKMN_SIZE_ASSERT(Unk_239ca40_4c8, 0x8);
 
@@ -108,25 +116,43 @@ public:
     void vf13(const Unk_23c1b18_Arg13* arg) override;
     void vf15() override;
 
-    // The index of a number of a material's, or -1.
-    int Unk_FindNumber(u64 i, const Unk_5cfaf0_Name& name) const {
-        const std::vector<Unk_5cfaf0_Name>& names =
-            static_cast<const Unk_6160e0_Model*>(field_210.field_8.m_ptr)->field_290[i].field_a8;
+    const Unk_6160e0_Material& Unk_GetMaterial(u64 i) const {
+        return static_cast<const Unk_6160e0_Model*>(field_210.field_0.field_8.m_ptr)->field_290[i];
+    }
+    static int Unk_IndexOf(const std::vector<Unk_5cfaf0_Name>& names, const Unk_5cfaf0_Name& name) {
         auto it = std::find(names.begin(), names.end(), name);
         if (it == names.end())
             return -1;
         return static_cast<int>(it - names.begin());
     }
+    // The index of a number of a material's, or -1.
+    int Unk_FindNumber(u64 i, const Unk_5cfaf0_Name& name) const {
+        return Unk_IndexOf(Unk_GetMaterial(i).field_a8, name);
+    }
+    // The index of a flag of a material's, or -1.
+    int Unk_FindFlag(u64 i, const Unk_5cfaf0_Name& name) const {
+        return Unk_IndexOf(Unk_GetMaterial(i).field_108, name);
+    }
+    // Whether a material has a flag that's on.
+    inline bool Unk_HasFlag(u64 i, const Unk_5cfad0_Literal& name) const {
+        const int index = Unk_FindFlag(i, name.Unk_5cfad0());
+        if (index < 0)
+            return false;
+        return Unk_GetMaterial(i).field_40->Unk_2c()->Unk_4()->Get(index)->Unk_6();
+    }
+    const f32& Unk_GetNumber(u64 i, int index) const {
+        return field_210.field_110.at(i).field_50.at(index);
+    }
 
     alignas(16) Unk_23c1440 field_100;
     Unk_613bd0_Slots field_210;
     Unk_239a4c0_Ref<Unk_239c970> field_350;
-    Unk_239a418_Ref<Unk_239a418> field_358;
+    Unk_239a4c0_Ref<Unk_239c6c8> field_358;  // the matrices, for the shaders
     Unk_239a4c0_Ref<Unk_239c9d8> field_360;
     std::vector<Unk_239ca40_368, Unk_2771620_Allocator<Unk_239ca40_368>> field_368;
-    std::vector<Unk_239ca40_398, Unk_2771620_Allocator<Unk_239ca40_398>> field_398;
+    std::vector<Unk_619d00, Unk_2771620_Allocator<Unk_619d00>> field_398;
     Unk_239a820 field_3d0;
-    std::vector<Unk_239ca40_470, Unk_2771620_Allocator<Unk_239ca40_470>> field_470;
+    std::vector<Unk_61a320_Item, Unk_2771620_Allocator<Unk_61a320_Item>> field_470;
     u8 _4a0[0x20];
     f32 field_4c0 = 0.0f;
     f32 field_4c4 = -1.0f;
@@ -140,11 +166,14 @@ PKMN_OFFSET_ASSERT(Unk_239ca40, field_4c4, 0x4c4);
 PKMN_OFFSET_ASSERT(Unk_239ca40, field_4f0, 0x4f0);
 
 extern Unk_239a7d0* Unk_24ba728;
-void Unk_616710(void* self, u32 arg);
+void Unk_616710(void* self, u32 count);
 void Unk_616b60(void* self);
 void Unk_617bc0(void* self, const u64& arg);
 void Unk_61b770(void* self);
 
+extern const Unk_5cfad0_Literal Unk_239cb70 __attribute__((visibility("hidden")));
+extern const Unk_5cfad0_Literal Unk_239cb88 __attribute__((visibility("hidden")));
+extern const Unk_5cfad0_Literal Unk_239cba0 __attribute__((visibility("hidden")));
 extern const Unk_5cfad0_Literal Unk_239cbb8 __attribute__((visibility("hidden")));
 
 // The next number that a model with one takes.
@@ -184,5 +213,52 @@ Unk_239ca40::Unk_239ca40(void* model, u32 arg)
             Unk_615c50(field_360.Get(), mesh.field_0, j == 0, 2);
         }
         Unk_615d70(field_360.Get(), i, 0);
+    }
+}
+
+// 0x7100616710
+void Unk_616710(void* a0, u32 count) {
+    Unk_239ca40* self = static_cast<Unk_239ca40*>(a0);
+    self->field_358 = Unk_NewBuffer<Unk_2399d08_Matrix>(self->field_8, count);
+    for (s32 i = 0; i < 2; ++i)
+        Unk_Fill(self->field_358.Get(), i, count, Unk_ConstantAs<Unk_2399d08_Matrix>(Unk_1f07b90));
+    self->field_470.resize(count);
+    for (u32 i = 0; i < self->field_470.size(); i++)
+        self->field_470[i] = Unk_ConstantAs<Unk_61a320_Item>(Unk_1f07b50);
+    for (Unk_239ca40_368& list : self->field_368) {
+        for (Unk_239a418_Ref<Unk_239ca40_368_Item>& item : list.field_0) {
+            if (item.m_ptr->field_1dc != count) {
+                item.m_ptr->field_1dc = count;
+                item.m_ptr->field_1d8 = true;
+            }
+        }
+    }
+    self->field_4c8[3].Unk_Set(2);
+}
+
+// 0x7100616b60
+void Unk_616b60(void* a0) {
+    Unk_239ca40* self = static_cast<Unk_239ca40*>(a0);
+    const u64 count = self->field_210.field_110.size();
+    for (u64 i = 0; count > i; ++i) {
+        if (!self->Unk_HasFlag(i, Unk_239cb70) || !self->Unk_HasFlag(i, Unk_239cb88))
+            continue;
+        const int index = self->Unk_FindNumber(i, Unk_239cba0.Unk_5cfad0());
+        const f32 number = self->Unk_GetNumber(i, index);
+        for (u64 j = 0; count > j; ++j) {
+            if (self->Unk_HasFlag(j, Unk_239cb70) || self->Unk_HasFlag(j, Unk_239cb88))
+                continue;
+            const int other = self->Unk_FindNumber(j, Unk_239cba0.Unk_5cfad0());
+            if (other >= 0 && number == self->Unk_GetNumber(j, other)) {
+                Unk_619d00 pair;
+                pair.field_0 = i;
+                pair.field_4 = index;
+                pair.field_8 = j;
+                pair.field_c = other;
+                pair.field_10 = Unk_24ba728->field_42c8.Unk_Take();
+                self->field_398.push_back(pair);
+                break;
+            }
+        }
     }
 }

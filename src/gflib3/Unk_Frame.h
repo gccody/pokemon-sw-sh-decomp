@@ -46,23 +46,23 @@ inline Unk_Frame Unk_Invert(Unk_Frame frame) {
     float32x4_t reciprocal = vrecpeq_f32(determinant);
     reciprocal = vmulq_f32(reciprocal, vrecpsq_f32(reciprocal, determinant));
     reciprocal = vmulq_f32(reciprocal, vrecpsq_f32(reciprocal, determinant));
-    uint32x4_t nonzero = vmvnq_u32(vceqq_f32(determinant, vdupq_n_f32(0.0f)));
     Unk_Rows columns = Unk_Transpose(frame.rows);
     float32x4_t cx =
         vfmsq_f32(vmulq_f32(Unk_Swizzle<1, 2, 0, 3>(columns.y), Unk_Swizzle<2, 0, 1, 3>(columns.z)),
                   Unk_Swizzle<1, 2, 0, 3>(columns.z), Unk_Swizzle<2, 0, 1, 3>(columns.y));
+    float32x4_t x = vmulq_f32(reciprocal, cx);
     float32x4_t cy =
         vfmsq_f32(vmulq_f32(Unk_Swizzle<1, 2, 0, 3>(columns.z), Unk_Swizzle<2, 0, 1, 3>(columns.x)),
                   Unk_Swizzle<1, 2, 0, 3>(columns.x), Unk_Swizzle<2, 0, 1, 3>(columns.z));
+    float32x4_t y = vmulq_f32(reciprocal, cy);
     float32x4_t cz =
         vfmsq_f32(vmulq_f32(Unk_Swizzle<1, 2, 0, 3>(columns.x), Unk_Swizzle<2, 0, 1, 3>(columns.y)),
                   Unk_Swizzle<1, 2, 0, 3>(columns.y), Unk_Swizzle<2, 0, 1, 3>(columns.x));
-    float32x4_t x = vmulq_f32(reciprocal, cx);
-    float32x4_t y = vmulq_f32(reciprocal, cy);
     float32x4_t z = vmulq_f32(reciprocal, cz);
     float32x4_t place = vnegq_f32(vmulq_laneq_f32(x, frame.place, 0));
     place = vfmsq_f32(place, y, vdupq_laneq_f32(frame.place, 1));
     place = vfmsq_f32(place, z, vdupq_laneq_f32(frame.place, 2));
+    uint32x4_t nonzero = vmvnq_u32(vceqq_f32(determinant, vdupq_n_f32(0.0f)));
     Unk_Frame result;
     result.rows.x = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(x), nonzero));
     result.rows.y = vreinterpretq_f32_u32(vandq_u32(vreinterpretq_u32_f32(y), nonzero));

@@ -410,13 +410,6 @@ template void Unk_2771620_Vector<Unk_239a418_Ref2<Unk_143dd90>>::__push_back_slo
 
 // Four-byte elements.
 
-// 0x71006154d0
-struct Unk_6154d0 {
-    u32 field_0;
-};
-template void Unk_2771620_Vector<Unk_6154d0>::__push_back_slow_path<Unk_6154d0 const&>(
-    Unk_6154d0 const&);
-
 // 0x71006cd9d0
 template void Unk_2771620_Vector<u32>::__push_back_slow_path<u32 const&>(u32 const&);
 
