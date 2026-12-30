@@ -156,7 +156,9 @@ struct Unk_NodeA {
     virtual u32 vf39();
     virtual void vf40();
     virtual void vf41(void* a1, void* a2, bool a3);
-    virtual void vf42();
+    // Collects its settings and those of the nodes above it.
+    virtual u32 vf42(void* params, u32 which, void* a3, const Unk_NodeKey* key, void* a5, void* a6,
+                     bool a7, Unk_2382098* last);
     virtual void vf43(u32 a1, void* a2, u32 a3, f32 a4, u32 a5, u32 a6);
     virtual void vf44();
     virtual void vf45(void* a1, u32 a2, u32 a3);
@@ -624,6 +626,12 @@ public:
     virtual u32 vf71(Unk_NodeArg71* a1);
     virtual void vf72();
     virtual void vf73(u32 a1);  // 0x710034c1a0, inline
+
+    // Whether one of these settings is the node's own.
+    bool HasOwn() const {
+        return field_98_22 || field_98_23 || field_98_24 || field_98_25 || field_98_30 ||
+               field_98_31;
+    }
 
     // What slots 61 and 62 answer for a property: they differ in the answer
     // for the properties this class doesn't know.
