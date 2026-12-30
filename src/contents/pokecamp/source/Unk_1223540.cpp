@@ -58,6 +58,7 @@ public:
     void vf0() override;
     void vf1() override;
 };
+PKMN_SIZE_ASSERT(Unk_23983c0, 0x110);
 
 struct Unk_1223540_Files {
     u8 _0[0x10];
@@ -69,6 +70,7 @@ struct Unk_1223540_Names {
     u8 _0[0x120];
     u8 field_120[1];
 };
+PKMN_OFFSET_ASSERT(Unk_1223540_Names, field_120, 0x120);
 
 // The camp's object that it's put next to.
 class Unk_1223540_Object : public Unk_239a418 {

@@ -39,6 +39,7 @@ struct Unk_12f0120_Texture {
     u8 _0[0x60];
     u8 field_60[1];
 };
+PKMN_OFFSET_ASSERT(Unk_12f0120_Texture, field_60, 0x60);
 
 struct Unk_12f0120_Material {
     u8 _0[0x178];
