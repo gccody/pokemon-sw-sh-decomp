@@ -30,15 +30,25 @@ public:
     void vf1() override;
 };
 
+// A vector of four floats, copied whole (as in src/unsorted/Unk_23c1a68.h).
+struct Unk_23c1a68_Vec {
+    float32x4_t field_0;
+};
+
 // The files the camp has loaded.
 struct Unk_11c43c0_Files {
     u8 _0[0x10];
     Unk_23c14a0 field_10[21];
 };
 struct Unk_11c43c0_Resources : Unk_239a418 {
-    u8 _60[0x198 - 0x60];
+    u8 _60[0xb0 - 0x60];
+    Unk_23c1a68_Vec field_b0;  // where the games are
+    u8 _c0[0x190 - 0xc0];
+    Unk_239a418_Ref<Unk_239a418> field_190;
     Unk_239a418_Ref<Unk_239a418> field_198;
-    u8 _1a0[0x458 - 0x1a0];
+    u8 _1a0[0x3f8 - 0x1a0];
+    Unk_11c43c0_Files* field_3f8;
+    u8 _400[0x458 - 0x400];
     Unk_11c43c0_Files* field_458;
 };
 PKMN_OFFSET_ASSERT(Unk_11c43c0_Resources, field_198, 0x198);
@@ -52,16 +62,14 @@ public:
     u8 field_90[0x2a4];
     u8 _334[0x350 - 0x334];
     Unk_239a418* field_350;  // the camera
-    u8 _358[0x3c0 - 0x358];
+    u8 _358[0x370 - 0x358];
+    Unk_239a418_Ref<Unk_11c43c0_Resources> field_370;
+    u8 _378[0x3c0 - 0x378];
     Unk_239a418_Ref<Unk_11c43c0_Resources> field_3c0;
 };
 PKMN_OFFSET_ASSERT(Unk_241cb78, field_350, 0x350);
 PKMN_OFFSET_ASSERT(Unk_241cb78, field_3c0, 0x3c0);
 
-// A vector of four floats, copied whole (as in src/unsorted/Unk_23c1a68.h).
-struct Unk_23c1a68_Vec {
-    float32x4_t field_0;
-};
 // The node the game hangs on: the part of it used here.
 class Unk_23c1a68 : public Unk_239a418 {
 public:
@@ -96,7 +104,16 @@ public:
         if (camera != nullptr)
             Unk_241c218_Ref::Add(camera);
     }
-    ~Unk_11c43c0_CameraRef() {
+    ~Unk_11c43c0_CameraRef() { Unk_Clear(); }
+    Unk_11c43c0_CameraRef() : m_ptr(nullptr) {}
+    Unk_11c43c0_CameraRef& operator=(Unk_11c43c0_CameraRef&& other) {
+        Unk_239a418* camera = other.m_ptr;
+        other.m_ptr = nullptr;
+        Unk_Clear();
+        m_ptr = camera;
+        return *this;
+    }
+    void Unk_Clear() {
         if (m_ptr != nullptr) {
             Unk_241c218_Ref::Drop(m_ptr);
             m_ptr = nullptr;
