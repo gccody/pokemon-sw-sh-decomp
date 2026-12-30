@@ -4,12 +4,13 @@
 #include <types.h>
 
 struct Unk_e42280;
+struct Unk_e42290_Self;
 struct Unk_da62b0_Self {
     u64 _0[0xd];
     u32 field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_da62b0_Self, field_68, 0x68);
-void Unk_e42290(void*);
+void Unk_e42290(Unk_e42290_Self*);
 bool Unk_e42280_check(const Unk_e42280*);
 extern void* Unk_27dc880;
 
@@ -20,7 +21,7 @@ u32 Unk_da62b0(void* a0) {
     u32 v1;
     if (v0 == 0) {
         void* p0 = Unk_27dc880;
-        Unk_e42290(p0);
+        Unk_e42290(static_cast<Unk_e42290_Self*>(p0));
         if (Unk_e42280_check(static_cast<const Unk_e42280*>(p0))) {
             ++self->field_68;
             v1 = 1;
