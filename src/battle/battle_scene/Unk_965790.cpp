@@ -1,6 +1,7 @@
 // Scope: common
 //
-// Sets the lock bits 0x9 and 0x11 of every object the battle's scene keeps.
+// Two functions of the battle's view system: one starts or stops the low tone of the Pokemon's
+// voices, the other sets the lock bits 0x9 and 0x11 of every object the scene keeps.
 // Placeholder names: rename once the classes are known.
 #include <vector>
 
@@ -59,7 +60,12 @@ struct Unk_965790_Objects {
 };
 PKMN_OFFSET_ASSERT(Unk_965790_Objects, field_100, 0x100);
 
-class Unk_965790_Model : public Unk_239a418 {};
+class Unk_965790_Model : public Unk_239a418 {
+public:
+    u8 _60[0x554 - 0x60];
+    u32 field_554;
+};
+PKMN_OFFSET_ASSERT(Unk_965790_Model, field_554, 0x554);
 
 class Unk_965790_Part : public Unk_239a418 {
 public:
@@ -94,6 +100,43 @@ struct Unk_965790_Parts {
 };
 PKMN_OFFSET_ASSERT(Unk_965790_Parts, field_b0, 0xb0);
 
+struct Unk_24ba5a8_Data_0 {
+    u8 _0[0x88];
+    Unk_239a418_Ref<Unk_239a418> field_88;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0, field_88, 0x88);
+extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
+struct Unk_24ba4f0_Data {
+    u8 _0[0x108];
+    u8 field_108[8];
+};
+extern Unk_24ba4f0_Data* Unk_24ba4f0;
+struct Unk_23a8100_Self;
+void Unk_c5ac60(void*, u32, u32);
+bool Unk_9516b0(void*, u32);
+void Unk_ce6060(void*, u32, u32, void*, u64);
+u32 Unk_794330(Unk_23a8100_Self* sound, const void* name);
+
+static inline void Unk_965220_Show(Unk_23c4ef0_Screen* screen,
+                                   u32 arg1,
+                                   u32 arg2,
+                                   Unk_239a418_Ref<Unk_239a418> arg3,
+                                   void* arg4) {
+    Unk_ce6060(screen, arg1, arg2, &arg3, reinterpret_cast<u64>(arg4));
+}
+static inline void Unk_965220_SetAll(Unk_965790_Parts* parts, u32 value) {
+    for (Unk_965790_Part* const& part : parts->field_b0) {
+        if (part->vf17())
+            continue;
+        if (Unk_965790_Model* model = part->Unk_Cast<Unk_965790_Model, Unk_23eb8e0>())
+            model->field_554 = value;
+    }
+}
+// A temporary, to pass by pointer.
+template <class T>
+inline T& Unk_Temporary(T&& value) {
+    return value;
+}
 static inline void Unk_965790_Set(void* object, bool value, u64 bits) {
     Unk_619130(object, value, &bits);
 }
@@ -129,6 +172,40 @@ inline T* Unk_965790_Cast(Unk_239a498* interface) {
     if (!Unk_IsKind<K>(interface->vf_type()))
         return nullptr;
     return static_cast<T*>(interface);
+}
+
+// 0x7100965220
+void Unk_23c4ef0_Owner::Unk_965220(bool arg1, u32 pos) {
+    if (!field_14c1 && !field_14c2)
+        return;
+    if (arg1) {
+        if (Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get()->field_7c == 1)
+            return;
+    } else {
+        if (Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get()->field_7c == 0)
+            return;
+    }
+    Unk_c5ac60(Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get(), 0, 1);
+    Unk_c5ac60(Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get(), 1, 1);
+    Unk_c5ac60(Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get(), 2, 1);
+    Unk_c5ac60(Unk_239a418_Ref2<Unk_23c4ef0_Filter>(field_1e18->field_3e8).Get(), 3, 1);
+    if (arg1) {
+        Unk_965220_Show(field_1e18, true, true, Unk_24ba5a8->field_88, field_5c0);
+        if (field_14c1) {
+            Unk_965220_SetAll(static_cast<Unk_965790_Parts*>(field_5b8), 1);
+            Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108),
+                       &Unk_Temporary(Unk_d0c0_String("Play_PM_G_Lowtone").Unk_5cfaf0()));
+        }
+    } else if (field_14c1) {
+        if (!Unk_9516b0(this, pos)) {
+            Unk_965220_Show(field_1e18, false, false, Unk_24ba5a8->field_88, field_5c0);
+            Unk_965220_SetAll(static_cast<Unk_965790_Parts*>(field_5b8), 0);
+            Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108),
+                       &Unk_Temporary(Unk_d0c0_String("Stop_PM_G_Lowtone").Unk_5cfaf0()));
+        }
+    } else {
+        Unk_965220_Show(field_1e18, false, false, Unk_24ba5a8->field_88, field_5c0);
+    }
 }
 
 // 0x7100965790

@@ -26,11 +26,33 @@ struct Unk_762fd0;
 struct Unk_ed32d0_Env;
 struct Unk_94be20_920;
 
+// What Unk_23c4ef0_Screen holds.
+class Unk_23c4ef0_Filter : public Unk_239a418 {
+public:
+    u8 _60[0x7c - 0x60];
+    u32 field_7c;
+};
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Filter, field_7c, 0x7c);
+// What the view system holds at +0x1e18.
+struct Unk_23c4ef0_Screen {
+    u8 _0[0x3e8];
+    Unk_239a418_Ref<Unk_23c4ef0_Filter> field_3e8;
+};
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Screen, field_3e8, 0x3e8);
+
 // What the view system holds at +0x4e8.
 struct Unk_23c4ef0_Flags {
     u8 _0[0x71];
     bool field_71;
 };
+
+// What the view system holds at +0x450 to +0x490: a direction of length 1 (+0x80).
+struct Unk_23c4ef0_Way {
+    u8 _0[0x80];
+    float32x4_t field_80;
+    Unk_23c4ef0_Vec field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Way, field_90, 0x90);
 
 // Four floats with 4-byte alignment: copies go through two general
 // registers, the second word stored first.
@@ -532,7 +554,7 @@ public:
     virtual s32 vf266();
     virtual s32 vf267();
     virtual void vf268();
-    virtual void vf269();
+    virtual bool vf269();
     virtual void vf270();
     virtual void vf271();
     virtual bool vf272(u32 arg1);
@@ -589,7 +611,7 @@ public:
     virtual void vf323();
     virtual void vf324();
     virtual void vf325();
-    virtual void vf326();
+    virtual void* vf326();
     virtual void vf327();
     virtual void vf328();
     virtual void vf329();
@@ -661,9 +683,18 @@ public:
     u8 _e0[0x3f8 - 0xe0];
     Unk_239a418_Ref<Unk_ed32d0_Env> field_3f8;  // the environments (Unk_ed32d0.h)
     Unk_239a418_Ref<Unk_ed32d0_Env> field_400;
-    u8 _408[0x458 - 0x408];
-    void* field_458;
-    u8 _460[0x4a8 - 0x460];
+    u8 _408[0x448 - 0x408];
+    Unk_239a418_Ref<Unk_239a418> field_448;
+    Unk_23c4ef0_Way* field_450;
+    Unk_23c4ef0_Way* field_458;
+    Unk_23c4ef0_Way* field_460;
+    Unk_23c4ef0_Way* field_468;
+    Unk_23c4ef0_Way* field_470;
+    Unk_23c4ef0_Way* field_478;
+    Unk_23c4ef0_Way* field_480;
+    Unk_23c4ef0_Way* field_488;
+    Unk_23c4ef0_Way* field_490;
+    u8 _498[0x4a8 - 0x498];
     Unk_23c4ef0_Light* field_4a8;
     u8 _4b0[0x4c8 - 0x4b0];
     Unk_23c4ef0_Light* field_4c8;
@@ -694,7 +725,11 @@ public:
     Unk_94be20_920* field_920;
     u8 _928[0xb98 - 0x928];
     bool field_b98;
-    u8 _b99[0x16fc - 0xb99];
+    bool field_b99;
+    u8 _b9a[0x14c1 - 0xb9a];
+    bool field_14c1;
+    bool field_14c2;
+    u8 _14c3[0x16fc - 0x14c3];
     u32 field_16fc[2];
     u32 field_1704;
     u8 _1708[0x1754 - 0x1708];
@@ -711,14 +746,23 @@ public:
     u8 _17d6[0x17e0 - 0x17d6];
     Unk_23c4ef0_Vec field_17e0;
     Unk_23c4ef0_Vec field_17f0;
-    u8 _1800[0x1f40 - 0x1800];
+    u8 _1800[0x1e18 - 0x1800];
+    Unk_23c4ef0_Screen* field_1e18;
+    u8 _1e20[0x1f30 - 0x1e20];
+    bool field_1f30;
+    u32 field_1f34;
+    u8 _1f38[0x1f40 - 0x1f38];
     Unk_23c4ef0_Range field_1f40[3];
+    u8 _1f70[0x1fe8 - 0x1f70];
+    u32 field_1fe8;
 };
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_b8, 0xb8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_3f8, 0x3f8);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_448, 0x448);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_458, 0x458);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_490, 0x490);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_4a8, 0x4a8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_4c8, 0x4c8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_508, 0x508);
@@ -733,6 +777,7 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_6a0, 0x6a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_800, 0x800);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_920, 0x920);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_b98, 0xb98);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_14c1, 0x14c1);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_16fc, 0x16fc);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1704, 0x1704);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1754, 0x1754);
@@ -741,4 +786,7 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17a0, 0x17a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17d4, 0x17d4);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17d5, 0x17d5);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17e0, 0x17e0);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1e18, 0x1e18);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f40, 0x1f40);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f30, 0x1f30);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1fe8, 0x1fe8);
