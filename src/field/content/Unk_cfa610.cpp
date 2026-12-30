@@ -10,23 +10,18 @@
 // that gives back (+0xa0, +0xb0: (0, 0, 0, 1) when made). Placeholder names:
 // rename once the classes are known.
 #include <arm_neon.h>
+#include <math.h>
 
 #include <types.h>
 
+#include "field/content/Unk_cfa610.h"
 #include "gflib3/Unk_1f07ae0.h"
 #include "gflib3/Unk_239a418_Make.h"
+#include "gflib3/Unk_VectorMath.h"
 #include "unsorted/Unk_d0c0.h"
 
-// A vector of four floats held in a NEON register.
-struct Unk_cfa610_Vector {
-    float32x4_t value;
-};
-PKMN_SIZE_ASSERT(Unk_cfa610_Vector, 0x10);
-
-// The rotation (0, 0, 0, 1) (src/contents/pokecamp/source/Unk_1172690.h).
-
 // The type Unk_23e4fa0's and Unk_23e5078's types derive from (and those of the
-// classes after them: src/unsorted/virtual/Unk_cfc100.cpp).
+// classes after them: Unk_cfc100.cpp).
 // Inline (its guard and storage are weak), but its callers call it.
 struct Unk_27dbd10 {
     // 0x7100cfac80
@@ -36,102 +31,6 @@ struct Unk_27dbd10 {
     }
 };
 
-struct Unk_cfa610_Model;
-
-// A joint's local transform: its translation at +0x20 (0x710065cd90 sets it).
-struct Unk_65cd90 {
-    Unk_cfa610_Vector field_0;
-    Unk_cfa610_Vector field_10;
-    Unk_cfa610_Vector field_20;
-};
-PKMN_SIZE_ASSERT(Unk_65cd90, 0x30);
-
-// What 0x710065cd90 sets the translation to.
-struct Unk_65cd90_arg1 {
-    float32x4_t value;
-};
-PKMN_SIZE_ASSERT(Unk_65cd90_arg1, 0x10);
-
-void Unk_65cd90_set(Unk_65cd90* self, const Unk_65cd90_arg1* value);
-
-// What a joint is made from: its name's hash, its index and its parent's, and
-// the masks (one word per word of the model's) of the joints that move with it.
-struct Unk_cfa610_JointData {
-    u64 field_0;
-    u8 _8[0x38];
-    s32 field_40;
-    s32 field_44;
-    u8 _48[0x80];
-    const u32* field_c8;
-};
-PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_40, 0x40);
-PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_44, 0x44);
-PKMN_OFFSET_ASSERT(Unk_cfa610_JointData, field_c8, 0xc8);
-
-// A joint of a model, 0x130 bytes: its local transform, its matrix (rows, the
-// last the translation) and the model it's in.
-struct Unk_cfa610_Joint {
-    u8 _0[0x30];
-    Unk_65cd90 field_30;
-    u8 _60[0x40];
-    float32x4_t field_a0[4];
-    u8 _e0[0x40];
-    Unk_cfa610_Model* field_120;
-    const Unk_cfa610_JointData* field_128;
-};
-PKMN_SIZE_ASSERT(Unk_cfa610_Joint, 0x130);
-PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_a0, 0xa0);
-PKMN_OFFSET_ASSERT(Unk_cfa610_Joint, field_120, 0x120);
-
-// 0x7100612ef0, not decompiled: the index of the model's joint of that name, or
-// -1. NON_MATCHING callers: its name (_Z10Unk_612ef0m) has one parameter.
-s32 Unk_612ef0(const Unk_cfa610_Model* model, const Unk_5cfaf0_Name& name);
-// 0x7100612f70, not decompiled: brings the joint's matrix up to date.
-void Unk_612f70(Unk_cfa610_Model* model, s32 index);
-
-// A model: its matrix (rows, the last the translation), its joints and the
-// words of the joints whose matrices are out of date.
-struct Unk_cfa610_Model {
-    u8 _0[0x60];
-    float32x4_t field_60[4];
-    u8 _a0[0x118];
-    Unk_cfa610_Joint* field_1b8;
-    Unk_cfa610_Joint* field_1c0;
-    u8 _1c8[0x20];
-    u32* field_1e8;
-    u32* field_1f0;
-};
-PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_1b8, 0x1b8);
-PKMN_OFFSET_ASSERT(Unk_cfa610_Model, field_1e8, 0x1e8);
-
-// A row times a matrix's rotation (its first three rows).
-static inline float32x4_t Unk_Rotate(float32x4_t row, const float32x4_t* m) {
-    float32x4_t r = vmulq_laneq_f32(m[0], row, 0);
-    r = vfmaq_laneq_f32(r, m[1], row, 1);
-    return vfmaq_laneq_f32(r, m[2], row, 2);
-}
-
-// The rotation of a joint's matrix in the model's space: its rows times the
-// model's.
-static inline void Unk_JointRotation(Unk_cfa610_Model* model, s32 index, float32x4_t* rows) {
-    Unk_612f70(model, index);
-    const float32x4_t* joint = model->field_1b8[index].field_a0;
-    for (int i = 0; i < 3; ++i)
-        rows[i] = Unk_Rotate(joint[i], model->field_60);
-}
-
-// Moves a joint, and marks the joints that move with it out of date.
-static inline void Unk_SetTranslation(Unk_cfa610_Model* model,
-                                      s32 index,
-                                      const Unk_65cd90_arg1& value) {
-    Unk_65cd90_set(&model->field_1b8[index].field_30, &value);
-    const Unk_cfa610_JointData* data = model->field_1b8[index].field_128;
-    for (u64 i = 0; i < static_cast<u64>(model->field_1f0 - model->field_1e8); ++i)
-        model->field_1e8[i] |= data->field_c8[i];
-}
-
 // What 0x7100cfb4d0 gives back: two rotations.
 struct Unk_cfb4d0_Result {
     Unk_cfa610_Vector field_0;
@@ -139,16 +38,123 @@ struct Unk_cfb4d0_Result {
 };
 PKMN_SIZE_ASSERT(Unk_cfb4d0_Result, 0x20);
 
-// 0x7100cfb4d0, not decompiled: three of the model's joint indices, the time
-// step and the two vectors, to the two rotations.
+// A point times a matrix.
+static inline float32x4_t Unk_Transform(float32x4_t point, const float32x4_t* matrix) {
+    const float32x4_t m[4] = {matrix[0], matrix[1], matrix[2], matrix[3]};
+    return vaddq_f32(m[3], Unk_RotateRow(point, m));
+}
+
+// Where a joint is, in the world's space.
+static inline float32x4_t Unk_PositionOf(const Unk_cfa610_Model* model, s32 index) {
+    return Unk_Transform(model->field_1b8[index].field_a0[3], model->field_60);
+}
+static inline float32x4_t Unk_PositionOf(const Unk_cfa610_Joint& joint) {
+    Unk_cfa610_Model* model = joint.field_120;
+    s32 index = joint.field_128->field_40;
+    Unk_612f70(model, index);
+    return Unk_PositionOf(model, index);
+}
+
+// The matrix from the world's space to a joint's.
+static inline void Unk_InverseOf(Unk_cfa610_Model* model, s32 index, float32x4_t* inverse) {
+    Unk_612f70(model, index);
+    const float32x4_t* matrix = model->field_1b8[index].field_a0;
+    const float32x4_t joint[4] = {matrix[0], matrix[1], matrix[2], matrix[3]};
+    const float32x4_t by[4] = {model->field_60[0], model->field_60[1], model->field_60[2],
+                               model->field_60[3]};
+    float32x4_t rows[3];
+    for (int i = 0; i < 3; ++i)
+        rows[i] = Unk_RotateRow(joint[i], by);
+    float32x4_t position = Unk_Transform(joint[3], by);
+    Unk_Transpose(rows);
+    inverse[0] = rows[0];
+    inverse[1] = rows[1];
+    inverse[2] = rows[2];
+    inverse[3] = vsubq_f32(vdupq_n_f32(0.0f), Unk_RotateRow(position, rows));
+}
+
+// A rotation by twice the angle about an axis.
+static inline float32x4_t Unk_RotationAbout(float32x4_t axis, f32 half) {
+    f32 cosine = cosf(half);
+    f32 sine = sinf(half);
+    return float32x4_t{sine * axis[0], sine * axis[1], sine * axis[2], cosine};
+}
+
+// 0x7100cfb4d0: turns the first two of three joints (a leg's) so that the third
+// gets to the target: the first about the axis its bones bend round (the pole's
+// when they're straight), by the law of cosines, then the second towards the
+// target. Each turns a step from its own rotation, and the turns are given back.
 void Unk_cfb4d0(Unk_cfa610_Model* model,
                 s32 index0,
                 s32 index1,
                 s32 index2,
+                const Unk_cfa610_Vector& target,
+                const Unk_cfa610_Vector& pole,
                 f32 step,
-                const Unk_cfa610_Vector& vector0,
-                const Unk_cfa610_Vector& vector1,
-                Unk_cfb4d0_Result* result);
+                Unk_cfb4d0_Result* result) {
+    Unk_cfa610_Joint* joints = model->field_1b8;
+    u32 count = model->field_1c0 - joints;
+    if (static_cast<u32>(index0) >= count || static_cast<u32>(index1) >= count ||
+        static_cast<u32>(index2) >= count)
+        return;
+    const f32 straight = 0.999999f;
+    f32 upper =
+        Unk_Length(vsubq_f32(Unk_PositionOf(joints[index1]), Unk_PositionOf(joints[index0])));
+    f32 lower =
+        Unk_Length(vsubq_f32(Unk_PositionOf(joints[index2]), Unk_PositionOf(joints[index1])));
+    {
+        float32x4_t inverse[4];
+        Unk_InverseOf(model, index0, inverse);
+        float32x4_t to = Unk_Transform(target.value, inverse);
+        f32 x = to[0];
+        f32 height = sqrtf(to[1] * to[1] + to[2] * to[2]);
+        f32 xx = x * x;
+        f32 hh = height * height;
+        f32 uu = upper * upper;
+        f32 ll = lower * lower;
+        f32 cosine = (hh + xx - uu - ll) / (2.0f * upper * lower);
+        cosine = cosine < -1.0f ? -1.0f : cosine;
+        cosine = cosine > 1.0f ? 1.0f : cosine;
+        f32 sine = sinf(acosf(cosine));
+        f32 inner = lower * sine / (upper + lower * cosine);
+        f32 outer = height / x;
+        f32 angle = atanf((outer - inner) / (outer * inner + 1.0f));
+        float32x4_t end = Unk_Transform(Unk_PositionOf(joints[index2]), inverse);
+        Unk_612f70(model, index1);
+        float32x4_t middle = Unk_Transform(Unk_PositionOf(model, index1), inverse);
+        float32x4_t a = Unk_Normalize(end);
+        float32x4_t b = Unk_Normalize(middle);
+        float32x4_t axis;
+        if (Unk_Sum(vmulq_f32(a, b)) >= straight)
+            axis = pole.value;
+        else
+            axis = Unk_Normalize(Unk_Cross(a, b));
+        Unk_cfa610_Vector rotation = {Unk_RotationAbout(axis, angle * -0.5f)};
+        rotation.value = Unk_65d220(Unk_1f07bd0, rotation.value, step);
+        Unk_cfa610_Vector turned = {
+            Unk_Multiply(rotation.value, joints[index0].field_30.field_10.value)};
+        Unk_SetRotation(model, index0, turned);
+        result->field_0 = rotation;
+    }
+    {
+        float32x4_t inverse[4];
+        Unk_InverseOf(model, index1, inverse);
+        float32x4_t to = Unk_Transform(target.value, inverse);
+        float32x4_t end = Unk_Transform(Unk_PositionOf(joints[index2]), inverse);
+        float32x4_t axis = Unk_Normalize(Unk_Cross(end, to));
+        f32 cosine = Unk_Sum(vmulq_f32(Unk_Normalize(to), Unk_Normalize(end)));
+        if (cosine >= straight) {
+            axis = pole.value;
+            cosine = 1.0f;
+        }
+        Unk_cfa610_Vector rotation = {Unk_RotationAbout(axis, acosf(cosine) * 0.5f)};
+        rotation.value = Unk_65d220(Unk_1f07bd0, rotation.value, step);
+        Unk_cfa610_Vector turned = {
+            Unk_Multiply(rotation.value, joints[index1].field_30.field_10.value)};
+        Unk_SetRotation(model, index1, turned);
+        result->field_10 = rotation;
+    }
+}
 
 // claims Unk_23e4fa0
 class Unk_23e4fa0 : public Unk_239a418 {
@@ -210,9 +216,6 @@ void Unk_23e4fa0::vf10() {
 }
 
 // 0x7100cfa8a0
-// NON_MATCHING: Unk_612ef0's name has one parameter (a u64), where it takes
-// the model and the name. Besides the call, the rotation's registers and the
-// transpose's zips are allocated and ordered differently (the same operations).
 void Unk_23e4fa0::vf11(Unk_cfa610_Model* model, f32 step) {
     if (!vf8())
         return;
@@ -223,15 +226,9 @@ void Unk_23e4fa0::vf11(Unk_cfa610_Model* model, f32 step) {
     const Unk_cfa610_Joint& parent = model->field_1b8[joint.field_128->field_44];
     float32x4_t rows[3];
     Unk_JointRotation(parent.field_120, parent.field_128->field_40, rows);
-    // The offset, from the parent's space (the rotation's transpose, its last
-    // row zero).
-    float32x4_t zero = vdupq_n_f32(0.0f);
-    float32x4_t a = vzip1q_f32(rows[0], rows[2]);
-    float32x4_t b = vzip1q_f32(rows[1], zero);
-    float32x4_t c = vzip2q_f32(rows[0], rows[2]);
-    float32x4_t d = vzip2q_f32(rows[1], zero);
-    float32x4_t transpose[3] = {vzip1q_f32(a, b), vzip2q_f32(a, b), vzip1q_f32(c, d)};
-    float32x4_t offset = Unk_Rotate(field_60.value, transpose);
+    // The offset, from the parent's space.
+    Unk_Transpose(rows);
+    float32x4_t offset = Unk_RotateRow(field_60.value, rows);
     Unk_65cd90_arg1 translation = {
         vaddq_f32(joint.field_30.field_20.value, vmulq_n_f32(offset, step))};
     Unk_SetTranslation(joint.field_120, joint.field_128->field_40, translation);
@@ -335,7 +332,7 @@ void Unk_23e5078::vf11(Unk_cfa610_Model* model, f32 step) {
     if (!vf8())
         return;
     Unk_cfb4d0_Result result;
-    Unk_cfb4d0(model, field_60, field_64, field_68, step, field_70, field_80, &result);
+    Unk_cfb4d0(model, field_60, field_64, field_68, field_70, field_80, step, &result);
     field_a0 = result.field_0;
     field_b0 = result.field_10;
 }
