@@ -235,14 +235,14 @@ struct Unk_987500_Self {
 };
 
 // 0x7100987500
-// NON_MATCHING: the callable's four functions are stored in another order (the third first).
 void Unk_987500(Unk_987500_Self* self, Unk_27771c8* const* owner) {
     if (*owner == nullptr)
         return;
     Unk_23f7d18* object = Unk_59bee0(*owner, Unk_59bee0_Tag<Unk_23f7d18>());
     if (object == nullptr)
         return;
+    void* target = self->field_8;
     Unk_Callable80 callable(Unk_983150_Capture0{*self->field_10}, Unk_9875a0, Unk_9875b0_update,
                             Unk_9875c0_set, Unk_9875e0_set);
-    Unk_ede170(object, self->field_8, &callable);
+    Unk_ede170(object, target, &callable);
 }

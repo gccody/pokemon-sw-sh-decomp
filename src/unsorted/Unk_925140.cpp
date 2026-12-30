@@ -92,7 +92,6 @@ inline void Unk_9252c0_Show(Unk_925140_Self_628* object, bool shown, u64 value) 
 }
 
 // 0x71009252c0
-// NON_MATCHING: the last two names are stored to the stack in the other order.
 void Unk_9252c0(void* view,
                 void* a1,
                 u32 kind,
@@ -103,8 +102,10 @@ void Unk_9252c0(void* view,
                 Unk_9252c0_Name a7) {
     Unk_9252c0_Side* side = static_cast<Unk_9252c0_Side*>(a1);
     u8* root = *static_cast<u8**>(view);
+    const Unk_9252c0_Name& play = second ? a6 : a7;
+    const Unk_9252c0_Name& stop = second ? a7 : a6;
     Unk_925140_Self_628* object = side->field_8;
-    Unk_9252c0_Motion motion = {second ? a6 : a7, second ? a7 : a6, root + 0x100};
+    Unk_9252c0_Motion motion = {play, stop, root + 0x100};
     u32 state;
     switch (kind) {
         case 1:
