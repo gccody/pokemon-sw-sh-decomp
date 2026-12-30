@@ -4,6 +4,7 @@
 // 0x71023d4038) start with (slot 7). The rest of both is under src/unsorted, declared without
 // their bases, so the slots are written as free functions over them (as Unk_bb1690.cpp's).
 // Placeholder names: rename once the classes are known.
+#include <nn/time.h>
 #include <new>
 
 #include "contents/common/views.h"
@@ -27,6 +28,12 @@ public:
     Unk_bbaf40_Callable(C call, D dispose, P copy, M move, A a) {
         ::new (static_cast<void*>(field_20)) A(a);
         Unk_SetOps(call, dispose, copy, move);
+    }
+    Unk_bbaf40_Callable(const Unk_bbaf40_Callable& other) {
+        if (other.field_0.field_10) {
+            other.field_0.field_10(other.field_20, field_20);
+            field_0 = other.field_0;
+        }
     }
     ~Unk_bbaf40_Callable() { Unk_Reset(); }
 
@@ -102,17 +109,29 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_bbaf40_Optional<Unk_239a418_Ref<Unk_239a418>>, 0x10);
 
+// When a competition starts and ends.
+struct Unk_bbaf40_Period {
+    nn::time::CalendarTime field_0;
+    nn::time::CalendarTime field_8;
+};
+
 // The competition the app keeps.
 class Unk_23d2c28 : public Unk_239a418 {
 public:
     u8 _60[0x70 - 0x60];
     Unk_bbaf40_Optional<Unk_239a418_Ref<Unk_239a418>> field_70;
     Unk_bbaf40_Optional<Unk_239a418_Ref<Unk_239a418>> field_80;
-    u8 _90[0xe4 - 0x90];
+    u8 _90[0xa8 - 0x90];
+    bool field_a8;
+    u8 _a9[0xb2 - 0xa9];
+    Unk_bbaf40_Period field_b2;
+    u8 _c2[0xe4 - 0xc2];
     u32 field_e4;
 };
 PKMN_OFFSET_ASSERT(Unk_23d2c28, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23d2c28, field_80, 0x80);
+PKMN_OFFSET_ASSERT(Unk_23d2c28, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_23d2c28, field_b2, 0xb2);
 PKMN_OFFSET_ASSERT(Unk_23d2c28, field_e4, 0xe4);
 
 template <class T0>
@@ -207,6 +226,22 @@ void Unk_bbf730(void*);
 struct Unk_bbcfa0_Self;
 Unk_bbcfa0_Self* Unk_bbcfa0(void*, void*);
 void Unk_bbf860(void*, void*);
+struct Unk_bc0270;
+struct Unk_bc0270_arg1;
+void Unk_bc0270_set(const Unk_bc0270*, Unk_bc0270_arg1*);
+struct Unk_bc0280;
+struct Unk_bc0280_arg1;
+void Unk_bc0280_set(const Unk_bc0280*, Unk_bc0280_arg1*);
+struct Unk_bc0320;
+struct Unk_bc0320_arg1;
+void Unk_bc0320_set(const Unk_bc0320*, Unk_bc0320_arg1*);
+struct Unk_bc0330;
+struct Unk_bc0330_arg1;
+void Unk_bc0330_set(const Unk_bc0330*, Unk_bc0330_arg1*);
+void Unk_bc0260_update();
+void Unk_bc0310_update();
+void Unk_bc0150(void*, void*);
+void Unk_bc0290(void*);
 #pragma GCC visibility pop
 
 // 0x7100bbaf40
@@ -287,4 +322,55 @@ void Unk_bbd7f0(Unk_bbaf40_State* self) {
             self->field_1b0 =
                 Unk_239a418_Ref<Unk_239a418>(Unk_New().Create<Unk_23a0e68>(self->field_8, 0x25));
     }
+}
+
+struct Unk_e807f0;
+void Unk_eb6230(Unk_e807f0*, u32);
+void Unk_e80580(u64, bool, bool);
+void Unk_e806b0(Unk_23f4660*, bool, bool);
+void Unk_e807f0_call(Unk_e807f0*, bool);
+void Unk_bbab40(void* self, void* key);
+void Unk_bad910(void* view, void* start, void* end, void* chosen, void* cancelled);
+void Unk_badd40(void* view, void* chosen, void* cancelled);
+
+inline void* Unk_AddressOf(u64&& value) {
+    return &value;
+}
+// Has the view pick a time between two, or any time.
+inline void Unk_Pick(Unk_23d3368* view,
+                     nn::time::CalendarTime& start,
+                     nn::time::CalendarTime& end,
+                     Unk_bbaf40_Callable chosen,
+                     Unk_bbaf40_Callable cancelled) {
+    Unk_bad910(view, &start, &end, &chosen, &cancelled);
+}
+inline void Unk_Pick(Unk_23d3368* view, Unk_bbaf40_Callable chosen, Unk_bbaf40_Callable cancelled) {
+    Unk_badd40(view, &chosen, &cancelled);
+}
+
+// 0x7100bbee80: leaves the first view for the one that picks a time.
+void Unk_bbee80(Unk_bbaf40_State* self) {
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_198), 1);
+    self->field_198->Unk_ba7290(false);
+    Unk_e80580(reinterpret_cast<u64>(self->field_198), false, true);
+    Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self->field_1a0), 0);
+    Unk_e806b0(self->field_1a0, true, true);
+    Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self->field_1a0), false);
+    Unk_bbab40(self, Unk_AddressOf(0x5d226175f73f619c));
+    Unk_bbaf40_Callable chosen(Unk_bc0150, Unk_bc0260_update, Unk_bc0270_set, Unk_bc0280_set, self);
+    Unk_bbaf40_Callable cancelled(Unk_bc0290, Unk_bc0310_update, Unk_bc0320_set, Unk_bc0330_set,
+                                  self);
+    Unk_23d2c28* object = Unk_60cb50<Unk_23d2c28>(Unk_239a418_Ref<Unk_239a418_Handle>(
+        Unk_DynamicCast<Unk_23d2f58>(Unk_HandleObject(self->field_68))->field_c0));
+    if (object != nullptr) {
+        if (object->field_a8) {
+            const Unk_bbaf40_Period period = object->field_b2;
+            nn::time::CalendarTime start = period.field_0;
+            nn::time::CalendarTime end = period.field_8;
+            Unk_Pick(self->field_1a0, start, end, chosen, cancelled);
+        } else {
+            Unk_Pick(self->field_1a0, chosen, cancelled);
+        }
+    }
+    self->field_190 = 3;
 }

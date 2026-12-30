@@ -155,7 +155,8 @@ void Unk_bbfd10_set(const Unk_bbfd10*, Unk_bbfd10_arg1*) __attribute__((visibili
 void Unk_bbfd00_update() __attribute__((visibility("hidden")));
 void Unk_bbfd20_set(const Unk_bbfd20*, Unk_bbfd20_arg1*) __attribute__((visibility("hidden")));
 void Unk_bbe9f0(void*, u64, void*, u32, void*, bool);
-void Unk_bbee80(void*);
+class Unk_bbaf40_State;
+void Unk_bbee80(Unk_bbaf40_State*);
 extern Unk_1f23988_Data Unk_1f23988 __attribute__((visibility("hidden")));
 
 template <typename T>
@@ -217,7 +218,7 @@ void Unk_bbf860(void* a0, void* a1) {
             break;
         }
         case 5:
-            Unk_bbee80(p0);
+            Unk_bbee80(reinterpret_cast<Unk_bbaf40_State*>(p0));
             return;
     }
 }
