@@ -182,8 +182,7 @@ template Unk_2399590** Unk_2771620_Vector<Unk_2399590*>::__swap_out_circular_buf
     std::__split_buffer<Unk_2399590*, Unk_2771620_Allocator<Unk_2399590*>&>&,
     Unk_2399590**);
 // 0x71005e1f80
-template void Unk_2771620_Vector<Unk_5e1f80>::__push_back_slow_path<const Unk_5e1f80&>(
-    const Unk_5e1f80&);
+template void Unk_2771620_Vector<Unk_5e1f80>::__push_back_slow_path<Unk_5e1f80>(Unk_5e1f80&&);
 // 0x71005ff400
 template void Unk_2771620_Vector<Unk_5ff400>::__push_back_slow_path<const Unk_5ff400&>(
     const Unk_5ff400&);
