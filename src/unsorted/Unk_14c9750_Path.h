@@ -50,7 +50,7 @@ struct Unk_14c9750_Path {
     void Reset() {
         if (field_18)
             Release(First());
-        field_0 = 0;
+        First() = nullptr;
         field_8 = 0xcbf29ce484222645;
         field_10 = "";
         field_18 = 0;

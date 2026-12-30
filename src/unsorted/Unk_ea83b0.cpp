@@ -13,24 +13,11 @@
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_14c9750_Path.h"
-#include "unsorted/Unk_236d3d8.h"
+#include "unsorted/Unk_236d3b8.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
 
 class Unk_239f5e8;
-
-// src/gflib3/Unk_6595c0.cpp
-class Unk_239f6c0 : public Unk_239a418 {
-public:
-    Unk_239f6c0(const u32& id, const s32& max);
-    ~Unk_239f6c0() override;
-
-    Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a0d0(const s32& id);
-    Unk_239a418_Ref<Unk_239a418_Handle> Unk_65a190(const s32& id, u32 mode);
-
-    alignas(16) u64 field_60[44];
-};
-PKMN_SIZE_ASSERT(Unk_239f6c0, 0x1c0);
 
 template <class T>
 T* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>& handle);
@@ -69,36 +56,23 @@ public:
 PKMN_OFFSET_ASSERT(Unk_23f5b38, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_23f5b38, field_120, 0x120);
 
-// A vibration of the table, and what it's loaded for.
-struct Unk_ea83b0_Entry {
-    u64 field_0 = 0xcbf29ce484222645;
-    Unk_14c9750_Path field_8;
-    s32 field_38 = -1;
-    s32 field_3c = 0;
-};
-PKMN_OFFSET_ASSERT(Unk_ea83b0_Entry, field_38, 0x38);
-PKMN_SIZE_ASSERT(Unk_ea83b0_Entry, 0x40);
-
-using Unk_ea83b0_Entries = std::vector<Unk_ea83b0_Entry, Unk_2771620_Allocator<Unk_ea83b0_Entry>>;
-
-class Unk_ea83b0 {
+// The vibrations' object under the name its functions have.
+class Unk_ea83b0 : public Unk_236d3b8 {
 public:
     void Unk_ea77b0(s32 index);
     void Unk_Init(Unk_239a418_Allocator* heap);
     void Unk_ea8a60();
-
-    u64 field_0;
-    Unk_239a418_Ref<Unk_239f6c0> field_8;
-    u64 field_10[2];
-    Unk_ea83b0_Entries field_20;
-    Unk_236d618 field_50[64];
-    bool field_4450;  // whether it's on
-    bool field_4451;
 };
-PKMN_OFFSET_ASSERT(Unk_ea83b0, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_ea83b0, field_50, 0x50);
-PKMN_OFFSET_ASSERT(Unk_ea83b0, field_4450, 0x4450);
-PKMN_OFFSET_ASSERT(Unk_ea83b0, field_4451, 0x4451);
+PKMN_SIZE_ASSERT(Unk_ea83b0, 0x4460);
+
+// The program's allocators.
+struct Unk_24ba560_Data {
+    u64 field_0;
+    Unk_239a418_Allocator* field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba560_Data, field_8, 0x8);
+PKMN_SIZE_ASSERT(Unk_24ba560_Data, 0x10);
+extern Unk_24ba560_Data* Unk_24ba560;
 
 // The file: whether it's loaded.
 struct Unk_ea83b0_File : Unk_239a418 {
@@ -108,12 +82,22 @@ struct Unk_ea83b0_File : Unk_239a418 {
 PKMN_OFFSET_ASSERT(Unk_ea83b0_File, field_170, 0x170);
 
 inline bool Unk_ea83b0_IsLoaded(const Unk_236d618& holder) {
-    const Unk_239a418* object = holder.field_8.m_ptr;
+    const Unk_239a418* object = holder.field_8.Get();
     return object != nullptr && static_cast<const Unk_ea83b0_File*>(object)->field_170;
 }
 
 bool Unk_ea7900(void* self, u32 index);
 u32 Unk_ea7b30(void* self, u32 index);
+
+// 0x7100ea6a60 (Shield 0x7100ea6a90)
+Unk_236d3b8::Unk_236d3b8()
+    : field_20(Unk_ea83b0_Entries::allocator_type(Unk_24ba560->field_8)),
+      field_4450(true),
+      field_4451(true) {
+    field_20.reserve(160);
+    for (f32& scale : field_10)
+        scale = 1.0f;
+}
 
 // 0x7100ea74c0: the game's object (Unk_236d3b8) reserves them.
 template void Unk_ea83b0_Entries::reserve(size_t);
@@ -131,10 +115,7 @@ void Unk_ea83b0::Unk_ea77b0(s32 index) {
         const s32 other = Unk_ea7b30(this, index);
         if (other >= 0)
             Unk_658e20(Unk_60cb50<Unk_239f5e8>(field_8.m_ptr->Unk_65a0d0(other)));
-        Unk_236d618& holder = field_50[index];
-        if (holder.field_8.m_ptr)
-            Unk_5e2bc0(holder.field_8.m_ptr, &holder);
-        holder.field_8.Reset();
+        field_50[index].Reset();
         field_20[i].field_38 = -1;
         return;
     }
