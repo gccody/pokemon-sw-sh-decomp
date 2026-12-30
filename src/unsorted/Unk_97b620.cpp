@@ -304,9 +304,12 @@ void Unk_97b620(void* a0, void* a1, void* a2) {
     Unk_97ad40(self, a1, 2);
 }
 
+// The object is a Unk_23c2640: 0x71009fca60 keeps its pointer through this call's null test.
+class Unk_23c2640;
+
 // 0x710098b320
-void Unk_98b320(void* a0, u64 a1, u32 a2, void* a3) {
-    Unk_98b320_Self* self = static_cast<Unk_98b320_Self*>(a0);
+void Unk_98b320(Unk_23c2640* a0, u64 a1, u32 a2, void* a3) {
+    Unk_98b320_Self* self = reinterpret_cast<Unk_98b320_Self*>(a0);
     Unk_97b620_Info* p3_ = static_cast<Unk_97b620_Info*>(a3);
     Unk_974630(self, false);
     self->field_3b8 = a2;
