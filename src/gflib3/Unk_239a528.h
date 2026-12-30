@@ -58,6 +58,7 @@ struct Unk_5e5840_Hash {
 // name) a hash.
 class Unk_5e5840_Key {
 public:
+    Unk_5e5840_Key() : field_0(Unk_5e5840_Hash{0}), field_28(0) {}
     Unk_5e5840_Key(const Unk_5e5840_Key& other) : field_8(other.field_8), field_28(other.field_28) {
         if (other.IsNamed())
             ::new (&field_0.m_archive) Unk_5e5840_Archive(other.field_0.m_archive);
@@ -98,6 +99,7 @@ public:
 
     union Id {
         Id() {}
+        explicit Id(Unk_5e5840_Hash hash) : m_hash(hash) {}
         ~Id() {}
 
         Unk_5e5840_Hash m_hash;
