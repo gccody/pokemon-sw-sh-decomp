@@ -61,7 +61,7 @@ void Unk_ba8b90(void* a0) {
 }
 
 // 0x7100ba8e00
-void Unk_ba8e00(void* a0, void* a1) {
+void Unk_ba8e00(Unk_23f4660* a0, void* a1) {
     Unk_23d3130* self = static_cast<Unk_23d3130*>(a0);
     Unk_23d3008_Parts parts("L_co_top_detail_00");
     Unk_e83930(&self->field_100, parts.Anime("detail_switch"), 2.0f);
@@ -77,7 +77,7 @@ void Unk_ba8e00(void* a0, void* a1) {
 }
 
 // 0x7100ba9170
-void Unk_ba9170(void* a0, void* a1) {
+void Unk_ba9170(Unk_23f4660* a0, void* a1) {
     Unk_23d3130* self = static_cast<Unk_23d3130*>(a0);
     Unk_23d3008_Parts parts("L_co_top_detail_00");
     Unk_e83930(&self->field_100, parts.Anime("detail_switch"), 2.0f);

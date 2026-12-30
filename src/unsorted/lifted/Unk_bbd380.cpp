@@ -638,9 +638,15 @@ struct Unk_c21b90_Arg1 {
 PKMN_OFFSET_ASSERT(Unk_c21b90_Arg1, field_4, 0x4);
 PKMN_OFFSET_ASSERT(Unk_c21b90_Arg1, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_c21b90_Arg1, field_39, 0x39);
-void Unk_bbb900(void*, u64);
+class Unk_bbaf40_State;
+template <class T>
+struct Unk_bbaf40_Value {
+    u8 field_0;
+    T field_value;
+};
+void Unk_bbb900(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 void Unk_bbaa90(void*);
-void Unk_bbe240(void*, u64);
+void Unk_bbe240(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 void* Unk_bcaef0(void*, u32);
 Unk_be4370_Local18 Unk_be2f70(void*);
 Unk_be4370_Local28 Unk_be30e0(void*);
@@ -684,7 +690,7 @@ void Unk_bbd380(void* a0, void* a1) {
     u32* p1_ = static_cast<u32*>(a1);
     Unk_bbd380_Self_0* p0 = *self;
     p0->field_190 = *p1_ == 0 ? 8 : 1;
-    Unk_bbb900(p0, 0);
+    Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(p0), {0, 0});
     Unk_bbaa90(p0);
 }
 
@@ -694,7 +700,7 @@ void Unk_bbfa50(void* a0, void* a1) {
     u32* p1_ = static_cast<u32*>(a1);
     Unk_bbfa50_Self_0* p0 = *self;
     p0->field_190 = *p1_ == 0 ? 8 : 1;
-    Unk_bbe240(p0, 0);
+    Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(p0), {0, 0});
     Unk_bbaa90(p0);
 }
 
