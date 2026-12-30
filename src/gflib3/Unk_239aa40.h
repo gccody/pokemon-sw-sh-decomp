@@ -47,6 +47,7 @@ PKMN_OFFSET_ASSERT(Unk_239aa40, field_138, 0x138);
 
 class Unk_23a1768 : public Unk_239b130 {
 public:
+    Unk_23a1768(u32 flags, u64 size, void* memory);
     Unk_23a1768(u32 flags, u64 size, u32 count, void* memory) : field_138(-1) {
         for (Unk_5f6f50_Buffer& buffer : field_58)
             Unk_5f6fe0(&buffer, flags, size, count, memory);

@@ -101,18 +101,14 @@ Unk_239cf20::Unk_239cf20(void* a1, void* a2)
     Unk_1045d10_Desc desc;
     desc.field_34 = true;
     desc.field_30 = 1;
-    desc.field_14 = {field_a8, field_a8};
-    desc.field_1c = 0xf05;
+    desc.field_14 = {{field_a8, field_a8}, 0xf05};
     desc.field_8 = desc.field_14;
-    desc.field_10 = 0xf05;
     field_e0 = Unk_239a418_Ref<Unk_239b788>(Unk_New().Create<Unk_239b788>(allocator, &desc));
 
     Unk_1045d10_Desc mipmapped;
     mipmapped.field_34 = true;
     mipmapped.field_30 = static_cast<u32>(std::log2(field_ac)) + 1;
-    mipmapped.field_14 = {static_cast<u32>(field_ac), static_cast<u32>(field_ac)};
-    mipmapped.field_1c = 0xf05;
+    mipmapped.field_14 = {{static_cast<u32>(field_ac), static_cast<u32>(field_ac)}, 0xf05};
     mipmapped.field_8 = mipmapped.field_14;
-    mipmapped.field_10 = 0xf05;
     field_e8 = Unk_239a418_Ref<Unk_239b788>(Unk_New().Create<Unk_239b788>(allocator, &mipmapped));
 }

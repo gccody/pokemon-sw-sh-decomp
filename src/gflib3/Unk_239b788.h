@@ -11,11 +11,14 @@ struct Unk_1045d10_Desc {
         u32 height;
     };
 
+    struct Surface {
+        Size size;
+        u32 format;
+    };
+
     u64 field_0 = 0;
-    Size field_8;
-    u32 field_10;  // a format
-    Size field_14;
-    u32 field_1c;  // a format
+    Surface field_8;
+    Surface field_14;
     u32 field_20 = 8;
     u32 field_24 = 8;
     u32 field_28 = 0xb01;

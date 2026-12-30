@@ -76,6 +76,13 @@ public:
         if (p)
             static_cast<Unk_239a4f8*>(p)->vf4();
     }
+    // Lets go of it in the other order, as the destructor does.
+    void Clear() {
+        if (m_ptr) {
+            static_cast<Unk_239a4f8*>(m_ptr)->vf4();
+            m_ptr = nullptr;
+        }
+    }
     T* Release() {
         T* p = m_ptr;
         m_ptr = nullptr;

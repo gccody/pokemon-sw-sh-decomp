@@ -38,10 +38,10 @@ extern const Unk_5cfad0_Literal Unk_239d0d8;
 Unk_239d108::Unk_239d108(void* desc) : Unk_239c100(Unk_239d0d8.Unk_5cfad0(), 2) {
     Unk_1045d10_Desc* first = static_cast<Unk_1045d10_Desc*>(desc);
     Unk_1045d10_Desc second = *first;
-    first->field_10 = 0x1201;
-    first->field_1c = 0x1201;
-    second.field_10 = 0x1307;
-    second.field_1c = 0x1307;
+    first->field_8.format = 0x1201;
+    first->field_14.format = 0x1201;
+    second.field_8.format = 0x1307;
+    second.field_14.format = 0x1307;
     Unk_239a418_Ref<Unk_239b788> target(Unk_New().Create<Unk_239b788>(field_8, first));
     for (f32& channel : target.m_ptr->field_98)
         channel = 0.0f;
