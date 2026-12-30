@@ -18,8 +18,13 @@ struct Unk_NodeRef57 {
     }
 };
 
+// The settings with the ID in one of the indices, with a reference added.
+static inline Unk_380600_Settings* Unk_380600_Find(Unk_Index Unk_380600_Indices::*index, u32 id) {
+    return reinterpret_cast<Unk_380600_Settings*>(
+        (reinterpret_cast<Unk_380600_Indices*>(Unk_24bbbb8)->*index).GetAndAddRef(id));
+}
+
 // 0x7100380450
-// NON_MATCHING: the settings' key and the settings are in each other's registers (x24, x25)
 void Unk_2381d78::vf57(u32 index, Unk_NodeRef57* ref, void* a3) {
     if (field_98_12 == 0 && field_78 != nullptr) {
         field_78->vf57(index, ref, a3);
@@ -30,10 +35,15 @@ void Unk_2381d78::vf57(u32 index, Unk_NodeRef57* ref, void* a3) {
         ref->field_8 = 0;
         return;
     }
-    if (field_60->field_4[index].field_0 != 0)
-        ref->Set(Unk_380600_Get(field_60->field_4[index]));
-    else
+    u32 id = field_60->field_4[index].field_0;
+    if (id != 0) {
+        if (field_60->field_4[index].field_5)
+            ref->Set(Unk_380600_Find(&Unk_380600_Indices::field_230, id));
+        else
+            ref->Set(Unk_380600_Find(&Unk_380600_Indices::field_268, id));
+    } else {
         ref->Set(nullptr);
+    }
     ref->field_8 = static_cast<u16>(Unk_385e80(this, index, a3));
 }
 
