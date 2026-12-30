@@ -49,3 +49,19 @@ public:
     alignas(16) u8 storage[0x60];
 };
 PKMN_SIZE_ASSERT(Unk_693f50_Callable, 0x80);
+
+// What it's made with.
+struct Unk_693070_Desc {
+    u8 _0[0x48];
+    s32 field_48;
+};
+PKMN_OFFSET_ASSERT(Unk_693070_Desc, field_48, 0x48);
+
+// The object itself, whose fields aren't known here yet.
+class Unk_23a1e80 : public Unk_239a418 {
+public:
+    Unk_23a1e80(const Unk_693070_Desc& desc, Unk_239a418_Allocator* allocator);  // 0x7100693070
+
+    u8 _60[0x1658];
+};
+PKMN_SIZE_ASSERT(Unk_23a1e80, 0x16b8);

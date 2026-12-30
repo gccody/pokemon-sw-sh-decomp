@@ -6,6 +6,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_691f80.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
 #include "unsorted/Unk_6809a0.h"
@@ -43,15 +44,6 @@ PKMN_SIZE_ASSERT(Unk_6903b0_Item, 0x60);
 // 0x7100690740 ~ Unk_6903b0_Refs::~
 template void
 std::vector<Unk_6903b0_Item, Unk_2771620_Allocator<Unk_6903b0_Item>>::__emplace_back_slow_path<>();
-
-struct Unk_691f80_Item {
-    u64 field_0[0x28];
-    Unk_239a418_Ref2<Unk_239a418> field_140;
-    Unk_239a418_Ref2<Unk_239a418> field_148;
-    u32 field_150;
-};
-PKMN_SIZE_ASSERT(Unk_691f80_Item, 0x158);
-PKMN_OFFSET_ASSERT(Unk_691f80_Item, field_140, 0x140);
 
 // 0x7100691f80
 // 0x7100692230 ~ vector<Unk_691f80_Item, __swap_out
