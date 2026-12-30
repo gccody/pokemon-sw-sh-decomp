@@ -77,6 +77,12 @@ inline Unk_239a418_Allocator* Unk_2771620_Current() {
     return Unk_65d700();
 }
 
+// Whether a container of T frees its memory as a pointer, not as an integer. The code differs only
+// where the memory's address is used again in a function that also allocates (0x7100c67e40 needs
+// the pointer, 0x7100e51f10 the integer).
+template <class T>
+struct Unk_2771620_FreesPointer : std::false_type {};
+
 // A container allocator, 0x18 bytes: allocates through slot 2 of its
 // allocator (slot 23 when that fails), frees through slot 3 and constructs
 // with the allocator current. It has a destroy of its own: 0x7100655850, one
@@ -118,7 +124,10 @@ public:
         return static_cast<T*>(p);
     }
     void deallocate(T* p, size_t n) {
-        field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), alignof(T));
+        if (Unk_2771620_FreesPointer<T>::value)
+            field_0->Unk_Free(p, n * sizeof(T), alignof(T));
+        else
+            field_0->vf3(reinterpret_cast<u64>(p), n * sizeof(T), alignof(T));
     }
     template <class U, class... Args>
     void construct(U* p, Args&&... args) {
