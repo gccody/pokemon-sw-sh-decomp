@@ -34,8 +34,9 @@ void Unk_13a8200(void* owner, void* name);
 s32 Unk_13b2a90(void* name);
 float32x4_t* Unk_d1fe70(const s64& id);
 void Unk_13b9570(u64, void*);
-void Unk_13bb9c0(void*, void*);
-void Unk_13bb410(void*, void*);
+struct Unk_66efd0;
+u64 Unk_13bb9c0(Unk_66efd0*, void*);
+u64 Unk_13bb410(Unk_66efd0*, void*);
 void Unk_67f4c0(void*, void* name);
 void Unk_66c570(void*, void*, void*, void* text, u32, u32);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
@@ -152,7 +153,7 @@ void Unk_13b7c40(void* a0, void* a1) {
         roll,
         fov};
     Unk_13a81b0(reinterpret_cast<u64>(owner), owner->field_98, 0, &preset);
-    Unk_13bb9c0(owner->field_98, &args);
+    Unk_13bb9c0(reinterpret_cast<Unk_66efd0*>(owner->field_98), &args);
 }
 
 // 0x71013b8080
@@ -191,7 +192,7 @@ void Unk_13b8080(void* a0, void* a1) {
         roll,
         fov};
     Unk_13a81b0(reinterpret_cast<u64>(owner), owner->field_98, 0, &preset);
-    Unk_13bb410(owner->field_98, &args);
+    Unk_13bb410(reinterpret_cast<Unk_66efd0*>(owner->field_98), &args);
 }
 
 // 0x71013e23d0
