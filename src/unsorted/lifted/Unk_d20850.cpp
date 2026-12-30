@@ -5,7 +5,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_d20850_Request;
+#include "unsorted/Unk_d20850.h"
 struct Unk_239a418_Type {
     explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
     Unk_239a418_Type* field_0;
@@ -57,17 +57,18 @@ struct Unk_d20850_Localc0 {
     u8 field_30;
     u8 _31[0xf];
     float32x4_t field_40;
-    u32 field_50;
-    u32 field_54;
+    f32 field_50;
+    f32 field_54;
     u8 field_58;
     u8 field_59;
     u8 _5a[0x2];
     u32 field_5c;
-    u32 field_60;
+    f32 field_60;
     u32 field_64;
-    u32 field_68;
+    f32 field_68;
     u8 _6c[0x4];
 };
+PKMN_SIZE_ASSERT(Unk_d20850_Localc0, 0x70);
 PKMN_OFFSET_ASSERT(Unk_d20850_Localc0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_d20850_Localc0, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_d20850_Localc0, field_10, 0x10);
@@ -142,29 +143,6 @@ struct Unk_d20850_S7 {
     u64 field_a0;
 };
 PKMN_OFFSET_ASSERT(Unk_d20850_S7, field_a0, 0xa0);
-struct Unk_d20850_Arg1 {
-    u32 field_0;
-    u8 _4[0xc];
-    u64 field_10;
-    u64 field_18;
-    u8 field_20;
-    u8 _21[0x3];
-    f32 field_24;
-    u32 field_28;
-    u8 field_2c;
-    u8 _2d[0x3];
-    u32 field_30;
-    u8 field_34;
-};
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_24, 0x24);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_28, 0x28);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_2c, 0x2c);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_30, 0x30);
-PKMN_OFFSET_ASSERT(Unk_d20850_Arg1, field_34, 0x34);
 struct Unk_d20850_S10 {
     u64 _0[0x3f];
     void* field_1f8;
@@ -249,29 +227,19 @@ bool Unk_d20850(const s64& a0, const Unk_d20850_Request& a1) {
         l0.field_18 = v5;
         l0.field_10 = reinterpret_cast<Unk_d20850_S7*>(reinterpret_cast<u8*>(p5) - 0x50)->field_a0;
         u64 v6 = reinterpret_cast<Unk_d20850_S7*>(reinterpret_cast<u8*>(p5) - 0x50)->field_a0;
-        u64 v7 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_10;
-        u64 v8 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_18;
-        l0.field_20 = v7;
-        l0.field_28 = v8;
-        f32 v9 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_24;
-        l0.field_40 = Unk_972c70(v9, 0.0f, 0.0f);
-        u8 v10 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_20;
-        l0.field_30 = v10;
-        u8 v11 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_2c;
-        l0.field_58 = v11 ^ 1;
-        u8 v12 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_34;
-        l0.field_59 = v12;
-        u32 v13 =
-            reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_30;
+        const Unk_d20850_Place position = a1.field_10;
+        l0.field_20 = position.a;
+        l0.field_28 = position.b;
+        l0.field_40 = Unk_972c70(a1.field_24, 0.0f, 0.0f);
+        l0.field_30 = a1.field_20;
+        l0.field_58 = !a1.field_2c;
+        l0.field_59 = a1.field_34;
         l0.field_5c = 0;
-        l0.field_60 = v13;
+        l0.field_60 = a1.field_30;
         l0.field_64 = 0;
-        l0.field_68 = v13;
-        u32 v14 = reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_0;
-        l0.field_50 = v14;
-        u32 v15 =
-            reinterpret_cast<Unk_d20850_Arg1*>(const_cast<Unk_d20850_Request*>(&a1))->field_28;
-        l0.field_54 = v15;
+        l0.field_68 = a1.field_30;
+        l0.field_50 = a1.field_0;
+        l0.field_54 = a1.field_28;
         u64 v16 = reinterpret_cast<Unk_d20850_S8*>(reinterpret_cast<u8*>(p5) - 0x50)->field_4b8;
         new (&l1) Unk_d20850_Locale8(Unk_d34070(
             Unk_Temporary(static_cast<u64>(v16)),
