@@ -103,6 +103,7 @@ public:
         field_18 = reinterpret_cast<u64>(&Unk_126cb40_set);
     }
 };
+PKMN_SIZE_ASSERT(Unk_126cb10_Callable, sizeof(Unk_23d4470_Callable));
 
 inline void Unk_12076c0_Keep(Unk_1127d00_Owner* owner, u64 hash, const s32& value, bool arg) {
     owner->field_60.Lock();
