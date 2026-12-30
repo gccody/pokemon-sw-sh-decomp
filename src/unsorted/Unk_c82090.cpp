@@ -6,7 +6,7 @@
 #include <types.h>
 
 #include "flatbuffers/flatbuffers.h"
-#include "unsorted/Unk_23dcdd0.h"
+#include "unsorted/Unk_23dd820.h"
 #include "unsorted/Unk_Table.h"
 
 // What field_170 and field_178 of a field object hold: field_138 is flags.
@@ -15,54 +15,6 @@ public:
     u8 _60[0xd8];
     u64 field_138;
 };
-class Unk_23dd820 : public Unk_23dcdd0 {
-public:
-    Unk_23dd820(void* allocator, void* field_78, void* table);
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-
-    u64 field_4b0 = 0;
-    u64 field_4b8 = 0;
-    u64 field_4c0 = 0;
-    bool field_4c8 = false;
-    bool field_4c9 = false;
-    bool field_4ca = false;
-    u32 field_4cc = 0;
-    u64 field_4d0 = 0;
-    u32 field_4d8;
-    f32 field_4dc;
-    float32x4_t field_4e0;
-    float32x4_t field_4f0;
-    float32x4_t field_500;
-    u32 field_510;
-    f32 field_514;
-    float32x4_t field_520;
-    float32x4_t field_530;
-    float32x4_t field_540;
-    u64 field_550 = 0;
-};
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4b0, 0x4b0);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4b8, 0x4b8);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4c0, 0x4c0);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4c8, 0x4c8);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4c9, 0x4c9);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4ca, 0x4ca);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4cc, 0x4cc);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4d0, 0x4d0);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4d8, 0x4d8);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4dc, 0x4dc);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4e0, 0x4e0);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_4f0, 0x4f0);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_500, 0x500);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_510, 0x510);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_514, 0x514);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_520, 0x520);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_530, 0x530);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_540, 0x540);
-PKMN_OFFSET_ASSERT(Unk_23dd820, field_550, 0x550);
 
 // 0x7100c82090
 Unk_23dd820::Unk_23dd820(void* allocator, void* field_78, void* table)
