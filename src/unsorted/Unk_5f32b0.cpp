@@ -55,8 +55,8 @@ PKMN_OFFSET_ASSERT(Unk_6829a0_Self, field_4a4, 0x4a4);
 using Unk_611bd0_Texture = Unk_239a418_Ref2<Unk_239a418>;
 
 // 0x71005f32b0
-Unk_611bd0_Fields Unk_5f32b0(void* a0) {
-    Unk_5f32b0_Self* self = static_cast<Unk_5f32b0_Self*>(a0);
+Unk_611bd0_Fields Unk_5f32b0(u64 a0) {
+    Unk_5f32b0_Self* self = reinterpret_cast<Unk_5f32b0_Self*>(a0);
     const Unk_5f8bc0_Self* s = reinterpret_cast<const Unk_5f8bc0_Self*>(a0);
     Unk_5fc600_Size l0;
     l0.field_0 = Unk_5f8c10(s, 0);
