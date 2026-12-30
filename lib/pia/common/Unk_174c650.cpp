@@ -39,10 +39,15 @@ void ReceiveThreadStream::vf0() {
     Unk_27fac38.field_2ac = 0;
 }
 
+static inline void Unk_NoPacket(u8* queue) {
+    Unk_173bb30_arg1 info;
+    info.field_0 = 0;
+    info.field_4 = 0x20;
+    info.field_8 = 0;
+    Unk_173bb30_update(reinterpret_cast<u64>(queue), &info);
+}
+
 // 0x710174c7e0
-// NON_MATCHING: stack slots: the original puts the last three results in
-// `result`'s slot (and the packet info with them), so the failed-receive path
-// doesn't share its tail with the others; the same logic and calls.
 Unk_165e060 ReceiveThreadStream::vf1() {
     Unk_1660390* packet;
     if (field_18.field_10 > 0) {
@@ -50,29 +55,27 @@ Unk_165e060 ReceiveThreadStream::vf1() {
     } else {
         packet = Unk_173bb80(&field_18);
         if (packet == nullptr) {
-            Unk_173bb30_arg1 info;
-            info.field_0 = 0;
-            info.field_4 = 0x20;
-            info.field_8 = 0;
-            Unk_173bb30_update(reinterpret_cast<u64>(field_8), &info);
+            Unk_NoPacket(field_8);
             return Unk_165e060Value<0x4c0d>();
         }
     }
-    Unk_165e060 result(0);
-    if (field_d8 != nullptr) {
-        result = field_d8->Unk_174be80(packet);
-    } else {
-        result = field_4f0->vf2(packet);
-    }
-    if (result.m_Value != 0) {
-        // The original builds this result and drops it.
-        Unk_165e060 dropped(0x2c09);
-        return result;
-    }
-    packet->Unk_16601f0();
-    packet->field_623 = packet->field_c >> 7;
-    if (Unk_174fb80(packet->field_628.field_8)) {
-        return Unk_165e060Value<0x2c09>();
+    {
+        Unk_165e060 result(0);
+        if (field_d8 != nullptr) {
+            result = field_d8->Unk_174be80(packet);
+        } else {
+            result = field_4f0->vf2(packet);
+        }
+        if (result.m_Value != 0) {
+            // The original builds this result and drops it.
+            Unk_165e060 dropped(0x2c09);
+            return result;
+        }
+        packet->Unk_16601f0();
+        packet->field_623 = packet->field_c >> 7;
+        if (Unk_174fb80(packet->field_628.field_8)) {
+            return Unk_165e060Value<0x2c09>();
+        }
     }
     field_4f8++;
     field_500 += packet->field_5e8;

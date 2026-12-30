@@ -3,12 +3,9 @@
 // The flag of a protocol, by its type (the ids' top bytes; placeholder name).
 #include <types.h>
 
-// NON_MATCHING: the original loads the first case's value before the jump.
 // 0x710173d8c0
 u32 Unk_173d8c0(u16 type) {
     switch (type) {
-    default:
-        return 0;
     case 0x14:
         return 0x2;
     case 0x18:
@@ -59,11 +56,15 @@ u32 Unk_173d8c0(u16 type) {
         return 0x400000;
     case 0xa4:
         return 0x400;
+    case 0xa8:  // RelayService (Unk_173d2f0) is a known protocol with no flag.
+        return 0;
     case 0xac:
         return 0x8000000;
     case 0xb0:
         return 0x40000000;
     case 0xb4:
         return 0x80000000;
+    default:
+        return 0;
     }
 }

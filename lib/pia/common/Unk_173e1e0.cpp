@@ -85,8 +85,6 @@ public:
     // field_a, the payload's size, 2: field_c, 3: field_10, 4: field_18).
     class Header : public common::ISerializable {
     public:
-        Header() : field_8(0), field_9(0), field_a(0), field_c(0), field_10(0), field_18(0) {}
-
         Unk_165e060 vf2(u8* buffer, u32* size, u32 bufferSize) const override;
         Unk_165e060 vf3(const u8* buffer, u32 bufferSize) override;
         u32 vf4() override;
@@ -181,9 +179,9 @@ PKMN_OFFSET_ASSERT(Unk_173e5e0, field_82, 0x82);
 PKMN_SIZE_ASSERT(Unk_173e5e0, 0x88);
 
 // 0x710173e240
-// NON_MATCHING: the zero stores of the two headers pair up in another order
-// (stp xzr, xzr, [x0, #0x40] before the vtable pointers).
-Unk_173e5e0::Unk_173e5e0() : field_0(0), field_8(nullptr), field_50(false), field_80(0), field_81(0), field_82(0) {}
+Unk_173e5e0::Unk_173e5e0()
+    : field_0(0), field_8(nullptr), field_10(), field_30(), field_50(false),
+      field_80(0), field_81(0), field_82(0) {}
 
 // 0x710173e2a0
 Unk_173e5e0::~Unk_173e5e0() {}

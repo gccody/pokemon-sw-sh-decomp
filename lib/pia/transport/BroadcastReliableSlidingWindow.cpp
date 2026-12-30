@@ -28,14 +28,6 @@ namespace transport {
 
 class Message;
 
-// What a message is for: a protocol, and 4 bytes that aren't set here.
-struct Unk_17394b0_to {
-    explicit Unk_17394b0_to(Unk_1739e40_id protocol) : field_0(protocol) {}
-
-    Unk_1739e40_id field_0;
-    u32 field_4;
-};
-
 // What packets are written with (PacketWriter's virtual functions).
 class Unk_17394b0_writer {
 public:
@@ -57,8 +49,8 @@ public:
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
-    virtual Message* vf18(const Unk_17394b0_to& to, Station* station, u32 size, bool a4, u32 a5, u32 a6, u32 a7);
-    virtual Message* vf19(const Unk_17394b0_to& to, u32 size, bool a3, u32 a4, u32 a5, u32 a6);
+    virtual Message* vf18(const Unk_1739e40_id& to, Station* station, u32 size, bool a4, u32 a5, u32 a6, u32 a7);
+    virtual Message* vf19(const Unk_1739e40_id& to, u32 size, bool a3, u32 a4, u32 a5, u32 a6);
 };
 
 class BroadcastReliableSlidingWindow : public ReliableSlidingWindow {
@@ -147,21 +139,23 @@ bool BroadcastReliableSlidingWindow::vf5(Station* station) {
 }
 
 // 0x71017394b0
-// NON_MATCHING: the two Unk_17394b0_to are in each other's place on the stack
 bool BroadcastReliableSlidingWindow::vf9(void* writer, const SendMessage& message, u32 size, u32 a4) {
     Unk_17394b0_writer* to = static_cast<Unk_17394b0_writer*>(writer);
     Unk_174e350_member* member = Unk_174e350_get(Unk_27fc2d8)->field_10;
-    if (member->vf6() && member->vf7()) {
-        return Unk_1746d40(to->vf19(Unk_17394b0_to(field_440), size, a4 & 1, 0, 0, 1), to, message);
-    }
-    for (u64 i = 0; i < field_12; ++i) {
-        if (vf5(field_330[i]) && message.field_128.Test(i)) {
-            if (!Unk_1746d40(to->vf18(Unk_17394b0_to(field_440), field_330[i], size, a4 & 1, 0, 0, 1), to, message)) {
-                return false;
+    if (!member->vf6() || !member->vf7()) {
+        for (u64 i = 0; i < field_12; ++i) {
+            if (vf5(field_330[i]) && message.field_128.Test(i)) {
+                const Unk_1739e40_id protocol = field_440;
+                Message* part = to->vf18(protocol, field_330[i], size, a4 & 1, 0, 0, 1);
+                if (!Unk_1746d40(part, to, message)) {
+                    return false;
+                }
             }
         }
+        return true;
     }
-    return true;
+    const Unk_1739e40_id protocol = field_440;
+    return Unk_1746d40(to->vf19(protocol, size, a4 & 1, 0, 0, 1), to, message);
 }
 
 }  // namespace transport

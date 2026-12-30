@@ -302,6 +302,7 @@ public:
     Unk_165e060 Unk_1694ea0(Unk_1655080* context);
     bool Unk_16953a0(Unk_1652c70* address);
 
+    Unk_1693730_Station& Unk_Station(s32 index) { return m_Stations[index]; }
     s32 Unk_Find(LocalAddress& address) { return Unk_1693f60(this, &address.m_Address); }
     bool Unk_SetConnected(LocalAddress& address) {
         s32 station = Unk_Find(address);
@@ -623,4 +624,27 @@ bool LocalProtocol::Unk_16953a0(Unk_1652c70* address) {
     }
     Unk_1653900(address);
     return false;
+}
+
+// Compact the host priorities in order and return the next free priority.
+// 0x7101695870 (Shield 0x7101695910)
+u8 Unk_1695870(void* a0) {
+    auto* self = static_cast<LocalProtocol*>(a0);
+    for (u32 rank = 0; rank < 8; ++rank) {
+        s32 found = -1;
+        u8 lowest = 0xff;
+        for (int i = 0; i < 8; ++i) {
+            auto& station = self->Unk_Station(i);
+            if (Unk_1687250(&station.m_Address)) {
+                const bool better = rank <= station.field_3d && station.field_3d < lowest;
+                lowest = better ? station.field_3d : lowest;
+                found = better ? i : found;
+            }
+        }
+        if (found == -1) {
+            return rank;
+        }
+        self->Unk_Station(found).field_3d = rank;
+    }
+    return 0xff;
 }

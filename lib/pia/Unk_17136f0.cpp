@@ -7,6 +7,7 @@ struct Unk_16a7ea0;
 struct Unk_16a8370;
 struct Unk_16bfb90_Self;
 Unk_JobResult Unk_16b62b0(void*);
+Unk_JobResult Unk_16b65f0(void*);
 Unk_JobResult Unk_16b6870(void*);
 Unk_JobResult Unk_17120e0(void*);
 Unk_JobResult Unk_1712730(void*);
@@ -76,13 +77,30 @@ PKMN_OFFSET_ASSERT(Unk_17136f0_Self, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_17136f0_Self, field_1f8, 0x1f8);
 PKMN_OFFSET_ASSERT(Unk_17136f0_Self, field_208, 0x208);
 
+// The part of the NEX session the host checks after updating its open status.
+struct Unk_1712ee0_Session {
+    u8 _0[0xc];
+    u32 field_c;
+    u8 _10[8];
+    u64 field_18;
+    u8 _20[0x60];
+    u8 field_80;
+};
+PKMN_OFFSET_ASSERT(Unk_1712ee0_Session, field_c, 0xc);
+PKMN_OFFSET_ASSERT(Unk_1712ee0_Session, field_18, 0x18);
+PKMN_OFFSET_ASSERT(Unk_1712ee0_Session, field_80, 0x80);
+PKMN_SIZE_ASSERT(Unk_1712ee0_Session, 0x88);
+
 struct Unk_17136f0_Match {
     u8 _0[0x58];
     u32 field_58;
     u8 _5c[0xc];
     void* field_68;
+    Unk_1712ee0_Session* field_70;
 };
 PKMN_OFFSET_ASSERT(Unk_17136f0_Match, field_68, 0x68);
+PKMN_OFFSET_ASSERT(Unk_17136f0_Match, field_70, 0x70);
+PKMN_SIZE_ASSERT(Unk_17136f0_Match, 0x78);
 
 inline bool Unk_IsPast(const Unk_27fa890_Data& clock, const u64& limit) {
     return limit <= clock.field_30;
@@ -204,6 +222,52 @@ Unk_JobResult Unk_1712730(void* a0) {
         return 0;
     }
     return 5;
+}
+
+// NexProcessHostMigrationJob::WaitUpdateSessionOpenStatus
+// 0x7101712ee0 (Shield 0x7101712f80)
+Unk_JobResult Unk_1712ee0(void* a0) {
+    auto* self = static_cast<Unk_17136f0_Self*>(a0);
+    const u32 state = self->field_118->field_14;
+    if (state == 1) {
+        if (!Unk_HasLeft() && !Unk_IsPast(*Unk_27fa890, self->field_58)) {
+            return Unk_JobResult(5);
+        }
+        Unk_15c90e0(self->field_118);
+        Unk_SetStep(self, &Unk_16b62b0, "ProcessHostMigrationJob::HostMigrationFailure");
+        return Unk_JobResult(0);
+    }
+
+    auto fail = [self]() {
+        Unk_SetStep(self, &Unk_16b62b0, "NexProcessHostMigrationJob::HostMigrationFailure");
+        return Unk_JobResult(0);
+    };
+    auto* match = Unk_27fb310;
+    auto* session = match->field_70;
+    if (session == nullptr) {
+        return fail();
+    }
+    if (state != 2) {
+        return fail();
+    }
+    if (session->field_c != match->field_58) {
+        return fail();
+    }
+
+    const u32 status = session->field_80 ? 1 : 2;
+    auto* network = Unk_27fc0a8;
+    if (session->field_c == network->field_180[network->field_162]) {
+        Unk_172e0d0(Unk_Session(), status);
+    } else if (session->field_c == network->field_180[network->field_162 == 0]) {
+        Unk_172e0e0(Unk_Session(), status);
+    } else {
+        return fail();
+    }
+    if (session->field_18 == Unk_27fc0a8->field_f0) {
+        Unk_SetStep(self, &Unk_16b65f0, "NexProcessHostMigrationJob::SendMigrationFinish");
+        return Unk_JobResult(0);
+    }
+    return fail();
 }
 
 // 0x7101713080

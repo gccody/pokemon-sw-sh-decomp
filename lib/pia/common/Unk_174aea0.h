@@ -230,6 +230,7 @@ public:
     void Unk_174be20();  // empties the list
     bool Unk_174bcc0(u32 capacity);
     Unk_165e060 Unk_174bfc0(Unk_1660390* packet);
+    Unk_165e060 Unk_174c230();
 
     u32* field_40;  // the entries' memory
     u64 field_48;
@@ -280,7 +281,11 @@ public:
     // and branch between reads. A plain member drops the second read and a
     // relaxed atomic changes how the compiler addresses this member.
     volatile u32 field_c0;
-    u32 field_c4;
+    // ThreadStreamManager sets this after creating the stream thread. The
+    // worker checks whether waiting is enabled, then reads the delay again
+    // with just a branch in between (0x710174f0f0 and 0x710174f0f8).
+    // A plain member merges the two reads.
+    volatile s32 field_c4;
     Unk_165e060 field_c8;  // the result when the thread fails
     Unk_174bc30* field_d8;
     u8 _e0[0x4f0 - 0xe0];
