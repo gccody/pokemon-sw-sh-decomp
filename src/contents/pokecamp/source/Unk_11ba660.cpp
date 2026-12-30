@@ -2,6 +2,7 @@
 // The camp's Pokemon that grow while they're watched, nine at most (0x71011ba660). Placeholder
 // names: rename once the classes are known.
 #include <algorithm>
+#include <array>
 #include <iterator>
 #include <utility>
 
@@ -11,7 +12,9 @@
 #include "contents/pokecamp/source/Unk_1157ef0.h"
 #include "contents/pokecamp/source/Unk_1172690.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_239a4c0.h"
 #include "gflib3/Unk_Lock.h"
+#include "unsorted/Unk_2771620.h"
 
 // The types that the weak references are locked as.
 struct Unk_27d8f98 {
@@ -84,6 +87,54 @@ struct Unk_11ba660_Entry {
 PKMN_OFFSET_ASSERT(Unk_11ba660_Entry, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_11ba660_Entry, field_14, 0x14);
 PKMN_SIZE_ASSERT(Unk_11ba660_Entry, 0x18);
+
+// The object queried by Unk_11bbe20. Its constructor is still a free function.
+void Unk_11bb970(void* self, u64 allocator);
+
+struct alignas(16) Unk_241faa0 : Unk_239a4c0 {
+    static Unk_241faa0* Create(Unk_239a418_Allocator* allocator) {
+        Unk_2771620_Scope scope(allocator);
+        void* p = allocator->vf2(sizeof(Unk_241faa0), alignof(Unk_241faa0));
+        if (p == nullptr)
+            allocator->vf23();
+        Unk_11bb970(p, reinterpret_cast<u64>(allocator));
+        auto* object = static_cast<Unk_241faa0*>(p);
+        object->field_8 = allocator;
+        object->field_10 = reinterpret_cast<u64>(object);
+        object->field_18 = sizeof(Unk_241faa0);
+        object->field_20 = alignof(Unk_241faa0);
+        return object;
+    }
+
+    u8 _58[0x118];
+};
+PKMN_SIZE_ASSERT(Unk_241faa0, 0x170);
+
+struct Unk_241fa38 : Unk_239a4c0 {
+    explicit Unk_241fa38(void* objects);
+    ~Unk_241fa38() override;
+
+    std::array<Unk_11ba660_Entry, 9> field_58;
+    Unk_239a418_Ref<Unk_1158640_Owner> field_130;
+    Unk_239a4c0_Ref<Unk_241faa0> field_138;
+    bool field_140;
+};
+PKMN_OFFSET_ASSERT(Unk_241fa38, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_241fa38, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_241fa38, field_138, 0x138);
+PKMN_OFFSET_ASSERT(Unk_241fa38, field_140, 0x140);
+PKMN_SIZE_ASSERT(Unk_241fa38, 0x148);
+
+// 0x71011ba250 (Shield 0x71011ba280)
+Unk_241fa38::Unk_241fa38(void* objects)
+    : field_58(),
+      field_130(static_cast<Unk_239a418_Ref<Unk_1158640_Owner>*>(objects)->Get()),
+      field_138(Unk_241faa0::Create(field_8)),
+      field_140(false) {
+    const Unk_11ba660_Entry empty{};
+    for (auto& entry : field_58)
+        entry = empty;
+}
 
 struct Unk_11ba660_Self {
     u8 _0[0x58];
