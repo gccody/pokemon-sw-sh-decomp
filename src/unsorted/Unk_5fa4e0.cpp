@@ -3,6 +3,7 @@
 #include <types.h>
 #include <unordered_map>
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_23a1e80.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
 struct Unk_69cd50_Value {
@@ -13,10 +14,6 @@ struct Unk_69cfe0_Value {
 };
 struct Unk_5fa4e0_Value {
     u64 field_0;
-};
-struct Unk_696c00_Value {
-    Unk_239a418_Ref<Unk_239a418> field_0;
-    u64 field_8;
 };
 struct Unk_68cd70 {};
 // 0x710069cd50
