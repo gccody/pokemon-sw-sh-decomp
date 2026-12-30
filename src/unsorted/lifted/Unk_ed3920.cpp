@@ -366,6 +366,7 @@ struct Unk_23a1fc0 {
     virtual void vf12();
     virtual void vf13();
     virtual void vf14(u32, u32);
+    void Unk_698920(void* pipeline);
     u8 _8[0x40];
     u64 field_48;
     u8 _50[0x60];
@@ -970,7 +971,6 @@ struct Unk_ee1e80_Self_98 {
 PKMN_OFFSET_ASSERT(Unk_ee1e80_Self_98, field_0, 0x0);
 void Unk_68c490(void*, void*, f32);
 void Unk_645d50(void*, void*, void*);
-void Unk_698920(void*, void*);
 Unk_ed63d0_Local230 Unk_5f32b0(u64);
 void Unk_6987b0(void*, void*);
 void Unk_682dd0(void*);
@@ -1108,7 +1108,7 @@ void Unk_ed63d0(void* a0, void* a1) {
         self->field_130 = nullptr;
     }
     self->field_130 = r0;
-    Unk_698920(r0, self->field_60);
+    r0->Unk_698920(self->field_60);
     self->field_130->vf14(1, 0);
     Unk_ed63d0_Self_108_130* p1 = self->field_108->field_130;
     Unk_23a1fc0* p2 = self->field_130;
