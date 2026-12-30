@@ -2,6 +2,7 @@
 // The deques of 16-byte values that a camp's object (src/unsorted/Unk_11af770.cpp)
 // and the camera's hand sensor control (src/unsorted/Unk_11b3130.cpp) keep, on an
 // allocator with an alignment of its own.
+#include <arm_neon.h>
 #include <types.h>
 #include <deque>
 
@@ -43,7 +44,6 @@ public:
 };
 struct alignas(16) Unk_11afaf0 {
     Unk_11afaf0() {}
-    u64 field_0;
-    u64 field_8;
+    float32x4_t v;
 };
 using Unk_11afaf0_Deque = std::deque<Unk_11afaf0, Unk_2771620_AlignedAllocator<Unk_11afaf0, 16>>;
