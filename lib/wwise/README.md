@@ -816,41 +816,17 @@ throughout.
   another order.
 - `0x7100336100` (the message queue's reserve, compare-and-swap loops),
   `0x7100335c40` and `0x71003368e0` (the message switches): not tried.
-- `0x7100352670` (slot 22 of `Unk_237ff98`, `M`): the walk over both sets of
-  children. The original reloads the current array's length through the array
-  pointer; this keeps a second pointer to the length across the loop (the
-  header's GEP is shared with the body's before the loop is rotated). Slot 30,
-  the same walk with a test in the body, matches.
-- `0x7100353010` (`M`): two property lookups in a row on one set. This keeps
-  the pointer to the values for the second (GVN's scalar PRE through the PHI
-  of the count, new in LLVM 6); the original computes it again. clang 5.0.2
-  doesn't give the original either.
-- `0x7100355690` (`M`): the list item is in `x0` here and in `x8` in the
-  original.
 - `0x710034b0a0`, `0x7100354be0`, `0x71003550b0`, `0x7100357770`,
   `0x71003578d0` and the three slot-75 functions above: binary searches over
   the sorted children, which match with clang 5.0.2 and not 6.0.1 (LICM's
   clone of the item's address).
-- Slots 43, 48, 55 and 68 of `Unk_237ff98` (`m`/`M`): written, a few
-  instructions off (two argument copies in the other order; `this` and the
-  pointer to the children swapped; the structure of slot 55's returns; the
-  order in which slot 68 computes four flags). See their notes.
-- The rest of `Unk_237ff98` (about 22 functions, 13 KB): not written. The
-  larger ones are slot 42 (`0x7100352830`), 52 (`0x7100353820`), 23
-  (`0x7100353c40`), 59 and 60 (`0x7100354040`, `0x7100354260`), 64
-  (`0x7100355d60`), 77 (`0x7100356100`), 57 and 58 (`0x7100356780`,
-  `0x71003568f0`: lookups in two of the object index's tables, inline), the
-  two static walks over all nodes of the class (`0x71003521d0`,
-  `0x7100352440`), and `0x71003552e0`, `0x7100355510` (what a node does to
-  another's value). Its fields so far are in `Unk_237ff98.h`; the slots not
-  written have placeholder signatures.
-- `0x71003552e0` (556 bytes), read but not written: `Unk_355510`'s counterpart
-  that starts a change towards a value. It looks the item up in the list,
-  adds one at the end when there is none (the item's object, vtable at
-  `0x71023806c0`, is constructed when a new list item is allocated), then
-  `Unk_35c6f0_update(user, this)`, `0x71003a48c0` on `field_150` with the
-  property's parameter, and the same three ways as `Unk_355510`
-  (`Unk_3be290` with 2 as its sixth argument).
+- Of `Unk_237ff98`, three functions are left: slot 68 (`0x7100356fa0`, `m`:
+  the vtable pointer of the object it makes is loaded before the flags, in
+  the original after them), `0x71003552e0` (`M`: the original keeps a pointer
+  to the list's free items) and slot 77 (`0x7100356100`, not written).
+- `0x7100350d40` (what a sound sends to its own auxiliary busses for each
+  listener): three instructions off, the listener's address is stored after
+  the constant 1 instead of before it. Not in the tree.
 - **A 64-bit parameter shows in the copy.** `mov w1, w4` for a `u32` passed
   on is a register copy, placed after the constants of the call;
   for a `u32` widened to a 64-bit parameter it is an instruction of its own

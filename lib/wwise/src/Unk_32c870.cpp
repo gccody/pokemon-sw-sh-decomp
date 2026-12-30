@@ -4,6 +4,7 @@
 #include "Unk_2384980.h"
 #include "Unk_24bcaf8.h"
 #include "Unk_334be0.h"
+#include "Unk_32e540.h"
 #include "Unk_39d1b0.h"
 #include "Unk_FastMath.h"
 
@@ -88,10 +89,10 @@ void Unk_32c5b0(Unk_32c5b0_Self* self, Unk_32c5b0_Rays* rays) {
         Unk_32c870(curves, level, ray, &ray->field_5c, &dry, &user, &game);
         f32 occlusion = 1.0f;
         if (Unk_24bbc00->IsEnabled(3))
-            occlusion = Unk_24bbc00->field_8[3].Unk_Map(ray->field_3c[0] * 100.0f);
+            occlusion = Unk_24bbc00->field_8[3].Unk_Map(ray->field_3c.field_0 * 100.0f);
         f32 obstruction = occlusion;
         if (Unk_24bbc00->IsEnabled(0))
-            obstruction *= Unk_24bbc00->field_8[0].Unk_Map(ray->field_3c[1] * 100.0f);
+            obstruction *= Unk_24bbc00->field_8[0].Unk_Map(ray->field_3c.field_4 * 100.0f);
         Unk_24bcaf8_Data_0* data = Unk_395830(self->field_10);
         while (!data->field_b8)
             data = Unk_3e5160_Get();
@@ -153,6 +154,204 @@ u64 Unk_3887b0(u64 node);
 void Unk_38add0(u64, u64, u64);
 u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6,
                u32 scaling, const Unk_35f3b0_Point* points, u32 count, u64* key, u32 a11, bool a12);
+
+struct Unk_38a3b0;
+struct Unk_389ec0;
+struct Unk_32e540_Ray;
+struct Unk_38a420_Matrix {
+    f32 field_0[3][3];
+};
+
+// The listeners of an object: their IDs.
+struct Unk_395920_T {
+    u8 _0[8];
+    Unk_Array<u64> field_8;
+};
+
+// How the place turns with each listener: what Unk_32c5b0_Self has at 0x100.
+typedef f32 Unk_350030_Rows[3][3];
+struct Unk_350030_Turns {
+    u8 _0[0x28];
+    u8 field_28_0 : 1;
+    u8 field_28_1 : 1;
+    u8 _29[0x5f];
+    Unk_KeyArray<u64, Unk_350030_Rows> field_88;  // by the listener's ID
+};
+PKMN_OFFSET_ASSERT(Unk_350030_Turns, field_88, 0x88);
+
+Unk_395920_T* Unk_395920(void* object);
+Unk_32e540_Listener* Unk_32c040(u64 id);
+Unk_38a420_Matrix* Unk_32c180(u64 listener);
+f32 Unk_32e540(const Unk_32e540_Listener* self, Unk_32e540_Ray* ray, f32 scale);
+bool Unk_389ec0_check(const Unk_389ec0* self);
+void Unk_38a3b0_set(Unk_38a3b0* self, bool value);
+Unk_38a420_Matrix* Unk_38a420(void* self, u64 listener);
+
+// What is between each of `count` places and the listener: the last one given
+// is used for the places after it.
+static inline void Unk_350030_Between(const Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>& all, u64 listener, Unk_32c870_Between* out, u32 count) {
+    Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>::Iterator it = all.FindEx(listener);
+    if (it != all.End() && it.item->item.Length() != 0) {
+        const Unk_Array<Unk_32c870_Between>& given = it.item->item;
+        u32 used = given.Length() > count ? count : given.Length();
+        for (u32 i = 0; i < used; ++i)
+            out[i] = given.field_0[i];
+        for (u32 i = used; i < count; ++i)
+            out[i] = given.field_0[used - 1];
+    } else {
+        for (u32 i = 0; i < count; ++i) {
+            out[i].field_0 = 0.0f;
+            out[i].field_4 = 0.0f;
+            out[i].field_8 = 0.0f;
+            out[i].field_c = 0.0f;
+        }
+    }
+}
+
+// Sets the ray from a place; returns the distance.
+static inline f32 Unk_350030_Set(Unk_32c870_Ray* ray, const Unk_32e540_Listener* listener, const Unk_32c870_Channel& channel, const Unk_32c870_Between& between, u32 mask, f32 scale) {
+    ray->field_0 = channel.field_0;
+    ray->field_4c = mask;
+    ray->field_50 = listener->field_8->field_48;
+    ray->field_3c.field_4 = between.field_4;
+    ray->field_3c.field_0 = between.field_0;
+    ray->field_3c.field_8 = between.field_8;
+    ray->field_3c.field_c = between.field_c;
+    return Unk_32e540(listener, reinterpret_cast<Unk_32e540_Ray*>(ray), scale);
+}
+
+static inline Unk_32c870_Vector operator+(const Unk_32c870_Vector& a, const Unk_32c870_Vector& b) {
+    Unk_32c870_Vector r;
+    r.field_0 = a.field_0 + b.field_0;
+    r.field_4 = a.field_4 + b.field_4;
+    r.field_8 = a.field_8 + b.field_8;
+    return r;
+}
+static inline void Unk_350030_Turn(const Unk_32c870_Vector& from, const Unk_38a420_Matrix& m, Unk_32c870_Vector& to) {
+    to.field_0 = from.field_0 * m.field_0[0][0] + from.field_4 * m.field_0[1][0] + from.field_8 * m.field_0[2][0];
+    to.field_4 = from.field_0 * m.field_0[0][1] + from.field_4 * m.field_0[1][1] + from.field_8 * m.field_0[2][1];
+    to.field_8 = from.field_0 * m.field_0[0][2] + from.field_4 * m.field_0[1][2] + from.field_8 * m.field_0[2][2];
+}
+static inline void Unk_350030_TurnBack(const Unk_32c870_Vector& from, const Unk_38a420_Matrix& m, Unk_32c870_Vector& to) {
+    to.field_0 = from.field_0 * m.field_0[0][0] + from.field_4 * m.field_0[0][1] + from.field_8 * m.field_0[0][2];
+    to.field_4 = from.field_0 * m.field_0[1][0] + from.field_4 * m.field_0[1][1] + from.field_8 * m.field_0[1][2];
+    to.field_8 = from.field_0 * m.field_0[2][0] + from.field_4 * m.field_0[2][1] + from.field_8 * m.field_0[2][2];
+}
+
+static inline void Unk_350030_Angle(Unk_32c870_Ray* ray, const Unk_32e540_Listener* listener, const Unk_32c870_Vector& place, f32 distance, bool cone) {
+    if (!cone || distance <= 0.0f)
+        return;
+    ray->field_28 = Unk_32e540_ArcCosine(Unk_32e540_Limit(listener->field_60.Dot(place) / distance));
+}
+
+static inline f32 Unk_350030_Min(f32 a, f32 b) { return a < b ? a : b; }
+
+// 0x7100350030: the rays from where a sound is to its listeners
+u32 Unk_350030(Unk_32c5b0_Self* self, Unk_32c5b0_Rays* rays) {
+    rays->field_8 = 0;
+    Unk_32c5b0_Position* position = self->field_140;
+    if (self->field_154_2 == 1) {
+        f32 nearest = 1e10f;
+        if (!position->field_4c_4) {
+            if (!self->field_154_8) {
+                u32 count = (*self->field_10->field_38)->field_38;
+                    if (self->field_130.Reserve(count) != 1)
+                        return 0;
+                    const Unk_32c870_Channel* from = (*self->field_10->field_38)->field_20;
+                    for (u32 i = 0; i < count; ++i) {
+                        Unk_32c870_Channel* made = self->field_130.AddLastGrow();
+                        *made = from[i];
+                    }
+                self->field_154_8 = 1;
+            }
+            rays->field_8 = 0;
+            u32 count = self->field_130.Length();
+            const Unk_Array<u64>& listeners = Unk_395920(self->field_10)->field_8;
+            u32 size = listeners.Length() * count;
+            if (size > rays->field_c) {
+                if (!Unk_350c50(rays, size - rays->field_c))
+                    return 0;
+            }
+            Unk_32c870_Between* between = static_cast<Unk_32c870_Between*>(__builtin_alloca(count * sizeof(Unk_32c870_Between)));
+            for (Unk_Array<u64>::Iterator it = listeners.Begin(); it != listeners.End(); ++it) {
+                Unk_32e540_Listener* listener = Unk_32c040(*it);
+                if (listener == nullptr)
+                    continue;
+                Unk_350030_Between((*self->field_10->field_38)->field_28, listener->field_8->field_48, between, count);
+                for (u32 i = 0; i < count; ++i) {
+                    Unk_32c870_Ray* ray = rays->AddLast();
+                    const Unk_32c870_Channel& channel = self->field_130.field_0[i];
+                    nearest = Unk_350030_Min(Unk_350030_Set(ray, listener, channel, between[i], channel.field_24, (*self->field_10->field_38)->field_40), nearest);
+                }
+            }
+        } else {
+            const Unk_Array<Unk_32c870_Ray>& given = (*self->field_10->field_38)->field_48;
+            for (Unk_Array<Unk_32c870_Ray>::Iterator it = given.Begin(); it != given.End(); ++it) {
+                Unk_32c870_Ray* ray = rays->AddLast();
+                if (ray == nullptr)
+                    break;
+                *ray = *it;
+                nearest = Unk_350030_Min((*it).field_24, nearest);
+            }
+        }
+        self->vf13(nearest);
+    } else {
+        if (position->field_50 == nullptr)
+            position->field_50 = static_cast<Unk_32c870_T*>(reinterpret_cast<Unk_334be0_T*>(Unk_24bbbb8)->field_150.GetAndAddRef(position->field_c));
+        bool cone = position->field_50 != nullptr ? position->field_50->field_a7_0 : false;
+        if (self->field_100 != nullptr) {
+            bool follows = position->field_4c_6;
+            Unk_38a3b0_set(static_cast<Unk_38a3b0*>(self->field_100), follows);
+            if (follows && static_cast<Unk_350030_Turns*>(self->field_100)->field_28_1 && Unk_389ec0_check(static_cast<Unk_389ec0*>(self->field_100))) {
+                if (self->field_100 != nullptr) {
+                    u64 item = reinterpret_cast<u64>(self->field_100);
+                    u64 all = Unk_24bbbf0;
+                    Unk_38add0(all, item, Unk_3887b0(reinterpret_cast<u64>(self->field_148)));
+                }
+            }
+        }
+        const Unk_Array<u64>& listeners = Unk_395920(self->field_10)->field_8;
+        for (Unk_Array<u64>::Iterator it = listeners.Begin(); it != listeners.End(); ++it) {
+            u64 id = *it;
+            Unk_32e540_Listener* listener = Unk_32c040(id);
+            if (listener == nullptr)
+                continue;
+            Unk_32c870_Ray* ray = rays->AddLast();
+            if (ray == nullptr)
+                break;
+            ray->field_50 = id;
+            Unk_32c870_Between between = {};
+            Unk_350030_Between((*self->field_10->field_38)->field_28, id, &between, 1);
+            ray->field_3c.field_4 = between.field_4;
+            ray->field_3c.field_0 = between.field_0;
+            ray->field_3c.field_8 = between.field_8;
+            ray->field_3c.field_c = between.field_c;
+            f32 distance = sqrtf(position->field_1c.Dot(position->field_1c));
+            ray->field_24 = distance / ((*self->field_10->field_38)->field_40 * listener->field_84);
+            ray->field_0.Turn(0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f);
+            Unk_32c870_Vector place = position->field_1c;
+            if ((position->field_4c_0 != 0 && listener->field_88) || cone) {
+                if (!position->field_4c_5 && self->field_100 != nullptr) {
+                    Unk_350030_Turns* turns = static_cast<Unk_350030_Turns*>(self->field_100);
+                    const f32* found = reinterpret_cast<const f32*>(turns->field_88.Exists(id));
+                    if (found == nullptr)
+                        found = reinterpret_cast<const f32*>(Unk_38a420(turns, id));
+                    if (found != nullptr) {
+                        const Unk_38a420_Matrix* m = reinterpret_cast<const Unk_38a420_Matrix*>(found);
+                        Unk_350030_TurnBack(position->field_1c, *m, place);
+                        ray->field_0.Turn(m->field_0[0][2], m->field_0[1][2], m->field_0[2][2], m->field_0[0][1], m->field_0[1][1], m->field_0[2][1]);
+                    }
+                } else {
+                    ray->field_0.Turn(listener->field_60, listener->field_6c);
+                    Unk_350030_Turn(position->field_1c, *Unk_32c180(id), place);
+                }
+                Unk_350030_Angle(ray, listener, place, distance, cone);
+            }
+            ray->field_0.field_18 = listener->field_78 + place;
+        }
+    }
+    return rays->field_8;
+}
 
 // 0x7100351550: where the sound is, found again when that is wanted, with the
 // curves of its distance; returns what kind of place it is, 0 without one
@@ -372,11 +571,11 @@ position->field_50 = static_cast<Unk_32c870_T*>(reinterpret_cast<Unk_334be0_T*>(
             f32 y = cone * b;
             if (first != nullptr) x = Unk_32df70_Max(x, first->Unk_Map(distance));
             if (second != nullptr) y = Unk_32df70_Max(y, second->Unk_Map(distance));
-            f32 v = ray->field_3c[0] * 100.0f;
+            f32 v = ray->field_3c.field_0 * 100.0f;
             if (Unk_24bbc00->IsEnabled(4)) x = Unk_32df70_Max(x, Unk_24bbc00->field_8[4].Unk_Map(v));
             if (Unk_24bbc00->IsEnabled(5)) y = Unk_32df70_Max(y, Unk_24bbc00->field_8[5].Unk_Map(v));
             if (out->field_2a0 == 0) {
-                v = ray->field_3c[1] * 100.0f;
+                v = ray->field_3c.field_4 * 100.0f;
                 if (Unk_24bbc00->IsEnabled(1)) x = Unk_32df70_Max(x, Unk_24bbc00->field_8[1].Unk_Map(v));
                 if (Unk_24bbc00->IsEnabled(2)) y = Unk_32df70_Max(y, Unk_24bbc00->field_8[2].Unk_Map(v));
             }
