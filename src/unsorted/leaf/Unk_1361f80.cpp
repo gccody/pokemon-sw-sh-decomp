@@ -563,13 +563,14 @@ PKMN_OFFSET_ASSERT(Unk_1377ba0, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1377ba0, field_310, 0x310);
 PKMN_OFFSET_ASSERT(Unk_1377ba0, field_314, 0x314);
 
-void Unk_76f7d0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 
 // 0x7101377ba0
 void Unk_1377ba0_call(Unk_1377ba0* self,
                       const Unk_1377ba0_arg1* value,
                       const Unk_1377ba0_arg2* arg2) {
-    Unk_76f7d0(value->field_0, &self->field_60);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(value->field_0), &self->field_60);
     self->field_310 = arg2->field_0;
     self->field_314 = arg2->field_4;
 }

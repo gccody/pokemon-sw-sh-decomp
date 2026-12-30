@@ -19,7 +19,7 @@ PKMN_SIZE_ASSERT(Unk_23a7aa8, 0xb8);
 struct Unk_762d50;
 bool Unk_762d50_call(const Unk_762d50*);
 bool Unk_767950(void*, u32);
-void Unk_76f7e0(void*, void*);
+void Unk_76f7e0(Unk_23a7aa8*, void*);
 u32 Unk_1354700(u64);
 
 using Unk_1350900_Ref = Unk_239a418_Ref<Unk_23a7aa8>;
@@ -48,7 +48,7 @@ inline Unk_1350900_Ref Unk_1350900_Load(Unk_1350900_Boxes* self,
         object.m_ptr != nullptr ? Unk_1350900_Ref(object.m_ptr) : Unk_1350900_Ref();
     if (box >= 32)
         return result;
-    Unk_76f7e0(result.m_ptr, &self->field_60[box].field_0[slot]);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(result.m_ptr), &self->field_60[box].field_0[slot]);
     return result;
 }
 
@@ -64,7 +64,7 @@ inline u32 Unk_1350900_Counts(Unk_1350900_Boxes* self,
     return 1;
 }
 
-void Unk_76f7d0(void*, void*);
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 
 // Whether a slot is empty.
 inline bool Unk_134fa00_IsEmpty(Unk_1350900_Boxes* self,
@@ -83,7 +83,7 @@ inline bool Unk_134fa00_Put(Unk_1350900_Boxes* self,
                             u32 slot) {
     if (!Unk_134fa00_IsEmpty(self, box, slot, object))
         return false;
-    Unk_76f7d0(source.m_ptr, &self->field_60[box].field_0[slot]);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(source.m_ptr), &self->field_60[box].field_0[slot]);
     return true;
 }
 
@@ -189,16 +189,18 @@ u32 Unk_1351670(void* a0, void* a1) {
     return Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
 }
 
+using Unk_13510b0_Ref = Unk_239a418_Ref<Unk_239a418>;
+
 // `object` with what a slot holds, if there is such a slot.
-inline void Unk_13510b0_Read(Unk_1350900_Boxes* self, u32 box, u32 slot, Unk_1350900_Ref object) {
+inline void Unk_13510b0_Read(Unk_1350900_Boxes* self, u32 box, u32 slot, Unk_13510b0_Ref object) {
     if (slot >= 30 || box >= 32)
         return;
-    Unk_76f7e0(object.m_ptr, &self->field_60[box].field_0[slot]);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(object.m_ptr), &self->field_60[box].field_0[slot]);
 }
 inline bool Unk_13510b0_IsEmpty(Unk_1350900_Boxes* self,
                                 u32 box,
                                 u32 slot,
-                                Unk_1350900_Ref object) {
+                                Unk_13510b0_Ref object) {
     Unk_13510b0_Read(self, box, slot, object);
     return Unk_762d50_call(reinterpret_cast<const Unk_762d50*>(object.m_ptr));
 }
@@ -210,7 +212,7 @@ bool Unk_13510b0(u64 a0, void* a1, void* a2, void* a3) {
     Unk_1350900_Boxes* self = reinterpret_cast<Unk_1350900_Boxes*>(a0);
     u32& firstBox = *static_cast<u32*>(a1);
     u32& firstSlot = *static_cast<u32*>(a2);
-    const Unk_1350900_Ref& object = *static_cast<const Unk_1350900_Ref*>(a3);
+    const Unk_13510b0_Ref& object = *static_cast<const Unk_13510b0_Ref*>(a3);
     if (self->field_50a60 == 0)
         return false;
     const u32 open = Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
@@ -247,20 +249,19 @@ bool Unk_13510b0(u64 a0, void* a1, void* a2, void* a3) {
     return false;
 }
 
-void Unk_7628f0(void* pokemon);
+void Unk_7628f0(Unk_23a7aa8* pokemon);
 
 // A slot into `object`, and back.
 inline void Unk_13518e0_Read(Unk_1350900_Slot& self, Unk_1350900_Ref object) {
-    Unk_76f7e0(object.m_ptr, &self);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(object.m_ptr), &self);
 }
 inline void Unk_13518e0_Write(Unk_1350900_Slot& self, Unk_1350900_Ref object) {
-    Unk_76f7d0(object.m_ptr, &self);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(object.m_ptr), &self);
 }
 
 // Heals what's in the boxes, eggs aside.
-// NON_MATCHING: only the declarations: 0x710076f7e0, 0x710076f7d0, 0x7100767950 and 0x71007628f0
-// take an Unk_23a7aa8*, not a void* (each is declared so in many files). With them so it matches.
-// 0x71013518e0
+// NON_MATCHING: only a declaration: 0x7100767950 takes an Unk_23a7aa8*, not a void* (it's declared
+// so in about 100 files). With that it matches. 0x71013518e0
 void Unk_13518e0(u64 a0, void* allocator) {
     Unk_1350900_Boxes* self = reinterpret_cast<Unk_1350900_Boxes*>(a0);
     Unk_1350900_Ref object = Unk_1350ab0_Make(static_cast<Unk_239a418_Allocator*>(allocator));
@@ -270,7 +271,7 @@ void Unk_13518e0(u64 a0, void* allocator) {
             if (Unk_762d50_call(reinterpret_cast<const Unk_762d50*>(object.m_ptr)) ||
                 Unk_767950(object.m_ptr, 2))
                 continue;
-            Unk_7628f0(object.m_ptr);
+            Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(object.m_ptr));
             Unk_13518e0_Write(self->field_60[box].field_0[slot], object);
         }
     }

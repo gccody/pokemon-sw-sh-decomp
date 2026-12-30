@@ -150,7 +150,7 @@ extern u32 Unk_2771620;
 void Unk_13038a0(void*, void*);
 u32 Unk_13000b0(u64, Unk_239a418_Ref<Unk_239a418>, u32, u32);
 void Unk_769380_call(void*);
-void Unk_7628f0(void*);
+void Unk_7628f0(Unk_23a7aa8*);
 void Unk_76f6c0(void*, Unk_23a7aa8&);
 bool Unk_767eb0(void*, void*, void*, void*);
 void Unk_767f90(void*, u32, u32);
@@ -198,7 +198,7 @@ Unk_1045110_Return Unk_1045110(u64, void* a1, void* a2, void* a3, u32 a4, void* 
     }
     p1.m_ptr->Unk_1379700(static_cast<const Unk_762fd0*>(*p3_), 0);
     Unk_769380_call(*p3_);
-    Unk_7628f0(*p3_);
+    Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(*p3_));
     Unk_23a7aa8* r1;
     {
         Unk_2771620_Scope s0(p1_);

@@ -636,7 +636,8 @@ extern u8 Unk_2779d80;
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
 void Unk_763a60(void*, bool);
-void Unk_7628f0(void*);
+class Unk_23a7aa8;
+void Unk_7628f0(Unk_23a7aa8*);
 void Unk_769330(void*, bool);
 u16 Unk_770a50(const void*, u32);
 void Unk_770af0(void*, u32, u32);
@@ -702,7 +703,7 @@ void Unk_76f800(void* a0, u64 a1) {
     bool r0 = Unk_7692e0(a0);
     Unk_770da0(static_cast<Unk_23a7938*>(a0)->field_98);
     Unk_763a60(a0, 1);
-    Unk_7628f0(a0);
+    Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(a0));
     Unk_769330(a0, r0);
 }
 

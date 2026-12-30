@@ -641,7 +641,8 @@ extern u8 Unk_1f34158;
 extern u8 Unk_1f3415c;
 extern Unk_1f34160_Data Unk_1f34160;
 void Unk_eaed70(void*);
-void Unk_76f7d0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 void Unk_67c120(u64, u64, u32);
 namespace nn {
 namespace os {
@@ -927,7 +928,8 @@ void Unk_1370970(void* a0) {
 
 // 0x7101377cd0
 void Unk_1377cd0(u64 a0, u64 a1) {
-    Unk_76f7d0(*reinterpret_cast<void**>(a1), reinterpret_cast<Unk_1377cd0_Self*>(a0)->field_1b8);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(*reinterpret_cast<void**>(a1)),
+               reinterpret_cast<Unk_1377cd0_Self*>(a0)->field_1b8);
 }
 
 // 0x7101377d00

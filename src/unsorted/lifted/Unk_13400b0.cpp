@@ -362,7 +362,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }  // namespace nn
 void Unk_e80580(u64, bool, bool);
 extern u32 Unk_2771620;
-void Unk_76f7e0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8*, void*);
 bool Unk_762d50_call(const Unk_762d50*);
 bool Unk_767950(void*, u32);
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -653,7 +654,7 @@ bool Unk_134f2e0(u64 a0, u32 a1, u32 a2, void* a3, bool a4) {
         reinterpret_cast<Unk_134f2e0_Arg3_0_48*>(&p0->field_48)->vf2();
     }
     if (a1 <= 0x1f && a2 <= 0x1d) {
-        Unk_76f7e0(p0,
+        Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(p0),
                    reinterpret_cast<void*>(
                        reinterpret_cast<u64>(
                            reinterpret_cast<Unk_Stride<0x158>*>(

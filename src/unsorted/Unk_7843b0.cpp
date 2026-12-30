@@ -14,6 +14,7 @@ struct Unk_7691a0_arg1;
 
 // A member's queries.
 bool Unk_762d50_call(const Unk_762d50* self);  // there's none in the slot
+class Unk_23a7aa8;
 bool Unk_767950(void* self, u32 kind);
 bool Unk_7656d0(void* self);
 bool Unk_7690c0_call(const Unk_7690c0* self);
@@ -21,9 +22,11 @@ bool Unk_7690e0_call(const Unk_7690e0* self);
 void Unk_7691a0_call(const Unk_7691a0* self, const Unk_7691a0_arg1* other);
 u32 Unk_7693e0(u32 count);
 // A member written out and read back.
-void Unk_76f7d0(void* self, void* data);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8* self, void* data);
 void Unk_76f7f0(void* self, void* data);
-void Unk_76f7e0(void* self, void* data);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* self, void* data);
 
 class Unk_7843b0_Member : public Unk_239a4c0 {
 public:
@@ -125,7 +128,7 @@ u32 Unk_784f60(void* a0, void* a1, bool raw) {
     Unk_7843b0_MemberData* to = data->field_0;
     for (u32 i = 0; i < 6; ++i, ++to) {
         if (raw)
-            Unk_76f7d0(self->vf11(i), to);
+            Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(self->vf11(i)), to);
         else
             Unk_76f7f0(self->vf11(i), to);
     }
@@ -143,7 +146,7 @@ void Unk_785330(void* a0, void* a1, bool raw) {
     u32 count = 0;
     for (u32 i = 0; i < 6; ++i, ++from) {
         if (raw)
-            Unk_76f7e0(self->vf10(i), from);
+            Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(self->vf10(i)), from);
         else
             self->vf10(i)->vf5(from);
         if (!self->IsNone(i))

@@ -119,7 +119,7 @@ struct Unk_134ebe0_Self {
 PKMN_OFFSET_ASSERT(Unk_134ebe0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_134ebe0_Self, field_60, 0x60);
 extern u32 Unk_2771620;
-void Unk_76f7d0(void*, void*);
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 Unk_13471e0_Store* Unk_137e480(Unk_24ba4e0_Type*, const s32&);
 namespace nn {
 namespace os {
@@ -169,66 +169,84 @@ void Unk_134ebe0(void* a0) {
         v0 = 0;
     }
     do {
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x60);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1b8);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x310);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x468);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x5c0);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x718);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x870);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x9c8);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0xb20);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0xc78);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0xdd0);
-        Unk_76f7d0(r0,
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r0),
                    reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0xf28);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1080);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1080);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x11d8);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x11d8);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1330);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1330);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1488);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1488);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x15e0);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x15e0);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1738);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1738);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1890);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1890);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x19e8);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x19e8);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1b40);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1b40);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1c98);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1c98);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1df0);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1df0);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1f48);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x1f48);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x20a0);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x20a0);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x21f8);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x21f8);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2350);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2350);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x24a8);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x24a8);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2600);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2600);
         Unk_76f7d0(
-            r0, reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2758);
+            reinterpret_cast<Unk_23a7aa8*>(r0),
+            reinterpret_cast<u8*>(reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0) + 0x2758);
         u32 v1 = v0 + 1;
         void* p1 = reinterpret_cast<Unk_Stride<0x2850>*>(self) + v0;
         v0 = v1;

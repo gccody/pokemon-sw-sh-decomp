@@ -43,14 +43,14 @@ void Unk_770ff0(void*, void*, void*);
 Unk_23a7aa8::~Unk_23a7aa8() {}
 
 // 0x710076f7d0
-void Unk_76f7d0(void* a0, void* a1) {
-    Unk_76f7d0_Self* self = static_cast<Unk_76f7d0_Self*>(a0);
+void Unk_76f7d0(Unk_23a7aa8* a0, void* a1) {
+    Unk_76f7d0_Self* self = reinterpret_cast<Unk_76f7d0_Self*>(a0);
     Unk_770fe0(self->field_98, a1);
 }
 
 // 0x710076f7e0
-void Unk_76f7e0(void* a0, void* a1) {
-    Unk_76f7e0_Self* self = static_cast<Unk_76f7e0_Self*>(a0);
+void Unk_76f7e0(Unk_23a7aa8* a0, void* a1) {
+    Unk_76f7e0_Self* self = reinterpret_cast<Unk_76f7e0_Self*>(a0);
     Unk_771130_call(self->field_98, static_cast<Unk_771130_arg1*>(a1));
 }
 

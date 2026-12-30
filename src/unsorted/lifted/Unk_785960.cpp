@@ -19,7 +19,8 @@ struct Unk_785960_Self {
     u8 field_88;
 };
 PKMN_OFFSET_ASSERT(Unk_785960_Self, field_88, 0x88);
-void Unk_7628f0(void*);
+class Unk_23a7aa8;
+void Unk_7628f0(Unk_23a7aa8*);
 
 // 0x7100785960
 void Unk_785960(void* a0) {
@@ -30,7 +31,7 @@ void Unk_785960(void* a0) {
     }
     u32 v1 = 0;
     do {
-        Unk_7628f0(self->vf10(v1));
+        Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(self->vf10(v1)));
         u32 v2 = v1 + 1;
         v1 = v2;
     } while (v0 != v1);

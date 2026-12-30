@@ -139,7 +139,8 @@ struct Unk_10311e0_S0 {
     u64 _0[0x2b];
 };
 extern u32 Unk_2771620;
-void Unk_76f7d0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 namespace nn {
 namespace os {
@@ -179,7 +180,7 @@ void Unk_10311e0(void* a0, void* a1) {
     Unk_10311e0_Self_10* p0;
     net_contents::trade::box::box_sync_state::protocol_buffers::BoxSendPokemon* r1;
     {
-        Unk_76f7d0(*p1_, &l0);
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(*p1_), &l0);
         p0 = self->field_10;
         void* r0 = p0->vf2(0x28, 8);
         {

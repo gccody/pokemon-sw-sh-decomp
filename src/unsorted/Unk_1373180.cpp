@@ -36,9 +36,11 @@ PKMN_SIZE_ASSERT(Unk_24329f0_Key, 0x8);
 // The counters' stores and keys.
 extern const Unk_24329f0_Key Unk_24329f0[5] __attribute__((visibility("hidden")));
 
+class Unk_23a7aa8;
 // 0x710076f7d0, 0x710076f7e0 (game/unk_761f70): hand an entry to `self`.
-void Unk_76f7d0(void* self, void* entry);
-void Unk_76f7e0(void* self, void* entry);
+void Unk_76f7d0(Unk_23a7aa8* self, void* entry);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* self, void* entry);
 
 // The job table's owner as src/unsorted/Unk_1298270.h declares it: this
 // class.
@@ -136,7 +138,7 @@ void Unk_2432938::Unk_1373760(s32 job, u8 value) {
 void Unk_2432938::Unk_1373770(s32 list, void* const& object) {
     Unk_2432938_List* entries = &field_1fb0.field_0[list];
     Unk_1393080_Entry* entry = &entries->field_1[entries->field_0];
-    Unk_76f7d0(object, entry);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(object), entry);
     entries->field_0++;
 }
 
@@ -151,7 +153,7 @@ bool Unk_2432938::Unk_13737c0(s32 list, void* const& object) {
         return false;
     Unk_1393080_Entry* entry = &entries->field_1[entries->field_0 - 1];
     void* target = object;
-    Unk_76f7e0(target, entry);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(target), entry);
     std::memset(entry, 0, sizeof(*entry));
     entries->field_0--;
     return true;
@@ -163,6 +165,6 @@ Unk_239a418_Ref<Unk_23a7aa8> Unk_2432938::Unk_1373860(s32 list,
                                                       Unk_239a418_Allocator* allocator) {
     Unk_2432938_List* entries = &field_1fb0.field_0[list];
     Unk_239a418_Ref<Unk_23a7aa8> object(Unk_New().Create<Unk_23a7aa8>(allocator, allocator));
-    Unk_76f7e0(object.m_ptr, &entries->field_1[index]);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(object.m_ptr), &entries->field_1[index]);
     return object;
 }

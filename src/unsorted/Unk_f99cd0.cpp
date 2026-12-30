@@ -121,7 +121,8 @@ struct Unk_762930;
 u32 Unk_762930_call(const Unk_762930* a0);
 u32 Unk_762940_call(const Unk_762930* a0);
 u8 Unk_763cc0(void* a0);
-void Unk_76f7e0(void* a0, void* a1);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* a0, void* a1);
 void Unk_7f4470(void* a0, u32 a1, u32 a2, u32 a3);
 void Unk_7f4580(void* a0);
 void Unk_7f4fd0(void* a0,
@@ -246,7 +247,8 @@ void Unk_f99cd0(Unk_f99cd0_Self* self) {
     Unk_239a4c0_Ref<Unk_23a7be8> party0(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     Unk_239a4c0_Ref<Unk_23a7aa8> pokemon(
         Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0u, 0u, nullptr));
-    Unk_76f7e0(pokemon.m_ptr, static_cast<Unk_f99cd0_Room*>(self->field_b0)->field_b8);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(pokemon.m_ptr),
+               static_cast<Unk_f99cd0_Room*>(self->field_b0)->field_b8);
     party0.m_ptr->vf5(pokemon.m_ptr);
     Unk_239a4c0_Ref<Unk_23a7be8> party1(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     party1.m_ptr->vf5(lobby->field_68);
@@ -287,7 +289,7 @@ void Unk_f9a560(Unk_f99cd0_Self* self) {
                     Unk_New().Create<Unk_23a7be8>(allocator, allocator));
                 Unk_239a4c0_Ref<Unk_23a7aa8> pokemon(
                     Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0u, 0u, nullptr));
-                Unk_76f7e0(pokemon.m_ptr, it->field_8);
+                Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(pokemon.m_ptr), it->field_8);
                 parties[count].m_ptr->vf5(pokemon.m_ptr);
                 ++count;
             }
@@ -295,7 +297,7 @@ void Unk_f9a560(Unk_f99cd0_Self* self) {
     }
     Unk_239a4c0_Ref<Unk_23a7aa8> pokemon(
         Unk_New().Create<Unk_23a7aa8>(allocator, allocator, 0u, 0u, nullptr));
-    Unk_76f7e0(pokemon.m_ptr, room->field_4c8);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(pokemon.m_ptr), room->field_4c8);
     parties[4] = Unk_239a4c0_Ref<Unk_23a7be8>(Unk_New().Create<Unk_23a7be8>(allocator, allocator));
     parties[4].m_ptr->vf5(pokemon.m_ptr);
     Unk_24ba6f8_Rules rules;
