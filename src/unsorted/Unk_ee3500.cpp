@@ -14,6 +14,7 @@
 #include "unsorted/Unk_6949d0.h"
 #include "unsorted/Unk_d0c0.h"
 #include "unsorted/Unk_ee3500_Object.h"
+#include "unsorted/Unk_ee3aa0.h"
 
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_27e0c60;
 
@@ -112,12 +113,6 @@ PKMN_OFFSET_ASSERT(Unk_ee3aa0_24ba5a8, field_88, 0x88);
 
 extern Unk_ee3aa0_24ba5a8* Unk_24ba5a8;
 
-// Four rows of four floats.
-struct Unk_ee3aa0_Matrix {
-    float32x4_t field_0[4];
-};
-static_assert(sizeof(Unk_ee3aa0_Matrix) == 0x40, "Unk_ee3aa0_Matrix");
-
 struct Unk_ee3aa0_128 {
     u8 _0[0x60];
     Unk_ee3aa0_Matrix field_60;
@@ -133,29 +128,6 @@ public:
 PKMN_OFFSET_ASSERT(Unk_ee3aa0_Object, field_128, 0x128);
 
 Unk_239a418_Ref<Unk_ee3aa0_Object> Unk_ee7830(const Unk_ee72b0_Owner* self, s32 index);
-
-struct Unk_ee3aa0_310 {
-    u32 field_0;
-};
-
-struct Unk_ee3aa0_238 {
-    u8 _0[0x310];
-    Unk_ee3aa0_310* field_310;
-};
-PKMN_OFFSET_ASSERT(Unk_ee3aa0_238, field_310, 0x310);
-
-struct Unk_ee3aa0_Target {
-    u8 _0[0x238];
-    Unk_ee3aa0_238* field_238;
-};
-PKMN_OFFSET_ASSERT(Unk_ee3aa0_Target, field_238, 0x238);
-
-struct Unk_ee3aa0_Self {
-    Unk_ee3aa0_Target* field_0;
-};
-
-void Unk_17bf3a0(Unk_ee3aa0_Self* self, const Unk_ee3aa0_Matrix* matrix);
-void Unk_17bf8d0(Unk_ee3aa0_Self* self, const Unk_ee3aa0_Matrix* matrix);
 
 // A row without its w.
 inline float32x4_t Unk_ee3aa0_XYZ(float32x4_t row) {
