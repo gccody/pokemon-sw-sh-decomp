@@ -67,7 +67,7 @@ void Unk_d369a0_set(const Unk_d369a0* self, f32 fvalue) {
 
 struct Unk_d369b0_4c8 {
     u8 _0[0xec];
-    u8 field_ec;
+    bool field_ec;
 };
 PKMN_OFFSET_ASSERT(Unk_d369b0_4c8, field_ec, 0xec);
 
@@ -78,7 +78,7 @@ struct Unk_d369b0 {
 PKMN_OFFSET_ASSERT(Unk_d369b0, field_4c8, 0x4c8);
 
 // 0x7100d369b0
-u8 Unk_d369b0_get(const Unk_d369b0* self) {
+bool Unk_d369b0_get(const Unk_d369b0* self) {
     return self->field_4c8->field_ec;
 }
 
