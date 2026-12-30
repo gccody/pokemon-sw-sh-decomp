@@ -3,6 +3,8 @@
 // Functions of the battle sequence that make and use the objects a command keeps at the owner's
 // +0x6a0: one is made, their voices are started, and they are stopped. Placeholder names: rename
 // once the classes are known.
+#include <stdio.h>
+
 #include "battle/battle_scene/Unk_23c4ef0_Joint.h"
 #include "battle/battle_scene/Unk_23c4ef0_Turn.h"
 #include "battle/battle_scene/Unk_9849d0.h"
@@ -41,10 +43,28 @@ struct Unk_24ba6d8_Data_0 {
 };
 extern Unk_24ba6d8_Data_0* Unk_24ba6d8;
 
+struct Unk_24ba4f0_Data {
+    u8 _0[0x108];
+    u8 field_108[8];
+};
+extern Unk_24ba4f0_Data* Unk_24ba4f0;
+
+struct Unk_9694d0 {
+    Unk_9694d0(u32 value) : field_0(value) {}
+    u32 field_0;
+};
+struct Unk_a51050_Owner {
+    u8 _0[0x680];
+    Unk_2771620_AlignedMap<s32, Unk_9694d0, 4>* field_680;
+};
+PKMN_OFFSET_ASSERT(Unk_a51050_Owner, field_680, 0x680);
+
+struct Unk_23a8100_Self;
 struct Unk_9b0a40;
 bool Unk_947d00(u64 owner, void* place);
 void Unk_9b08d0(Unk_23c4b50* object, void* allocator, void* name);
 u64 Unk_a68f40(void* list, void* object);
+u32 Unk_794330(Unk_23a8100_Self* sound, const void* name);
 bool Unk_7ef2b0_call(void*);
 u8 Unk_981b70(Unk_23c4ef0_Poke*);
 void Unk_9b0aa0(Unk_23c4ef0_Poke*, const Unk_5cfaf0_Name&, f32, s32);
@@ -115,6 +135,68 @@ void Unk_a4f270(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
             Unk_23c4ef0_Make<Unk_23c2dd8>(allocator, object->vf2(), 0));
         Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
         list.m_ptr->Unk_142a660(timer, 0x40);
+    }
+}
+
+// 0x7100a51050
+void Unk_a51050(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
+    s32 id;
+    bool event;
+    char kind[8];
+    bool health;
+    bool big;
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_140bcf0(seq, kind, sizeof(kind), 1);
+    Unk_23c4ef0_ReadBool(seq, &event);
+    Unk_23c4ef0_ReadBool(seq, &health);
+    Unk_23c4ef0_ReadBool(seq, &big);
+    if (event) {
+        s32 count = 1;
+        if (id == 1)
+            count = owner->Unk_9526f0(true);
+        for (s32 i = 0; i < count; i++) {
+            u32 pos = owner->Unk_952670(id, i);
+            if (pos == 0xff)
+                continue;
+            // The base class: the release has a null test of its own.
+            Unk_239a418_Ref<Unk_239a418> poke(owner->field_548[pos]);
+            const Unk_23c4ef0_Info info = static_cast<Unk_23c4ef0_Poke*>(poke.m_ptr)->vf68();
+            char name[0x40];
+            snprintf(name, sizeof(name), "Play_PV_EV_%03d_%02d_%s", info.field_0, info.field_4,
+                     kind);
+            u32 sound = Unk_794330(reinterpret_cast<Unk_23a8100_Self*>(Unk_24ba4f0->field_108),
+                                   &Unk_Temporary(Unk_d0c0_String(name).Unk_5cfaf0()));
+            if (sound != 0)
+                reinterpret_cast<Unk_a51050_Owner*>(owner)->field_680->emplace(
+                    Unk_23c4ef0_GetCmd(cmd)->field_10, sound);
+        }
+    } else {
+        Unk_239a418_Ref<Unk_23c4ef0_Group> group =
+            owner->field_6a0->field_8.find(Unk_23c4ef0_GetCmd(cmd)->field_10)->second;
+        s32 i = 0;
+        for (Unk_23c4ef0_Poke*& object : group.m_ptr->field_a0) {
+            u32 pos = owner->Unk_952670(id, i);
+            if (pos == 0xff)
+                continue;
+            Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = owner->field_548[pos];
+            const Unk_23c4ef0_Info info = poke.m_ptr->vf68();
+            char name[0x40];
+            snprintf(name, sizeof(name), "Play_PV_Btl_%03d_%02d_%s", info.field_0, info.field_4,
+                     kind);
+            void* data = owner->vf253(pos);
+            bool low = data != nullptr ? Unk_7ef2b0_call(data) : false;
+            f32 value = 1.0f;
+            if (health)
+                value = low | (poke.m_ptr->field_4fd != 0) ? 0.0f : 1.0f;
+            Unk_9b0aa0(object, Unk_d0c0_String("PM_Health").Unk_5cfaf0(), value, 0);
+            value = 0.0f;
+            if (big)
+                value = Unk_981b70(poke.m_ptr) ? 1.0f : 0.0f;
+            Unk_9b0aa0(object, Unk_d0c0_String("PM_G").Unk_5cfaf0(), value, 0);
+            Unk_9b0a40_call(reinterpret_cast<Unk_9b0a40*>(object),
+                            &Unk_Temporary(Unk_d0c0_String(name).Unk_5cfaf0()));
+            ++i;
+        }
     }
 }
 
