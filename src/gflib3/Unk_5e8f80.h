@@ -173,17 +173,37 @@ struct Unk_17908a0_Sync {
 };
 PKMN_SIZE_ASSERT(Unk_17908a0_Sync, 0x58);
 
-// Up to 0x1000 numbers and a bit for each.
+// Up to 0x1000 numbers that are handed out (Unk_617a20 takes one back) and a bit for each.
 struct Unk_239a7d0_Numbers {
-    u32 field_0 = 0;
-    u32 field_4 = 0xfff;
-    u64 field_8 = 0;
-    u32 field_10[0x1000];
-    std::bitset<0x1000> field_4010;
+    // Takes one: the last that was given back, or the next.
+    s32 Unk_Take() {
+        field_4218.Lock();
+        s32 number;
+        if (field_4010 != 0) {
+            number = field_10[field_4010 - 1];
+            --field_4010;
+        } else {
+            number = field_8++;
+        }
+        field_4018[number - field_0] = true;
+        ++field_c;
+        field_4218.Unlock();
+        return number;
+    }
+
+    s32 field_0 = 0;       // the first
+    s32 field_4 = 0xfff;   // and the last
+    s32 field_8 = 0;       // the next that hasn't been used yet
+    s32 field_c = 0;       // how many are in use
+    s32 field_10[0x1000];  // those that were given back,
+    u64 field_4010 = 0;    // and how many
+    std::bitset<0x1000> field_4018;
+    Unk_2778770 field_4218;
 };
 PKMN_OFFSET_ASSERT(Unk_239a7d0_Numbers, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_239a7d0_Numbers, field_4010, 0x4010);
-PKMN_SIZE_ASSERT(Unk_239a7d0_Numbers, 0x4210);
+PKMN_OFFSET_ASSERT(Unk_239a7d0_Numbers, field_4018, 0x4018);
+PKMN_OFFSET_ASSERT(Unk_239a7d0_Numbers, field_4218, 0x4218);
+PKMN_SIZE_ASSERT(Unk_239a7d0_Numbers, 0x4230);
 
 // The screen (vtable 0x710239aed8), made with what's in the settings from +0x60.
 class Unk_239aed8 : public Unk_239b130 {
@@ -246,8 +266,6 @@ public:
     Unk_178df70_Queue field_21f0;
     Unk_17908a0_Sync field_4218[2];
     Unk_239a7d0_Numbers field_42c8;
-    u64 field_84d8 = 0;
-    Unk_2778770 field_84e0;
     Unk_239a820 field_8500;
     Unk_239a418_Ref<Unk_239aab0> field_85a0;
     u32 field_85a8 = 0;
@@ -272,8 +290,6 @@ PKMN_OFFSET_ASSERT(Unk_239a7d0, field_1f0, 0x1f0);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_21f0, 0x21f0);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_4218, 0x4218);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_42c8, 0x42c8);
-PKMN_OFFSET_ASSERT(Unk_239a7d0, field_84d8, 0x84d8);
-PKMN_OFFSET_ASSERT(Unk_239a7d0, field_84e0, 0x84e0);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_8500, 0x8500);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_85a0, 0x85a0);
 PKMN_OFFSET_ASSERT(Unk_239a7d0, field_85a8, 0x85a8);

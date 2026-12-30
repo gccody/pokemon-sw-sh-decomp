@@ -184,6 +184,11 @@ struct Unk_239d4d8_Material : flatbuffers::Table {
         const flatbuffers::String* Unk_4() const {
             return GetPointer<const flatbuffers::String*>(4);
         }
+        // Of the first kind, a number, of the second, a colour.
+        f32 Unk_Number() const { return GetField<f32>(6, 0.0f); }
+        const Unk_239d4d8_Vector* Unk_Color() const {
+            return GetStruct<const Unk_239d4d8_Vector*>(6);
+        }
     };
     template <s32 Kind>
     using Values = Unk_239d4d8_Tables<Value<Kind>>;

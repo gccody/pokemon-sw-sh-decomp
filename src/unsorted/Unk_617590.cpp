@@ -54,18 +54,18 @@ public:
     Unk_23d4470_Callable field_10;
     Unk_23d4470_Callable field_90;
 };
-void Unk_615280(void* self);
 struct Unk_24ba728_Object {
     u8 _0[0x42c8];
     u64 field_42c8;
 };
 extern Unk_24ba728_Object* Unk_24ba728;
 void Unk_617a20(void* self, void* arg);
-struct Unk_615280_Item {
-    ~Unk_615280_Item() { Unk_615280(this); }
+// A material's values (src/gflib3/Unk_613bd0.h).
+struct Unk_6146f0_T {
+    ~Unk_6146f0_T();
     u64 _0[0x19];
 };
-PKMN_SIZE_ASSERT(Unk_615280_Item, 0xc8);
+PKMN_SIZE_ASSERT(Unk_6146f0_T, 0xc8);
 struct Unk_239ca40_368 {
     std::vector<Unk_239a418_Ref<Unk_239a418>, Unk_2771620_Allocator<Unk_239a418_Ref<Unk_239a418>>>
         field_0;
@@ -92,7 +92,7 @@ public:
     u64 field_78[0x11];
     Unk_23c1460 field_100;
     Unk_23c1460 field_210;
-    std::vector<Unk_615280_Item, Unk_2771620_Allocator<Unk_615280_Item>> field_320;
+    std::vector<Unk_6146f0_T, Unk_2771620_Allocator<Unk_6146f0_T>> field_320;
     Unk_239a418_Ref<Unk_239a418> field_350;
     Unk_239a418_Ref<Unk_239a418> field_358;
     Unk_239a418_Ref<Unk_239a418> field_360;
