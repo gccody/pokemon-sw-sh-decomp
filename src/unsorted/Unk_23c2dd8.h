@@ -29,8 +29,8 @@ public:
 
     u32 field_80;
     Unk_239a418_Ref<Unk_239a418_Handle> field_88;
-    u32 field_90;
-    u32 field_94;
+    s32 field_90;
+    s32 field_94;
 };
 PKMN_OFFSET_ASSERT(Unk_23c3fd0, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_23c3fd0, field_88, 0x88);
