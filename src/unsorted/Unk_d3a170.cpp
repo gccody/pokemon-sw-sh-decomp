@@ -4,7 +4,6 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_d3aae0.h"
-#include "unsorted/Unk_d9fa10.h"
 
 class Unk_23de150 : public Unk_239a418 {
 public:
@@ -26,20 +25,10 @@ struct Unk_d3a170_Self {
 PKMN_OFFSET_ASSERT(Unk_d3a170_Self, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_d3a170_Self, field_e0, 0xe0);
 
-inline void Unk_Set(Unk_ce9be0_Value& to, const Unk_ce9be0_Value& from) {
-    reinterpret_cast<Unk_Vector&>(to.field_0) = reinterpret_cast<const Unk_Vector&>(from.field_0);
-    reinterpret_cast<Unk_Vector&>(to.field_10) = reinterpret_cast<const Unk_Vector&>(from.field_10);
-    to.field_20[0] = from.field_20[0];
-    to.field_20[1] = from.field_20[1];
-    to.field_20[2] = from.field_20[2];
-    to.field_2c = from.field_2c;
-    to.field_30 = from.field_30;
-}
-
 // 0x7100d3a170
 void Unk_d3a170(void* a0, const Unk_ce9be0_Value& value) {
     Unk_d3a170_Self* self = static_cast<Unk_d3a170_Self*>(a0);
-    Unk_Set(self->field_a0, value);
+    self->field_a0.Set(value);
     self->field_a0.field_38 = -1;
     self->field_e0 = 0.0f;
     if (self->field_58 != nullptr &&
