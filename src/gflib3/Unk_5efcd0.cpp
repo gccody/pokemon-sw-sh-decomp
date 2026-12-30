@@ -15,7 +15,8 @@ struct Unk_5f21c0;
 void Unk_5f7100_call(void*, void*);
 void Unk_1789380(Unk_1787d90_CommandBuffer*, const Unk_178d730_Address*);
 void Unk_1789330(Unk_1787d90_CommandBuffer*, const Unk_1789330_Pool*);
-void Unk_5f7770(void*, u64);
+struct Unk_5f7320_Lists;
+void Unk_5f7770(Unk_5f7320_Lists*, void*);
 void* Unk_5f2190(void*, u32, u32);
 void* Unk_5f21c0_call(const Unk_5f21c0*, u32, u32);
 void Unk_1788f20(Unk_1787d90_CommandBuffer*, const Unk_1788560_View*, const f32*, const s32*);
@@ -100,7 +101,7 @@ void Unk_5efcd0(void* a0) {
     Unk_WriteTime(self->field_160, self->field_1e8, Unk_2777120, 0);
     Unk_AddPool(self->field_160, Unk_24ba110, Unk_2777120);
     Unk_AddPool(self->field_160, Unk_2773fb8, Unk_2777120);
-    Unk_5f7770(Unk_24ba120, reinterpret_cast<u64>(self->field_160));
+    Unk_5f7770(static_cast<Unk_5f7320_Lists*>(Unk_24ba120), self->field_160);
     void* color = Unk_5f2190(self->field_168, 0, 0);
     void* depth = Unk_5f21c0_call(reinterpret_cast<const Unk_5f21c0*>(self->field_168), 0, 0);
     Unk_ClearColor(self->field_160, color, self->field_168->field_98, Unk_2777120);

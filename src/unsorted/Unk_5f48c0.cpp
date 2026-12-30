@@ -13,6 +13,12 @@ public:
 // 0x710065d800
 Unk_239f8e8* Unk_65d800();
 
+// Orders the free blocks against a size.
+struct Unk_5f5d20_IsSmaller {
+    bool operator()(const Unk_5f5d20& entry, u64 size) const { return entry.field_38 < size; }
+    bool operator()(u64 size, const Unk_5f5d20& entry) const { return size < entry.field_38; }
+};
+
 // 0x71005f46d0
 Unk_5f46d0::Unk_5f46d0(Unk_239a418_Allocator* allocator, bool check)
     : field_18(std::move(Unk_5f5d20_Deque(Unk_2771620_Allocator<Unk_5f5d20>(allocator)))),
@@ -68,6 +74,69 @@ inline void Unk_5f46d0::Unk_Print() {
     // What this did with each isn't in the executable.
     for (auto it = field_a8.begin(); it != field_a8.end(); ++it) {
     }
+}
+
+// Whether what a block of `whole` bytes has left after `size` of them isn't worth an entry.
+static inline bool Unk_TakesAll(u64 whole, u64 size) {
+    const u64 rest = whole - size;
+    if (whole <= 0x100 && rest < size)
+        return true;
+    if (rest <= 0x80 && rest * 2 < size)
+        return true;
+    return false;
+}
+
+// The smallest free block that has `size` bytes from an aligned address on, as near to its end as
+// can be: the address, and how many bytes from there to the block's end.
+static inline Unk_5f46d0::Tree::iterator Unk_Find(Unk_5f46d0::Tree& tree,
+                                                  u64& size,
+                                                  u64 alignment,
+                                                  u64& address) {
+    address = 0;
+    auto it = tree.lower_bound(size, Unk_5f5d20_IsSmaller());
+    for (; it != tree.end(); ++it) {
+        const u64 start = reinterpret_cast<u64>(it->field_30);
+        const u64 last = (start + it->field_38 - size) & ~(alignment - 1);
+        if (static_cast<s64>(start) <= static_cast<s64>(last)) {
+            address = last;
+            break;
+        }
+    }
+    if (it == tree.end())
+        return it;
+    const u64 start = reinterpret_cast<u64>(it->field_30);
+    size = start + it->field_38 - address;
+    if ((start & (alignment - 1)) == 0 && Unk_TakesAll(it->field_38, size)) {
+        size = it->field_38;
+        address = start;
+    }
+    return it;
+}
+
+// 0x71005f4a00
+Unk_5f5d20* Unk_5f46d0::Unk_5f4a00(u64 size, u64 alignment) {
+    field_0.Lock();
+    Unk_5f5d20* result = nullptr;
+    u64 address;
+    auto it = Unk_Find(field_a8, size, alignment, address);
+    if (it != field_a8.end()) {
+        Unk_5f5d20* entry = &*it;
+        if (entry->field_38 == size) {
+            field_a8.erase(it);
+            result = entry;
+        } else {
+            auto next = std::next(List::s_iterator_to(*entry));
+            result = Take(reinterpret_cast<void*>(address), size);
+            field_78.insert(next, *result);
+            field_a8.erase(it);
+            entry->field_38 -= size;
+            field_a8.insert(*entry);
+        }
+        if (field_d0 && !Unk_Check())
+            Unk_Print();
+    }
+    field_0.Unlock();
+    return result;
 }
 
 // 0x71005f4fb0
