@@ -37,7 +37,7 @@ void Unk_23c4ef0_Owner::Unk_961750(const Unk_239a418_Ref<Unk_23c4ef0_Poke>& poke
     Unk_23c4ef0_Vec rot;
     Unk_9619d0(this, place, &pos, &rot);
     if (arg6)
-        vf231(place == 1 || place == 2 ? field_1704 : field_16fc);
+        vf231(place == 1 || place == 2 ? field_1704 : field_16fc[0]);
     if (!poke.m_ptr)
         return;
     float32x4_t v = offset->v;

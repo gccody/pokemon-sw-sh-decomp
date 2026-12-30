@@ -539,7 +539,7 @@ public:
     virtual void vf278();
     virtual void vf279();
     virtual void vf280();
-    virtual void vf281();
+    virtual u32 vf281(u8 arg1, u32 arg2);
     virtual void vf282();
     virtual void vf283();
     virtual void vf284();
@@ -690,8 +690,7 @@ public:
     u8 _928[0xb98 - 0x928];
     bool field_b98;
     u8 _b99[0x16fc - 0xb99];
-    u32 field_16fc;
-    u8 _1700[0x1704 - 0x1700];
+    u32 field_16fc[2];
     u32 field_1704;
     u8 _1708[0x1754 - 0x1708];
     u32 field_1754;

@@ -3,12 +3,15 @@
 // Functions of the battle sequence that move the scene's cameras (0: the one at +0x4a8, 1: the one
 // at +0x4c8). Placeholder names: rename once the classes are known.
 #include <nn/util.h>
+#include <stdio.h>
 
 #include "battle/battle_scene/Unk_23c4ef0_Joint.h"
 #include "battle/battle_scene/Unk_23c4ef0_Seq.h"
 #include "battle/battle_scene/Unk_23c4ef0_Turn.h"
 #include "battle/battle_scene/Unk_9901f0.h"
+#include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_23f4660.h"
+#include "unsorted/Unk_f67230.h"
 
 bool Unk_960610(void*, u32, u32);
 void Unk_961fd0(void*, void*, u32, u32, void*, bool);
@@ -52,6 +55,17 @@ void Unk_a652e0_set(const Unk_a652e0*, Unk_a652e0_arg1*) __attribute__((visibili
 struct Unk_a652f0;
 struct Unk_a652f0_arg1;
 void Unk_a652f0_set(const Unk_a652f0*, Unk_a652f0_arg1*) __attribute__((visibility("hidden")));
+float32x4_t Unk_970390(void* poke);
+struct Unk_97ad20;
+u8 Unk_97ad20_call(const Unk_97ad20* self);
+struct Unk_9a76b0;
+struct Unk_9a76b0_arg3;
+void Unk_9a76b0_set(Unk_9a76b0* self, u32 value, u64 arg2, const Unk_9a76b0_arg3* arg3, bool arg4);
+struct Unk_11061e0;
+struct Unk_11061e0_arg1;
+void Unk_11061e0_set(Unk_11061e0*, const Unk_11061e0_arg1*);
+Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String& name);
+Unk_23f4660_Name Unk_946300(const char* path);
 struct Unk_9a72c0;
 void Unk_9a72c0_call(Unk_9a72c0* self, void* value);
 void Unk_9a7470(void* self, void* name);
@@ -60,8 +74,10 @@ void* Unk_c1f790(void* self, const Unk_23f4660_Name* name);
 void Unk_961cc0(void* owner, void* pos, void* rot, u32 place, bool other);
 void Unk_960bc0(void*, void*, void*, void*, void*, u32);
 
+// One of the scene's two cameras.
 inline Unk_9a71a0* Unk_23c4ef0_Camera(Unk_23c4ef0_Owner* owner, u32 kind) {
-    return reinterpret_cast<Unk_9a71a0*>(kind == 1 ? owner->field_4c8 : owner->field_4a8);
+    auto camera = kind == 1 ? &Unk_23c4ef0_Owner::field_4c8 : &Unk_23c4ef0_Owner::field_4a8;
+    return reinterpret_cast<Unk_9a71a0*>(owner->*camera);
 }
 inline f32 Unk_23c4ef0_Radian(f32 degree) {
     return nn::util::detail::FloatPi / nn::util::detail::FloatDegree180 * degree;
@@ -770,4 +786,228 @@ void Unk_a3aa00(void* seq, void* self, void* cmd, u32 kind) {
         Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
         list.m_ptr->Unk_142a660(object, 0x40);
     }
+}
+
+// Moves a name into another: its string object is taken from the source only when the name has
+// characters, else both point to it.
+inline void Unk_a3b7d0_Assign(Unk_23f4660_Name& name, Unk_23f4660_Name&& other) {
+    name.Reset();
+    name.field_8 = other.field_8;
+    name.field_10 = other.field_10;
+    name.field_18 = other.field_18;
+    name.field_20 = other.field_20;
+    other.field_20 = nullptr;
+    name.field_28 = other.field_28;
+    Unk_239a418* object;
+    if (name.field_18 != 0) {
+        Unk_23f4660_Name::Release(name.field_0);
+        object = other.field_0;
+        other.field_0 = nullptr;
+    } else {
+        object = other.field_0;
+    }
+    name.field_0 = object;
+}
+// The object, with its data's document.
+struct Unk_a3b7d0_Poke {
+    u8 _0[0x510];
+    u8 field_510[0x10];
+};
+PKMN_OFFSET_ASSERT(Unk_a3b7d0_Poke, field_510, 0x510);
+
+// A node made as a copy of another by the constructor at 0x71011061e0.
+struct Unk_a3b7d0_Node {
+    explicit Unk_a3b7d0_Node(const Unk_239a418_Ref<Unk_23c4ef0_Poke>& poke) {
+        Unk_11061e0_set(reinterpret_cast<Unk_11061e0*>(node),
+                        reinterpret_cast<const Unk_11061e0_arg1*>(
+                            reinterpret_cast<const Unk_a3b7d0_Poke*>(poke.m_ptr)->field_510));
+    }
+    const Unk_1106320_Node& Get() const { return *reinterpret_cast<const Unk_1106320_Node*>(node); }
+    alignas(8) u8 node[sizeof(Unk_1106320_Node)];
+};
+
+// 0x7100a3b7d0
+void Unk_a3b7d0(void* seq, void* self, u64, u32 which) {
+    Unk_23c4ef0_Owner* owner = static_cast<Unk_23c4ef0_Owner*>(self);
+    Unk_23f4660_Name name;
+    Unk_23f4660_Name motion;
+    s32 kind;
+    s32 id;
+    char joint_name[0x20];
+    Unk_23c4ef0_Vec offset;
+    bool flags0;
+    bool flags1;
+    bool flags2;
+    bool flags3;
+    bool flags4;
+    Unk_23c4ef0_ReadS32(seq, &kind);
+    Unk_140bd70(reinterpret_cast<u64>(seq), &name, 1);
+    Unk_140bd70(reinterpret_cast<u64>(seq), &motion, 1);
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_140bcf0(seq, joint_name, sizeof(joint_name), 1);
+    Unk_23c4ef0_ReadVec(seq, &offset);
+    Unk_23c4ef0_ReadBool(seq, &flags0);
+    Unk_23c4ef0_ReadBool(seq, &flags1);
+    Unk_23c4ef0_ReadBool(seq, &flags2);
+    Unk_23c4ef0_ReadBool(seq, &flags3);
+    Unk_23c4ef0_ReadBool(seq, &flags4);
+    Unk_9a71a0* camera = Unk_23c4ef0_Camera(owner, which);
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = owner->Unk_961f10(id, 0);
+    if (poke.m_ptr == nullptr)
+        return;
+    if (Unk_23c4ef0_Find(poke.m_ptr, joint_name) == nullptr)
+        return;
+    switch (kind) {
+        case 1:
+            Unk_a3b7d0_Assign(
+                motion,
+                Unk_8c2c10(
+                    Unk_a3b7d0_Node(poke).Get().Unk_11063e0("introCamAnimData").Unk_11069b0("")));
+            break;
+        case 2:
+            Unk_a3b7d0_Assign(
+                motion,
+                Unk_8c2c10(
+                    Unk_a3b7d0_Node(poke).Get().Unk_11063e0("ballCamAnimData").Unk_11069b0("")));
+            break;
+        case 3:
+            Unk_a3b7d0_Assign(
+                motion,
+                Unk_8c2c10(
+                    Unk_a3b7d0_Node(poke).Get().Unk_11063e0("loseCamAnimData").Unk_11069b0("")));
+            break;
+        case 4: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcama",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam01").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(motion, Unk_946300(path));
+            break;
+        }
+        case 5: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcama",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam02").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(motion, Unk_946300(path));
+            break;
+        }
+        case 6: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcama",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam03").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(motion, Unk_946300(path));
+            break;
+        }
+    }
+    Unk_9a72c0_call(reinterpret_cast<Unk_9a72c0*>(camera), Unk_c1f790(owner->field_508, &motion));
+}
+
+// 0x7100a3bf50
+void Unk_a3bf50(void* seq, Unk_23c4ef0_Owner* owner, u64, u32 which) {
+    Unk_23f4660_Name name;
+    Unk_23f4660_Name motion;
+    s32 kind;
+    s32 id;
+    char joint_name[0x20];
+    Unk_23c4ef0_Vec offset;
+    bool flip;
+    bool flag1;
+    bool turn;
+    bool flag3;
+    bool flag4;
+    Unk_23c4ef0_ReadS32(seq, &kind);
+    Unk_140bd70(reinterpret_cast<u64>(seq), &name, 1);
+    Unk_140bd70(reinterpret_cast<u64>(seq), &motion, 1);
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_140bcf0(seq, joint_name, sizeof(joint_name), 1);
+    Unk_23c4ef0_ReadVec(seq, &offset);
+    Unk_23c4ef0_ReadBool(seq, &flip);
+    Unk_23c4ef0_ReadBool(seq, &flag1);
+    Unk_23c4ef0_ReadBool(seq, &turn);
+    Unk_23c4ef0_ReadBool(seq, &flag3);
+    Unk_23c4ef0_ReadBool(seq, &flag4);
+    Unk_23c4ef0_CameraPlay* camera =
+        reinterpret_cast<Unk_23c4ef0_CameraPlay*>(Unk_23c4ef0_Camera(owner, which));
+    const u32 place = owner->Unk_960620(id, 0);
+    Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = owner->Unk_961f10(id, 0);
+    if (poke.m_ptr == nullptr)
+        return;
+    Unk_976120_Result* joint = Unk_23c4ef0_Find(poke.m_ptr, joint_name);
+    if (joint == nullptr)
+        return;
+    switch (kind) {
+        case 1:
+            Unk_a3b7d0_Assign(
+                name, Unk_8c2c10(
+                          Unk_a3b7d0_Node(poke).Get().Unk_11063e0("introCamData").Unk_11069b0("")));
+            break;
+        case 2:
+            Unk_a3b7d0_Assign(
+                name,
+                Unk_8c2c10(Unk_a3b7d0_Node(poke).Get().Unk_11063e0("ballCamData").Unk_11069b0("")));
+            break;
+        case 3:
+            Unk_a3b7d0_Assign(
+                name,
+                Unk_8c2c10(Unk_a3b7d0_Node(poke).Get().Unk_11063e0("loseCamData").Unk_11069b0("")));
+            break;
+        case 4: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcam",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam01").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(name, Unk_946300(path));
+            break;
+        }
+        case 5: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcam",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam02").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(name, Unk_946300(path));
+            break;
+        }
+        case 6: {
+            char path[0x60];
+            snprintf(
+                path, sizeof(path), "%s%s.gfbcam",
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCamPath").Unk_11069b0("").str,
+                Unk_a3b7d0_Node(poke).Get().Unk_11063e0("gballThrowCam03").Unk_11069b0("").str);
+            Unk_a3b7d0_Assign(name, Unk_946300(path));
+            break;
+        }
+    }
+    Unk_9a7470(camera, Unk_c1f6d0(owner->field_508, &name));
+    u32 other;
+    if (id == 7)
+        other = owner->field_16fc[1];
+    else if (id == 8)
+        other = owner->field_16fc[0];
+    else
+        other = 0xff;
+    float32x4_t pos = Unk_23c4ef0_JointPos(poke, joint);
+    if (flag4) {
+        const float32x4_t x = Unk_970390(poke.m_ptr);
+        const float32x4_t z = Unk_970390(poke.m_ptr);
+        pos = vsetq_lane_f32(vgetq_lane_f32(x, 0), pos, 0);
+        pos = vsetq_lane_f32(vgetq_lane_f32(z, 2), pos, 2);
+        pos = vsetq_lane_f32(0.0f, pos, 3);
+    }
+    Unk_9a76b0_set(reinterpret_cast<Unk_9a76b0*>(camera), place, reinterpret_cast<u64>(joint),
+                   reinterpret_cast<const Unk_9a76b0_arg3*>(&offset), flag4);
+    camera->field_90.v = pos + offset.v;
+    if (flip &&
+        Unk_960610(owner,
+                   owner->vf281(Unk_97ad20_call(reinterpret_cast<Unk_97ad20*>(poke.m_ptr)), 0),
+                   other))
+        camera->field_c0 = true;
+    if (turn)
+        camera->field_a0 = vgetq_lane_f32(vld1q_f32(&poke.m_ptr->field_440.x), 1);
 }

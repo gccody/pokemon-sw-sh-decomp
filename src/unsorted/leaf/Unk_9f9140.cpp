@@ -240,11 +240,12 @@ void Unk_a427d0_call(void* self, void* value, u64 arg2) {
     Unk_a3b4f0(self, value, arg2, 0);
 }
 
-void Unk_a3bf50(void*, void*, u64, u32);
+class Unk_23c4ef0_Owner;
+void Unk_a3bf50(void*, Unk_23c4ef0_Owner*, u64, u32);
 
 // 0x7100a427e0
 void Unk_a427e0_call(void* self, void* value, u64 arg2) {
-    Unk_a3bf50(self, value, arg2, 0);
+    Unk_a3bf50(self, static_cast<Unk_23c4ef0_Owner*>(value), arg2, 0);
 }
 
 void Unk_a3b7d0(void*, void*, u64, u32);
@@ -379,11 +380,11 @@ void Unk_a42b20_call(void* self, void* value, u64 arg2) {
     Unk_a3b4f0(self, value, arg2, 1);
 }
 
-void Unk_a3bf50(void*, void*, u64, u32);
+void Unk_a3bf50(void*, Unk_23c4ef0_Owner*, u64, u32);
 
 // 0x7100a42b30
 void Unk_a42b30_call(void* self, void* value, u64 arg2) {
-    Unk_a3bf50(self, value, arg2, 1);
+    Unk_a3bf50(self, static_cast<Unk_23c4ef0_Owner*>(value), arg2, 1);
 }
 
 void Unk_a3b7d0(void*, void*, u64, u32);
