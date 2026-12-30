@@ -342,8 +342,8 @@ public:
         field_20.field_8 = 0;
         field_20.field_10 = 0;
         field_40 = 0;
-        field_18 = 0;
         field_20.field_18 = 0xffff;
+        field_18 = 0;
         field_48.clear();
     }
     ~Unk_23a2810() override {}

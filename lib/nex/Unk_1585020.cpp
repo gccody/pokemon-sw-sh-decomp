@@ -28,7 +28,7 @@ Unk_15bbc10 Unk_1585020<Version>::Unk_1585020_Start(
     field_b8 = a5;
     field_1b8 = a6;
     field_498 = a8;
-    m_listener = listener;
+    m_listener = static_cast<decltype(m_listener)>(listener);
     *a10 = false;
     field_4c0 = a10;
     field_4f0 = false;
@@ -59,7 +59,7 @@ Unk_15bbc10 Unk_1585020<Version>::Unk_15855a0(u32 callId, Unk_1585020_Client* cl
     field_bc = a3;
     field_b8 = true;
     field_1b8 = a4;
-    m_listener = listener;
+    m_listener = static_cast<decltype(m_listener)>(listener);
     field_4c0 = nullptr;
     field_4f0 = true;
     field_4f8 = a7;
@@ -249,9 +249,8 @@ void Unk_1585020<Version>::Unk_1586b50() {
     this->Unk_15cc060(Step(&Unk_1585020::Unk_1586680, ""));
 }
 
-// 0x7101586680, 0x7101588690: asks for the next object that's described; the
-// others have no data.
-// NON_MATCHING: the registers that hold the object's description
+// 0x7101586680, 0x7101588690 (Shield 0x7101586720, 0x7101588730):
+// asks for the next object that's described. The others have no data.
 template <int Version>
 void Unk_1585020<Version>::Unk_1586680() {
     if (Unk_Context() == nullptr) {
@@ -279,7 +278,13 @@ void Unk_1585020<Version>::Unk_1586680() {
         }
         field_4bc++;
     } else {
-        Traits::Tell(m_listener, info, m_objects.at(field_4bc).field_10);
+        if constexpr (Version == 0) {
+            m_listener->vf2(info.field_c, info.field_18, info.field_10, info.field_1c, info.field_1e,
+                            m_objects.at(field_4bc).field_10);
+        } else {
+            m_listener->vf2(info.field_10, info.field_20, info.field_18, info.field_24, info.field_28,
+                            m_objects.at(field_4bc).field_10);
+        }
         if (Unk_Context() == nullptr) {
             Complete(Unk_15bbc10(0x80010004));
             return;
