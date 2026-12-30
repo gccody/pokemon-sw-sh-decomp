@@ -980,7 +980,8 @@ void Unk_3a86a0(u64, void*);
 void Unk_304740(s32, void*);
 extern "C" void* memset(void*, int, unsigned long);
 f64 Unk_358530(void*, u64, u32);
-bool Unk_37ba00(void*);
+struct Unk_37c450_Device;
+bool Unk_37ba00(Unk_37c450_Device*);
 Unk_2382e80* Unk_3045e0(s32, u64);
 void Unk_3624a0(Unk_3624a0_T*);
 extern u32 Unk_2381488;
@@ -1255,7 +1256,7 @@ void Unk_37b0e0(void* a0, f64 a1) {
 // 0x710037b910
 u32 Unk_37b910(void* a0) {
     Unk_37b910_Self* self = static_cast<Unk_37b910_Self*>(a0);
-    if (Unk_37ba00(self)) {
+    if (Unk_37ba00(reinterpret_cast<Unk_37c450_Device*>(self))) {
         return 1;
     }
     if (self->field_120 == 0) {

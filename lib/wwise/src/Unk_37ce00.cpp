@@ -19,47 +19,17 @@ struct Unk_24bcb80_T {
     u16 field_8c;
 };
 
-// Called with an output's IDs when something happens to it.
-typedef void (*Unk_24bceb0_Func)(void*, u32, u32, u32, u32);
-
 extern Unk_24bbbc0_T* Unk_24bbbc0;
 extern Unk_24bcb80_T Unk_24bcb80;
-extern Unk_24bceb0_Func Unk_24bceb0;
 extern bool Unk_24bcc74;
 extern bool Unk_24bcc75;
 extern bool Unk_24bce78;
 extern s32 Unk_2382e6c;  // the length of a block in ms
 
-void* Unk_32ee10();
 bool Unk_32efa0();
 u32 Unk_37b910(void* self);
 u32 Unk_37c2d0(bool render, u32 fade);
 void Unk_3c5b10(bool a0);
-
-static inline void Unk_Notify(Unk_37c450_Device* device, u32 event, u32 result) {
-    Unk_24bceb0_Func func = Unk_24bceb0;
-    if (func != nullptr)
-        func(Unk_32ee10(), device->field_58, device->field_5c, event, result);
-}
-
-// Gives an output the sink that drops the samples.
-static inline u32 Unk_SetSilent(Unk_37c450_Device* self) {
-    if (self->field_120 == 0)
-        return 1;
-    Unk_2382f10* sink = Unk_PlacementNew(Unk_3045e0(Unk_2381488, sizeof(Unk_2382f10))) Unk_2382f10();
-    if (sink == nullptr)
-        return 0x34;
-    Unk_37ba00_Format format;
-    format.field_4 = self->field_64;
-    u32 result = sink->vf7(nullptr, nullptr, nullptr, &format);
-    if (result == 1) {
-        Unk_3624a0(&self->field_98);
-        self->Unk_SetSink(sink, format.field_4);
-        self->field_120 = 0;
-        self->field_18 = 0xb5;
-    }
-    return result;
-}
 
 static inline u32 Unk_BlocksPerSecond() {
     if (Unk_2382e6c <= 0)
