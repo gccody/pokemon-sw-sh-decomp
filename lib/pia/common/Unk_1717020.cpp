@@ -112,21 +112,18 @@ static inline size_t Unk_tail(Unk_1716c20_block* block, size_t size, int alignme
 }
 
 // Takes `size` bytes at a multiple of `alignment` from the back of a free block.
-// NON_MATCHING: the original keeps the offset in x8 and the start of the data in x9; clang swaps
-// them here. 0x71017176e0
+// 0x71017176e0 (Shield 0x7101717780)
 Unk_1716c20_block* ExpHeap::Unk_17176e0(size_t size, int alignment) {
     Unk_1716c20_block* block = Unk_1717bb0(size, alignment, field_d4);
     if (block != nullptr) {
-        u8* data = block->Unk_data();
-        size_t mask = static_cast<u32>(alignment - 1);
-        size_t whole =
-            size +
-            (static_cast<u32>(block->m_size - size + reinterpret_cast<uintptr_t>(data)) & mask);
-        size_t rest = block->m_size - whole;
+        const uintptr_t data = block->m_offset + sizeof(*block) + reinterpret_cast<uintptr_t>(block);
+        const u32 end = static_cast<u32>(block->m_size - size + data);
+        const size_t mask = static_cast<u32>(alignment - 1);
+        const size_t whole = size + (end & mask);
+        const size_t rest = block->m_size - whole;
         if (rest >= 0x21) {
             block->m_size = rest - sizeof(Unk_1716c20_block);
-            block = new (reinterpret_cast<u8*>(block->m_size + reinterpret_cast<uintptr_t>(data)))
-                Unk_1716c20_block(whole);
+            block = new (reinterpret_cast<u8*>(block->m_size + data)) Unk_1716c20_block(whole);
             Unk_pushUsed(block);
         } else {
             block->Unk_setOffset(rest);

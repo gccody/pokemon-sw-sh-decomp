@@ -614,8 +614,7 @@ Unk_165e060 Unk_16bd550::Unk_16bf6f0(u8* out, u32 size, u32* written) const {
     return Unk_165e060Value<0>();
 }
 
-// 0x71016bf900: reads them.
-// NON_MATCHING: the operands of the orr that sets m_Relaying are the other way round.
+// 0x71016bf900 (Shield 0x71016bf9a0): reads them.
 Unk_165e060 Unk_16bd550::Unk_16bf900(const u8* data, u32 size) {
     u32 position = Unk_GetRoutesSize();
     if (position + m_Count * 4 + 4 > size) {
@@ -654,12 +653,15 @@ Unk_165e060 Unk_16bd550::Unk_16bf900(const u8* data, u32 size) {
         field_18[i] = value;
     }
     memcpy(&field_48, data + position, sizeof(field_48));
-    u32 count = m_Count;
-    m_Relaying = 0;
-    for (u32 i = 0; i < count; ++i) {
+    const u32 count = m_Count;
+    u32 i = 0;
+    u32 relaying = 0;
+    m_Relaying = relaying;
+    for (; i < count; ++i) {
         for (u32 j = 0; j < count; ++j) {
             if (m_Routes[i * count + j] != i) {
-                m_Relaying |= 1 << i;
+                relaying = (1u << i) | relaying;
+                m_Relaying = relaying;
                 break;
             }
         }

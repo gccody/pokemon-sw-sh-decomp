@@ -389,7 +389,7 @@ inline u64 Unk_Now() {
 
 // Whether a message of that kind may be sent.
 inline bool Unk_CanSend(const Unk_1671350_Self* self, u32 kind) {
-    return self->field_134c == 0 || kind == 7 || self->field_1360;
+    return self->field_134c == 0 || self->field_1360 || kind == 7;
 }
 inline void Unk_Send(Unk_1671350_Self* self, const Unk_165fb30& address, u16 size) {
     PacketWriter* writer = self->field_8;
@@ -454,8 +454,7 @@ Unk_165e060 Unk_1671350(void* a0) {
     return Unk_165e060Value<0>();
 }
 
-// 0x7101671900
-// NON_MATCHING: the end of the last part is computed before the constants of the loop.
+// 0x7101671900 (Shield 0x71016719a0)
 void Unk_1671900(void* a0, void* a1) {
     auto* self = static_cast<Unk_1671350_Self*>(a0);
     auto* address = static_cast<Unk_165fb30*>(a1);
@@ -466,8 +465,9 @@ void Unk_1671900(void* a0, void* a1) {
     nn::pia::Unk_171e0e0 random;
     const u32 id = random.Unk_171e1e0();
     for (u8 i = 0; i < parts; ++i) {
-        Unk_24585c8 part(id, self->field_1298, i, parts, self->field_6a9 + i * 800,
-                         i == parts - 1u ? size - i * 800 : 800);
+        const u32 offset = i * 800;
+        const u32 partSize = i == parts - 1u ? size - offset : 800;
+        Unk_24585c8 part(id, self->field_1298, i, parts, self->field_6a9 + offset, partSize);
         u32 length = 0;
         result = Unk_1675890(&part, self->field_d0, &length, 0x5d8);
         const u16 message_size = length;
@@ -483,8 +483,7 @@ void Unk_1671900(void* a0, void* a1) {
     Unk_SessionInfo(session)->vf11(nn::pia::Unk_16b0630_flags(0x100000000));
 }
 
-// 0x7101671cb0
-// NON_MATCHING: the original tests field_134c before the kind of the message.
+// 0x7101671cb0 (Shield 0x7101671d50)
 void Unk_1671cb0(void* a0) {
     auto* self = static_cast<Unk_1671350_Self*>(a0);
     Unk_2458600 message;
