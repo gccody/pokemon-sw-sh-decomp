@@ -60,25 +60,22 @@ void Unk_3dca80(Unk_2384c90_T* self, u32 arg1) {
 }
 
 // 0x71003dcac0
-// NON_MATCHING: the original compares the result of the last call with 1
-// and returns it either way (a `cmp w0, #1` that nothing reads, after a
-// call that is not a tail call); here the call is the function's last thing.
 u32 Unk_3dcac0(Unk_2384c90_T* self, Unk_2384c90_Plugin* plugin, void* arg2, u32 arg3, void* arg4,
                Unk_2384c90_Info* info) {
     self->field_a8 = info->field_4;
     self->field_98 = plugin;
     self->field_a0 = nullptr;
     u32 result = Unk_3dcd40(self, plugin, arg2, arg3, arg4);
-    if (result != 1)
-        return result;
-    result = self->field_98->vf7(&Unk_2380d10, self->field_18,
-                                 *reinterpret_cast<void**>(&self->field_20._8[0]), info);
-    if (result != 1)
-        return result;
-    result = self->field_98->vf3();
-    if (result != 1)
-        return result;
-    return 1;
+    if (result == 1) {
+        result = self->field_98->vf7(&Unk_2380d10, self->field_18,
+                                     *reinterpret_cast<void**>(&self->field_20._8[0]), info);
+        if (result == 1) {
+            result = self->field_98->vf3();
+            if (result == 1)
+                return 1;
+        }
+    }
+    return result;
 }
 
 // 0x71003dcb40
