@@ -36,8 +36,8 @@ bool Unk_37ba00(Unk_37c450_Device* self) {
     config.Clear();
     self->field_18 = kUnk_ae0007;
     Unk_37ba00_Ref shared;
-    if (self->field_58 != 0) {
-        shared.field_0 = static_cast<Unk_360c20_T*>(Unk_FindShared(self->field_58));
+    if (self->field_58.field_0 != 0) {
+        shared.field_0 = static_cast<Unk_360c20_T*>(Unk_FindShared(self->field_58.field_0));
         if (shared.field_0 != nullptr)
             self->field_18 = shared.field_0->field_30;
     }
@@ -49,7 +49,7 @@ bool Unk_37ba00(Unk_37c450_Device* self) {
         if (effect.field_60 == nullptr)
             return false;
         Unk_37ba00_Format format;
-        format.Set(Unk_2382e68, self->field_64, 32, self->field_64.field_0_0 * 4, 1, 1);
+        format.Set(Unk_2382e68, self->field_58.field_c, 32, self->field_58.field_c.field_0_0 * 4, 1, 1);
         if (shared.field_0 != nullptr) {
             Unk_361900_Key key;
             Unk_361750(effect.Get(), shared.field_0, &key, nullptr, false);
@@ -57,8 +57,8 @@ bool Unk_37ba00(Unk_37c450_Device* self) {
         u32 result = effect.field_60->vf7(&Unk_2380d10, self, effect.field_8, &format);
         if (result == 1) {
             config = format.field_4.BackToSide();
-            if (self->field_58 == 0)
-                self->field_58 = 0xe611314a;
+            if (self->field_58.field_0 == 0)
+                self->field_58.field_0 = 0xe611314a;
             break;
         }
         Unk_3624a0(effect.Get());
@@ -75,11 +75,11 @@ bool Unk_37ba00(Unk_37c450_Device* self) {
         effect.Term();
         return false;
     }
-    if (&effect != reinterpret_cast<Unk_2380c28*>(&self->field_98)) {
-        Unk_3624e0(&self->field_98, effect.Get());
+    if (&effect != &self->field_98) {
+        Unk_3624e0(self->field_98.Get(), effect.Get());
         {
             Unk_361900_Key key;
-            Unk_361900(&self->field_98, &key, nullptr);
+            Unk_361900(self->field_98.Get(), &key, nullptr);
         }
         self->field_3c = config;
         self->field_120 = 1;

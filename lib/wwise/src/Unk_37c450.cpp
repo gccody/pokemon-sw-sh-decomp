@@ -52,13 +52,11 @@ extern bool Unk_2381ce9;
 extern u32 Unk_24bce7c;
 extern u32 Unk_2382e6c;
 
-struct Unk_Tag {};
 
 bool Unk_32efa0();
 u64 Unk_332930(u32, u64);
 void Unk_33cc40(void*, bool, bool, u32);
 u32 Unk_37c2d0(bool, u32);
-u32 Unk_37c670(void*, void*, Unk_Tag, void*, u32, bool, u32);
 u32 Unk_37ce00(bool);
 u32 Unk_37d3e0(u64, bool);
 void Unk_6733a0(u64);
@@ -116,27 +114,10 @@ void Unk_37c450() {
     Unk_24bcc74 = false;
 }
 
-struct Unk_37d260_Settings {
-    u32 field_0;
-    u32 field_4;
-    u64 field_8;
-};
-
-// The array of Unk_24bce98_Set, whose memory the callee takes.
-struct Unk_37d260_Set {
-    Unk_37d260_Set() : field_8(nullptr), field_10(0), field_14(0) {}
-
-    u64 field_0;
-    u64* field_8;
-    u32 field_10;
-    u32 field_14;
-};
-PKMN_SIZE_ASSERT(Unk_37d260_Set, 0x18);
-
 // 0x710037d260: makes the output of these settings the main one
-u32 Unk_37d260(const Unk_37d260_Settings* a0) {
-    Unk_37d260_Set listeners;
-    Unk_37d260_Settings settings = *a0;
+u32 Unk_37d260(const Unk_37c450_Settings* a0) {
+    Unk_24bce98_Set listeners;
+    Unk_37c450_Settings settings = *a0;
     u64 key = Unk_332930(a0->field_0, a0->field_4);
     Unk_37c450_Device* device = Unk_FindMain();
     if (device != nullptr) {
@@ -144,11 +125,11 @@ u32 Unk_37d260(const Unk_37d260_Settings* a0) {
             return 1;
         Unk_37d3e0(device->field_10, device->IsActive());
     }
-    u32 result = Unk_37c670(reinterpret_cast<void*>(key), &settings, Unk_Tag(), &listeners, 1, true, 0);
+    u32 result = Unk_37c670(key, &settings, Unk_Tag(), &listeners, 1, true, 0);
     bool other = true;
     if (result == 1) {
         other = Unk_24bce80.field_10 == nullptr ||
-                Unk_24bce80.field_10->field_58 != a0->field_0;
+                Unk_24bce80.field_10->field_58.field_0 != a0->field_0;
     }
     Unk_2381ce9 = other;
     return result;

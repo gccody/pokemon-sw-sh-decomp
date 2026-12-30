@@ -61,7 +61,7 @@ Unk_37c450_Device* Unk_37d6b0(const Unk_24df148_Ctx& ctx) {
     if (ctx.field_0 != nullptr) {
         u32 id = ctx.field_0->GetDeviceId();
         for (Unk_24bce80_List::Iterator it = Unk_24bce80.Begin(); it != Unk_24bce80.End(); ++it) {
-            if ((*it)->field_58 == id && Unk_HasListener(*it, ctx.field_8))
+            if ((*it)->field_58.field_0 == id && Unk_HasListener(*it, ctx.field_8))
                 return *it;
         }
     } else {

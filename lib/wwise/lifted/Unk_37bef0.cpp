@@ -195,7 +195,12 @@ void Unk_37c2d0(bool, u32);
 void* Unk_3045e0(s32, u64);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_3624a0(Unk_3624a0_T*);
-void Unk_3b10c0(u32, Unk_V3*, f32*);
+struct Unk_37ba00_Config {
+    u32 field_0_0 : 8;
+    u32 field_0_8 : 4;
+    u32 field_0_12 : 20;
+};
+void Unk_3b10c0(Unk_37ba00_Config, Unk_V3*, f32*);
 u32 Unk_37b160(void*, void*, u32, f32);
 void Unk_3047c0(s32, void*);
 extern bool Unk_24bce48;
@@ -281,7 +286,7 @@ u32 Unk_37bef0() {
                 r1->field_f8 = r2;
                 r1->field_18 = 0xb5;
                 r1->field_3c = v3;
-                Unk_3b10c0(v3, reinterpret_cast<Unk_V3*>(&l0), &l1);
+                Unk_3b10c0(reinterpret_cast<Unk_37ba00_Config&>(v3), reinterpret_cast<Unk_V3*>(&l0), &l1);
                 u32 r3 = Unk_37b160(r1, &l0, 3, l1);
                 if (r3 == 1) {
                     r1->field_8 = nullptr;
