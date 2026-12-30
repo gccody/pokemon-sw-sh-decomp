@@ -53,10 +53,6 @@ public:
     void* field_90;
 };
 
-// NON_MATCHING: the lookup of "SystemMessageView" isn't inlined here. It is, and
-// this matches, with Unk_2449670::Unk_GetType inline; but then this file emits a
-// larger copy of Unk_a7bb80<Unk_2449670> than the one the linker kept (the
-// original at 0x710153f320), and check.py takes this one for it.
 // 0x71015455d0
 void Unk_2449b70::vf7() {
     field_70 = Unk_d0c0_String("nickname");
