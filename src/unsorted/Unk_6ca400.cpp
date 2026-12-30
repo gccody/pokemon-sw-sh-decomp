@@ -7,6 +7,7 @@
 #include <new>
 #include <vector>
 
+#include "gflnet3/src/p2p/Unk_16b0030.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_23a3ec0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_6c2200.h"
 #include "unsorted/Unk_2771620.h"
@@ -210,8 +211,11 @@ static inline Unk_6b58a0_Id Unk_6ccb30_IdOf(const u64& peer) {
     u64 station = stations->vf7(peer);
     if (station == 0)
         return {};
-    Unk_6b58a0_Id id;
-    return Unk_6ccb30_IdIf(Unk_16b0030(station, &id).m_Value != 0, id);
+    using Record = Unk_16b0030_Record<Unk_6b58a0_Id>;
+    PKMN_SIZE_ASSERT(Record, 0x20);
+    PKMN_OFFSET_ASSERT(Record, field_10, 0x10);
+    Record record;
+    return Unk_6ccb30_IdIf(Unk_16b0030(station, &record).m_Value != 0, record.field_0);
 }
 
 Unk_6b8610_Iter<Unk_6b58a0_Id> Unk_6b8610(void* table, void* position, u64 count, void* value);

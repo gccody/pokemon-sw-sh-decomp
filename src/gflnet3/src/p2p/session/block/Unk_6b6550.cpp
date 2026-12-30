@@ -16,6 +16,7 @@
 #include <pia/common/Unk_165e060.h>
 #include "block_data_holder.pb.h"
 #include "gflib3/Unk_239a418.h"
+#include "gflnet3/src/p2p/Unk_16b0030.h"
 #include "gflnet3/src/p2p/Unk_23a3578.h"
 #include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "gflnet3/src/p2p/sync/ping/Unk_23a3638.h"
@@ -274,10 +275,13 @@ inline Unk_23a33b8_Id Unk_6b6d70_IdOf(const u64& peer) {
     u64 station = stations->vf7(peer);
     if (station == 0)
         return {};
-    Unk_23a33b8_Id id;
-    if (Unk_16b0030(station, &id).m_Value != 0)
+    using Record = Unk_16b0030_Record<Unk_23a33b8_Id>;
+    PKMN_SIZE_ASSERT(Record, 0x20);
+    PKMN_OFFSET_ASSERT(Record, field_10, 0x10);
+    Record record;
+    if (Unk_16b0030(station, &record).m_Value != 0)
         return {};
-    return id;
+    return record.field_0;
 }
 
 // 0x71006b6d70

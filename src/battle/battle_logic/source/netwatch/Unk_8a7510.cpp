@@ -9,6 +9,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
+#include "gflnet3/src/p2p/Unk_16b0030.h"
 #include "pia/common/Unk_165e060.h"
 #include "unsorted/net_request/Unk_6ce3d0.h"
 
@@ -159,8 +160,11 @@ static inline Unk_8a7090_Id Unk_8a7090_IdOf(u64 peer) {
     u64 station = stations->vf7(peer);
     if (station == 0)
         return {};
-    Unk_8a7090_Id id;
-    return Unk_8a7090_IdIf(Unk_16b0030(station, &id).m_Value == 0, id);
+    using Record = Unk_16b0030_Record<Unk_8a7090_Id>;
+    PKMN_SIZE_ASSERT(Record, 0x20);
+    PKMN_OFFSET_ASSERT(Record, field_10, 0x10);
+    Record record;
+    return Unk_8a7090_IdIf(Unk_16b0030(station, &record).m_Value == 0, record.field_0);
 }
 
 // The high half of a 64-bit signed product, from 32-bit halves.
@@ -303,10 +307,15 @@ void Unk_8a6520(void* self_) {
     }
 }
 
+// 0x71008a7050: count the saved station and the members that came.
+u8 Unk_8a7050(const Unk_8a7510_Watcher* self) {
+    u8 count = self->field_88.IsValid();
+    const u8* came = self->field_a0;
+    count += came[0] + came[1] + came[2] + came[3] + came[4];
+    return count;
+}
+
 // 0x71008a7090: the session told of a station (event 1: it came; 3: it's over).
-// NON_MATCHING: the original's stack frame has 16 more bytes, which nothing uses (sub sp, sp,
-// #0x80, not #0x70); the rest is the same. A temporary that went away late: a named zero id to
-// choose from gives that frame, but then the choice is between the two ids' addresses.
 void Unk_8a7090(Unk_8a7510_Watcher* self, u32 event, u64 station) {
     self->Gather();
     switch (event) {
