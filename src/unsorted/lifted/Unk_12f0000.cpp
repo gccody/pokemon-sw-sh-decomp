@@ -2,6 +2,7 @@
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
+#include "unsorted/Unk_12efb40.h"
 
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -62,7 +63,6 @@ struct Unk_12f0000_Local50_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_12f0000_Local50_18, field_48, 0x48);
-bool Unk_12efb40(void*, void*, void*);
 struct Unk_12f4a60_Self;
 void Unk_12f4a60(Unk_12f4a60_Self*, const Unk_5cfaf0_Name*, void*);
 
@@ -78,14 +78,10 @@ u64 Unk_12f0000(void* a0, void* a1, void* a2) {
     Unk_12f0000_Local50_18* p1 = static_cast<Unk_12f0000_Local50_18*>(p0->field_18);
     l0.field_10 = v2;
     l0.field_18 = p1;
-    void* p2;
     if (p1 != nullptr) {
-        void* r0 = reinterpret_cast<Unk_12f0000_Local50_18_48*>(&p1->field_48)->vf2();
-        p2 = r0;
-    } else {
-        p2 = nullptr;
+        reinterpret_cast<Unk_12f0000_Local50_18_48*>(&p1->field_48)->vf2();
     }
-    if (Unk_12efb40(p2, a2, &l0)) {
+    if (Unk_12efb40(Unk_12efb40_Empty(), a2, &l0)) {
         Unk_12f4a60(reinterpret_cast<Unk_12f4a60_Self*>(a0),
                     reinterpret_cast<const Unk_5cfaf0_Name*>(&l0), a1);
     }

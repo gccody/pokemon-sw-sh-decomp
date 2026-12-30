@@ -1,16 +1,20 @@
 // Scope: common
 //
 // What the Poke Job app does with its jobs: puts those that can be done over and over back on
-// the list (0x7101298b10), gives the Pokemon a job was done by back to the boxes (0x71012990b0)
-// and decides how a job went (0x7101299900). Placeholder names: rename once the classes are
-// known.
+// the list (0x7101298840, 0x7101298b10), gives the Pokemon a job was done by back to the boxes
+// (0x71012990b0) and decides how a job went (0x7101299900). Placeholder names: rename once the
+// classes are known.
+#include <algorithm>
+
 #include "contents/common/framework.h"
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_1298270.h"
 #include "unsorted/Unk_1373180.h"
 
 u32 Unk_129e260(void* self, u32 index);
+s32 Unk_12985d0(u64 self);
 void Unk_12986e0(void* self, u32 index);
+s32 Unk_1298b10(Unk_1298270_Jobs* self, s32 group, s32 count);
 s64 Unk_12a3c50();
 u8 Unk_768f00(void* pokemon);  // its types
 u8 Unk_768fa0(void* pokemon);
@@ -53,6 +57,73 @@ inline bool Unk_IsFollowUp(Unk_1298270_Jobs* self, u32 id) {
             return true;
     }
     return false;
+}
+
+// How many jobs the level reached so far gives.
+inline s32 Unk_JobCount(Unk_1298270_Jobs* self) {
+    Unk_1298b10_Table table = Unk_24ba4e0->field_268;
+    return self->Unk_129f310(Unk_Save(table)->Unk_1373fb0());
+}
+
+// 0x7101298840 (Shield 0x7101298870)
+// Puts as many jobs back on the list as the level gives, each from one of the last
+// three groups at random, or from the highest group that has one. A job of this kind that was only
+// waiting is taken off first; if it comes back, it loses its flag and isn't counted. How many are
+// new.
+u32 Unk_1298840(Unk_1298270_Jobs* self) {
+    Unk_1298b10_Table table = Unk_24ba4e0->field_268;
+    const u32 due = Unk_Save(table)->Unk_1373f60();
+    Unk_Save(table)->Unk_1373f50();
+    u32 count = Unk_JobCount(self);
+    if (due == 0)
+        count = 0;
+    const s32 rank = Unk_12985d0(reinterpret_cast<u64>(self));
+    if (count == 0 || rank == 0)
+        return 0;
+    s32 ids[167];
+    s32 id_count = 0;
+    for (s32 i = 0; i < self->field_3dc; ++i) {
+        const s32& job = self->field_140[i];
+        if (Unk_129e260(self, job) != 3)
+            continue;
+        if (!Unk_Save(table)->field_52bd0.field_550 && job == Unk_129f550(self) - 1) {
+            --count;
+            continue;
+        }
+        if (Unk_13736e0(table.m_ptr, job)->field_0 == 1) {
+            const s32 id = job;
+            ids[id_count++] = id;
+            Unk_Save(table)->Unk_1373710(id, 0);
+        }
+    }
+    if (count == 0)
+        return 0;
+    const s32 lowest = std::max(rank - 3, 0);
+    u32 added = 0;
+    while (added < count) {
+        const s32 back = Unk_Save(table)->Unk_1373fe0(rank - lowest - 1);
+        if (Unk_1298b10(self, rank - back, 1) <= 0) {
+            s32 group = rank;
+            for (; group > lowest; --group) {
+                if (Unk_1298b10(self, group, 1) > 0)
+                    break;
+            }
+            if (group <= lowest)
+                break;
+        }
+        ++added;
+    }
+    if (added == 0)
+        return 0;
+    for (s32 i = 0; i < id_count; ++i) {
+        const s32 id = ids[i];
+        if (Unk_13736e0(table.m_ptr, id)->field_0 == 1) {
+            Unk_Save(table)->Unk_1373fc0(id, false);
+            --added;
+        }
+    }
+    self->Unk_1298270(true);
+    return added;
 }
 
 // 0x7101298b10: takes up to `count` jobs of a group, done two days ago or more, at random; how

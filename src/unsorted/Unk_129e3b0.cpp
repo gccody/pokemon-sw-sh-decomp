@@ -134,8 +134,9 @@ f32 Unk_1298270_Jobs::Unk_129ebf0(s32 index, s32 kind) {
 }
 
 // 0x710129f550
-s32 Unk_1298270_Jobs::Unk_129f550() {
-    Unk_1106320_Node initial = field_110.Unk_11063e0("initialJob");
+s32 Unk_129f550(void* self) {
+    Unk_1106320_Node initial =
+        static_cast<Unk_1298270_Jobs*>(self)->field_110.Unk_11063e0("initialJob");
     return initial.Unk_11063e0("value").Unk_11065b0(0);
 }
 

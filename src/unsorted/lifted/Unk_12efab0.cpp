@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <types.h>
 #include "gflib3/Unk_5e2bc0.h"
+#include "unsorted/Unk_12efb40.h"
 #include "unsorted/Unk_611bd0.h"
 
 struct Unk_12f9ef0_Info;
@@ -429,7 +430,6 @@ struct Unk_12fa690_Local48_0 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_12fa690_Local48_0, field_48, 0x48);
-bool Unk_12efb40(void*, void*, void*);
 void Unk_12efce0(void*, void*, void*);
 void Unk_619060(Unk_619060_0*, bool, const u64&);
 u64 Unk_68da60_call(const Unk_68da60*, bool);
@@ -462,7 +462,7 @@ Unk_12efab0_Local40_18* Unk_12efab0(void* a0, void* a1, void* a2) {
     l0.field_8 = reinterpret_cast<u64>("");
     l0.field_10 = 0;
     l0.field_18 = nullptr;
-    if (Unk_12efb40(a0, a2, &l0)) {
+    if (Unk_12efb40(Unk_12efb40_Empty(), a2, &l0)) {
         Unk_12efce0(a0, &l0, a1);
     }
     Unk_12efab0_Local40_18* p0 = l0.field_18;
