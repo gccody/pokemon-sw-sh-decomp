@@ -4,6 +4,7 @@
 // and bytes, through a stream that a repeating key scrambles, then their hash. 0x71013989d0 reads
 // one back, 0x71013996a0 writes one. Placeholder names: rename once the classes are known.
 #include "unsorted/Unk_236d3d8.h"
+#include "unsorted/Unk_2433478.h"
 #include "unsorted/Unk_5dd790.h"
 #include "unsorted/families/Unk_13471e0.h"
 
@@ -38,44 +39,6 @@ public:
     u32 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_13a0f80_Hash, field_80, 0x80);
-
-// Bytes, scrambled by a key that repeats (vtable 0x7102433478).
-struct Unk_2433478_Key {
-    const u8* field_0;
-    u64 field_8;
-};
-class Unk_2433478_Base {
-public:
-    Unk_2433478_Base(u8* data, s64 size, const Unk_2433478_Key& key)
-        : field_8(0), field_10(data, size), field_30(key), field_40(0) {}
-    virtual ~Unk_2433478_Base() {}
-    virtual bool vf2(void* dst, s64 size, s64 offset) = 0;
-    virtual bool vf3(const void* src, s64 size, s64 offset) = 0;
-    virtual Unk_24319a8* vf4() = 0;
-    virtual Unk_24319a8* vf5() = 0;
-
-    // Writes at where the stream is, when there's room.
-    bool Unk_Write(const void* src, s64 size) {
-        if (vf5()->vf3(size, field_8))
-            return vf3(src, size, 0);
-        return false;
-    }
-
-    s64 field_8;
-    Unk_24319a8 field_10;
-    Unk_2433478_Key field_30;
-    s64 field_40;
-};
-class Unk_2433478 : public Unk_2433478_Base {
-public:
-    Unk_2433478(u8* data, s64 size, const Unk_2433478_Key& key)
-        : Unk_2433478_Base(data, size, key) {}
-    bool vf2(void* dst, s64 size, s64 offset) override;
-    bool vf3(const void* src, s64 size, s64 offset) override;
-    Unk_24319a8* vf4() override;
-    Unk_24319a8* vf5() override;
-};
-PKMN_SIZE_ASSERT(Unk_2433478, 0x48);
 
 extern const u8 Unk_1f3472c[0x7f] __attribute__((visibility("hidden")));
 
