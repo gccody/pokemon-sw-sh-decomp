@@ -1,8 +1,7 @@
 // Scope: common
 // rehash and __rehash of unordered_maps keyed by u64, u32, s32 or a hashed name whose memory comes
 // from Unk_2771620's allocator, like Unk_23c4ef0_Map (src/unsorted/Unk_23c4ef0.h).
-// Their code doesn't depend on the mapped type, which isn't known: each map gets
-// a placeholder, named after its __rehash. Their users aren't decompiled yet.
+// The mapped types are named after their __rehash until their users are known.
 #include <tuple>
 
 #include <types.h>
@@ -11,6 +10,7 @@
 #include "unsorted/Unk_112dd40.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
+#include "unsorted/Unk_de9dd0.h"
 
 // The mapped type of the map whose __rehash is 0x71005d0780.
 struct Unk_5d0780 {};  // its layout isn't known (nothing here reads it)
@@ -230,9 +230,6 @@ struct Unk_de8710 {};  // its layout isn't known (nothing here reads it)
 template void Unk_2771620_Map<u64, Unk_de8710>::__table::rehash(size_t);
 // 0x7100de8710
 template void Unk_2771620_Map<u64, Unk_de8710>::__table::__rehash(size_t);
-
-// The mapped type of the map whose __rehash is 0x7100de9dd0.
-struct Unk_de9dd0 {};  // its layout isn't known (nothing here reads it)
 
 // 0x7100de9cc0
 template void Unk_2771620_Map<u64, Unk_de9dd0>::__table::rehash(size_t);

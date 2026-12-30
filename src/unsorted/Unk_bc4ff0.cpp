@@ -8,6 +8,7 @@
 #include "unsorted/Unk_23f7cf8.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_678410.h"
+#include "unsorted/Unk_de9dd0.h"
 
 struct Unk_bc80f0 {
     bool field_0;
@@ -24,10 +25,6 @@ struct Unk_bd59a0 {
 
 // 0x7100bd55e0
 template Unk_bd59a0& Unk_2771620_AlignedMap<s32, Unk_bd59a0, 4>::operator[](const s32&);
-
-struct Unk_de9dd0 {
-    u64 field_0[13];
-};
 
 // 0x7100de9890
 template Unk_de9dd0& Unk_2771620_Map<u64, Unk_de9dd0>::operator[](u64&&);
