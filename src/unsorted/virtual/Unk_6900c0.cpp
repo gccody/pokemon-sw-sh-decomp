@@ -51,14 +51,6 @@ void Unk_23a1c70::vf0() {
     Unk_690e40();
 }
 
-class Unk_23a1f18 {
-public:
-    virtual ~Unk_23a1f18();
-};
-
-// 0x7100694160, 0x7100696610
-Unk_23a1f18::~Unk_23a1f18() {}
-
 class Unk_23a1ee8 {
 public:
     virtual ~Unk_23a1ee8();

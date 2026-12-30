@@ -21,13 +21,13 @@ inline Unk_239a418_Ref2<T>&& Unk_691d20_Take(Unk_239a418_Ref<T>&& ref) {
 }
 
 struct Unk_6917a0_Self {
-    void Unk_6917a0(const Unk_693070_Desc& desc, Unk_239a418_Allocator* allocator);
+    void Unk_6917a0(const Unk_23a1f18& desc, Unk_239a418_Allocator* allocator);
     Unk_2399590* Unk_691d20(Unk_239bd80* object, u32* index);
 
     u8 _0[8];
     Unk_239a418_Allocator* field_8;
     u8 _10[0x228];
-    Unk_239a418_Ref<Unk_23a1e80> field_238;
+    Unk_239a4c0_Ref<Unk_23a1e80> field_238;
     u8 _240[0x400];
     std::vector<Unk_691f80_Item, Unk_2771620_Allocator<Unk_691f80_Item>> field_640;
 };
@@ -35,9 +35,9 @@ PKMN_OFFSET_ASSERT(Unk_6917a0_Self, field_238, 0x238);
 PKMN_OFFSET_ASSERT(Unk_6917a0_Self, field_640, 0x640);
 
 // 0x71006917a0: makes the object, and an item with a node for each of the number it's told.
-void Unk_6917a0_Self::Unk_6917a0(const Unk_693070_Desc& desc, Unk_239a418_Allocator* allocator) {
+void Unk_6917a0_Self::Unk_6917a0(const Unk_23a1f18& desc, Unk_239a418_Allocator* allocator) {
     Unk_239a418_Allocator* used = allocator != nullptr ? allocator : field_8;
-    field_238 = Unk_239a418_Ref<Unk_23a1e80>(Unk_New().Create<Unk_23a1e80>(field_8, desc, used));
+    field_238 = Unk_239a4c0_Ref<Unk_23a1e80>(Unk_New().Create<Unk_23a1e80>(field_8, desc, used));
     field_640.resize(desc.field_48);
     s32 index = 0;
     for (Unk_691f80_Item& item : field_640) {
