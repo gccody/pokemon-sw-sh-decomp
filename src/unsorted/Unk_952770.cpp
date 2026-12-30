@@ -50,14 +50,14 @@ struct Unk_952770_Self {
 PKMN_OFFSET_ASSERT(Unk_952770_Self, field_1b58, 0x1b58);
 
 // 0x7100952770
-void Unk_952770(void* a0, u64 a1, void* a2, f64 a3, f64 a4) {
+void Unk_952770(void* a0, u32 a1, void* a2) {
     Unk_952770_Self* self = static_cast<Unk_952770_Self*>(a0);
     Unk_952770_Arg2* p2_ = static_cast<Unk_952770_Arg2*>(a2);
     const auto* r = flatbuffers::GetRoot<Unk_952770_Table>(self->field_1b58->field_190);
-    if (r->field_4()->size() <= static_cast<u32>(a1)) {
+    if (r->field_4()->size() <= a1) {
         return;
     }
-    const Unk_952770_Table_4* p1 = r->field_4()->Get(static_cast<u32>(a1));
+    const Unk_952770_Table_4* p1 = r->field_4()->Get(a1);
     p2_->field_f8 = p1->field_4();
     p2_->field_fc = p1->field_6();
     p2_->field_100 = p1->field_8();
