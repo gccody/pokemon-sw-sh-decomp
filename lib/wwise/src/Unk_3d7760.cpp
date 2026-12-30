@@ -7,7 +7,8 @@
 struct Unk_3d7760_Buffer {
     void* field_0;
     u32 field_8 : 8;  // the channels
-    u32 field_9 : 24;
+    u32 field_8_8 : 4;
+    u32 field_8_12 : 20;  // which channels, when field_8_8 is 1
     u32 field_c;
     u16 field_10;  // the most frames: the distance between two channels
     u16 field_12;  // the frames
@@ -305,4 +306,72 @@ u32 Unk_3d8d60(Unk_3d7760_Buffer* in, Unk_3d7760_Buffer* out, u32 count, Unk_3d7
         return 0x2d;
     state->field_2c += done;
     return 0x2b;
+}
+
+// Floats, any channels, one after the other. The rate changes here too.
+// 0x71003d9e70
+u32 Unk_3d9e70(Unk_3d7760_Buffer* in, Unk_3d7760_Buffer* out, u32 count, Unk_3d7760_State* state) {
+    u32 left = count - state->field_2c;
+    u32 first = state->field_30;
+    u32 frames = in->field_12;
+    u32 channels = in->field_8;
+    u32 pitch = state->field_34;
+    s32 delta = state->field_38 - pitch;
+    u32 step = pitch << 10;
+    u32 increment = state->field_40;
+    u32 position;
+    f32* dest;
+    u32 index;
+    u32 fraction;
+    u32 n;
+    f32* to;
+    u32 ramp;
+    f32* source;
+    f32* end;
+    u32 c = 0;
+    do {
+        position = first;
+        index = position >> 16;
+        ramp = state->field_3c;
+        source = in->Unk_Channel(c) + state->field_28 - 1;
+        dest = out->Unk_Channel(c) + state->field_2c;
+        to = dest;
+        end = dest + left;
+        fraction = position & 0xffff;
+        n = Unk_3d7760_Min(left, (0x400 - ramp) / increment);
+        f32 last = *reinterpret_cast<f32*>(static_cast<u8*>(state->field_20) + c * sizeof(f32));
+        while (n != 0 && index == 0) {
+            --n;
+            *to++ = last + (source[1] - last) * (fraction * (1.0f / 65536.0f));
+            ramp += increment;
+            position += (step + ramp * delta) >> 10;
+            index = position >> 16;
+            fraction = position & 0xffff;
+        }
+        u32 whole = (0x400 - ramp) / increment;
+        u32 room = end - to;
+        u32 lastIndex = frames - 1;
+        n = whole > room ? room : whole;
+        while (index <= lastIndex && n != 0) {
+            --n;
+            *to++ = source[index] + (source[index + 1] - source[index]) * (fraction * (1.0f / 65536.0f));
+            ramp += increment;
+            position += (step + ramp * delta) >> 10;
+            index = position >> 16;
+            fraction = position & 0xffff;
+        }
+    } while (++c < channels);
+    state->field_3c = ramp;
+    u32 reached = position >> 16;
+    u32 used = Unk_3d7760_Min(reached, frames);
+    if (used != 0) {
+        for (u32 i = 0; i < channels; i++) {
+            f32* source = in->Unk_Channel(i) + state->field_28 - 1;
+            static_cast<f32*>(state->field_20)[i] = source[used];
+        }
+    }
+    u32 done = to - dest;
+    state->field_30 = position - (used << 16);
+    in->field_12 -= used;
+    return Unk_3d7760_End(out, state, left, used, done, reached < frames);
 }
