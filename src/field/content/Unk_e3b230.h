@@ -23,6 +23,17 @@ PKMN_OFFSET_ASSERT(Unk_e3b230_Name, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_e3b230_Name, field_18, 0x18);
 PKMN_SIZE_ASSERT(Unk_e3b230_Name, 0x20);
 
+// The recovery file and the four field models share a base address in 0x7100e3be90.
+// Each model has three names, for its archive, directory and model.
+struct Unk_e3bd20_Names {
+    Unk_e3b230_Name field_0;
+    Unk_e3b230_Name field_20[12];
+};
+PKMN_OFFSET_ASSERT(Unk_e3bd20_Names, field_0, 0);
+PKMN_OFFSET_ASSERT(Unk_e3bd20_Names, field_20, 0x20);
+PKMN_SIZE_ASSERT(Unk_e3bd20_Names, 0x1a0);
+extern Unk_e3bd20_Names Unk_27dff10 __attribute__((visibility("hidden")));
+
 struct Unk_611220;
 void Unk_611220_call(Unk_611220* self);
 
