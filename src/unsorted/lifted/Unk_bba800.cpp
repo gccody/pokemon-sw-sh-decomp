@@ -668,9 +668,15 @@ void Unk_eb8a30(void*, u32);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
-void Unk_bbb900(void*, u64);
+class Unk_bbaf40_State;
+template <class T>
+struct Unk_bbaf40_Value {
+    u8 field_0;
+    T field_value;
+};
+void Unk_bbb900(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 void Unk_bbab40(void*, void*);
-void Unk_bbe240(void*, u64);
+void Unk_bbe240(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 bool Unk_c182b0(void*, u64);
 void Unk_c18230(Unk_23d9690*, u64);
 void Unk_140bca0(void*, void*, bool);
@@ -770,7 +776,7 @@ void Unk_bbd550(void* a0) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbb900(p0, 1);
+    Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     u64 l0;
     l0 = 0x5d225f75f73f5e36;
     Unk_bbab40(p0, &l0);
@@ -784,7 +790,7 @@ void Unk_bbd740(void* a0) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbb900(p0, 1);
+    Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     u64 l0;
     l0 = 0x5d225f75f73f5e36;
     Unk_bbab40(p0, &l0);
@@ -798,7 +804,7 @@ void Unk_bbfe90(void* a0) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbe240(p0, 1);
+    Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     u64 l0;
     l0 = 0x5d225f75f73f5e36;
     Unk_bbab40(p0, &l0);
@@ -812,7 +818,7 @@ void Unk_bc00a0(void* a0) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbe240(p0, 1);
+    Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     u64 l0;
     l0 = 0x5d225f75f73f5e36;
     Unk_bbab40(p0, &l0);
@@ -826,7 +832,7 @@ void Unk_bc0290(void* a0) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbe240(p0, 1);
+    Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     u64 l0;
     l0 = 0x5d225f75f73f5e36;
     Unk_bbab40(p0, &l0);

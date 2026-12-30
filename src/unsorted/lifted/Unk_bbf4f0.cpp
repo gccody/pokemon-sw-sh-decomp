@@ -183,7 +183,13 @@ T0* Unk_60cb50(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
 void Unk_e80580(u64, bool, bool);
-void Unk_bbe240(void*, u64);
+class Unk_bbaf40_State;
+template <class T>
+struct Unk_bbaf40_Value {
+    u8 field_0;
+    T field_value;
+};
+void Unk_bbe240(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 void Unk_bbab40(void*, void*);
 
 // 0x7100bbf4f0
@@ -265,7 +271,7 @@ void Unk_bbfd30(void* a0, void* a1, void* a2) {
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(p0->field_1a0), 1);
     p0->field_1a0->Unk_ba7290(false);
     Unk_e80580(reinterpret_cast<u64>(p0->field_1a0), 0, 1);
-    Unk_bbe240(p0, 1);
+    Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(p0), {1, 0});
     l0 = reinterpret_cast<Unk_bbfd30_Local48_0*>(0x5d225f75f73f5e36);
     Unk_bbab40(p0, &l0);
     p0->field_190 = 1;

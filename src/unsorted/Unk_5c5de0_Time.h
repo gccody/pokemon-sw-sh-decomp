@@ -53,6 +53,7 @@ public:
     u8 _0[0xd0];
 };
 
+void GetDeviceLocationName(LocationName* name) noexcept;
 CalendarTime ToCalendarTimeInUtc(const PosixTime& time) noexcept;
 Result LoadTimeZoneRule(TimeZoneRule* rule, const LocationName& name) noexcept;
 Result ToPosixTime(int* count,

@@ -104,8 +104,14 @@ struct Unk_1f23988_Data {
 extern const Unk_1f23988_Data Unk_1f23988 __attribute__((visibility("hidden")));
 void Unk_bbc000(void*, u64, void*, u32, void*, bool);
 void Unk_bbe9f0(void*, u64, void*, u32, void*, bool);
-void Unk_bbb900(void* self, u64 arg);
-void Unk_bbe240(void* self, u64 arg);
+class Unk_bbaf40_State;
+template <class T>
+struct Unk_bbaf40_Value {
+    u8 field_0;
+    T field_value;
+};
+void Unk_bbb900(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
+void Unk_bbe240(Unk_bbaf40_State* self, Unk_bbaf40_Value<u32> select);
 void Unk_bbd380(void*, void*) __attribute__((visibility("hidden")));
 void Unk_bbd3c0_update() __attribute__((visibility("hidden")));
 struct Unk_bbd3d0;
@@ -137,7 +143,7 @@ bool Unk_bbb560(void* a0) {
     Unk_bba800(self);
     switch (self->field_190) {
         case 0:
-            Unk_bbb900(self, 1);
+            Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(self), {1, 0});
             Unk_eb7730(reinterpret_cast<u64>(self->field_88));
             Unk_bbab40(self, Unk_AddressOf(0x5d225f75f73f5e36ul));
             self->field_190 = 1;
@@ -164,7 +170,7 @@ bool Unk_bbb560(void* a0) {
                 Unk_239a418_Ref<Unk_239a418> object(self->field_1a8.Get());
                 result = Unk_bbb560_Give(Unk_bbb560_RunnerOf(self), object, 1);
             }
-            Unk_bbb900(self, 0);
+            Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(self), {0, 0});
             self->field_190 = result.field_0 == 0 ? 6 : 1;
             break;
         }
@@ -182,7 +188,7 @@ bool Unk_bbb560(void* a0) {
                 Unk_239a418_Ref<Unk_239a418> object(self->field_1b0.Get());
                 Unk_bbb560_Give(Unk_bbb560_RunnerOf(self), object, 0);
             }
-            Unk_bbb900(self, 0);
+            Unk_bbb900(reinterpret_cast<Unk_bbaf40_State*>(self), {0, 0});
             self->field_190 = 1;
             break;
         }
@@ -217,7 +223,7 @@ bool Unk_bbde10(void* a0) {
     Unk_bba800(self);
     switch (self->field_190) {
         case 0:
-            Unk_bbe240(self, 1);
+            Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(self), {1, 0});
             Unk_eb7730(reinterpret_cast<u64>(self->field_88));
             Unk_bbab40(self, Unk_AddressOf(0x5d225f75f73f5e36ul));
             self->field_190 = 1;
@@ -244,7 +250,7 @@ bool Unk_bbde10(void* a0) {
                 Unk_239a418_Ref<Unk_239a418> object(self->field_1a8.Get());
                 result = Unk_bbb560_Give(Unk_bbb560_RunnerOf(self), object, 1);
             }
-            Unk_bbe240(self, 0);
+            Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(self), {0, 0});
             self->field_190 = result.field_0 == 0 ? 6 : 1;
             break;
         }
@@ -262,7 +268,7 @@ bool Unk_bbde10(void* a0) {
                 Unk_239a418_Ref<Unk_239a418> object(self->field_1b0.Get());
                 Unk_bbb560_Give(Unk_bbb560_RunnerOf(self), object, 0);
             }
-            Unk_bbe240(self, 0);
+            Unk_bbe240(reinterpret_cast<Unk_bbaf40_State*>(self), {0, 0});
             self->field_190 = 1;
             break;
         }
