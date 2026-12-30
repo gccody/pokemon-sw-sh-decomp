@@ -21,7 +21,7 @@ struct Unk_2382df8 {
     virtual void vf6();
     Unk_2382df8() {}
 };
-void Unk_386bc0(void*, void*, void*, u32);
+void Unk_386bc0(void*, void*, void*, bool);
 extern Unk_3a44a0_Self* Unk_24bd028 __attribute__((visibility("hidden")));
 
 template <>
@@ -38,7 +38,7 @@ void Unk_3a44a0(void* a0) {
     l0 = static_cast<u64>(-1);
     void* p0 = self->field_40;
     if (p0 != nullptr) {
-        Unk_386bc0(p0, self, &l0, 1);
+        Unk_386bc0(p0, self, &l0, true);
         self->field_40 = nullptr;
     }
     Unk_3a44a0_List* list = reinterpret_cast<Unk_3a44a0_List*>(&Unk_24bd028);

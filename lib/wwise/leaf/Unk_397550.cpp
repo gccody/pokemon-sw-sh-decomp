@@ -82,7 +82,7 @@ struct Unk_3a45b0 {
 };
 PKMN_OFFSET_ASSERT(Unk_3a45b0, field_40, 0x40);
 
-void Unk_386bc0(void*, void*, void*, u32);
+void Unk_386bc0(void*, void*, void*, bool);
 
 // 0x71003a45b0
 void Unk_3a45b0_call(Unk_3a45b0* self, void* value, bool arg2) {
