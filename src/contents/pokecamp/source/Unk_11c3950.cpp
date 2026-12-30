@@ -7,6 +7,8 @@
 
 class Unk_23c1b18 : public Unk_239a418 {};
 class Unk_2421de8;
+template <>
+Unk_2421de8* Unk_New::Create<Unk_2421de8>(Unk_239a418_Allocator*);
 
 class Unk_23c1440 : public Unk_23c14c0 {
 public:
@@ -153,7 +155,7 @@ void Unk_11c3950(void* a0) {
     Unk_11c3950_Block block;
     Unk_11c3950_Names& names = block.field_0;
     const void* peers =
-        Unk_DynamicCast<Unk_241cb78>(Unk_11c3950_Object(self->field_68.m_ptr))->field_90;
+        &Unk_DynamicCast<Unk_241cb78>(Unk_11c3950_Object(self->field_68.m_ptr))->field_90;
     const Unk_239a418* handle = self->field_68.m_ptr;
     memcpy(&names.field_0, peers, sizeof(names.field_0));
     names.field_2b0 = Unk_11c43c0_CameraRef(Unk_11c3950_Camp(handle).field_350);
