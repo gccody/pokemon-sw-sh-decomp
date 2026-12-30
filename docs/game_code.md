@@ -3103,14 +3103,12 @@ What decided the matches:
 - `Unk_2434918` is 0x100 bytes, not 0x128: a derived class has a vector at
   `+0x108`.
 
-Not matched: `Unk_24450e8` and `Unk_236d398`, whose first callable is
-addressed from a separately computed pointer (`add x8, x19, #N` then
-`stp xzr, xzr, [x8]`), which no spelling tried reproduced (an array, a
-second base); `Unk_236d3b8`, a 64-holder loop whose induction variables
-differ; and destructors that lock weak handles (`ldxr`/`stxr`) or call
-undecompiled walks. `_Z11Unk_14e1a00mj` and `_Z11Unk_14e1a30mj` are
-`Unk_2444570`'s bool setters, but their leaf-generated callers fixed the
-names to `(u64, u32)`, and with those types the compare comes out reversed.
+The controller vibration manager (`Unk_236d3b8`) holds 64 files. Its
+constructor at `0x7100ea6a60` reserves 160 table entries and sets all four
+scales to 1. Its destructor at `0x7100007ec0` releases each holder's file
+by swapping its reference with an empty `Unk_239a360_Ref`. See
+`src/unsorted/Unk_236d3b8.h` for the member layout and
+`src/unsorted/startup/Unk_7ec0.cpp` for the destructor.
 
 ## The contents' apps (`src/contents`)
 
