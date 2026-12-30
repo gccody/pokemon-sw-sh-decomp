@@ -113,7 +113,7 @@ inline Unk_239a418_Ref<Unk_23c1bf0> Unk_992db0_Lock(
 // vtable 0x71023c3f28.
 class Unk_23c3f18 : public Unk_23c44f8 {
 public:
-    Unk_23c3f18(const Unk_239a418_Ref<Unk_239a418_Handle>& handle, void* arg, u32 frames);
+    Unk_23c3f18(Unk_239a418_Ref<Unk_239a418_Handle> handle, void* arg, u32 frames);
     ~Unk_23c3f18() override;
 
     Unk_239a418_Ref<Unk_239a418_Handle> field_80;
@@ -123,7 +123,7 @@ public:
 };
 
 // 0x7100993200
-Unk_23c3f18::Unk_23c3f18(const Unk_239a418_Ref<Unk_239a418_Handle>& handle, void* arg, u32 frames)
+Unk_23c3f18::Unk_23c3f18(Unk_239a418_Ref<Unk_239a418_Handle> handle, void* arg, u32 frames)
     : field_80(handle.Get()), field_88(0), field_8c(frames), field_90(false) {
     Unk_981540(Unk_992db0_Lock(field_80).m_ptr, arg);
 }
