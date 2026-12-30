@@ -12,7 +12,7 @@ struct Unk_cdd480_Entry {
     void Reset() {
         field_0 = 0;
         field_4 = 0;
-        field_6 = true;
+        field_6 = 1;
         field_8 = 0;
         field_c = -1;
         field_10 = 0;
@@ -38,7 +38,7 @@ struct Unk_cdd480_Entry {
 
     u32 field_0;
     u16 field_4;
-    bool field_6;
+    u8 field_6;
     u32 field_8;
     s16 field_c;
     u32 field_10;
