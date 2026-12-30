@@ -234,6 +234,7 @@ Sword,Shield,Size,Name
 0x7101f08224,0x7101f08224,4,_ZZN6gflnet3p2p4sync4ping2pb32protobuf_AssignDesc_ping_2eprotoEvE19PingSynced_offsets_@ping.pb
 0x7101f0840c,0x7101f0840c,4,_ZZN6gflnet3p2p5block2pb34protobuf_AssignDesc_result_2eprotoEvE15Result_offsets_@result.pb
 0x7101f08410,0x7101f08410,4,_ZZN6gflnet3p2p5block2pb34protobuf_AssignDesc_result_2eprotoEvE16ImReady_offsets_@result.pb
+0x7101f08414,0x7101f08414,,Unk_1f08414
 0x7101f08534,0x7101f08534,20,_ZZN6gflnet3p2p4sync2pb32protobuf_AssignDesc_data_2eprotoEvE13Data_offsets_@data.pb
 0x7101f08548,0x7101f08548,4,_ZZN6gflnet3p2p9framework2pb44protobuf_AssignDesc_request_5fcancel_2eprotoEvE22RequestCancel_offsets_@request_cancel.pb
 0x7101f0854c,0x7101f0854c,8,_ZZN6gflnet3p2p9framework2pb45protobuf_AssignDesc_cancel_5faccepted_2eprotoEvE23CancelAccepted_offsets_@cancel_accepted.pb
@@ -4066,6 +4067,7 @@ Sword,Shield,Size,Name
 0x71023c38a0,0x71023c38a0,,_ZTV11Unk_23c38a0
 0x71023c3958,0x71023c3958,,_ZTV11Unk_23c3958
 0x71023c3a10,0x71023c3a10,,_ZTV11Unk_23c3a10
+0x71023c3ac8,0x71023c3ac8,,_ZTV11Unk_23c3ac8
 0x71023c3b80,0x71023c3b80,,_ZTV11Unk_23c3b80
 0x71023c3c38,0x71023c3c38,,_ZTV11Unk_23c3c38
 0x71023c3cf0,0x71023c3cf0,,_ZTV11Unk_23c3cf0
@@ -7962,7 +7964,9 @@ Sword,Shield,Size,Name
 0x7102456e88,0x7102456e88,,_ZTVN2nn3pia6common11FixedStringILj256EEE
 0x7102456ee8,0x7102456ee8,,_ZTVN2nn3pia6common11Unk_1655760E
 0x7102456f28,0x7102456f28,,_ZTV11Unk_2456f28
+0x7102456f98,0x7102456f98,,_ZTVN2nn3pia6common15StepSequenceJobE
 0x7102456ff8,0x7102456ff8,,_ZTV11Unk_2456ff8
+0x7102456ff8,0x7102456ff8,,_ZTVN2nn3pia6common15StepSequenceJob4StepE
 0x7102457030,0x7102457030,,_ZTV11Unk_2457030
 0x7102457088,0x7102457088,,_ZTVN2nn3pia6common10Md5ContextE
 0x71024570f8,0x71024570f8,,_ZTVN2nn3pia11Unk_165fb30E
@@ -8299,6 +8303,7 @@ Sword,Shield,Size,Name
 0x710246b2d8,0x710246b2d8,,_ZTV11Unk_246b2d8
 0x710246b3c8,0x710246b3c8,,_ZTV11Unk_246b3c8
 0x710246b428,0x710246b428,,_ZTV11Unk_246b428
+0x710246c000,0x710246c000,,Unk_246c000
 0x71024931a0,0x71024931a0,,_ZTV11Unk_24931a0
 0x71024931d0,0x71024931d0,,Unk_24931d0
 0x71024931d4,0x71024931d4,,Unk_24931d4
