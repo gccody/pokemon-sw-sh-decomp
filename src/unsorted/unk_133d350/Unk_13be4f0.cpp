@@ -23,11 +23,6 @@ static Unk_13f1360_Object* FindObject(s64 id) {
     return nullptr;
 }
 
-// The object's rotation: the vector before its position (field_b0).
-static const float32x4_t& Rotation(const Unk_13f1360_Object* object) {
-    return *reinterpret_cast<const float32x4_t*>(&object->_60[0xa0 - 0x60]);
-}
-
 // A transform: its rotation (+0x10) and translation (+0x20), which
 // 0x710065cd70 and 0x710065cd90 set (src/unsorted/leaf/Unk_65b680.cpp).
 struct Unk_65cd70;
@@ -102,7 +97,7 @@ s64 Unk_13be4f0_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
     if (handle.m_ptr == nullptr || handle.m_ptr->field_54.load() == 0)
         return 0;
     Unk_97e1a0(handle).m_ptr->SetTranslation(object->field_b0);
-    Unk_97e1a0(handle).m_ptr->SetRotation(Rotation(object));
+    Unk_97e1a0(handle).m_ptr->SetRotation(object->field_a0);
     return 1;
 }
 
