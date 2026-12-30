@@ -16,7 +16,7 @@ struct Unk_Rotation {
 PKMN_SIZE_ASSERT(Unk_Rotation, 0x10);
 Unk_Rotation Unk_972c70(f32 y, f32 x, f32 z);
 f32 Unk_990590(f32 y, f32 x);
-bool Unk_975b90(Unk_23c4ef0_Vec place, f32 near, void* poke);
+bool Unk_975b90(void* poke, Unk_23c4ef0_Vec place, f32 near);
 u8 Unk_981b70(Unk_23c4ef0_Poke* poke);
 void Unk_9a74c0(void* self);
 
@@ -160,14 +160,14 @@ void Unk_9a6500(Unk_23c45b0& self) {
         }
         if (self.field_110 != 0xff) {
             Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = self.field_8->field_548[self.field_110];
-            if (Unk_975b90(Unk_23c4ef0_Vec{place}, near, poke.Get())) {
+            if (Unk_975b90(poke.Get(), Unk_23c4ef0_Vec{place}, near)) {
                 Unk_9a6500_Stop(&self);
                 return;
             }
         }
         if (self.field_114 != 0xff) {
             Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = self.field_8->field_580[self.field_114];
-            if (Unk_975b90(Unk_23c4ef0_Vec{place}, near, poke.Get())) {
+            if (Unk_975b90(poke.Get(), Unk_23c4ef0_Vec{place}, near)) {
                 Unk_9a6500_Stop(&self);
                 return;
             }
@@ -175,7 +175,7 @@ void Unk_9a6500(Unk_23c45b0& self) {
         for (u32 i = 0; i < 7; ++i) {
             Unk_239a418_Ref<Unk_23c4ef0_Poke> poke = self.field_8->field_548[i];
             if (poke.Get() != nullptr && poke.Get()->vf50() && Unk_981b70(poke.Get()) &&
-                Unk_975b90(Unk_23c4ef0_Vec{place}, near, poke.Get())) {
+                Unk_975b90(poke.Get(), Unk_23c4ef0_Vec{place}, near)) {
                 Unk_9a6500_Stop(&self);
                 return;
             }
