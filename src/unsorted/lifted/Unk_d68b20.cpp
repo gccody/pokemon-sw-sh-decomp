@@ -24,18 +24,6 @@ struct Unk_d68b20_Arg2_0_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_d68b20_Arg3_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_d68b20_Arg4_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
 struct Unk_d68b20_Self {
     virtual void vf0();
     virtual void vf1();
@@ -149,21 +137,6 @@ struct Unk_d68b20_Local78_18_48 {
     virtual void vf2();
     virtual void vf3();
 };
-struct Unk_d68b20_Arg2_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_d68b20_Arg2_0, field_48, 0x48);
-struct Unk_d68b20_Arg3_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_d68b20_Arg3_0, field_48, 0x48);
-struct Unk_d68b20_Arg4_0 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_d68b20_Arg4_0, field_48, 0x48);
 struct Unk_d68b20_Local78_18 {
     u64 _0[0x9];
     u64 field_48;
@@ -275,7 +248,33 @@ PKMN_OFFSET_ASSERT(Unk_d690b0_Self_578, field_60, 0x60);
 struct Unk_23dcdd0 {
     static void* Unk_GetType();
 };
-bool Unk_ceec20(void*, void*, void*, void*, void*, u64, u64);
+struct Unk_239a418 {
+    u64 _0[0x9];
+    u64 field_48;
+};
+template <typename T>
+struct Unk_239a418_Ref {
+    Unk_239a418_Ref(const Unk_239a418_Ref& other) : m_ptr(other.m_ptr) {
+        if (m_ptr != nullptr)
+            reinterpret_cast<Unk_d68b20_Arg2_0_48*>(&m_ptr->field_48)->vf2();
+    }
+    ~Unk_239a418_Ref() {
+        if (m_ptr != nullptr) {
+            reinterpret_cast<Unk_d68b20_Arg2_0_48*>(&m_ptr->field_48)->vf3();
+            m_ptr = nullptr;
+        }
+    }
+    T* m_ptr;
+};
+// The base's slot 13 (src/unsorted/Unk_ceec20.cpp).
+struct Unk_23e4758 {
+    bool vf13(void*,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              Unk_239a418_Ref<Unk_239a418>,
+              u64,
+              u64);
+};
 void Unk_c63670_set(const Unk_c63670*, bool);
 void Unk_c627e0_call(Unk_c627e0*, bool);
 void Unk_cf21b0(void*, bool);
@@ -284,44 +283,9 @@ void Unk_cf1e80(void*, bool);
 // 0x7100d68b20
 bool Unk_d68b20(void* a0, void* a1, void* a2, void* a3, void* a4, u64 a5, u64 a6) {
     Unk_d68b20_Self* self = static_cast<Unk_d68b20_Self*>(a0);
-    Unk_d68b20_Arg2_0** p2_ = static_cast<Unk_d68b20_Arg2_0**>(a2);
-    Unk_d68b20_Arg3_0** p3_ = static_cast<Unk_d68b20_Arg3_0**>(a3);
-    Unk_d68b20_Arg4_0** p4_ = static_cast<Unk_d68b20_Arg4_0**>(a4);
-    Unk_d68b20_Arg2_0* p0 = *p2_;
-    Unk_d68b20_Arg2_0* l0;
-    l0 = p0;
-    if (p0 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg2_0_48*>(&p0->field_48)->vf2();
-    }
-    Unk_d68b20_Arg3_0* p1 = *p3_;
-    Unk_d68b20_Arg3_0* l1;
-    l1 = p1;
-    if (p1 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg3_0_48*>(&p1->field_48)->vf2();
-    }
-    Unk_d68b20_Arg4_0* p2 = *p4_;
-    Unk_d68b20_Arg4_0* l2;
-    l2 = p2;
-    if (p2 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg4_0_48*>(&p2->field_48)->vf2();
-    }
-    bool r0 = Unk_ceec20(self, a1, &l0, &l1, &l2, a5, a6);
-    Unk_d68b20_Arg4_0* p3 = l2;
-    if (p3 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg4_0_48*>(&p3->field_48)->vf3();
-        l2 = nullptr;
-    }
-    Unk_d68b20_Arg3_0* p4 = l1;
-    if (p4 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg3_0_48*>(&p4->field_48)->vf3();
-        l1 = nullptr;
-    }
-    Unk_d68b20_Arg2_0* p5 = l0;
-    if (p5 != nullptr) {
-        reinterpret_cast<Unk_d68b20_Arg2_0_48*>(&p5->field_48)->vf3();
-        l0 = nullptr;
-    }
-    if (!r0) {
+    using Ref = Unk_239a418_Ref<Unk_239a418>;
+    if (!reinterpret_cast<Unk_23e4758*>(self)->vf13(
+            a1, *static_cast<Ref*>(a2), *static_cast<Ref*>(a3), *static_cast<Ref*>(a4), a5, a6)) {
         return false;
     }
     self->vf62(0);
