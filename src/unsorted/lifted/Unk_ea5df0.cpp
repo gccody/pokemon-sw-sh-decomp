@@ -46,9 +46,10 @@ struct Unk_ea5df0_Arg2 {
 PKMN_OFFSET_ASSERT(Unk_ea5df0_Arg2, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea5df0_Arg2, field_20, 0x20);
 
+class Unk_c6e010_Callable;
 // 0x7100ea5df0
-void Unk_ea5df0(u64 a0, u32 a1, void* a2) {
-    Unk_ea5df0_Arg2* p2_ = static_cast<Unk_ea5df0_Arg2*>(a2);
+void Unk_ea5df0(u64 a0, u32 a1, Unk_c6e010_Callable* a2) {
+    Unk_ea5df0_Arg2* p2_ = reinterpret_cast<Unk_ea5df0_Arg2*>(a2);
     Unk_ea5df0_S0* p0 =
         &static_cast<Unk_ea5df0_S0*>(reinterpret_cast<void*>(a0))[static_cast<s32>(a1)];
     reinterpret_cast<Unk_Callable*>(reinterpret_cast<u8*>(p0) + 0x10)->~Unk_Callable();

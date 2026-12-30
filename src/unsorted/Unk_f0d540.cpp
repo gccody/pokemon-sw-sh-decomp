@@ -45,10 +45,11 @@ PKMN_OFFSET_ASSERT(Unk_f0d540_Self, field_708, 0x708);
 void Unk_f0d8d0(void* app);
 Unk_23f4660_Name Unk_c46830(const char* const& path);
 u64 Unk_ea3d20_getField160Ptr(Unk_ea3d20* self);
-void Unk_ea5df0(u64 self, u32 kind, void* callable);
-void Unk_ea5dd0_call(const Unk_ea5dd0* self, u64 kind);
+class Unk_c6e010_Callable;  // the same class
+void Unk_ea5df0(u64 self, u32 kind, Unk_c6e010_Callable* callable);
+void Unk_ea5dd0_call(const Unk_ea5dd0* self, u32 kind);
 inline void Unk_ea5df0_Pass(u64 self, u32 kind, Unk_add740_Callable callable) {
-    Unk_ea5df0(self, kind, &callable);
+    Unk_ea5df0(self, kind, reinterpret_cast<Unk_c6e010_Callable*>(&callable));
 }
 extern Unk_ea3d20* Unk_24ba608;
 static const char* const Unk_23fb280 = "bin/font/bmp/font_fs_42_00.bffnt";

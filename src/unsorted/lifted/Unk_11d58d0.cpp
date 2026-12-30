@@ -190,7 +190,7 @@ void Unk_11e1220_update();
 void Unk_11e1230_set(const Unk_11e1230*, Unk_11e1230*);
 void Unk_11e1250_set(const Unk_11e1250*, Unk_11e1250*);
 void* Unk_ea3d20_getField160Ptr(Unk_ea3d20*);
-void Unk_ea5dd0_call(const Unk_ea5dd0*, u64);
+void Unk_ea5dd0_call(const Unk_ea5dd0*, u32);
 void Unk_11daf60(void*);
 extern void* Unk_24ba608;
 

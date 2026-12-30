@@ -70,18 +70,17 @@ void Unk_96d2e0_set(const Unk_96d2e0* self, Unk_96d2e0* value) {
 struct Unk_ea3d20;
 struct Unk_ea5dd0;
 u64 Unk_ea3d20_getField160Ptr(Unk_ea3d20* self);
-void Unk_ea5df0(u64 self, u32 kind, void* callable);
-void Unk_ea5dd0_call(const Unk_ea5dd0* self, u64 kind);
+class Unk_c6e010_Callable;  // the same class
+void Unk_ea5df0(u64 self, u32 kind, Unk_c6e010_Callable* callable);
+void Unk_ea5dd0_call(const Unk_ea5dd0* self, u32 kind);
 void Unk_95ac20(void* self, void* parts);
 extern Unk_ea3d20* Unk_24ba608;
 
 inline void Unk_ea5df0_Pass(u64 self, u32 kind, Unk_add740_Callable callable) {
-    Unk_ea5df0(self, kind, &callable);
+    Unk_ea5df0(self, kind, reinterpret_cast<Unk_c6e010_Callable*>(&callable));
 }
 
 // 0x710095acb0
-// NON_MATCHING: the second copy's address is made anew for the call; ours moves the one the copy
-// used.
 void Unk_95acb0(void* self) {
     u64 events = Unk_ea3d20_getField160Ptr(Unk_24ba608);
     Unk_ea5dd0_call(reinterpret_cast<const Unk_ea5dd0*>(events), 1);

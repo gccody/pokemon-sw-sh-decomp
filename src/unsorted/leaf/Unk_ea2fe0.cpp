@@ -187,7 +187,7 @@ struct Unk_ea5dd0_210 {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
-    virtual void vf6(u64);
+    virtual void vf6(u32);
 };
 
 struct Unk_ea5dd0 {
@@ -197,6 +197,6 @@ struct Unk_ea5dd0 {
 PKMN_OFFSET_ASSERT(Unk_ea5dd0, field_210, 0x210);
 
 // 0x7100ea5dd0
-void Unk_ea5dd0_call(const Unk_ea5dd0* self, u64 value) {
+void Unk_ea5dd0_call(const Unk_ea5dd0* self, u32 value) {
     self->field_210->vf6(value);
 }
