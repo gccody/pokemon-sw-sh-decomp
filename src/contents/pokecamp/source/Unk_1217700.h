@@ -37,16 +37,23 @@ struct Unk_1217700_Self {
     u64 field_78;
     u32 field_80;
     bool field_84;
-    u8 _85[0x88 - 0x85];
+    u8 _85[0x87 - 0x85];
+    bool field_87;
     u64 field_88;
     Unk_241c218* field_90;
     Unk_241f068* field_98;
+    u8 field_a0;   // whether a throw is held
+    s64 field_a8;  // since when
+    s64 field_b0;  // and for how long
 };
 PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_84, 0x84);
+PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_87, 0x87);
 PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_1217700_Self, field_b0, 0xb0);
 
 // The camera, kept while it's used.
 class Unk_1217700_CameraRef {
