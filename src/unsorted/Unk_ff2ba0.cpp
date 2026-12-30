@@ -1,26 +1,12 @@
 // Scope: common
 #include <types.h>
 #include "gflnet3/src/p2p/sync/ping/Unk_6c2a10.h"
-struct Unk_106c9a0_Source;
+#include "unsorted/net_request/Unk_104b850.h"
+
 template <typename T>
 inline T* Unk_Temporary(T&& value) {
     return &value;
 }
-struct Unk_ff2ba0_Value {
-    u32 field_0;
-    u16 field_4;
-};
-class Unk_240b178 {
-public:
-    virtual ~Unk_240b178() {}
-    virtual const u8* vf2() const;
-    virtual void vf3();
-    u8 field_8[0x163];
-    Unk_23a3db8_Optional<Unk_ff2ba0_Value> field_16c;
-};
-PKMN_OFFSET_ASSERT(Unk_240b178, field_16c, 0x16c);
-Unk_23a3db8_Optional<Unk_240b178> Unk_104ba50(const Unk_106c9a0_Source& source, u8 arg);
-
 struct Unk_ff2ba0_Self {
     u8 _0[0x68];
     u32 field_68;
@@ -100,8 +86,7 @@ void Unk_ff2ba0(void* a0) {
     self->field_68 = 0x64;
     Unk_1063fe0(static_cast<Unk_1063fe0_Self*>(Unk_24ba5b8));
     Unk_ff2ba0_Source source = Unk_1064a20(Unk_24ba5b8);
-    Unk_23a3db8_Optional<Unk_240b178> message =
-        Unk_104ba50(reinterpret_cast<const Unk_106c9a0_Source&>(source), 1);
+    auto message = Unk_104ba50(reinterpret_cast<const Unk_106c9a0_Source&>(source), 1);
     if (message) {
         Unk_23a3d58 packet = Unk_6c2450((*message).vf2(), Unk_Temporary<u64>(0xff));
         Unk_1061740(Unk_27d1048, const_cast<u8*>(packet.Unk_23a3d58::vf2()), 0x168);
