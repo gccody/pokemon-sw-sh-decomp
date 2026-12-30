@@ -27,14 +27,18 @@ struct Unk_9a5a30_View {
 
     u8 _0[0xa0];
     Unk_239bfa0* field_a0;
-    u8 _a8[0xe0 - 0xa8];
+    u8 _a8[0xd0 - 0xa8];
+    Unk_23c4ef0_Vec field_d0;  // which way is up
     Unk_23c4ef0_Vec field_e0;  // what it looks at
     Unk_23c4ef0_Vec field_f0;  // where it is
-    u8 _100[0x144 - 0x100];
+    u8 _100[0x138 - 0x100];
+    u64 field_138;  // which of the values its file sets
+    u8 _140[0x144 - 0x140];
     f32 field_144;  // an angle, in radians
 };
 PKMN_OFFSET_ASSERT(Unk_9a5a30_View, field_a0, 0xa0);
 PKMN_OFFSET_ASSERT(Unk_9a5a30_View, field_e0, 0xe0);
+PKMN_OFFSET_ASSERT(Unk_9a5a30_View, field_138, 0x138);
 PKMN_OFFSET_ASSERT(Unk_9a5a30_View, field_144, 0x144);
 
 struct Unk_9a5a30_Camera : Unk_239a418 {
@@ -52,7 +56,10 @@ struct Unk_9a5a30_Owner {
     Unk_239a418_Allocator* field_278;
     u8 _280[0x4a8 - 0x280];
     Unk_23c45b0* field_4a8;
+    u8 _4b0[0x4c8 - 0x4b0];
+    Unk_23c45b0* field_4c8;
 };
+PKMN_OFFSET_ASSERT(Unk_9a5a30_Owner, field_4c8, 0x4c8);
 PKMN_OFFSET_ASSERT(Unk_9a5a30_Owner, field_278, 0x278);
 PKMN_OFFSET_ASSERT(Unk_9a5a30_Owner, field_4a8, 0x4a8);
 
