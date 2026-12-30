@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "contents/pokecamp/source/Unk_241b000.h"
+
 struct Unk_115f540;
 namespace nn {
 namespace os {
@@ -243,8 +245,8 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 extern u32 Unk_2771620;
 
 // 0x7101157530
-void Unk_1157530(void* a0) {
-    Unk_1157530_Self* self = static_cast<Unk_1157530_Self*>(a0);
+void Unk_241b000_Owner::Unk_1157530(Unk_2399590_Arg*) {
+    Unk_1157530_Self* self = reinterpret_cast<Unk_1157530_Self*>(this);
     u64 r0 = nn::os::GetCurrentThread();
     u64 c0 = 0;
     bool b0 = __atomic_compare_exchange_n(&self->field_e8, &c0, r0, false, __ATOMIC_ACQUIRE,

@@ -175,7 +175,7 @@ void Unk_113a6e0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> target, u3
 }
 
 // 0x710113a7b0
-void Unk_113a7b0(Unk_1139f10_Self* self, const Unk_239a418_Ref<Unk_27771c8>& target) {
+void Unk_113a7b0(Unk_1139f10_Self* self, Unk_239a418_Ref<Unk_27771c8> target) {
     if (self->field_84c != 0) {
         Unk_113a6e0(self, Unk_239a418_Ref<Unk_27771c8>(target.m_ptr), self->field_84c);
         self->field_84c = 0;
