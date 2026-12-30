@@ -595,12 +595,13 @@ struct Unk_7cb030 {
 };
 PKMN_OFFSET_ASSERT(Unk_7cb030, field_88, 0x88);
 
-void Unk_1379a60(u64);
+class Unk_2432ae0;
+void Unk_1379a60(const Unk_2432ae0*);
 
 // 0x71007cb030
 void Unk_7cb030_call(const Unk_7cb030* self) {
     if (self->field_88->field_a38 != 0) {
-        Unk_1379a60(self->field_88->field_a38);
+        Unk_1379a60(reinterpret_cast<const Unk_2432ae0*>(self->field_88->field_a38));
     }
 }
 

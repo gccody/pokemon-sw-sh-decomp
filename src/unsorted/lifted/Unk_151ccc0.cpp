@@ -380,7 +380,7 @@ u32 Unk_7c2af0(u8, bool);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_15288e0(void*, u64, u64);
 void Unk_1315b90(void*, u32, u32, u32, u32, u32);
-u32 Unk_1379a60(u64);
+u32 Unk_1379a60(const Unk_2432ae0*);
 u64 Unk_14e6510(void*, void*);
 void* Unk_e840a0(Unk_23f4760*, const char*);
 void Unk_14e1a00(void*, bool);
@@ -536,7 +536,7 @@ void Unk_1528230(void* a0) {
     }
     Unk_15288e0(self, 0x613a71021a6085cc, 0x1321dd05797d3bf8);
     Unk_15288e0(self, 0x230ca7951d571913, 0x1f6f411e18e28e61);
-    Unk_1315b90(p1, 0, Unk_1379a60(reinterpret_cast<u64>(p2)), 3, 0, 1);
+    Unk_1315b90(p1, 0, Unk_1379a60(reinterpret_cast<const Unk_2432ae0*>(p2)), 3, 0, 1);
     Unk_15288e0(self, 0x558ff2a6c5decf5b, 0x1321de05797d3dab);
     Unk_1315b90(p1, 0, p2->Unk_1379c20(), 3, 0, 1);
     Unk_15288e0(self, 0x14eff667d79a45a6, 0x1f6f401e18e28cae);
@@ -601,7 +601,7 @@ void Unk_152bad0(void* a0) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p2->field_48)->vf2();
         reinterpret_cast<Unk_24ba4e0_Data_0_1f8_48*>(&p2->field_48)->vf3();
     }
-    Unk_1315b90(p1, 0, Unk_1379a60(reinterpret_cast<u64>(p2)), 3, 0, 1);
+    Unk_1315b90(p1, 0, Unk_1379a60(reinterpret_cast<const Unk_2432ae0*>(p2)), 3, 0, 1);
     Unk_152c750(self, 0, 0x558ff2a6c5decf5b, 0xc55b8eb44d81e072);
     Unk_1315b90(p1, 0, p2->Unk_1379c20(), 3, 0, 1);
     Unk_152c750(self, 0, 0x14eff667d79a45a6, 0xd490d120bcf619f9);
