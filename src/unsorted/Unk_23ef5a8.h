@@ -79,7 +79,7 @@ public:
     virtual void vf14();
     virtual void vf15();
     virtual void vf16();
-    virtual void vf17();
+    virtual bool vf17();
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
@@ -145,7 +145,7 @@ public:
     virtual void vf63();
     virtual void vf64();
     virtual void vf65();
-    virtual void vf66();
+    virtual f32 vf66();
     virtual bool vf67();
 
     Unk_59b250_Model* Unk_Model() const;
@@ -154,7 +154,8 @@ public:
 
     u8 _c1[0x2a0 - 0xc1];
     f32 field_2a0;  // how far it is off the ground
-    u8 _2a4[0x2b8 - 0x2a4];
+    u8 _2a4[0x2b0 - 0x2a4];
+    void* field_2b0;
     Unk_23ef5a8_Request* field_2b8;
     u8 _2c0[0x330 - 0x2c0];
     float32x4_t field_330;  // away from the wall it touches

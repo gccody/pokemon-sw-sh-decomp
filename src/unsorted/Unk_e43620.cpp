@@ -40,17 +40,17 @@ template <class T>
 inline bool Unk_e43620_Part(Unk_239a418_Ref<T> l0,
                             Unk_e43620_Self* self,
                             u32 a1,
-                            Unk_d281c0_Target& a2,
+                            const Unk_d281c0_Target& a2,
                             const float32x4_t& a3,
                             const float32x4_t* p4_,
-                            Unk_5cfaf0_Name& a5,
+                            const Unk_5cfaf0_Name& a5,
                             f32 a6) {
     if (l0.m_ptr == nullptr) {
         return false;
     }
     T* p0 = l0.m_ptr;
     u32 v0 = static_cast<s32>(a1) < 0xb ? a1 : 0;
-    Unk_e43990(p0, &a2, reinterpret_cast<u64>(&a5));
+    Unk_e43990(p0, const_cast<Unk_d281c0_Target*>(&a2), reinterpret_cast<u64>(&a5));
     p0->field_1b0 = a3;
     float32x4_t v1 = *p4_;
     p0->field_1d0 = a6;
@@ -204,11 +204,11 @@ Unk_239a418_Ref<Unk_e43620_Local58_0> Unk_e43710(void* a0) {
 // 0x7100e43620
 bool Unk_e43620(void* a0,
                 u32 a1,
-                Unk_d281c0_Target& a2,
+                const Unk_d281c0_Target& a2,
                 const float32x4_t& a3,
                 const void* a4,
                 f32 a6,
-                Unk_5cfaf0_Name& a5) {
+                const Unk_5cfaf0_Name& a5) {
     Unk_e43620_Self* self = static_cast<Unk_e43620_Self*>(a0);
     if (self->field_c80 == 0) {
         return false;
