@@ -9,7 +9,6 @@
 class Unk_239e300;
 
 void Unk_9a8200(void* self);
-void Unk_9a9ef0(void* self);
 // 0x71008c2c10: the name of a file.
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String& name);
 

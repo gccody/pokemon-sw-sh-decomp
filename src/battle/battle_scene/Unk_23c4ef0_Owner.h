@@ -749,7 +749,10 @@ public:
     u8 _1800[0x1e18 - 0x1800];
     Unk_23c4ef0_Screen* field_1e18;
     u8 _1e20[0x1f30 - 0x1e20];
-    bool field_1f30;
+    u8 field_1f30;  // in a stadium
+    u8 field_1f31;  // in the Rose Tower
+    u8 _1f32;
+    bool field_1f33;  // rules out the rows with "isDistCamExcept"
     u32 field_1f34;
     u8 _1f38[0x1f40 - 0x1f38];
     Unk_23c4ef0_Range field_1f40[3];
@@ -789,4 +792,6 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17e0, 0x17e0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1e18, 0x1e18);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f40, 0x1f40);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f30, 0x1f30);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f33, 0x1f33);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f34, 0x1f34);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1fe8, 0x1fe8);

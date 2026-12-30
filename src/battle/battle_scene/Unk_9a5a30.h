@@ -254,3 +254,9 @@ inline void Unk_9a5a30_Lift(float32x4_t& v, f32 height) {
 inline f32 Unk_9a5a30_Radian(f32 degree) {
     return degree * (nn::util::detail::FloatPi / nn::util::detail::FloatDegree180);
 }
+
+// 0x71009a9ef0: picks the waiting camera's next shot.
+void Unk_9a9ef0(Unk_23c45b0* self);
+// 0x71009aad20: whether the shot in a row of the table can follow the one in the row `last` (-1 for
+// none). `split` is whether the last one had a split screen.
+bool Unk_9aad20(Unk_23c45b0* self, u16 index, s32 last, s32 level, bool split);
