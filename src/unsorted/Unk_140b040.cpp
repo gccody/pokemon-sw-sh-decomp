@@ -15,7 +15,7 @@ struct Unk_140b040_Reader {
     template <class T>
     T Read() {
         T v = *reinterpret_cast<const T*>(field_0);
-        field_0 += sizeof(T);
+        field_0 = reinterpret_cast<const u8*>(reinterpret_cast<const T*>(field_0) + 1);
         return v;
     }
     const u8* field_0;
@@ -53,6 +53,38 @@ void Unk_140b040(Unk_140b040_Self* self, Unk_239a418_Allocator* allocator) {
         u32 value = self->field_178.Read<u32>();
         self->field_1c0->emplace(key, Unk_140c4d0{value});
     }
+}
+
+// What 0x710140b6d0 reads of the current command.
+struct Unk_140b6d0_Event {
+    u64 field_0;
+    u32 field_8;
+    u32 field_c;
+    u32 field_10;
+    Unk_140b040_Map* field_18;
+    bool field_20;
+};
+
+// 0x710140b6d0
+void Unk_140b6d0(void* a0, u64 a1) {
+    Unk_140b040_Self* self = static_cast<Unk_140b040_Self*>(a0);
+    Unk_140b6d0_Event* event = reinterpret_cast<Unk_140b6d0_Event*>(a1);
+    const u32 first = self->field_178.Read<u32>();
+    const u32 second = self->field_178.Read<u32>();
+    const u16 third = self->field_178.Read<u16>();
+    const u16 fourth = self->field_178.Read<u16>();
+    self->field_198->clear();
+    for (s32 i = 0; i < self->field_190; ++i) {
+        const u64 key = self->field_178.Read<u64>();
+        const u32 value = self->field_178.Read<u32>();
+        self->field_198->emplace(key, Unk_140c4d0{value});
+    }
+    event->field_0 = self->field_178.Read<u64>();
+    event->field_8 = first;
+    event->field_c = second;
+    event->field_10 = third;
+    event->field_18 = self->field_198.get();
+    event->field_20 = fourth != 0;
 }
 
 // vtable 0x7102438308.
