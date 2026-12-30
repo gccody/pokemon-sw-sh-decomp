@@ -7,21 +7,16 @@
 
 #include "gflib3/Unk_239a418.h"
 
-// The type 0x7102771610: its getter is out of line.
+// Unk_23994d8::vf5 calls the out-of-line copy, while Unk_2399568::vf0
+// inlines this getter. The callers are in separate generated files here,
+// so retain the copy with its shared local static and guard.
 struct Unk_2771610 {
-    static const Unk_239a418_Type* Unk_GetType();
+    // 0x71005d11f0
+    __attribute__((used)) static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(&Unk_239a418_RootType());
+        return &type;
+    }
 };
-
-// 0x71005d11f0
-// NON_MATCHING: the original is the inline getter's out-of-line copy (its
-// statics are weak, loaded through the GOT): Unk_23994d8::vf5 calls it, and
-// Unk_2399568::vf0 inlines it, both in this TU in the original but in
-// generated files here (src/unsorted/types/Unk_5d1090.cpp, Unk_5d1100.cpp).
-// Defined out of line, its statics are local (adrp/add).
-const Unk_239a418_Type* Unk_2771610::Unk_GetType() {
-    static Unk_239a418_Type type(&Unk_239a418_RootType());
-    return &type;
-}
 
 struct Unk_2773630_Pair {
     s32 field_0;
