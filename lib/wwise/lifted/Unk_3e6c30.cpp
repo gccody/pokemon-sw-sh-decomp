@@ -55,7 +55,7 @@ PKMN_OFFSET_ASSERT(Unk_397bc0_Result, field_50, 0x50);
 void Unk_35a060(void*);
 template <class T0> struct Unk_Registered { static Unk_24df3c0_Data s_list; };
 Unk_397bc0_Result* Unk_397bc0(void*, u64);
-void Unk_397c20(void*, u64, u64);
+u32 Unk_397c20(void*, u64, u64);
 void Unk_398060(void*, u64, void*, u32);
 u64 Unk_3e8220(void*);
 void Unk_397ad0(void*, u64);
