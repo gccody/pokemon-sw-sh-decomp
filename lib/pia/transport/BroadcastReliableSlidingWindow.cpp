@@ -127,14 +127,23 @@ bool BroadcastReliableSlidingWindow::vf4() {
     return false;
 }
 
-// 0x71017393c0
-// NON_MATCHING: the original has one `return false`, here it is duplicated
-bool BroadcastReliableSlidingWindow::vf5(Station* station) {
-    bool isReady = Unk_1743f00();
-    if (station == nullptr || !isReady || field_8 == station) {
+// Inline: whether the window has a protocol and `station` is one of the others it's for.
+static inline bool Unk_17393c0_IsConnected(BroadcastReliableSlidingWindow* self, Station* station) {
+    if (!self->Unk_1743f00() || station == nullptr) {
         return false;
     }
-    return vf8(station) != -1;
+    if (self->IsThisStation(station)) {
+        return false;
+    }
+    return self->vf8(station) != -1;
+}
+
+// 0x71017393c0
+bool BroadcastReliableSlidingWindow::vf5(Station* station) {
+    if (Unk_17393c0_IsConnected(this, station)) {
+        return true;
+    }
+    return false;
 }
 
 // 0x71017394b0

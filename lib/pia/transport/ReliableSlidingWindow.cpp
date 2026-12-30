@@ -233,13 +233,23 @@ void ReliableSlidingWindow::Unk_1744550() {
     }
 }
 
-// 0x7101744730
-// NON_MATCHING: the original has one `return false`, here it is duplicated
-bool ReliableSlidingWindow::vf5(Station* station) {
-    if (!(station != nullptr && field_440 != Unk_1f452f4 && field_8 != station)) {
+// Inline: whether the window has a protocol and `station` is the other one it's for.
+static inline bool Unk_1744730_IsConnected(const ReliableSlidingWindow* self, const Station* station) {
+    if (station == nullptr || self->field_440 == Unk_1f452f4) {
         return false;
     }
-    return field_330[0] == station;
+    if (self->IsThisStation(station)) {
+        return false;
+    }
+    return self->field_330[0] == station;
+}
+
+// 0x7101744730
+bool ReliableSlidingWindow::vf5(Station* station) {
+    if (Unk_1744730_IsConnected(this, station)) {
+        return true;
+    }
+    return false;
 }
 
 // 0x7101744d50
