@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstring>
+#include <iterator>
 #include <vector>
 
 #include <types.h>
@@ -123,7 +124,7 @@ public:
         auto it = std::find(names.begin(), names.end(), name);
         if (it == names.end())
             return -1;
-        return static_cast<int>(it - names.begin());
+        return static_cast<int>(std::distance(names.begin(), it));
     }
     // The index of a number of a material's, or -1.
     int Unk_FindNumber(u64 i, const Unk_5cfaf0_Name& name) const {
@@ -261,4 +262,65 @@ void Unk_616b60(void* a0) {
             }
         }
     }
+}
+
+// A scalar material animation track. Relative changes use the file limits, while an
+// absolute value replaces the number directly.
+struct Unk_650d70_Track : flatbuffers::Table {
+    const flatbuffers::String* Name() const { return GetPointer<const flatbuffers::String*>(6); }
+    u32 Mode() const { return GetField<u32>(8, 0); }
+    const flatbuffers::Table* Values() const { return GetPointer<const flatbuffers::Table*>(0xc); }
+};
+
+// 0x7100650d70
+bool Unk_650d70(void*,
+                Unk_239ca40* model,
+                s32 i,
+                const Unk_6160e0_Material* material,
+                const Unk_650d70_Track* track,
+                const Unk_650d70_Track* next,
+                f32 t) {
+    const auto* name = track->Name();
+    const Unk_5cfaf0_Name key(name->c_str(), std::strlen(name->c_str()));
+    const int index = model->Unk_FindNumber(i, key);
+    if (index == -1)
+        return false;
+
+    const f32 base = material ? material->field_40->Unk_1e()->Get(index)->Unk_Number()
+                              : model->Unk_GetNumber(i, index);
+    f32 value = track->Values()->GetField<f32>(4, 0.0f);
+    if (next) {
+        value = (1.0f - t) * value + next->Values()->GetField<f32>(4, 0.0f) * t;
+    } else if (t > 1e-06f) {
+        switch (track->Mode()) {
+            case 0:
+                value = (1.0f - t) * value;
+                break;
+            case 1:
+                value = (1.0f - t) * value + t;
+                break;
+            default:
+                value = (1.0f - t) * value + base * t;
+                break;
+        }
+    }
+    switch (track->Mode()) {
+        case 0:
+            value = base + value;
+            break;
+        case 1:
+            value = base * value;
+            break;
+        case 2:
+            model->field_210.field_110.at(i).field_50.at(index) = value;
+            return true;
+        default:
+            return false;
+    }
+    const f32 low = track->Values()->GetField<f32>(6, 0.0f);
+    const f32 high = track->Values()->GetField<f32>(8, 0.0f);
+    value = low < value ? value : low;
+    value = value > high ? high : value;
+    model->field_210.field_110.at(i).field_50.at(index) = value;
+    return true;
 }
