@@ -277,10 +277,12 @@ u32 Unk_3dedd0(Unk_23850d8_T* self) {
 class Unk_23851d8_T : public Unk_2384080 {
 public:
     u32 field_84;
-    void* field_88;
-    void* field_90;
+    void* field_88;  // the samples it made last
+    void* field_90;  // the start of a block whose rest hasn't come yet
+    u16 field_98;    // and how much of it
 };
 PKMN_OFFSET_ASSERT(Unk_23851d8_T, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_23851d8_T, field_98, 0x98);
 
 static inline void Unk_3df070_Dtor(Unk_23851d8_T* self) {
     self->field_0 = _ZTV11Unk_23851d8 + 2;
@@ -302,4 +304,87 @@ void Unk_3df070(Unk_23851d8_T* self) {
 void Unk_3df0e0(Unk_23851d8_T* self) {
     Unk_3df070_Dtor(self);
     operator delete(self);
+}
+
+static inline void Unk_3df150_Skip(Unk_23851d8_T* self, u32 size) {
+    self->field_60 += size;
+    self->field_68 -= size;
+    self->field_6c += size;
+}
+
+// Makes the next samples, whole blocks of 64; the part of a block that is left
+// is kept for the next time.
+// 0x71003df150
+void Unk_3df150(Unk_23851d8_T* self, Unk_3dd7b0_Buffer* buffer) {
+    Unk_2386a60_Stream* stream = reinterpret_cast<Unk_2386a60_Stream*>(self->field_58);
+    u32 result = 0x2d;
+    if (self->field_20 & 2) {
+        result = Unk_405700_IsReady(stream, self->field_68);
+        if (result == 0x2d)
+            Unk_3de1e0_Virtual(self)->field_20_1 = 0;
+    }
+    if (reinterpret_cast<const u8*>(self->field_18)[0xa] & 0x40) {
+        Unk_405700_Status status;
+        Unk_405700_GetStatus(reinterpret_cast<Unk_2386a60_Stream*>(self->field_58), self->field_68, status);
+        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &status);
+    }
+    if (result != 0x2d) {
+        buffer->field_30 = result;
+        return;
+    }
+    if (self->field_68 == 0) {
+        result = Unk_3ccb80(self);
+        if (result != 0x2d) {
+            buffer->field_30 = result;
+            return;
+        }
+    }
+    Unk_3dd7b0_Ctx* ctx = self->field_18;
+    u32 align = ctx->field_210_6;
+    u32 channels = static_cast<u8>(ctx->field_20c);
+    u16 frames = Unk_2382e78;
+    self->field_88 = Unk_3046a0(Unk_2381488, frames * align, 16);
+    if (self->field_88 == nullptr) {
+        buffer->field_30 = 2;
+        return;
+    }
+    u8* samples = static_cast<u8*>(self->field_88);
+    u32 blockSize = align * 64;
+    if (self->field_98 != 0) {
+        memcpy(static_cast<u8*>(self->field_90) + self->field_98, self->field_60, self->field_84 - self->field_98);
+        for (u32 i = 0; i < channels; i++)
+            Unk_3dee80(static_cast<u8*>(self->field_90) + i * 0x24, reinterpret_cast<s16*>(samples) + i, 1, self->field_84, channels);
+        u32 used = self->field_84 - self->field_98;
+        self->field_98 = 0;
+        self->field_68 -= used;
+        self->field_60 += used;
+        self->field_6c += used;
+        samples += blockSize;
+        frames -= 64;
+    }
+    u32 blocks = frames / 64;
+    if (self->field_68 / self->field_84 < blocks)
+        blocks = self->field_68 / self->field_84;
+    for (u32 i = 0; i < channels; i++)
+        Unk_3dee80(self->field_60 + i * 0x24, reinterpret_cast<s16*>(samples) + i, blocks, self->field_84, channels);
+    Unk_3df150_Skip(self, blocks * self->field_84);
+    samples += blocks * blockSize;
+    u16 count = (samples - static_cast<u8*>(self->field_88)) / align;
+    if (self->field_68 < self->field_84) {
+        if (self->field_90 == nullptr) {
+            self->field_90 = Unk_3045e0(Unk_2381488, channels * 0x24);
+            if (self->field_90 == nullptr) {
+                buffer->field_30 = 2;
+                return;
+            }
+        }
+        self->field_98 = self->field_68;
+        memcpy(self->field_90, self->field_60, self->field_98);
+        Unk_3df150_Skip(self, self->field_68);
+        if (self->field_82_1)
+            self->field_82_1 = 0;
+        else
+            self->field_58->vf17();
+    }
+    Unk_3cbff0(self, static_cast<u8*>(self->field_88), count, ctx->field_208, ctx->field_20c, buffer);
 }

@@ -55,9 +55,10 @@ struct Unk_3dd7b0_Ctx {
     void* field_200;  // what plays it
     u32 field_208;
     u32 field_20c;
-    u16 field_210_0 : 6;
-    u16 field_210_6 : 10;  // bytes of a sample of all channels
-    u8 _212[2];
+    u32 field_210_0 : 6;
+    u32 field_210_6 : 10;  // bytes of a sample of all channels
+    u32 field_212_0 : 8;
+    u8 _213;
     f32 field_214;  // samples played for a sample of the source
     u8 _218[0x4c];
     u32 field_264;  // where to go to
