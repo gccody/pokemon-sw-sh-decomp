@@ -36,7 +36,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba6d8_Data_0, field_388, 0x388);
 extern Unk_24ba6d8_Data_0* Unk_24ba6d8;
 
 bool Unk_947d00(u64 owner, void* place);
-void Unk_98b320(void* self, u64 allocator, u32 pos, void* info);
+void Unk_98b320(Unk_23c2640* self, u64 allocator, u32 pos, void* info);
 void Unk_a38780(void* list, void* object);
 
 struct Unk_9fca60_Info {
@@ -70,7 +70,6 @@ inline T& Unk_Temporary(T&& value) {
 }
 
 // 0x71009fca60
-// NON_MATCHING: the original keeps the new object's pointer where it's null, this passes a zero.
 void Unk_9fca60(Unk_9fca60_Self* self, void* seq, const u64* cmd) {
     s32 which;
     s32 a;
