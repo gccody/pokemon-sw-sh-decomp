@@ -115,7 +115,7 @@ inline Unk_239a418_Ref<T> Unk_LockWithRef(const Unk_239a418_Ref<void>& handle) {
 Unk_239a418_Type* Unk_11e9700();
 
 // 0x71011e8ba0
-Unk_239a418_Ref<void> Unk_11e8ba0() {
-    return Unk_LockWithRef<void, Unk_11e9700>(reinterpret_cast<const Unk_239a418_Ref<void>&>(
+Unk_239a418_Ref<Unk_239a418> Unk_11e8ba0() {
+    return Unk_LockWithRef<Unk_239a418, Unk_11e9700>(reinterpret_cast<const Unk_239a418_Ref<void>&>(
         Unk_113e530_Instance<Unk_2418ee0>().m_handle));
 }
