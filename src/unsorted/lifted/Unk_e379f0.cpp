@@ -104,8 +104,11 @@ struct Unk_e379f0_Self_48 {
     virtual void vf22();
     virtual void vf23();
 };
+class Unk_239a418_Allocator;
+struct Unk_ccb8c0_Field78;
+struct Unk_ccb8c0_Arg;
 struct Unk_23e7750 {
-    Unk_23e7750(void*, void*, void*);
+    Unk_23e7750(Unk_239a418_Allocator*, Unk_ccb8c0_Field78&, Unk_ccb8c0_Arg*);
     u64 _0[0x1];
     Unk_e379f0_Self_48* field_8;
     Unk_23e7750* field_10;
@@ -211,7 +214,8 @@ Unk_23e7750* Unk_e379f0(void* a0, void* a1) {
         p0->vf23();
     }
     Unk_e379f0_Self_48* p2 = self->field_48;
-    new (r1) Unk_23e7750(p2, p1, a1);
+    new (r1) Unk_23e7750(reinterpret_cast<Unk_239a418_Allocator*>(p2),
+                         *static_cast<Unk_ccb8c0_Field78*>(p1), static_cast<Unk_ccb8c0_Arg*>(a1));
     r1->field_8 = p0;
     r1->field_10 = r1;
     r1->field_18 = 0xd30;
