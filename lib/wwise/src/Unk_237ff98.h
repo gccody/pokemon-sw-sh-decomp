@@ -268,13 +268,14 @@ public:
 
     // Ends what the item does to the value of `prop`.
     void Unk_355690_End(Unk_237ff98_Item28& item, u32 prop) {
-        f32 value = item.field_8.field_18;
-        void* change = item.field_8.field_10;
-        item.field_8.field_1c = false;
+        Unk_237ff98_Item28_8* user = item.User();
+        f32 value = user->field_18;
+        void* change = user->field_10;
+        user->field_1c = false;
         if (change != nullptr)
             Unk_3be290(Unk_24bbbe8, change, prop, value, 0, 4, 1);
         else
-            item.User()->vf0(prop, value, true);
+            user->vf0(prop, value, true);
     }
     u32 Unk_355880();
     void Unk_355c10(Unk_237ff98_Config config);
@@ -282,7 +283,9 @@ public:
 
     Iterator Begin() {
         Iterator it;
-        it.array = field_b8.field_8 != 0 ? &field_b8 : &children;
+        Unk_NodeChildren* own = &field_b8;
+        Unk_NodeChildren* others = &children;
+        it.array = own->field_8 != 0 ? own : others;
         it.item = it.array->field_0;
         return it;
     }
@@ -292,6 +295,20 @@ public:
         if (IsEnd(it) && it.array != &children) {
             it.array = &children;
             it.item = children.field_0;
+        }
+    }
+
+    // Whether something plays or is held under a node.
+    static bool HasSounds(Unk_2382098* node) {
+        return node->field_70 != nullptr &&
+               (node->field_70->field_90 > 0 || node->field_70->field_94 > 0);
+    }
+    // Slot 23 of the children that have something under them.
+    void Tell(Unk_NodeArg23* a1) {
+        for (Iterator it = Begin(); !IsEnd(it); Next(it)) {
+            Unk_2382098* child = *it;
+            if (HasSounds(child))
+                child->vf23(a1);
         }
     }
 

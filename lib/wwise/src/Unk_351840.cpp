@@ -322,8 +322,6 @@ void Unk_237ff98::c_vf2(bool a1, void* a2) {
     Unk_NodeC::c_vf2(a1, a2);
 }
 
-// NON_MATCHING: after the first of two property lookups this keeps the pointer to the values
-// for the second (GVN's scalar PRE through the PHI of the count); the original computes it again
 // 0x7100353010
 f32 Unk_237ff98::Unk_353010(Unk_NodeKey key, f32* out) {
     f32 value = 0.0f;
@@ -354,7 +352,8 @@ f32 Unk_237ff98::Unk_353010(Unk_NodeKey key, f32* out) {
     if (parent != nullptr && !parent->Unk_3536a0()) {
         f32 above;
         f32 result = static_cast<Unk_237ff98*>(field_80)->Unk_353010(key, &above);
-        *out += result + above;
+        *out += result;
+        *out += above;
     }
     return value;
 }
@@ -383,6 +382,58 @@ void Unk_237ff98::vf41(void* a1, void* a2, bool a3) {
 Unk_2382098* Unk_3352a0(void* self, Unk_NodeId* id);
 struct Unk_3c57e0_Arg;
 void Unk_3c57e0(u32 id, u32 arg1, u32 arg2, Unk_3c57e0_Arg* arg3);
+
+struct Unk_3c5610_Params;
+void Unk_3c5610(u32 id, Unk_3c5610_Params* params);
+void Unk_3c5740(u32 id, bool a1, u32 a2);
+
+// 0x7100353c40
+void Unk_237ff98::vf23(Unk_NodeArg23* a1) {
+    a1->field_38 = true;
+    if (Unk_3536a0()) {
+        switch (a1->field_0) {
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 7:
+            if (HasSounds(this))
+                Tell(a1);
+            break;
+        case 0x22:
+        case 0x24:
+            field_164_5 = 1;
+            break;
+        case 0x23:
+            field_164_4 = 1;
+            break;
+        case 0x2b:
+        case 0x2c:
+        case 0x2d:
+            Unk_3c5610(field_10, reinterpret_cast<Unk_3c5610_Params*>(a1));
+            break;
+        default:
+            Unk_3c5740(field_10, true, a1->field_0);
+            break;
+        }
+    } else {
+        if (!HasSounds(this))
+            return;
+        switch (a1->field_0) {
+        case 0:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 7:
+        case 0x2b:
+        case 0x2c:
+        case 0x2d:
+            Tell(a1);
+            break;
+        }
+    }
+}
 
 // 0x7100354bd0
 void Unk_237ff98::vf31(u32 a1, u32 a2, void* a3, void* a4) {
@@ -604,8 +655,6 @@ void Unk_237ff98::vf34(u32 a1) {
     Unk_3c5a70(field_10, a1);
 }
 
-// NON_MATCHING: register allocation (the list item is in x0 here, x8 in the original, which
-// then needs one more instruction for each virtual call)
 // 0x7100355690
 void Unk_237ff98::Unk_355690(u32 id) {
     for (auto it = field_100.Begin(); it != field_100.End(); ++it) {
@@ -759,24 +808,23 @@ void Unk_399350(void* self, Unk_2382098* node);
 u16 Unk_385e80(Unk_2382098* self, u32 a1, void* a2);
 extern void* Unk_24bbbd8;
 
-// NON_MATCHING: the four flags are computed in the other order, and stored before the vtable
-// pointer and the owner in the original
+// NON_MATCHING: the new object's vtable pointer is loaded before the four flags are computed here,
+// after them in the original
 // 0x7100356fa0
 void* Unk_237ff98::vf68(void* a1) {
     if (a1 != nullptr)
         return Unk_2382098::vf68(a1);
     Unk_399350(Unk_24bbbd8, this);
     if (field_50 == nullptr) {
-        u16 a = Unk_385e80(this, 0, nullptr);
-        u16 b = Unk_385e80(this, 1, nullptr);
-        u16 c = Unk_385e80(this, 2, nullptr);
-        u16 d = Unk_385e80(this, 3, nullptr);
-        field_50 = new (Unk_237e820) Unk_2382098_50(this, a != 0, b != 0, c != 0, d != 0);
+        bool a = Unk_385e80(this, 0, nullptr) != 0;
+        bool b = Unk_385e80(this, 1, nullptr) != 0;
+        bool c = Unk_385e80(this, 2, nullptr) != 0;
+        bool d = Unk_385e80(this, 3, nullptr) != 0;
+        field_50 = new (Unk_237e820) Unk_2382098_50(this, a, b, c, d);
     }
     return field_50;
 }
 
-// NON_MATCHING: register allocation (`this` and the pointer to the children swapped)
 // 0x71003570c0
 void Unk_237ff98::vf48(bool a1) {
     if (Unk_3536a0()) {
@@ -1009,14 +1057,15 @@ void Unk_237ff98::Unk_3552e0(u32 id, f32 target, u32 a3, u32 a4, u32 prop) {
     }
 }
 
-// NON_MATCHING: register allocation only (the ID and the index's object in each other's
-// register)
 // 0x7100356a90
 void Unk_237ff98::Unk_356a90(Unk_237ff98_Ref* out) {
     out->Set(nullptr);
     out->field_8 = 0;
     if (field_b0 != nullptr && field_b0->field_4 != 0) {
         u32 id = field_b0->field_4;
-        out->Set(field_b0->field_9 ? Unk_237ff98_Find<0x230>(id) : Unk_237ff98_Find<0x268>(id));
+        if (field_b0->field_9)
+            out->Set(Unk_237ff98_Find<0x230>(id));
+        else
+            out->Set(Unk_237ff98_Find<0x268>(id));
     }
 }
