@@ -8,6 +8,7 @@
 
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Lock.h"
+#include "unsorted/Unk_d0e670.h"
 
 struct Unk_23de150 {
     static const Unk_239a418_Type* Unk_GetType();
@@ -27,27 +28,10 @@ struct Unk_27d6178_Data {
 PKMN_OFFSET_ASSERT(Unk_27d6178_Data, field_60, 0x60);
 extern Unk_27d6178_Data* Unk_27d6178;
 
-struct Unk_13ba480_Vector {
-    float32x4_t v;
-};
-
-// A shake: its direction, how far, how long, how it changes, how often and
-// whether it goes on.
-struct Unk_d0e670_Shake {
-    Unk_13ba480_Vector field_0;
-    f32 field_10;
-    s64 field_18;
-    u32 field_20;
-    bool field_24;
-    u32 field_28;
-};
-PKMN_OFFSET_ASSERT(Unk_d0e670_Shake, field_28, 0x28);
-
 void Unk_cab130(void* camera);
-void Unk_d0e670(void* self, const Unk_d0e670_Shake& shake);
-void Unk_d0e770(void* self, u32 frames, f32 amplitude, u32 way);
+void Unk_d0e770(void* self, u32 ease, f32 amplitude, u32 way);
 void Unk_d0e7b0(void* self, void* range, u32 arg2, u32 arg3, u32 arg4, f32 arg5, f32 arg6);
-void Unk_d0ea10(void* self, u32 frames);
+void Unk_d0ea10(void* self, u32 ease);
 
 struct Unk_13ba480_Args {
     s64 field_0;
@@ -68,7 +52,7 @@ bool Unk_13ba480(void* /*script*/, const Unk_13ba480_Args* args) {
     if (weak.m_ptr == nullptr)
         return true;
     const Unk_13ba480_Args values = *args;
-    u32 frames = values.field_48;
+    u32 ease = values.field_48;
     Unk_239a418_Ref<Unk_239a418_Handle> handle(weak);
     if (handle.m_ptr->field_54.load(std::memory_order_acquire) != 0) {
         f32 directionX = values.field_8[0];
@@ -79,7 +63,7 @@ bool Unk_13ba480(void* /*script*/, const Unk_13ba480_Args* args) {
         f32 rangeZ = values.field_20[2];
         u32 period = values.field_38;
         f32 amplitude = values.field_40;
-        u32 ease = values.field_50;
+        u32 steps = values.field_50;
         bool loop = values.field_58 != 0;
         u32 attenuation = values.field_60;
         Unk_d0e670_Shake shake;
@@ -87,12 +71,12 @@ bool Unk_13ba480(void* /*script*/, const Unk_13ba480_Args* args) {
         shake.field_10 = amplitude;
         shake.field_18 = period;
         shake.field_24 = loop;
-        shake.field_20 = ease;
-        shake.field_28 = frames;
+        shake.field_20 = steps;
+        shake.field_28 = ease;
         Unk_d0e670(Unk_Lock<Unk_23e7b38>(handle.m_ptr).m_ptr, shake);
         Unk_13ba480_Vector range = {float32x4_t{rangeX, rangeY, rangeZ, 0.0f}};
-        Unk_d0e7b0(Unk_Lock<Unk_23e7b38>(handle.m_ptr).m_ptr, &range, period / 2, period / 2,
-                   frames, 1.0f, 1.0f);
+        Unk_d0e7b0(Unk_Lock<Unk_23e7b38>(handle.m_ptr).m_ptr, &range, period / 2, period / 2, ease,
+                   1.0f, 1.0f);
         Unk_d0ea10(Unk_Lock<Unk_23e7b38>(handle.m_ptr).m_ptr, attenuation);
     }
     return true;
