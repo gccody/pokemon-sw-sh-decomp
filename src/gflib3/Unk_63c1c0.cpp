@@ -87,10 +87,6 @@ inline void Unk_SetTexture(void* self, const u32& index, const u32& id) {
     Unk_63b210(self, const_cast<u32*>(&index), const_cast<u32*>(&id));
 }
 
-inline void Unk_SetShader(Unk_239e4b0* self, const s32& id) {
-    self->field_20.field_5e0 = self->field_700[s32(id)].field_0;
-}
-
 // A frame's command buffer is picked where each command is recorded.
 
 inline void Unk_SetTexture(s32 frame,
@@ -355,7 +351,7 @@ void Unk_63c1c0(void* a0) {
     Unk_SetTexture(self, 0, 0);
     Unk_SetTexture(self, 1, 0);
     Unk_SetTexture(self, 2, 0);
-    Unk_SetShader(self, 0);
+    self->Unk_SetShader(0);
 }
 
 // 0x710063d1b0

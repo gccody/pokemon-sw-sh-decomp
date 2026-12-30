@@ -30,7 +30,7 @@ u32 Unk_63a9a0(Unk_239e4b0* self, const Unk_236d2e8& callbacks, const u32& id) {
     }
     if (count == index)
         list.emplace_back(callbacks, id);
-    self->field_700[index].field_0 = Unk_RefTo(Unk_New().Create<Unk_239c738>(
+    self->field_700.field_0[index].field_0 = Unk_RefTo(Unk_New().Create<Unk_239c738>(
         self->field_10, Unk_60fdb0_Item(const_cast<Unk_236d2e8*>(&callbacks), id, 0x3f)));
     return index;
 }
