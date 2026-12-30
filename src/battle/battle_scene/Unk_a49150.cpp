@@ -51,6 +51,8 @@ u32 Unk_962450(u64 owner, u8 index);
 bool Unk_947d00(u64 owner, void* place);
 void Unk_987fa0(Unk_23c2378* ball, void* model, u32 kind, bool);
 void Unk_a67ed0(void* list, void* object);
+Unk_23f4660_Name Unk_955880(u64 owner, u32 kind);
+Unk_23f4660_Name Unk_a49010(const char* path);
 void Unk_9889b0(Unk_23c4ef0_Poke*, void*, void*);
 void Unk_618d90(void* effect, u32, u32, u32);
 struct Unk_11061e0;
@@ -96,6 +98,84 @@ struct Unk_a49150_Handle {
 template <class T>
 inline T& Unk_Temporary(T&& value) {
     return value;
+}
+
+// 0x7100a48900
+void Unk_a48900(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
+    const s32 frames = Unk_23c4ef0_Frames(cmd) / 2;
+    s32 which;
+    s32 id;
+    s32 kind;
+    s32 animated;
+    bool flag;
+    Unk_23c4ef0_ReadS32(seq, &which);
+    Unk_23c4ef0_ReadS32(seq, &id);
+    Unk_23c4ef0_ReadS32(seq, &animated);
+    Unk_23c4ef0_ReadS32(seq, &kind);
+    Unk_23c4ef0_ReadBool(seq, &flag);
+    Unk_239a418_Allocator* allocator = static_cast<Unk_239a418_Allocator*>(owner->field_d8);
+    const Unk_23f4660_Name path = Unk_955880(reinterpret_cast<u64>(owner), which);
+    void* model = Unk_c1f490(owner->field_508, &path);
+    Unk_239a418_Ref2<Unk_239a418> group =
+        reinterpret_cast<Unk_9fcdf0_Table<Unk_968e40, Unk_a67630>*>(owner->field_640)
+            ->Unk_9fcdf0(allocator, 1, Unk_23c4ef0_GetCmd(cmd)->field_10);
+    bool in = false;
+    if (reinterpret_cast<const bool*>(owner)[0x17a1]) {
+        for (u8 i = 0; i < 4; ++i) {
+            if (Unk_962420(reinterpret_cast<u64>(owner), i) != 3)
+                continue;
+            const s32 first = Unk_962440(reinterpret_cast<u64>(owner), i);
+            const s32 last = Unk_962450(reinterpret_cast<u64>(owner), i);
+            const s32 frame = Unk_23c4ef0_GetCmd(cmd)->field_10;
+            if (first <= frame && frame <= last) {
+                in = true;
+                break;
+            }
+        }
+    }
+    Unk_a49150_Place place = {};
+    Unk_947d00(reinterpret_cast<u64>(owner), &place);
+    u32* data = Unk_24ba6d8->field_388->field_190;
+    Unk_239a418_Ref<Unk_23c2378> ball(Unk_23c4ef0_Make<Unk_23c2378>(
+        allocator, owner, allocator, &place, reinterpret_cast<u8*>(data) + *data));
+    Unk_987fa0(ball.m_ptr, model, kind, flag);
+    Unk_a67ed0(reinterpret_cast<Unk_a49150_Group*>(group.m_ptr)->field_60, &ball);
+    switch (animated) {
+        case 1: {
+            Unk_239a418_Ref<Unk_23c4ef0_Poke> target = owner->Unk_961f10(id, 0);
+            const char* file = Unk_1106bc0(
+                Unk_a49150_Node(reinterpret_cast<Unk_a49150_Target*>(target.m_ptr)->field_510)
+                    .Get()
+                    .Unk_11063e0("ballMotion"),
+                nullptr);
+            Unk_23f4660_Name name = Unk_c46830(file);
+            void* motion = Unk_c1f550(owner->field_508, &name);
+            Unk_9889b0(reinterpret_cast<Unk_23c4ef0_Poke*>(ball.m_ptr), allocator, motion);
+            break;
+        }
+        case 2: {
+            Unk_23f4660_Name name =
+                Unk_a49010("bin/chara/data/ob/ob0204_00_monsterball/anm/ob0204_00_ee400.gfbanmcfg");
+            void* motion = Unk_c1f550(owner->field_508, &name);
+            Unk_9889b0(reinterpret_cast<Unk_23c4ef0_Poke*>(ball.m_ptr), allocator, motion);
+            break;
+        }
+    }
+    if (frames > 0) {
+        Unk_239a418_Ref<Unk_23c2c68> timer;
+        {
+            Unk_a49150_Handle handle = {ball.m_ptr->vf2()};
+            timer = Unk_239a418_Ref<Unk_23c2c68>(Unk_23c4ef0_Make<Unk_23c2c68>(
+                allocator, static_cast<Unk_a49150_Handle&&>(handle), frames));
+        }
+        Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
+        list.m_ptr->Unk_142a660(Unk_239a418_Ref<Unk_239a418>(timer.m_ptr), 0x40);
+    }
+    if (in) {
+        Unk_239a418_Ref<Unk_239a418> effect = ball.m_ptr->field_5c0;
+        if (effect.m_ptr)
+            Unk_618d90(effect.m_ptr, 1, 1, 7);
+    }
 }
 
 // 0x7100a49150
