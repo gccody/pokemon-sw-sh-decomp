@@ -111,6 +111,81 @@ inline void Unk_RestorePose(Unk_23e38a0_Pose& dest, const Unk_23e38a0_Pose& sour
     std::memcpy(out, header, 8);
 }
 
+namespace {
+// A saved pose runs through field_30, excluding the trailing padding. Keep
+// the scalar's bits unchanged when the transition inherits it.
+struct Unk_ce17c0_Copy {
+    u8 _0[0x20];
+    float32x4_t field_20;
+    u32 field_30;
+};
+PKMN_OFFSET_ASSERT(Unk_ce17c0_Copy, field_20, 0x20);
+PKMN_OFFSET_ASSERT(Unk_ce17c0_Copy, field_30, 0x30);
+PKMN_SIZE_ASSERT(Unk_ce17c0_Copy, 0x40);
+constexpr size_t kPoseBytes = 0x34;
+
+Unk_ce17c0_Copy Snapshot(const Unk_23e38a0_Pose& pose) {
+    Unk_ce17c0_Copy result;
+    std::memcpy(&result, &pose, kPoseBytes);
+    return result;
+}
+
+const Unk_23e38a0_Pose& CurrentPose(Unk_23e38a0* self) {
+    return Unk_59bee0<Unk_239ee90>(reinterpret_cast<Unk_27771c8*>(self->field_2c0.m_ptr), {})
+        ->field_78->field_2a0;
+}
+
+void SavePose(Unk_23e38a0* self) {
+    if (!self->field_60) {
+        auto* orig =
+            Unk_59bee0<Unk_239ee90>(reinterpret_cast<Unk_27771c8*>(self->field_2c0.m_ptr), {});
+        self->field_140 = orig->field_78->field_2a0;
+    }
+    self->field_60 = true;
+}
+}  // namespace
+
+// 0x7100ce17c0 (Shield 0x7100ce17f0)
+void Unk_ce17c0(void* object, void* pose, u32 frames, u32 easing, u32 flags) {
+    auto* self = static_cast<Unk_23e38a0*>(object);
+    const auto from = Snapshot(CurrentPose(self));
+    auto to = Snapshot(*static_cast<const Unk_23e38a0_Pose*>(pose));
+    if (flags & 1)
+        to.field_20 = vsetq_lane_f32(0, from.field_20, 3);
+    if (flags & 2)
+        to.field_30 = from.field_30;
+    SavePose(self);
+    self->field_61 = true;
+    self->field_70 = {};
+    std::memcpy(&self->field_b0, &from, kPoseBytes);
+    std::memcpy(&self->field_f0, &to, kPoseBytes);
+    self->field_130.field_0 = frames;
+    self->field_130.field_4 = 0;
+    self->field_130.field_8 = easing;
+}
+
+struct Unk_ce19c0_Data {
+    u8 _0[0x2b8];
+    Unk_239a418_Ref2<Unk_239a418> field_2b8;
+};
+PKMN_OFFSET_ASSERT(Unk_ce19c0_Data, field_2b8, 0x2b8);
+PKMN_SIZE_ASSERT(Unk_ce19c0_Data, 0x2c0);
+extern Unk_ce19c0_Data* Unk_24ba4e0;
+void Unk_135f4f0(void*, void*, void*);
+void Unk_ce1ba0(Unk_23e38a0* self);
+
+// 0x7100ce19c0 (Shield 0x7100ce19f0)
+void Unk_ce19c0(void* object, const u64& key) {
+    auto* self = static_cast<Unk_23e38a0*>(object);
+    Unk_23e38a0_Pose pose;
+    u64 id = 0;
+    Unk_135f4f0(Unk_239a418_Ref2<Unk_239a418>(Unk_24ba4e0->field_2b8).Get(), &pose, &id);
+    if (pose.field_0 && id == key) {
+        Unk_ce17c0(self, &pose, 0, 0, 3);
+        Unk_ce1ba0(self);
+    }
+}
+
 // 0x7100ce1940 (Shield 0x7100ce1970)
 void Unk_ce1940(void* a0) {
     auto* self = static_cast<Unk_23e38a0*>(a0);
