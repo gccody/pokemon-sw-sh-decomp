@@ -84,7 +84,7 @@ void Unk_11b4650(void* a0) {
             Unk_11b64f0(found, false);
     }
     Unk_23cf990* node = Unk_59bee0<Unk_23cf990>(Unk_11b4650_Owner(a0), {});
-    // The lambda emits the destructor, clones, cleanup and call slots of the vtable at 0x710241f360.
+    // The lambda supplies the destructor, clone, cleanup and call slots at 0x710241f360.
     // 0x71011b5150 through 0x71011b51c0 (Shield 0x71011b5180 through 0x71011b51f0)
     Unk_b46790(node, [](Unk_619060_0* target) {
         Unk_11b51c0_Transform& transform = reinterpret_cast<Unk_11b51c0_Model*>(target)->field_c0;
