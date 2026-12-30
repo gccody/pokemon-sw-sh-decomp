@@ -33,24 +33,22 @@ static inline bool Unk_1308930_IsOfGroup(u8 language) {
     return false;
 }
 
-// NON_MATCHING: the group's flag is tested with `cbz` in both arms, with `tbz ..., #0` in the
-// original.
-// 0x7101308930
+// 0x7101308930 (Shield 0x7101308960)
 void Unk_1308930(void* a0, u32 kind, bool on) {
     Unk_1308930_Self* self = static_cast<Unk_1308930_Self*>(a0);
     self->field_19c = on;
-    const bool group = Unk_1308930_IsOfGroup(Unk_7c2280());
+    const bool outsideGroup = !Unk_1308930_IsOfGroup(Unk_7c2280());
     const s32 i = kind;
     Unk_67e9f0* text = reinterpret_cast<Unk_67e9f0*>(self);
     if (on) {
-        if (group)
-            Unk_67e9f0_set(text, Unk_1b139d0[i], Unk_1b13e30[i]);
-        else
+        if (outsideGroup)
             Unk_67e9f0_set(text, Unk_1b139d0[i], Unk_1b13620[i]);
-    } else {
-        if (group)
-            Unk_67e9f0_set(text, Unk_1b13100[i], Unk_1b14110[i]);
         else
+            Unk_67e9f0_set(text, Unk_1b139d0[i], Unk_1b13e30[i]);
+    } else {
+        if (outsideGroup)
             Unk_67e9f0_set(text, Unk_1b13100[i], Unk_1b12fe0[i]);
+        else
+            Unk_67e9f0_set(text, Unk_1b13100[i], Unk_1b14110[i]);
     }
 }
