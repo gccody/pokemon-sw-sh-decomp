@@ -8,6 +8,8 @@
 #include <iterator>
 #include <vector>
 
+#include <arm_neon.h>
+
 #include <types.h>
 
 #include "gflib3/Unk_1f07ae0.h"
@@ -35,15 +37,21 @@ PKMN_SIZE_ASSERT(Unk_6160e0_Group, 0x38);
 struct Unk_6160e0_Material {
     u8 _0[0x40];
     const Unk_239d4d8_Material* field_40;  // what it's made of, in the file
-    u8 _48[0xa8 - 0x48];
+    u8 _48[0x78 - 0x48];
+    std::vector<Unk_5cfaf0_Name> field_78;  // its switches' names
+    u8 _90[0xa8 - 0x90];
     std::vector<Unk_5cfaf0_Name> field_a8;  // its numbers' names
-    u8 _c0[0x108 - 0xc0];
+    u8 _c0[0xd8 - 0xc0];
+    std::vector<Unk_5cfaf0_Name> field_d8;  // its colours' names
+    u8 _f0[0x108 - 0xf0];
     std::vector<Unk_5cfaf0_Name> field_108;  // its flags' names
     u8 _120[0x4c0 - 0x120];
 };
 PKMN_SIZE_ASSERT(Unk_6160e0_Material, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_40, 0x40);
+PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_d8, 0xd8);
 PKMN_OFFSET_ASSERT(Unk_6160e0_Material, field_108, 0x108);
 class Unk_6160e0_Model : public Unk_239a418 {
 public:
@@ -129,6 +137,14 @@ public:
     // The index of a number of a material's, or -1.
     int Unk_FindNumber(u64 i, const Unk_5cfaf0_Name& name) const {
         return Unk_IndexOf(Unk_GetMaterial(i).field_a8, name);
+    }
+    // The index of a switch of a material's, or -1.
+    int Unk_FindSwitch(u64 i, const Unk_5cfaf0_Name& name) const {
+        return Unk_IndexOf(Unk_GetMaterial(i).field_78, name);
+    }
+    // The index of a colour of a material's, or -1.
+    int Unk_FindColor(u64 i, const Unk_5cfaf0_Name& name) const {
+        return Unk_IndexOf(Unk_GetMaterial(i).field_d8, name);
     }
     // The index of a flag of a material's, or -1.
     int Unk_FindFlag(u64 i, const Unk_5cfaf0_Name& name) const {
@@ -264,13 +280,102 @@ void Unk_616b60(void* a0) {
     }
 }
 
-// A scalar material animation track. Relative changes use the file limits, while an
-// absolute value replaces the number directly.
+// A material animation track, of colours, numbers or switches. Relative changes use the file
+// limits, while an absolute value replaces the number or the colour directly.
 struct Unk_650d70_Track : flatbuffers::Table {
     const flatbuffers::String* Name() const { return GetPointer<const flatbuffers::String*>(6); }
     u32 Mode() const { return GetField<u32>(8, 0); }
     const flatbuffers::Table* Values() const { return GetPointer<const flatbuffers::Table*>(0xc); }
 };
+
+// A colour of a file, or black.
+static inline float32x4_t Unk_LoadColor(const Unk_239d4d8_Vector* color) {
+    float32x4_t v = vdupq_n_f32(0.0f);
+    if (color) {
+        v = vsetq_lane_f32(color->field_0, v, 0);
+        v = vsetq_lane_f32(color->field_4, v, 1);
+        v = vsetq_lane_f32(color->field_8, v, 2);
+    }
+    return v;
+}
+static inline float32x4_t Unk_MakeColor(f32 x, f32 y, f32 z) {
+    float32x4_t v = vdupq_n_f32(0.0f);
+    v = vsetq_lane_f32(x, v, 0);
+    v = vsetq_lane_f32(y, v, 1);
+    return vsetq_lane_f32(z, v, 2);
+}
+static inline f32 Unk_ClampNumber(f32 value, f32 low, f32 high) {
+    value = value > low ? value : low;
+    return value > high ? high : value;
+}
+static inline float32x4_t Unk_Blend(float32x4_t from, float32x4_t to, f32 t) {
+    return vfmaq_n_f32(from, vsubq_f32(to, from), t);
+}
+// Sets a colour, each of its parts between the file's limits.
+static inline void Unk_SetClamped(Unk_239ca40* model,
+                                  s32 i,
+                                  int index,
+                                  float32x4_t color,
+                                  const flatbuffers::Table* values) {
+    const f32 low = values->GetField<f32>(6, 0.0f);
+    const f32 high = values->GetField<f32>(8, 0.0f);
+    const f32 x = Unk_ClampNumber(vgetq_lane_f32(color, 0), low, high);
+    const f32 y = Unk_ClampNumber(vgetq_lane_f32(color, 1), low, high);
+    const f32 z = Unk_ClampNumber(vgetq_lane_f32(color, 2), low, high);
+    vst1q_f32(model->field_210.field_110.at(i).field_80.at(index).field_0, Unk_MakeColor(x, y, z));
+}
+
+// 0x7100650820
+bool Unk_650820(void*,
+                Unk_239ca40* model,
+                s32 i,
+                const Unk_6160e0_Material* material,
+                const Unk_650d70_Track* track,
+                const Unk_650d70_Track* next,
+                f32 t) {
+    const auto* name = track->Name();
+    const Unk_5cfaf0_Name key(name->c_str(), std::strlen(name->c_str()));
+    const int index = model->Unk_FindColor(i, key);
+    if (index == -1)
+        return false;
+
+    const float32x4_t base =
+        material ? Unk_LoadColor(material->field_40->Unk_20()->Get(index)->Unk_Color())
+                 : vld1q_f32(model->field_210.field_110.at(i).field_80.at(index).field_0);
+    float32x4_t value = Unk_LoadColor(track->Values()->GetStruct<const Unk_239d4d8_Vector*>(4));
+    if (next) {
+        value = Unk_Blend(
+            value, Unk_LoadColor(next->Values()->GetStruct<const Unk_239d4d8_Vector*>(4)), t);
+    } else if (t > 1e-06f) {
+        switch (track->Mode()) {
+            case 0:
+                value = Unk_Blend(value, vdupq_n_f32(0.0f), t);
+                break;
+            case 1:
+                value = Unk_Blend(value, Unk_MakeColor(1.0f, 1.0f, 1.0f), t);
+                break;
+            default:
+                value = Unk_Blend(value, base, t);
+                break;
+        }
+    }
+    switch (track->Mode()) {
+        case 0:
+            Unk_SetClamped(model, i, index, vaddq_f32(base, value), track->Values());
+            return true;
+        case 1:
+            Unk_SetClamped(model, i, index,
+                           Unk_MakeColor(vgetq_lane_f32(base, 0) * vgetq_lane_f32(value, 0),
+                                         vgetq_lane_f32(base, 1) * vgetq_lane_f32(value, 1),
+                                         vgetq_lane_f32(base, 2) * vgetq_lane_f32(value, 2)),
+                           track->Values());
+            return true;
+        case 2:
+            vst1q_f32(model->field_210.field_110.at(i).field_80.at(index).field_0, value);
+            return true;
+    }
+    return false;
+}
 
 // 0x7100650d70
 bool Unk_650d70(void*,
@@ -323,4 +428,57 @@ bool Unk_650d70(void*,
     value = value > high ? high : value;
     model->field_210.field_110.at(i).field_50.at(index) = value;
     return true;
+}
+
+// A switch material animation track's value: 0 or 1, or -1 to leave the switch as it is.
+struct Unk_651170_Value : flatbuffers::Table {
+    s32 Value() const { return GetField<s32>(4, 0); }
+};
+static inline void Unk_SetSwitch(Unk_239ca40* model, s32 i, int index, bool value) {
+    auto flag = model->field_210.field_110.at(i).field_20.at(index);
+    flag = value;
+}
+
+// 0x7100651170
+bool Unk_651170(void*,
+                Unk_239ca40* model,
+                s32 i,
+                const Unk_6160e0_Material* material,
+                const Unk_650d70_Track* track,
+                const Unk_650d70_Track* next,
+                f32 t) {
+    const auto* name = track->Name();
+    const Unk_5cfaf0_Name key(name->c_str(), std::strlen(name->c_str()));
+    const int index = model->Unk_FindSwitch(i, key);
+    if (index == -1)
+        return false;
+
+    bool base;
+    if (material)
+        base = material->field_40->Unk_1c()->Get(index)->Unk_6();
+    else
+        base = model->field_210.field_110.at(i).field_20.at(index);
+    s32 value = static_cast<const Unk_651170_Value*>(track->Values())->Value();
+    if (next) {
+        const s32 other = static_cast<const Unk_651170_Value*>(next->Values())->Value();
+        value = t < 0.5f ? value : other;
+    } else if (t > 0.5f) {
+        value = -1;
+    }
+    if (value == -1) {
+        Unk_SetSwitch(model, i, index, base);
+        return true;
+    }
+    switch (track->Mode()) {
+        case 0:
+            Unk_SetSwitch(model, i, index, base | (value == 1));
+            return true;
+        case 1:
+            Unk_SetSwitch(model, i, index, base & (value == 1));
+            return true;
+        case 2:
+            Unk_SetSwitch(model, i, index, value == 1);
+            return true;
+    }
+    return false;
 }
