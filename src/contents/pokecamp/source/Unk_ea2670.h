@@ -26,6 +26,8 @@ public:
             typename std::decay<T>::type(std::forward<T>(captures));
         field_0 = table;
     }
+    // The same, for one that captures nothing.
+    explicit Unk_ea2670(const Table& table) : field_0(table) {}
     Unk_ea2670(Unk_ea2670&& other) noexcept : field_0{} {
         if (other.field_0.field_18 != nullptr) {
             other.field_0.field_18(other.field_20, field_20);
