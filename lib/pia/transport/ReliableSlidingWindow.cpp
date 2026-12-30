@@ -182,8 +182,7 @@ Unk_165e060 ReliableSlidingWindow::Unk_17440f0(Station* station, u8 index) {
     return Unk_165e060Value<0>();
 }
 
-// 0x7101744290
-// NON_MATCHING: the block that returns 0 for another station is placed before the last lines, not inside field_468's Reset
+// 0x7101744290 (Shield 0x7101744330)
 Unk_165e060 ReliableSlidingWindow::Unk_1744290(Station* station, u8 index) {
     if (field_18.m_Capacity == 0) {
         return Unk_165e060Value<0x10c0c>();
@@ -196,19 +195,30 @@ Unk_165e060 ReliableSlidingWindow::Unk_1744290(Station* station, u8 index) {
     }
     s32 found = vf8(station);
     u32 slot = found == -1 ? index : found;
-    if (field_330[slot] == station) {
+    if (reinterpret_cast<u64>(field_330[slot]) != reinterpret_cast<u64>(station)) {
+        return Unk_165e060Value<0>();
+    }
     field_30[slot].Reset();
     field_330[slot] = nullptr;
-    for (Unk_1747510<SendMessage>::Iterator it(field_18); !it.IsEnd(); ++it) {
+    Unk_1747510<SendMessage>::Iterator it(field_18);
+    for (; !it.IsEnd(); ++it) {
         it->field_18.Remove(station);
         it->field_128.Reset(slot);
     }
-    field_468.Reset(slot);
-    field_478.Reset(slot);
+    if (slot < 64) {
+        const u64 mask = ~(1ull << slot);
+        field_468.field_0 &= mask;
+        field_478.field_0 &= mask;
+    } else {
+        const u64 mask = ~(1ull << (slot - 64));
+        field_468.field_8 &= mask;
+        field_478.field_8 &= mask;
+    }
     Unk_1744550();
-    Event event(0, HasStation(), 0);
-    event.field_4 = 2;
-    vf7(event);
+    {
+        Event event(0, HasStation(), 0);
+        event.field_4 = 2;
+        vf7(event);
     }
     return Unk_165e060Value<0>();
 }
