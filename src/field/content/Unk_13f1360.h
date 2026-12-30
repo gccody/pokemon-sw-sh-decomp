@@ -53,11 +53,13 @@ public:
         return nullptr;
     }
 
-    u8 _60[0xb0 - 0x60];
+    u8 _60[0xa0 - 0x60];
+    float32x4_t field_a0;  // the rotation
     float32x4_t field_b0;  // the position
     u8 _c0[0x1a0 - 0xc0];
     s64 field_1a0;  // the id the commands look it up by
 };
+PKMN_OFFSET_ASSERT(Unk_13f1360_Object, field_a0, 0xa0);
 static_assert(__builtin_offsetof(Unk_13f1360_Object, field_b0) == 0xb0, "field_b0");
 static_assert(__builtin_offsetof(Unk_13f1360_Object, field_1a0) == 0x1a0, "field_1a0");
 
@@ -68,6 +70,16 @@ struct Unk_13f1360_Manager {
 static_assert(__builtin_offsetof(Unk_13f1360_Manager, field_b0) == 0xb0, "field_b0");
 
 extern Unk_13f1360_Manager* Unk_27d6158;
+
+// Inline lookup used by the field script commands. The manager's entries
+// must be populated: the original reads the id before testing the pointer.
+inline Unk_239a418_Ref<Unk_13f1360_Object> Unk_13f1360_FindRef(const s64& id) {
+    for (auto* object : Unk_27d6158->field_b0) {
+        if (object->field_1a0 == id && object != nullptr && !object->vf17())
+            return Unk_239a418_Ref<Unk_13f1360_Object>(object);
+    }
+    return {};
+}
 
 // What the lookups (0x71013a67a0, 0x71013f6c00) match an object's field_1a0
 // against.
