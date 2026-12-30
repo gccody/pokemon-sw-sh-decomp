@@ -2,41 +2,20 @@
 // Steps of the camp Pokemon's class Unk_241ef80 (src/unsorted/Unk_11af770.cpp), entries of the
 // table its vf7 adds (0x71011ac640, Unk_1192fc0.cpp). Placeholder names: rename once the class is
 // known.
+#include "contents/pokecamp/source/Unk_11accc0.h"
+
 #include <arm_neon.h>
-#include <types.h>
 #include <bitset>
 #include <cmath>
 #include <new>
 
-#include "contents/pokecamp/source/Unk_1139f10.h"
-#include "contents/pokecamp/source/Unk_119bb00.h"
-#include "gflib3/Unk_239a418.h"
-#include "gflib3/Unk_Lock.h"
+#include <types.h>
+
 #include "gflib3/Unk_Random128.h"
 #include "gflib3/Unk_SinCos.h"
-#include "gflib3/Unk_VectorMath.h"
-#include "unsorted/Unk_11af770.h"
 
-class Unk_27e9f48 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType();
-};
-template <>
-bool Unk_IsKind<Unk_27e9f48>(const Unk_239a418_Type* type);
-template <class T>
-struct Unk_59bee0_Tag {};
-template <class T>
-T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
-
-struct Unk_115bbc0;
-struct Unk_115b9e0;
 struct Unk_11365d0;
-extern Unk_239a418_Ref<Unk_239a418_Handle> Unk_27ea710;
-Unk_239a418_Ref<Unk_27771c8> Unk_1136fc0(const Unk_1139f10_Self* self);
-u32 Unk_115bbc0_getField3b4(const Unk_115bbc0* self);
-void* Unk_115b9e0_getField3a8(const Unk_115b9e0* self);
 void* Unk_11365d0_getField450Ptr(Unk_11365d0* self);
-float32x4_t Unk_11b2a60(void* self);
 float32x4_t Unk_115b870(void* self);
 void Unk_1170e10(void* self, void* to, f32 ratio);
 void Unk_11706e0(void* self, void* to);
@@ -45,7 +24,6 @@ bool Unk_116cc60(void* self, u32 kind);
 void Unk_116f1d0(void* self, u32 kind);
 void Unk_11973d0(void* self, u64 position, u32 kind);
 void Unk_1137490(Unk_1139f10_Self* self, u32 kind, bool now, f32 time);
-const float32x4_t& Unk_11635b0(Unk_241b640* self);
 const float32x4_t& Unk_1163690(Unk_241b640* self);
 void Unk_1163860(Unk_241b640* self, const float32x4_t& value);
 void Unk_116d920(void* self, u32 kind);
@@ -64,7 +42,6 @@ struct Unk_13bd600_Vector;
 float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
 float32x4_t Unk_65d220(const float32x4_t& from, const float32x4_t& to, f32 ratio);
 float32x4_t Unk_9733f0(const Unk_13bd600_Vector& rotation);
-bool Unk_11ae6b0(void* self, f32 degrees);
 
 struct Unk_27eba74_Data {
     u8 _0[0xc];
@@ -72,92 +49,12 @@ struct Unk_27eba74_Data {
 };
 extern Unk_27eba74_Data Unk_27eba74 __attribute__((visibility("hidden")));
 
-// A value that may be missing.
-template <class T>
-class Unk_11accc0_Optional {
-public:
-    Unk_11accc0_Optional() : field_0(false) {}
-    Unk_11accc0_Optional(const T& value) : field_0(true), field_10(value) {}
-    ~Unk_11accc0_Optional() {
-        if (field_0)
-            field_0 = false;
-    }
-    explicit operator bool() const { return field_0; }
-    const T& operator*() const { return field_10; }
-
-    bool field_0;
-    T field_10;
-};
-Unk_11accc0_Optional<float32x4_t> Unk_11aef30(void* self);
-
-struct Unk_11accc0_Self {
-    u8 _0[0xb0];
-    float32x4_t field_b0;
-    u8 _c0[0x20];
-    Unk_11afaf0_Deque field_e0;
-    s32 field_140;
-    s32 field_144;
-    s32 field_148;
-    s32 field_14c;
-    s32 field_150;
-    s32 field_154;
-    s32 field_158;
-    s32 field_15c;
-    bool field_160;
-    u8 _161[3];
-    s32 field_164;
-    s32 field_168;
-    s32 field_16c;
-    s32 field_170;
-    s32 field_174;
-    s32 field_178;
-};
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_b0, 0xb0);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_140, 0x140);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_144, 0x144);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_148, 0x148);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_14c, 0x14c);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_150, 0x150);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_154, 0x154);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_158, 0x158);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_15c, 0x15c);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_160, 0x160);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_164, 0x164);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_168, 0x168);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_16c, 0x16c);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_170, 0x170);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_174, 0x174);
-PKMN_OFFSET_ASSERT(Unk_11accc0_Self, field_178, 0x178);
-
-inline Unk_1139f10_Self* Unk_11accc0_Pokemon(void* self) {
-    return reinterpret_cast<Unk_1139f10_Self*>(Unk_1197110(static_cast<Unk_241b640*>(self)));
-}
 inline void* Unk_11accc0_Face(void* self) {
     return Unk_11365d0_getField450Ptr(
         reinterpret_cast<Unk_11365d0*>(Unk_1197110(static_cast<Unk_241b640*>(self))));
 }
 inline u32 Unk_11accc0_Kind(void* self) {
     return Unk_1108a50(const_cast<Unk_1108730*>(*Unk_1197470(static_cast<Unk_241b640*>(self))));
-}
-
-struct Unk_11accc0_Toy {
-    Unk_11accc0_Toy() : field_8(false) {}
-    explicit Unk_11accc0_Toy(void* toy) : field_0(toy), field_8(true) {}
-    explicit operator bool() const { return field_8; }
-    void* field_0;
-    bool field_8;
-};
-inline Unk_11accc0_Toy Unk_11accc0_Held(void* a0) {
-    Unk_239a418_Ref<Unk_27771c8> owner = Unk_1136fc0(Unk_11accc0_Pokemon(a0));
-    if (owner.m_ptr != nullptr) {
-        Unk_27e9f48* player = Unk_59bee0(owner.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>());
-        if (player != nullptr &&
-            Unk_115bbc0_getField3b4(reinterpret_cast<const Unk_115bbc0*>(player)) == 2)
-            return Unk_11accc0_Toy(
-                Unk_115b9e0_getField3a8(reinterpret_cast<const Unk_115b9e0*>(player)));
-    }
-    return Unk_11accc0_Toy();
 }
 
 // Looks at the toy.
@@ -167,9 +64,6 @@ inline void Unk_11accc0_Look(void* self, void* toy) {
     Unk_1170e10(eyes, &at, 0.1f);
 }
 
-inline Unk_239a418_Ref<Unk_27e9f48> Unk_11accc0_Camp() {
-    return Unk_1139f10_Lock<Unk_27e9f48>(Unk_27ea710);
-}
 inline void Unk_11accc0_LookAtCamp(void* self) {
     Unk_239a418_Ref<Unk_27e9f48> camp = Unk_11accc0_Camp();
     void* eyes = Unk_11971e0(static_cast<Unk_241b640*>(self));
@@ -363,11 +257,6 @@ Unk_1f2da68_Value Unk_11ad050(void* a0) {
     return Unk_1f2da68;
 }
 
-inline f32 Unk_Dot(float32x4_t a, float32x4_t b) {
-    float32x4_t product = vmulq_f32(a, b);
-    float32x2_t sum = vadd_f32(vget_high_f32(product), vget_low_f32(product));
-    return vget_lane_f32(vpadd_f32(sum, sum), 0);
-}
 inline float32x4_t Unk_11ad7b0_Facing(float32x4_t way) {
     return Unk_972c70(atan2f(vgetq_lane_f32(way, 0), vgetq_lane_f32(way, 2)), 0.0f, 0.0f);
 }
@@ -529,12 +418,6 @@ bool Unk_11ae6b0(void* a0, f32 degrees) {
         return false;
     return Unk_Dot(way, other) <
            cosf(nn::util::detail::FloatPi / nn::util::detail::FloatDegree180 * degrees);
-}
-
-inline Unk_27e9f48* Unk_11aea20_Player(void* a0) {
-    Unk_239a418_Ref<Unk_27771c8> owner = Unk_1136fc0(Unk_11accc0_Pokemon(a0));
-    return owner.m_ptr != nullptr ? Unk_59bee0(owner.m_ptr, Unk_59bee0_Tag<Unk_27e9f48>())
-                                  : nullptr;
 }
 
 // 0x71011aea20
