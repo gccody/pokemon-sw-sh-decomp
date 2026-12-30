@@ -38,9 +38,6 @@ public:
 PKMN_OFFSET_ASSERT(Unk_e3c0b0_Data, field_170, 0x170);
 PKMN_OFFSET_ASSERT(Unk_e3c0b0_Data, field_190, 0x190);
 
-// The file's name (src/field/content/Unk_e3bd20.cpp).
-extern Unk_11069b0_String Unk_27dff10 __attribute__((visibility("hidden")));
-
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 // 0x71008c2c10 (not decompiled): the name of a file.
@@ -55,9 +52,11 @@ Unk_23f16c8::Unk_23f16c8() {}
 // 0x7100e3c160, thunk 0x7100e3c230, D0 0x7100e3c300, its thunk 0x7100e3c3d0
 Unk_23f16c8::~Unk_23f16c8() {}
 
-// 0x7100e3c4a0: loads the file into the holder.
+// 0x7100e3c4a0 (Shield 0x7100e3c4d0)
+// The loader takes the same 0x20-byte name as a document string.
 void Unk_e3c4a0(Unk_23f16c8* self, void* heap) {
-    Unk_23f4660_Name name = Unk_8c2c10(Unk_27dff10);
+    Unk_23f4660_Name name =
+        Unk_8c2c10(reinterpret_cast<const Unk_11069b0_String&>(Unk_27dff10.field_0));
     void* arg = Unk_c50b30(Unk_27e06a0, 5);
     Unk_236d618& holder = self->field_60;
     holder.field_8 = Unk_239a528_LoadNamed<Unk_2399fa8>(Unk_24ba738, 1, name, 0, heap, arg);
@@ -68,29 +67,23 @@ void Unk_e3c4a0(Unk_23f16c8* self, void* heap) {
     }
 }
 
-// Whether an entry whose u32 field 8 is `kind` passes `mode`.
-static inline bool Unk_e3c600_Passes(u32 kind, s32 mode) {
+// Modes 0 and 1 each exclude one kind. Mode 2 accepts only the default
+// kind. Keeping its lookup in the last condition lets the other modes
+// bypass field 8 entirely in the third copy of the loop.
+static inline bool Unk_e3c600_Passes(const Unk_Table* entry, s32 mode) {
+    const u32 kind = entry->Get<u32>(8, 0);
     if (mode == 0) {
         return kind != 2;
     }
     if (mode == 1) {
         return kind != 1;
     }
-    if (mode == 2) {
-        return kind == 0;
-    }
-    return true;
+    return mode != 2 || entry->Get<u32>(8, 0) == 0;
 }
 
-// 0x7100e3c600: field 0xa of the first entry of the file's root whose u32
-// fields 6 and 4 are `key1` and `key2` and whose u32 field 8 passes `mode`,
-// null if it isn't stored or there is none.
-// NON_MATCHING: ordering. The loop is unswitched on `mode` as in the original
-// (0, 1, the rest), but in the third copy the original tests `mode == 2`
-// before it reads field 8; here field 8 is read first. Reading it only where
-// it's tested keeps clang from unswitching more than once, and computing the
-// end before the loop adds an instruction (the vector's data pointer folded
-// into it).
+// 0x7100e3c600 (Shield 0x7100e3c630)
+// Field 0xa of the first entry whose fields 6 and 4 match both keys and
+// whose field 8 passes the mode, or null if the entry or field is absent.
 const void* Unk_e3c600(Unk_23f16c8* self, u32 key1, u16 key2, s32 mode) {
     const u8* buffer = static_cast<Unk_e3c0b0_Data*>(self->field_60.field_8.m_ptr)->field_190;
     const Unk_e3b230_Tables* tables =
@@ -102,7 +95,7 @@ const void* Unk_e3c600(Unk_23f16c8* self, u32 key1, u16 key2, s32 mode) {
         if (entry->Get<u32>(6, 0) != key1 || entry->Get<u32>(4, 0) != key2) {
             continue;
         }
-        if (!Unk_e3c600_Passes(entry->Get<u32>(8, 0), mode)) {
+        if (!Unk_e3c600_Passes(entry, mode)) {
             continue;
         }
         return entry->GetPointer<void>(0xa);

@@ -11,14 +11,13 @@
 
 #include "field/content/Unk_e3b230.h"
 
-// The twelve names come three to a model (archive, directory, model name).
-Unk_e3b230_Name Unk_27dff30[12] __attribute__((visibility("hidden")));
-Unk_e3b230_Name Unk_27dff10 __attribute__((visibility("hidden")));
+Unk_e3bd20_Names Unk_27dff10;
 
-// 0x7100e3bd20: the array's destructor (Unk_611220_call on each, inlined, last
+// 0x7100e3bd20 (Shield 0x7100e3bd50)
+// The array's destructor (Unk_611220_call on each, inlined, last
 // first).
 static void Unk_e3bd20(void*) {
-    for (Unk_e3b230_Name* name = Unk_27dff30 + 12; name != Unk_27dff30;) {
+    for (Unk_e3b230_Name* name = Unk_27dff10.field_20 + 12; name != Unk_27dff10.field_20;) {
         --name;
         if (name->field_18 != nullptr) {
             static_cast<Unk_239a458*>(name->field_18)->vf5();
@@ -34,36 +33,31 @@ static inline void Unk_e3bd20_Set(Unk_e3b230_Name& name, u64 hash, const char* p
     name.field_18 = nullptr;
 }
 
-// 0x7100e3be90
-// NON_MATCHING: addressing and scheduling. The original reaches both objects
-// from one register (the recovery name at +0, the array at +0x20: clang's
-// GlobalMerge, smallest first), which this toolchain does only for internal
-// globals; as TU statics, though, clang drops their stores as dead and folds
-// the destructor to nothing. Defined with external linkage, each is addressed
-// on its own.
+// 0x7100e3be90 (Shield 0x7100e3bec0)
 void Unk_e3be90_init() {
-    Unk_e3bd20_Set(Unk_27dff30[0], 0xfd67dd1c92f2acc5, "bin/archive/field/resident/skybox.gfpak",
-                   0x27);
-    Unk_e3bd20_Set(Unk_27dff30[1], 0x8e7c2d7d3d5200b3, "bin/field/model/buildmodel/skybox_01/",
-                   0x25);
-    Unk_e3bd20_Set(Unk_27dff30[2], 0xa59fad1cba51fa67, "skybox_01", 9);
-    Unk_e3bd20_Set(Unk_27dff30[3], 0x72608583c0b2a1fb,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[0], 0xfd67dd1c92f2acc5,
+                   "bin/archive/field/resident/skybox.gfpak", 0x27);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[1], 0x8e7c2d7d3d5200b3,
+                   "bin/field/model/buildmodel/skybox_01/", 0x25);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[2], 0xa59fad1cba51fa67, "skybox_01", 9);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[3], 0x72608583c0b2a1fb,
                    "bin/archive/field/model/unit_obj_door_pc_01.gfpak", 0x31);
-    Unk_e3bd20_Set(Unk_27dff30[4], 0x92e4e49d56f6b4bd,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[4], 0x92e4e49d56f6b4bd,
                    "bin/field/model/unit_obj/unit_obj_door_pc_01/", 0x2d);
-    Unk_e3bd20_Set(Unk_27dff30[5], 0x16efccb44ccb1e24, "unit_obj_door_pc_01", 0x13);
-    Unk_e3bd20_Set(Unk_27dff30[6], 0xebee1432c2d9065c,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[5], 0x16efccb44ccb1e24, "unit_obj_door_pc_01", 0x13);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[6], 0xebee1432c2d9065c,
                    "bin/archive/field/model/unit_obj_itemred01.gfpak", 0x30);
-    Unk_e3bd20_Set(Unk_27dff30[7], 0xed1d0d151995eac4,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[7], 0xed1d0d151995eac4,
                    "bin/field/model/unit_obj/unit_obj_itemred01/", 0x2c);
-    Unk_e3bd20_Set(Unk_27dff30[8], 0x664123dd0391a54f, "unit_obj_itemred01", 0x12);
-    Unk_e3bd20_Set(Unk_27dff30[9], 0xf035e7b1b108d70d,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[8], 0x664123dd0391a54f, "unit_obj_itemred01", 0x12);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[9], 0xf035e7b1b108d70d,
                    "bin/archive/field/model/unit_obj_itemyel01.gfpak", 0x30);
-    Unk_e3bd20_Set(Unk_27dff30[10], 0x569cd2804fa1ce0b,
+    Unk_e3bd20_Set(Unk_27dff10.field_20[10], 0x569cd2804fa1ce0b,
                    "bin/field/model/unit_obj/unit_obj_itemyel01/", 0x2c);
-    Unk_e3bd20_Set(Unk_27dff30[11], 0xd62ee1bfd5ca2bb2, "unit_obj_itemyel01", 0x12);
+    Unk_e3bd20_Set(Unk_27dff10.field_20[11], 0xd62ee1bfd5ca2bb2, "unit_obj_itemyel01", 0x12);
     __cxa_atexit(Unk_e3bd20, nullptr, &__dso_handle);
-    Unk_e3bd20_Set(Unk_27dff10, 0x5c333558fbca99e5, "bin/field/param/pokecenter/recovery.bin",
-                   0x27);
-    __cxa_atexit(reinterpret_cast<void (*)(void*)>(Unk_611220_call), &Unk_27dff10, &__dso_handle);
+    Unk_e3bd20_Set(Unk_27dff10.field_0, 0x5c333558fbca99e5,
+                   "bin/field/param/pokecenter/recovery.bin", 0x27);
+    __cxa_atexit(reinterpret_cast<void (*)(void*)>(Unk_611220_call), &Unk_27dff10.field_0,
+                 &__dso_handle);
 }
