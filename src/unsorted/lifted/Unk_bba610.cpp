@@ -325,8 +325,17 @@ struct Unk_c12ab0;
 struct Unk_c12ab0_arg1;
 struct Unk_c12ac0;
 struct Unk_c12ac0_arg1;
-template <typename>
-struct Unk_239a418_Ref;
+class Unk_bc27d0_Owner;
+class Unk_23d4298;
+class Unk_23d4470;
+// A counted reference; passed by address, its caller drops it.
+template <class T>
+class Unk_239a418_Ref {
+public:
+    ~Unk_239a418_Ref();
+
+    T* m_ptr;
+};
 namespace nn {
 namespace os {
 struct LightEventType;
@@ -2554,9 +2563,9 @@ void Unk_bc0ee0(void* a0, void* a1) {
 }
 
 // 0x7100bc4b30
-void Unk_bc4b30(void* a0, u64 a1, void* a2) {
-    Unk_bc4b30_Self* self = static_cast<Unk_bc4b30_Self*>(a0);
-    Unk_bc4b30_Self_328** p2_ = static_cast<Unk_bc4b30_Self_328**>(a2);
+void Unk_bc4b30(Unk_bc27d0_Owner* a0, Unk_23d4298* a1, Unk_239a418_Ref<Unk_23d4470> a2) {
+    Unk_bc4b30_Self* self = reinterpret_cast<Unk_bc4b30_Self*>(a0);
+    Unk_bc4b30_Self_328** p2_ = reinterpret_cast<Unk_bc4b30_Self_328**>(&a2.m_ptr);
     Unk_bc4b30_Self_328_80* p0 = (*p2_)->field_80;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_bc4b30_Self_328_80_48*>(&p0->field_48)->vf2();
