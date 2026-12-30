@@ -117,6 +117,10 @@ inline Unk_239a418_Ref<Unk_27e9f48> Unk_11accc0_Camp() {
     return Unk_1139f10_Lock<Unk_27e9f48>(Unk_27ea710);
 }
 
+// The function of the callable for the motion event "Pokemon/EffectStart" (captures: the Pokemon).
+struct Unk_11b0d20_Event;
+[[gnu::visibility("hidden")]] bool Unk_11b0d20(void* captures, const Unk_11b0d20_Event& event);
+
 // The player the Pokemon belongs to.
 inline Unk_27e9f48* Unk_11aea20_Player(void* a0) {
     Unk_239a418_Ref<Unk_27771c8> owner = Unk_1136fc0(Unk_11accc0_Pokemon(a0));
