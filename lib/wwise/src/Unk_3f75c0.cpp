@@ -14,8 +14,12 @@ struct Unk_3f75c0_Allocator {
 struct Unk_3f75c0_Params {
     Unk_3f75c0_Params()
         : field_0(0.5f), field_4(0.25f), field_8(0.25f), field_c(0.5f), field_10(0.25f),
-          field_14(0.25f), field_18{}, field_24(1.0f), field_28(1000.0f), field_2c(1.0f),
-          field_30(1.0f), field_34(1.0f), field_38(0.0f), field_3c(false), field_3d(false) {}
+          field_14(0.25f), field_24(1.0f), field_28(1000.0f), field_2c(1.0f),
+          field_30(1.0f), field_34(1.0f), field_38(0.0f) {
+        memset(field_18, 0, sizeof(field_18));
+        field_3c = false;
+        field_3d = false;
+    }
 
     f32 field_0;
     f32 field_4;
@@ -49,7 +53,6 @@ PKMN_OFFSET_ASSERT(Unk_23859f0, field_c, 0xc);
 PKMN_SIZE_ASSERT(Unk_23859f0, 0x50);
 
 // 0x71003f75c0
-// NON_MATCHING: the order of the constructor's stores
 void* Unk_3f75c0(void* a0) {
     return Unk_PlacementNew(static_cast<Unk_3f75c0_Allocator*>(a0)->vf2(sizeof(Unk_23859f0)))
         Unk_23859f0;
