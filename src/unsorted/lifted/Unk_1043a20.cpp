@@ -227,7 +227,7 @@ struct Unk_1043a20_Local88_18 {
 };
 PKMN_OFFSET_ASSERT(Unk_1043a20_Local88_18, field_48, 0x48);
 extern u32 Unk_2771620;
-void Unk_76f6c0(void*, void*);
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 void Unk_1365920_clearField60(Unk_1365920*);
 Unk_1043a20_Local58 Unk_1045110(u64, void*, void*, void*, u32, void*);
 void Unk_1350770(u64, u32, u32, void*);
@@ -311,7 +311,7 @@ u64 Unk_1043a20(void* a0, void* a1, void* a2) {
             self->field_70 = nullptr;
         }
         self->field_70 = r0;
-        Unk_76f6c0(r0, *p1_);
+        Unk_76f6c0(r0, *reinterpret_cast<Unk_23a7aa8*>(*p1_));
         p2 = self->field_8;
         r1 = p2->vf2(0x10, 8);
         {

@@ -40,7 +40,8 @@ struct Unk_c3d560_Arg1_8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c3d560_Arg1_8, field_48, 0x48);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 
 // 0x7100c3d560
 void Unk_c3d560(void* a0, void* a1) {
@@ -73,10 +74,10 @@ void Unk_c3d560(void* a0, void* a1) {
             *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1) + 0x224) = v1;
             break;
         case 0:
-            Unk_76f6c0(p1->field_200, p0);
+            Unk_76f6c0(p1->field_200, *reinterpret_cast<Unk_23a7aa8*>(p0));
             break;
         case 7:
-            Unk_76f6c0(p1->field_200, p0);
+            Unk_76f6c0(p1->field_200, *reinterpret_cast<Unk_23a7aa8*>(p0));
             *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1) + 0x224) = v1;
             break;
     }

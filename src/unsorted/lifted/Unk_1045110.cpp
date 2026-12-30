@@ -151,7 +151,7 @@ void Unk_13038a0(void*, void*);
 u32 Unk_13000b0(u64, Unk_239a418_Ref<Unk_239a418>, u32, u32);
 void Unk_769380_call(void*);
 void Unk_7628f0(void*);
-void Unk_76f6c0(void*, void*);
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 bool Unk_767eb0(void*, void*, void*, void*);
 void Unk_767f90(void*, u32, u32);
 bool Unk_1379a10(u64, u32);
@@ -213,7 +213,7 @@ Unk_1045110_Return Unk_1045110(u64, void* a1, void* a2, void* a3, u32 a4, void* 
         r1->field_20 = 8;
     }
     Unk_Retain(result.field_0, r1);
-    Unk_76f6c0(r1, *p3_);
+    Unk_76f6c0(r1, *reinterpret_cast<Unk_23a7aa8*>(*p3_));
     u32 l1;
     Unk_1045110_Local70 l0;
     *reinterpret_cast<u64*>(&l0) = 0;

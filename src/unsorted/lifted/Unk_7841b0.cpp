@@ -23,7 +23,8 @@ struct Unk_7841b0_Self {
 PKMN_OFFSET_ASSERT(Unk_7841b0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_7841b0_Self, field_89, 0x89);
 bool Unk_762d50_call(const Unk_762d50*);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 bool Unk_767950(void*, u32);
 
 // 0x71007841b0
@@ -40,7 +41,7 @@ void Unk_7841b0(void* a0, u32 a1, void* a2) {
     }
     bool r0 =
         Unk_762d50_call(static_cast<const Unk_762d50*>(reinterpret_cast<void*>(self->vf10(a1))));
-    Unk_76f6c0(reinterpret_cast<void*>(self->vf10(a1)), a2);
+    Unk_76f6c0(reinterpret_cast<void*>(self->vf10(a1)), *reinterpret_cast<Unk_23a7aa8*>(a2));
     if (r0) {
         ++self->field_88;
     }

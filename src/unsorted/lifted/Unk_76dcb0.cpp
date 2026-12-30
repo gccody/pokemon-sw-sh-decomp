@@ -687,10 +687,11 @@ u16 Unk_76dd50(void* a0, u8 a1) {
     return v0;
 }
 
+class Unk_23a7aa8;
 // 0x710076f6c0
-void Unk_76f6c0(void* a0, void* a1) {
+void Unk_76f6c0(void* a0, Unk_23a7aa8& a1) {
     Unk_76f6c0_Self* self = static_cast<Unk_76f6c0_Self*>(a0);
-    Unk_76f6c0_Arg1* p1_ = static_cast<Unk_76f6c0_Arg1*>(a1);
+    Unk_76f6c0_Arg1* p1_ = reinterpret_cast<Unk_76f6c0_Arg1*>(&a1);
     Unk_770fe0(p1_->field_98, &Unk_2779d80);
     Unk_771130_call(self->field_98, reinterpret_cast<Unk_771130_arg1*>(&Unk_2779d80));
 }

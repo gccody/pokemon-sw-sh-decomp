@@ -22,7 +22,8 @@ Unk_102dde0_Result Unk_102dde0(Unk_102dde0_Self* self);
 bool Unk_1350010(u64 boxes, Unk_239a418_Ref<Unk_239a418> object, void* a2, u32 box, u32 index);
 void Unk_1350770(u64 boxes, u32 box, u32 index, void* a3);
 bool Unk_767eb0(void*, void*, void*, void*);
-void Unk_76f6c0(void* object, void* from);
+class Unk_23a7aa8;
+void Unk_76f6c0(void* object, Unk_23a7aa8& from);
 
 struct Unk_1451a40_Object {
     u8 _0[0x41c];
@@ -111,7 +112,7 @@ bool Unk_1451880(void* a0) {
         return false;
     Unk_239a418_Allocator* heap = Unk_24ba560->field_68;
     self->field_100 = Unk_239a418_Ref<Unk_23a7aa8>(Unk_New().Create<Unk_23a7aa8>(heap, heap));
-    Unk_76f6c0(self->field_100.m_ptr, self->field_98);
+    Unk_76f6c0(self->field_100.m_ptr, *reinterpret_cast<Unk_23a7aa8*>(self->field_98));
     self->field_108 = kind;
     self->field_10c = id;
     self->field_110 = 7;

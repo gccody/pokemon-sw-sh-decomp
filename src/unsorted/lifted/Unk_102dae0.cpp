@@ -191,7 +191,8 @@ struct Unk_102fc40_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_102fc40_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_102fc40_Self, field_8, 0x8);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -207,7 +208,7 @@ Unk_240ab30* Unk_102dae0(void* a0, Unk_239a418_Ref<Unk_239a418> a1, u32 a2, u32 
     self->field_420 = a3;
     self->field_424 = 0;
     self->field_428 = 1;
-    Unk_76f6c0(self->field_68, *p1_);
+    Unk_76f6c0(self->field_68, *reinterpret_cast<Unk_23a7aa8*>(*p1_));
     self->field_140 = 1;
     Unk_102dae0_Self_8* p0 = self->field_8;
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
@@ -259,7 +260,7 @@ Unk_240ac10* Unk_102dc50(void* a0, Unk_239a418_Ref<Unk_239a418> a1, u32 a2) {
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x41c) = 0;
     self->field_424 = a2;
     self->field_428 = false;
-    Unk_76f6c0(self->field_68, *p1_);
+    Unk_76f6c0(self->field_68, *reinterpret_cast<Unk_23a7aa8*>(*p1_));
     self->field_140 = 1;
     Unk_102dc50_Self_8* p0 = self->field_8;
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});

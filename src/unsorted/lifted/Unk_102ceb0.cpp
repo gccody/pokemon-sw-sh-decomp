@@ -267,7 +267,8 @@ struct Unk_102f990_Arg1_0 {
 PKMN_OFFSET_ASSERT(Unk_102f990_Arg1_0, field_48, 0x48);
 bool Unk_1030940(void*);
 void Unk_10311e0(void*, void*);
-void Unk_76f6c0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f6c0(void*, Unk_23a7aa8&);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -385,7 +386,7 @@ void Unk_102f990(void* a0, void* a1) {
     Unk_102f990_Arg1_0* p0 = *p1_;
     *p1_ = nullptr;
     Unk_102f990_Self_0* p1 = *self;
-    Unk_76f6c0(p1->field_70, p0);
+    Unk_76f6c0(p1->field_70, *reinterpret_cast<Unk_23a7aa8*>(p0));
     Unk_102f990_Self_0_8* p2 = p1->field_8;
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;
