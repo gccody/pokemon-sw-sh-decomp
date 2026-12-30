@@ -17,6 +17,8 @@
 // emitted in: Unk_242ae80's vf7 stores what makes Unk_242b020 and
 // Unk_242b0f0 (0x7101291cb0 and 0x7101292440, lambdas in the original,
 // functions local to the TU here), and its vf8 makes Unk_242b1c0.
+#include <functional>
+
 #include "unsorted/Unk_24283e8.h"
 #include "unsorted/Unk_24284d0_Make.h"
 
@@ -43,14 +45,14 @@ namespace {
 class Unk_242af50 : public Unk_24284d0 {
 public:
     static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_24284d0::Unk_GetType());
+        // With std::invoke, clang inlines the parent getter into vf_type and
+        // leaves both adjusting thunks as calls to vf_type.
+        static Unk_239a418_Type type(std::invoke(Unk_24284d0::Unk_GetType));
         return &type;
     }
-    // 0x7101291b00, its thunks 0x7101291c50 (+0x48) and 0x7101291c70 (+0x50)
-    // NON_MATCHING: the original inlines Unk_24284d0::Unk_GetType into it
-    // (288 bytes) and its thunks call it; here the inliner defers that (it
-    // would make vf_type too big for the thunks), so vf_type calls it and the
-    // thunks get vf_type's body.
+    // 0x7101291b00 (Shield 0x7101291b30)
+    // +0x48 thunk 0x7101291c50 (Shield 0x7101291c80)
+    // +0x50 thunk 0x7101291c70 (Shield 0x7101291ca0)
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
     // 0x7101291c20
