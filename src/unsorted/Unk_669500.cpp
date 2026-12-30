@@ -8,7 +8,7 @@
 #include "unsorted/Unk_2771620.h"
 
 struct Unk_6673a0_T {
-    Unk_6673a0_T();
+    Unk_6673a0_T(void* arg0, u32 arg1, u32 arg2);
 
     u64 field_0;
     u64 field_8;
@@ -74,7 +74,7 @@ extern template Unk_239fb00* Unk_New::Create<Unk_239fb00>(Unk_239a418_Allocator*
 void Unk_6682b0_call(void* object);
 
 // 0x71006673a0
-Unk_6673a0_T::Unk_6673a0_T()
+Unk_6673a0_T::Unk_6673a0_T(void* /*arg0*/, u32 /*arg1*/, u32 /*arg2*/)
     : field_8(0),
       field_18(0),
       field_20(0),
