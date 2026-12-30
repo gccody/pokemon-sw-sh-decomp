@@ -1600,7 +1600,7 @@ u64 Unk_8cf580(u64, u8);
 u64 Unk_8ce6c0(u32);
 u64 Unk_8ce6e0(u32);
 void Unk_8cd3f0(void*, void*);
-void Unk_7e3f40(void*);
+bool Unk_7e3f40(void*);
 bool Unk_7d0bf0(void*);
 
 // 0x71007c3160

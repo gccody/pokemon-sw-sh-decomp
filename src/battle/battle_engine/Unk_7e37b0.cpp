@@ -51,6 +51,7 @@ struct Unk_7e37b0_Self {
     const Unk_7e88d0* field_608;
 };
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_54, 0x54);
+PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_7e37b0_Self, field_4e8, 0x4e8);
@@ -352,6 +353,39 @@ void Unk_7e66c0(Unk_7e37b0_Self* self, u32* seq, u8* next) {
             }
             break;
     }
+}
+
+// Each entry pairs the step number with a member function. The final step ends the sequence.
+using Unk_7e3f40_Step = void (Unk_7e37b0_Self::*)(u32*, u8*);
+struct Unk_7e3f40_Entry {
+    u8 field_0;
+    Unk_7e3f40_Step field_8;
+};
+PKMN_OFFSET_ASSERT(Unk_7e3f40_Entry, field_8, 0x8);
+PKMN_SIZE_ASSERT(Unk_7e3f40_Entry, 0x18);
+extern const Unk_7e3f40_Entry Unk_23ac298[50] __attribute__((visibility("hidden")));
+
+// 0x71007e3f40
+bool Unk_7e3f40(void* player) {
+    auto* self = static_cast<Unk_7e37b0_Self*>(player);
+    Unk_7e3f40_Step step = nullptr;
+    for (u32 i = 0; i < 50; ++i) {
+        if (self->field_54 != i)
+            continue;
+        if (i == 49)
+            return true;
+        step = Unk_23ac298[i].field_8;
+        break;
+    }
+    if (step == nullptr)
+        return true;
+    u8 next = self->field_54;
+    (self->*step)(&self->field_58, &next);
+    if (next != self->field_54) {
+        self->field_54 = next;
+        self->field_58 = 0;
+    }
+    return false;
 }
 
 // 0x71007e4190
