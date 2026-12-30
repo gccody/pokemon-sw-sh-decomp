@@ -21,7 +21,8 @@ struct Unk_98e220_Scene {
     Unk_239a418_Ref<Unk_239a418> field_438;
     Unk_239a418_Ref<Unk_239a418> field_440;
 };
-struct Unk_98e220_Self : Unk_239a418 {
+class Unk_23c29c0 : public Unk_239a418 {
+public:
     u8 _60[0x3b0 - 0x60];
     Unk_98e220_Scene* field_3b0;
     u8 _3b8[0x4a8 - 0x3b8];
@@ -36,8 +37,8 @@ struct Unk_98e220_Self : Unk_239a418 {
             static_cast<Unk_239a458*>(old)->vf5();
     }
 };
-PKMN_OFFSET_ASSERT(Unk_98e220_Self, field_3b0, 0x3b0);
-PKMN_OFFSET_ASSERT(Unk_98e220_Self, field_4a8, 0x4a8);
+PKMN_OFFSET_ASSERT(Unk_23c29c0, field_3b0, 0x3b0);
+PKMN_OFFSET_ASSERT(Unk_23c29c0, field_4a8, 0x4a8);
 
 void* Unk_98eec0(void*, void*, void*);
 
@@ -66,9 +67,9 @@ inline void Unk_98e220_Assign(Unk_239a418_Ref2<Unk_239a418>& field, Unk_239a418*
     if (old != nullptr)
         static_cast<Unk_239a458*>(old)->vf5();
 }
+
 // 0x710098e220
-void Unk_98e220(void* a0, void* name, u32 kind, bool show, bool second) {
-    Unk_98e220_Self* self = static_cast<Unk_98e220_Self*>(a0);
+void Unk_98e220(Unk_23c29c0* self, void* name, u32 kind, bool show, bool second) {
     Unk_974630(self, true);
     Unk_239a418_Ref<Unk_239a418> resource;
     switch (kind) {

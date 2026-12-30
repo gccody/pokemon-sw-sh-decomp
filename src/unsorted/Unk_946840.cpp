@@ -10,24 +10,24 @@ struct Unk_946840_S0 {
     u8 _344[0x11c];
 };
 PKMN_OFFSET_ASSERT(Unk_946840_S0, field_340, 0x340);
-struct Unk_946840_S2 {
+struct Unk_23c29c0 {
     u64 _0[0x78];
     float32x4_t field_3c0;
 };
-PKMN_OFFSET_ASSERT(Unk_946840_S2, field_3c0, 0x3c0);
+PKMN_OFFSET_ASSERT(Unk_23c29c0, field_3c0, 0x3c0);
 struct Unk_946840_S3 {
     u64 _0[0x69];
-    void* field_348;
-    void* field_350;
+    Unk_23c29c0* field_348;
+    Unk_23c29c0* field_350;
     u8 _358[0x108];
 };
 PKMN_OFFSET_ASSERT(Unk_946840_S3, field_348, 0x348);
 PKMN_OFFSET_ASSERT(Unk_946840_S3, field_350, 0x350);
 struct Unk_946840_S1 {
     u64 _0[0x69];
-    void* field_348;
-    void* field_350;
-    Unk_946840_S2* field_358;
+    Unk_23c29c0* field_348;
+    Unk_23c29c0* field_350;
+    Unk_23c29c0* field_358;
     u8 _360[0x100];
 };
 PKMN_OFFSET_ASSERT(Unk_946840_S1, field_348, 0x348);
@@ -39,7 +39,7 @@ struct Unk_946840_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_946840_Self, field_14c0, 0x14c0);
 void Unk_962fb0(u64, u8);
-void Unk_98e220(void*, void*, u32, bool, bool);
+void Unk_98e220(Unk_23c29c0*, void*, u32, bool, bool);
 
 template <class T, u64 Offset>
 struct Unk_Items {
