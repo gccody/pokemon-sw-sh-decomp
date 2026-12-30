@@ -62,7 +62,7 @@ u32 Unk_6628d0(void* a0) {
     if (state == 9 || state == 10) {
         Unk_662c20(self);
     } else {
-        Unk_6628d0_Decoder*& audio = reinterpret_cast<Unk_6628d0_Decoder*&>(self->field_98[3]);
+        Unk_6628d0_Decoder*& audio = reinterpret_cast<Unk_6628d0_Decoder*&>(self->field_b0.field_0);
         Unk_6628d0_Decoder*& video = reinterpret_cast<Unk_6628d0_Decoder*&>(self->field_d8.field_0);
         if (audio != nullptr) {
             if (self->field_160.field_0 != nullptr)

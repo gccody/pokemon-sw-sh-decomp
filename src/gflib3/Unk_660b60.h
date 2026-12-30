@@ -49,6 +49,7 @@ struct Unk_660b60_Source {
     virtual u32 vf4(s32* count);
     virtual void vf5(u32 track, movie::MediaData* format);
     virtual u32 vf6(u32 track);
+    virtual u32 vf7(u32 track);
 };
 
 // An event its thread waits on, and which one it is.
@@ -62,6 +63,7 @@ class Unk_660b60 {
 public:
     Unk_660b60();
 
+    Unk_660b60_Source* GetSource() const { return field_90; }
     u32 GetState() {
         nn::os::LockMutex(&field_7a0);
         const u32 state = field_10;
@@ -85,7 +87,7 @@ public:
     Unk_239a418_Allocator* field_0;
     u64 field_8 = 0;
     u32 field_10 = 0;  // what it does, guarded by field_7a0
-    u64 field_18 = 0;
+    nn::os::EventType* field_18 = nullptr;
     nn::os::EventType* field_20 = nullptr;
     u64 field_28 = 0;
     u64 field_30[3] = {};
@@ -94,7 +96,8 @@ public:
     u8 _70[0x18];
     bool field_88 = false;
     Unk_660b60_Source* field_90 = nullptr;
-    u64 field_98[7] = {};
+    u64 field_98[3] = {};
+    Unk_660b60_Owned field_b0;
     u32 field_d0 = 0;
     Unk_660b60_Owned field_d8;
     u32 field_f8 = 0;
