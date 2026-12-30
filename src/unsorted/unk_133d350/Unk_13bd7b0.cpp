@@ -53,9 +53,11 @@ struct alignas(16) Unk_13bd7b0_Callback {
     Unk_2435570* field_20;
     Unk_13bd7b0_Callback(Unk_13bd600_Owner* owner, u64 name)
         : field_20(::new(field_0) Unk_2435570(owner, name)) {}
-    ~Unk_13bd7b0_Callback() { reinterpret_cast<std::function<void()>*>(this)->~function(); }
-    operator const std::function<void()>&() const {
-        return *reinterpret_cast<const std::function<void()>*>(this);
+    ~Unk_13bd7b0_Callback() {
+        reinterpret_cast<std::function<void(Unk_239a418_Ref<Unk_239a418>)>*>(this)->~function();
+    }
+    operator const std::function<void(Unk_239a418_Ref<Unk_239a418>)>&() const {
+        return *reinterpret_cast<const std::function<void(Unk_239a418_Ref<Unk_239a418>)>*>(this);
     }
 };
 PKMN_SIZE_ASSERT(Unk_13bd7b0_Callback, 0x30);

@@ -39,10 +39,6 @@ struct Unk_239a418_Ref {
     }
     T* m_ptr;
 };
-template <typename T>
-inline void* Unk_ByValue(T value) {
-    return &value;
-}
 struct Unk_27d6158_Data_0_98_48 {
     virtual void vf0();
     virtual void vf1();
@@ -67,7 +63,8 @@ struct Unk_27d6158_Data_0_98 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_27d6158_Data_0_98, field_48, 0x48);
-void Unk_c61640(void*, void*, void*);
+struct Unk_239a418;
+void Unk_c61640(void*, void*, Unk_239a418_Ref<Unk_239a418>);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 
 // 0x7100dab140
@@ -79,11 +76,11 @@ void Unk_dab140(void* a0, void* a1) {
     }
     void* p1 = self->field_1da0;
     if (p1 != nullptr) {
-        Unk_c61640(p1, a1, Unk_ByValue(Unk_239a418_Ref<Unk_27d6158_Data_0_98>(p0)));
+        Unk_c61640(p1, a1, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p0)));
     }
     void* p2 = self->field_1da8;
     if (p2 != nullptr) {
-        Unk_c61640(p2, a1, Unk_ByValue(Unk_239a418_Ref<Unk_27d6158_Data_0_98>(p0)));
+        Unk_c61640(p2, a1, Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p0)));
     }
     if (p0 == nullptr) {
         return;

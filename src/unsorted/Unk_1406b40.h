@@ -19,6 +19,21 @@ PKMN_OFFSET_ASSERT(Unk_2437c90_Values, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_2437c90_Values, field_28, 0x28);
 PKMN_OFFSET_ASSERT(Unk_2437c90_Values, field_30, 0x30);
 
+// What the request loads (vtable 0x71023dc888).
+class Unk_23dc888 : public Unk_239a418 {
+public:
+    Unk_23dc888();
+    const Unk_239a418_Type* vf_type() override;
+
+    u8 _60[0x128];
+    Unk_239a418_Ref<Unk_239a418_Handle> field_188;  // the model
+    Unk_239a418_Ref<Unk_239a418> field_190;
+    Unk_239a418_Ref<Unk_239a418> field_198;
+    bool field_1a0;
+};
+PKMN_OFFSET_ASSERT(Unk_23dc888, field_188, 0x188);
+PKMN_OFFSET_ASSERT(Unk_23dc888, field_1a0, 0x1a0);
+
 class Unk_2437c90_Base : public Unk_239a418 {
 public:
     explicit Unk_2437c90_Base(u64 a0) : field_60(a0) {}
@@ -38,17 +53,17 @@ public:
                 const Unk_239a418_Ref2<Unk_239a418>& a2,
                 const Unk_5cfaf0_Name& a3,
                 const Unk_5cfaf0_Name& a4,
-                const std::function<void()>& a5);
+                const std::function<void(Unk_239a418_Ref<Unk_239a418>)>& a5);
     ~Unk_2437c90() override;
-    virtual void vf7();
+    virtual bool vf7();
 
     u32 field_68;
     Unk_2437c90_Values field_70;
-    u64 field_a8;
+    Unk_239a418_Ref<Unk_23dc888> field_a8;
     Unk_239a418_Ref2<Unk_239a418> field_b0;
     Unk_5cfaf0_Name field_b8;
     Unk_5cfaf0_Name field_d8;
-    std::function<void()> field_100;
+    std::function<void(Unk_239a418_Ref<Unk_239a418>)> field_100;
 };
 PKMN_SIZE_ASSERT(Unk_2437c90, 0x130);
 PKMN_OFFSET_ASSERT(Unk_2437c90, field_68, 0x68);
