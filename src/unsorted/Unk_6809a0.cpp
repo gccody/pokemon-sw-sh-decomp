@@ -8,15 +8,8 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_611bd0.h"
+#include "unsorted/Unk_6809a0.h"
 #include "unsorted/Unk_683020.h"
-
-struct Unk_6809a0_Item {
-    u64 field_0;
-    Unk_5cf0f0_Name field_8;
-    Unk_5cf0f0_Name field_28;
-    u32 field_48;
-};
-PKMN_SIZE_ASSERT(Unk_6809a0_Item, 0x50);
 
 // 0x71006809a0
 // 0x7100680840 ~ vector<Unk_6809a0_Item, __swap_out
