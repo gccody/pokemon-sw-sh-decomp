@@ -243,7 +243,8 @@ extern u8 Unk_1f1fdb0 __attribute__((visibility("hidden")));
 Unk_14aadb0_Vector2 Unk_14aadb0(const Unk_14aaec0_Parts*, const u64&);
 void Unk_14aacc0(Unk_14aaec0_Parts*, const u64&, const Unk_14aae90_Vec2&);
 void Unk_1350360(u64, u32, u32, void*);
-void Unk_1353110(void*, u32, u32);
+struct Unk_1353110_Self;
+void Unk_1353110(Unk_1353110_Self*, u32, u32);
 u32 Unk_1354890_getField56e(const Unk_1354890*);
 void Unk_13547b0(void*, u32);
 struct Unk_23c81e8;
@@ -426,7 +427,7 @@ bool Unk_23c81e8::Unk_aa81f0() {
             reinterpret_cast<Unk_24ba4e0_Data_0_220_48*>(&p5->field_48)->vf2();
         }
         Unk_1350360(reinterpret_cast<u64>(p5), field_691, field_692, field_8);
-        Unk_1353110(p4, field_691, field_692);
+        Unk_1353110(reinterpret_cast<Unk_1353110_Self*>(p4), field_691, field_692);
         if (Unk_1354890_getField56e(reinterpret_cast<const Unk_1354890*>(p4)) == field_691) {
             Unk_13547b0(p4, field_692);
         }
