@@ -116,10 +116,6 @@ inline bool Unk_AnotherCanBattle(const Unk_239a418_Ref2<Unk_239a418>& party,
     return false;
 }
 
-// NON_MATCHING: the lookup of "SystemMessageView" isn't inlined here. It is, and
-// this matches, with Unk_2449670::Unk_GetType inline; but then this file emits a
-// larger copy of Unk_a7bb80<Unk_2449670> than the one the linker kept (the
-// original at 0x710153f320), and check.py takes this one for it.
 // 0x7101545ed0
 void Unk_2449c40::vf7() {
     field_70 = Unk_d0c0_String("add_pokemon");

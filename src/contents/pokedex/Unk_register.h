@@ -5,6 +5,11 @@
 #include "contents/common/views.h"
 #include "contents/pokedex/Unk_dex.h"
 
+// Registration states inline the message view lookup and call its type test
+// at 0x710079b990. The details view lookup itself is at 0x710153f320.
+extern template bool Unk_61a530<Unk_23f6218>(Unk_239a498*);
+extern template Unk_2449670* Unk_a7bb80_Views::Unk_a7bb80<Unk_2449670>(const Unk_5cfaf0_Name&);
+
 // tools/leafgen.py's and tools/liftgen.py's placeholders for the functions of
 // the registration's classes: the classes below forward to them.
 struct Unk_153bdb0;
