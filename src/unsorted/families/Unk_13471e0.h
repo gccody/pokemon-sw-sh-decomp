@@ -144,9 +144,6 @@ public:
     Unk_2431940(u8* data, s64 size, const u32& key) : Unk_2431940(data, size, Unk_2431980(key)) {}
 
     // 0x71013462b0
-    // NON_MATCHING: register allocation: the word index and the chunk pointer
-    // swap registers (x24/x25), and the chunk's size is computed after the
-    // stream's vtable load instead of before it.
     bool vf2(void* dst, s64 size, s64 offset) override {
         u64 start = field_8 - field_48 + offset;
         u64 end = start + size;
@@ -155,24 +152,22 @@ public:
         bool ok = true;
         u64 word = start / 4;
         for (s64 done = 0; done < size;) {
-            u32 skip = (start + done) & 3;
+            const u32 skip = (start + done) & 3;
+            const s64 n = std::min<s64>(sizeof(buffer) - skip, size - done);
             u8* p = reinterpret_cast<u8*>(buffer) + skip;
-            s64 n = std::min<s64>(sizeof(buffer) - skip, size - done);
-            bool read = vf5()->Unk_Read(p, n, done + offset + field_8);
-            for (u32* w = buffer;;) {
-                *w++ ^= field_30.Unk_Word(word++);
-                if (word >= words || w == buffer + 10)
+            ok &= vf5()->Unk_Read(p, n, done + offset + field_8);
+            u32* const last = buffer + 10;
+            for (u32* w = buffer; w != last; w++) {
+                *w ^= field_30.Unk_Word(word++);
+                if (word >= words)
                     break;
             }
-            ok &= read;
             std::memcpy(static_cast<u8*>(dst) + done, p, n);
             done += n;
         }
         return ok;
     }
     // 0x71013464c0
-    // NON_MATCHING: scheduling: the room left in the buffer is computed in
-    // another temporary, and one zeroing store and two adds move.
     bool vf3(const void* src, s64 size, s64 offset) override {
         u64 start = field_8 - field_48 + offset;
         u64 end = start + size;
@@ -181,14 +176,15 @@ public:
         bool ok = true;
         u64 word = start / 4;
         for (s64 done = 0; done < size;) {
+            const u32 skip = (start + done) & 3;
+            const s64 n = std::min<s64>(sizeof(buffer) - skip, size - done);
             std::memset(buffer, 0, sizeof(buffer));
-            u32 skip = (start + done) & 3;
             u8* p = reinterpret_cast<u8*>(buffer) + skip;
-            s64 n = std::min<s64>(sizeof(buffer) - skip, size - done);
             std::memcpy(p, static_cast<const u8*>(src) + done, n);
-            for (u32* w = buffer;;) {
-                *w++ ^= field_30.Unk_Word(word++);
-                if (word >= words || w == buffer + 10)
+            u32* const last = buffer + 10;
+            for (u32* w = buffer; w != last; w++) {
+                *w ^= field_30.Unk_Word(word++);
+                if (word >= words)
                     break;
             }
             ok &= vf4()->Unk_Write(p, n, done + offset + field_8);
