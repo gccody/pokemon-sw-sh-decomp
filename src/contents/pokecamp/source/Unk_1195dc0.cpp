@@ -1,7 +1,10 @@
 // Scope: common
-// What one of the camp Pokemon's classes does when it meets the owner it's going to, while it
-// looks at it. Placeholder names: rename once the classes are known.
+// One of the camp Pokemon's classes (its entries are added at 0x7101192fc0) on its way to the
+// owner: a place beside what's in the way (0x71011969d0), for 0x7101195160, which isn't decompiled
+// yet, and what it does when it meets the owner (0x7101195dc0). Placeholder names: rename once the
+// classes are known.
 #include <arm_neon.h>
+#include <cmath>
 
 #include <nn/os.h>
 #include <types.h>
@@ -39,10 +42,13 @@ struct Unk_1195dc0_Self {
     float32x4_t field_b0;  // where it's
     float32x4_t field_c0;  // its rotation
     s64 field_d0;          // when it began
+    u8 _d8[0x3c];
+    bool field_114;  // whether it goes round
 };
 PKMN_OFFSET_ASSERT(Unk_1195dc0_Self, field_a1, 0xa1);
 PKMN_OFFSET_ASSERT(Unk_1195dc0_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_1195dc0_Self, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_1195dc0_Self, field_114, 0x114);
 
 struct Unk_1195dc0_Shape {
     u8 _0[0x68];
@@ -87,6 +93,86 @@ inline void Unk_1195dc0_Face(void* self) {
             Unk_116f1c0_call(Unk_1197210(static_cast<Unk_241b640*>(self)));
             break;
     }
+}
+
+struct Unk_1195160_Vector {
+    f32 x, y, z, w;
+};
+float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
+
+struct Unk_1195160_Place {
+    float32x4_t v;
+};
+// A callable that gives a place.
+struct Unk_1195160_Callable {
+    Unk_1195160_Callable() : field_0(), field_8(), field_10(), field_18(), field_20() {}
+    ~Unk_1195160_Callable() {
+        if (void (*manager)(void*) = field_8) {
+            field_0 = nullptr;
+            field_8 = nullptr;
+            field_10 = nullptr;
+            field_18 = nullptr;
+            manager(field_20);
+        }
+    }
+    float32x4_t operator()() { return field_0(field_20).v; }
+
+    Unk_1195160_Place (*field_0)(void* captures);
+    void (*field_8)(void* captures);
+    void* field_10;
+    void* field_18;
+    alignas(16) u8 field_20[0x60];
+};
+PKMN_SIZE_ASSERT(Unk_1195160_Callable, 0x80);
+
+// What the way round needs.
+struct Unk_11969d0_Captures {
+    const f32* size;
+    const f32* otherSize;
+    const float32x4_t* middle;
+    const Unk_1195160_Vector* place;
+    Unk_1195dc0_Self* self;
+    const float32x4_t* toCamp;
+    const float32x4_t* toMiddle;
+    const float32x4_t* toSelf;
+    Unk_1195160_Callable* again;
+};
+PKMN_SIZE_ASSERT(Unk_11969d0_Captures, 0x48);
+inline float32x4_t Unk_1195160_Load(const Unk_1195160_Vector& v) {
+    return reinterpret_cast<const float32x4_t&>(v);
+}
+// Which side of `b` `a` is on, seen from above.
+inline f32 Unk_11969d0_Side(const float32x4_t& a, const float32x4_t& b) {
+    return vgetq_lane_f32(Unk_Cross(a, b), 1) < 0.0f ? 1.0f : -1.0f;
+}
+inline float32x4_t Unk_11969d0_Round(const Unk_1195160_Vector* place,
+                                     const float32x4_t* middle,
+                                     f32 angle) {
+    const float32x4_t turn = Unk_972c70(angle, 0.0f, 0.0f);
+    const float32x4_t way = *middle - Unk_1195160_Load(*place);
+    return Unk_1195160_Load(*place) + Unk_Normalize(Unk_Rotate(way, turn)) * vdupq_n_f32(200.0f);
+}
+
+// 0x71011969d0: a place beside what's in the way.
+float32x4_t Unk_11969d0(void* a0) {
+    const Unk_11969d0_Captures* captures = static_cast<const Unk_11969d0_Captures*>(a0);
+    Unk_1195dc0_Self* self = captures->self;
+    const f32 angle = asinf((*captures->size + *captures->otherSize) * 0.5f / 200.0f) * 2.0f;
+    const float32x4_t* middle = captures->middle;
+    const Unk_1195160_Vector* place = captures->place;
+    float32x4_t to;
+    if (self->field_114) {
+        to = Unk_11969d0_Round(place, middle,
+                               angle * Unk_11969d0_Side(*captures->toCamp, *captures->toMiddle));
+    } else {
+        to = Unk_11969d0_Round(place, middle,
+                               angle * Unk_11969d0_Side(*captures->toSelf, *captures->toMiddle));
+        if (!Unk_1195dc0_IsAhead(to, self->field_b0, self->field_c0)) {
+            self->field_114 = true;
+            to = (*captures->again)();
+        }
+    }
+    return to;
 }
 
 // 0x7101195dc0
