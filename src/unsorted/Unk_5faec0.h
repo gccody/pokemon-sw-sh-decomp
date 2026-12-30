@@ -100,6 +100,9 @@ Unk_5faec0_Block Unk_5f2480(Unk_5f2480_Self* self, s32 index, u64 size, s64 alig
 // claims Unk_239b130
 class Unk_239b130 : public Unk_239a4c0 {
 public:
+    Unk_239b130() = default;
+    // 0x71005f8b10: for the classes that start with a copy of what they are made from (0x40 bytes).
+    explicit Unk_239b130(void* desc);
     ~Unk_239b130() override = 0;
     virtual void vf5(void* context);
 };
