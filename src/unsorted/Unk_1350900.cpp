@@ -34,7 +34,10 @@ struct Unk_1350900_Box {
 struct Unk_1350900_Boxes {
     u8 _0[0x60];
     Unk_1350900_Box field_60[32];
+    // What knows how many boxes are open.
+    u64 field_50a60;
 };
+PKMN_OFFSET_ASSERT(Unk_1350900_Boxes, field_50a60, 0x50a60);
 
 // `object` with what a slot holds.
 inline Unk_1350900_Ref Unk_1350900_Load(Unk_1350900_Boxes* self,
@@ -59,6 +62,44 @@ inline u32 Unk_1350900_Counts(Unk_1350900_Boxes* self,
         (!all && Unk_767950(item.m_ptr, 2)))
         return 0;
     return 1;
+}
+
+void Unk_76f7d0(void*, void*);
+
+// Whether a slot is empty.
+inline bool Unk_134fa00_IsEmpty(Unk_1350900_Boxes* self,
+                                u32 box,
+                                u32 slot,
+                                const Unk_1350900_Ref& object) {
+    Unk_1350900_Ref item = Unk_1350900_Load(self, box, slot, object);
+    return Unk_762d50_call(reinterpret_cast<const Unk_762d50*>(item.m_ptr));
+}
+
+// `source` into a slot, if that's empty.
+inline bool Unk_134fa00_Put(Unk_1350900_Boxes* self,
+                            Unk_1350900_Ref source,
+                            Unk_1350900_Ref object,
+                            u32 box,
+                            u32 slot) {
+    if (!Unk_134fa00_IsEmpty(self, box, slot, object))
+        return false;
+    Unk_76f7d0(source.m_ptr, &self->field_60[box].field_0[slot]);
+    return true;
+}
+
+// `source` into a box's first empty slot, whose number goes to `a4`.
+// 0x710134fa00
+bool Unk_134fa00(u64 a0, void* a1, void* a2, u32 box, void* a4) {
+    Unk_1350900_Boxes* self = reinterpret_cast<Unk_1350900_Boxes*>(a0);
+    const Unk_1350900_Ref& source = *static_cast<const Unk_1350900_Ref*>(a1);
+    const Unk_1350900_Ref& object = *static_cast<const Unk_1350900_Ref*>(a2);
+    for (u32 slot = 0; slot < 30; ++slot) {
+        if (Unk_134fa00_Put(self, source, object, box, slot)) {
+            *static_cast<u32*>(a4) = slot;
+            return true;
+        }
+    }
+    return false;
 }
 
 // 0x7101350900
@@ -148,8 +189,65 @@ u32 Unk_1351670(void* a0, void* a1) {
     return Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
 }
 
+// `object` with what a slot holds, if there is such a slot.
+inline void Unk_13510b0_Read(Unk_1350900_Boxes* self, u32 box, u32 slot, Unk_1350900_Ref object) {
+    if (slot >= 30 || box >= 32)
+        return;
+    Unk_76f7e0(object.m_ptr, &self->field_60[box].field_0[slot]);
+}
+inline bool Unk_13510b0_IsEmpty(Unk_1350900_Boxes* self,
+                                u32 box,
+                                u32 slot,
+                                Unk_1350900_Ref object) {
+    Unk_13510b0_Read(self, box, slot, object);
+    return Unk_762d50_call(reinterpret_cast<const Unk_762d50*>(object.m_ptr));
+}
+
+// The next empty slot from box `a1`, slot `a2` on: through the open boxes, then from the first slot
+// of that box, then through the boxes that aren't open yet.
+// 0x71013510b0
+bool Unk_13510b0(u64 a0, void* a1, void* a2, void* a3) {
+    Unk_1350900_Boxes* self = reinterpret_cast<Unk_1350900_Boxes*>(a0);
+    u32& firstBox = *static_cast<u32*>(a1);
+    u32& firstSlot = *static_cast<u32*>(a2);
+    const Unk_1350900_Ref& object = *static_cast<const Unk_1350900_Ref*>(a3);
+    if (self->field_50a60 == 0)
+        return false;
+    const u32 open = Unk_13533f0(reinterpret_cast<void*>(self->field_50a60));
+    u32 box = firstBox;
+    u32 slot = firstSlot;
+    for (u32 i = 0; i < open; ++i) {
+        if (box >= open)
+            box = 0;
+        for (u32 k = slot; k < 30; ++k) {
+            if (Unk_13510b0_IsEmpty(self, box, k, object)) {
+                firstBox = box;
+                firstSlot = k;
+                return true;
+            }
+        }
+        slot = 0;
+        ++box;
+    }
+    for (u32 i = 0; i < firstSlot; ++i) {
+        if (Unk_13510b0_IsEmpty(self, firstBox, i, object)) {
+            firstSlot = i;
+            return true;
+        }
+    }
+    for (u32 i = open; i < Unk_1354700(self->field_50a60); ++i) {
+        for (u32 k = 0; k < 30; ++k) {
+            if (Unk_13510b0_IsEmpty(self, i, k, object)) {
+                firstBox = i;
+                firstSlot = k;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 void Unk_7628f0(void* pokemon);
-void Unk_76f7d0(void*, void*);
 
 // A slot into `object`, and back.
 inline void Unk_13518e0_Read(Unk_1350900_Slot& self, Unk_1350900_Ref object) {
