@@ -5,13 +5,10 @@
 #include <algorithm>
 #include <vector>
 
+#include "unsorted/Unk_12e3f60.h"
+
 struct Unk_12e3f20;
-struct Unk_239a498;
 struct Unk_23f6218;
-struct Unk_239a418_Type {
-    explicit Unk_239a418_Type(Unk_239a418_Type* parent) : field_0(parent) {}
-    Unk_239a418_Type* field_0;
-};
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -131,7 +128,7 @@ PKMN_OFFSET_ASSERT(Unk_12e1930_Self, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_12e1930_Self, field_a0, 0xa0);
 struct Unk_a7bb80_Views;
 struct Unk_12e1930_Self_60_60 {
-    virtual Unk_239a418_Type* vf0();
+    virtual const Unk_239a418_Type* vf0();
     u8 _8[0x4f0];
     Unk_a7bb80_Views* field_4f8;
 };
@@ -170,14 +167,11 @@ struct Unk_12e1930_Self_90 {
 };
 PKMN_OFFSET_ASSERT(Unk_12e1930_Self_90, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_12e1930_Self_90, field_5c0, 0x5c0);
-struct Unk_12e3f60 {
-    void Unk_12e3f60_Sort(s32);
-};
 struct Unk_23f5318 {
-    static Unk_239a418_Type* Unk_GetType();
+    static const Unk_239a418_Type* Unk_GetType();
 };
 struct Unk_23f41d0 {
-    static Unk_239a418_Type* Unk_GetType() {
+    static const Unk_239a418_Type* Unk_GetType() {
         static Unk_239a418_Type type(Unk_23f5318::Unk_GetType());
         return &type;
     }
@@ -193,41 +187,41 @@ void Unk_12e1930(void* a0) {
     Unk_12e1930_Self* self = static_cast<Unk_12e1930_Self*>(a0);
     Unk_Titled<Unk_d0c0_String>(self->field_70, "PokeStatusRibbonState");
     Unk_12e1930_Self_60_60* p0 = self->field_60->field_60;
-    Unk_239a418_Type* r0 = p0->vf0();
-    Unk_239a418_Type* p1 = Unk_23f41d0::Unk_GetType();
-    Unk_239a418_Type* p2 = r0;
+    const Unk_239a418_Type* r0 = p0->vf0();
+    const Unk_239a418_Type* p1 = Unk_23f41d0::Unk_GetType();
+    const Unk_239a418_Type* p2 = r0;
     for (;;) {
         if (p2 == p1) {
             break;
         }
-        Unk_239a418_Type* p3 = p2->field_0;
+        const Unk_239a418_Type* p3 = p2->field_0;
         p2 = p3;
     }
     Unk_242d2f8* r1 = p0->field_4f8->Unk_a7bb80<Unk_242d2f8>(Unk_5cfaf0_Name("PokeStatusBgView"));
     self->field_80 = r1;
     Unk_12e1930_Self_60_60* p4 = self->field_60->field_60;
-    Unk_239a418_Type* r2 = p4->vf0();
-    Unk_239a418_Type* p5 = Unk_23f41d0::Unk_GetType();
-    Unk_239a418_Type* p6 = r2;
+    const Unk_239a418_Type* r2 = p4->vf0();
+    const Unk_239a418_Type* p5 = Unk_23f41d0::Unk_GetType();
+    const Unk_239a418_Type* p6 = r2;
     for (;;) {
         if (p6 == p5) {
             break;
         }
-        Unk_239a418_Type* p7 = p6->field_0;
+        const Unk_239a418_Type* p7 = p6->field_0;
         p6 = p7;
     }
     Unk_242e268* r3 =
         p4->field_4f8->Unk_a7bb80<Unk_242e268>(Unk_5cfaf0_Name("PokeStatusRibbonView"));
     self->field_88 = r3;
     Unk_12e1930_Self_60_60* p8 = self->field_60->field_60;
-    Unk_239a418_Type* r4 = p8->vf0();
-    Unk_239a418_Type* p9 = Unk_23f41d0::Unk_GetType();
-    Unk_239a418_Type* p10 = r4;
+    const Unk_239a418_Type* r4 = p8->vf0();
+    const Unk_239a418_Type* p9 = Unk_23f41d0::Unk_GetType();
+    const Unk_239a418_Type* p10 = r4;
     for (;;) {
         if (p10 == p9) {
             break;
         }
-        Unk_239a418_Type* p11 = p10->field_0;
+        const Unk_239a418_Type* p11 = p10->field_0;
         p10 = p11;
     }
     Unk_a7bb80_Views* p12 = p8->field_4f8;
@@ -243,36 +237,35 @@ void Unk_12e1930(void* a0) {
     }
     self->field_90 = p17;
     Unk_12e1930_Self_60_60* p18 = self->field_60->field_60;
-    Unk_239a418_Type* r5 = p18->vf0();
-    Unk_239a418_Type* p19 = Unk_23f41d0::Unk_GetType();
-    Unk_239a418_Type* p20 = r5;
+    const Unk_239a418_Type* r5 = p18->vf0();
+    const Unk_239a418_Type* p19 = Unk_23f41d0::Unk_GetType();
+    const Unk_239a418_Type* p20 = r5;
     for (;;) {
         if (p20 == p19) {
             break;
         }
-        Unk_239a418_Type* p21 = p20->field_0;
+        const Unk_239a418_Type* p21 = p20->field_0;
         p20 = p21;
     }
     Unk_242d838* r6 =
         p18->field_4f8->Unk_a7bb80<Unk_242d838>(Unk_5cfaf0_Name("PokeStatusInfoView"));
     self->field_98 = r6;
     Unk_12e1930_Self_60_60* p22 = self->field_60->field_60;
-    Unk_239a418_Type* r7 = p22->vf0();
-    Unk_239a418_Type* p23 = Unk_23f41d0::Unk_GetType();
-    Unk_239a418_Type* p24 = r7;
+    const Unk_239a418_Type* r7 = p22->vf0();
+    const Unk_239a418_Type* p23 = Unk_23f41d0::Unk_GetType();
+    const Unk_239a418_Type* p24 = r7;
     for (;;) {
         if (p24 == p23) {
             break;
         }
-        Unk_239a418_Type* p25 = p24->field_0;
+        const Unk_239a418_Type* p25 = p24->field_0;
         p24 = p25;
     }
     Unk_242d978* r8 =
         p22->field_4f8->Unk_a7bb80<Unk_242d978>(Unk_5cfaf0_Name("PokeStatusMemoView"));
     self->field_a0 = r8;
     Unk_12d1f00(self->field_80, 3, true);
-    s32 v1;
-    reinterpret_cast<Unk_12e3f60*>(self->field_88)->Unk_12e3f60_Sort(v1);
+    reinterpret_cast<Unk_12e3f60*>(self->field_88)->Unk_12e3f60_Sort();
     Unk_12e3f20_set(reinterpret_cast<const Unk_12e3f20*>(self->field_88), false);
     Unk_12e1e10(self);
     self->field_80->field_650 = 3;
