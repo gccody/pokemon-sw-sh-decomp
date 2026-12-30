@@ -1285,8 +1285,11 @@ void Unk_80b430(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u32 move) {
     Unk_7e9510(self->field_10);
 }
 
+static inline bool Unk_80b4a0_ItemChanged(Unk_804630_Flow* self) {
+    return Unk_7e9830(self->field_10, 0x3b) != 0;
+}
+
 // 0x710080b4a0
-// NON_MATCHING: the operands of one orr are swapped
 void Unk_80b4a0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u16* item) {
     u16 value = *item;
     Unk_7e94d0(self->field_10);
@@ -1296,11 +1299,10 @@ void Unk_80b4a0(Unk_804630_Flow* self, const Unk_7ee6b0* poke, u16* item) {
     Unk_7e95a0(self->field_10, 0x3c, 0);
     Unk_7e8f60_call(self->field_10, 0x15);
     u32 result = Unk_7e9830(self->field_10, 0x3a);
-    u32 changed = Unk_7e9830(self->field_10, 0x3b);
+    bool changed = Unk_80b4a0_ItemChanged(self);
     u32 removed = Unk_7e9830(self->field_10, 0x3c);
-    changed = removed | changed;
     Unk_7e9510(self->field_10);
-    if (changed)
+    if (removed || changed)
         *item = removed == 0 ? result : 0;
 }
 
