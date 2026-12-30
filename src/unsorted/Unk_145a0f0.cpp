@@ -22,8 +22,11 @@ PKMN_OFFSET_ASSERT(Unk_145a0f0_Self_58, field_68, 0x68);
 struct Unk_145a0f0_S0 {
     u32 _0[0x1];
     u16 field_4;
-    u8 _6[0x6];
+    u16 field_6;
+    u8 _8[4];
 };
+PKMN_SIZE_ASSERT(Unk_145a0f0_S0, 0xc);
+PKMN_OFFSET_ASSERT(Unk_145a0f0_S0, field_6, 0x6);
 PKMN_OFFSET_ASSERT(Unk_145a0f0_S0, field_4, 0x4);
 struct Unk_145a0f0_Self {
     u64 _0[0xb];
@@ -117,4 +120,20 @@ void Unk_145a0f0(void* a0) {
         return;
     }
     reinterpret_cast<Unk_145a0f0_Self_58_68_48*>(&p1->field_48)->vf3();
+}
+
+// 0x710145a220 (Shield 0x710145a2b0)
+bool Unk_145a220(void* object, void* key) {
+    const auto* self = static_cast<const Unk_145a0f0_Self*>(object);
+    const auto* table = self->field_58->field_68;
+    const u32 count = static_cast<u16>(table->field_e8);
+    if (count == 0)
+        return false;
+    const auto* entries = static_cast<const Unk_145a0f0_S0*>(table->field_e0);
+    const auto* wanted = static_cast<const Unk_145a0f0_S0*>(key);
+    for (u64 i = 0; i < count; ++i) {
+        if (wanted->field_6 == entries[i].field_6)
+            return true;
+    }
+    return false;
 }
