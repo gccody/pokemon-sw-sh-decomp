@@ -220,10 +220,10 @@ public:
     u32 vf55(u32 a1, bool a2, s32 a3) override;
     void vf57(u32 index, Unk_NodeRef57* ref, void* a3) override;
     void vf58(u32 index, u32 key, u32* result) override;
-    void vf59() override;
+    u32 vf59(u32 id, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u8* points, u32 count, bool a9) override;
     void vf60() override;
-    void vf64() override;
-    u32 vf65(u8*& data) override;
+    u32 vf64(u8*& data, u32& size) override;
+    u32 vf65(u8*& data, u32& size, bool a3) override;
     void* vf68(void* a1) override;
     u32 p_vf0() override { return children.field_8 + field_b8.field_8; }  // 0x710034dc10
     u32 p_vf1(Unk_2382098* child) override;
@@ -281,6 +281,7 @@ public:
     u32 Unk_355880();
     void Unk_355c10(Unk_237ff98_Config config);
     u32 Unk_355d60(u8*& data, u32& size);
+    u32 Unk_356100(u8* data, u32 size);
 
     Iterator Begin() {
         Iterator it;

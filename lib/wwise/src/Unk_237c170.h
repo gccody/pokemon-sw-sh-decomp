@@ -178,13 +178,13 @@ struct Unk_NodeA {
     virtual void vf57(u32 index, Unk_NodeRef57* ref, void* a3);
     // The value with a key among the settings of the effect `index`.
     virtual void vf58(u32 index, u32 key, u32* result);
-    virtual void vf59();
+    virtual u32 vf59(u32 id, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u8* points, u32 count, bool a9);
     virtual void vf60();
     virtual bool vf61(u32 a1);
     virtual bool vf62(u32 a1);
     virtual void vf63(f32 a1, u32 a2, void* a3, void* a4);
-    virtual void vf64();
-    virtual u32 vf65(u8*& data);
+    virtual u32 vf64(u8*& data, u32& size);
+    virtual u32 vf65(u8*& data, u32& size, bool a3);
     virtual u32 vf66(u8*& data, u32& size);
     virtual void vf67();
     virtual void* vf68(void* a1);
@@ -221,7 +221,7 @@ struct Unk_NodeB {
     virtual void b_vf11(u32 a1, bool a2);  // 0x71003b2610
     virtual void* b_vf12(u32 a1, bool a2);  // 0x71003b2490
     virtual u32 b_vf13(u32 a1, void* a2, void* a3);  // 0x71003b2ef0
-    virtual void b_vf14();
+    virtual u32 b_vf14(u8*& data, u32& size);
     virtual void b_vf15();
     virtual Unk_NodeB_16* b_vf16();
 
