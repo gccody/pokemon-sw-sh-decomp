@@ -822,7 +822,7 @@ throughout.
 - Of `Unk_237ff98`, three functions are left: slot 68 (`0x7100356fa0`, `m`:
   the vtable pointer of the object it makes is loaded before the flags, in
   the original after them), `0x71003552e0` (`M`: the original keeps a pointer
-  to the list's free items) and slot 77 (`0x7100356100`, not written).
+  to the list's free items). Slot 77 (`0x7100356100`) reads the node from a bank.
 - `0x7100350d40` (what a sound sends to its own auxiliary busses for each
   listener): three instructions off, the listener's address is stored after
   the constant 1 instead of before it. Not in the tree.

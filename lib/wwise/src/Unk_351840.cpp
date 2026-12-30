@@ -914,7 +914,7 @@ void Unk_383740(Unk_2382098* self, u32 a1, u32 a2);
 
 // Slot 65: reads the node's effects from a sound bank's data.
 // 0x71003565e0
-u32 Unk_237ff98::vf65(u8*& data) {
+u32 Unk_237ff98::vf65(u8*& data, u32& size, bool a3) {
     u32 result = 1;
     u32 count = Unk_ReadBank<u8>(data);
     if (count != 0) {
