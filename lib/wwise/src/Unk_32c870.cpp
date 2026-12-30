@@ -187,27 +187,6 @@ bool Unk_389ec0_check(const Unk_389ec0* self);
 void Unk_38a3b0_set(Unk_38a3b0* self, bool value);
 Unk_38a420_Matrix* Unk_38a420(void* self, u64 listener);
 
-// What is between each of `count` places and the listener: the last one given
-// is used for the places after it.
-static inline void Unk_350030_Between(const Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>& all, u64 listener, Unk_32c870_Between* out, u32 count) {
-    Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>::Iterator it = all.FindEx(listener);
-    if (it != all.End() && it.item->item.Length() != 0) {
-        const Unk_Array<Unk_32c870_Between>& given = it.item->item;
-        u32 used = given.Length() > count ? count : given.Length();
-        for (u32 i = 0; i < used; ++i)
-            out[i] = given.field_0[i];
-        for (u32 i = used; i < count; ++i)
-            out[i] = given.field_0[used - 1];
-    } else {
-        for (u32 i = 0; i < count; ++i) {
-            out[i].field_0 = 0.0f;
-            out[i].field_4 = 0.0f;
-            out[i].field_8 = 0.0f;
-            out[i].field_c = 0.0f;
-        }
-    }
-}
-
 // Sets the ray from a place; returns the distance.
 static inline f32 Unk_350030_Set(Unk_32c870_Ray* ray, const Unk_32e540_Listener* listener, const Unk_32c870_Channel& channel, const Unk_32c870_Between& between, u32 mask, f32 scale) {
     ray->field_0 = channel.field_0;

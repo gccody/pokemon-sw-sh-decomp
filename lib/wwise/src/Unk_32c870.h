@@ -143,6 +143,27 @@ struct Unk_32c5b0_Places {
 PKMN_OFFSET_ASSERT(Unk_32c5b0_Places, field_38, 0x38);
 PKMN_OFFSET_ASSERT(Unk_32c5b0_Places, field_48, 0x48);
 
+// What is between each of `count` places and the listener: the last one given
+// is used for the places after it.
+static inline void Unk_350030_Between(const Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>& all, u64 listener, Unk_32c870_Between* out, u32 count) {
+    Unk_KeyArray<u64, Unk_Array<Unk_32c870_Between>>::Iterator it = all.FindEx(listener);
+    if (it != all.End() && it.item->item.Length() != 0) {
+        const Unk_Array<Unk_32c870_Between>& given = it.item->item;
+        u32 used = given.Length() > count ? count : given.Length();
+        for (u32 i = 0; i < used; ++i)
+            out[i] = given.field_0[i];
+        for (u32 i = used; i < count; ++i)
+            out[i] = given.field_0[used - 1];
+    } else {
+        for (u32 i = 0; i < count; ++i) {
+            out[i].field_0 = 0.0f;
+            out[i].field_4 = 0.0f;
+            out[i].field_8 = 0.0f;
+            out[i].field_c = 0.0f;
+        }
+    }
+}
+
 // Where a sound is.
 struct Unk_32c5b0_Position {
     void Set10(f32 value) { field_10 = value; }
