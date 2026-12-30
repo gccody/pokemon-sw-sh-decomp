@@ -92,12 +92,12 @@ u32 Unk_780620(u32 species, u16 form, u8 slot) {
 }
 
 // 0x7100780670
-// NON_MATCHING: the original takes the index modulo 16 as q - q / 16 * 16 (with
-// the subtraction in 64 bits, from the table address); this masks it with ubfx.
 u8 Unk_780670(u32 hp, u32 attack, u32 defense, u32 speed, u32 spAttack, u32 spDefense) {
     u32 bits = (hp & 1) | (attack & 1) << 1 | (defense & 1) << 2 | (speed & 1) << 3 |
                (spAttack & 1) << 4 | (spDefense & 1) << 5;
-    return Unk_1b13e60[bits * 15 / 63 % 16];
+    const u32 index = bits * 15 / 63;
+    // The table offset is 64-bit, but the division and multiplication stay 32-bit.
+    return Unk_1b13e60[static_cast<u64>(index) - index / 16 * 16];
 }
 
 // 0x71007806e0
