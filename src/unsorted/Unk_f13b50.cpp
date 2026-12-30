@@ -93,9 +93,7 @@ inline u32 Unk_Count(const Unk_23fb720_98* gains) {
     return Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(gains->field_40));
 }
 
-// 0x7100f13b50
-// NON_MATCHING: without a handle to the frame, the original leaves for the end of the function (its
-// compiler has seen that the next statement can't run); here the frame is null and it goes on.
+// 0x7100f13b50 (Shield 0x7100f13b80)
 void Unk_23fb650::vf7() {
     field_70 = Unk_d0c0_String("first");
     field_78 = Unk_StateView<Unk_23fb3d0>(this, "View_Top");
@@ -103,7 +101,10 @@ void Unk_23fb650::vf7() {
     Unk_23fb720_Frame* frame = Unk_DynamicCast<Unk_23fb720_Frame>(Unk_HandleObject(field_60));
     {
         Unk_239a418_Ref<Unk_239a418> texts =
-            Unk_e7eb10(reinterpret_cast<Unk_f13b50_Views*>(Unk_StateViews(this))->field_b0, 0)
+            Unk_e7eb10(reinterpret_cast<Unk_f13b50_Views*>(
+                           Unk_DynamicCast<Unk_23f41d0>(Unk_HandleObject(field_60))->field_548)
+                           ->field_b0,
+                       0)
                 .m_ptr->field_60;
         Unk_239a418_Ref<Unk_239a418> values = field_78->Unk_GetTexts();
         Unk_SetTexts(Unk_DynamicCast<Unk_23fb1d0>(Unk_HandleObject(field_68)), texts, values);
