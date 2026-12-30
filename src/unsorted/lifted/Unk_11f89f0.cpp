@@ -5,6 +5,8 @@
 #include <types.h>
 #include <new>
 
+#include "unsorted/Unk_68ac20.h"
+
 struct Unk_1108730;
 struct Unk_1134fa0;
 struct Unk_239a418_Allocator;
@@ -132,8 +134,8 @@ struct Unk_2422ba8 : Unk_23f43c8 {
     u64 field_98;
     u64 field_a0;
     u64 field_a8;
-    u8 field_b0[0x2c0];
-    u8 field_370[0x2c0];
+    alignas(Unk_ed32d0_Settings) u8 field_b0[sizeof(Unk_ed32d0_Settings)];
+    alignas(Unk_ed32d0_Settings) u8 field_370[sizeof(Unk_ed32d0_Settings)];
     u32 field_630;
     u8 _634[0x4];
     u32 field_638;
@@ -249,7 +251,6 @@ struct Unk_11fb340_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_11fb340_Self, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_11fb340_Self, field_8, 0x8);
-void Unk_68ac20(void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -265,14 +266,13 @@ Unk_2422ba8::Unk_2422ba8(Unk_239a418_Ref<Unk_239a418> a0, Unk_239a418_Ref<Unk_23
     : Unk_23f43c8(Unk_239a418_Ref<Unk_239a418>(a0.m_ptr), Unk_239a418_Ref<Unk_239a418>(a1.m_ptr)) {
     field_88 = false;
     field_80 = 0;
-    void* p0 = field_b0;
     field_78 = nullptr;
     field_a0 = 0;
     field_a8 = 0;
     field_90 = 0;
     field_98 = 0;
-    Unk_68ac20(p0);
-    Unk_68ac20(field_370);
+    new (field_b0) Unk_ed32d0_Settings;
+    new (field_370) Unk_ed32d0_Settings;
     field_630 = 0;
     field_638 = 0;
     field_640 = 0;

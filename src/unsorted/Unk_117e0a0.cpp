@@ -1,6 +1,11 @@
 // Scope: common
 #include <string.h>
 #include <types.h>
+
+#include <new>
+
+#include "unsorted/Unk_68ac20.h"
+
 struct Unk_23f4318_0 {
     virtual void vf0();
     virtual void vf1();
@@ -97,9 +102,10 @@ struct Unk_241cb78 : Unk_23f4318 {
     u64 field_640;
     bool field_648;
     u8 _649[0x7];
-    u8 field_650[0x8];
+    alignas(Unk_ed32d0_Settings) u8 field_650[sizeof(Unk_ed32d0_Settings)];
 };
-void Unk_68ac20(void*);
+PKMN_SIZE_ASSERT(Unk_241cb78, 0x910);
+PKMN_OFFSET_ASSERT(Unk_241cb78, field_650, 0x650);
 
 // 0x710117e0a0
 Unk_241cb78::Unk_241cb78(u64 a0) : Unk_23f4318(reinterpret_cast<void*>(a0)) {
@@ -108,7 +114,6 @@ Unk_241cb78::Unk_241cb78(u64 a0) : Unk_23f4318(reinterpret_cast<void*>(a0)) {
     field_68 = a0;
     memset(field_70, 0, 0x14);
     field_a0 = 0;
-    void* p0 = field_650;
     field_b0 = 0;
     field_c0 = 0;
     field_d0 = 0;
@@ -151,7 +156,7 @@ Unk_241cb78::Unk_241cb78(u64 a0) : Unk_23f4318(reinterpret_cast<void*>(a0)) {
     field_640 = 0;
     field_648 = false;
     memset(field_340, 0, 0xd0);
-    Unk_68ac20(p0);
+    new (field_650) Unk_ed32d0_Settings;
     field_410 = false;
     memset(field_628, 0, 0x18);
     *reinterpret_cast<u64*>(reinterpret_cast<u8*>(this) + 0x84) = 0x200000002;
