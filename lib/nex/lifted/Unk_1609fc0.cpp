@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <algorithm>
 #include <new>
@@ -158,10 +159,8 @@ struct Unk_2453368 {
 };
 extern u8 Unk_1f3c0f7 __attribute__((visibility("hidden")));
 extern u8 Unk_1f3c138 __attribute__((visibility("hidden")));
-u32* Unk_6a5230(void*);
 extern u8 Unk_27f3838;
 extern Unk_27f9070_Data Unk_27f9070;
-extern void* Unk_27f3830;
 extern u32 Unk_24517d0;
 extern u8 Unk_27f3b38;
 namespace nn { namespace socket { void InetNtop(s32, const void*, char*, u32); }}
@@ -180,7 +179,7 @@ extern u8 Unk_1b067b9 __attribute__((visibility("hidden")));
 template <class T>
 inline T* Unk_PseudoGlobal(void* variable) {
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             return *reinterpret_cast<T**>(static_cast<u8*>(variable) + 0x10) + index;
         }

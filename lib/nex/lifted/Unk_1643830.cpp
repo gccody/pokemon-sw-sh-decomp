@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -218,12 +219,10 @@ Unk_15b6dc0_Result* Unk_15b6dc0(u64);
 void Unk_16462e0(void*);
 void Unk_15cc0b0(void*, void*, u64);
 void Unk_1646320(void*, u32, void*);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 u64 Unk_15c5e40(void*, u32);
 void Unk_1646810(void*, void*);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 bool Unk_163ceb0(void*, void*, void*, void*, void*);
 void Unk_15d9040(void*, u64);

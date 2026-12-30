@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -112,14 +113,12 @@ struct Unk_244dbc8 {
     virtual void vf1();
     Unk_244dbc8() {}
 };
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 u64 Unk_15c5e40(void*, u32);
 Unk_1627400_Local48 Unk_1627540(void*);
 void Unk_1627b90(void*);
 void Unk_1627a20(void*, void*);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 
 // 0x7101626690

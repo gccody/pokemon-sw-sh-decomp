@@ -127,7 +127,7 @@ extern u8 Unk_1f3c0f7 __attribute__((visibility("hidden")));
 template <class T>
 inline T* Unk_PseudoGlobal(void* variable) {
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             return *reinterpret_cast<T**>(static_cast<u8*>(variable) + 0x10) + index;
         }

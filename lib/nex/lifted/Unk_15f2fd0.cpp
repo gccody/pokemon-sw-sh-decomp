@@ -62,7 +62,7 @@ template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             struct Threads {
                 u8** begin;

@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -128,12 +129,10 @@ struct Unk_15e6880_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_15e6880_Self, field_450, 0x450);
 PKMN_OFFSET_ASSERT(Unk_15e6880_Self, field_458, 0x458);
-u32* Unk_6a5230(void*);
 u64 Unk_15c42b0_get(const Unk_15c42b0*);
 Unk_2450f08* Unk_15b6dc0(u64);
 bool Unk_15ed0b0(void*, void*, u32, void*);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3b38_Data Unk_27f3b38;
 extern u8 Unk_2450ed3;
 extern u64 Unk_27f3ad8;
@@ -144,7 +143,7 @@ extern u8 Unk_2450ed2;
 template <class T>
 inline T* Unk_PseudoGlobal(void* variable) {
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             return *reinterpret_cast<T**>(static_cast<u8*>(variable) + 0x10) + index;
         }

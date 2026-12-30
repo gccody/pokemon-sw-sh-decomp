@@ -8,6 +8,7 @@
 // instance index's setter and qBuffer's (N2nn3nex7qBufferE) constructors,
 // assignment and appends, as free functions over its fields
 // (PseudoGlobalVariableRootBuffer.h).
+#include "nex/Unk_6a5230.h"
 #include <cstring>
 #include <new>
 
@@ -23,7 +24,6 @@ extern nn::nex::PseudoGlobalVariableRoot* Unk_27f3818;
 extern u32 Unk_27f3820;
 
 extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
 
 namespace nn {
 namespace nex {
@@ -77,7 +77,7 @@ void Unk_15ceec0(void* list, PseudoGlobalVariableRoot* var) {
 void Unk_15cf150(u32 index) {
     if (Unk_27f3838) {
         u32 value = index;
-        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = value;
+        *Unk_27f3830 = value;
     }
 }
 

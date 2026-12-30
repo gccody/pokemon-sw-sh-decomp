@@ -1,4 +1,5 @@
 // Scope: common
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -104,7 +105,6 @@ struct Unk_1607710_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_1607710_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1607710_Self, field_9d8, 0x9d8);
-u32* Unk_6a5230(void*);
 u64 Unk_15ce600_get(const Unk_15ce600*);
 u64 Unk_15c42b0_get(const Unk_15c42b0*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
@@ -141,13 +141,12 @@ struct Unk_2452f28 {
     bool field_38;
 };
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern u8 Unk_27f3b38;
 // The calling context's instance of a pseudo-global variable
 template <class T>
 inline T* Unk_PseudoGlobal(void* variable) {
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             return *reinterpret_cast<T**>(static_cast<u8*>(variable) + 0x10) + index;
         }

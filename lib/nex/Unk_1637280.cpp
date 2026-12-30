@@ -1,4 +1,5 @@
 // Scope: common
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <nn/nex/String.h>
@@ -96,16 +97,14 @@ struct Unk_2454a30 {
     Unk_2454a30() {}
 };
 void Unk_1647560(Unk_1647560_t*, u16, nn::nex::ClientProtocol*);
-u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             struct Threads {
                 u8** begin;

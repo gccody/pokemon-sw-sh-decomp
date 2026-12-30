@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <nn/nex/Unk_ThreadVariable.h>
 
@@ -23,11 +24,9 @@ struct Unk_27f3770_Data_a0 {
 };
 PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_27f3770_Data_a0, field_8, 0x8);
-u32* Unk_6a5230(void*);
 void Unk_15d1bd0();
 extern u8 Unk_244fc80;
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3840_Data Unk_27f3840;
 extern Unk_27f3770_Data Unk_27f3770;
 
@@ -78,7 +77,7 @@ void Unk_15d1dc0() {
             u32 l0;
             l0 = v3;
             if (v7 != 0) {
-                *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = l0;
+                *Unk_27f3830 = l0;
             }
             Unk_15d1bd0();
             u32 v8 = v3 + 1;
@@ -93,7 +92,7 @@ void Unk_15d1dc0() {
         if (v9 == 0) {
             return;
         }
-        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = l1;
+        *Unk_27f3830 = l1;
         return;
     }
     Unk_15d1bd0();

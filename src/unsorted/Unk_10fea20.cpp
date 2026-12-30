@@ -5,6 +5,8 @@
 
 #include <types.h>
 
+#include "nex/Unk_6a5230.h"
+
 void* Unk_15b6dc0(size_t size);
 void Unk_15b6e10(void* p);
 
@@ -355,8 +357,6 @@ inline bool WriteContainer(nn::nex::ByteStream* s, const T& v) {
 
 void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
 
-u32* Unk_6a5230(void* key);
-
 namespace nn {
 namespace nex {
 
@@ -399,7 +399,6 @@ struct Unk_27f3770_t {
 PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_threads, 0xa0);
 extern Unk_27f3770_t Unk_27f3770;
 extern bool Unk_27f3838;
-extern void* Unk_27f3830;
 
 inline Unk_Instance* GetInstance() {
     Unk_Instance** slot = &Unk_27f3770.m_default;

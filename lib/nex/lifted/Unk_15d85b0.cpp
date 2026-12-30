@@ -1,11 +1,10 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 
-u32* Unk_6a5230(void*);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern void* Unk_27f90d0 __attribute__((visibility("hidden")));
 extern u16 Unk_27f90d8 __attribute__((visibility("hidden")));
 

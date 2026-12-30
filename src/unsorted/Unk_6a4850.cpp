@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+#include "nex/Unk_6a5230.h"
 #include "unsorted/net_request/Unk_10a5510.h"
 
 // NEX's result code.
@@ -58,7 +59,6 @@ void Unk_15a1030();
 struct Unk_15cdab0_Self;
 void Unk_15cdab0(Unk_15cdab0_Self* self, bool a1);
 void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
-u32* Unk_6a5230(void* key);
 struct Unk_Instance {
     u8 _0[0x10];
     Unk_15cdab0_Self* m_holder;
@@ -78,8 +78,7 @@ struct Unk_27f3770_t {
 PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_default, 0x28);
 PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_threads, 0xa0);
 extern Unk_27f3770_t Unk_27f3770;
-extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
+extern bool Unk_27f3838;  // more than one instance
 
 inline Unk_Instance* GetInstance() {
     Unk_Instance** slot = &Unk_27f3770.m_default;

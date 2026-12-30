@@ -6,6 +6,7 @@
 // NEX's allocator that its containers use, the core's standard allocator, and
 // PacketBufferManager (N2nn3nex19PacketBufferManagerE, a
 // N2nn3nex15PseudoSingletonE, derived from N2nn3nex15InstanceControlE).
+#include "nex/Unk_6a5230.h"
 #include <stddef.h>
 
 #include <atomic>
@@ -209,8 +210,6 @@ void Unk_15b93d0(void* p) {
     Unk_27f35d8->m_allocator.Free(p);
 }
 
-// 0x71006a5230: the calling thread's instance index, in a thread-local table.
-u32* Unk_6a5230(void* key);
 
 // 0x71027f3770: each instance's pseudo-singletons (by their ID), the default
 // instance's and each thread's.
@@ -226,7 +225,6 @@ struct Unk_27f3770_t {
 PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_threads, 0xa0);
 extern Unk_27f3770_t Unk_27f3770;
 extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
 
 inline void* Unk_GetPseudoSingleton(u32 id) {
     void** slot = &Unk_27f3770.m_singletons[id];

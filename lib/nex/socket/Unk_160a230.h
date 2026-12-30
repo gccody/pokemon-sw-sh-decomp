@@ -11,6 +11,7 @@
 // and N2nn3nex10RootObjectE. With <nn/nex/RootObject.h>'s RootObject (which has
 // the vtable), the interfaces are declared empty here, and the classes'
 // virtual functions are declared in the first class that has them.
+#include "nex/Unk_6a5230.h"
 #include <nn/nex/RootObject.h>
 #include <nn/nex/PseudoGlobalVariable.h>
 
@@ -18,10 +19,7 @@
 
 inline nn::nex::Key::~Key() {}
 
-// 0x71006a5230: the calling thread's instance index, in a thread-local table.
-u32* Unk_6a5230(void* key);
 extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
 
 // The calling thread's instance of a pseudo-global variable (an inline
 // helper; the name isn't the executable's).

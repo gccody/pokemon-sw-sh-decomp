@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -220,11 +221,9 @@ void Unk_1648450(void*, u32, void*, u32);
 bool Unk_15a0080(nn::nex::ClientProtocol*, nn::nex::ProtocolCallContext*, void*, const bool&, const Unk_16345b0&);
 void Unk_162eed0(nn::nex::ClientProtocol*, u32);
 void Unk_1630a10_set(Unk_1630a10*, u16);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 void Unk_1647560(Unk_1647560_t*, u16, nn::nex::ClientProtocol*);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
 void Unk_15a6710(void*);

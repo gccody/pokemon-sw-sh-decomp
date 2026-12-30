@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <atomic>
 
@@ -104,12 +105,10 @@ struct Unk_1624600_Self_30 {
 PKMN_OFFSET_ASSERT(Unk_1624600_Self_30, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_1624600_Self_30, field_c, 0xc);
 void* Unk_15fce10(void*);
-u32* Unk_6a5230(void*);
 u64 Unk_15f99f0(void*, void*);
 Unk_15fc9f0_Local28_ Unk_15bde80(bool);
 Unk_15fc9f0_Local28 Unk_15be030();
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern u8 Unk_27f3b38;
 extern u8 Unk_244f0f0;
 extern u64 Unk_27f3570;

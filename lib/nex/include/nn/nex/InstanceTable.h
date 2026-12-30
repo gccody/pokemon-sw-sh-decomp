@@ -2,6 +2,7 @@
 // The lookup of the calling thread's instance of NEX's core that the protocol
 // calls inline (N2nn3nex13InstanceTableE is a class of NEX's; its error names
 // OnlineCore/src/Core/InstanceTable.h, line 71). The structs are placeholders.
+#include "nex/Unk_6a5230.h"
 #include <nn/nex/CriticalSection.h>
 #include <nn/nex/qVector.h>
 
@@ -9,8 +10,6 @@
 
 // 0x71015b8dc0: reports an error (source file, line, result code).
 void Unk_15b8dc0(const char* file, u32 line, u32 code, u32 arg);
-// 0x71006a5230: the calling thread's instance index, in a thread-local table.
-u32* Unk_6a5230(void* key);
 
 struct Unk_Core {
     u8 _0[0x78];
@@ -56,7 +55,6 @@ struct Unk_27f3770_t {
 PKMN_OFFSET_ASSERT(Unk_27f3770_t, m_threads, 0xa0);
 extern Unk_27f3770_t Unk_27f3770;
 extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
 
 inline Unk_Instance* GetInstance() {
     Unk_Instance** slot = &Unk_27f3770.m_default;

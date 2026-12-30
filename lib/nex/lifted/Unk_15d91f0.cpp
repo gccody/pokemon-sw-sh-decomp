@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <atomic>
 #include <new>
@@ -164,18 +165,16 @@ PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_15eb050_Arg1, field_69, 0x69);
 Unk_15d91f0_Return Unk_15d9130(u32, const Unk_15bbc10&);
 void Unk_15b9390(void*);
-u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3770;
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 void Unk_15e9e60(void*);
 u8* Unk_15b82d0(void*, u64);
 template <class T, u32 N>
 inline T* Unk_GetInstance() {
     u8* slot = reinterpret_cast<u8*>(&Unk_27f3770) + N;
     if (Unk_27f3838 != 0) {
-        u32 index = *Unk_6a5230(reinterpret_cast<void*>(Unk_27f3830));
+        u32 index = *Unk_6a5230(Unk_27f3830);
         if (index != 0) {
             struct Threads {
                 u8** begin;
