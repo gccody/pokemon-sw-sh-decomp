@@ -78,6 +78,22 @@ static_assert(sizeof(Unk_5d5a00_Item) == 0x50, "Unk_5d5a00_Item");
 PKMN_OFFSET_ASSERT(Unk_5d5a00_Item, field_40, 0x40);
 PKMN_OFFSET_ASSERT(Unk_5d5a00_Item, field_48, 0x48);
 
+// The allocator's slots with what's freed typed (as Unk_239a418_Allocator_Pointers, whose slot 3
+// takes a void*): the block that frees the vector then takes the first item as it was tested,
+// without a copy of its own for no items (0x71005d5d10).
+class Unk_5d5a00_Allocator {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(u64 size, u64 alignment);
+    virtual void vf3(Unk_5d5a00_Item* items, u64 size, u64 alignment);
+};
+template <>
+inline void Unk_2771620_Allocator<Unk_5d5a00_Item>::deallocate(Unk_5d5a00_Item* p, size_t n) {
+    reinterpret_cast<Unk_5d5a00_Allocator*>(field_0)->vf3(p, n * sizeof(Unk_5d5a00_Item),
+                                                          alignof(Unk_5d5a00_Item));
+}
+
 class Unk_5d5980 {
 public:
     explicit Unk_5d5980(s32 capacity);  // 0x71005d5980

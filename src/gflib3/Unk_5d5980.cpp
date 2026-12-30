@@ -22,9 +22,6 @@ Unk_5d5980::~Unk_5d5980() {
 
 // 0x71005d5d10
 // 0x71005d5d10
-// NON_MATCHING: the block that frees the memory takes the start of the items as
-// they're typed in the original (one register, no copy for the case of no
-// items), as an integer here; an allocator whose vf3 takes a T* matches.
 template std::__vector_base<Unk_5d5a00_Item,
                             Unk_2771620_Allocator<Unk_5d5a00_Item>>::~__vector_base();
 
