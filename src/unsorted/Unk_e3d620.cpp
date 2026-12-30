@@ -1,5 +1,6 @@
 // Scope: common
 #include <types.h>
+class Unk_23f1820;
 struct Unk_ea3d10;
 template <typename>
 struct Unk_239a418_Ref;
@@ -116,8 +117,8 @@ inline Unk_e3d620_Self_80* Unk_e3d620_Get(const Unk_239a418_Ref<Unk_e3d620_Self_
 }
 
 // 0x7100e3d620
-void Unk_e3d620(void* a0, void* a1, void* a2, void* a3, u32 a4, u64 a5, u64 a6) {
-    Unk_e3d620_Self* self = static_cast<Unk_e3d620_Self*>(a0);
+void Unk_e3d620(Unk_23f1820* a0, void* a1, void* a2, void* a3, u32 a4, u64 a5, u64 a6) {
+    Unk_e3d620_Self* self = reinterpret_cast<Unk_e3d620_Self*>(a0);
     void** p1_ = static_cast<void**>(a1);
     Unk_e3d620_Self_60** p2_ = static_cast<Unk_e3d620_Self_60**>(a2);
     Unk_e3d620_Self_70** p3_ = static_cast<Unk_e3d620_Self_70**>(a3);
