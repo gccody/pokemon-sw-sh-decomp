@@ -77,7 +77,7 @@ struct Unk_69c1e0 {
 };
 PKMN_OFFSET_ASSERT(Unk_69c1e0, field_50, 0x50);
 
-void Unk_69b100(void*, u32, void*, f32, f32, void*, void*);
+bool Unk_69b100(void*, u32, void*, void*, void*, f32, f32);
 
 // 0x710069c1e0
 void Unk_69c1e0_call(const Unk_69c1e0* self,
@@ -87,7 +87,7 @@ void Unk_69c1e0_call(const Unk_69c1e0* self,
                      f32 arg4,
                      void* arg5,
                      void* arg6) {
-    Unk_69b100(self->field_50, value, arg2, arg3, arg4, arg5, arg6);
+    Unk_69b100(self->field_50, value, arg2, arg5, arg6, arg3, arg4);
 }
 
 struct Unk_69c250_50 {
