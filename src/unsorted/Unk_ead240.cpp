@@ -6,6 +6,7 @@
 // (field_60), and what tells whether it's there: through a weak reference
 // (field_170) to another object that has it, or in the holder's own object.
 // Placeholder names: rename once the classes are known.
+#include "gflib3/Unk_5e2bc0.h"
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_1106320.h"
 #include "unsorted/Unk_23f4660.h"
@@ -45,7 +46,6 @@ extern template Unk_239a418_Ref<Unk_27e0a38> Unk_Lock<Unk_27e0a38>(Unk_239a418_H
 const u8* Unk_101b7d0(Unk_27e0a38* self);
 
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 // 0x71008c2c10 (not decompiled): the name of a file.

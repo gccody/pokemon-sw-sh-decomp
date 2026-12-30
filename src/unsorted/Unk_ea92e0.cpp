@@ -53,9 +53,7 @@ PKMN_OFFSET_ASSERT(Unk_ea92e0, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_ea92e0, field_120, 0x120);
 
 // Registers a holder of the object with it (0x71005e2930, not decompiled).
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 

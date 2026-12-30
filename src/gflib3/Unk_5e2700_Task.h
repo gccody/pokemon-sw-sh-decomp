@@ -50,10 +50,11 @@ PKMN_SIZE_ASSERT(Unk_239a360_Weak, 0x10);
 // handle's object count isn't zero).
 bool Unk_5e3aa0(const Unk_239a360_Weak* weak);
 
-// What's told when the object is done (slot 0).
+// What's told when the object is done (slot 0), or when one is added (slot 1).
 class Unk_239a360_Listener {
 public:
     virtual void vf0();
+    virtual void vf1();
 };
 
 // The member at +0x90 (0x18 bytes), which 0x71005e6090 hands its +0x10 to

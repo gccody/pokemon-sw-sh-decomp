@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_2399fa8;
@@ -341,7 +342,6 @@ struct Unk_a6abf0_Local40_18 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_a6abf0_Local40_18, field_48, 0x48);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 void Unk_140b690(u64, void*, u32);
 Unk_9fb5d0_Local60 Unk_956390(u64, u32);

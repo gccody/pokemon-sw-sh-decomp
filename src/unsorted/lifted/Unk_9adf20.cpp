@@ -188,8 +188,6 @@ struct Unk_9adf20_Local58_8 {
 };
 PKMN_OFFSET_ASSERT(Unk_9adf20_Local58_8, field_48, 0x48);
 Unk_9adf20_Local88 Unk_957d20(u64, u32, u32);
-void Unk_5e2930(Unk_239a418*, void*, u32);
-void Unk_5e26a0(Unk_239a418*);
 extern Unk_239a528* Unk_24ba738;
 
 // 0x71009adf20

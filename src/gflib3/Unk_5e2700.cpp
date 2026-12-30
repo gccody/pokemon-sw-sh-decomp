@@ -4,6 +4,7 @@
 // src/gflib3/Unk_239a4c0.h): the functions of their vtables. Each one's
 // first out-of-line virtual function is its key function, so their vtables,
 // inline destructors and their thunks are emitted here.
+#include "gflib3/Unk_239a360.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_239a4c0.h"
 #include "gflib3/Unk_5e2700_Task.h"
@@ -88,10 +89,8 @@ Unk_239a360_Weak* Unk_5e25c0(Unk_239a360_Self* self) {
     return Unk_5e3aa0(&self->field_160) ? &self->field_160 : nullptr;
 }
 
-struct Unk_239a418;
 // 0x71005e26a0: waits until it's done.
-void Unk_5e26a0(Unk_239a418* object) {
-    Unk_239a360_Self* self = reinterpret_cast<Unk_239a360_Self*>(object);
+void Unk_5e26a0(Unk_239a360* self) {
     nn::os::LockMutex(&self->field_130);
     while (!self->field_170)
         nn::os::WaitConditionVariable(&self->field_150, &self->field_130);
@@ -100,7 +99,7 @@ void Unk_5e26a0(Unk_239a418* object) {
 
 // 0x71005e25f0: Unk_239a360's vf3, destroy and free once it's done.
 void Unk_5e25f0(Unk_239a360_Self* self) {
-    Unk_5e26a0(self);
+    Unk_5e26a0(reinterpret_cast<Unk_239a360*>(self));
     Unk_5e5020(Unk_24ba738, self);
     Unk_239a418_Allocator* allocator = self->field_8;
     u64 arg1 = self->field_10;

@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_2399fa8;
@@ -120,7 +121,6 @@ struct Unk_13e5d60_Local60__20 {
 };
 PKMN_OFFSET_ASSERT(Unk_13e5d60_Local60__20, field_48, 0x48);
 Unk_13e5d60_Local60_ Unk_8c2c10(const Unk_11069b0_String&);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_13e4800(Unk_2435f38*);
 extern void* Unk_24ba738;
 extern u8 Unk_1b14200;

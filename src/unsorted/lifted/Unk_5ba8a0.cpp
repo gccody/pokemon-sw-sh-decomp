@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 inline u64 Unk_Hash(const char* name, u64 hash = 0xcbf29ce484222645) {
     for (; *name != '\0'; ++name)
         hash = (hash ^ static_cast<u8>(*name)) * 0x100000001b3;
@@ -47,7 +49,6 @@ extern "C" unsigned long strlen(const char*);
 Unk_5ba8a0_Return Unk_5bbe70(void*, u64, u64);
 void* Unk_5ba8e0(void*, void*);
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418*);
 bool Unk_5ba880(void*, void*);
 
 // 0x71005ba8a0

@@ -3,6 +3,7 @@
 // constructor, its setter and its first accessors (src/unsorted/unk_761f70/
 // Unk_7814e0.h).
 #include "unsorted/unk_761f70/Unk_7814e0.h"
+#include "gflib3/Unk_5e2bc0.h"
 
 #include "gflib3/Unk_239a360.h"
 #include "unsorted/Unk_239a528_Load.h"
@@ -13,9 +14,7 @@ class Unk_2399fa8;
 // The name of the data of holder `index` (0x710076cc90, not decompiled).
 Unk_23f4660_Name Unk_76cc90(s32 index);
 // Registers a holder of the object with it (0x71005e2930, not decompiled).
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418* object);
 
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;

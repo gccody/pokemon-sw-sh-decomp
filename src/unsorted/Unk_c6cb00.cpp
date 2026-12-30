@@ -16,12 +16,11 @@
 
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23dcdd0.h"
 #include "unsorted/Unk_2771620.h"
 #include "unsorted/Unk_c6e010_Callable.h"
-
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 
 // What Unk_e92940 and the three functions after it are: the archive's own
 // callable, which captures the archive.
