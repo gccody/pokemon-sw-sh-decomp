@@ -732,5 +732,6 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1754, 0x1754);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1760, 0x1760);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17a0, 0x17a0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17d4, 0x17d4);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17d5, 0x17d5);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_17e0, 0x17e0);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_1f40, 0x1f40);
