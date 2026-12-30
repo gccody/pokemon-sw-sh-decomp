@@ -42,7 +42,6 @@ struct Unk_AllocArray : A {
     u32 field_c;  // reserved
 
     Unk_AllocArray() : field_0(nullptr), field_8(0), field_c(0) {}
-    ~Unk_AllocArray() { Term(); }
 
     u32 Length() const { return field_8; }
 

@@ -82,7 +82,7 @@ u32 Unk_347c90(Unk_3476d0_Self* self, const Unk_3476d0_Data* data, Unk_3476d0_Ou
     }
     if (result == 1) {
         Unk_37c450_Device* device = Unk_37d390();
-        if (before == nullptr || (device != nullptr && device->field_58 == 0 && node == before))
+        if (before == nullptr || (device != nullptr && device->field_58.field_0 == 0 && node == before))
             Unk_347c90_SetUp();
         Unk_3476d0_Obj** slot = out->field_60.AddLast();
         if (slot != nullptr)

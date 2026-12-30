@@ -10,7 +10,9 @@ extern "C" void* memcpy(void* dest, const void* src, size_t size);
 // The set, with the name Unk_3d08c0.cpp has for it. Its keys are objects'
 // addresses, kept as integers: the items are copied as integers when the
 // array grows.
-struct Unk_3d08c0_Set : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>> {};
+struct Unk_3d08c0_Set : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>> {
+    ~Unk_3d08c0_Set() { Term(); }
+};
 PKMN_SIZE_ASSERT(Unk_3d08c0_Set, 0x18);
 
 // 0x710036a200
