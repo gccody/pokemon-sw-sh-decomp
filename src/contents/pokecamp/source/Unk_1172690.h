@@ -38,6 +38,9 @@ public:
 // 0x710241c3d0).
 class Unk_241c3c0 : public Unk_239a418 {
 public:
+    // Defined by the files that lock to it.
+    static const Unk_239a418_Type* Unk_GetType();
+
     ~Unk_241c3c0() override;
     const Unk_239a418_Type* vf_type() override;
 };
