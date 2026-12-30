@@ -198,7 +198,8 @@ struct Unk_23c0790 {
 u64 Unk_e7c0f0(void*, void*, u64);
 Unk_239a418_Ref<Unk_93d7d0_Local60_0> Unk_78f150(void*);
 Unk_239a418_Ref<Unk_93d7d0_Local38_0> Unk_ee78c0(const Unk_ee72b0_Owner*);
-void Unk_794e80(void*);
+class Unk_23f44d8;
+Unk_23f44d8* Unk_794e80(void*);
 void Unk_78f240(void*);
 Unk_93db10_Result* Unk_93db10(void*);
 void Unk_e7e890(void*, void*, u32);

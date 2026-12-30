@@ -206,7 +206,8 @@ struct Unk_2426fc8 {
 void Unk_e7c0f0(void*, void*, u64);
 Unk_239a418_Ref<void> Unk_78f150(void*);
 void Unk_1254d50(void*);
-void Unk_794e80(void*);
+class Unk_23f44d8;
+Unk_23f44d8* Unk_794e80(void*);
 void Unk_78f240(void*);
 void Unk_e7e890(void*, void*, u32);
 namespace nn {

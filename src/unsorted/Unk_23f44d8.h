@@ -38,7 +38,7 @@ PKMN_SIZE_ASSERT(Unk_9128b0_Slot, 0x190);
 void Unk_e7e5e0(void* fonts);
 
 // vtable 0x71023f44d8.
-class Unk_23f44d8 {
+class Unk_23f44d8 final {
 public:
     explicit Unk_23f44d8(Unk_239a418_Allocator* allocator = nullptr) : field_8(allocator) {}
     ~Unk_23f44d8() { Unk_e7e5e0(this); }

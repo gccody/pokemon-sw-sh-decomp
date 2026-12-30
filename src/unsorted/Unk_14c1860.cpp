@@ -3,8 +3,7 @@
 // The step of a UI scene (src/unsorted/unk_14b14a0/Unk_14bf050.cpp) that loads its big font.
 // Placeholder names: rename once the class is known.
 #include "contents/common/app_start.h"
-#include "unsorted/Unk_23f44d8.h"
-#include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_794e80.h"
 
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal& path);
 bool Unk_e7e550(void* fonts);
@@ -13,17 +12,6 @@ bool Unk_e7e550(void* fonts);
 extern const Unk_5cfad0_Literal Unk_2443270 __attribute__((visibility("hidden")));
 // The name it gets.
 extern const char* Unk_24431e8;
-
-// Unk_2771620_MakeUnique with its result made while the allocator is current.
-template <class T, class... Args>
-inline std::unique_ptr<T, Unk_23f4660_Deleter> Unk_MakeUnique(Unk_239a418_Allocator* allocator,
-                                                              Args&&... args) {
-    void* p = allocator->vf2(sizeof(T), alignof(T));
-    Unk_2771620_Scope scope(allocator);
-    return std::unique_ptr<T, Unk_23f4660_Deleter>(
-        ::new (p) T(std::forward<Args>(args)...),
-        Unk_23f4660_Deleter{allocator, sizeof(T), alignof(T)});
-}
 
 struct Unk_14c1860_Texts {
     u8 _0[0xa8];
@@ -56,7 +44,7 @@ struct Unk_14c1860_Step {
 u32 Unk_14c1860(Unk_14c1860_Self* self, Unk_14c1860_Step* step) {
     switch (step->field_1) {
         case 0:
-            self->field_1b8 = Unk_MakeUnique<Unk_23f44d8>(self->field_30, self->field_30);
+            self->field_1b8 = Unk_794e80_MakeUnique<Unk_23f44d8>(self->field_30, self->field_30);
             self->field_1b0->field_a8 = self->field_1b8.get();
             ++step->field_1;
         // Fall through.
