@@ -102,28 +102,21 @@ struct Unk_24bb9a0_T {
     ~Unk_24bb9a0_T();
 
     Unk_KeyArray<u32, Unk_24bb9a0_Value> field_0;
-    nn::os::MutexType field_10;
+    nn::os::Mutex field_10;
 };
 PKMN_OFFSET_ASSERT(Unk_24bb9a0_T, field_10, 0x10);
 PKMN_SIZE_ASSERT(Unk_24bb9a0_T, 0x30);
 
 // 0x710031b500
-// NON_MATCHING: the original adds 0x10 to x0 after the zeroing store; here
-// the add is folded into the store as a post-index (or, with the members
-// assigned one by one, computed in another register before it).
-Unk_24bb9a0_T::Unk_24bb9a0_T() : field_0() {
-    nn::os::InitializeMutex(&field_10, true, 0);
-}
+Unk_24bb9a0_T::Unk_24bb9a0_T() : field_0(), field_10(true) {}
 
 // 0x710031b520
-Unk_24bb9a0_T::~Unk_24bb9a0_T() {
-    nn::os::FinalizeMutex(&field_10);
-}
+Unk_24bb9a0_T::~Unk_24bb9a0_T() = default;
 
 // 0x710031b580: adds an entry for `id`, or clears the one there: 1, or 2
 // without memory
 u32 Unk_31b580(Unk_24bb9a0_T* self, u32 id) {
-    nn::os::LockMutex(&self->field_10);
+    self->field_10.Lock();
     u32 result;
     Unk_24bb9a0_Value* value = self->field_0.Set(id);
     if (value != nullptr) {
@@ -133,24 +126,24 @@ u32 Unk_31b580(Unk_24bb9a0_T* self, u32 id) {
     } else {
         result = 2;
     }
-    nn::os::UnlockMutex(&self->field_10);
+    self->field_10.Unlock();
     return result;
 }
 
 // 0x710031b7b0: sets the entry of `id`
 void Unk_31b7b0(Unk_24bb9a0_T* self, u32 id, void* data) {
-    nn::os::LockMutex(&self->field_10);
+    self->field_10.Lock();
     Unk_24bb9a0_Value* value = self->field_0.Exists(id);
     if (value != nullptr) {
         memcpy(value->field_0, data, sizeof(value->field_0));
         value->field_28 = nn::os::GetSystemTick();
     }
-    nn::os::UnlockMutex(&self->field_10);
+    self->field_10.Unlock();
 }
 
 // 0x710031b860: removes the entry of `id`
 void Unk_31b860(Unk_24bb9a0_T* self, u32 id) {
-    nn::os::LockMutex(&self->field_10);
+    self->field_10.Lock();
     self->field_0.Unset(id);
-    nn::os::UnlockMutex(&self->field_10);
+    self->field_10.Unlock();
 }
