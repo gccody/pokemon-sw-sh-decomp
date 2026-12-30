@@ -109,7 +109,7 @@ inline Unk_23823a0::Unk_23823a0(Unk_387b30_Local90& l0) : Unk_23823a0_Parent(l0)
 }
 
 // 0x7100387b30
-u32 Unk_387b30(void* a0, u64 a1, void* a2, u32 a3) {
+u32 Unk_387b30(void* a0, u64 a1, void* a2, u16 a3) {
     Unk_387b30_Self* self = static_cast<Unk_387b30_Self*>(a0);
     Unk_387b30_Arg2_0_0*** p2_ = static_cast<Unk_387b30_Arg2_0_0***>(a2);
     u32 v0 = self->field_9c;
@@ -128,7 +128,7 @@ u32 Unk_387b30(void* a0, u64 a1, void* a2, u32 a3) {
     l0.field_20 = -1;
     l0.field_28 = 0;
     new (r0) Unk_23823a0(l0);
-    Unk_381030(r0, self, a1, static_cast<u16>(a3), v3, v1);
+    Unk_381030(r0, self, a1, a3, v3, v1);
     Unk_387b30_Self_70* p0 = self->field_70;
     Unk_387b30_Self_70_0* p1 = p0->field_0;
     u32 v4 = p0->field_8;
