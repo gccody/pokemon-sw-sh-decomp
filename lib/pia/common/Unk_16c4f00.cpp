@@ -32,7 +32,6 @@ PKMN_OFFSET_ASSERT(Unk_16c4f00_Self, field_438, 0x438);
 PKMN_OFFSET_ASSERT(Unk_16c4f00_Self, field_638, 0x638);
 
 // 0x71016c4f00
-// NON_MATCHING: the operands of the last test are the other way round.
 bool Unk_16c4f00(void* a0) {
     auto* self = static_cast<Unk_16c4f00_Self*>(a0);
     u32 needed = 0xf8000;
@@ -46,7 +45,7 @@ bool Unk_16c4f00(void* a0) {
         needed |= 0x4000000;
     }
     if (self->field_438.GetLength() != 0) {
-        needed |= 0x800000;
+        return ((needed | 0x800000) & self->field_638) != 0;
     }
     return (needed & self->field_638) != 0;
 }

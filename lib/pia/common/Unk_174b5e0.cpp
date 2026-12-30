@@ -69,13 +69,15 @@ Unk_165e060 SendThreadStream::Unk_174b620(Unk_174b620_arg1* buffer, u32 arg2, u3
 }
 
 // 0x710174b7a0
-// NON_MATCHING: block layout: the original tests the packet once, after both calls, and keeps
-// the error return last; the same instructions otherwise.
 Unk_165e060 SendThreadStream::vf1() {
-    Unk_1660390* packet =
-        field_30.field_10 > 0 ? Unk_173bb40(&field_30, 0) : Unk_173bc90(&field_30);
-    if (packet == nullptr) {
-        return Unk_165e060Value<0x2c09>();
+    Unk_1660390* packet;
+    if (field_30.field_10 > 0) {
+        packet = Unk_173bb40(&field_30, 0);
+    } else {
+        packet = Unk_173bc90(&field_30);
+        if (packet == nullptr) {
+            return Unk_165e060Value<0x2c09>();
+        }
     }
     packet->Unk_1660040();
     field_4f8++;
