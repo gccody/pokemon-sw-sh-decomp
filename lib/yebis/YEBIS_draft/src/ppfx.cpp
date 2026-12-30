@@ -338,13 +338,13 @@ void Unk_4182e0_call(void* /*unused*/, u32 value) {
 
 void Unk_4276e0(u64, f32, f32, f32, f32, f32);
 // 0x71004182f0
-void Unk_4182f0_call(f32 a, f32 b, f32 c, f32 d, f32 e) {
+void Unk_4182f0_call(void* /*unused*/, f32 a, f32 b, f32 c, f32 d, f32 e) {
     Unk_4276e0(reinterpret_cast<u64>(s_pSinglePostEffect), a, b, c, d, e);
 }
 
 void Unk_427760(u64, f32, f32, f32, f32, f32);
 // 0x7100418300
-void Unk_418300_call(f32 a, f32 b, f32 c, f32 d, f32 e) {
+void Unk_418300_call(void* /*unused*/, f32 a, f32 b, f32 c, f32 d, f32 e) {
     Unk_427760(reinterpret_cast<u64>(s_pSinglePostEffect), a, b, c, d, e);
 }
 
@@ -397,7 +397,7 @@ void Unk_418380_call(void* /*unused*/, const PPFX::Unk_Rect* value, f32 a, f32 b
 
 void Unk_423b50(u64, f32, f32);
 // 0x7100418390
-void Unk_418390_call(f32 a, f32 b) {
+void Unk_418390_call(void* /*unused*/, f32 a, f32 b) {
     Unk_423b50(reinterpret_cast<u64>(s_pSinglePostEffect), a, b);
 }
 
@@ -408,7 +408,7 @@ void Unk_4183a0(void*, bool enable) {
 
 void Unk_428ec0(u64, f32, f32, f32);
 // 0x71004183b0
-void Unk_4183b0_call(f32 a, f32 b, f32 c) {
+void Unk_4183b0_call(void* /*unused*/, f32 a, f32 b, f32 c) {
     Unk_428ec0(reinterpret_cast<u64>(s_pSinglePostEffect), a, b, c);
 }
 
@@ -418,10 +418,10 @@ void Unk_4183c0_call(void* /*unused*/, s32 value, bool arg2) {
     Unk_424740(reinterpret_cast<u64>(s_pSinglePostEffect), value, arg2);
 }
 
-void Unk_429dc0(u64, u32);
+f32 Unk_429dc0(u64, u32);
 // 0x71004183d0
-void Unk_4183d0_call(void* /*unused*/, u32 value) {
-    Unk_429dc0(reinterpret_cast<u64>(s_pSinglePostEffect), value);
+f32 Unk_4183d0_call(void* /*unused*/, u32 value) {
+    return Unk_429dc0(reinterpret_cast<u64>(s_pSinglePostEffect), value);
 }
 
 void Unk_424b20(u64, s32, f32, f32);
@@ -456,13 +456,13 @@ s32 Unk_418420_call(void* /*unused*/, s32 view, f32 a, f32 b, f32 c, f32 d, f32 
 
 void Unk_425170(u64, s32, bool);
 // 0x7100418430
-void Unk_418430_call(void* /*unused*/, u64 value, bool arg2) {
+void Unk_418430_call(void* /*unused*/, s32 value, bool arg2) {
     Unk_425170(reinterpret_cast<u64>(s_pSinglePostEffect), value, arg2);
 }
 
 // 0x7100418440
-void Unk_418440_call(void* /*unused*/, u32 value) {
-    Unk_429e60(reinterpret_cast<u64>(s_pSinglePostEffect), value);
+f32 Unk_418440_call(void* /*unused*/, u32 value) {
+    return Unk_429e60(reinterpret_cast<u64>(s_pSinglePostEffect), value);
 }
 
 void Unk_423e20(u64, u32);
@@ -569,13 +569,13 @@ void Unk_4185b0_call(void* /*unused*/, u32 value) {
 
 void Unk_424240(u64, u32, f32, f32, f32, f32);
 // 0x71004185c0
-void Unk_4185c0_call(f32 a, f32 b, f32 c, f32 d) {
+void Unk_4185c0_call(void* /*unused*/, f32 a, f32 b, f32 c, f32 d) {
     Unk_424240(reinterpret_cast<u64>(s_pSinglePostEffect), 0, a, b, c, d);
 }
 
 void Unk_4253e0(u64, f32, f32, f32, f32);
 // 0x71004185d0
-void Unk_4185d0_call(f32 a, f32 b, f32 c, f32 d) {
+void Unk_4185d0_call(void* /*unused*/, f32 a, f32 b, f32 c, f32 d) {
     Unk_4253e0(reinterpret_cast<u64>(s_pSinglePostEffect), a, b, c, d);
 }
 
@@ -627,7 +627,7 @@ void Unk_418710_call(void* /*unused*/, const PPFX::Unk_Rect* value, u32 arg2, u3
 
 void Unk_423cd0(u64, f32, f32);
 // 0x7100418720
-void Unk_418720_call(f32 a, f32 b) {
+void Unk_418720_call(void* /*unused*/, f32 a, f32 b) {
     Unk_423cd0(reinterpret_cast<u64>(s_pSinglePostEffect), a, b);
 }
 
@@ -639,7 +639,7 @@ void Unk_418730(void*, u32 arg1, const void* object) {
 
 void Unk_43a400(u64);
 // 0x7100418770
-void Unk_418770_call() {
+void Unk_418770_call(void* /*unused*/) {
     Unk_43a400(reinterpret_cast<u64>(s_pSinglePostEffect));
 }
 
