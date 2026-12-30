@@ -51,7 +51,7 @@ struct Unk_24bd028_Data_0_40 {
 PKMN_OFFSET_ASSERT(Unk_24bd028_Data_0_40, field_30, 0x30);
 void Unk_396310(void*);
 template <class T0> struct Unk_Registered { static Unk_24bcfe0_Data s_list; };
-void Unk_386bc0(void*, void*, void*, u32);
+void Unk_386bc0(void*, void*, void*, bool);
 extern Unk_24bd028_Data_0* Unk_24bd028 __attribute__((visibility("hidden")));
 
 // 0x71003995b0
@@ -89,7 +89,7 @@ void Unk_3a46f0(u64 a0) {
             u64 l0;
             l0 = static_cast<u64>(-1);
             if (p2 != nullptr) {
-                Unk_386bc0(p2, p1, &l0, 1);
+                Unk_386bc0(p2, p1, &l0, true);
                 p1->field_40 = nullptr;
             }
         }
