@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "unsorted/Unk_12efb40.h"
 #include <types.h>
 
 struct Unk_12fe070;
@@ -103,8 +104,8 @@ void Unk_12fe070_call(Unk_12fe070*);
 extern Unk_27ef230_Data Unk_27ef230 __attribute__((visibility("hidden")));
 extern "C" void* __dso_handle __attribute__((visibility("hidden")));
 
-// 0x71012efb40
-bool Unk_12efb40(void*, void* a1, void* a2) {
+// 0x71012efb40 (Shield 0x71012efb70)
+bool Unk_12efb40(Unk_12efb40_Empty, void* a1, void* a2) {
     Unk_12efb40_Arg1* p1_ = static_cast<Unk_12efb40_Arg1*>(a1);
     Unk_12efb40_Arg2* p2_ = static_cast<Unk_12efb40_Arg2*>(a2);
     Unk_12f6d30_Return r0 = Unk_12f6d30(p1_);

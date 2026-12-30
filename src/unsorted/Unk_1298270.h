@@ -65,7 +65,6 @@ public:
     s32 Unk_129e8f0(s32 index, s32 hours);      // exp_%dh
     u8 Unk_129ecd0(s32 index, s32 slot);        // type%d, from 1
     f32 Unk_129ebf0(s32 index, s32 kind);       // exp_bonus_factor_0..2
-    s32 Unk_129f550();                          // initialJob's value
     s32 Unk_129f310(u32 count);                 // jobCounts
     Unk_11069b0_String Unk_129ed90_Flag(s32 index) {
         Unk_1106320_Node job = field_120.Unk_1106320(index);
@@ -107,3 +106,6 @@ PKMN_OFFSET_ASSERT(Unk_1298270_Jobs, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_1298270_Jobs, field_120, 0x120);
 PKMN_OFFSET_ASSERT(Unk_1298270_Jobs, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_1298270_Jobs, field_3dc, 0x3dc);
+
+// 0x710129f550: initialJob's value. It takes the jobs as a plain pointer, as Unk_129e260 does.
+s32 Unk_129f550(void* self);
