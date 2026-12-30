@@ -55,6 +55,38 @@ void Unk_a6a5f0_call(const Unk_a6a5f0*, Unk_a6a5f0_arg1*) __attribute__((visibil
 void Unk_a6a620_set(Unk_a6a620*, Unk_a6a620_arg1*) __attribute__((visibility("hidden")));
 void Unk_954870(void* self, void* env);
 
+void Unk_a6bd20(void*) __attribute__((visibility("hidden")));
+void Unk_a6bf80_update() __attribute__((visibility("hidden")));
+struct Unk_a6bf90;
+struct Unk_a6bf90_arg1;
+void Unk_a6bf90_set(const Unk_a6bf90*, Unk_a6bf90_arg1*) __attribute__((visibility("hidden")));
+struct Unk_a6bfa0;
+struct Unk_a6bfa0_arg1;
+void Unk_a6bfa0_set(const Unk_a6bfa0*, Unk_a6bfa0_arg1*) __attribute__((visibility("hidden")));
+struct Unk_ed29e0;
+struct Unk_ed32f0;
+class Unk_9a7a90_Result {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14(bool on, u32 arg);
+};
+Unk_9a7a90_Result* Unk_ed29e0_get(const Unk_ed29e0* env);
+void Unk_ed32f0_call(const Unk_ed32f0* env, bool on);
+void Unk_ed3e60(void* env, bool on);
+
 // A vector's x, y and z, the fourth 0.
 inline float32x4_t Unk_23c4ef0_Xyz(float32x4_t vec) {
     return vcombine_f32(vget_low_f32(vec), float32x2_t{vgetq_lane_f32(vec, 2), 0.0f});
@@ -208,4 +240,47 @@ void Unk_a57840(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
         Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
         list.m_ptr->Unk_142a660(object, 0x40);
     }
+}
+
+// An environment, held only for a call.
+typedef Unk_239a418_Ref2<Unk_ed32d0_Env> Unk_ed32d0_Held;
+inline Unk_9a7a90_Result* Unk_ed32d0_Get(const Unk_ed32d0_Env* env) {
+    return Unk_ed29e0_get(reinterpret_cast<const Unk_ed29e0*>(env));
+}
+
+// 0x7100a603c0
+void Unk_a603c0(void* seq, Unk_23c4ef0_Owner* owner, const u64* cmd) {
+    s32 length = Unk_23c4ef0_Frames(cmd);
+    s32 frames = length / 2;
+    Unk_a572a0_New maker;
+    u32 which;
+    bool on2;
+    bool on1;
+    bool on3;
+    Unk_23c4ef0_ReadS32(seq, reinterpret_cast<s32*>(&which));
+    Unk_23c4ef0_ReadBool(seq, &on2);
+    Unk_23c4ef0_ReadBool(seq, &on1);
+    Unk_23c4ef0_ReadBool(seq, &on3);
+    if (frames == 0)
+        return;
+    if (which <= 1) {
+        Unk_239a418_Ref<Unk_ed32d0_Env> env = Unk_23c4ef0_Env(owner, which == 1);
+        Unk_ed32f0_call(reinterpret_cast<const Unk_ed32f0*>(env.m_ptr), on1);
+        Unk_ed32d0_Get(env.m_ptr)->vf14(on2, 0);
+        Unk_ed3e60(env.m_ptr, on3);
+    } else {
+        Unk_ed32f0_call(
+            reinterpret_cast<const Unk_ed32f0*>(Unk_ed32d0_Held(owner->field_3f8).m_ptr), on1);
+        Unk_ed32d0_Get(Unk_ed32d0_Held(owner->field_3f8).m_ptr)->vf14(on2, 0);
+        Unk_ed3e60(Unk_ed32d0_Held(owner->field_3f8).m_ptr, on3);
+        Unk_ed32f0_call(
+            reinterpret_cast<const Unk_ed32f0*>(Unk_ed32d0_Held(owner->field_400).m_ptr), on1);
+        Unk_ed32d0_Get(Unk_ed32d0_Held(owner->field_400).m_ptr)->vf14(on2, 0);
+        Unk_ed3e60(Unk_ed32d0_Held(owner->field_400).m_ptr, on3);
+    }
+    Unk_23c4ef0_Callable callable(&Unk_a6bd20, &Unk_a6bf80_update, &Unk_a6bf90_set, &Unk_a6bfa0_set,
+                                  Unk_Captures<Unk_23c4ef0_Owner*>{owner});
+    Unk_239a418_Ref<Unk_239a418> object(Unk_a69460(&maker, owner->field_d8, &callable, &frames));
+    Unk_239a418_Ref<Unk_23c4ef0_List> list = owner->field_530;
+    list.m_ptr->Unk_142a660(object, 0x40);
 }
