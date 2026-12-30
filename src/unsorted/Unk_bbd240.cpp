@@ -47,7 +47,6 @@ void Unk_bbd240(void* a0, void* a1, void* a2, void* a3, void* a4, u32 kind) {
     *static_cast<Unk_bbd240_Panes*>(a2) = panes;
 }
 
-// NON_MATCHING: the first two panes are loaded as a pair, not the last two.
 // 0x7100bbfac0
 void Unk_bbfac0(void* a0, void* a1, void* a2, void* a3, void* a4, u32 kind) {
     Unk_bbd240_Self* self = static_cast<Unk_bbd240_Self*>(a0);
@@ -59,7 +58,8 @@ void Unk_bbfac0(void* a0, void* a1, void* a2, void* a3, void* a4, u32 kind) {
     const bool on = self->Unk_On(kind);
     const Unk_bbd240_State state = {self->field_60, nullptr, false, on, false};
     Unk_bbd240_Panes panes;
-    panes.Unk_Set({self->field_70, self->field_78, self->field_80});
+    void* const third = self->field_80;
+    panes.Unk_Set({self->field_70, self->field_78, third});
     *static_cast<Unk_bbd240_State*>(a1) = state;
     *static_cast<Unk_bbd240_Panes*>(a2) = panes;
 }
