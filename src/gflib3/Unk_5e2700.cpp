@@ -77,8 +77,6 @@ void Unk_239a4c0::vf2() {
 void Unk_5e5020(void* owner, void* task);
 extern void* Unk_24ba738;
 
-// NON_MATCHING: register allocation. The original keeps the temporary's handle
-// and the assigned one in two registers (copied), this in one.
 // 0x71005e2500: sets the weak reference (or clears it).
 void Unk_5e2500(Unk_239a360_Self* self, const Unk_239a360_Weak* weak) {
     self->field_160 = weak ? *weak : Unk_239a360_Weak();

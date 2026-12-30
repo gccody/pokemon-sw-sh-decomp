@@ -81,7 +81,7 @@ Unk_239a418_Ref<T> Unk_Lock(Unk_239a418_Handle* handle);
 
 // 0x71005e3bd0
 Unk_239a418_Ref<Unk_239a360> Unk_5e3bd0(const Unk_239a360_Weak* weak) {
-    if (weak->field_8 == nullptr)
+    if (weak->field_8.m_ptr == nullptr)
         return Unk_239a418_Ref<Unk_239a360>();
-    return Unk_Lock<Unk_239a360>(weak->field_8);
+    return Unk_Lock<Unk_239a360>(weak->field_8.m_ptr);
 }

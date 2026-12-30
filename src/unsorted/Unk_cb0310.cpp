@@ -54,7 +54,8 @@ Unk_23e1050_Depth Unk_ed30f0_call(const Unk_ed30f0* self, void* matrix, void* at
 struct Unk_ed3140_Self;
 s32 Unk_ed3140(Unk_ed3140_Self* self, const float32x4_t* at);
 struct Unk_ed3100_Self;
-void Unk_ed3100(Unk_ed3100_Self* self, u64 matrix, u64 at, u32 level);
+struct Unk_Matrix4;
+void Unk_ed3100(Unk_ed3100_Self* self, const Unk_Matrix4& matrix, const float32x4_t& at, u32 level);
 u64 Unk_ed30d0(void* self, u32 level);
 
 bool Unk_64ece0(void* player, u64 index);
@@ -175,8 +176,8 @@ inline void Unk_cb0600_Draw(void* levels,
                             const Unk_23e1050_Matrix& matrix,
                             const Unk_23e1050_Vector& at,
                             s32 level) {
-    Unk_ed3100(static_cast<Unk_ed3100_Self*>(levels), reinterpret_cast<u64>(&matrix),
-               reinterpret_cast<u64>(&at), level);
+    Unk_ed3100(static_cast<Unk_ed3100_Self*>(levels), reinterpret_cast<const Unk_Matrix4&>(matrix),
+               reinterpret_cast<const float32x4_t&>(at), level);
 }
 
 // 0x7100cb0600
