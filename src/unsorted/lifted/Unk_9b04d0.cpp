@@ -163,6 +163,7 @@ struct Unk_23a8158 {
     virtual void vf7();
     Unk_23a8158() {}
 };
+class Unk_23c4b50;
 struct Unk_9b08d0_Self_4a8;
 struct Unk_9b08d0_Arg1 {
     virtual void vf0();
@@ -634,8 +635,8 @@ void Unk_9b04d0(void* a0) {
 }
 
 // 0x71009b08d0
-void Unk_9b08d0(void* a0, void* a1, void* a2) {
-    Unk_9b08d0_Self* self = static_cast<Unk_9b08d0_Self*>(a0);
+void Unk_9b08d0(Unk_23c4b50* a0, void* a1, void* a2) {
+    Unk_9b08d0_Self* self = reinterpret_cast<Unk_9b08d0_Self*>(a0);
     Unk_9b08d0_Arg1* p1_ = static_cast<Unk_9b08d0_Arg1*>(a1);
     Unk_974630(self, 0);
     Unk_9b08d0_Self_4a8* r0 = p1_->vf2(0x10, 8);
