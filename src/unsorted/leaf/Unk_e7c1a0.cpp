@@ -3,6 +3,8 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 extern u64 Unk_24ba638;
 void Unk_c44310(u64, u32);
 
@@ -393,7 +395,6 @@ struct Unk_e87f00 {
 PKMN_OFFSET_ASSERT(Unk_e87f00, field_58, 0x58);
 
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418*);
 
 // 0x7100e87f00
 void Unk_e87f00_call(const Unk_e87f00* self) {
@@ -410,8 +411,6 @@ struct Unk_e88610 {
     void* field_58;
 };
 PKMN_OFFSET_ASSERT(Unk_e88610, field_58, 0x58);
-
-void Unk_5e26a0(Unk_239a418*);
 
 // 0x7100e88610
 void Unk_e88610_call(const Unk_e88610* self) {

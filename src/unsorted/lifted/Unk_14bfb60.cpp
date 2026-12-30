@@ -4,6 +4,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_23a1510;
@@ -463,8 +464,6 @@ void Unk_14d44d0_set(const Unk_14d44d0*, bool);
 void Unk_14d3f20_set(const Unk_14d3f20*, bool);
 void Unk_b33760(const Unk_b33500_Self*, Unk_239a418_Ref<Unk_239a418>, Unk_239a418_Ref<Unk_239a418>);
 bool Unk_1308340(void*);
-void Unk_5e2930(Unk_239a418*, void*, u32);
-void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 void Unk_14da890(void*, u32);
 u32 Unk_765dd0_call(const Unk_765dd0*, u8);

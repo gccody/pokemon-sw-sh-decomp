@@ -1,6 +1,7 @@
 // Scope: common
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 struct Unk_239a418;
@@ -84,7 +85,6 @@ struct Unk_ea7620_Self {
 class Unk_2399fa8;
 template <>
 class Unk_239a418_Ref<Unk_239a360> : public Unk_239a418_Ref<Unk_239a418> {};
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
 static inline s32 Unk_ea7620_FindEmpty(Unk_ea7620_Self* self) {

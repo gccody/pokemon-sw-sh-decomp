@@ -82,6 +82,31 @@ inline void Unk_5e2d80_Remove(Unk_239a360_Listeners& listeners, Unk_239a360_List
         listeners.erase(it);
 }
 
+// Takes the listeners out that were removed while the list was in use.
+template <class T>
+inline void Unk_5e2d80_Sweep(T* self) {
+    for (Unk_239a360_Listener* removed : self->field_e0) {
+        Unk_5e2d80_Remove(self->field_b0, removed);
+    }
+    self->field_e0.clear();
+}
+
+// 0x71005e2930: adds a listener, and tells it at once of what has happened already.
+void Unk_5e2930(Unk_239a360* self, Unk_239a360_Listener* listener, u32 kind) {
+    nn::os::LockMutex(&self->field_110);
+    Unk_5e2d80_Sweep(self);
+    if (std::find(self->field_b0.begin(), self->field_b0.end(), listener) == self->field_b0.end()) {
+        self->field_b0.push_back(listener);
+        auto* data = self->field_a8.m_ptr;
+        if (kind == 2 && data)
+            listener->vf1();
+        else if (kind == 1 && self->field_170)
+            listener->vf0();
+        Unk_5e2d80_Sweep(self);
+    }
+    nn::os::UnlockMutex(&self->field_110);
+}
+
 // 0x71005e2bc0
 void Unk_5e2bc0(Unk_239a360_Self* self, Unk_239a360_Listener* listener) {
     if (nn::os::IsMutexLockedByCurrentThread(&self->field_110)) {
@@ -92,14 +117,10 @@ void Unk_5e2bc0(Unk_239a360_Self* self, Unk_239a360_Listener* listener) {
     auto it = std::find(self->field_b0.begin(), self->field_b0.end(), listener);
     if (it != self->field_b0.end())
         self->field_b0.erase(it);
-    for (Unk_239a360_Listener* removed : self->field_e0) {
-        Unk_5e2d80_Remove(self->field_b0, removed);
-    }
-    self->field_e0.clear();
+    Unk_5e2d80_Sweep(self);
     nn::os::UnlockMutex(&self->field_110);
 }
 
-// NON_MATCHING: `this` and this + 0x130 swap registers; the rest is the same.
 // 0x71005e2d80: marks it done, tells the listeners that weren't removed, and
 // wakes what waits for it.
 void Unk_5e2d80(Unk_239a360_Self* self) {
@@ -111,10 +132,7 @@ void Unk_5e2d80(Unk_239a360_Self* self) {
             self->field_e0.end())
             listener->vf0();
     }
-    for (Unk_239a360_Listener* listener : self->field_e0) {
-        Unk_5e2d80_Remove(self->field_b0, listener);
-    }
-    self->field_e0.clear();
+    Unk_5e2d80_Sweep(self);
     nn::os::BroadcastConditionVariable(&self->field_150);
     nn::os::UnlockMutex(&self->field_130);
     nn::os::UnlockMutex(&self->field_110);

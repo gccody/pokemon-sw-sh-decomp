@@ -1414,7 +1414,6 @@ void Unk_14ab440(u64, u64, f32);
 extern u8 Unk_1f36298 __attribute__((visibility("hidden")));
 void* Unk_691560(void*);
 void Unk_17c1b70_call(Unk_17c1b70*, bool);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 void Unk_17c19e0_set(Unk_17c19e0*);
 Unk_687a20_Result* Unk_687a20(void*, u64);

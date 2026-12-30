@@ -5,6 +5,7 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_23a1db8;
@@ -114,7 +115,6 @@ void Unk_1133b10(void*) __attribute__((visibility("hidden")));
 void Unk_1133c00_update() __attribute__((visibility("hidden")));
 void Unk_1133c10_set(const Unk_1133c10*, Unk_1133c10*) __attribute__((visibility("hidden")));
 void Unk_1133c20_set(const Unk_1133c20*, Unk_1133c20*) __attribute__((visibility("hidden")));
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern void* Unk_24ba738;
 
 // 0x71011326a0

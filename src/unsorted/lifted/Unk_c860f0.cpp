@@ -79,8 +79,6 @@ inline R Unk_Invoke(void* callable, Args... args) {
     void** f = static_cast<void**>(callable);
     return reinterpret_cast<R (*)(void*, Args*...)>(f[0])(f + 4, &args...);
 }
-void Unk_5e2930(Unk_239a418*, void*, u32);
-void Unk_5e26a0(Unk_239a418*);
 struct Unk_Loaded;
 struct Unk_LoadedHolder {
     void* field_0;

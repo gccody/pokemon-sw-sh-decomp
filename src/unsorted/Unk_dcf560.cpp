@@ -1,6 +1,8 @@
 // Scope: common
 #include <stdlib.h>
 #include <types.h>
+
+#include "gflib3/Unk_5e2bc0.h"
 struct Unk_17e9010_Result;
 struct Unk_239a360_Weak;
 struct Unk_239a418;
@@ -244,7 +246,6 @@ PKMN_OFFSET_ASSERT(Unk_dcf560_Self_138_180, field_8, 0x8);
 extern u32 Unk_2771620;
 Unk_dcf560_Local78__ Unk_ee49b0(void*, bool);
 Unk_23f4660_Name Unk_1306f20(const Unk_5cfad0_Literal&);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_14ad840(void*, u64, void*);
 Unk_dcf560_Local78_ Unk_c48c70(void*, void*);
 void Unk_14abc90(Unk_14aaec0_Parts*, void*);

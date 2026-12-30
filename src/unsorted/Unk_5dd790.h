@@ -30,11 +30,8 @@ struct Unk_5dd790_File : Unk_239a418 {
 PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_5dd790_File, field_190, 0x190);
 
-// 0x71005e2930: registers a holder of the object with it.
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
 // 0x71005e26a0: waits until it's loaded (src/gflib3/Unk_5e2700.cpp). Not
 // called after a load with a second argument of 1.
-void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 

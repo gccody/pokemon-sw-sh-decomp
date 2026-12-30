@@ -211,7 +211,6 @@ struct Unk_236d3d8 {
 };
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_9b9070(const char*);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_1307dd0_call(void*, void*, bool);
 namespace nn {
 namespace os {

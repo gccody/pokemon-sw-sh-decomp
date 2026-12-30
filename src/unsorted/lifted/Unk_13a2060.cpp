@@ -202,7 +202,6 @@ struct Unk_236d3d8 {
 };
 extern u32 Unk_2771620;
 Unk_23f4660_Name Unk_8c2c10(const Unk_11069b0_String&);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

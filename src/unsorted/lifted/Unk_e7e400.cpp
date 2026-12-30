@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_239a360;
 struct Unk_239a360_Weak;
 struct Unk_239a418;
@@ -77,7 +79,6 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 extern "C" char* strncpy(char*, const char*, unsigned long);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
 // 0x7100e7e400

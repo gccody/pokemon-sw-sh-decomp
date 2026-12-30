@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 class Unk_2399fa8;
 struct Unk_239a360;
 struct Unk_239a360_Weak;
@@ -169,7 +171,6 @@ bool Unk_768dd0(void*);
 Unk_f94850_Local70 Unk_ece390(u16, u16, bool, u32);
 u32 Unk_7670a0_call(const Unk_762930*);
 Unk_f94850_Locala0 Unk_ece2d0(u16, u16, u32);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 extern Unk_239a528* Unk_24ba738;
 
 // 0x7100f94850

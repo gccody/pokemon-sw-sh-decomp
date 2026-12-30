@@ -10,6 +10,7 @@
 // classes are known.
 #include <nn/os.h>
 
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_23a7ca0_Base.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_5dd790.h"
@@ -85,7 +86,6 @@ static_assert(__builtin_offsetof(Unk_7863b0_Accessor, field_8) == 0x8,
 // The name of the table's file (0x710076d030, not decompiled).
 Unk_23f4660_Name Unk_76d030();
 struct Unk_239a418;
-void Unk_5e26a0(Unk_239a418* object);
 // What loads the data (0x71024ba738).
 extern void* Unk_24ba738;
 

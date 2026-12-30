@@ -1,13 +1,12 @@
 // Scope: common
 #include <types.h>
+#include "gflib3/Unk_5e2bc0.h"
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_23f4660.h"
 
 #include "unsorted/Unk_239a528_Load.h"
 
 class Unk_23a1db8;
-void Unk_5e2930(Unk_239a418* object, void* holder, u32 arg);
-void Unk_5e26a0(Unk_239a418* object);
 struct Unk_96db80_File : Unk_239a418 {
     u8 _60[0x130];
     const u8* field_190;

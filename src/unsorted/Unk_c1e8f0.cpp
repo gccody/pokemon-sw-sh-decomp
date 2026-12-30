@@ -1,5 +1,7 @@
 // Scope: common
 #include <types.h>
+
+#include "gflib3/Unk_5e2bc0.h"
 struct Unk_96a5a0_File;
 struct Unk_b77710_File;
 struct Unk_23a1db8;
@@ -192,7 +194,6 @@ struct Unk_c1e8f0_Self {
 PKMN_OFFSET_ASSERT(Unk_c1e8f0_Self, field_40, 0x40);
 Unk_c1e8f0_Local58 Unk_c1ece0(void*);
 void Unk_5e5560(void*, void*);
-void Unk_5e2930(Unk_239a418*, void*, u32);
 void Unk_c201d0(void*, void*);
 void Unk_c1f910(void*);
 extern Unk_239a528* Unk_24ba738;

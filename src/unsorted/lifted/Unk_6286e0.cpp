@@ -4,6 +4,8 @@
 #include <types.h>
 #include <new>
 
+#include "gflib3/Unk_5e2bc0.h"
+
 struct Unk_236d2e8;
 struct Unk_239a360_Self;
 struct Unk_239a418;
@@ -128,8 +130,6 @@ struct std::__1::__vector_base_common<true> {
 Unk_23f4660_Name Unk_628a10(void*, void*, void*);
 u64 Unk_5e25c0(Unk_239a360_Self*);
 Unk_6286e0_Local68 Unk_62c2a0(void*, u32, void*, u32, u64, u64, void*);
-void Unk_5e2930(Unk_239a418*, void*, u32);
-void Unk_5e26a0(Unk_239a418*);
 extern void* Unk_24ba738;
 
 // 0x71006286e0
