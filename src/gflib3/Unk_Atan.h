@@ -1,6 +1,6 @@
 #pragma once
-// Arc tangents and an arc sine from nn::util's coefficients (AtanCoefficients, an import), in
-// radians. The original has them in full at every call in 0x7100971950 and 0x71009733f0,
+// Arc tangents, an arc sine and an arc cosine from nn::util's coefficients (AtanCoefficients, an
+// import), in radians. The original has them in full at every call (0x7100971950, 0x71009733f0),
 // far over the inliner's threshold: hence always_inline. Placeholder names.
 #include <cmath>
 
@@ -66,4 +66,18 @@ __attribute__((always_inline)) inline f32 Unk_Asin(f32 sine) {
     if (sine < -0.70710677f)
         return -FloatPiDivided2 + Unk_Atan(-std::sqrt(1.0f - sine * sine) / sine);
     return -Unk_Atan(-sine / std::sqrt(1.0f - sine * sine));
+}
+
+// The arc cosine.
+__attribute__((always_inline)) inline f32 Unk_Acos(f32 cosine) {
+    using nn::util::detail::FloatPi;
+    using nn::util::detail::FloatPiDivided2;
+    if (cosine >= 0.0f) {
+        if (cosine > 0.70710677f)
+            return Unk_Atan(std::sqrt(1.0f - cosine * cosine) / cosine);
+        return FloatPiDivided2 - Unk_Atan(cosine / std::sqrt(1.0f - cosine * cosine));
+    }
+    if (cosine < -0.70710677f)
+        return FloatPi - Unk_Atan(-std::sqrt(1.0f - cosine * cosine) / cosine);
+    return FloatPiDivided2 + Unk_Atan(-cosine / std::sqrt(1.0f - cosine * cosine));
 }
