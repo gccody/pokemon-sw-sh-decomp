@@ -114,8 +114,7 @@ bool Unk_1379a10(u64 self, u32 species) {
 }
 
 // 0x7101379a60
-u32 Unk_1379a60(u64 self) {
-    Unk_2432ae0* table = reinterpret_cast<Unk_2432ae0*>(self);
+u32 Unk_1379a60(const Unk_2432ae0* table) {
     u32 count = 0;
     for (int i = 0; i < 400; i++)
         count += table->field_60.field_0[i].field_20_0;

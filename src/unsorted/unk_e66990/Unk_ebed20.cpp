@@ -83,7 +83,8 @@ u32 Unk_137b8b0_getField64(const Unk_137b8b0* self);
 u32 Unk_136e710(u32 index);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 u64 Unk_15b7d30_get(const Unk_15b7d30* self);
-u32 Unk_1379a60(u64 self);
+class Unk_2432ae0;
+u32 Unk_1379a60(const Unk_2432ae0* self);
 
 class Unk_2432ae0 {
 public:
@@ -149,8 +150,8 @@ Unk_ed0030_ListPtr Unk_ebed20(const Unk_ebed20_Self* self) {
         "lang", Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(status.m_ptr))));
     list->push_back(
         Unk_ed0030_Entry("badges", reinterpret_cast<Unk_2432ba8*>(badges.m_ptr)->Unk_137b970()));
-    list->push_back(
-        Unk_ed0030_Entry("pokedex_cap", Unk_1379a60(reinterpret_cast<u64>(pokedex.m_ptr))));
+    list->push_back(Unk_ed0030_Entry(
+        "pokedex_cap", Unk_1379a60(reinterpret_cast<const Unk_2432ae0*>(pokedex.m_ptr))));
     list->push_back(Unk_ed0030_Entry("play_time", minutesPlayed));
     list->push_back(Unk_ed0030_Entry("etcflag", u64{0}));
     list->push_back(Unk_ed0030_Entry("tv_mobile", system->field_350));
@@ -250,8 +251,8 @@ Unk_ed0030_ListPtr Unk_ecaf40(const Unk_ecaf40_Self* self) {
     list->push_back(Unk_ed0030_Entry("last_reporttime", reported));
     list->push_back(Unk_ed0030_Entry("dex_faund",
                                      reinterpret_cast<Unk_2432ae0*>(pokedex.m_ptr)->Unk_1379c20()));
-    list->push_back(
-        Unk_ed0030_Entry("dex_capture", Unk_1379a60(reinterpret_cast<u64>(pokedex.m_ptr))));
+    list->push_back(Unk_ed0030_Entry(
+        "dex_capture", Unk_1379a60(reinterpret_cast<const Unk_2432ae0*>(pokedex.m_ptr))));
     {
         u64 monsNo[6] = {};
         u64 formNo[6] = {};
