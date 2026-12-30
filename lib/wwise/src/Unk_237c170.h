@@ -667,7 +667,9 @@ public:
     u8 field_b0_6 : 2;
     u8 : 0;
     u8 field_b1_0 : 4;
-    u8 field_b1_4 : 3;
+    u8 field_b1_4 : 1;
+    u8 field_b1_5 : 1;
+    u8 field_b1_6 : 1;
     u8 field_b1_7 : 1;
 };
 PKMN_SIZE_ASSERT(Unk_2381d78, 0xb8);
