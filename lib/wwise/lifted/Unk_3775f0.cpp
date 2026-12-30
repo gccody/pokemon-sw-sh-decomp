@@ -823,10 +823,12 @@ struct Unk_3845d0_Self {
     u8 _0[0x70];
     Unk_3845d0_Self_70* field_70;
     u8 _78[0x24];
-    u32 field_9c;
+    u32 field_9c_0 : 11;
+    u32 field_9c_11 : 1;
+    u32 field_9c_12 : 20;
 };
 PKMN_OFFSET_ASSERT(Unk_3845d0_Self, field_70, 0x70);
-PKMN_OFFSET_ASSERT(Unk_3845d0_Self, field_9c, 0x9c);
+PKMN_SIZE_ASSERT(Unk_3845d0_Self, 0xa0);
 struct Unk_3845d0_Self_70_0_8 {
     u8 _0[0x5b];
     bool field_5b;
@@ -1457,39 +1459,19 @@ void Unk_3840e0(void* a0, void* a1, void* a2) {
 }
 
 // 0x71003845d0
-void Unk_3845d0(void* a0, u32 a1) {
+void Unk_3845d0(void* a0, bool a1) {
     Unk_3845d0_Self* self = static_cast<Unk_3845d0_Self*>(a0);
-    u32 v0 = self->field_9c;
-    if (!((a1 ^ v0 >> 0xb) & 1)) {
+    if (((a1 ^ self->field_9c_11) & 1) == 0)
         return;
-    }
-    u32 v1 = a1 & 1;
-    self->field_9c = v0 & -2049 | v1 << 0xb;
-    Unk_3845d0_Self_70* p0 = self->field_70;
-    if (p0 == nullptr) {
+    self->field_9c_11 = a1 ? 1 : 0;
+    if (self->field_70 == nullptr)
         return;
+    self->field_70->field_73 = a1;
+    for (Unk_3845d0_Self_70_0* item = self->field_70->field_0;
+         item != self->field_70->field_0 + self->field_70->field_8; ++item) {
+        if (item->field_8 != nullptr)
+            item->field_8->field_5b = a1;
     }
-    p0->field_73 = v1 != 0;
-    Unk_3845d0_Self_70* p1 = self->field_70;
-    if (p1->field_8 == 0) {
-        return;
-    }
-    Unk_3845d0_Self_70_0* p2 = p1->field_0;
-    Unk_3845d0_Self_70_0* p3 = p2;
-    Unk_3845d0_Self_70* p4 = p1;
-    do {
-        Unk_3845d0_Self_70_0_8* p5 = p3->field_8;
-        Unk_3845d0_Self_70* p7;
-        if (p5 != nullptr) {
-            p5->field_5b = v1 != 0;
-            Unk_3845d0_Self_70* p6 = self->field_70;
-            p7 = p6;
-        } else {
-            p7 = p4;
-        }
-        p3 = p3 + 1;
-        p4 = p7;
-    } while (p3 != &p4->field_0[p4->field_8]);
 }
 
 // 0x7100387370

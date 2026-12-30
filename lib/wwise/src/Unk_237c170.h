@@ -183,7 +183,7 @@ struct Unk_NodeA {
     virtual void vf63(f32 a1, u32 a2, void* a3, void* a4);
     virtual void vf64();
     virtual u32 vf65(u8*& data);
-    virtual void vf66();
+    virtual u32 vf66(u8*& data, u32& size);
     virtual void vf67();
     virtual void* vf68(void* a1);  // 0x71003857d0
     virtual void vf69();
@@ -372,6 +372,26 @@ struct Unk_PropBundle {
         T* prop = FindOrAddProp(id);
         if (prop != nullptr)
             *prop = value;
+    }
+
+    // Reads the set from a sound bank's data.
+    u32 Read(u8*& data) {
+        u32 count = *reinterpret_cast<Id*>(data);
+        data += sizeof(Id);
+        if (count == 0)
+            return 1;
+        u32 offset = ValuesOffset(count);
+        u64 size = count * sizeof(T);
+        u8* set = static_cast<u8*>(Unk_PoolDefault::Alloc(offset + static_cast<u32>(size)));
+        if (set == nullptr)
+            return 2;
+        *reinterpret_cast<Id*>(set) = static_cast<Id>(count);
+        memcpy(set + sizeof(Id), data, count * sizeof(Id));
+        data += count * sizeof(Id);
+        memcpy(set + offset, data, size);
+        data += size;
+        field_0 = set;
+        return 1;
     }
 
     void Term() {

@@ -278,6 +278,7 @@ public:
     }
     u32 Unk_355880();
     void Unk_355c10(Unk_237ff98_Config config);
+    u32 Unk_355d60(u8*& data, u32& size);
 
     Iterator Begin() {
         Iterator it;

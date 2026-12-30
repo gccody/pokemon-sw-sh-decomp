@@ -546,6 +546,52 @@ void Unk_237ff98::Unk_355c10(Unk_237ff98_Config config) {
         Unk_3c5b00_call(field_10);
 }
 
+struct Unk_385430_Node;
+struct Unk_3844a0_Node;
+struct Unk_3825f0;
+u32 Unk_384e80(Unk_385430_Node* self, u8*& data, u32& size);
+void Unk_3844a0(Unk_3844a0_Node* self, bool newest);
+void Unk_3845d0(void* self, bool a1);
+void Unk_3825f0_call(Unk_3825f0* self);
+void Unk_355f60(void* self);
+
+// Reads the node's values from a sound bank's data.
+// 0x7100355d60
+u32 Unk_237ff98::Unk_355d60(u8*& data, u32& size) {
+    field_90.Read(data);
+    u32 result = Unk_384e80(reinterpret_cast<Unk_385430_Node*>(this), data, size);
+    if (result != 1)
+        return result;
+    result = vf66(data, size);
+    if (result != 1)
+        return result;
+    u8 flags = Unk_ReadBank<u8>(data);
+    bool newest = flags & 1;
+    bool second = (flags >> 1) & 1;
+    u32 third = flags >> 2;
+    Unk_3844a0(reinterpret_cast<Unk_3844a0_Node*>(this), newest);
+    Unk_3845d0(this, second);
+    field_9c_0 = Unk_ReadBank<u16>(data);
+    Unk_3825f0_call(reinterpret_cast<Unk_3825f0*>(this));
+    field_9c_30 = third;
+    u32 config = Unk_ReadBank<u32>(data);
+    Unk_355c10(*reinterpret_cast<Unk_237ff98_Config*>(&config));
+    u8 more = Unk_ReadBank<u8>(data);
+    if (more & 1) {
+        field_98_17 = 1;
+        field_98_18 = 1;
+        field_98_19 = 1;
+    } else {
+        field_98_17 = 0;
+        field_98_18 = 0;
+        field_98_19 = 0;
+    }
+    field_164_3 = more >> 1;
+    if ((flags >> 3) & 1)
+        Unk_355f60(this);
+    return 1;
+}
+
 // 0x7100355c80
 Unk_2382098* Unk_237ff98::vf33() {
     if (Unk_3536a0())

@@ -127,7 +127,9 @@ struct Unk_32c5b0_Self {
     u8 _18[0x48];
     f32 field_60;  // decibels
     f32 field_64;  // a level
-    u8 _68[0x98];
+    u8 _68[0x20];
+    f32 field_88;  // decibels
+    u8 _8c[0x74];
     void* field_100;  // an object of what 0x71024bbbf0 points to
     u32 field_108;
     u8 _10c[4];
@@ -136,7 +138,7 @@ struct Unk_32c5b0_Self {
     u8 _130[0x10];
     Unk_32c5b0_Position* field_140;
     void* field_148;  // its node
-    u8 _150[4];
+    f32 field_150;
     u16 field_154_0 : 2;
     u16 field_154_2 : 2;
     u16 field_154_4 : 1;
@@ -147,5 +149,6 @@ struct Unk_32c5b0_Self {
     u16 field_154_11 : 1;
     u16 field_154_12 : 4;
 };
+PKMN_OFFSET_ASSERT(Unk_32c5b0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_32c5b0_Self, field_110, 0x110);
 PKMN_OFFSET_ASSERT(Unk_32c5b0_Self, field_140, 0x140);
