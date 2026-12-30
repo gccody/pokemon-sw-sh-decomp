@@ -3,6 +3,7 @@
 // eases what it has towards its target and gives it to what is drawn.
 // Placeholder names: rename once the classes are known.
 #include <types.h>
+#include <cstring>
 
 #include "unsorted/Unk_23e38a0.h"
 #include "unsorted/Unk_59bee0.h"
@@ -89,6 +90,38 @@ inline void Unk_EasePose(Unk_23e38a0_Pose& now,
                                                  now.field_20, 2),
                                   3);
     now.field_30 = Unk_Ease(kind, from.field_30, to.field_30, rate);
+}
+
+// The saved pose includes the bytes between the vector members. Copy through
+// field_30 in the original's word order, leaving the tail padding untouched.
+inline void Unk_RestorePose(Unk_23e38a0_Pose& dest, const Unk_23e38a0_Pose& source) {
+    auto* out = reinterpret_cast<u8*>(&dest);
+    const auto* in = reinterpret_cast<const u8*>(&source);
+    u8 bytes_18[8];
+    std::memcpy(bytes_18, in + 0x18, 8);
+    const f32 field_30 = source.field_30;
+    std::memcpy(out + 0x28, in + 0x28, 8);
+    std::memcpy(out + 0x20, in + 0x20, 8);
+    std::memcpy(out + 0x08, in + 0x08, 8);
+    dest.field_30 = field_30;
+    std::memcpy(out + 0x18, bytes_18, 8);
+    u8 header[8];
+    std::memcpy(header, in, 8);
+    std::memcpy(out + 0x10, in + 0x10, 8);
+    std::memcpy(out, header, 8);
+}
+
+// 0x7100ce1940 (Shield 0x7100ce1970)
+void Unk_ce1940(void* a0) {
+    auto* self = static_cast<Unk_23e38a0*>(a0);
+    if (self->field_60) {
+        Unk_239ee90* part = Unk_59bee0<Unk_239ee90>(
+            reinterpret_cast<Unk_27771c8*>(self->field_2c0.m_ptr), Unk_59bee0_Tag<Unk_239ee90>());
+        Unk_RestorePose(part->field_78->field_2a0, self->field_140);
+        Unk_ed34f0_call(reinterpret_cast<Unk_ed34f0*>(self->field_2c8.m_ptr),
+                        self->field_140.field_0);
+    }
+    self->field_60 = false;
 }
 
 // 0x7100ce1ba0
