@@ -44,7 +44,9 @@ public:
                       Unk_ccb8c0_Arg* arg);
     ~Unk_d538e0_Object() override;
     Unk_d538e0_Areas Unk_GetAreas() const {
-        return reinterpret_cast<const Unk_d538e0_Areas&>(_390);
+        Unk_d538e0_Areas areas;
+        std::memcpy(&areas, &field_390, sizeof(areas));
+        return areas;
     }
 
     bool field_43c;
@@ -58,6 +60,7 @@ public:
     u16 field_700;
 };
 PKMN_SIZE_ASSERT(Unk_d538e0_Object, 0x710);
+PKMN_OFFSET_ASSERT(Unk_d538e0_Object, field_43c, 0x43c);
 PKMN_OFFSET_ASSERT(Unk_d538e0_Object, field_440, 0x440);
 PKMN_OFFSET_ASSERT(Unk_d538e0_Object, field_448, 0x448);
 PKMN_OFFSET_ASSERT(Unk_d538e0_Object, field_680, 0x680);
