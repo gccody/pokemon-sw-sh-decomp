@@ -3,7 +3,6 @@
 // with a swing of the controller. Placeholder names: rename once the classes are known.
 #include <algorithm>
 #include <cmath>
-#include <deque>
 #include <limits>
 
 #include <arm_neon.h>
@@ -15,10 +14,10 @@
 #include "contents/common/cast.h"
 #include "contents/pokecamp/source/Unk_1172690.h"
 #include "contents/pokecamp/source/Unk_1217700.h"
+#include "contents/pokecamp/source/Unk_12181e0.h"
 #include "contents/pokecamp/source/Unk_LockIf.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_VectorMath.h"
-#include "unsorted/Unk_2771620.h"
 
 struct Unk_27d8f98 {
     static const Unk_239a418_Type* Unk_GetType();
@@ -72,27 +71,6 @@ float32x4_t Unk_972c70(f32 x, f32 y, f32 z);
 extern f32 (*Unk_23c1e98[])(f32 t);
 extern u8* Unk_24ba608;
 [[gnu::visibility("hidden")]] extern const u64 Unk_1f2f618;
-
-// What the controller was like in a frame (src/unsorted/Unk_121c730.cpp). The size, the angular
-// velocity at 0x1c and the angle at 0x28 are those of nn::hid::SixAxisSensorState.
-struct Unk_12181e0 {
-    s64 field_0;
-    s64 field_8;
-    f32 field_10[3];
-    f32 field_1c[3];
-    f32 field_28[3];
-    f32 field_34[3][3];
-    u32 field_58;
-    u8 _5c[4];
-};
-PKMN_OFFSET_ASSERT(Unk_12181e0, field_1c, 0x1c);
-PKMN_OFFSET_ASSERT(Unk_12181e0, field_28, 0x28);
-PKMN_SIZE_ASSERT(Unk_12181e0, 0x60);
-struct Unk_121b060_Frames {
-    u8 _0[0xb8];
-    std::deque<Unk_12181e0, Unk_2771620_Allocator<Unk_12181e0>> field_b8;
-};
-PKMN_OFFSET_ASSERT(Unk_121b060_Frames, field_b8, 0xb8);
 
 // What's kept until the toy is there (0x710121ff70).
 struct Unk_121ff70_Bound {
@@ -321,7 +299,6 @@ void Unk_121b060(Unk_1217700_Self* self, s32 index) {
         Unk_121b060_Values values;
         values.field_0 = values.field_8 = speed / 150.0f;
         Unk_121b060_Tell(camp, values);
-        for (Unk_12181e0& frame : reinterpret_cast<Unk_121b060_Frames*>(self)->field_b8)
-            frame = {};
+        Unk_12181e0_Clear(self);
     }
 }
