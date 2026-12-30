@@ -47,8 +47,8 @@ static void Unk_8002a0_Clear(Unk_800280* self) {
 }
 
 static void Unk_8002a0_Start(Unk_800280* self, u64 value) {
-    self->field_1a0 = 1;
     self->field_58 = value;
+    self->field_1a0 = 1;
     self->field_88 = 0;
     self->field_178 = 0;
     for (u32 i = 0; i < 5; i++)
@@ -56,7 +56,7 @@ static void Unk_8002a0_Start(Unk_800280* self, u64 value) {
 }
 
 static void Unk_8002a0_Add(Unk_800280* self, u8 id) {
-    if (id == 0x1f || self->field_1a0 == 0)
+    if (self->field_1a0 == 0)
         return;
     u32 count = self->field_178;
     if (count >= 5)
@@ -65,13 +65,11 @@ static void Unk_8002a0_Add(Unk_800280* self, u8 id) {
         if (self->field_130[i] == id)
             return;
     }
-    self->field_130[count] = id;
-    self->field_178 = count + 1;
+    self->field_130[count++] = id;
+    self->field_178 = count;
 }
 
 // 0x71008002a0
-// NON_MATCHING: where the id's extension for the list compare happens and two
-// stores' order differ.
 bool Unk_8002a0(void* object, u8 value, u64 arg2) {
     Unk_800280* self = static_cast<Unk_800280*>(object);
     if (self->field_11 == value)
@@ -81,7 +79,9 @@ bool Unk_8002a0(void* object, u8 value, u64 arg2) {
     if (value != 0) {
         self->field_1b8 = value;
         Unk_8002a0_Start(self, arg2);
-        Unk_8002a0_Add(self, Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&arg2)));
+        const u8 id = Unk_7f88e0(reinterpret_cast<const Unk_7f8790*>(&arg2));
+        if (id != 0x1f)
+            Unk_8002a0_Add(self, id);
     }
     self->field_11 = value;
     return true;

@@ -29,33 +29,35 @@ struct Unk_87f000_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_87f000_Self, field_10, 0x10);
 
-// NON_MATCHING: the original tests the count as `count > 4` (cmp #4,
-// b.gt to the block that sends the message); every natural form of this
-// logic compiles to `count < 5` (cmp #5, b.ge). Otherwise the same.
-// 0x710087f000
-void Unk_87f000(void* self, u8 pokeId) {
+static inline void Unk_87f000_Show(void* self, u32 target) {
     const Unk_819600_Self* flow = static_cast<const Unk_819600_Self*>(self);
-    u32 target = Unk_819600_call(static_cast<const Unk_819600*>(self), 2);
-    if (target != pokeId)
-        return;
-    if (Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 2) != 0)
-        return;
-    s32 count = Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 1);
-    if (count <= 4) {
-        Unk_82cff0_Entry* entry = Unk_82cff0(
-            reinterpret_cast<u64>(static_cast<Unk_87f000_Self*>(self)->field_10), pokeId, true);
-        if (entry == nullptr || entry->field_8 == 3)
-            return;
-        Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, count + 1);
-        if (count < 4)
-            return;
-    }
     Unk_840b50_Arg arg;
     Unk_803d20_set(reinterpret_cast<Unk_803d20*>(&arg.field_4), 2, 0x2a2);
     Unk_803d60(&arg.field_4, target);
     Unk_81a030(flow, arg);
     Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 3, 0);
     Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 2, 1);
+}
+
+// 0x710087f000
+void Unk_87f000(void* self, u8 pokeId) {
+    u32 target = Unk_819600_call(static_cast<const Unk_819600*>(self), 2);
+    if (target != pokeId)
+        return;
+    if (Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 2) != 0)
+        return;
+    s32 count = Unk_8196a0_call(static_cast<const Unk_8196a0*>(self), 1);
+    if (count < 5) {
+        Unk_82cff0_Entry* entry = Unk_82cff0(
+            reinterpret_cast<u64>(static_cast<Unk_87f000_Self*>(self)->field_10), pokeId, true);
+        if (entry == nullptr || entry->field_8 == 3)
+            return;
+        Unk_8196b0_call(static_cast<const Unk_8196b0*>(self), 1, ++count);
+        if (count >= 5)
+            Unk_87f000_Show(self, target);
+    } else {
+        Unk_87f000_Show(self, target);
+    }
 }
 
 // 0x710087f130

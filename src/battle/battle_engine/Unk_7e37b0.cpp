@@ -266,7 +266,6 @@ bool Unk_7e6f90(Unk_7e37b0_Self* self) {
 }
 
 // 0x71007e7220
-// NON_MATCHING: block layout: the original falls through to return false after the third check
 bool Unk_7e7220(Unk_7e37b0_Self* self) {
     if (!Unk_7caa30(self->field_60))
         return false;
@@ -275,9 +274,13 @@ bool Unk_7e7220(Unk_7e37b0_Self* self) {
         return false;
     if (Unk_84f460(Unk_7e8920_getField150(reinterpret_cast<const Unk_7e8920*>(self->field_608)), 0))
         return false;
-    Unk_7ecc90_Con* con = Unk_7fe1d0_getField8(self->field_68);
-    u8 client = Unk_7cb850_getField174(reinterpret_cast<const Unk_7cb850*>(self->field_60));
-    return Unk_7fc2f0(Unk_7ed1a0(con, client)) > 1;
+    {
+        Unk_7ecc90_Con* con = Unk_7fe1d0_getField8(self->field_68);
+        u8 client = Unk_7cb850_getField174(reinterpret_cast<const Unk_7cb850*>(self->field_60));
+        if (Unk_7fc2f0(Unk_7ed1a0(con, client)) > 1)
+            return true;
+    }
+    return false;
 }
 
 // 0x71007e72b0

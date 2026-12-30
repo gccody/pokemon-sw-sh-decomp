@@ -564,9 +564,12 @@ static inline void Unk_7d24f0_Show(Unk_7d30c0_Self* self, u32 message, u8 client
     self->field_358->vf55(self->field_574);
 }
 
+static inline u8 Unk_7d24f0_Client(const void* object) {
+    const auto* self = static_cast<const Unk_7d30c0_Self*>(object);
+    return Unk_7cb850_getField174(static_cast<const Unk_7cb850*>(self->field_58));
+}
+
 // 0x71007d24f0
-// NON_MATCHING: after the check the original loads field_58 from self, not through the pointer kept
-// for the check.
 bool Unk_7d24f0(Unk_7d30c0_Self* self, u32* step) {
     switch (*step) {
         case 0: {
@@ -580,8 +583,7 @@ bool Unk_7d24f0(Unk_7d30c0_Self* self, u32* step) {
             } else {
                 if (Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(self->field_58), 0x10))
                     return true;
-                const u8 client =
-                    Unk_7cb850_getField174(static_cast<const Unk_7cb850*>(self->field_58));
+                const u8 client = Unk_7d24f0_Client(self);
                 Unk_8aabb0(self->field_574, 1, 0x3f);
                 Unk_8aabe0(self->field_574, client);
                 Unk_8aabe0(self->field_574, client);
@@ -639,9 +641,7 @@ bool Unk_7d24f0(Unk_7d30c0_Self* self, u32* step) {
         case 8: {
             const u32 value = Unk_7cbc50(static_cast<Unk_7c2d80_Main*>(self->field_58));
             if (value != 0)
-                Unk_7d24f0_Show(
-                    self, 0x43,
-                    Unk_7cb850_getField174(static_cast<const Unk_7cb850*>(self->field_58)), value);
+                Unk_7d24f0_Show(self, 0x43, Unk_7d24f0_Client(self), value);
             *step = Unk_7c5700(self->field_58) == 0 ? 12 : 9;
             break;
         }
@@ -650,8 +650,7 @@ bool Unk_7d24f0(Unk_7d30c0_Self* self, u32* step) {
                 const u32 value = Unk_7c5700(self->field_58);
                 if (value != 0) {
                     void* message = self->field_574;
-                    const u8 client =
-                        Unk_7cb850_getField174(static_cast<const Unk_7cb850*>(self->field_58));
+                    const u8 client = Unk_7d24f0_Client(self);
                     Unk_8aabb0(message, 1, 0x44);
                     Unk_8aabe0(message, client);
                     Unk_8aabe0(message, value);
