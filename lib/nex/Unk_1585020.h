@@ -140,10 +140,19 @@ class Unk_1585020_Listener {
 public:
     virtual void vf0();
     virtual void vf1();
-    // an object's description, before its data
-    virtual void vf2(u64 id, u32 a2, u64 a3, u16 a4, u32 a5, u64 a6);
+};
+
+// The listener reports an object's description before the data. As in
+// Unk_15805c0_Listener, the ID follows the API version and the size is a size_t.
+template <class Id>
+class Unk_1586680_Listener : public Unk_1585020_Listener {
+public:
+    virtual void vf2(Id id, size_t size, u64 a3, u16 a4, u32 a5, u64 a6);
     virtual void vf3(Unk_1585020_Cache* cache, void* a2, u64 a3);
 };
+
+PKMN_SIZE_ASSERT(Unk_1586680_Listener<u32>, 0x8);
+PKMN_SIZE_ASSERT(Unk_1586680_Listener<u64>, 0x8);
 
 class Unk_1585020_Client {
 public:
@@ -339,9 +348,6 @@ struct Unk_1585020_Traits<0> {
     static void SetId(GetParam& param, u32 id) { param.field_c = id; }
     static bool (Unk_1585020_Client::*GetFunction())(nn::nex::ProtocolCallContext* context,
         const GetParam& param, Receiver* receiver) { return Unk_244adc8; }
-    static void Tell(Unk_1585020_Listener* listener, const Info& info, u64 a6) {
-        listener->vf2(info.field_c, info.field_18, info.field_10, info.field_1c, info.field_1e, a6);
-    }
 
     static bool GetObjects(Unk_1585020_Client2* client, nn::nex::ProtocolCallContext* context,
                            const Unk_244c798& param, nn::nex::qVector<Object>* objects, bool* a5) {
@@ -365,9 +371,6 @@ struct Unk_1585020_Traits<1> {
     static void SetId(GetParam& param, u64 id) { param.field_10 = id; }
     static bool (Unk_1585020_Client::*GetFunction())(nn::nex::ProtocolCallContext* context,
         const GetParam& param, Receiver* receiver) { return Unk_244add8; }
-    static void Tell(Unk_1585020_Listener* listener, const Info& info, u64 a6) {
-        listener->vf2(info.field_10, info.field_20, info.field_18, info.field_24, info.field_28, a6);
-    }
 
     static bool GetObjects(Unk_1585020_Client2* client, nn::nex::ProtocolCallContext* context,
                            const Unk_244c798& param, nn::nex::qVector<Object>* objects, bool* a5) {
@@ -434,7 +437,7 @@ public:
     Unk_1585020_Cache m_cached;
     Unk_1585020_Cache m_cache;
     nn::nex::qVector<Item> field_498;
-    Unk_1585020_Listener* m_listener;
+    Unk_1586680_Listener<decltype(Object::m_id)>* m_listener;
     u32 field_4b8;  // the next of field_498
     u32 field_4bc;  // the next of m_objects
     bool* field_4c0;
