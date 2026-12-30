@@ -102,20 +102,13 @@ public:
 };
 static_assert(sizeof(Unk_23c3450) == 0xc0, "Unk_23c3450");
 
-// A vector whose assignment is its own: the settings below are copied whole
-// but assigned member by member.
-struct Unk_23c3ac8_Vec {
-    Unk_23c3ac8_Vec& operator=(const Unk_23c3ac8_Vec& other) {
-        v = other.v;
-        return *this;
-    }
-
-    float32x4_t v;
-};
-
 // What Unk_23c3ac8 changes: a block of settings at +0x2a0 of its object
-// (16-byte aligned for its vector).
+// (16-byte aligned for its vector). Not a POD type (here by its constructor,
+// whose code isn't known): a copy of it takes all 0x40 bytes, but an assignment
+// leaves the padding at its end (+0x34) out.
 struct Unk_23c3ac8_Param {
+    Unk_23c3ac8_Param();
+
     s32 field_0;
     s32 field_4;
     f32 field_8;
@@ -124,12 +117,14 @@ struct Unk_23c3ac8_Param {
     f32 field_14;
     f32 field_18;
     u32 field_1c;
-    Unk_23c3ac8_Vec field_20;
+    float32x4_t field_20;
     u32 field_30;
 };
 static_assert(sizeof(Unk_23c3ac8_Param) == 0x40, "Unk_23c3ac8_Param");
 
 struct Unk_23c3ac8_Object {
+    void SetField_2a0(const Unk_23c3ac8_Param& value) { field_2a0 = value; }
+
     u8 _0[0x2a0];
     Unk_23c3ac8_Param field_2a0;
 };
@@ -154,7 +149,18 @@ public:
 
     Unk_23c3ac8_Object* field_80;
     // From and to, for each value.
-    f32 field_88[6][2];
+    f32 field_88;
+    f32 field_8c;
+    f32 field_90;
+    f32 field_94;
+    f32 field_98;
+    f32 field_9c;
+    f32 field_a0;
+    f32 field_a4;
+    f32 field_a8;
+    f32 field_ac;
+    f32 field_b0;
+    f32 field_b4;
     u32 field_b8;  // the easing function
     s32 field_bc;  // the frames passed
     s32 field_c0;  // the frames
