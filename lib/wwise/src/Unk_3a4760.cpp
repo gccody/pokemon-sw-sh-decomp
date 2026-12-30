@@ -68,7 +68,7 @@ extern Unk_3a48c0_Node* Unk_24bd028 __attribute__((visibility("hidden")));
 u32 Unk_386530(u64 a0, void* a1, u64 a2, bool a3);
 
 extern void* Unk_24bbbf8;
-u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6, u32 scaling,
+u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter, u32 a6, u32 scaling,
                const Unk_35f3b0_Point* points, u32 count, u64* key, u32 a11, bool a12);
 u32 Unk_3a48c0(Unk_2382e40* a0, u32 parameter);
 

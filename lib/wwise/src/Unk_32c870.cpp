@@ -152,7 +152,7 @@ u32 Unk_34f2d0(void* self, void* arg1);
 u32 Unk_38a980(u64, void* arg1, void* arg2);
 u64 Unk_3887b0(u64 node);
 void Unk_38add0(u64, u64, u64);
-u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6,
+u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter, u32 a6,
                u32 scaling, const Unk_35f3b0_Point* points, u32 count, u64* key, u32 a11, bool a12);
 
 struct Unk_38a3b0;

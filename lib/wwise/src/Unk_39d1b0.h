@@ -199,7 +199,7 @@ struct Unk_39d1b0_Changes {
     }
 
     // The first change of a key that `key` names.
-    __attribute__((always_inline)) IteratorEx FindAny(const Unk_3babc0_Key& key) {
+    IteratorEx FindAny(const Unk_3babc0_Key& key) {
         IteratorEx it = {field_0, nullptr};
         while (it.item != nullptr) {
             if (Unk_Matches(key, it.item->field_20))

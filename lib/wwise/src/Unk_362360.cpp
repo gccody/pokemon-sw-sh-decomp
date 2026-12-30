@@ -179,7 +179,7 @@ void Unk_362bf0(Unk_2380c68* base, u16 parameter, u32 mode, u32 a3, f32, f32 val
         Unk_361c80(p, 2, a3, parameter, mode, value);
 }
 
-void Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6,
+void Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter, u32 a6,
                 u32 scaling, const Unk_35f3b0_Point* points, u32 count, u64* a10, u32 a11,
                 bool a12);
 
@@ -194,17 +194,6 @@ struct Unk_NodeTarget {
 extern void* Unk_24bbc18;
 void Unk_377930(void* self, Unk_NodeTarget* target, void* a2, void* a3);
 
-// The two values after the ID are bytes by the name the function has; here
-// they are widened where they are read, as for parameters of 32 bits.
-static inline void Unk_39b150_Wide(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4,
-                                   u32 parameter, u32 a6, u32 scaling,
-                                   const Unk_35f3b0_Point* points, u32 count, u64* key, u32 a11,
-                                   bool a12) {
-    reinterpret_cast<void (*)(void*, Unk_362360_T*, u32, u32, u32, u32, u32, u32,
-                              const Unk_35f3b0_Point*, u32, u64*, u32, bool)>(Unk_39b150)(
-        self, owner, a2, a3, a4, parameter, a6, scaling, points, count, key, a11, a12);
-}
-
 // Registers the object for every parameter of its target that follows a
 // game parameter, with `key` for what its values are looked up by.
 static inline void Unk_361770_Register(Unk_362360_T* self, u64* key) {
@@ -212,9 +201,9 @@ static inline void Unk_361770_Register(Unk_362360_T* self, u64* key) {
     if (target == nullptr)
         return;
     for (auto it = target->field_50.Begin(); it != target->field_50.End(); ++it)
-        Unk_39b150_Wide(Unk_24bbbf8, self, (*it).field_0, (*it).field_4, (*it).field_5,
-                        (*it).field_6, (*it).field_8, (*it).field_10.field_c,
-                        (*it).field_10.field_0, (*it).field_10.field_8, key, 1, true);
+        Unk_39b150(Unk_24bbbf8, self, (*it).field_0, (*it).field_4, (*it).field_5,
+                   (*it).field_6, (*it).field_8, (*it).field_10.field_c, (*it).field_10.field_0,
+                   (*it).field_10.field_8, key, 1, true);
     memcpy(&self->field_18, key, 0x30);
 }
 

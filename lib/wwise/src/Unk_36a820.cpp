@@ -219,13 +219,13 @@ static inline bool Unk_36a9f0_ReadProps(Unk_PropBundle<T>& props, u8*& data) {
     return true;
 }
 
-u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6,
+u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter, u32 a6,
                u32 scaling, const Unk_35f3b0_Point* points, u32 count, unsigned long* a10, u32 a11,
                bool a12);
 
 // The key is passed by reference; the parameter has another type by the name
 // the function has (as in Unk_366110.cpp).
-static inline u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter,
+static inline u32 Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter,
                              u32 a6, u32 scaling, const Unk_35f3b0_Point* points, u32 count,
                              const Unk_366f90_Key& key, u32 a11, bool a12) {
     return Unk_39b150(self, owner, a2, a3, a4, parameter, a6, scaling, points, count,

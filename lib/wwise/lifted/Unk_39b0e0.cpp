@@ -115,7 +115,7 @@ struct Unk_3a4560_Self {
     u64 field_40;
 };
 PKMN_OFFSET_ASSERT(Unk_3a4560_Self, field_40, 0x40);
-u64 Unk_39b150(void*, Unk_362360_T*, u32, u8, u8, u32, u32, u32, const Unk_35f3b0_Point*, u32, u64*, u32, bool);
+u64 Unk_39b150(void*, Unk_362360_T*, u32, u32, u32, u32, u32, u32, const Unk_35f3b0_Point*, u32, u64*, u32, bool);
 void Unk_39bb60(void*, void*, void*, void*, void*, bool, bool, f32);
 void Unk_386530(u64, void*, u64, bool);
 
@@ -128,7 +128,7 @@ u64 Unk_39b0e0(void* a0, Unk_366110_T* a1, u32 a2, u32 a3) {
     l0.field_8 = 0;
     l0.field_10 = 0;
     l0.field_28 = 0;
-    return Unk_39b150(a0, reinterpret_cast<Unk_362360_T*>(a1), a2, static_cast<u8>(a3), 1, 0x39, 0, 0, nullptr, 0, reinterpret_cast<u64*>(&l0), 5, true);
+    return Unk_39b150(a0, reinterpret_cast<Unk_362360_T*>(a1), a2, a3, 1, 0x39, 0, 0, nullptr, 0, reinterpret_cast<u64*>(&l0), 5, true);
 }
 
 // 0x710039b840
@@ -140,7 +140,7 @@ u64 Unk_39b840(void* a0, Unk_3babc0_Group* a1, u32 a2, u32 a3, Unk_3babc0_CurveP
     l0.field_8 = 0;
     l0.field_10 = 0;
     l0.field_28 = 0;
-    return Unk_39b150(a0, reinterpret_cast<Unk_362360_T*>(a1), a2, static_cast<u8>(a3), 1, 0x39, 0, 0, reinterpret_cast<const Unk_35f3b0_Point*>(a4), a5, reinterpret_cast<u64*>(&l0), 6, true);
+    return Unk_39b150(a0, reinterpret_cast<Unk_362360_T*>(a1), a2, a3, 1, 0x39, 0, 0, reinterpret_cast<const Unk_35f3b0_Point*>(a4), a5, reinterpret_cast<u64*>(&l0), 6, true);
 }
 
 // 0x710039ea90
