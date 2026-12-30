@@ -64,7 +64,7 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_239a158;
+class Unk_239a158;
 struct Unk_5e0240_Arg1 {
     virtual void vf0();
     virtual void vf1();
@@ -91,11 +91,15 @@ struct Unk_5e0240_Arg1 {
     virtual void vf22();
     virtual void vf23();
 };
-struct Unk_239a158 {
+class Unk_239a158 {
+public:
     Unk_239a158();
 };
+class Unk_239a418_Allocator;
+// src/gflib3/Unk_New.h
 struct Unk_New {
-    Unk_239a158* Unk_5e0240(void*);
+    template <class T, class... Args>
+    T* Create(Unk_239a418_Allocator* allocator, Args&&... args);
 };
 struct Unk_5e3980_Self_0 {
     u64 _0[0x2];
@@ -171,8 +175,9 @@ extern u32 Unk_2771620;
 extern Unk_5e3eb0_Self_8* Unk_27736e8 __attribute__((visibility("hidden")));
 
 // 0x71005e0240
-Unk_239a158* Unk_New::Unk_5e0240(void* a0) {
-    Unk_5e0240_Arg1* p1_ = static_cast<Unk_5e0240_Arg1*>(a0);
+template <>
+Unk_239a158* Unk_New::Create<Unk_239a158>(Unk_239a418_Allocator* allocator) {
+    Unk_5e0240_Arg1* p1_ = reinterpret_cast<Unk_5e0240_Arg1*>(allocator);
     Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
     u64 v0 = r0->field_80;
     if (v0 >= 0x10) {

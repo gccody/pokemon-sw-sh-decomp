@@ -158,7 +158,7 @@ void Unk_5d2010(void* a0, u64 a1, u64 a2) {
 }
 
 // 0x71005d41f0
-void* Unk_5d41f0(void* a0) {
+void* Unk_5d41f0(const Unk_5d3890_Config& config) {
     Unk_2773640_Data_8* p0 = Unk_27736e0->field_28;
     void* r0 = p0->vf2(0x168, 8);
     Unk_17e9010_Result* r1 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
@@ -168,7 +168,7 @@ void* Unk_5d41f0(void* a0) {
     }
     reinterpret_cast<u64*>(r1)[v0] = reinterpret_cast<u64>(p0);
     ++r1->field_80;
-    ::new (r0) Unk_5d3890(*static_cast<const Unk_5d3890_Config*>(a0));
+    ::new (r0) Unk_5d3890(config);
     --r1->field_80;
     void* p1 = Unk_2773640.field_0;
     Unk_2773640.field_0 = r0;

@@ -91,8 +91,8 @@ PKMN_OFFSET_ASSERT(Unk_23997c8, field_380, 0x380);
 static_assert(sizeof(Unk_23997c8) == 0x388, "Unk_23997c8");
 
 struct Unk_5d3890_Config {
-    u64 field_0;   // the size of the threads' stacks
-    bool field_8;  // whether the thread that makes it is one of them
+    u64 field_0;          // the size of the threads' stacks
+    bool field_8 = true;  // whether the thread that makes it is one of them
 };
 PKMN_OFFSET_ASSERT(Unk_5d3890_Config, field_8, 0x8);
 
