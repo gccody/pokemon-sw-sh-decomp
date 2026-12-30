@@ -98,11 +98,11 @@ void Unk_37af50_set(Unk_37af50* self) {
     self->field_118 = 0;
 }
 
-void Unk_37ce00(u32);
+void Unk_37ce00(bool);
 
 // 0x710037cdf0
 void Unk_37cdf0_call() {
-    Unk_37ce00(0);
+    Unk_37ce00(false);
 }
 
 u32 Unk_37f4b0(void*);

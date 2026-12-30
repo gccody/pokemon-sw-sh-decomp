@@ -4,6 +4,7 @@
 // one, and what the engine's calls change about them. Placeholder names.
 #include "Unk_HybridArray.h"
 #include "Unk_PlacementNew.h"
+#include "Unk_37ba00.h"
 
 // The IDs of the listeners an output plays for, sorted.
 struct Unk_24bce98_Set : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>> {
@@ -15,7 +16,7 @@ struct Unk_24bce98_Set : Unk_AllocSortedSet<u64, Unk_HybridAlloc<u64, 1>> {
 };
 PKMN_SIZE_ASSERT(Unk_24bce98_Set, 0x18);
 
-// An output. Its class isn't in the repository yet: only what is used here.
+// An output (0x128 bytes).
 struct Unk_37c450_Device {
     virtual ~Unk_37c450_Device();
     virtual void vf2();
@@ -31,6 +32,10 @@ struct Unk_37c450_Device {
     virtual bool vf12();  // whether it is the main output
 
     bool IsActive() const { return field_125 && field_120 != 0 && field_18 != 0xb5; }
+    void Unk_SetSink(Unk_2382e80* sink, Unk_37ba00_Config config) {
+        field_98.field_60 = sink;
+        field_3c = config;
+    }
 
     Unk_37c450_Device* field_8;  // next
     u64 field_10;  // key
@@ -38,11 +43,15 @@ struct Unk_37c450_Device {
     u8 _1c[4];
     Unk_24bce98_Set field_20;
     u8 _38[4];
-    bool field_3c;  // whether it has a bus of its own
-    u8 _3d[0x1b];
+    Unk_37ba00_Config field_3c;  // the channels it plays, 0 before it has any
+    u8 _40[0x18];
     u32 field_58;
     u32 field_5c;
-    u8 _60[0xb8];
+    u32 field_60;
+    Unk_37ba00_Config field_64;  // the channels it was asked for
+    u8 _68[0x30];
+    Unk_3624a0_T field_98;  // its sink
+    u8 _100[0x18];
     struct Unk_24df148_Bus* field_118;  // its bus
     u32 field_120;
     bool field_124;  // whether field_118 is what it should be
@@ -52,8 +61,10 @@ struct Unk_37c450_Device {
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_20, 0x20);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_3c, 0x3c);
+PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_118, 0x118);
 PKMN_OFFSET_ASSERT(Unk_37c450_Device, field_126, 0x126);
+PKMN_SIZE_ASSERT(Unk_37c450_Device, 0x128);
 
 struct Unk_24bce80_List {
     struct Iterator {

@@ -63,7 +63,7 @@ u64 Unk_332930(u32, u64);
 void Unk_33cc40(void*, bool, bool, u32);
 u32 Unk_37c2d0(bool, u32);
 u32 Unk_37c670(void*, void*, Unk_Tag, void*, u32, bool, u32);
-u32 Unk_37ce00(u32);
+u32 Unk_37ce00(bool);
 u32 Unk_37d3e0(u64, bool);
 void Unk_6733a0(u64);
 
@@ -200,6 +200,6 @@ u32 Unk_37ddb0(bool suspend, bool render, u32 delay) {
                 Unk_24bbbc0->field_80.Unk_334a30();
         }
     }
-    Unk_37ce00(1);
+    Unk_37ce00(true);
     return 1;
 }
