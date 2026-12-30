@@ -50,11 +50,15 @@ inline bool Unk_76c560_HasForm(u32 first, u32 count, u32 form) {
 inline u32 Unk_76c560_Index(u32 species, u16 form) {
     if (Unk_76c560_IsExtra(species) || static_cast<s32>(species) > 0x37a)
         return 0;
-    if (form != 0 && Unk_2779d40[species].field_21_6) {
-        const Unk_2779d40_Record& record = Unk_2779d40[species];
-        if (Unk_76c560_HasForm(record.field_1e, record.field_20, form))
-            return record.field_1e + form - 1;
-    }
+    if (form == 0)
+        return species;
+    const Unk_2779d40_Record& record = Unk_2779d40[species];
+    const u16 first = record.field_1e;
+    const u8 count = record.field_20;
+    if (!record.field_21_6)
+        return species;
+    if (Unk_76c560_HasForm(first, count, form))
+        return first + form - 1;
     return species;
 }
 
@@ -67,7 +71,6 @@ struct Unk_76c4a0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_76c4a0_Self, field_10, 0x10);
 
-// NON_MATCHING: the species is copied to the result after the two compares, not before them.
 // 0x710076c4a0
 void Unk_76c4a0(void* a0, u32 a1, u16 a2) {
     Unk_76c4a0_Self* self = static_cast<Unk_76c4a0_Self*>(a0);
@@ -77,7 +80,6 @@ void Unk_76c4a0(void* a0, u32 a1, u16 a2) {
     self->field_c = a2;
 }
 
-// NON_MATCHING: as Unk_76c4a0.
 // 0x710076c560
 u32 Unk_76c560(u32 a0, u16 a1) {
     return Unk_76c560_Index(a0, a1);

@@ -107,12 +107,8 @@ void Unk_7ff630(Unk_7ff630_Ids* self, u8 id) {
 
 bool Unk_7cce80(void* self, u8 id, u8 arg);
 
-// NON_MATCHING: the original still tests `anyTrue && anyFalse` (an `and`) after
-// the `anyTrue` branch; here that is folded to `anyFalse`.
 // 0x71007ff6d0
 u32 Unk_7ff6d0(const Unk_7ff630_Ids* self, void* target, u32 arg, u32 kind) {
-    if (self->count == 0)
-        return 4;
     bool anyTrue = false;
     bool anyFalse = false;
     for (u32 i = 0; i < self->count; ++i) {
@@ -120,7 +116,7 @@ u32 Unk_7ff6d0(const Unk_7ff630_Ids* self, void* target, u32 arg, u32 kind) {
         anyFalse |= !result;
         anyTrue |= result;
     }
-    if (!anyTrue)
-        return 4;
-    return anyTrue && anyFalse ? (kind < 2 ? 3 : 2) : 3;
+    if (anyTrue && anyFalse)
+        return kind < 2 ? 3 : 2;
+    return anyTrue ? 3 : 4;
 }
