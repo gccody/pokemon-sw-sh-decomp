@@ -13,6 +13,7 @@
 #include <nn/os.h>
 #include <types.h>
 
+#include "battle/battle_scene/Unk_23c4ef0_Callable.h"
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
@@ -36,69 +37,6 @@ struct Unk_989900_Args {
     Unk_989900_Owner* field_10;
 };
 static_assert(sizeof(Unk_989900_Args) == 0x18, "Unk_989900_Args");
-
-// A type-erased callable, 0x80 bytes, like Unk_23d4470_Callable
-// (src/unsorted/Unk_23d4470.h): an invoker (+0x0) that takes the storage
-// (+0x20), what disposes of it (+0x8), what copies it (+0x10, also used to
-// move it) and what moves it (+0x18). The functions of the one here were
-// matched first as functions of their own (src/unsorted/leaf), so Set takes
-// them.
-class Unk_989900_Callable {
-public:
-    using Invoke = void (*)(void* storage);
-    using Dispose = void (*)(void* storage);
-    using Copy = void (*)(const void* from, void* to);
-
-    Unk_989900_Callable()
-        : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {}
-    Unk_989900_Callable(const Unk_989900_Callable& other)
-        : field_0(nullptr), field_8(nullptr), field_10(nullptr), field_18(nullptr) {
-        Assign(other);
-    }
-    ~Unk_989900_Callable() { Reset(); }
-
-    Unk_989900_Callable& operator=(Unk_989900_Callable other) {
-        Reset();
-        Assign(other);
-        return *this;
-    }
-
-    // Holds a callable that captures one pointer.
-    template <class A, class B, class C, class D>
-    void Set(void* captured, A invoke, B dispose, C copy, D move) {
-        field_0 = reinterpret_cast<Invoke>(invoke);
-        field_8 = reinterpret_cast<Dispose>(dispose);
-        field_10 = reinterpret_cast<Copy>(copy);
-        field_18 = reinterpret_cast<Copy>(move);
-        *reinterpret_cast<void**>(field_20) = captured;
-    }
-
-    Invoke field_0;
-    Dispose field_8;
-    Copy field_10;
-    Copy field_18;
-    alignas(16) u8 field_20[0x60];
-
-private:
-    void Reset() {
-        if (Dispose dispose = field_8) {
-            field_18 = nullptr;
-            field_10 = nullptr;
-            field_8 = nullptr;
-            field_0 = nullptr;
-            dispose(field_20);
-        }
-    }
-    void Assign(const Unk_989900_Callable& other) {
-        if (other.field_10)
-            other.field_10(other.field_20, field_20);
-        field_0 = other.field_0;
-        field_8 = other.field_8;
-        field_10 = other.field_10;
-        field_18 = other.field_18;
-    }
-};
-static_assert(sizeof(Unk_989900_Callable) == 0x80, "Unk_989900_Callable");
 
 // The base of the scene's two objects (vtable 0x71023c1530, declared with its
 // slots in src/unsorted/virtual/Unk_967110.cpp): what it is made with and a
@@ -126,7 +64,7 @@ public:
     ~Unk_24441f0() override {}
     u32 vf2() override;
 
-    Unk_989900_Callable field_20;
+    Unk_23c4ef0_Callable field_20;
     Unk_239a418_Ref<Unk_239a418> field_a0;
 };
 static_assert(sizeof(Unk_24441f0) == 0xb0, "Unk_24441f0");
@@ -351,12 +289,15 @@ void Unk_98af10_set(const Unk_98af10* self, Unk_98af10_arg1* out)
 void Unk_98af20_set(const Unk_98af20* self, Unk_98af20_arg1* out)
     __attribute__((visibility("hidden")));
 
-// NON_MATCHING: the callable's storage address (+0x20) is kept in a register
-// across the calls, where the original computes it again each time, and the
-// callable's four words are copied in another order (the original loads two
-// and stores two at a time: 0x8 and 0x18, then 0x0 and 0x10). The global
-// (Unk_989900_app, reached through the GOT slot 0x7102496518) is a
-// placeholder whose address isn't known yet.
+// Makes the callable the +0x38 object is given.
+inline void Unk_989900_SetFlag0(Unk_23c4ef0_Callable& callable, Unk_23c4ef0_Scene* scene) {
+    *reinterpret_cast<Unk_23c4ef0_Scene**>(&callable.storage) = scene;
+    callable.field_0 = reinterpret_cast<u64>(&Unk_98aee0_set);
+    callable.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_98af00_update);
+    callable.field_10 = reinterpret_cast<u64>(&Unk_98af10_set);
+    callable.field_18 = reinterpret_cast<u64>(&Unk_98af20_set);
+}
+
 // 0x7100989900
 void Unk_989900(Unk_23c4ef0_Scene* scene, const Unk_989900_Args& args) {
     Unk_989900_Scene* self = Unk_989900_View(scene);
@@ -365,10 +306,12 @@ void Unk_989900(Unk_23c4ef0_Scene* scene, const Unk_989900_Args& args) {
     self->field_8 = args;
     u64 app = Unk_24ba560->field_268;
     {
-        Unk_989900_Callable callable;
-        callable.Set(scene, &Unk_98aee0_set, &Unk_98af00_update, &Unk_98af10_set, &Unk_98af20_set);
-        self->field_38 = Unk_2771620_MakeUnique<Unk_24441f0>(self->field_8.field_0, app);
-        self->field_38->field_20 = callable;
+        Unk_23c4ef0_Callable callable;
+        Unk_239a418_Allocator* allocator = self->field_8.field_0;
+        Unk_989900_SetFlag0(callable, scene);
+        self->field_38 = Unk_2771620_MakeUnique<Unk_24441f0>(allocator, app);
+        Unk_24441f0* object = self->field_38.get();
+        object->field_20 = Unk_23c4ef0_Callable(callable);
         Unk_14dc210(self->Unk_Object38());
     }
     self->field_58 = Unk_2771620_MakeUnique<Unk_2444238>(self->field_8.field_0, app);
