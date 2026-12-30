@@ -808,8 +808,6 @@ void Unk_399350(void* self, Unk_2382098* node);
 u16 Unk_385e80(Unk_2382098* self, u32 a1, void* a2);
 extern void* Unk_24bbbd8;
 
-// NON_MATCHING: the new object's vtable pointer is loaded before the four flags are computed here,
-// after them in the original
 // 0x7100356fa0
 void* Unk_237ff98::vf68(void* a1) {
     if (a1 != nullptr)
@@ -820,7 +818,7 @@ void* Unk_237ff98::vf68(void* a1) {
         bool b = Unk_385e80(this, 1, nullptr) != 0;
         bool c = Unk_385e80(this, 2, nullptr) != 0;
         bool d = Unk_385e80(this, 3, nullptr) != 0;
-        field_50 = new (Unk_237e820) Unk_2382098_50(this, a, b, c, d);
+        field_50 = new (Unk_237e820) Unk_2382098_50(this, a | b << 1 | c << 2 | d << 3, nullptr);
     }
     return field_50;
 }

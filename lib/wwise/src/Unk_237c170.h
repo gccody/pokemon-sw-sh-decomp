@@ -185,7 +185,7 @@ struct Unk_NodeA {
     virtual u32 vf65(u8*& data);
     virtual u32 vf66(u8*& data, u32& size);
     virtual void vf67();
-    virtual void* vf68(void* a1);  // 0x71003857d0
+    virtual void* vf68(void* a1);
     virtual void vf69();
     virtual void vf70();
 
@@ -459,9 +459,8 @@ struct Unk_2382098_38 {
 // What field_50 of a node points at.
 // (The class with the vtable at 0x7102383030, 0x28 bytes.)
 struct Unk_2382098_50 {
-    Unk_2382098_50(Unk_2382098* owner, bool a1, bool a2, bool a3, bool a4)
-        : field_8(owner), field_10(nullptr), field_18(), field_20_0(a1), field_20_1(a2),
-          field_20_2(a3), field_20_3(a4), field_20_4(0) {}
+    Unk_2382098_50(Unk_2382098* owner, u8 flags, void* object)
+        : field_8(owner), field_10(object), field_18(), field_20(flags) {}
 
     virtual void vf0();
 
@@ -476,13 +475,9 @@ struct Unk_2382098_50 {
     }
 
     Unk_2382098* field_8;
-    void* field_10;
+    void* field_10;  // the object the values are for, null for every object
     Unk_PropBundle<Unk_PropValue16> field_18;
-    u8 field_20_0 : 1;
-    u8 field_20_1 : 1;
-    u8 field_20_2 : 1;
-    u8 field_20_3 : 1;
-    u8 field_20_4 : 4;
+    u8 field_20;  // a bit for each effect, as in Unk_2382098_60
 };
 PKMN_SIZE_ASSERT(Unk_2382098_50, 0x28);
 
@@ -549,6 +544,7 @@ public:
     }
 
     u32 vf11(Unk_NodeId id) override;  // 0x710034b310, inline
+    void* vf68(void* a1) override;  // 0x71003857d0
 
     // The base at 0x18 of a node that isn't null (a conversion of the pointer
     // would test it).
