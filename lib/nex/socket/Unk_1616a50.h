@@ -7,6 +7,7 @@
 // (N2nn3nex20PseudoGlobalVariableI18SendMultiParameterEE), as
 // lib/nex/socket/Unk_1616a50.cpp and Unk_1617140.cpp use them. The members
 // without a name in the executable are placeholders (vf<slot>, field_<offset>).
+#include "nex/Unk_6a5230.h"
 #include <poll.h>
 #include <string.h>
 
@@ -149,10 +150,7 @@ extern nn::nex::PseudoGlobalVariable<SendMultiParameter> Unk_27f91a8
 extern u32 Unk_27f91a0 __attribute__((visibility("hidden")));  // receives
 extern u32 Unk_27f91a4 __attribute__((visibility("hidden")));  // receive calls
 
-// 0x71006a5230: the calling thread's instance index, in a thread-local table.
-u32* Unk_6a5230(void* key);
 extern bool Unk_27f3838;   // more than one instance
-extern void* Unk_27f3830;  // the thread-local key of the instance index
 
 // The calling thread's SendMultiParameter.
 inline SendMultiParameter& Unk_1616a50_GetParameter() {

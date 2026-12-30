@@ -3,6 +3,8 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+#include "nex/Unk_6a5230.h"
+
 struct Unk_15d0d70;
 struct Unk_SafeBool {
     void Unk_6a5220() const;
@@ -75,12 +77,10 @@ struct Unk_6a4f60_S0 {
     u8 field_20[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_6a4f60_S0, field_20, 0x20);
-u32* Unk_6a5230(void*);
 void Unk_15b8dc0(const char*, u32, u32, u32);
 Unk_6a4f60_Local58 Unk_163e130(void*);
 void Unk_15d0d70_get(Unk_15d0d70*, u32, u32);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 
 // 0x71006a4f60

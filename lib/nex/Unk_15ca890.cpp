@@ -18,7 +18,7 @@ void Unk_15d0da0(void* scheduler, u32 timeout, u32 arg);
 inline u32 Unk_GetIndex() { return Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0; }
 inline void Unk_SetIndex(u32 index) {
     if (Unk_27f3838) {
-        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = index;
+        *Unk_27f3830 = index;
     }
 }
 inline u32 Unk_GetLastIndex() {

@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <arm_neon.h>
 #include <new>
@@ -231,14 +232,12 @@ struct Unk_23a2630 {
 };
 void Unk_15bbef0_signal(Unk_15bbdb0*);
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 void Unk_15f4070(void*, void*);
 void Unk_161cb70(void*);
 void Unk_15f3ef0(void*, void*);
 extern u64 Unk_27f3570;
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void Unk_15fd920(void*, u32);
 void Unk_15b9390(void*);

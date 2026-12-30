@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <nn/nex/Unk_StringMap.h>
 #include <types.h>
 #include <new>
@@ -295,10 +296,8 @@ public:
 };
 inline u64 Unk_StepAddress(void (Unk_2450be8::*step)()) { return reinterpret_cast<const u64&>(step); }
 void Unk_15ba7a0(nn::nex::ObjectThreadRoot*, s32);
-u32* Unk_6a5230(void*);
 void Unk_15d7e70();
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f38c0_Data Unk_27f38c0;
 void Unk_15bacc0_set(Unk_15bacc0*, u32);
 void* Unk_15b9280_get(const Unk_15b9280*);

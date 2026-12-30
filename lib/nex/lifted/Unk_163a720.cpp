@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <new>
 #include <types.h>
@@ -474,12 +475,10 @@ public:
 }  // namespace nn
 void Unk_163f4c0_call(void*, const Unk_163f4c0_arg1*);
 bool Unk_163f4d0(u64);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 struct Unk_1641b20_Self;
 bool Unk_1641b20(Unk_1641b20_Self*, u64);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 void Unk_1641d10(void*, u64);
 void Unk_164bcd0(u64, void*);
@@ -547,7 +546,7 @@ void Unk_163fb70(void* a0) {
     u8 v2 = Unk_27f3838;
     Unk_27f3770_Data_70_0** p6;
     if (v2 != 0) {
-        void* p2 = Unk_27f3830;
+        auto* p2 = Unk_27f3830;
         u32 v3 = *Unk_6a5230(p2);
         if (v3 != 0) {
             Unk_27f3770_Data_a0* p3 = Unk_27f3770.field_a0;
@@ -582,7 +581,7 @@ void Unk_163fc50(void* a0) {
     u8 v0 = Unk_27f3838;
     Unk_27f3770_Data_70_0** p4;
     if (v0 != 0) {
-        void* p0 = Unk_27f3830;
+        auto* p0 = Unk_27f3830;
         u32 v1 = *Unk_6a5230(p0);
         if (v1 != 0) {
             Unk_27f3770_Data_a0* p1 = Unk_27f3770.field_a0;

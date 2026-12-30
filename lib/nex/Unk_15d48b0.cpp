@@ -120,7 +120,7 @@ namespace nex {
 void Scheduler::SchedulerWorkerThread::vf2() {
     if (Unk_27f3838) {
         u32 index = m_scheduler->m_instanceIndex;
-        *static_cast<Unk_ThreadVariable<u32>*>(Unk_27f3830) = index;
+        *Unk_27f3830 = index;
     }
 }
 

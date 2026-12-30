@@ -1,4 +1,5 @@
 // Scope: common
+#include "nex/Unk_6a5230.h"
 #include <list>
 #include <nn/nex/StationURL.h>
 #include <nn/nex/qList.h>
@@ -12,8 +13,6 @@ struct Unk_1603800_A8 {
 extern Unk_1603800_A8* Unk_27f3aa8;
 struct Unk_1618410;
 void Unk_1618410_call(Unk_1618410*, u16);
-u32* Unk_6a5230(void*);
-extern void* Unk_27f3830;
 extern bool Unk_27f3838;
 extern __attribute__((visibility("hidden"))) u16 Unk_27f90d8;
 extern __attribute__((visibility("hidden"))) void* Unk_27f90d0;

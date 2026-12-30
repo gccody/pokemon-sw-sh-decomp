@@ -1,15 +1,14 @@
 // Scope: common
 //
 // The constructor of nex::TransportBufferMultiThread; its destructor is in lib/nex/lifted/Unk_15eb9b0.cpp.
+#include "nex/Unk_6a5230.h"
 #include "Unk_2451268.h"
 
-void* Unk_6a5230(void* key);  // the thread's value
 extern bool Unk_27f3838;
-extern void* Unk_27f3830;
 
 // The current NEX context, 0 without one.
 inline u32 Unk_GetContext() {
-    return Unk_27f3838 ? *static_cast<u32*>(Unk_6a5230(Unk_27f3830)) : 0;
+    return Unk_27f3838 ? *Unk_6a5230(Unk_27f3830) : 0;
 }
 
 // 0x71015edb40

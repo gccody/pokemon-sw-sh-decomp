@@ -1,6 +1,7 @@
 // Scope: common
 // Lifted from the original's instructions by tools/liftgen.py: placeholder
 // types and names. Rename and move once the owning classes are known.
+#include "nex/Unk_6a5230.h"
 #include <types.h>
 #include <arm_neon.h>
 #include <new>
@@ -161,10 +162,8 @@ PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_15d5720_Self, field_20, 0x20);
 void Unk_15bc1e0(nn::nex::String*, const char*, u64);
-u32* Unk_6a5230(void*);
 [[noreturn]] void Unk_15b8dc0(const char*, u32, u32, u32);
 extern u8 Unk_27f3838;
-extern void* Unk_27f3830;
 extern Unk_27f3770_Data Unk_27f3770;
 inline Unk_244dc08::Unk_244dc08() {
     __atomic_store_n(&field_8, 1, __ATOMIC_RELEASE);
