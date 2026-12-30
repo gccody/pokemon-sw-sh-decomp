@@ -3,10 +3,12 @@
 // TUs). Placeholder types: rename and move once the owning classes are known.
 #include <types.h>
 
+#include "contents/pokecamp/source/Unk_241b000.h"
+
 #include "gflib3/Unk_239a418.h"
 
 // 0x71011575f0
-void Unk_11575f0_update() {}
+void Unk_241b000_Owner::Unk_11575f0(Unk_2399590_Arg*) {}
 
 struct Unk_1157600 {
     u8 _0[0x78];
