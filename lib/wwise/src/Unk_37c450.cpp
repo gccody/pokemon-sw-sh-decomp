@@ -36,11 +36,8 @@ struct Unk_24bbbc0_T {
 };
 PKMN_OFFSET_ASSERT(Unk_24bbbc0_T, field_80, 0x80);
 
-// Called with an output's IDs when it comes or goes.
-typedef void (*Unk_24bceb0_Func)(void*, u32, u32, u32, u32);
 
 extern Unk_24bbbc0_T* Unk_24bbbc0;
-extern Unk_24bceb0_Func Unk_24bceb0;
 extern Unk_24bce98_Set Unk_24bce98;
 extern Unk_24bcc78_T Unk_24bcc78;
 extern Unk_24bce50_T Unk_24bce50;
@@ -57,7 +54,6 @@ extern u32 Unk_2382e6c;
 
 struct Unk_Tag {};
 
-void* Unk_32ee10();
 bool Unk_32efa0();
 u64 Unk_332930(u32, u64);
 void Unk_33cc40(void*, bool, bool, u32);
@@ -66,12 +62,6 @@ u32 Unk_37c670(void*, void*, Unk_Tag, void*, u32, bool, u32);
 u32 Unk_37ce00(bool);
 u32 Unk_37d3e0(u64, bool);
 void Unk_6733a0(u64);
-
-static inline void Unk_NotifyGone(Unk_37c450_Device* device) {
-    Unk_24bceb0_Func func = Unk_24bceb0;
-    if (func != nullptr)
-        func(Unk_32ee10(), device->field_58, device->field_5c, 1, 1);
-}
 
 static inline Unk_37c450_Device* Unk_FindMain() {
     for (Unk_37c450_Device* it = Unk_24bce80.field_10; it != nullptr; it = it->field_8) {
@@ -92,13 +82,13 @@ void Unk_37c450() {
             main = device;
             ++it;
         } else {
-            Unk_NotifyGone(device);
+            Unk_Notify(device, 1, 1);
             ++it;
             Unk_Delete(device);
         }
     }
     if (main != nullptr) {
-        Unk_NotifyGone(main);
+        Unk_Notify(main, 1, 1);
         Unk_Delete(main);
     }
     Unk_24bce80.RemoveAll();
