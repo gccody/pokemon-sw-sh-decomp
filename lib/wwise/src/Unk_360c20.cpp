@@ -64,7 +64,7 @@ void Unk_3627c0(void* self_) {
 
 u32 Unk_39f090_get(const struct Unk_39f090* self);
 u32 Unk_35f0e0(void* allocator, u32 id, void** out);
-u32 Unk_360640(Unk_360c20_T* self, u32 a1, u8 a2, u8 a3, u32 parameter, u32 a5, u32 scaling,
+u32 Unk_360640(Unk_360c20_T* self, u32 a1, u32 a2, u32 a3, u32 parameter, u32 a5, u32 scaling,
                const Unk_35f3b0_Point* points, u32 count, bool notify);
 
 static inline u32 Unk_360550_Set(Unk_360c20_T* self, u32 id, const void* data, u32 size) {
@@ -160,13 +160,13 @@ u32 Unk_35ff30(Unk_3476d0_Obj* self_, u32* data_, u32 size_) {
 }
 
 extern void* Unk_24bbbf8;
-void Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u8 a3, u8 a4, u32 parameter, u32 a6,
+void Unk_39b150(void* self, Unk_362360_T* owner, u32 a2, u32 a3, u32 a4, u32 parameter, u32 a6,
                 u32 scaling, const Unk_35f3b0_Point* points, u32 count, u64* a10, u32 a11,
                 bool a12);
 void Unk_361fa0(Unk_362360_T* self, u32 parameter, f32 value);
 
 // 0x7100360640
-u32 Unk_360640(Unk_360c20_T* self, u32 a1, u8 a2, u8 a3, u32 parameter, u32 a5, u32 scaling,
+u32 Unk_360640(Unk_360c20_T* self, u32 a1, u32 a2, u32 a3, u32 parameter, u32 a5, u32 scaling,
                const Unk_35f3b0_Point* points, u32 count, bool notify) {
     auto it = self->field_50.Begin();
     while (it != self->field_50.End()) {

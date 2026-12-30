@@ -241,12 +241,11 @@ needed:
   load from the GOT has no memory operand after the pseudo is expanded, so
   no store moves over it: the stores written before a vptr store stay in
   front of that load, the others behind.
-- **Byte arguments read where they are passed** (`Unk_39b150`'s third and
-  fourth): the zero-extension of a `u8` argument belongs to the call, so
+- **Bytes passed as `u8` or as `u32`** (`Unk_39b150`'s fourth and fifth
+  parameter): the zero-extension of a `u8` argument belongs to the call, so
   the two loads come after every other argument's, last first. In the
-  original they are in the arguments' order: they are widened where they
-  are read (`Unk_39b150_Wide`, parameters of 32 bits, the function called
-  through a cast).
+  original they are in the arguments' order: the parameters are `u32`, which
+  the function's own code shows too (it uses both without `and #0xff`).
 - **A temporary's lifetime ends in the condition.** `if (array.AddLast(
   Item(...)) != nullptr) total = ...;` leaves the block after the `if`
   empty, SimplifyCFG folds it, the loop's latch has three predecessors and
