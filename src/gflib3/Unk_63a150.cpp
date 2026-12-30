@@ -34,8 +34,6 @@ inline void Unk_SetTexture(Unk_239e4b0* self, const u32& index, const u32& textu
     Unk_63b210(self, const_cast<u32*>(&index), const_cast<u32*>(&texture));
 }
 
-// NON_MATCHING: one instruction's place. The address of the shaders (field_700) is made where
-// it's used in the original (`add x8, x19, #0x700; mov x0, x8`), before the path goes here.
 // 0x710063a150
 Unk_239e4b0::Unk_239e4b0() : field_8(nullptr), field_18(0), field_878(nullptr) {
     field_10 = Unk_2771620_Top();
@@ -44,9 +42,8 @@ Unk_239e4b0::Unk_239e4b0() : field_8(nullptr), field_18(0), field_878(nullptr) {
         Unk_LoadShader(shader,
                        Unk_5be980_Path(Unk_27736f8, "shader/primitive_renderer_shader.bnsh").Name(),
                        Unk_LoaderAllocator(), Unk_Memory());
-        Unk_640c00_Item& next = field_20;
-        next.field_5e0 = field_700[Unk_63a9a0(this, shader, 0)].field_0;
-        Unk_63af60(&next, field_10);
+        Unk_SetShader(Unk_63a9a0(this, shader, 0));
+        Unk_63af60(&field_20, field_10);
     }
     {
         Unk_236d308 texture;

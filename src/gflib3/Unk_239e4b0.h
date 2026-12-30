@@ -179,10 +179,20 @@ struct Unk_63ecc0 {
     Unk_239a418_Ref2<Unk_239a418> field_0;
 };
 
+// The shaders that shapes pick from by index. A type of its own: the constructor (0x710063a150)
+// makes the map's address again where it looks a shader up.
+struct Unk_239e4b0_Shaders {
+    Unk_2771620_Map<s32, Unk_63ecc0> field_0;
+};
+PKMN_SIZE_ASSERT(Unk_239e4b0_Shaders, 0x58);
+
 class Unk_239e4b0 {
 public:
     Unk_239e4b0();
     virtual ~Unk_239e4b0();
+
+    // Draws with one of the shaders.
+    void Unk_SetShader(const s32& id) { field_20.field_5e0 = field_700.field_0[s32(id)].field_0; }
 
     // Draws with an entry of the shapes' vertices and indices.
     void Unk_SetShape(const u32& index) {
@@ -197,7 +207,7 @@ public:
     u32 field_18;
     Unk_640c00_Item field_20;  // the next one
     Unk_239e4b0_List<Unk_640c00_Item> field_6d0;
-    Unk_2771620_Map<s32, Unk_63ecc0> field_700;
+    Unk_239e4b0_Shaders field_700;
     Unk_239e4b0_List<Unk_239a418_Ref2<Unk_641110>> field_758;
     Unk_239e4b0_List<Unk_63f450_Item> field_788;
     Unk_239e4b0_List<Unk_611bd0_Record> field_7b8;
