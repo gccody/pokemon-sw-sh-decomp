@@ -1,7 +1,8 @@
 // Scope: common
 //
-// The bag app's start (0x7100794690).
+// The bag app: its start, and what it does once its files are read.
 #include "contents/common/app_start.h"
+#include "unsorted/Unk_bag_app.h"
 
 Unk_23f4660_Name Unk_7950c0(const char* path);
 void Unk_794ca0(void* app);
@@ -23,8 +24,12 @@ public:
     void* field_70;
     u8 _78[0x98 - 0x78];
     Unk_794690_Args* field_98;
+    Unk_239a418_Ref<Unk_239a418> field_a0;
+    Unk_239a418_Ref<Unk_239a418> field_a8;
+    Unk_239a418_Ref<Unk_239a418> field_b0;
 };
 PKMN_OFFSET_ASSERT(Unk_23a8358, field_98, 0x98);
+PKMN_OFFSET_ASSERT(Unk_23a8358, field_b0, 0xb0);
 class Unk_23a8bd8 : public Unk_23f4660 {
 public:
     u8 _5d0[0x5f0 - 0x5d0];
@@ -89,4 +94,85 @@ void Unk_794690(Unk_794690_Self* self) {
     shop.m_ptr->Set(self->field_710);
     skills.m_ptr->Set(self->field_710);
     Unk_7951f0(skills.m_ptr);
+}
+
+extern template Unk_23a99d8* Unk_a7bb80_Views::Unk_a7bb80<Unk_23a99d8>(const Unk_5cfaf0_Name&);
+
+// "BagViewTop", as what follows uses it.
+struct Unk_7952f0_Top : Unk_BagApp_View {
+    u8 _4c8[0x678 - 0x4c8];
+    Unk_239a418_Ref<Unk_239a418> field_678;
+    Unk_239a418_Ref<Unk_239a418> field_680;
+};
+PKMN_OFFSET_ASSERT(Unk_7952f0_Top, field_678, 0x678);
+// "BagViewSkillSelect": its four rows.
+struct Unk_7952f0_Row {
+    u8 _0[0x140];
+    void* field_140;
+};
+PKMN_OFFSET_ASSERT(Unk_7952f0_Row, field_140, 0x140);
+struct Unk_7952f0_Skills : Unk_BagApp_View {
+    u8 _4c8[0x5f8 - 0x4c8];
+    Unk_7952f0_Row* field_5f8;
+    Unk_7952f0_Row* field_600;
+    Unk_7952f0_Row* field_608;
+    Unk_7952f0_Row* field_610;
+};
+PKMN_OFFSET_ASSERT(Unk_7952f0_Skills, field_5f8, 0x5f8);
+
+struct Unk_7a78c0;
+struct Unk_23f6218_Mode;
+bool Unk_e7e550(void* fonts);
+bool Unk_7a7830(void* data);
+bool Unk_795a20(void* skills);
+void Unk_7a78c0_call(const Unk_7a78c0* data);
+void Unk_14d68a0(void* a0);
+void* Unk_79eee0(void* view, void* object);  // a reference by value
+void* Unk_7a79f0(void* data, u64 view, void* a2, void* a3, void* a4);
+void Unk_eb7e40(Unk_23f6218_Mode* view, u32 mode);
+
+inline void Unk_Set(Unk_239a418_Ref<Unk_239a418>& to, Unk_239a418_Ref<Unk_239a418> from) {
+    to = from;
+}
+inline bool Unk_IsRead(Unk_794690_Self* self) {
+    const bool fonts = self->field_98 != nullptr ? Unk_e7e550(self->field_98) : true;
+    const bool messages = self->field_b8 != nullptr ? Unk_e7ea20(self->field_b8) : true;
+    return fonts && messages;
+}
+
+// 0x71007952f0
+bool Unk_7952f0(Unk_794690_Self* self) {
+    Unk_23a8358* data = Unk_AppData<Unk_23a8358>(self);
+    UNK_CHECK(data != nullptr);
+    Unk_7952f0_Skills* skills = static_cast<Unk_7952f0_Skills*>(
+        Unk_BagView<Unk_23a99d8>(Unk_ViewsOf(self), "BagViewSkillSelect"));
+    bool read = Unk_IsRead(self);
+    read &= Unk_7a7830(data);
+    read &= Unk_795a20(skills);
+    if (read) {
+        Unk_7a78c0_call(reinterpret_cast<const Unk_7a78c0*>(data));
+        Unk_7952f0_Top* top =
+            static_cast<Unk_7952f0_Top*>(Unk_BagView<Unk_23a8bd8>(Unk_ViewsOf(self), "BagViewTop"));
+        Unk_Set(top->field_678, data->field_a0);
+        Unk_Set(top->field_680, data->field_a8);
+        Unk_239a418_Ref<Unk_239a418> drawer = Unk_NewDrawer(self, top);
+        Unk_795ac0(top, Unk_ByValue(drawer));
+        Unk_14d68a0(skills->field_5f8->field_140);
+        Unk_14d68a0(skills->field_600->field_140);
+        Unk_14d68a0(skills->field_608->field_140);
+        Unk_14d68a0(skills->field_610->field_140);
+        Unk_79eee0(top, Unk_ByValue(data->field_b0));
+        Unk_BagApp_View* bar =
+            Unk_BagView<Unk_23f6118>(Unk_ViewsOf(self), Unk_23f6100.Unk_5cfad0());
+        Unk_ShowBar(top, bar);
+        Unk_BagApp_View* shop = Unk_BagView<Unk_23a9048>(Unk_ViewsOf(self), "BagViewShop");
+        Unk_ShowBar(shop, bar);
+        Unk_7a79f0(
+            data, reinterpret_cast<u64>(Unk_MessageView(self)),
+            Unk_ByValue(top->Unk_GetParts().m_ptr->field_2e8),
+            Unk_ByValue(top->Unk_GetParts().m_ptr->field_2f0),
+            Unk_ByValue(Unk_e7eb10(reinterpret_cast<u64>(self->field_b8), 0).m_ptr->field_60));
+        Unk_eb7e40(reinterpret_cast<Unk_23f6218_Mode*>(Unk_MessageView(self)), 4);
+    }
+    return read;
 }

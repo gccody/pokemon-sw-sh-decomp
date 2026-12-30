@@ -9,11 +9,11 @@ struct Unk_1248230 {
 };
 PKMN_OFFSET_ASSERT(Unk_1248230, field_a0, 0xa0);
 
-void Unk_14b9450(void*);
+bool Unk_14b9450(void*);
 
 // 0x7101248230
-void Unk_1248230_call(const Unk_1248230* self) {
-    Unk_14b9450(self->field_a0);
+bool Unk_1248230_call(const Unk_1248230* self) {
+    return Unk_14b9450(self->field_a0);
 }
 
 // 0x7101248240

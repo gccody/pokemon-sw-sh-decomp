@@ -1,7 +1,9 @@
 // Scope: common
 //
-// The bag app's start (0x71012459c0). Placeholder names: rename once the classes are known.
+// The camp's bag app: its start (0x71012459c0) and what it does once its files are read.
+// Placeholder names: rename once the classes are known.
 #include "contents/common/app_start.h"
+#include "unsorted/Unk_bag_app.h"
 
 class Unk_2426780 : public Unk_239a418 {
 public:
@@ -109,4 +111,41 @@ void Unk_12459c0(void* a0) {
     Unk_c44410(Unk_24ba638, 0, 1, 0, 0, 0xd, false, true);
     if (self->field_710->field_100 == 1 || self->field_710->field_100 == 2)
         Unk_1128e40_Pass("Play_UI_Camp_Cooking_Transition");
+}
+
+struct Unk_1248230;
+bool Unk_1248230_call(const Unk_1248230* data);
+void Unk_1248240(void* data);
+void* Unk_1248270(void* data, u64 view, void* a2, void* a3, void* a4, void* a5);
+
+inline bool Unk_IsRead(Unk_12459c0_Self* self, Unk_2426780* data) {
+    const bool messages = self->field_b8 != nullptr ? Unk_e7ea20(self->field_b8) : true;
+    const bool files = Unk_1248230_call(reinterpret_cast<const Unk_1248230*>(data));
+    return messages && files;
+}
+
+// 0x7101246350
+bool Unk_1246350(Unk_12459c0_Self* self) {
+    Unk_2426780* data = Unk_AppData<Unk_2426780>(self);
+    UNK_CHECK(data != nullptr);
+    const bool read = Unk_IsRead(self, data);
+    if (read) {
+        Unk_1248240(data);
+        Unk_BagApp_View* top = Unk_BagView<Unk_23a8bd8>(Unk_ViewsOf(self), "BagViewTop");
+        Unk_239a418_Ref<Unk_239a418> drawer = Unk_NewDrawer(self, top);
+        Unk_795ac0(top, Unk_ByValue(drawer));
+        Unk_BagApp_View* bar =
+            Unk_BagView<Unk_23f6118>(Unk_ViewsOf(self), Unk_23f6100.Unk_5cfad0());
+        Unk_ShowBar(top, bar);
+        if (self->field_710->field_100 != 0) {
+            Unk_BagApp_View* shop = Unk_BagView<Unk_23a9048>(Unk_ViewsOf(self), "BagViewShop");
+            Unk_ShowBar(shop, bar);
+        }
+        Unk_1248270(data, reinterpret_cast<u64>(Unk_MessageView(self)),
+                    Unk_ByValue(top->Unk_GetParts().m_ptr->field_2e8),
+                    Unk_ByValue(top->Unk_GetParts().m_ptr->field_2f0),
+                    Unk_ByValue(Unk_e7eb10(reinterpret_cast<u64>(self->field_b8), 3)),
+                    Unk_ByValue(Unk_e7eb10(reinterpret_cast<u64>(self->field_b8), 0)));
+    }
+    return read;
 }
