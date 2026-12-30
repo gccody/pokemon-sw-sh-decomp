@@ -316,7 +316,7 @@ Unk_999130_Local70 Unk_956000(const char*);
 void Unk_981ff0(void*, void*, u64);
 void* Unk_c1f610(void*, const Unk_23f4660_Name*);
 void Unk_947d00(u64, void*);
-void Unk_98e220(void*, void*, u32, bool, bool);
+void Unk_98e220(Unk_23c29c0*, void*, u32, bool, bool);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);

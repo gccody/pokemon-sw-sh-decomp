@@ -43,7 +43,7 @@ struct Unk_9ba560_Key {
 
 struct Unk_23a8100_Self;
 bool Unk_947d00(u64, void*);
-void Unk_98e220(void*, void*, u32, bool, bool);
+void Unk_98e220(Unk_23c29c0*, void*, u32, bool, bool);
 void Unk_794330(Unk_23a8100_Self*, const void*);
 
 struct Unk_9ba560_PokeView {
@@ -300,7 +300,7 @@ void Unk_9ba560(void* a0) {
                                                           const_cast<u8*>(name));
         shown->field_220 =
             Unk_239a418_Ref<Unk_23c4ef0_Poke>(reinterpret_cast<Unk_23c4ef0_Poke*>(poke));
-        Unk_98e220(shown->field_220.Get(), shown, 0, false, false);
+        Unk_98e220(reinterpret_cast<Unk_23c29c0*>(shown->field_220.Get()), shown, 0, false, false);
         Unk_23c4ef0_Params params;
         Unk_9bb360(self, &params, shown);
         self->field_8->Unk_961180(shown->field_220, 0, &params, false);
