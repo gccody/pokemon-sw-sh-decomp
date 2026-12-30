@@ -44,10 +44,28 @@ void Unk_1787560_set(Unk_1787560*);
 u64 Unk_178fd30(void*);
 void Unk_1787360_set(Unk_1787360*);
 u64 Unk_1789bc0_get(u64, void*);
-u64 Unk_177aa20(void*);
 
-// 0x710177a930
-u64 Unk_177a930(void* a0, u32) {
+struct Unk_1787320;
+struct Unk_1787960_arg1;
+struct Unk_177aa20_Local50 {
+    u64 field_0;
+    u64 field_8;
+    u64 field_10;
+    u64 field_18;
+};
+PKMN_SIZE_ASSERT(Unk_177aa20_Local50, 0x20);
+PKMN_OFFSET_ASSERT(Unk_177aa20_Local50, field_0, 0x0);
+PKMN_OFFSET_ASSERT(Unk_177aa20_Local50, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_177aa20_Local50, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_177aa20_Local50, field_18, 0x18);
+void Unk_1787320_set(Unk_1787320*);
+u64 Unk_1787960_call(void*, const Unk_1787960_arg1*);
+u64 Unk_1789bd0_get(u64, void*);
+
+u64 Unk_177aa20(void*, u32);
+
+// 0x710177a930 (Shield 0x710177a9d0)
+u64 Unk_177a930(void* a0, u32 count) {
     Unk_177a930_Local60 l0;
     l0.field_28 = 0;
     *reinterpret_cast<u64*>(&l0) = 0;
@@ -73,6 +91,38 @@ u64 Unk_177a930(void* a0, u32) {
     Unk_1787360_set(reinterpret_cast<Unk_1787360*>(&l0));
     u64 r1 = Unk_1789bc0_get(reinterpret_cast<u64>(a0), &l0);
     u64 v1 = r1 + v0 + 0x8437 & -r1;
-    u64 r2 = Unk_177aa20(a0);
+    u64 r2 = Unk_177aa20(a0, count);
     return v1 + r2;
+}
+
+// 0x710177aa20 (Shield 0x710177aac0)
+// The UI caller passes count. This file also contains the caller at 0x710177a930,
+// where clang can see that the size is independent of count.
+u64 Unk_177aa20(void* a0, u32 /*count*/) {
+    Unk_177aa20_Local50 l0;
+    l0.field_0 = 0;
+    l0.field_8 = 0;
+    Unk_1787320_set(reinterpret_cast<Unk_1787320*>(&l0));
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4) = 8;
+    u64 r0 = Unk_1787960_call(a0, reinterpret_cast<const Unk_1787960_arg1*>(&l0));
+    u64 v0 = r0 + 0x6f & -r0;
+    l0.field_0 = 0;
+    l0.field_8 = 0;
+    Unk_1787320_set(reinterpret_cast<Unk_1787320*>(&l0));
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4) = 0x10;
+    u64 r1 = Unk_1787960_call(a0, reinterpret_cast<const Unk_1787960_arg1*>(&l0));
+    l0.field_0 = 0;
+    l0.field_8 = 0;
+    u64 v1 = v0 + r1 + 0xb & -r1;
+    Unk_1787320_set(reinterpret_cast<Unk_1787320*>(&l0));
+    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l0) + 0x4) = 0x10;
+    u64 r2 = Unk_1787960_call(a0, reinterpret_cast<const Unk_1787960_arg1*>(&l0));
+    l0.field_10 = 0;
+    l0.field_18 = 0;
+    u64 v2 = v1 + r2 + 3 & -r2;
+    l0.field_0 = 0;
+    l0.field_8 = 0;
+    Unk_1787360_set(reinterpret_cast<Unk_1787360*>(&l0));
+    u64 r3 = Unk_1789bd0_get(reinterpret_cast<u64>(a0), &l0);
+    return v2 + r3 + 3 & -r3;
 }

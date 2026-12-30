@@ -7,8 +7,6 @@
 namespace nn {
 namespace font {
 
-// NON_MATCHING: register allocation (the pool and the offset swap their
-// callee-saved registers) and the order of two argument additions.
 // 0x710177caa0
 void ResourceTextureObject::Unk_177caa0(const Unk_1791080_Device* device, Unk_1789c10_MemoryPool* pool,
                                         s64 offset, size_t /*size*/) {
@@ -20,11 +18,7 @@ void ResourceTextureObject::Unk_177caa0(const Unk_1791080_Device* device, Unk_17
     }
 
     u32 poolOffset;
-    if (pool != nullptr) {
-        poolOffset = offset + (reinterpret_cast<const u8*>(container->field_10) + 0x10 -
-                               reinterpret_cast<const u8*>(file));
-        container->field_28 = pool;
-    } else {
+    if (pool == nullptr) {
         Unk_178da60_Info info = {};
         info.field_0 = 0x21;
         const nn::util::BinaryBlockHeader* block = container->field_10;
@@ -32,25 +26,30 @@ void ResourceTextureObject::Unk_177caa0(const Unk_1791080_Device* device, Unk_17
         Unk_1789c10(container->field_20, device, &info);
         container->field_28 = container->field_20;
         poolOffset = 0;
+    } else {
+        container->field_28 = pool;
+        poolOffset = offset + (reinterpret_cast<const u8*>(container->field_10) + 0x10 -
+                               reinterpret_cast<const u8*>(file));
     }
     container->field_30 = poolOffset;
 
     const Unk_177caa0_Texture* texture = container->field_8[0];
     field_28 = texture;
+    const auto& textureInfo = texture->field_10;
     const Unk_177caa0_Container* textures = texture->field_68;
     const u8* data = reinterpret_cast<const u8*>(textures->field_10) + 0x10;
     s64 dataOffset = textures->field_30 + (*texture->field_70 - data);
-    Unk_1790b60(texture->field_80, device, texture->field_10,
+    Unk_1790b60(texture->field_80, device, textureInfo,
                 reinterpret_cast<const Unk_1790b60_Pool*>(textures->field_28), dataOffset, texture->field_50);
 
     Unk_1790ca0_Info info = {};
     Unk_1787640(reinterpret_cast<Unk_1787640_Info*>(&info));
     info.field_0 = texture->field_5c;
     info.field_8 = texture->field_58;
-    info.field_4 = texture->field_10.field_c;
+    info.field_4 = textureInfo.field_c;
     info.field_30 = texture->field_80;
-    info.field_24 = texture->field_10.field_20;
-    info.field_12 = texture->field_10.field_6;
+    info.field_24 = textureInfo.field_20;
+    info.field_12 = textureInfo.field_6;
     Unk_1790ca0(texture->field_88, device, info);
 }
 
