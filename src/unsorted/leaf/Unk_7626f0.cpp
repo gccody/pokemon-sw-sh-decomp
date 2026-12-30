@@ -317,8 +317,8 @@ struct Unk_77f5f0_Self;
 bool Unk_777840(Unk_77f5f0_Self*, u8);
 
 // 0x7100767080
-void Unk_767080_call(const Unk_767080* self, u64 value) {
-    Unk_777840(static_cast<Unk_77f5f0_Self*>(self->field_98), value);
+bool Unk_767080_call(const Unk_767080* self, u32 value) {
+    return Unk_777840(static_cast<Unk_77f5f0_Self*>(self->field_98), value);
 }
 
 struct Unk_767090 {

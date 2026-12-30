@@ -13,13 +13,14 @@ struct Unk_13736e0_Entry {
     u8 field_1;  // how it went
     u8 field_2;  // the list of who was sent
     u8 _3[0x5];
-    s64 field_8;  // when it was started
-    u8 _10[0x8];
-    u8 field_18;  // how many hours it takes
+    s64 field_8;   // when it was started
+    s64 field_10;  // when it was done
+    u8 field_18;   // how many hours it takes
     bool field_19;
     u8 _1a[0x16];
 };
 PKMN_OFFSET_ASSERT(Unk_13736e0_Entry, field_8, 0x8);
+PKMN_OFFSET_ASSERT(Unk_13736e0_Entry, field_10, 0x10);
 PKMN_OFFSET_ASSERT(Unk_13736e0_Entry, field_19, 0x19);
 PKMN_SIZE_ASSERT(Unk_13736e0_Entry, 0x30);
 
