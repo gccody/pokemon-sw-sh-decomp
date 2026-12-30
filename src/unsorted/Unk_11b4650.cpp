@@ -1,7 +1,6 @@
 // Scope: common
 // Starts the wait before cooking: lets go of what the camp's object had shown, plays the wait's
 // effect and starts its motion. Placeholder names: rename once the classes are known.
-// claims Unk_241f360
 #include <arm_neon.h>
 #include <functional>
 
@@ -85,6 +84,7 @@ void Unk_11b4650(void* a0) {
             Unk_11b64f0(found, false);
     }
     Unk_23cf990* node = Unk_59bee0<Unk_23cf990>(Unk_11b4650_Owner(a0), {});
+    // The lambda emits the destructor, clones, cleanup and call slots of the vtable at 0x710241f360.
     // 0x71011b5150 through 0x71011b51c0 (Shield 0x71011b5180 through 0x71011b51f0)
     Unk_b46790(node, [](Unk_619060_0* target) {
         Unk_11b51c0_Transform& transform = reinterpret_cast<Unk_11b51c0_Model*>(target)->field_c0;
