@@ -5,13 +5,16 @@
 // (src/unsorted/Unk_23e14a8.h, where it is declared by its size only), on
 // Unk_ce3a10_Object (src/field/content/Unk_ce3a10.cpp, declared in
 // src/unsorted/Unk_d56dd0.h): its constructor, its slot 19, which runs it by
-// its mode, what sets the values its first mode runs with, its slot 69 and its
-// destructor's D0 and thunks. Placeholder names: rename once the classes are
-// known.
+// its mode, what its modes 1 and 3 run, what sets the values its first mode runs
+// with, its slot 69 and its destructor's D0 and thunks. Placeholder names: rename once the classes
+// are known.
 #include "unsorted/Unk_d56dd0.h"
 
 #include <arm_neon.h>
 #include <types.h>
+
+#include <algorithm>
+#include <vector>
 
 #include "gflib3/Unk_239a418.h"
 
@@ -34,6 +37,101 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23991b0, field_160, 0x160);
 
+// A vector of four floats held in a NEON register, made of two halves put
+// together as 64-bit lanes.
+struct Unk_d157d0_Vector {
+    Unk_d157d0_Vector(f32 x, f32 y, f32 z)
+        : value(vreinterpretq_f32_f64(vcombine_f64(vreinterpret_f64_f32(float32x2_t{x, y}),
+                                                   vreinterpret_f64_f32(float32x2_t{z, 0.0f})))) {}
+
+    float32x4_t value;
+};
+PKMN_SIZE_ASSERT(Unk_d157d0_Vector, 0x10);
+
+// The object it changes the look of: its scale, and whether it has to be brought up to date.
+struct Unk_d157d0_Node {
+    void Unk_SetScale(const Unk_d157d0_Vector& scale) {
+        field_d0 = scale;
+        field_c0 = true;
+    }
+
+    u8 _0[0xc0];
+    bool field_c0;
+    Unk_d157d0_Vector field_d0;
+};
+PKMN_OFFSET_ASSERT(Unk_d157d0_Node, field_c0, 0xc0);
+PKMN_OFFSET_ASSERT(Unk_d157d0_Node, field_d0, 0xd0);
+
+// The names of a model's material parameters, by their type.
+struct Unk_d157d0_Name {
+    u64 field_0;  // its hash
+    u8 _8[0x18];
+};
+PKMN_SIZE_ASSERT(Unk_d157d0_Name, 0x20);
+struct Unk_d157d0_Names {
+    u8 _0[0xa8];
+    std::vector<Unk_d157d0_Name> field_a8;  // the numbers'
+    u8 _c0[0x18];
+    std::vector<Unk_d157d0_Name> field_d8;  // the vectors'
+};
+PKMN_OFFSET_ASSERT(Unk_d157d0_Names, field_a8, 0xa8);
+PKMN_OFFSET_ASSERT(Unk_d157d0_Names, field_d8, 0xd8);
+struct Unk_d157d0_Resource {
+    u8 _0[0x290];
+    const Unk_d157d0_Names* field_290;
+};
+PKMN_OFFSET_ASSERT(Unk_d157d0_Resource, field_290, 0x290);
+
+// A material's parameters.
+struct Unk_d157d0_Values {
+    u8 _0[0x50];
+    std::vector<f32> field_50;
+    u8 _68[0x18];
+    std::vector<Unk_d157d0_Vector> field_80;
+};
+PKMN_OFFSET_ASSERT(Unk_d157d0_Values, field_50, 0x50);
+PKMN_OFFSET_ASSERT(Unk_d157d0_Values, field_80, 0x80);
+
+// The index of a parameter, or -1.
+inline s32 Unk_IndexOf(const std::vector<Unk_d157d0_Name>& names, const u64& name) {
+    const auto it = std::find_if(names.begin(), names.end(), [&name](const Unk_d157d0_Name& entry) {
+        return entry.field_0 == name;
+    });
+    return it != names.end() ? static_cast<s32>(std::distance(names.begin(), it)) : -1;
+}
+
+// The model.
+class Unk_239ca40 {
+public:
+    void Unk_SetVector(u64 name, const Unk_d157d0_Vector& value) {
+        const s32 index = Unk_IndexOf(field_218->field_290->field_d8, name);
+        field_320.at(0).field_80.at(index) = value;
+    }
+    void Unk_SetNumber(u64 name, f32 value) {
+        const s32 index = Unk_IndexOf(field_218->field_290->field_a8, name);
+        field_320.at(0).field_50.at(index) = value;
+    }
+
+    u8 _0[0x218];
+    const Unk_d157d0_Resource* field_218;
+    u8 _220[0x100];
+    std::vector<Unk_d157d0_Values> field_320;
+};
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_218, 0x218);
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_320, 0x320);
+
+struct Unk_27771c8;
+template <typename>
+struct Unk_59bee0_Tag {
+    u64 _0;
+};
+template <class T>
+T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
+
+inline f32 Unk_Between(f32 from, f32 to, f32 at) {
+    return from + at * (to - from);
+}
+
 // Its slots are its key function's TU's: its vtable, its D0 (0x7100d161e0) and
 // its destructor thunks (0x7100d162e0/0x7100d16330 for +0x48,
 // 0x7100d164e0/0x7100d16530 for +0x50) are emitted here. Its D2 is the base's
@@ -48,7 +146,7 @@ public:
     void vf19() override;
     bool vf69() override;
 
-    // 0x7100d157d0 and 0x7100d15c50 (not decompiled): what modes 1 and 3 run.
+    // What modes 1 and 3 run.
     void Unk_d157d0();
     void Unk_d15c50();
     // 0x7100d160d0: the values mode 1 runs with, and mode 1 started.
@@ -126,6 +224,84 @@ void Unk_d15690_Object::vf19() {
             Unk_d15c50();
             break;
     }
+}
+
+// 0x7100d157d0: from the first look to the second, then mode 2.
+void Unk_d15690_Object::Unk_d157d0() {
+    const u64 shown = field_550;
+    if (shown == 0 || field_59c <= 0.0f) {
+        field_5b0 = 0;
+        field_5bc = 0.0f;
+        return;
+    }
+    field_5bc += field_5b8;
+    f32 at = field_5bc / field_59c;
+    if (at >= 1.0f) {
+        at = 1.0f;
+        field_5bc = 0.0f;
+        field_5b0 = 2;
+    }
+    const f32 scale = Unk_Between(field_558, field_57c, at);
+    const float32x4_t color0 = field_560;
+    const float32x4_t color1 = field_580;
+    const f32 a0 = field_570;
+    const f32 a1 = field_590;
+    const f32 b0 = field_574;
+    const f32 b1 = field_594;
+    const f32 c0 = field_578;
+    const f32 c1 = field_598;
+    reinterpret_cast<Unk_d157d0_Node*>(shown)->Unk_SetScale(Unk_d157d0_Vector(scale, scale, scale));
+    Unk_59bee0_Tag<Unk_239ca40> tag;
+    Unk_239ca40* model = Unk_59bee0(reinterpret_cast<Unk_27771c8*>(shown), tag);
+    if (model == nullptr)
+        return;
+    model->Unk_SetVector(
+        0x28418c4c56d4c403,
+        Unk_d157d0_Vector(Unk_Between(vgetq_lane_f32(color0, 0), vgetq_lane_f32(color1, 0), at),
+                          Unk_Between(vgetq_lane_f32(color0, 1), vgetq_lane_f32(color1, 1), at),
+                          Unk_Between(vgetq_lane_f32(color0, 2), vgetq_lane_f32(color1, 2), at)));
+    model->Unk_SetNumber(0x87ed00220624b82d, Unk_Between(a0, a1, at));
+    model->Unk_SetNumber(0xaa0489b18b5ecf90, Unk_Between(b0, b1, at));
+    model->Unk_SetNumber(0x1ba3333260ea8418, Unk_Between(c0, c1, at));
+}
+
+// 0x7100d15c50: back to the first look, then idle.
+void Unk_d15690_Object::Unk_d15c50() {
+    const u64 shown = field_550;
+    if (shown == 0 || field_5a4 <= 0.0f) {
+        field_5b0 = 0;
+        field_5bc = 0.0f;
+        return;
+    }
+    field_5bc += field_5b8;
+    f32 at = field_5bc / field_5a4;
+    if (at >= 1.0f) {
+        at = 1.0f;
+        field_5bc = 0.0f;
+        field_5b0 = 0;
+    }
+    const f32 scale = Unk_Between(field_57c, field_558, at);
+    const float32x4_t color0 = field_580;
+    const float32x4_t color1 = field_560;
+    const f32 a0 = field_590;
+    const f32 a1 = field_570;
+    const f32 b0 = field_594;
+    const f32 b1 = field_574;
+    const f32 c0 = field_598;
+    const f32 c1 = field_578;
+    reinterpret_cast<Unk_d157d0_Node*>(shown)->Unk_SetScale(Unk_d157d0_Vector(scale, scale, scale));
+    Unk_59bee0_Tag<Unk_239ca40> tag;
+    Unk_239ca40* model = Unk_59bee0(reinterpret_cast<Unk_27771c8*>(shown), tag);
+    if (model == nullptr)
+        return;
+    model->Unk_SetVector(
+        0x28418c4c56d4c403,
+        Unk_d157d0_Vector(Unk_Between(vgetq_lane_f32(color0, 0), vgetq_lane_f32(color1, 0), at),
+                          Unk_Between(vgetq_lane_f32(color0, 1), vgetq_lane_f32(color1, 1), at),
+                          Unk_Between(vgetq_lane_f32(color0, 2), vgetq_lane_f32(color1, 2), at)));
+    model->Unk_SetNumber(0x87ed00220624b82d, Unk_Between(a0, a1, at));
+    model->Unk_SetNumber(0xaa0489b18b5ecf90, Unk_Between(b0, b1, at));
+    model->Unk_SetNumber(0x1ba3333260ea8418, Unk_Between(c0, c1, at));
 }
 
 // 0x7100d160d0
