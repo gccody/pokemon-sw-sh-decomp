@@ -180,8 +180,9 @@ Unk_239a418_Ref<Unk_239a418_Handle> Unk_8e1ef0(Unk_8e1ef0_Manager*, T1&&...);
 void Unk_66efd0_update(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
+class Unk_23a7aa8;
 bool Unk_767950(void*, u32);
-void Unk_7628f0(void*);
+void Unk_7628f0(Unk_23a7aa8*);
 void Unk_762890(void*);
 void Unk_d839d0(u64, u64, u32);
 
@@ -236,7 +237,7 @@ u64 Unk_13e8860(void*, void* a1) {
         if (Unk_767950(r0, 2)) {
             v1 = 0;
         } else {
-            Unk_7628f0(r0);
+            Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(r0));
             v1 = 1;
         }
     } else {

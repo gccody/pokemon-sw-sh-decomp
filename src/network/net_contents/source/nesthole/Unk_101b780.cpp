@@ -88,7 +88,8 @@ struct Unk_f9ee70_Entry {
     void* field_8 = nullptr;
 };
 bool Unk_f9ee70(void* entry);
-void Unk_76f7d0(void* self, void* entry);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8* self, void* entry);
 
 // The peers' listener (Unk_1021420.cpp): on the net managers' lists from 0x7101021720 on.
 class Unk_24087b8_Interface0 {
@@ -306,7 +307,7 @@ Unk_2408598::Unk_2408598() {
     {
         Unk_f9ee70_Entry entry;
         if (Unk_f9ee70(&entry) && entry.field_8 != nullptr)
-            Unk_76f7d0(entry.field_8, field_b8);
+            Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(entry.field_8), field_b8);
     }
     player.Reset();
     field_6d0 = Unk_239a418_Ref<Unk_24087b8>(Unk_New().Create<Unk_24087b8>(field_8));

@@ -7,8 +7,9 @@
 #include <cstdio>
 #include <cstring>
 
+class Unk_23a7aa8;
 // 0x710076f7d0 (game/unk_761f70): hands an entry to `self`.
-void Unk_76f7d0(void* self, void* entry);
+void Unk_76f7d0(Unk_23a7aa8* self, void* entry);
 
 u64 Unk_ead110();  // a new seed
 
@@ -76,7 +77,7 @@ void Unk_2432938::Unk_1372a20() {
 void Unk_2432938::Unk_1373970(s32 list, s32 index, void* const& object) {
     Unk_1393080_Entry* entry = &field_1fb0.field_0[list].field_1[index];
     std::memset(entry, 0, sizeof(*entry));
-    Unk_76f7d0(object, entry);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(object), entry);
 }
 
 // 0x71013739c0

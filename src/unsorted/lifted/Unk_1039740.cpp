@@ -214,7 +214,8 @@ extern u32 Unk_2771620;
 extern "C" void* memcpy(void*, const void*, unsigned long);
 void Unk_1039a20(void*, void*, u16);
 u8 Unk_172bdd0(void*);
-void Unk_76f7e0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8*, void*);
 bool Unk_762d50_call(const Unk_762d50*);
 namespace nn {
 namespace os {
@@ -289,7 +290,7 @@ void Unk_240a028::vf3(u16 a0) {
     } else {
         p8 = nullptr;
     }
-    Unk_76f7e0(p6, p8->field_88);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(p6), p8->field_88);
     if (p8 != nullptr) {
         reinterpret_cast<Unk_240a200_Object_48*>(&p8->field_48)->vf3();
     }

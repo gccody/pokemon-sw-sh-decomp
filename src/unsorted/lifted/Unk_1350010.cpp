@@ -118,9 +118,9 @@ struct Unk_1350010_Arg1_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_1350010_Arg1_0, field_48, 0x48);
 extern u32 Unk_2771620;
-void Unk_76f7e0(void*, void*);
+void Unk_76f7e0(Unk_23a7aa8*, void*);
 bool Unk_762d50_call(const Unk_762d50*);
-void Unk_76f7d0(void*, void*);
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -179,7 +179,7 @@ bool Unk_1350010(u64 a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2, u32 a3, u32 
         }
         if (a3 <= 0x1f && a4 <= 0x1d) {
             Unk_76f7e0(
-                r0,
+                reinterpret_cast<Unk_23a7aa8*>(r0),
                 reinterpret_cast<void*>(
                     reinterpret_cast<u64>(
                         reinterpret_cast<Unk_Stride<0x158>*>(
@@ -202,13 +202,14 @@ bool Unk_1350010(u64 a0, Unk_239a418_Ref<Unk_239a418> a1, void* a2, u32 a3, u32 
                 p1 = reinterpret_cast<Unk_1350010_Result_48*>(&r0->field_48);
                 v2 = false;
             } else {
-                Unk_76f7d0(p0, reinterpret_cast<void*>(
-                                   reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x158>*>(
-                                                             static_cast<Unk_Stride<0x2850>*>(
-                                                                 reinterpret_cast<void*>(a0)) +
-                                                             a3) +
-                                                         a4) +
-                                   0x60));
+                Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(p0),
+                           reinterpret_cast<void*>(
+                               reinterpret_cast<u64>(reinterpret_cast<Unk_Stride<0x158>*>(
+                                                         static_cast<Unk_Stride<0x2850>*>(
+                                                             reinterpret_cast<void*>(a0)) +
+                                                         a3) +
+                                                     a4) +
+                               0x60));
                 if (r0 == nullptr) {
                     v3 = true;
                     goto label1;

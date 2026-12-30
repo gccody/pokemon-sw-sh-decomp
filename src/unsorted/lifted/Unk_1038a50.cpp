@@ -308,7 +308,8 @@ PKMN_OFFSET_ASSERT(Unk_103b370_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_103b370_Self, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_103b370_Self, field_88, 0x88);
 bool Unk_10383a0(void*);
-void Unk_76f7d0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 template <class T>
 void Unk_fe43a0_Update(void* a0);
 struct Unk_1038eb0;
@@ -324,7 +325,7 @@ bool Unk_1038a50(void* a0, void* a1, void* a2, void* a3) {
     if (r0) {
         self->field_20->vf6(static_cast<Unk_102bf70*>(a2));
         self->field_28->vf6(static_cast<Unk_5edec0*>(a3));
-        Unk_76f7d0(*p1_, self->field_40);
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(*p1_), self->field_40);
         return r0;
     }
     return r0;

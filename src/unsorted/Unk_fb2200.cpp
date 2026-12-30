@@ -30,7 +30,8 @@ void Unk_fa9870_update(Unk_fa9870* window, u32, void* label, void* done, void* c
 bool Unk_eb6530(void* view);
 bool Unk_eb7790(void* bar);
 bool Unk_eb7830(void* bar);
-void Unk_76f7e0(void* pokemon, void* data);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* pokemon, void* data);
 bool Unk_fb2de0(void* saver, void* pokemon, void* callback);
 
 #pragma GCC visibility push(hidden)
@@ -140,7 +141,7 @@ bool Unk_fb2200(void* a0) {
         case 2: {
             Unk_239a418_Ref<Unk_23a7aa8> pokemon = Unk_Make(self->field_8);
             Unk_27e1e60* source = Unk_LockOf<Unk_27e1e60>(self->field_88).m_ptr;
-            Unk_76f7e0(pokemon.m_ptr, source->field_b8);
+            Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(pokemon.m_ptr), source->field_b8);
             self->field_78 = 3;
             self->field_354 = false;
             self->field_354 = Unk_Save(self->field_90, pokemon,

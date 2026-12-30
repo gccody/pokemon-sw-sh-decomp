@@ -15,9 +15,11 @@ Unk_13471e0_Store* Unk_137e480(Unk_24ba4e0_Type* self, const int& which);
 // The block's key in the store.
 extern const u32 Unk_1f346f8;
 
+class Unk_23a7aa8;
 // 0x710076f7d0, 0x710076f7e0 (game/unk_761f70): hand an entry to `self`.
-void Unk_76f7d0(void* self, void* entry);
-void Unk_76f7e0(void* self, void* entry);
+void Unk_76f7d0(Unk_23a7aa8* self, void* entry);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* self, void* entry);
 
 // 0x7101392d70, 0x7101392e60 (D0), thunks 0x7101392dc0/0x7101392eb0 (+0x48)
 // and 0x7101392e10/0x7101392f00 (+0x50)
@@ -52,12 +54,12 @@ void Unk_24331b0::vf9() {
 
 // 0x71013931c0
 void Unk_24331b0::Unk_13931c0(int index, void* const& target) {
-    Unk_76f7d0(target, &field_60.field_0[index]);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(target), &field_60.field_0[index]);
 }
 
 // 0x71013931e0
 void Unk_24331b0::Unk_13931e0(int index, void* const& target) {
-    Unk_76f7e0(target, &field_60.field_0[index]);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(target), &field_60.field_0[index]);
 }
 
 // 0x7101393200

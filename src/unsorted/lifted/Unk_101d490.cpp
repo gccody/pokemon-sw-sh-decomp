@@ -597,7 +597,8 @@ extern std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::alloc
 bool Unk_101e1c0(void*, void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 bool Unk_101e5c0(void*, void*);
-void Unk_76f7d0(void*, void*);
+class Unk_23a7aa8;
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 bool Unk_101eb60(void*, void*);
 bool Unk_101ef90(void*, void*);
 bool Unk_101f1f0(void*, void*);
@@ -746,7 +747,7 @@ bool Unk_101e990(void* a0, void* a1) {
         r1 = new (r0) net_contents::nesthole::protocol_buffers::NestholeBossPokemon();
     }
     void* p1 = &self->field_230;
-    Unk_76f7d0(p1_->field_0, self->field_244);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(p1_->field_0), self->field_244);
     u64 v0 = p1_->field_88;
     u64 v1 = p1_->field_90;
     u16 v2 = p1_->field_98;

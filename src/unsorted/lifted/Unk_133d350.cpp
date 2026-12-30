@@ -558,8 +558,8 @@ void Unk_eaed70(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 u64 Unk_eadb00(void*);
 void Unk_134bb50(u64);
-void Unk_76f7e0(void*, void*);
-void Unk_76f7d0(void*, void*);
+void Unk_76f7e0(Unk_23a7aa8*, void*);
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -878,8 +878,9 @@ void Unk_134f3a0(u64 a0, void* a1, u32 a2, u32 a3) {
     if (a3 > 0x1d) {
         return;
     }
-    Unk_76f7e0(*p1_, reinterpret_cast<void*>(a0 + static_cast<u64>(a2) * 0x2850 +
-                                             static_cast<u64>(a3) * 0x158 + 0x60));
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(*p1_),
+               reinterpret_cast<void*>(a0 + static_cast<u64>(a2) * 0x2850 +
+                                       static_cast<u64>(a3) * 0x158 + 0x60));
 }
 
 // 0x710134f3e0
@@ -891,8 +892,9 @@ void Unk_134f3e0(u64 a0, void* a1, u32 a2, u32 a3) {
     if (a3 > 0x1d) {
         return;
     }
-    Unk_76f7d0(*p1_, reinterpret_cast<void*>(a0 + static_cast<u64>(a2) * 0x2850 +
-                                             static_cast<u64>(a3) * 0x158 + 0x60));
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(*p1_),
+               reinterpret_cast<void*>(a0 + static_cast<u64>(a2) * 0x2850 +
+                                       static_cast<u64>(a3) * 0x158 + 0x60));
 }
 
 // 0x710134f480
@@ -930,8 +932,9 @@ bool Unk_134f600(u64 a0, u32 a1, u32 a2, void* a3, u32 a4) {
         v1 = true;
     }
     if (a1 <= 0x1f && a2 <= 0x1d) {
-        Unk_76f7e0(r1, reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
-                                               static_cast<u64>(a2) * 0x158 + 0x60));
+        Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(r1),
+                   reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
+                                           static_cast<u64>(a2) * 0x158 + 0x60));
     }
     if (!v1) {
         reinterpret_cast<Unk_134f600_Result1_48*>(&r1->field_48)->vf3();
@@ -960,8 +963,9 @@ void Unk_13506d0(u64 a0, u32 a1, u32 a2, void* a3) {
         reinterpret_cast<Unk_13506d0_Arg3_0_48*>(&p0->field_48)->vf2();
     }
     if (a1 <= 0x1f && a2 <= 0x1d) {
-        Unk_76f7d0(p0, reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
-                                               static_cast<u64>(a2) * 0x158 + 0x60));
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(p0),
+                   reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
+                                           static_cast<u64>(a2) * 0x158 + 0x60));
     }
     if (p0 == nullptr) {
         return;

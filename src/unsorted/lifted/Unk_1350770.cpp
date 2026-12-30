@@ -73,7 +73,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 void Unk_762d40_call(const Unk_762d40*);
-void Unk_76f7d0(void*, void*);
+void Unk_76f7d0(Unk_23a7aa8*, void*);
 extern u32 Unk_2771620;
 
 // 0x7101350770
@@ -108,8 +108,9 @@ void Unk_1350770(u64 a0, u32 a1, u32 a2, void* a3) {
         v1 = true;
     }
     if (a1 <= 0x1f && a2 <= 0x1d) {
-        Unk_76f7d0(r1, reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
-                                               static_cast<u64>(a2) * 0x158 + 0x60));
+        Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(r1),
+                   reinterpret_cast<void*>(a0 + static_cast<u64>(a1) * 0x2850 +
+                                           static_cast<u64>(a2) * 0x158 + 0x60));
     }
     if (v1) {
         return;

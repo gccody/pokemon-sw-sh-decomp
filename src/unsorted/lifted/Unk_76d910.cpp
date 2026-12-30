@@ -95,7 +95,7 @@ void Unk_76f490(void*, void*);
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
 void Unk_763a60(void*, bool);
-void Unk_7628f0(void*);
+void Unk_7628f0(Unk_23a7aa8*);
 void Unk_769330(void*, bool);
 extern "C" void* memset(void*, int, unsigned long);
 u16 Unk_770a50(const void*, u32);
@@ -122,7 +122,7 @@ Unk_23a7aa8::Unk_23a7aa8(void* a0, void* a1) : Unk_23a7938(a0, a1) {
     bool r0 = Unk_7692e0(this);
     Unk_770da0(field_98);
     Unk_763a60(this, 1);
-    Unk_7628f0(this);
+    Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(this));
     Unk_769330(this, r0);
 }
 

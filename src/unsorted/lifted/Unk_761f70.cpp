@@ -1157,9 +1157,10 @@ void Unk_761f70() {
     nn::diag::detail::AbortImpl("", "", "", 0);
 }
 
+class Unk_23a7aa8;
 // 0x71007628f0
-void Unk_7628f0(void* a0) {
-    Unk_7628f0_Self* self = static_cast<Unk_7628f0_Self*>(a0);
+void Unk_7628f0(Unk_23a7aa8* a0) {
+    Unk_7628f0_Self* self = reinterpret_cast<Unk_7628f0_Self*>(a0);
     void* p0 = self->field_98;
     u32 r0 = Unk_771520(p0);
     void* p1 = self->field_98;

@@ -30,7 +30,8 @@ struct Unk_768ef0;
 u8 Unk_136b580_getField105(const Unk_136b580* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 u16 Unk_136b770_getField12c(const Unk_136b770* self);
-void Unk_76f7e0(void* a0, void* a1);
+class Unk_23a7aa8;
+void Unk_76f7e0(Unk_23a7aa8* a0, void* a1);
 u32 Unk_762930_call(const Unk_762930* self);
 u16 Unk_762940_call(const Unk_762930* self);
 u32 Unk_7670a0_call(const Unk_762930* self);
@@ -98,7 +99,7 @@ void Unk_fb8e10(void* a0, void* handle) {
     self->field_168 = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(player.m_ptr));
     Unk_27e1e60* member =
         Unk_fb8e10_Locked<Unk_27e1e60>(*static_cast<Unk_239a418_Handle**>(handle)).m_ptr;
-    Unk_76f7e0(self->field_220, member->field_b8);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(self->field_220), member->field_b8);
     self->field_16c.field_0 = Unk_762930_call(static_cast<const Unk_762930*>(self->field_220));
     self->field_16c.field_4 = Unk_762940_call(static_cast<const Unk_762930*>(self->field_220));
     self->field_16c.field_8 = Unk_7670a0_call(static_cast<const Unk_762930*>(self->field_220));

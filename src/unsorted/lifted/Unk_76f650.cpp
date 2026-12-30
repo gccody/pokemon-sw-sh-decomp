@@ -1812,7 +1812,7 @@ void Unk_762b70(void*, void*);
 bool Unk_7692e0(void*);
 void Unk_770da0(void*);
 void Unk_763a60(void*, bool);
-void Unk_7628f0(void*);
+void Unk_7628f0(Unk_23a7aa8*);
 void Unk_769330(void*, bool);
 void Unk_770b80(void*, u32, u32);
 u16 Unk_770a50(const void*, u32);
@@ -1845,7 +1845,7 @@ void Unk_76f700(void* a0, void* a1, void* a2) {
     bool r0 = Unk_7692e0(a0);
     Unk_770da0(static_cast<Unk_23a7938*>(a0)->field_98);
     Unk_763a60(a0, 1);
-    Unk_7628f0(a0);
+    Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(a0));
     Unk_769330(a0, r0);
 }
 

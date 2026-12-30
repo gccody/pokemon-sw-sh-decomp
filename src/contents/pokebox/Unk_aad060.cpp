@@ -276,14 +276,14 @@ void Unk_aadb80(void* a0, u32 box, u32 index, u32 inTeam) {
     Unk_aac6c0_Self* self = static_cast<Unk_aac6c0_Self*>(a0);
     if (inTeam >= Unk_aac6c0_Count(self))
         return;
-    Unk_76f7d0(self->field_60->vf11(inTeam), self->field_84);
+    Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(self->field_60->vf11(inTeam)), self->field_84);
     if (void* object = Unk_aac6c0_InBox(self, box, index)) {
         self->field_60->vf6(inTeam, object);
         Unk_aadb80_Clear(self, box, index);
     } else {
         self->field_60->vf7(inTeam);
     }
-    Unk_76f7e0(self->field_78.Get(), self->field_84);
+    Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(self->field_78.Get()), self->field_84);
     Unk_134f3e0(self->field_68, Unk_aac6c0_Own(self->field_78), box, index);
 }
 
@@ -556,9 +556,9 @@ void Unk_aad520(void* a0,
                 return;
             }
             void* kept = self->field_84;
-            Unk_76f7d0(self->field_60->vf11(fromIndex), kept);
+            Unk_76f7d0(reinterpret_cast<Unk_23a7aa8*>(self->field_60->vf11(fromIndex)), kept);
             self->field_60->vf7(fromIndex);
-            Unk_76f7e0(self->field_78.Get(), kept);
+            Unk_76f7e0(reinterpret_cast<Unk_23a7aa8*>(self->field_78.Get()), kept);
             self->field_60->vf5(self->field_78.Get());
             return;
         }

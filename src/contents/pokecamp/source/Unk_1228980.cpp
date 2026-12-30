@@ -33,7 +33,9 @@ void Unk_7655f0(void* pokemon, u32 value);
 void Unk_765640(void* pokemon);
 struct Unk_765ad0;
 void Unk_765ad0_call(const Unk_765ad0* pokemon);
-void Unk_7628f0(void* pokemon);
+class Unk_23a7aa8;
+void Unk_7628f0(Unk_23a7aa8* pokemon);
+class Unk_23a7aa8;
 bool Unk_767950(void* pokemon, u32 kind);
 void Unk_763030(void* pokemon, u32 value);
 void Unk_767770(void* pokemon, u32 value);
@@ -139,7 +141,7 @@ void Unk_1228980(Unk_1228980_Self* self) {
             break;
         case 3:
         case 4:
-            reward = [](void* pokemon) { Unk_7628f0(pokemon); };
+            reward = [](void* pokemon) { Unk_7628f0(reinterpret_cast<Unk_23a7aa8*>(pokemon)); };
             break;
     }
     Unk_241cb78* camp = self->Unk_CampOrNull();
