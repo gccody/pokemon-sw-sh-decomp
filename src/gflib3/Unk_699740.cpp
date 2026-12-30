@@ -41,7 +41,7 @@ void Unk_69c350(void* self, void* view);
 void Unk_69c3b0(void* self, void* texture);
 
 // 0x71005f32b0: a record for a texture; 0x71005fd030: a record's view.
-Unk_611bd0_Record Unk_5f32b0(void* texture);
+Unk_611bd0_Record Unk_5f32b0(u64 texture);
 u64 Unk_5fd030(u64 record);
 inline void* Unk_GetView(const Unk_611bd0_Record& record) {
     return reinterpret_cast<void*>(Unk_5fd030(reinterpret_cast<u64>(&record)));
@@ -115,7 +115,7 @@ Unk_23a20c8::Unk_23a20c8(const Unk_239a418_Ref<Unk_239a418>& target)
 Unk_23a20c8::~Unk_23a20c8() {
     field_8b0.Reset();
     Unk_69c1f0(Unk_2778af0, Unk_GetView(field_220));
-    Unk_69c280(Unk_2778af0, Unk_GetView(Unk_5f32b0(field_130.m_ptr)));
+    Unk_69c280(Unk_2778af0, Unk_GetView(Unk_5f32b0(reinterpret_cast<u64>(field_130.m_ptr))));
     Unk_69c3b0(Unk_2778af0, Unk_GetTexture(field_b0));
     if (Unk_IsSet(field_410))
         Unk_69c2f0(Unk_2778af0, Unk_GetView(field_410));
@@ -140,7 +140,7 @@ void Unk_23a20c8::vf16() {
         Unk_69bfb0(Unk_2778af0, field_800, Unk_GetView(field_610));
     else
         Unk_69bfb0(Unk_2778af0, 0, nullptr);
-    Unk_611bd0_Record record = Unk_5f32b0(field_130.m_ptr);
+    Unk_611bd0_Record record = Unk_5f32b0(reinterpret_cast<u64>(field_130.m_ptr));
     void* view = Unk_GetView(record);
     Unk_69c090(Unk_2778af0, view);
     Unk_69c140(Unk_2778af0, Unk_GetTexture(field_b0));
