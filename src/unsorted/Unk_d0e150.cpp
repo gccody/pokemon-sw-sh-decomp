@@ -10,6 +10,7 @@
 #include <types.h>
 
 #include "gflib3/Unk_VectorMath.h"
+#include "unsorted/Unk_d0e670.h"
 #include "unsorted/Unk_d3aae0.h"
 
 // The easing functions by kind.
@@ -32,14 +33,7 @@ struct Unk_d0e150_Self {
     f32 field_460;                // how far it is, 0 to 1
     u8 _464[0xc];
 
-    // the swing: to `field_470` times its scale, and back
-    float32x4_t field_470;
-    f32 field_480;
-    u8 _484[0xc];
-    u32 field_490;   // how many steps it takes
-    bool field_494;  // or it doesn't end
-    u32 field_498;   // the easing (-1: none)
-    u8 _49c[4];
+    Unk_d0e670_Shake field_470;
     bool field_4a0;  // whether it runs
     Unk_Vector field_4b0;
     Unk_Vector field_4c0;
@@ -72,6 +66,7 @@ struct Unk_d0e150_Self {
     u32 field_580;
     float32x4_t field_590;
 };
+PKMN_SIZE_ASSERT(Unk_d0e150_Self, 0x5a0);
 PKMN_OFFSET_ASSERT(Unk_d0e150_Self, field_420, 0x420);
 PKMN_OFFSET_ASSERT(Unk_d0e150_Self, field_470, 0x470);
 PKMN_OFFSET_ASSERT(Unk_d0e150_Self, field_4a0, 0x4a0);
@@ -81,6 +76,30 @@ PKMN_OFFSET_ASSERT(Unk_d0e150_Self, field_590, 0x590);
 
 void Unk_d0e840(void*);
 
+// Start the swing in the requested direction. Each leg lasts half a period.
+// 0x7100d0e670 (Shield 0x7100d0e6a0)
+void Unk_d0e670(void* a0, const Unk_d0e670_Shake& shake) {
+    auto* self = static_cast<Unk_d0e150_Self*>(a0);
+    if (shake.field_18 == 0)
+        return;
+    auto& swing = self->field_470;
+    swing = shake;
+    auto dir = Unk_Normalize(swing.field_0.v);
+    self->field_4d0 = 0.0f;
+    self->field_4d4 = 1.0f / (static_cast<f32>(swing.field_18) * 0.5f);
+    std::memset(&self->field_4b0, 0, sizeof(self->field_4b0));
+    swing.field_0.v = vnegq_f32(dir);
+    self->field_4c0.value = vmulq_n_f32(dir, swing.field_10);
+    self->field_4d8 = 0;
+    self->field_4dc = 0;
+    self->field_4a0 = true;
+    self->field_4e0 = false;
+    self->field_4e4 = 0.0f;
+    self->field_4e8 = 0.0f;
+    self->field_4ec = 0.0f;
+    self->field_4f0 = 0.0f;
+}
+
 // Its scale's change; it ends when that has gone down to nothing.
 inline void Unk_Fade(Unk_d0e150_Self* self) {
     self->field_4e4 += self->field_4e8;
@@ -88,10 +107,10 @@ inline void Unk_Fade(Unk_d0e150_Self* self) {
         f32 rate = self->field_4e4;
         if (self->field_4f4 == 1)
             rate = 1.0f - (1.0f - rate) * (1.0f - rate);
-        self->field_480 = self->field_4ec + (self->field_4f0 - self->field_4ec) * rate;
+        self->field_470.field_10 = self->field_4ec + (self->field_4f0 - self->field_4ec) * rate;
     } else {
         f32 scale = self->field_4f0;
-        self->field_480 = scale;
+        self->field_470.field_10 = scale;
         if (scale <= 0.0f)
             self->field_4a0 = false;
         self->field_4e4 = 1.0f;
@@ -107,7 +126,7 @@ Unk_Vector Unk_d0ea50(Unk_d0e150_Self* self) {
     if (self->field_4e0)
         Unk_Fade(self);
     self->field_4d0 += self->field_4d4;
-    if (!self->field_494 && self->field_4d8 >= self->field_490 && self->field_4a0)
+    if (!self->field_470.field_24 && self->field_4d8 >= self->field_470.field_20 && self->field_4a0)
         self->field_4dc = 1;
     if (self->field_4d0 > 1.0f) {
         if (self->field_4dc == 2) {
@@ -116,19 +135,19 @@ Unk_Vector Unk_d0ea50(Unk_d0e150_Self* self) {
         } else {
             self->field_4b0 = self->field_4c0;
             if (self->field_4dc == 0) {
-                f32 scale = self->field_480;
-                self->field_4c0.value = vmulq_n_f32(self->field_470, scale);
+                f32 scale = self->field_470.field_10;
+                self->field_4c0.value = vmulq_n_f32(self->field_470.field_0.v, scale);
             } else if (self->field_4dc == 1) {
                 std::memset(&self->field_4c0, 0, sizeof(self->field_4c0));
                 self->field_4dc = 2;
             }
         }
         self->field_4d0 -= 1.0f;
-        self->field_470 = vnegq_f32(self->field_470);
+        self->field_470.field_0.v = vnegq_f32(self->field_470.field_0.v);
     }
     f32 rate = 1.0f;
-    if (self->field_498 != -1)
-        rate = Unk_23c1e98[self->field_498](self->field_4d0);
+    if (self->field_470.field_28 != -1)
+        rate = Unk_23c1e98[self->field_470.field_28](self->field_4d0);
     ++self->field_4d8;
     return {vfmaq_n_f32(self->field_4b0.value,
                         vsubq_f32(self->field_4c0.value, self->field_4b0.value), rate)};
