@@ -44,11 +44,12 @@ struct Unk_ba7530 {
 };
 PKMN_OFFSET_ASSERT(Unk_ba7530, field_5d0, 0x5d0);
 
-void Unk_13133a0(void*, u32, void*, u32, u32);
+struct Unk_23a0e68;
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 
 // 0x7100ba7530
 void Unk_ba7530_call(const Unk_ba7530* self, u32 value, void* arg2) {
-    Unk_13133a0(self->field_5d0, value, arg2, 0, 0);
+    Unk_13133a0(self->field_5d0, value, *reinterpret_cast<Unk_23a0e68*>(arg2), 0, 0);
 }
 
 struct Unk_ba75f0 {

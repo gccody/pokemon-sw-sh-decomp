@@ -437,7 +437,7 @@ void Unk_8f19b0(void* panes,
                 u32);
 void Unk_67bfa0(void* text);
 bool Unk_67bf00(Unk_67bea0_Buffer* text, u16 unit);
-void Unk_13133a0(void* words, u32 place, void* text, u32, u32);
+void Unk_13133a0(void* words, u32 place, Unk_23a0e68& text, u32, u32);
 
 // A rental team, as it's received.
 struct Unk_133bf30_Team {
@@ -517,7 +517,7 @@ void Unk_133b5d0_View::Unk_133bf30(const Unk_133bf30_Team* team) {
         for (u32 i = 0; i < 14; ++i) {
             Unk_67bfa0(text.m_ptr);
             Unk_67bf00(reinterpret_cast<Unk_67bea0_Buffer*>(text.m_ptr), team->field_8[i]);
-            Unk_13133a0(words.m_ptr, 0, text.m_ptr, 0, 0);
+            Unk_13133a0(words.m_ptr, 0, *reinterpret_cast<Unk_23a0e68*>(text.m_ptr), 0, 0);
             Unk_67d450(field_5f0.m_ptr, &field_628, text.m_ptr);
             Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr),
                         reinterpret_cast<u64>(&Unk_1f33b08[i]), 10);

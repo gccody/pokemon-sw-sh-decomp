@@ -324,7 +324,7 @@ struct Unk_af86d0_Local28 {
 PKMN_OFFSET_ASSERT(Unk_af86d0_Local28, field_0, 0x0);
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_1311c60_call(Unk_1311c60*, void*, Unk_239a418&);
 void Unk_e83ac0(void*, const char*, void*, u32);
 void* Unk_67bdb0_getField58(const Unk_23a0e68*);
@@ -400,7 +400,7 @@ void Unk_ade340(void* a0, u32 a1, u64 a2, void* a3) {
             if (p8 != nullptr) {
                 p9->vf2();
             }
-            Unk_13133a0(p7, 0, p8, 0, 0);
+            Unk_13133a0(p7, 0, *reinterpret_cast<Unk_23a0e68*>(p8), 0, 0);
             p9->vf3();
             if (p7 != nullptr) {
                 reinterpret_cast<Unk_ade340_Self_5f8_2e0_48*>(&p7->field_48)->vf3();

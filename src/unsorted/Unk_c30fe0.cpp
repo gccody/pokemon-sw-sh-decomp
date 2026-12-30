@@ -337,7 +337,8 @@ extern u8 Unk_1ac8e1d __attribute__((visibility("hidden")));
 extern u64 Unk_236d888;
 void Unk_67d450(Unk_239a418*, u64*, Unk_239a418*);
 void Unk_14ac370(Unk_14abe00_Parts*, u64, u32);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+struct Unk_23a0e68;
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_c2e1f0(void*, void*, void*, void*);
 
 void Unk_c2e1f0(void* a0, void* a1, void* a2, void* a3);

@@ -34,7 +34,8 @@ void Unk_14bc060(void* self, void* value, u32 arg2, void* done);
 void Unk_14d13a0_call(Unk_14d13a0_Bound* bound, const u64* arg1);
 void Unk_14d13c0_update();
 void Unk_1315b90(void* self, u32 index, u32 number, u32 width, u32 arg4, u32 arg5);
-void Unk_13133a0(void* self, u32 index, void* arg2, u32 arg3, u32 arg4);
+struct Unk_23a0e68;
+void Unk_13133a0(void* self, u32 index, Unk_23a0e68& arg2, u32 arg3, u32 arg4);
 
 struct Unk_14d1390_arg1 {
     u8 _0[0x58];
@@ -130,7 +131,8 @@ void Unk_14cefc0(void* a0, void* a1, u8 a2) {
     Unk_14cec60_Self* self = static_cast<Unk_14cec60_Self*>(a0);
     if (a2 == 1) {
         Unk_Read(self->field_68, 0xe87e4f463c318f12, self->Text().Get());
-        Unk_13133a0(self->Words().Get(), 0, *static_cast<void**>(a1), 0, 0);
+        Unk_13133a0(self->Words().Get(), 0,
+                    *reinterpret_cast<Unk_23a0e68*>(*static_cast<void**>(a1)), 0, 0);
         Unk_Set(self->field_78.m_ptr, self->field_80.Pane("T_number_01"), self->field_554);
     }
     self->Unk_SetVisible("T_number_01", a2 == 1);

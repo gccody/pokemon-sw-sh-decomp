@@ -71,7 +71,8 @@ u8 Unk_1303430(void* pokemon);
 void Unk_17919c0_set(Unk_17919c0* self);
 void* Unk_8efdd0(void* parts, void* key);
 void Unk_1315b90(void* self, u32 index, u32 number, u32 width, u32 arg4, u32 arg5);
-void Unk_13133a0(void* self, u32 index, void* text, u32 arg3, u32 arg4);
+struct Unk_23a0e68;
+void Unk_13133a0(void* self, u32 index, Unk_23a0e68& text, u32 arg3, u32 arg4);
 void Unk_12fe780(Unk_239a418_Ref<Unk_239a418> values, u32 index, u32 place);
 Unk_239a418_Ref<Unk_239a418> Unk_12fe870(u32 version, void* arg);
 
@@ -324,7 +325,9 @@ void Unk_12dc5f0(void* a0, u64 part, u32 kind) {
     if (self->Unk_IsTraded(pokemon) || self->Unk_IsTradedEgg(pokemon)) {
         Unk_12fe780(Unk_239a418_Ref<Unk_239a418>(values.m_ptr), 8, place);
     } else if (Unk_IsOld(version) || Unk_12feb10(version)) {
-        Unk_13133a0(values.m_ptr, 8, Unk_12fe870(version, self->field_8).m_ptr, 0, 0);
+        Unk_13133a0(values.m_ptr, 8,
+                    *reinterpret_cast<Unk_23a0e68*>(Unk_12fe870(version, self->field_8).m_ptr), 0,
+                    0);
     } else {
         u32 egg_place = Unk_763380(pokemon, 3);
         Unk_12fe780(Unk_239a418_Ref<Unk_239a418>(values.m_ptr), 8, egg_place);

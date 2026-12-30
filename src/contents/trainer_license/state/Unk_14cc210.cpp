@@ -20,7 +20,7 @@ struct Unk_b6f8c0 {
 struct Unk_14abe00_Parts;
 void Unk_14ab040(u64, const u64&, bool);
 void Unk_14ac370(Unk_14abe00_Parts* self, u64 key, u32 arg);
-void Unk_13133a0(void*, u32, void*, u32, u32);
+void Unk_13133a0(void*, u32, Unk_23a0e68&, u32, u32);
 void Unk_14cea80(void*, void*, u8, u8);
 void Unk_14cec60(void*, u32);
 void Unk_14cefc0(void*, void*, u8);
@@ -217,7 +217,7 @@ void Unk_14d15b0(u64 a0, s32 a1) {
         Unk_13133a0(Unk_239a418_Ref2<Unk_239a418>(
                         reinterpret_cast<Unk_14cc210_Parts*>(view->field_78)->field_2e0)
                         .m_ptr,
-                    0, view->field_17d8, 0, 0);
+                    0, *reinterpret_cast<Unk_23a0e68*>(view->field_17d8), 0, 0);
         view->Unk_SetPane("T_number_01");
     }
     view->Unk_ShowPane("T_number_01", visible);
