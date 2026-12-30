@@ -387,13 +387,7 @@ template <typename T>
 T* Unk_1747510<T>::Push(u16* sequence) {
     T* item = End();
     u16 index = m_Count;
-    item->field_1 = 0;
-    item->field_8 = 0;
-    item->field_10 = 0;
-    item->field_14 = 0;
-    item->field_18.Clear();
-    item->field_128.Clear();
-    item->field_18.ClearStations();
+    item->Reset();
     item->m_IsUsed = false;
     item->field_18.field_8 = 1;
     u32 at = (m_Sequence + index) % 0xffff;
@@ -509,15 +503,12 @@ static inline u64 Unk_1745ab0_tick() {
     return now.field_0;
 }
 
-// 0x7101745ab0
-// NON_MATCHING: the vtable's address is loaded a few instructions later
+// 0x7101745ab0 (Shield 0x7101745b50)
 Unk_165e060 ReliableSlidingWindow::Unk_1745ab0(void* writer, u32* size, u32 room) {
     if (field_478.IsEmpty()) {
         return Unk_165e060Value<0>();
     }
-    SendMessage message;
-    message.field_18.field_8 = 0x20;
-    message.field_18.field_c = 0xffff;
+    SendMessage message(0x20, 0xffff);
     message.field_18.field_9 = field_18.m_Epoch;
     for (u64 i = 0; vf11() != 0 && i <= vf11(); ++i) {
         if (field_330[i] != nullptr) {

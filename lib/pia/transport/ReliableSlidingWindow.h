@@ -271,6 +271,24 @@ public:
     struct SendMessage {
         SendMessage() : m_IsUsed(false), field_1(0), field_8(0), field_10(0), field_14(0) { field_18.ClearStations(); }
 
+        SendMessage(u8 flags, u16 sequence) {
+            m_IsUsed = false;
+            Reset();
+            field_18.field_8 = flags;
+            field_18.field_c = sequence;
+        }
+
+        // Reset the contents shared by a new control message and a reused ring entry.
+        void Reset() {
+            field_1 = 0;
+            field_8 = 0;
+            field_10 = 0;
+            field_14 = 0;
+            field_18.Clear();
+            field_128.Clear();
+            field_18.ClearStations();
+        }
+
         // Writes the header before the message's bytes.
         void WriteHeader() {
             u32 written = 0;
