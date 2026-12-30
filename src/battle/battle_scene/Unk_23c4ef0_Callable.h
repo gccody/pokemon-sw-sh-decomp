@@ -14,6 +14,7 @@ struct Unk_23c4ef0_Callable {
     struct Words {
         u64 words[4];
     };
+    Unk_23c4ef0_Callable() : field_0(0), field_8(nullptr), field_10(0), field_18(0) {}
     Unk_23c4ef0_Callable(const Unk_23c4ef0_Callable& other)
         : field_0(0), field_8(nullptr), field_10(0), field_18(0) {
         if (void (*copy)(const void*, void*) =
