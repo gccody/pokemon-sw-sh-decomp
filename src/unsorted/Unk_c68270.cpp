@@ -22,10 +22,12 @@ inline bool operator==(const Unk_239a418_Ref2<Unk_c68b30>& ref, const Unk_c68b30
 using Unk_c68b30_Refs =
     std::vector<Unk_239a418_Ref2<Unk_c68b30>, Unk_2771620_Allocator<Unk_239a418_Ref2<Unk_c68b30>>>;
 
-// 0x7100c67e40, not matching yet: only declared.
-extern template Unk_c68b30_Refs::iterator Unk_c68b30_Refs::insert(
-    Unk_c68b30_Refs::const_iterator,
-    const Unk_239a418_Ref2<Unk_c68b30>&);
+template <>
+struct Unk_2771620_FreesPointer<Unk_239a418_Ref2<Unk_c68b30>> : std::true_type {};
+
+// 0x7100c67e40
+template Unk_c68b30_Refs::iterator Unk_c68b30_Refs::insert(Unk_c68b30_Refs::const_iterator,
+                                                           const Unk_239a418_Ref2<Unk_c68b30>&);
 
 class Unk_c68270_Self {
 public:
