@@ -291,11 +291,16 @@ bool Unk_7eb230(u16 value) {
     return false;
 }
 
-// NON_MATCHING: the orr takes its operands the other way round.
+bool Unk_7eb290(u16 value);
+
+inline u32 Unk_7eb260_Is2e7(u16 value) {
+    return value == 0x2e7;
+}
+
 // 0x71007eb260
 bool Unk_7eb260(u32 value) {
     u16 id = value;
-    return (id >= 0x2f5 && id <= 0x306) || id == 0x2e7;
+    return Unk_7eb290(id) || Unk_7eb260_Is2e7(id);
 }
 
 // 0x71007eb290
