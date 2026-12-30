@@ -247,14 +247,13 @@ void Unk_14ee1c0(Unk_14ee1c0_Self* self) {
                 static_cast<f32>(self->field_750->field_10));
 }
 
-// 0x71014fc1c0
-// NON_MATCHING: one load: the original reaches the member through the pointer the
-// copy left, ours through the object.
+// 0x71014fc1c0 (Shield 0x71014fc260)
 void Unk_14fc1c0(Unk_14fc1c0_Self* self) {
     if (!self->field_170) {
         return;
     }
+    auto* layout = self->field_98;
     if (self->field_a8 != 0xcbf29ce484222645 && self->field_a8 != 0) {
-        self->field_98->vf12(self->field_a8);
+        layout->vf12(self->field_a8);
     }
 }
