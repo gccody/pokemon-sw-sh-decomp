@@ -2,6 +2,8 @@
 // What gflib3's drawer of simple shapes (src/gflib3/Unk_239e4b0.h) is given to draw with: a
 // shader's callbacks, and the vertices and indices of a shape. Each goes in the first unused place
 // of its list, and its index is returned. Placeholder names: rename once the classes are known.
+#include <nn/util.h>
+
 #include "gflib3/Unk_239c490.h"
 #include "gflib3/Unk_239c738.h"
 #include "gflib3/Unk_239e4b0.h"
@@ -36,21 +38,32 @@ u32 Unk_63a9a0(Unk_239e4b0* self, const Unk_236d2e8& callbacks, const u32& id) {
 }
 
 struct Unk_63c2c0_Vec2 {
+    Unk_63c2c0_Vec2() {}
     Unk_63c2c0_Vec2(f32 x, f32 y) : x(x), y(y) {}
     f32 x, y;
 };
 PKMN_SIZE_ASSERT(Unk_63c2c0_Vec2, 0x8);
 struct Unk_63c2c0_Vec3 {
+    Unk_63c2c0_Vec3() {}
     Unk_63c2c0_Vec3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
     f32 x, y, z;
 };
 PKMN_SIZE_ASSERT(Unk_63c2c0_Vec3, 0xc);
 struct Unk_63c2c0_Vec4 {
+    Unk_63c2c0_Vec4() {}
     Unk_63c2c0_Vec4(f32 x, f32 y, f32 z, f32 w) : x(x), y(y), z(z), w(w) {}
     f32 x, y, z, w;
 };
 PKMN_SIZE_ASSERT(Unk_63c2c0_Vec4, 0x10);
 struct Unk_63c2c0_Vertex {
+    Unk_63c2c0_Vertex() {}
+    Unk_63c2c0_Vertex(Unk_63c2c0_Vec3 position, Unk_63c2c0_Vec3 normal, Unk_63c2c0_Vec2 uv)
+        : position(position),
+          color(1.0f, 1.0f, 1.0f, 1.0f),
+          normal(normal),
+          uv0(uv),
+          uv1(uv),
+          uv2(uv) {}
     Unk_63c2c0_Vertex(const Unk_63c2c0_Vec3& position, const Unk_63c2c0_Vec2& uv)
         : position(position),
           color(1.0f, 1.0f, 1.0f, 1.0f),
@@ -136,6 +149,126 @@ u32 Unk_63c2c0(Unk_239e4b0* self,
     }
     list.push_back(item);
     return size;
+}
+
+// The sine and the cosine of an angle, by nn::util's table.
+inline void Unk_SinCosOf(f32 angle, f32& sin, f32& cos) {
+    const u32 index =
+        static_cast<s64>(angle * (static_cast<f32>(nn::util::detail::AngleIndexHalfRound) /
+                                  nn::util::detail::FloatPi));
+    const nn::util::detail::Unk_SinCosSample& sample =
+        nn::util::detail::SinCosSampleTable[index >> 24];
+    const f32 rest = static_cast<f32>(index & 0xffffff) * (1.0f / 0x1000000);
+    cos = sample.field_0 + sample.field_8 * rest;
+    sin = sample.field_4 + sample.field_c * rest;
+}
+
+// A disc, the same with its centre raised (a cone), and the side of a cylinder.
+// 0x7100641370
+void Unk_641370(void* a0) {
+    Unk_239e4b0* self = static_cast<Unk_239e4b0*>(a0);
+    Unk_63c2c0_Vertex vertices[18];
+    u16 indices[48];
+    vertices[0] = Unk_63c2c0_Vertex({0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f});
+    for (u16 i = 0; i < 17; ++i) {
+        const f32 t = i / 16.0f;
+        f32 sin, cos;
+        Unk_SinCosOf(t * 6.2831855f, sin, cos);
+        vertices[1 + i] = Unk_63c2c0_Vertex({cos, 0.0f, sin}, {0.0f, 1.0f, 0.0f}, {1.0f, t});
+    }
+    for (u16 i = 0; i < 16; ++i) {
+        indices[i * 3] = 0;
+        indices[i * 3 + 1] = i + 1;
+        indices[i * 3 + 2] = i + 2;
+    }
+    self->field_880 = Unk_63c2c0(self, 4, vertices, 18, indices, 48);
+    vertices[0].position = Unk_63c2c0_Vec3(0.0f, 1.0f, 0.0f);
+    self->field_884 = Unk_63c2c0(self, 4, vertices, 18, indices, 48);
+    Unk_63c2c0_Vertex vertices2[34];
+    u16 indices2[96];
+    for (u16 i = 0; i < 17; ++i) {
+        const f32 t = i / 16.0f;
+        f32 sin, cos;
+        Unk_SinCosOf(t * 6.2831855f, sin, cos);
+        vertices2[i * 2] = Unk_63c2c0_Vertex({cos, 1.0f, sin}, {cos, 0.0f, sin}, {1.0f, t});
+        vertices2[i * 2 + 1] = Unk_63c2c0_Vertex({cos, 0.0f, sin}, {cos, 0.0f, sin}, {1.0f, t});
+    }
+    for (u16 i = 0; i < 16; ++i) {
+        indices2[i * 6] = i * 2;
+        indices2[i * 6 + 1] = i * 2 + 1;
+        indices2[i * 6 + 2] = i * 2 + 2;
+        indices2[i * 6 + 3] = i * 2 + 2;
+        indices2[i * 6 + 4] = i * 2 + 1;
+        indices2[i * 6 + 5] = i * 2 + 3;
+    }
+    self->field_888 = Unk_63c2c0(self, 4, vertices2, 34, indices2, 96);
+}
+
+// A cube, and a square of another kind.
+// 0x7100641e30
+void Unk_641e30(void* a0) {
+    Unk_239e4b0* self = static_cast<Unk_239e4b0*>(a0);
+    const Unk_63c2c0_Vertex vertices[] = {
+        {{-0.5f, 0.5f, -0.5f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f}},
+        {{0.5f, 0.5f, -0.5f}, {0.0f, 1.0f, 0.0f}, {1.0f, 0.0f}},
+        {{-0.5f, 0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}, {0.0f, 1.0f}},
+        {{0.5f, 0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}, {1.0f, 1.0f}},
+        {{-0.5f, -0.5f, -0.5f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f}},
+        {{0.5f, -0.5f, -0.5f}, {0.0f, -1.0f, 0.0f}, {1.0f, 0.0f}},
+        {{-0.5f, -0.5f, 0.5f}, {0.0f, -1.0f, 0.0f}, {0.0f, 1.0f}},
+        {{0.5f, -0.5f, 0.5f}, {0.0f, -1.0f, 0.0f}, {1.0f, 1.0f}},
+        {{-0.5f, 0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}, {0.0f, 0.0f}},
+        {{0.5f, 0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}, {1.0f, 0.0f}},
+        {{-0.5f, -0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}, {0.0f, 1.0f}},
+        {{0.5f, -0.5f, 0.5f}, {0.0f, 0.0f, 1.0f}, {1.0f, 1.0f}},
+        {{-0.5f, 0.5f, -0.5f}, {0.0f, 0.0f, -1.0f}, {0.0f, 0.0f}},
+        {{0.5f, 0.5f, -0.5f}, {0.0f, 0.0f, -1.0f}, {1.0f, 0.0f}},
+        {{-0.5f, -0.5f, -0.5f}, {0.0f, 0.0f, -1.0f}, {0.0f, 1.0f}},
+        {{0.5f, -0.5f, -0.5f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f}},
+        {{-0.5f, 0.5f, -0.5f}, {-1.0f, 0.0f, 0.0f}, {0.0f, 0.0f}},
+        {{-0.5f, 0.5f, 0.5f}, {-1.0f, 0.0f, 0.0f}, {1.0f, 0.0f}},
+        {{-0.5f, -0.5f, -0.5f}, {-1.0f, 0.0f, 0.0f}, {0.0f, 1.0f}},
+        {{-0.5f, -0.5f, 0.5f}, {-1.0f, 0.0f, 0.0f}, {1.0f, 1.0f}},
+        {{0.5f, 0.5f, -0.5f}, {1.0f, 0.0f, 0.0f}, {0.0f, 0.0f}},
+        {{0.5f, 0.5f, 0.5f}, {1.0f, 0.0f, 0.0f}, {1.0f, 0.0f}},
+        {{0.5f, -0.5f, -0.5f}, {1.0f, 0.0f, 0.0f}, {0.0f, 1.0f}},
+        {{0.5f, -0.5f, 0.5f}, {1.0f, 0.0f, 0.0f}, {1.0f, 1.0f}},
+    };
+    u16 indices[36];
+    for (u16 i = 0; i < 6; ++i) {
+        const u16 first = i * 4;
+        u16* to = &indices[i * 6];
+        if (i % 2 == 0) {
+            to[0] = first;
+            to[1] = first + 1;
+            to[2] = first + 2;
+            to[3] = first + 2;
+            to[4] = first + 1;
+            to[5] = first + 3;
+        } else {
+            to[0] = first;
+            to[1] = first + 2;
+            to[2] = first + 1;
+            to[3] = first + 2;
+            to[4] = first + 3;
+            to[5] = first + 1;
+        }
+    }
+    self->field_894 = Unk_63c2c0(self, 4, vertices, 24, indices, 36);
+    const Unk_63c2c0_Vertex vertices2[] = {
+        {{-1.0f, 1.0f, 0.0f}, {0.0f, 0.0f}},
+        {{1.0f, 1.0f, 0.0f}, {1.0f, 0.0f}},
+        {{-1.0f, -1.0f, 0.0f}, {0.0f, 1.0f}},
+        {{1.0f, -1.0f, 0.0f}, {1.0f, 1.0f}},
+    };
+    u16 indices2[6];
+    indices2[0] = 0;
+    indices2[1] = 1;
+    indices2[2] = 2;
+    indices2[3] = 2;
+    indices2[4] = 1;
+    indices2[5] = 3;
+    self->field_898 = Unk_63c2c0(self, 10, vertices2, 4, indices2, 6);
 }
 
 // Makes the shapes that are always there: the outline of a square, its diagonal, and a line from
