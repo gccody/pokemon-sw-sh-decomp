@@ -332,7 +332,6 @@ needed:
   `M` (block layout of the array's copy loop).
 - `0x71003641b0`, `0x71003637d0` (the list of playing items returned to a
   pool of 0x3c00-byte chunks): heavy register shuffling, not tried.
-- `0x7100391040` (972 bytes, a bank reader that sets bitfields): not tried.
 - `0x7100368b20` (M): sets or removes a buffer in the keyed array of
   `0x71024bcc18`; the original keeps two blocks for the failure's result.
 - `0x7100369c50` (M): returns the result of a test where the original
