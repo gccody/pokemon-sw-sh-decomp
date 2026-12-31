@@ -21,13 +21,15 @@ public:
     void vf10(Unk_23f4e40_Context*) override;
     ~Unk_242cf00() override;
     u32 field_88 = 0;
-    Unk_242cf00_90 field_90;
+    Unk_239a418_Ref<Unk_239a418> field_90;
+    Unk_242cf00_98 field_98;
     Unk_239a418_Ref<Unk_239a418> field_1a0;
     Unk_242cf00_1a8 field_1a8;
     alignas(16) Unk_242cf00_200 field_200;
     Unk_c6e010_Callable field_280;
 };
 PKMN_OFFSET_ASSERT(Unk_242cf00, field_90, 0x90);
+PKMN_OFFSET_ASSERT(Unk_242cf00, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_242cf00, field_1a8, 0x1a8);
 PKMN_OFFSET_ASSERT(Unk_242cf00, field_200, 0x200);
 PKMN_OFFSET_ASSERT(Unk_242cf00, field_280, 0x280);

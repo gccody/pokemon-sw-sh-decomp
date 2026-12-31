@@ -14,6 +14,10 @@
 #include "unsorted/Unk_8ecd50_Array.h"
 #include "unsorted/Unk_c6e010_Callable.h"
 
+// The battle logic's records (battle/battle_logic/source/netwatch/Unk_8a7f30.h).
+struct Unk_8a7fc0;
+struct Unk_8a8030;
+
 // The family's base: an app, what holds its battle and a word. Its destructor
 // is empty and inline, every class of the family gets it as its D2.
 class Unk_23bd130_Base {
@@ -94,13 +98,21 @@ static_assert(sizeof(Unk_23bd1f8_Pair) == 0x10, "Unk_23bd1f8_Pair");
 
 class Unk_23bd1f8 : public Unk_23bd130_Base {
 public:
-    Unk_23bd1f8() : field_20(0), field_28(0), field_30(), field_38(0), field_50(0), field_54(0) {}
+    Unk_23bd1f8()
+        : field_20(0),
+          field_28(0),
+          field_30(),
+          field_38(0),
+          field_3c(0),
+          field_50(0),
+          field_54(0) {}
     void vf2() override;
 
     u32 field_20;
     u64 field_28;
     u8 field_30[5];
-    u64 field_38;
+    u32 field_38;
+    u32 field_3c;
     Unk_23bd1f8_Pair field_40;
     u32 field_50;
     u8 field_54;
@@ -239,7 +251,7 @@ public:
           field_39(false),
           field_3a(true) {}
 
-    u64 field_20;
+    Unk_8a7fc0* field_20;
     u32 field_28;
     u8 field_2c;
     u64 field_30;
@@ -304,9 +316,9 @@ public:
     Unk_23bd1a8 field_398;
     Unk_23bd1d0 field_3c0;
     Unk_23bdd70 field_3e8;
-    u64 field_408;
+    Unk_8a7fc0* field_408;
     u8 field_410[13];
-    u64 field_420;
+    Unk_8a8030* field_420;
     bool field_428;
     bool field_429;
     bool field_42a;
@@ -380,7 +392,8 @@ public:
     u8 field_60 = 0;
     u32 field_64 = 0;
     u32 field_68 = 0;
-    Unk_242cf00_90 field_70;
+    Unk_239a418_Ref<Unk_239a418> field_70;
+    Unk_242cf00_98 field_78;
     Unk_239a418_Ref<Unk_239a418> field_180;
     u8 field_188[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
     Unk_242cf00_1a8 field_190;
@@ -428,6 +441,7 @@ public:
     s64 field_be0 = -1;
 };
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_1f0, 0x1f0);

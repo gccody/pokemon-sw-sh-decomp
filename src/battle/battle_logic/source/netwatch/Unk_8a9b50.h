@@ -261,10 +261,10 @@ public:
     virtual u32 vf224();
     virtual void vf225();
     virtual u32 vf226();
-    virtual u8 vf227(u8 position);
+    virtual u32 vf227(u8 position);
     virtual u8 vf228(u8 client);
     virtual u32 vf229(u32 client);
-    virtual u8 vf230(u8 pokeId);
+    virtual u32 vf230(u32 pokeId);
     virtual u32 vf231(u32 client);
     virtual void vf232(u8* out1, u8* out2, const Unk_7ee6b0* poke);
     virtual u8 vf233(u32 move, const Unk_7ee6b0* poke);

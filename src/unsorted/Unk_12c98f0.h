@@ -23,40 +23,39 @@ struct Unk_242cf00_Moves {
 };
 PKMN_SIZE_ASSERT(Unk_242cf00_Moves, 0x14);
 
-// The party, who's in it and what's chosen from it.
-struct Unk_242cf00_90 {
-    Unk_242cf00_90() {
-        for (s32& index : field_10)
+// Who's in the party (the reference right before it) and what's chosen from it.
+struct Unk_242cf00_98 {
+    Unk_242cf00_98() {
+        for (s32& index : field_8)
             index = -1;
-        for (s32& index : field_d8)
+        for (s32& index : field_d0)
             index = -1;
-        for (Unk_242cf00_Part& part : field_18) {
+        for (Unk_242cf00_Part& part : field_10) {
             part.field_0 = nullptr;
             part.field_8 = false;
             part.field_9 = false;
         }
     }
 
-    Unk_239a418_Ref<Unk_239a418> field_0;
-    s32 field_8 = -1;
-    u32 field_c = 0;
-    s32 field_10[2];
-    Unk_242cf00_Part field_18[4];
-    u32 field_58 = 0;
-    s32 field_5c = -1;
-    Unk_242cf00_Moves field_60[6];
-    s32 field_d8[2];
-    u8 _e0[0x18];
-    bool field_f8 = true;
-    s32 field_fc = -1;
-    u32 field_100 = 3;
-    bool field_104[6] = {};
+    s32 field_0 = -1;
+    u32 field_4 = 0;
+    s32 field_8[2];
+    Unk_242cf00_Part field_10[4];
+    u32 field_50 = 0;
+    s32 field_54 = -1;
+    Unk_242cf00_Moves field_58[6];
+    s32 field_d0[2];
+    u8 _d8[0x18];
+    bool field_f0 = true;
+    s32 field_f4 = -1;
+    u32 field_f8 = 3;
+    bool field_fc[6] = {};
 };
-PKMN_OFFSET_ASSERT(Unk_242cf00_90, field_18, 0x18);
-PKMN_OFFSET_ASSERT(Unk_242cf00_90, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_242cf00_90, field_d8, 0xd8);
-PKMN_OFFSET_ASSERT(Unk_242cf00_90, field_f8, 0xf8);
-PKMN_OFFSET_ASSERT(Unk_242cf00_90, field_104, 0x104);
+PKMN_OFFSET_ASSERT(Unk_242cf00_98, field_10, 0x10);
+PKMN_OFFSET_ASSERT(Unk_242cf00_98, field_58, 0x58);
+PKMN_OFFSET_ASSERT(Unk_242cf00_98, field_d0, 0xd0);
+PKMN_OFFSET_ASSERT(Unk_242cf00_98, field_f0, 0xf0);
+PKMN_OFFSET_ASSERT(Unk_242cf00_98, field_fc, 0xfc);
 
 struct Unk_242cf00_1a8 {
     u32 field_0 = 8;
