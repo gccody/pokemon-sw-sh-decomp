@@ -28,21 +28,6 @@ template <u32 N>
 struct Unk_Block {
     u32 words[N / 4];
 };
-struct Unk_Allocation {
-    u64 _0;
-    void* allocator;
-    void* object;
-    u64 size;
-    u64 align;
-};
-template <typename T>
-inline void Unk_Record(T* object, void* allocator, u64 size, u64 align) {
-    Unk_Allocation* record = reinterpret_cast<Unk_Allocation*>(object);
-    record->allocator = allocator;
-    record->object = object;
-    record->size = size;
-    record->align = align;
-}
 struct Unk_135eb60_Return_0;
 struct Unk_135eb60_Return {
     Unk_135eb60_Return() {}
@@ -170,70 +155,6 @@ struct Unk_17e9010_Result {
     u64 field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_17e9010_Result, field_80, 0x80);
-struct Unk_2431bd0;
-struct Unk_1381030_Arg1 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_2431bd0* vf2(u64, u64);
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-};
-struct Unk_2431bd0 {
-    Unk_2431bd0();
-};
-struct Unk_2431848;
-struct Unk_New {
-    Unk_2431bd0* Unk_1381030(void*);
-    Unk_2431848* Unk_1381c30(void*);
-};
-struct Unk_1381c30_Arg1 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual Unk_2431848* vf2(u64, u64);
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-};
-struct Unk_2431848 {
-    Unk_2431848();
-};
 extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 Unk_135eb60_Local38 Unk_5cff50(Unk_236d838*, const char*);
@@ -367,44 +288,4 @@ bool Unk_137f870(void* a0, u32 a1) {
     }
     nn::os::UnlockMutex(reinterpret_cast<nn::os::MutexType*>(self->field_198));
     return v0;
-}
-
-// 0x7101381030
-Unk_2431bd0* Unk_New::Unk_1381030(void* a0) {
-    Unk_1381030_Arg1* p1_ = static_cast<Unk_1381030_Arg1*>(a0);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_2431bd0* r1 = p1_->vf2(0x50a68, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    new (r1) Unk_2431bd0();
-    Unk_Record(r1, p1_, 0x50a68, 8);
-    --r0->field_80;
-    return r1;
-}
-
-// 0x7101381c30
-Unk_2431848* Unk_New::Unk_1381c30(void* a0) {
-    Unk_1381c30_Arg1* p1_ = static_cast<Unk_1381c30_Arg1*>(a0);
-    Unk_17e9010_Result* r0 = nn::os::GetTlsValue(nn::os::TlsSlot{Unk_2771620});
-    u64 v0 = r0->field_80;
-    if (v0 >= 0x10) {
-        abort();
-    }
-    reinterpret_cast<u64*>(r0)[v0] = reinterpret_cast<u64>(p1_);
-    ++r0->field_80;
-    Unk_2431848* r1 = p1_->vf2(0x222f0, 8);
-    if (r1 == nullptr) {
-        p1_->vf23();
-    }
-    new (r1) Unk_2431848();
-    Unk_Record(r1, p1_, 0x222f0, 8);
-    --r0->field_80;
-    return r1;
 }
