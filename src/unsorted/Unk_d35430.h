@@ -8,34 +8,48 @@
 #include "unsorted/Unk_d37610.h"
 #include "unsorted/Unk_d3aae0.h"
 
+// How far the view is moved while the stick is pushed to one side.
+struct Unk_23e9848_Shift {
+    bool field_0;          // whether it's in use
+    float32x4_t field_10;  // where it goes while the stick is pushed
+    f32 field_20;          // how far that takes the stick
+    float32x4_t field_30;  // where it is
+    f32 field_40;          // how fast it goes
+};
+PKMN_SIZE_ASSERT(Unk_23e9848_Shift, 0x50);
+
+// How fast all of them go back, while it's in use.
+struct Unk_23e9848_Rate {
+    bool field_0;
+    f32 field_4;
+};
+
 // What the view goes through before the last mover (vtable 0x71023e9848).
 class alignas(16) Unk_23e9848 : public Unk_239a4c0 {
 public:
     Unk_23e9848();
     void Unk_Begin() {
-        field_70 = true;
-        field_c0 = true;
+        field_70.field_0 = true;
+        field_c0.field_0 = true;
     }
 
-    Unk_239a418_Ref<Unk_239a418_Handle> field_58;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_58;  // whose it is
     u8 _60[4];
     bool field_64;
-    u8 _65[0xb];
-    bool field_70;
-    u8 _71[0x4f];
-    bool field_c0;
-    u8 _c1[0x4f];
-    bool field_110;
-    u8 _111[0x4f];
-    Unk_ce9be0_Value field_160;  // the view that goes in
-    Unk_ce9be0_Value field_1a0;  // and that comes out
-    u8 _1e0[0x10];
+    Unk_23e9848_Shift field_70;   // to the left
+    Unk_23e9848_Shift field_c0;   // to the right
+    Unk_23e9848_Shift field_110;  // down
+    Unk_ce9be0_Value field_160;   // the view that goes in
+    Unk_ce9be0_Value field_1a0;   // and that comes out
+    Unk_23e9848_Rate field_1e0;
 };
 PKMN_OFFSET_ASSERT(Unk_23e9848, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_23e9848, field_64, 0x64);
 PKMN_OFFSET_ASSERT(Unk_23e9848, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_23e9848, field_c0, 0xc0);
 PKMN_OFFSET_ASSERT(Unk_23e9848, field_110, 0x110);
+PKMN_OFFSET_ASSERT(Unk_23e9848, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_23e9848, field_1e0, 0x1e0);
 PKMN_SIZE_ASSERT(Unk_23e9848, 0x1f0);
 
 // Something that goes from one point to another over a time (Unk_d36aa0.cpp starts one).
@@ -110,7 +124,8 @@ public:
         return field_3f0;
     }
 
-    u8 _60[0x340];
+    u8 _60[0x338];
+    Unk_239a418_Ref<Unk_239a418_Handle> field_398;  // what it follows
     Unk_ce9be0_Value field_3a0;
     u32 field_3e0;  // which of the three views
     Unk_ce9be0_Value field_3f0;
@@ -131,6 +146,7 @@ public:
     u8 _638[0x18];
     bool field_650;
 };
+PKMN_OFFSET_ASSERT(Unk_d35430_Camera, field_398, 0x398);
 PKMN_OFFSET_ASSERT(Unk_d35430_Camera, field_3a0, 0x3a0);
 PKMN_OFFSET_ASSERT(Unk_d35430_Camera, field_3e0, 0x3e0);
 PKMN_OFFSET_ASSERT(Unk_d35430_Camera, field_4b0, 0x4b0);

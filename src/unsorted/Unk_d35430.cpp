@@ -78,7 +78,7 @@ bool Unk_d35430(Unk_d35430_Camera* self,
     }
     Unk_MakeMover<Unk_23e9848>(&Unk_d35430_Camera::field_560, allocator, self);
     self->field_560.m_ptr->field_64 = true;
-    self->field_560.m_ptr->field_110 = true;
+    self->field_560.m_ptr->field_110.field_0 = true;
     self->field_560.m_ptr->Unk_Begin();
     Unk_MakeMover<Unk_23e9938>(&Unk_d35430_Camera::field_568, allocator, self);
     self->field_568.m_ptr->field_ec = true;
