@@ -1,6 +1,6 @@
 // Scope: common
 #include <types.h>
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b590;
 struct Unk_240b460;
 struct Unk_23a0e68;
@@ -69,7 +69,7 @@ PKMN_OFFSET_ASSERT(Unk_aab070_Self_2b0_2e0, field_48, 0x48);
 Unk_aab070_Local48 Unk_1052c20(Unk_240b460*);
 Unk_1061a40_Return Unk_1061a40(u64, u64);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 class Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
 u8 Unk_136b590_getField107(const Unk_136b590*);
@@ -102,7 +102,7 @@ bool Unk_aab070(void* a0, u32 a1) {
             }
             Unk_2432540* p3 = l0.field_0->field_8;
             void* p4 = self->field_638;
-            u8 r1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p3));
+            u8 r1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p3));
             Unk_1314a80(
                 p2, a1, *reinterpret_cast<Unk_239a418*>(p4), r1,
                 Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(l0.field_0->field_8)));

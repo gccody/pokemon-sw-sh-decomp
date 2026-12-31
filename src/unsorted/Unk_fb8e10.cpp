@@ -22,12 +22,11 @@ class Unk_2432540 : public Unk_239a418 {
 public:
     void Unk_136b520(Unk_23a0e68* name);
 };
-struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b770;
 struct Unk_762930;
 struct Unk_768ef0;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 u16 Unk_136b770_getField12c(const Unk_136b770* self);
 class Unk_23a7aa8;
@@ -94,7 +93,7 @@ void Unk_fb8e10(void* a0, void* handle) {
     Unk_fb8e10_Self* self = static_cast<Unk_fb8e10_Self*>(a0);
     Unk_239a418_Ref<Unk_2432540> player = Unk_24ba4e0->field_1e8;
     player.m_ptr->Unk_136b520(reinterpret_cast<Unk_23a0e68*>(self->field_160.m_ptr));
-    self->field_188 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player.m_ptr));
+    self->field_188 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.m_ptr));
     self->field_189 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.m_ptr));
     self->field_168 = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(player.m_ptr));
     Unk_27e1e60* member =

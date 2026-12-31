@@ -1,7 +1,7 @@
 // Scope: common
 #include <string.h>
 #include <types.h>
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b770;
 struct Unk_23a0e68;
 struct Unk_239a418_Count {
@@ -91,7 +91,7 @@ namespace pkmn {
 u8 GetVersion();
 }
 u8 Unk_7c2280();
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 u32 Unk_136b770_getField12c(const Unk_136b770*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
@@ -115,7 +115,7 @@ void Unk_1331ed0(void* a0, void* a1) {
     Unk_784e40(p1_->field_18, self->field_2b6);
     self->field_aca = pkmn::GetVersion();
     self->field_acb = Unk_7c2280();
-    self->field_acc = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p0.m_ptr));
+    self->field_acc = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p0.m_ptr));
     self->field_acd = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(p0.m_ptr));
     self->field_ace = false;
 }

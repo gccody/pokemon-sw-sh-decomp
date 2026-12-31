@@ -4,9 +4,8 @@
 #include <types.h>
 
 struct Unk_136b550;
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b590;
-struct Unk_136b690;
 struct Unk_e807f0;
 struct Unk_144dce0_Self {
     u8 _0[0x78];
@@ -86,10 +85,10 @@ bool Unk_144e910(u64, u32);
 u32 Unk_eb6630(void*, u32);
 u32 Unk_eb7830(void*);
 void Unk_67c120(u64, u64, u32);
-u32 Unk_136b690_getField100(const Unk_136b690*);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 u8 Unk_136b550_getField104(const Unk_136b550*);
 u8 Unk_136b590_getField107(const Unk_136b590*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 
 // 0x710144dce0
 void Unk_144dce0(void* a0) {
@@ -157,10 +156,10 @@ void Unk_144f190(void* a0, u32 a1, u8 a2, u8 a3, u8 a4, u64 a5) {
 void Unk_144f1c0(void* a0, void* a1) {
     Unk_144f1c0_Self* self = static_cast<Unk_144f1c0_Self*>(a0);
     Unk_2432540** p1_ = static_cast<Unk_2432540**>(a1);
-    self->field_0 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(*p1_));
+    self->field_0 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(*p1_));
     self->field_4 = Unk_136b550_getField104(reinterpret_cast<const Unk_136b550*>(*p1_));
     self->field_5 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(*p1_));
-    u8 r0 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(*p1_));
+    u8 r0 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(*p1_));
     self->field_8 = 0;
     self->field_6 = r0;
     self->field_20 = 0;

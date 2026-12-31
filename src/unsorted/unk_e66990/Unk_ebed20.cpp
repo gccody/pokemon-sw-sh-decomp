@@ -67,7 +67,7 @@ struct Unk_136f5b0;
 struct Unk_136f5e0;
 struct Unk_136f5f0;
 struct Unk_136f600;
-struct Unk_136b580;
+class Unk_2432540;
 struct Unk_136b590;
 struct Unk_136b780;
 struct Unk_137b8b0;
@@ -77,7 +77,7 @@ u8 Unk_136f5b0_getField62(const Unk_136f5b0* self);
 u32 Unk_136f5e0_get(const Unk_136f5e0* self);
 u32 Unk_136f5f0_get(const Unk_136f5f0* self);
 u32 Unk_136f600_get(const Unk_136f600* self);
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 void* Unk_136b780_getField60Ptr(Unk_136b780* self);
 u32 Unk_137b8b0_getField64(const Unk_137b8b0* self);
 u32 Unk_136e710(u32 index);
@@ -299,7 +299,7 @@ Unk_ed0030_ListPtr Unk_ecaf40(const Unk_ecaf40_Self* self) {
     list->push_back(Unk_ed0030_Entry(
         "lang", Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(status.m_ptr))));
     list->push_back(Unk_ed0030_Entry(
-        "gender", Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(status.m_ptr))));
+        "gender", Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(status.m_ptr))));
     if (const void* looks =
             Unk_136b780_getField60Ptr(reinterpret_cast<Unk_136b780*>(status.m_ptr))) {
         Unk_b70e60_Self packed(looks);

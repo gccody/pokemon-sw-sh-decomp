@@ -5,12 +5,9 @@
 #include <types.h>
 #include <new>
 
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b5b0_Out;
-struct Unk_136b690;
 struct Unk_67bea0_Buffer;
-struct Unk_7676e0;
-struct Unk_768ee0;
 namespace nn {
 namespace os {
 struct TlsSlot {
@@ -218,12 +215,12 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 u8 Unk_768e10(void*);
-void Unk_768ee0_call(const Unk_768ee0*, u32);
-u32 Unk_136b690_getField100(const Unk_136b690*);
+void Unk_768ee0_call(void*, u32);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 void Unk_768e50(void*, u8);
 void Unk_767690(void*, void*);
-void Unk_7676e0_call(const Unk_7676e0*, u32);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+void Unk_7676e0_call(void*, u32);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 void Unk_769330(void*, bool);
 extern u32 Unk_2771620;
 bool Unk_e7f200(void*);
@@ -294,15 +291,13 @@ void Unk_1300e90(void* a0, void* a1, void* a2) {
         reinterpret_cast<Unk_1300e90_Result1_48*>(&r2->field_48)->vf2();
     }
     u8 r3 = Unk_768e10(a0);
-    Unk_768ee0_call(static_cast<const Unk_768ee0*>(a0),
-                    Unk_136b690_getField100(static_cast<const Unk_136b690*>(a1)));
+    Unk_768ee0_call(a0, Unk_136b690_getField100(static_cast<const Unk_2432540*>(a1)));
     if (r3 != Unk_768e10(a0)) {
         Unk_768e50(a0, r3);
     }
     static_cast<Unk_2432540*>(a1)->Unk_136b520(r2);
     Unk_767690(a0, r2);
-    Unk_7676e0_call(static_cast<const Unk_7676e0*>(a0),
-                    Unk_136b580_getField105(static_cast<const Unk_136b580*>(a1)));
+    Unk_7676e0_call(a0, Unk_136b580_getField105(static_cast<const Unk_2432540*>(a1)));
     Unk_769330(a0, r0);
     if (r2 == nullptr) {
         return;

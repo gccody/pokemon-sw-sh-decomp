@@ -10,8 +10,7 @@
 #include "unsorted/Unk_76f990.h"
 
 // The player block supplies the ID for entries whose name hash is the empty one.
-struct Unk_136b690;
-u32 Unk_136b690_getField100(const Unk_136b690*);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 struct Unk_24ba4e0_Type {
     u8 _0[0x1e8];
     Unk_239a418_Ref<Unk_2432540> field_1e8;
@@ -108,7 +107,7 @@ void Unk_de8030(void*, const Unk_de8030_Table* table, Unk_76f990_Desc* desc) {
     desc->field_20 = table->GetField<u32>(0x18, 0);
     if (table->GetField<u64>(0x22, 0) == 0xcbf29ce484222645) {
         Unk_239a418_Ref2<Unk_2432540> owner(Unk_24ba4e0->field_1e8);
-        desc->field_20 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(owner.Get()));
+        desc->field_20 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(owner.Get()));
     } else {
         desc->field_20 = table->GetField<u32>(0x18, 0);
     }
@@ -150,11 +149,9 @@ void Unk_deb0b0(void*, const Unk_deb0b0_Table* table, Unk_76f990_Desc* desc) {
     desc->field_36[5] = Unk_Stat<0x34>(table) != -1 ? Unk_Stat<0x34>(table) : 0xffff;
 }
 
-struct Unk_136b580;
 struct Unk_762d90;
 struct Unk_763010;
 struct Unk_763dd0;
-struct Unk_7676e0;
 
 class Unk_23a7aa8 : public Unk_239a4c0 {
 public:
@@ -179,7 +176,7 @@ public:
 };
 PKMN_OFFSET_ASSERT(Unk_23f0f80, field_78, 0x78);
 
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 void Unk_67d450(Unk_239a418* messages, u64* key, Unk_239a418* text);
 void Unk_762700(void*);
 void Unk_762d90_call(const Unk_762d90* self, u16 item);
@@ -190,7 +187,7 @@ void Unk_763e00(void*, u32);
 void Unk_765ef0(void*, u8, u32);
 void Unk_766220(void*, u32);
 void Unk_767690(void*, void*);
-void Unk_7676e0_call(const Unk_7676e0*, u32);
+void Unk_7676e0_call(void*, u32);
 void Unk_767a10(void*, void*);
 u32 Unk_786b40_call(u32 item);
 u64 Unk_de7940(void* self, void* key);
@@ -222,14 +219,13 @@ Unk_239a4c0_Ref<Unk_23a7aa8> Unk_de7a70(Unk_23f0f80* self, void* key, Unk_239a41
         Unk_239a418_Ref2<Unk_2432540> player(Unk_24ba4e0->field_1e8);
         player.Get()->Unk_136b520(text.m_ptr);
         Unk_767690(made.m_ptr, text.m_ptr);
-        Unk_7676e0_call(
-            reinterpret_cast<const Unk_7676e0*>(made.m_ptr),
-            Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player.Get())));
+        Unk_7676e0_call(made.m_ptr, Unk_136b580_getField105(
+                                        reinterpret_cast<const Unk_2432540*>(player.Get())));
     } else {
         Unk_67d450(Unk_239a418_Ref2<Unk_239a418>(self->field_78->field_60).Get(), &name,
                    reinterpret_cast<Unk_239a418*>(text.m_ptr));
         Unk_767690(made.m_ptr, text.m_ptr);
-        Unk_7676e0_call(reinterpret_cast<const Unk_7676e0*>(made.m_ptr), entry->field_24());
+        Unk_7676e0_call(made.m_ptr, entry->field_24());
     }
     const u32 ball = Unk_786b40_call(entry->field_a());
     Unk_763010_call(reinterpret_cast<const Unk_763010*>(made.m_ptr), ball != 0 ? ball : 4);

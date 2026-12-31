@@ -9,14 +9,13 @@
 #include "unsorted/net_request/Unk_1061830.h"
 struct Unk_136b590;
 struct Unk_136b770;
-struct Unk_136b580;
 struct Unk_2432540 : Unk_239a418 {
     static Unk_239a418_Type* Unk_GetType();
     void Unk_136b530(u16* name);
 };
 u8 Unk_136b590_getField107(const Unk_136b590*);
 u32 Unk_136b770_getField12c(const Unk_136b770*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 
 struct Unk_1052ca0_Entry {
     u64 field_0;
@@ -61,7 +60,7 @@ Unk_10473b0_List Unk_fc3010(void* a0) {
                     player.field_30 =
                         Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(save.m_ptr));
                     player.field_31 =
-                        Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(save.m_ptr));
+                        Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(save.m_ptr));
                     list.push_back(player);
                 }
             }

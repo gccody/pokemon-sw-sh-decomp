@@ -23,6 +23,11 @@ void Unk_767680_call(const Unk_767680* self, void* value, u32 arg2);
 bool Unk_7692e0(void* self);
 bool Unk_769330(void* self, bool value);
 
+// 0x710136b580
+u8 Unk_136b580_getField105(const Unk_2432540* self) {
+    return self->field_60.field_a5;
+}
+
 // 0x710136b5b0
 void Unk_2432540::Unk_136b5b0(Unk_136b5b0_Out* out) {
     out->field_0 = field_60.field_a0;
@@ -43,6 +48,11 @@ bool Unk_2432540::Unk_136b5e0(void* object) {
     }
     Unk_769330(object, was);
     return result;
+}
+
+// 0x710136b690
+u32 Unk_136b690_getField100(const Unk_2432540* self) {
+    return self->field_60.field_a0;
 }
 
 // 0x710136b6a0

@@ -82,8 +82,7 @@ u32 Unk_67bdd0_getField78(const Unk_67bdd0* self);
 struct Unk_67be10;
 struct Unk_67be10_arg1;
 u32 Unk_67be10_call(Unk_67be10* self, const Unk_67be10_arg1* value);
-struct Unk_136b580;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 struct Unk_136b590;
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 
@@ -252,7 +251,7 @@ void Unk_23b9048::vf250(Unk_8aa600_Out* out, u8 client) {
     if (out->field_0 != nullptr) {
         if (out->field_8 != nullptr)
             out->field_0->Unk_136b520(out->field_8);
-        out->field_10 = Unk_136b580_getField105(As<const Unk_136b580>(out->field_0));
+        out->field_10 = Unk_136b580_getField105(As<const Unk_2432540>(out->field_0));
         out->field_11 = Unk_136b590_getField107(As<const Unk_136b590>(out->field_0));
         return;
     }

@@ -7,7 +7,7 @@ struct Unk_11061d0;
 struct Unk_1106200;
 struct Unk_1106200_arg1;
 struct Unk_1311c60;
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b590;
 struct Unk_136b770;
 struct Unk_137bcc0;
@@ -979,7 +979,7 @@ void Unk_e80580(u64, bool, bool);
 void Unk_eb8cb0(Unk_23f6328*);
 u8 Unk_136b590_getField107(const Unk_136b590*);
 u8 Unk_136b770_getField12c(const Unk_136b770*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 void Unk_67be60_call(Unk_23a0e68*, const u16*);
 struct Unk_239a418;
 void Unk_1314a80(void*, u32, Unk_239a418&, u8, u8);
@@ -1674,7 +1674,7 @@ void Unk_ec0870(void* a0, void* a1, u64 a2, u64 a3) {
     self->field_20 = a2;
     self->field_28 = a3;
     self->field_30 = Unk_136b770_getField12c(static_cast<const Unk_136b770*>(a1));
-    self->field_31 = Unk_136b580_getField105(static_cast<const Unk_136b580*>(a1));
+    self->field_31 = Unk_136b580_getField105(static_cast<const Unk_2432540*>(a1));
 }
 
 // 0x7100ec1810

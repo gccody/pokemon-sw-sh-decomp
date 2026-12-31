@@ -41,9 +41,8 @@ struct Unk_23a0e68 : public Unk_239a418 {
 PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 // Getters of the Unk_2432540.
-struct Unk_136b580;
 struct Unk_136b590;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 
 static inline Unk_abc650* Unk_b17fd0_OwnerOf(Unk_23cd4a8* app) {
@@ -74,7 +73,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
+                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }
@@ -98,7 +97,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_afe380(void* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
+                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }
@@ -124,7 +123,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(object));
+                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }

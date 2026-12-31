@@ -17,15 +17,14 @@ struct Unk_67bdc0;
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0* self);
 
 // src/battle/battle_engine/Unk_137c470.cpp
-class Unk_136b580 : public Unk_239a418 {};
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 
 bool Unk_7cce80(void* main, u8 position, u8 other);
 
 // 0x71007cca80
 void Unk_7cca80(const Unk_7c2d80_Main* self, Unk_7cca80_Client* entry) {
     entry->field_28 = 0;
-    u8 kind = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(entry->field_0.m_ptr));
+    u8 kind = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(entry->field_0.m_ptr));
     entry->field_2d = kind;
     entry->field_2a = kind != 0;
     Unk_23a0e68* object = Unk_New().Create<Unk_23a0e68>(self->field_60, 0xd);

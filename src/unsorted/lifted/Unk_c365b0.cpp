@@ -5,7 +5,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_136b690;
+class Unk_2432540;
 struct Unk_23f4e40;
 struct Unk_8e1ef0_Manager;
 template <typename>
@@ -223,7 +223,7 @@ extern u32 Unk_2771620;
 u32 Unk_137faa0(void*, u32);
 void Unk_137fa40(void*, void*);
 void Unk_e3ac30(void*);
-u32 Unk_136b690_getField100(const Unk_136b690*);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 void* Unk_e8e4b0(u64);
 void Unk_c37d80(void*, void*);
 void* Unk_e8d3f0(void*);
@@ -295,7 +295,7 @@ void Unk_c37b60(void* a0, u32 a1) {
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p4->field_48)->vf2();
             }
-            self->field_1f8 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(p4));
+            self->field_1f8 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(p4));
             if (p4 != nullptr) {
                 reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p4->field_48)->vf3();
             }

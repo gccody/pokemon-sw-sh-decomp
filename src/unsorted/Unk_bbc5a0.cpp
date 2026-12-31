@@ -11,11 +11,10 @@
 #include "unsorted/Unk_136af10.h"
 
 struct Unk_23a0e68;
-struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b770;
 u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 u32 Unk_136b770_getField12c(const Unk_136b770* self);
 u32 Unk_67c120(u64 dst, u64 src, u32 size);
@@ -115,7 +114,7 @@ bool Unk_bbc5a0(void* a0) {
                reinterpret_cast<u64>(name), 0xd);
     packet.field_5b0 = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(session.m_ptr));
     packet.field_5c0 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(session.m_ptr));
-    packet.field_5c4 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(session.m_ptr));
+    packet.field_5c4 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(session.m_ptr));
 
     packet.field_0 = self->field_60 == 2 ? 1 : static_cast<u32>((*Unk_24ba5a8->field_98)());
     packet.field_541 = 8;

@@ -37,7 +37,10 @@ extern template Unk_23f0ca8* Unk_New::Create<Unk_23f0ca8>(Unk_239a418_Allocator*
 struct Unk_de3660_Self;
 void Unk_de3660(Unk_de3660_Self* self);
 bool Unk_de3a20(void* self);
-Unk_239a4c0_Ref<Unk_239a4c0> Unk_de3f10(void* self, const u64& key, Unk_239a418_Allocator* heap);
+struct Unk_de3f10_Self;
+Unk_239a4c0_Ref<Unk_239a4c0> Unk_de3f10(Unk_de3f10_Self* self,
+                                        const u64& key,
+                                        Unk_239a418_Allocator* heap);
 
 struct Unk_2437eb8_Messages : Unk_239a418 {
     Unk_239a418_Ref<Unk_239a418> field_60;
@@ -112,7 +115,8 @@ bool Unk_2437eb8::vf7() {
             Unk_239a4c0_Ref<Unk_23a7be8> party(Unk_New().Create<Unk_23a7be8>(heap, heap));
             for (s32 i = 0; i < 6; ++i) {
                 const u64 key = field_68->field_58[i];
-                Unk_239a4c0_Ref<Unk_239a4c0> pokemon = Unk_de3f10(field_78.m_ptr, key, heap);
+                Unk_239a4c0_Ref<Unk_239a4c0> pokemon =
+                    Unk_de3f10(reinterpret_cast<Unk_de3f10_Self*>(field_78.m_ptr), key, heap);
                 party.m_ptr->vf5(pokemon.m_ptr);
             }
             Unk_239a418_Ref<Unk_2437eb8_Messages> messages = Unk_de46d0(field_78.m_ptr);

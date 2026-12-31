@@ -6,10 +6,10 @@
 
 #include "gflib3/Unk_239a418.h"
 
-struct Unk_136b580;
+class Unk_2432540;
 struct Unk_7847d0;
 struct Unk_23a0e68;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u32 Unk_7847d0_getField88(const Unk_7847d0* self);
 u16* Unk_67bdb0_getField58(const Unk_23a0e68*);
 u32 Unk_1307680(void*, void*);
@@ -78,7 +78,7 @@ PKMN_OFFSET_ASSERT(Unk_1312f50_Self, field_23c, 0x23c);
 
 static inline u8 Unk_PlayerGender() {
     Unk_239a418_Ref2<Unk_239a418> save = Unk_24ba4e0->field_1e8;
-    return Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(save.Get()));
+    return Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(save.Get()));
 }
 static inline u32 Unk_PartyCount() {
     Unk_239a418_Ref2<Unk_239a418> game = Unk_24ba5a8->field_90;
