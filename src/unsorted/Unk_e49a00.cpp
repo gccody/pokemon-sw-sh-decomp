@@ -89,7 +89,7 @@ T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
 u64 Unk_68da30_call(const Unk_68da30*);
 void Unk_e47e90(u64, u32);
 void Unk_e48a40(void*, u32);
-void Unk_e48d00(u64, u32, u32);
+void Unk_e48d00(u64, u32, bool);
 void Unk_e49e10(u64, u32);
 
 // 0x7100e49a00
@@ -116,7 +116,7 @@ void Unk_e49a00(void* a0) {
                     }
                     if (on != 0) {
                         Unk_e48a40(self, 0);
-                        Unk_e48d00(reinterpret_cast<u64>(self), 0, 0);
+                        Unk_e48d00(reinterpret_cast<u64>(self), 0, false);
                     }
                 }
             }
@@ -135,7 +135,7 @@ void Unk_e49a00(void* a0) {
                     }
                     if (on != 0) {
                         Unk_e48a40(self, 1);
-                        Unk_e48d00(reinterpret_cast<u64>(self), 1, 0);
+                        Unk_e48d00(reinterpret_cast<u64>(self), 1, false);
                     }
                 }
             }
@@ -154,7 +154,7 @@ void Unk_e49a00(void* a0) {
                     }
                     if (on != 0) {
                         Unk_e48a40(self, 2);
-                        Unk_e48d00(reinterpret_cast<u64>(self), 2, 0);
+                        Unk_e48d00(reinterpret_cast<u64>(self), 2, false);
                     }
                 }
             }
@@ -186,7 +186,7 @@ void Unk_e49a00(void* a0) {
             return;
         }
         Unk_e48a40(self, 3);
-        Unk_e48d00(reinterpret_cast<u64>(self), 3, 0);
+        Unk_e48d00(reinterpret_cast<u64>(self), 3, false);
         return;
     }
     Unk_e49a00_S1 l1;
