@@ -111,7 +111,9 @@ struct Unk_6b8610_Table {
             m_allocator.construct(data + size, value);
             ++m_size;
         } else {
-            Reallocate(NextCapacity(1), data + size, 1, value);
+            // worked out before the capacity is: it shows where an element isn't a power of two
+            T* pos = data + size;
+            Reallocate(NextCapacity(1), pos, 1, value);
         }
     }
 
