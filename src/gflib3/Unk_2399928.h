@@ -14,6 +14,11 @@ public:
     Unk_2399928(Unk_239a458* arg, bool flag);  // 0x71005d7670
     ~Unk_2399928() override;
 
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_2399708::Unk_GetType());
+        return &type;
+    }
+
     const Unk_239a418_Type* vf_type() override;
     void vf8(Unk_2399590_Arg* arg) override;
 
