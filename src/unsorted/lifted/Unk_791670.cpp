@@ -169,7 +169,9 @@ PKMN_OFFSET_ASSERT(Unk_793740_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_793740_Self, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_793740_Self, field_90, 0x90);
 void Unk_5cf9c0(Unk_7c20_Interface*);
-void Unk_7931f0(void*, void*, u32, u32);
+struct Unk_7931f0_Self;
+struct Unk_24ba510;
+void Unk_7931f0(Unk_7931f0_Self*, Unk_24ba510*, u32, u32);
 u64 Unk_791a00(void*, const void*, bool);
 void Unk_793640(Unk_793990_Manager*, s64, const Unk_5cfaf0_Name&);
 void Unk_793600_call(const Unk_793600*, void*, void*);
@@ -208,7 +210,8 @@ void Unk_791670(void* a0, void* a1, u32 a2, u32 a3) {
     Unk_27ce848_Data_0* p2 = Unk_27ce848;
     Unk_5cf9c0(static_cast<Unk_7c20_Interface*>(p2 == nullptr ? nullptr
                                                               : static_cast<void*>(p2->field_48)));
-    Unk_7931f0(Unk_27ce848, a1, a2, a3);
+    Unk_7931f0(reinterpret_cast<Unk_7931f0_Self*>(Unk_27ce848), static_cast<Unk_24ba510*>(a1), a2,
+               a3);
     u64 r1 = Unk_791a00(Unk_24ba4f0, reinterpret_cast<const void*>(self->field_108), true);
     Unk_27ce848_Data_0* p3 = Unk_27ce848;
     Unk_791670_Local80 l0;
