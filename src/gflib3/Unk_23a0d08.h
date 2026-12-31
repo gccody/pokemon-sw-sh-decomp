@@ -44,7 +44,7 @@ public:
     ~Unk_23a0d08() override;
     void vf2() override;
     void vf3() override;
-    virtual void vf4();
+    virtual u32 vf4(const void* settings, bool);
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();

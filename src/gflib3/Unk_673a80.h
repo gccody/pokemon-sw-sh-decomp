@@ -9,8 +9,6 @@
 #include "gflib3/Unk_23a0d08.h"
 #include "unsorted/Unk_2771620.h"
 
-struct Unk_674120_Placement;
-
 void Unk_6798d0(void* self, u64 allocator);
 void Unk_67a1e0(void* self);
 
@@ -88,6 +86,7 @@ public:
 
     explicit Unk_673a80(Unk_239a418_Allocator* allocator);
 
+    // Starts Wwise with the sizes of its two pools. Whether everything started.
     bool Unk_673da0(u32 size, u32 lowerSize);
 
     Ptr<Unk_23a08f0> field_0;
