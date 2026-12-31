@@ -23,7 +23,9 @@ struct Unk_38cca0_Arg {
 void Unk_38cca0(Unk_3be850_Ctx* ctx, Unk_38cca0_Arg* arg, f32 value);
 
 void Unk_38c590(void* self, u32 a1, bool a2);  // slot 0 of Unk_2382488
-void Unk_38d590(void* self);
+struct Unk_38d4a0_Self;
+struct Unk_38d590_Shared;
+void Unk_38d590(Unk_38d4a0_Self* self, Unk_38d590_Shared* shared);  // slot 18
 bool Unk_31db50(void* self, void* ctx, s32* position, s32* offset);
 
 extern "C" f32 log10f(f32 x);
@@ -71,7 +73,7 @@ struct Unk_2382488_Base0 {
     virtual void vf15();
     virtual u32 vf16();
     virtual void vf17();
-    virtual void vf18();
+    virtual void vf18(Unk_38d590_Shared* shared);
     virtual void vf19(u32 a1);
     virtual void vf20();
     virtual void vf21();
@@ -99,7 +101,7 @@ struct Unk_2382488_Base18 {
     virtual void b_vf7();
     virtual void b_vf8();
     virtual void b_vf9();
-    virtual void vf18();
+    virtual void vf18(Unk_38d590_Shared* shared);
     virtual void b_vf11();
     virtual void b_vf12();
     virtual void b_vf13();
@@ -189,7 +191,7 @@ public:
     void vf0(u32 a1, bool a2) override;
     ~Unk_237c628() override;
     u32 vf16() override;
-    void vf18() override;
+    void vf18(Unk_38d590_Shared* shared) override;
     u32 vf23() override;
 
     void vf25(u64 a1) override { vf28(a1); }

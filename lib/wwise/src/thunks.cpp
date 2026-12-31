@@ -40,7 +40,9 @@ struct Unk_381d40_Self;
 void Unk_381d40(Unk_381d40_Self* self);
 void Unk_38b400(void* self);
 void Unk_38c900(void* self, u32, f32, f32);
-void Unk_38d590(void* self);
+struct Unk_38d4a0_Self;
+struct Unk_38d590_Shared;
+void Unk_38d590(Unk_38d4a0_Self* self, Unk_38d590_Shared* shared);
 void Unk_38dcd0(void* self, f32);
 struct Unk_38ddf0_Self;
 s32 Unk_38ddf0(Unk_38ddf0_Self* self, f32);
@@ -180,8 +182,8 @@ void Unk_38ca60(void* self, u32 arg1, f32 arg2, f32 arg3) {
 }
 
 // 0x710038dcc0
-void Unk_38dcc0(void* self) {
-    Unk_38d590(static_cast<u8*>(self) - 0x18);
+void Unk_38dcc0(void* self, Unk_38d590_Shared* shared) {
+    Unk_38d590(reinterpret_cast<Unk_38d4a0_Self*>(static_cast<u8*>(self) - 0x18), shared);
 }
 
 // 0x710038dde0
