@@ -10,16 +10,21 @@
 
 #include <types.h>
 
-#include "unsorted/Unk_5a1d00.h"
+#include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_678410.h"
 
-template <class K, class T>
-using Unk_6775f0_Map = std::unordered_map<K,
-                                          T,
-                                          std::hash<K>,
-                                          std::equal_to<K>,
-                                          Unk_5a1d00_Allocator<std::pair<const K, T>>>;
+// The mapped types, named after the maps' functions (src/unsorted/Unk_678410.cpp and
+// Unk_597350.cpp).
+struct Unk_678520 {
+    explicit Unk_678520(u32 id) : field_0(id) {}
 
-struct Unk_6775f0_Callback {
+    u32 field_0;
+};
+// What's called when it's done.
+struct Unk_6788f0 {
+    Unk_6788f0(void* a0, void (*a1)(u32 id, void* field_0, void* field_10), void* a2)
+        : field_0(a0), field_8(a1), field_10(a2) {}
+
     void* field_0;
     void (*field_8)(u32 id, void* field_0, void* field_10);
     void* field_10;
@@ -37,10 +42,10 @@ private:
 };
 
 struct Unk_6775f0_Self {
-    Unk_6775f0_Map<u32, u32> field_0;
-    Unk_6775f0_Map<u32, u32> field_58;
-    Unk_6775f0_Map<u32, Unk_6775f0_Callback> field_b0;
-    u8 _108[0x8];
+    Unk_2771620_AlignedMap<u32, Unk_678520, 4> field_0;   // what each number is of
+    Unk_2771620_AlignedMap<u32, Unk_678520, 4> field_58;  // and the number that's each's
+    Unk_2771620_Map<u32, Unk_6788f0> field_b0;
+    u32 field_108;  // the last number given
     nn::os::MutexType field_110;
 };
 PKMN_OFFSET_ASSERT(Unk_6775f0_Self, field_58, 0x58);
@@ -50,7 +55,9 @@ PKMN_OFFSET_ASSERT(Unk_6775f0_Self, field_110, 0x110);
 // 0x71006775f0
 void Unk_6775f0(void* a0, u32 number) {
     Unk_6775f0_Self* self = static_cast<Unk_6775f0_Self*>(a0);
-    Unk_6775f0_Callback callback;
+    void* object;
+    void (*function)(u32 id, void* field_0, void* field_10);
+    void* arg;
     u32 id;
     {
         Unk_6775f0_Lock lock(self->field_110);
@@ -58,7 +65,7 @@ void Unk_6775f0(void* a0, u32 number) {
         if (byNumber == self->field_58.end()) {
             return;
         }
-        id = byNumber->second;
+        id = byNumber->second.field_0;
         auto byId = self->field_0.find(id);
         if (byId == self->field_0.end()) {
             return;
@@ -69,12 +76,27 @@ void Unk_6775f0(void* a0, u32 number) {
         if (it == self->field_b0.end()) {
             return;
         }
-        callback.field_8 = it->second.field_8;
-        callback.field_10 = it->second.field_10;
-        callback.field_0 = it->second.field_0;
+        function = it->second.field_8;
+        arg = it->second.field_10;
+        object = it->second.field_0;
         self->field_b0.erase(it);
     }
-    if (callback.field_8 != nullptr) {
-        callback.field_8(id, callback.field_0, callback.field_10);
+    if (function != nullptr) {
+        function(id, object, arg);
     }
+}
+
+// 0x7100677c40: has a function called once what `id` is of is done. Returns the number given to it.
+u32 Unk_677c40(void* a0, u32 id, u64 a2, u64 a3, u64 a4) {
+    Unk_6775f0_Self* self = static_cast<Unk_6775f0_Self*>(a0);
+    if (id == 0)
+        return 0;
+    Unk_6775f0_Lock lock(self->field_110);
+    const u32 number = ++self->field_108;
+    self->field_0.emplace(number, Unk_678520(id));
+    self->field_58.emplace(id, Unk_678520(number));
+    self->field_b0.emplace(number, Unk_6788f0(reinterpret_cast<void*>(a2),
+                                              reinterpret_cast<void (*)(u32, void*, void*)>(a3),
+                                              reinterpret_cast<void*>(a4)));
+    return number;
 }
