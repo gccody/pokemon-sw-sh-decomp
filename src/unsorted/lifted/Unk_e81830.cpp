@@ -7,8 +7,6 @@
 
 struct Unk_23d4470_Callable;
 struct Unk_23f4760;
-struct Unk_601800;
-struct Unk_687450;
 struct Unk_e866d0;
 struct Unk_e866e0;
 namespace nn {
@@ -110,61 +108,6 @@ struct Unk_e83930_Self {
     u64 field_1b0;
 };
 PKMN_OFFSET_ASSERT(Unk_e83930_Self, field_1b0, 0x1b0);
-struct Unk_e85670_S3 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_e85670_Arg1_0_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_e85670_Arg1_0 {
-    u64 _0[0x9];
-    u64 field_48;
-    u8 _50[0x90];
-    u64 field_e0;
-    u64 field_e8;
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_Arg1_0, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_e85670_Arg1_0, field_e0, 0xe0);
-PKMN_OFFSET_ASSERT(Unk_e85670_Arg1_0, field_e8, 0xe8);
-struct Unk_e85670_S0 {
-    u64 _0[0x2];
-    u8 field_10;
-    u8 _11[0x7];
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_S0, field_10, 0x10);
-struct Unk_e85670_S1;
-struct Unk_e85670_S2 {
-    u64 _0[0x1];
-    Unk_e85670_S1* field_8;
-    u8 _10[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_S2, field_8, 0x8);
-struct Unk_e85670_Self_0_20 {
-    u64 _0[0x192];
-    u32 field_c90;
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_Self_0_20, field_c90, 0xc90);
-struct Unk_e7e5a0_Result {
-    u64 _0[0x1];
-    void* field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_e7e5a0_Result, field_8, 0x8);
-struct Unk_e85670_Self_0 {
-    u64 _0[0x4];
-    Unk_e85670_Self_0_20* field_20;
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_Self_0, field_20, 0x20);
-struct Unk_e85670_S1 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_e85670_S1, field_48, 0x48);
 struct Unk_17e9010_Result {
     u64 _0[0x10];
     u64 field_80;
@@ -287,10 +230,6 @@ namespace detail {
 void Unk_e87010(void*, void*);
 bool Unk_14ab2b0(u64, u64);
 void Unk_14ab440(u64, u64, f32);
-u64 Unk_601800_get(const Unk_601800*);
-Unk_e7e5a0_Result* Unk_e7e5a0(void*, u32);
-void Unk_687450_call(const Unk_687450*, u64, void*);
-void* Unk_e7e5c0(void*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -428,53 +367,6 @@ u64 Unk_e83930(Unk_23f4760* a0, const u64& a1, f32 a2) {
         return 1;
     }
     return v0;
-}
-
-// 0x7100e85670
-void Unk_e85670(void* a0, void* a1) {
-    Unk_e85670_Self_0** self = static_cast<Unk_e85670_Self_0**>(a0);
-    Unk_e85670_Arg1_0** p1_ = static_cast<Unk_e85670_Arg1_0**>(a1);
-    Unk_e85670_Arg1_0* p0 = *p1_;
-    *p1_ = nullptr;
-    u64 v0 = p0->field_e8;
-    if (static_cast<u32>(v0) != 0) {
-        Unk_e85670_Self_0* p1 = *self;
-        u64 v1 = 0;
-        do {
-            if (p0->field_e8 > v1) {
-                u64 v2 = p0->field_e0;
-                if (static_cast<Unk_e85670_S0*>(reinterpret_cast<void*>(v2))[v1].field_10 == 0) {
-                    Unk_e85670_S1* p2 =
-                        static_cast<Unk_e85670_S2*>(reinterpret_cast<void*>(v2))[v1].field_8;
-                    if (p2 != nullptr) {
-                        reinterpret_cast<Unk_e85670_S3*>(&p2->field_48)->vf2();
-                        Unk_e85670_Self_0_20* p3 = p1->field_20;
-                        if (p3->field_c90 != 0) {
-                            Unk_e85670_Self_0_20* p4 = p3;
-                            u32 v3 = 0;
-                            do {
-                                u64 r0 = Unk_601800_get(
-                                    static_cast<const Unk_601800*>(Unk_e7e5a0(p4, v3)->field_8));
-                                Unk_687450_call(reinterpret_cast<const Unk_687450*>(p2), r0,
-                                                Unk_e7e5c0(p1->field_20, v3));
-                                Unk_e85670_Self_0_20* p5 = p1->field_20;
-                                u32 v4 = v3 + 1;
-                                p4 = p5;
-                                v3 = v4;
-                            } while (v3 < p4->field_c90);
-                        }
-                        reinterpret_cast<Unk_e85670_S3*>(&p2->field_48)->vf3();
-                    }
-                }
-            }
-            u64 v5 = v1 + 1;
-            v1 = v5;
-        } while (v1 != (v0 & 0xffffffff));
-    }
-    if (p0 == nullptr) {
-        return;
-    }
-    reinterpret_cast<Unk_e85670_Arg1_0_48*>(&p0->field_48)->vf3();
 }
 
 // 0x7100e857e0

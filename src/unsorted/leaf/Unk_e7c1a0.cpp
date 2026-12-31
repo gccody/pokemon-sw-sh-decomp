@@ -271,39 +271,6 @@ void Unk_e83b20_call(const Unk_e83b20* self, void* value, void* arg2, u32 arg3) 
     Unk_14abe00(self->field_1b0, value, arg2, arg3);
 }
 
-// 0x7100e857b0
-void Unk_e857b0_update() {}
-
-struct Unk_e857c0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_e857c0_arg1, field_0, 0x0);
-
-struct Unk_e857c0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_e857c0, field_0, 0x0);
-
-// 0x7100e857c0
-void Unk_e857c0_set(const Unk_e857c0* self, Unk_e857c0_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
-struct Unk_e857d0_arg1 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_e857d0_arg1, field_0, 0x0);
-
-struct Unk_e857d0 {
-    u64 field_0;
-};
-PKMN_OFFSET_ASSERT(Unk_e857d0, field_0, 0x0);
-
-// 0x7100e857d0
-void Unk_e857d0_set(const Unk_e857d0* self, Unk_e857d0_arg1* value) {
-    value->field_0 = self->field_0;
-}
-
 // 0x7100e86680
 void Unk_e86680_update() {}
 
