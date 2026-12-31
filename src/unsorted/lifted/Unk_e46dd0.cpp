@@ -262,7 +262,7 @@ struct Unk_e48c10_Self_2398;
 struct Unk_e48c10_Self_24a8;
 struct Unk_e48c10_Self {
     u8 _0[0x5b];
-    u8 field_5b;
+    bool field_5b;
     u8 _5c[0x14];
     Unk_e48c10_Self_70* field_70;
     u8 _78[0x208];
@@ -356,7 +356,7 @@ struct Unk_e4bfc0_Self_0_m10 {
 };
 PKMN_OFFSET_ASSERT(Unk_e4bfc0_Self_0_m10, field_48, 0x48);
 extern u64 Unk_27e0190;
-void Unk_e48d00(u64, u32, u32);
+void Unk_e48d00(u64, u32, bool);
 f32 Unk_c59120(void*);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 f32 Unk_794330(Unk_23a8100_Self*, const void*);
@@ -475,17 +475,17 @@ f32 Unk_e48c10(void* a0) {
     Unk_e48c10_Self* self = static_cast<Unk_e48c10_Self*>(a0);
     Unk_e48c10_Self_2178* p0 = self->field_2178;
     if (p0 != nullptr && p0->field_170 != 0) {
-        u8 v0 = self->field_5b;
+        bool v0 = self->field_5b;
         Unk_e48d00(reinterpret_cast<u64>(self), 0, v0);
     }
     Unk_e48c10_Self_2398* p1 = self->field_2398;
     if (p1 != nullptr && p1->field_170 != 0) {
-        u8 v1 = self->field_5b;
+        bool v1 = self->field_5b;
         Unk_e48d00(reinterpret_cast<u64>(self), 2, v1);
     }
     Unk_e48c10_Self_24a8* p2 = self->field_24a8;
     if (p2 != nullptr && p2->field_170 != 0) {
-        u8 v2 = self->field_5b;
+        bool v2 = self->field_5b;
         Unk_e48d00(reinterpret_cast<u64>(self), 3, v2);
     }
     Unk_e48c10_Self_70* p3 = self->field_70;
