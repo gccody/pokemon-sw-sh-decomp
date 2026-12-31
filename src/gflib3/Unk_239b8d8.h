@@ -85,7 +85,9 @@ public:
     Unk_239b8d8_Rect field_1b0[3];
     Unk_239a418_Ref<Unk_239a418> field_1e0;
     Unk_239a418_Ref<Unk_239a418> field_1e8;
-    u64 field_1f0 = 0;
+    // The first layer and level drawn to, how many of each, and which it's at.
+    u32 field_1f0 = 0;
+    u32 field_1f4 = 0;
     u32 field_1f8 = 1;
     u32 field_1fc = 1;
     u32 field_200 = 0;
