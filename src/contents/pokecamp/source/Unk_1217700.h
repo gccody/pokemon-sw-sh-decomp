@@ -12,6 +12,7 @@ public:
     static const Unk_239a418_Type* Unk_GetType();
 };
 class Unk_1127d00_Owner;
+class Unk_1158640_Owner;
 class Unk_241c218;
 class Unk_241f068;
 struct Unk_1217700_Camp {
@@ -23,7 +24,7 @@ struct Unk_1217700_Camp {
     u32 field_80;
     u8 _84[0x350 - 0x84];
     Unk_239a418* field_350;
-    u8 _358[0x8];
+    Unk_239a418_Ref<Unk_1158640_Owner> field_358;
     Unk_239a418_Ref<Unk_239a418> field_360;
     u8 _368[0x3d8 - 0x368];
     Unk_239a418_Ref<Unk_239a418> field_3d8;
@@ -34,6 +35,7 @@ PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_350, 0x350);
+PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_358, 0x358);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_360, 0x360);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_3d8, 0x3d8);
 PKMN_OFFSET_ASSERT(Unk_1217700_Camp, field_648, 0x648);
