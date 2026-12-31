@@ -27,6 +27,14 @@ struct Unk_13a4f20_Name : Unk_13a4f20_Literal {
         field_18 = std::move(other.field_18);
         return *this;
     }
+    // Holds a copy of the other's name, and its string object too (0x7100d994f0).
+    void Unk_Copy(const Unk_5cfaf0_Name& other) {
+        field_0 = other.field_0;
+        field_8 = other.field_8;
+        Unk_2399470* string = other.String();
+        field_10 = other.field_10;
+        Unk_239a4c0_Ref<Unk_2399470>(string).Swap(field_18);
+    }
     void Unk_Set(Unk_5cfaf0_Name&& other) {
         field_0 = other.field_0;
         field_8 = other.field_8;

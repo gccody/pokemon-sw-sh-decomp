@@ -35,9 +35,11 @@ extern template Unk_239a418_Ref<Unk_239a418_Handle> Unk_8e1ef0<Unk_23ed440>(
 
 // The manager that runs the steps, at +0x68 of the global.
 struct Unk_24ba5a8_Type {
-    u8 _0[0x68];
+    u8 _0[0x60];
+    Unk_239a418_Ref<Unk_239a418> field_60;
     Unk_239a418_Ref2<Unk_8e1ef0_Manager> field_68;
 };
+PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Type, field_68, 0x68);
 
 extern Unk_24ba5a8_Type* Unk_24ba5a8;
