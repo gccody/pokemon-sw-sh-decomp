@@ -35,7 +35,7 @@ struct Unk_405700_Status {
     u32 field_0;
     u32 field_4;
 };
-void Unk_390d80(void*, u32, u64, void*);
+void Unk_390d80(void*, u32, void*, void*);
 
 // Whether enough of the stream is there.
 static inline u32 Unk_405700_IsReady(Unk_2386a60_Stream* stream, u32 size) {

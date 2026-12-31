@@ -84,7 +84,7 @@ void Unk_3de220(Unk_3de1e0_T* self, Unk_3dd7b0_Buffer* buffer) {
     if (reinterpret_cast<const u8*>(self->field_18)[0xa] & 0x40) {
         Unk_405700_Status status;
         Unk_405700_GetStatus(reinterpret_cast<Unk_2386a60_Stream*>(self->field_58), self->field_68, status);
-        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &status);
+        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, self, &status);
     }
     if (result != 0x2d) {
         buffer->field_30 = result;
@@ -326,7 +326,7 @@ void Unk_3df150(Unk_23851d8_T* self, Unk_3dd7b0_Buffer* buffer) {
     if (reinterpret_cast<const u8*>(self->field_18)[0xa] & 0x40) {
         Unk_405700_Status status;
         Unk_405700_GetStatus(reinterpret_cast<Unk_2386a60_Stream*>(self->field_58), self->field_68, status);
-        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &status);
+        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, self, &status);
     }
     if (result != 0x2d) {
         buffer->field_30 = result;
