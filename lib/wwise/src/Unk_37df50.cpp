@@ -1,32 +1,7 @@
 // Scope: common
 // An array of lists by a key (0x18 bytes an entry): its growing, and the
 // list of a key, filled when it is first asked for. Placeholder names.
-#include "Unk_KeyArray.h"
-#include <arm_neon.h>
-
-u32 Unk_304740(int poolId, void* ptr);
-
-// The pool's aligned allocations.
-struct Unk_37df50_Pool {
-    static void* Alloc(size_t size);
-    static void Free(void* ptr) { Unk_304740(Unk_237e820, ptr); }
-};
-
-struct Unk_37df50_Key {
-    u32 field_0;
-};
-
-struct Unk_37df50_Value {
-    float32x4_t field_0;
-};
-
-struct Unk_37df50_Values : Unk_GrowArray<Unk_37df50_Value, Unk_37df50_Pool> {
-    Unk_37df50_Values() {
-        field_0 = nullptr;
-        field_8 = 0;
-        field_c = 0;
-    }
-};
+#include "Unk_37df50.h"
 
 struct Unk_37df50_Entry {
     Unk_37df50_Entry() {}
