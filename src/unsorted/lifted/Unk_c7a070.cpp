@@ -1297,15 +1297,18 @@ float32x4_t Unk_c8f4d0(void* a0, f32 a1, f32 a2) {
 }
 
 // 0x7100c906c0
-bool Unk_c906c0(void* a0, u64 a1, void* a2, void* a3, void* a4, u64 a5, u64 a6) {
-    void** p2_ = static_cast<void**>(a2);
-    void** p3_ = static_cast<void**>(a3);
-    void** p4_ = static_cast<void**>(a4);
+bool Unk_c906c0(void* a0,
+                u64 a1,
+                Unk_239a418_Ref<Unk_239a418> a2,
+                Unk_239a418_Ref<Unk_239a418> a3,
+                Unk_239a418_Ref<Unk_239a418> a4,
+                u64 a5,
+                u64 a6) {
     bool r0;
     {
-        Unk_239a418_Ref<void> l0((*p2_));
-        Unk_239a418_Ref<void> l1((*p3_));
-        Unk_239a418_Ref<void> l2((*p4_));
+        Unk_239a418_Ref<Unk_239a418> l0(a2);
+        Unk_239a418_Ref<Unk_239a418> l1(a3);
+        Unk_239a418_Ref<Unk_239a418> l2(a4);
         r0 = Unk_c88dc0(a0, a1, &l0, &l1, &l2, a5, a6);
     }
     if (!r0) {

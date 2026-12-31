@@ -100,11 +100,11 @@ public:
     virtual void vf13();
     virtual bool vf14();
 
-    u32 field_54;  // which of the classes on it this is
+    u32 field_54;                                  // which of the classes on it this is
     Unk_239a418_Ref<Unk_239a418_Handle> field_58;  // whose it is
-    Unk_ce9be0_Value field_60;   // where it starts
-    Unk_d39c60_Target field_a0;  // where it goes
-    f32 field_e0 = 0.0f;         // the progress, 0 to 1
+    Unk_ce9be0_Value field_60;                     // where it starts
+    Unk_d39c60_Target field_a0;                    // where it goes
+    f32 field_e0 = 0.0f;                           // the progress, 0 to 1
     u32 field_e4 = -1;
     f32 field_e8 = 0.0f;
 };
