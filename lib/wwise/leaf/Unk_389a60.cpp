@@ -91,11 +91,11 @@ void Unk_38acb0_set(void* /*unused*/, Unk_38acb0_arg1* value) {
     value->field_40 = value->field_40 + 1;
 }
 
-void Unk_389f80(void*, u64, u32, u32, u32, void*);
+s32 Unk_389f80(void*, void*, u32, u32, bool, void*);
 
 // 0x710038adb0
 void Unk_38adb0_call(void* /*unused*/, void* value, u64 arg2, u32 arg3, u32 arg4, bool arg5, void* arg6) {
-    Unk_389f80(value, arg2, arg3, arg4, arg5, arg6);
+    Unk_389f80(value, reinterpret_cast<void*>(arg2), arg3, arg4, arg5, arg6);
 }
 
 struct Unk_38d2c0 {
