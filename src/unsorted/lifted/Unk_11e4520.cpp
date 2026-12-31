@@ -278,9 +278,11 @@ void Unk_11f1b50(void* a0, u64, void* a2) {
     Unk_619060(static_cast<Unk_619060_0*>(*p2_), **self != 0, 0);
 }
 
+struct Unk_11f3560_Pot;
+struct Unk_2422940_State;
 // 0x71011f3aa0
-void Unk_11f3aa0(void* a0, void* a1) {
-    Unk_11f3aa0_Self* self = static_cast<Unk_11f3aa0_Self*>(a0);
+void Unk_11f3aa0(Unk_11f3560_Pot* a0, Unk_2422940_State* a1) {
+    Unk_11f3aa0_Self* self = reinterpret_cast<Unk_11f3aa0_Self*>(a0);
     void* p0 = self->field_18;
     Unk_2422940* p1;
     if (p0 != nullptr) {

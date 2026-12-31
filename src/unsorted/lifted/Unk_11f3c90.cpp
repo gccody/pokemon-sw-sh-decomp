@@ -166,7 +166,9 @@ struct Unk_11f3c90_Arg1 {
 };
 PKMN_OFFSET_ASSERT(Unk_11f3c90_Arg1, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_11f3c90_Arg1, field_8, 0x8);
-void Unk_11f3aa0(void*, void*);
+struct Unk_11f3560_Pot;
+struct Unk_2422940_State;
+void Unk_11f3aa0(Unk_11f3560_Pot*, Unk_2422940_State*);
 
 // 0x71011f3c90
 void Unk_11f3c90(void* a0, void* a1) {
@@ -207,6 +209,6 @@ label6:;
         *reinterpret_cast<u64*>(reinterpret_cast<u8*>(p1_) + 0xe);
     l0.field_10 = v4;
     l0.field_18 = v5;
-    Unk_11f3aa0(p1, &l0);
+    Unk_11f3aa0(reinterpret_cast<Unk_11f3560_Pot*>(p1), reinterpret_cast<Unk_2422940_State*>(&l0));
     self->vf29(p1_);
 }
