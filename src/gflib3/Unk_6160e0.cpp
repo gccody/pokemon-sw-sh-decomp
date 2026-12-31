@@ -124,7 +124,7 @@ public:
     const Unk_239a418_Type* vf_type() override;
     void vf12(const Unk_23c1b18_Context& context) override;
     void vf13(const Unk_23c1b18_Arg13* arg) override;
-    void vf15() override;
+    Unk_2399d08_Matrix vf15(u32 joint) override;
 
     const Unk_6160e0_Material& Unk_GetMaterial(u64 i) const {
         return static_cast<const Unk_6160e0_Model*>(field_210.field_0.field_8.m_ptr)->field_290[i];
