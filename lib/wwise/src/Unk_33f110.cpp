@@ -49,7 +49,6 @@ struct Unk_33f110_Event {
 #pragma pack(pop)
 
 // 0x710033f110
-// NON_MATCHING: two of the constructor's stores (0xc8, 0x150) are scheduled later than the original's.
 u32 Unk_33f110(void* a0, void* a1) {
     Unk_33f110_Self* self = static_cast<Unk_33f110_Self*>(a0);
     Unk_33f110_Event* event = static_cast<Unk_33f110_Event*>(a1);
