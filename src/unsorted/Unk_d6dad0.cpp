@@ -1,6 +1,7 @@
 // Scope: common
 #include <stdlib.h>
 #include <types.h>
+#include <new>
 struct Unk_17e9010_Result;
 struct Unk_239a498;
 struct Unk_23a8100_Self;
@@ -532,7 +533,12 @@ Unk_239a418_Ref<void> Unk_d7f090(u32, void*);
 void Unk_a6d200(void*);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
-void Unk_a6c510(void*, void*);
+class Unk_239a418_Allocator;
+// src/battle/battle_scene/Unk_a6c510.cpp
+class Unk_23c5148 {
+public:
+    explicit Unk_23c5148(Unk_239a418_Allocator* allocator);
+};
 void Unk_a6d280(void*, u32);
 void Unk_794330(Unk_23a8100_Self*, const void*);
 u64 Unk_ce3990();
@@ -628,7 +634,7 @@ bool Unk_d6dad0(void* a0) {
                 if (r1 == nullptr) {
                     p11->vf23();
                 }
-                Unk_a6c510(r1, p11);
+                new (r1) Unk_23c5148(reinterpret_cast<Unk_239a418_Allocator*>(p11));
                 r1->field_8 = p11;
                 r1->field_10 = r1;
                 r1->field_18 = 0x24b0;

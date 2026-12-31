@@ -358,7 +358,7 @@ struct Unk_a5e930_Local40 {
 PKMN_OFFSET_ASSERT(Unk_a5e930_Local40, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_a5e930_Local40, field_4, 0x4);
 struct Unk_23c4ef0_Scene {
-    void Unk_98a570(u64, bool);
+    void Unk_98a570(void*, bool);
 };
 struct Unk_8cd3d0_Result {
     u64 _0[0x1];
@@ -391,7 +391,7 @@ void Unk_a5e930(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
     if (static_cast<bool>(a1->vf331())) {
         Unk_67be60_call(static_cast<Unk_23a0e68*>(a1->field_628),
                         reinterpret_cast<const u16*>(&Unk_1f1e920));
-        a1->field_5c8->Unk_98a570(reinterpret_cast<u64>(a1->field_628), false);
+        a1->field_5c8->Unk_98a570(a1->field_628, false);
         return;
     }
     Unk_a5e930_Local40 l3;
@@ -399,5 +399,5 @@ void Unk_a5e930(void* a0, Unk_23c4ef0_Owner* a1, const u64*) {
         Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(a1->vf253(a1->Unk_952670(0, 0))));
     l3.field_4 = 0;
     Unk_8cbd80(a1->field_628, v0, &l3);
-    a1->field_5c8->Unk_98a570(reinterpret_cast<u64>(a1->field_628), false);
+    a1->field_5c8->Unk_98a570(a1->field_628, false);
 }
