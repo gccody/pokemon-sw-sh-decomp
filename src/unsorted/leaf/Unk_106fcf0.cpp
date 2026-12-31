@@ -4,7 +4,10 @@
 #include <types.h>
 
 // 0x710106fcf0
-void Unk_106fcf0(void*) {}
+// Its text is the first thing in it.
+void* Unk_106fcf0(void* self) {
+    return self;
+}
 
 struct Unk_106fd00 {
     u8 _0[0x1c];
