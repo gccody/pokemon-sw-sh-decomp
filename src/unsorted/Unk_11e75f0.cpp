@@ -1,9 +1,9 @@
 // Scope: common
 // The camp's pot: a frame of its fire and smoke (0x71011e64d0), one step at a time to how hot the
-// pot is, the smoke's colour (0x71011e6b00), and the part that knows how hot it is (0x71011e75f0).
-// They're one file's: the callers keep the reference's pointer in a register, so the compiler has
-// seen that 0x71011e75f0 doesn't keep the reference's address. Placeholder names: rename once the
-// class is known.
+// pot is, the colour (0x71011e6b00) and size (0x71011e7160) of the smoke, and the part that knows
+// how hot it is (0x71011e75f0). They're one file's: the callers keep the reference's pointer in a
+// register, so the compiler has seen that 0x71011e75f0 doesn't keep the reference's address.
+// Placeholder names: rename once the class is known.
 #include <arm_neon.h>
 #include <algorithm>
 
@@ -66,11 +66,13 @@ struct Unk_11e64d0_Self {
     u8 _70[0x10];
     void* field_80[4];
     s32 field_a0;  // which step it's at
-    u8 _a4[0x14];
+    u8 _a4[0xc];
+    const Unk_68da30* field_b0;  // the smoke
     u32 field_b8;
 };
 PKMN_OFFSET_ASSERT(Unk_11e64d0_Self, field_68, 0x68);
 PKMN_OFFSET_ASSERT(Unk_11e64d0_Self, field_a0, 0xa0);
+PKMN_OFFSET_ASSERT(Unk_11e64d0_Self, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_11e64d0_Self, field_b8, 0xb8);
 
 // The sounds: slot 3 sets one's value.
@@ -91,6 +93,13 @@ void Unk_11e7160(void* self);
 void Unk_11e7280(void* self);
 Unk_239a418_Ref<Unk_2420468> Unk_11e75f0(void* self);
 Unk_11e6b00_Effect* Unk_68da30_call(const Unk_68da30* sound);
+struct Unk_17c1ba0_T;
+struct Unk_17c1ba0_Result {
+    u8 _0[0x60];
+    f32 field_60;  // its size
+};
+PKMN_OFFSET_ASSERT(Unk_17c1ba0_Result, field_60, 0x60);
+Unk_17c1ba0_Result* Unk_17c1ba0(Unk_17c1ba0_T* effect, u32 index);
 extern u8* Unk_24ba4f0;
 // Easing functions, by kind.
 extern f32 (*Unk_23c1e98[])(f32 t);
@@ -183,6 +192,47 @@ void Unk_11e6b00(Unk_11e64d0_Self* self) {
         effect->field_100 = Unk_Eased(float32x4_t{1.0f, 1.0f, 1.0f, 1.0f},
                                       float32x4_t{0.0f, 0.0f, 0.0f, 6.0f}, rate);
     }
+}
+
+// How big the smoke's parts are: small at the second step.
+inline f32 Unk_SizeOf(s32 step) {
+    return step == 1 ? 0.35f : 1.0f;
+}
+// The same for a pot, by how hot it is.
+inline void Unk_PutSize(const Unk_2420468& pot, f32& size) {
+    if (pot.field_7c > 0.0f) {
+        if (pot.field_b0 / pot.field_7c < 0.15f)
+            size = 1.0f;
+        else if (pot.field_b0 / pot.field_7c < 0.5f)
+            size = 0.35f;
+        else
+            size = 1.0f;
+    } else {
+        size = 1.0f;
+    }
+}
+inline f32 Unk_SmokeSize(Unk_11e64d0_Self* self) {
+    if (self->field_b8 != 0)
+        return Unk_SizeOf(Unk_11e6700(self));
+    Unk_239a418_Ref<Unk_2420468> pot;
+    pot = Unk_11e75f0(self);
+    f32 size = 1.0f;
+    if (pot.m_ptr != nullptr)
+        Unk_PutSize(*pot.m_ptr, size);
+    return size;
+}
+
+// 0x71011e7160
+void Unk_11e7160(void* a0) {
+    Unk_11e64d0_Self* self = static_cast<Unk_11e64d0_Self*>(a0);
+    if (self->field_b0 == nullptr)
+        return;
+    Unk_11e6b00_Effect* effect = Unk_68da30_call(self->field_b0);
+    if (effect == nullptr || effect->field_17c == 0)
+        return;
+    const f32 size = Unk_SmokeSize(self);
+    for (s32 i = 0; i < effect->field_17c; ++i)
+        Unk_17c1ba0(reinterpret_cast<Unk_17c1ba0_T*>(effect), i)->field_60 = size;
 }
 
 // The object's owner, if it's of the kind.
