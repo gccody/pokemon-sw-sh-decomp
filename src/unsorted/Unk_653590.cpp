@@ -29,8 +29,6 @@ template void std::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>::
     __emplace_back_slow_path<Unk_653450_T&>(Unk_653450_T&);
 
 // 0x71006566b0
-// NON_MATCHING: 0x7100655d40 copies the four vectors at +0x40 with its registers
-// in another order; everything else is the same.
 // 0x7100655d40 ~ vector<Unk_6566b0_Item, ::__swap_out
 // 0x7100655850 ~ Unk_2771620_Allocator<Unk_6566b0_Item>::destroy<
 template void std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item>>::
