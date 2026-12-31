@@ -73,8 +73,10 @@ struct Unk_620180_Camera {
     }
 
     u8 _0[0x120];
-    Unk_Matrix4 field_120[5];
-    u8 _260[0x18];
+    Unk_Matrix4 field_120[4];
+    f32 field_220[4];
+    Unk_Matrix4 field_230;  // where it's seen from
+    u8 _270[0x8];
     Unk_239a418_Handle* field_278;
     u8 _280[0x100];
     Unk_Matrix4 field_380;
