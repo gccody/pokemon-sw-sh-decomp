@@ -8,6 +8,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_Random128.h"
+#include "gflnet3/src/p2p/Unk_6b8ad0.h"
 #include "unsorted/Unk_1127d00.h"
 
 // The camp's object (its type getter is 0x710117dca0).
@@ -122,7 +123,8 @@ inline void Unk_120d8b0_Register(Unk_1127d00_Owner* owner, u64 hash, void* targe
 // What a peer puts in the pot.
 struct Unk_120a440_Ingredients {
     s32 ingredientsId;
-    s32 berriesId[11];
+    s32 berriesId[10];
+    s32 field_2c;
 };
 PKMN_SIZE_ASSERT(Unk_120a440_Ingredients, 0x30);
 
@@ -209,7 +211,8 @@ public:
     void Unk_Set(u64 i, const Unk_120a440_Ingredients& value) { field_1d0.field_80[i] = value; }
     Unk_239a418_Ref<Unk_120a440_Channel> Unk_Channel() { return Unk_2423168_Net::field_10; }
 
-    u8 _c0[0x90];
+    u8 _c0[0x10];
+    Unk_23d4470_Callable field_d0;
     Unk_23d4470_Callable field_150;
     Unk_120a440_Peers field_1d0;
     u8 _478[0x18];
@@ -335,4 +338,55 @@ void Unk_1208920(void* a0) {
     self->field_150.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_120dad0_update);
     self->field_150.field_10 = reinterpret_cast<u64>(&Unk_120dae0_set);
     self->field_150.field_18 = reinterpret_cast<u64>(&Unk_120db00_set);
+}
+
+// The program's objects that the save's values are read through.
+struct Unk_1209d00_Program {
+    u8 _0[0x90];
+    Unk_239a418_Ref<Unk_239a418> field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_1209d00_Program, field_90, 0x90);
+struct Unk_24ba4e0_Object {
+    u8 _0[0x1b8];
+    Unk_239a418_Ref<Unk_239a418> field_1b8;
+};
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Object, field_1b8, 0x1b8);
+extern Unk_24ba4e0_Object* Unk_24ba4e0;
+bool Unk_135a1a0(Unk_239a418* save, u64 key);
+u32 Unk_135a760(void* save, u64 key);
+bool Unk_12072c0(void* channel, const contents::pokecamp::pb::CookingData& message, u16 number);
+
+// The save, got while the program is held.
+inline Unk_239a418_Ref<Unk_239a418> Unk_1209d00_SaveOf(const Unk_239a418_Ref<Unk_239a418>&) {
+    return Unk_24ba4e0->field_1b8;
+}
+inline Unk_239a418_Ref<Unk_239a418> Unk_1209d00_Save() {
+    return Unk_1209d00_SaveOf(Unk_239a418_Ref<Unk_239a418>(
+        reinterpret_cast<const Unk_1209d00_Program*>(Unk_24ba5a8)->field_90));
+}
+// The player's tent, as the save has it.
+inline Unk_120a440_Tent Unk_1209d00_Tent() {
+    Unk_239a418_Ref<Unk_239a418> save = Unk_1209d00_Save();
+    const bool useGolden = Unk_135a1a0(save.m_ptr, 0xb8668e3a88fe6f97);
+    const u32 tentColor = Unk_135a760(save.m_ptr, 0xe9f0e67361952b51);
+    return {tentColor, useGolden};
+}
+
+// 0x7101209d00: sends the others what the player puts in the pot, and the tent.
+void Unk_1209d00(void* a0) {
+    Unk_2423168* self = static_cast<Unk_2423168*>(a0);
+    Unk_6b8ad0_Message<contents::pokecamp::pb::CookingData> message(self->field_8);
+    message->set_sequence(2);
+    message->set_ingredientsid(self->field_8a8.ingredientsId);
+    for (s32 i = 0; i < 10; ++i) {
+        if (self->field_8a8.berriesId[i] == 0)
+            break;
+        message->add_berriesid(self->field_8a8.berriesId[i]);
+    }
+    Unk_239a418_Ref<Unk_239a418> save = Unk_1209d00_Save();
+    const Unk_120a440_Tent tent = Unk_1209d00_Tent();
+    message->set_usegolden(tent.useGolden);
+    message->set_tentcolor(tent.tentColor);
+    if (Unk_12072c0(self->Unk_Channel().m_ptr, *message.get(), 2))
+        self->field_d0.~Unk_23d4470_Callable();
 }
