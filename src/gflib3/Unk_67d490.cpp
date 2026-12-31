@@ -159,3 +159,48 @@ u32 Unk_67dd30(void* self_, void* result_) {
     }
     return 1;
 }
+
+// 0x710067e080: the step for the next piece of the line; the result says what came
+u32 Unk_67e080(void* self_, void* result_) {
+    s32* result = static_cast<s32*>(result_);
+    Unk_23a0f38* self = static_cast<Unk_23a0f38*>(self_);
+    if (self->field_114 == 0)
+        self->field_114 = 1;
+    if (self->field_ba) {
+        self->SetState(1, 1);
+        return 4;
+    }
+    if (++self->field_9e <= self->field_9d)
+        return 1;
+    self->field_9e = 0;
+    Unk_23a0f38_Tag& tag = self->field_e8;
+    s32 count;
+    const u16* line = Unk_67e720(self, &count);
+    if (!self->field_b9) {
+        self->vf11(line, self->field_58[self->field_9f].field_0);
+        self->vf12(line, self->field_58[self->field_9f].field_0, count);
+        if (self->field_b8) {
+            *result = 1;
+            self->SetState(6, 1);
+        }
+    } else {
+        tag = self->field_c0;
+        if (tag.field_0 >> 1 == 0x5f00) {
+            self->field_9b++;
+            self->field_9c++;
+            *result = 1;
+            self->SetState(2, 1);
+        } else {
+            self->field_58[self->field_9f].field_0->vf34(line, 0, count);
+            if (self->field_b8) {
+                *result = 1;
+                self->SetState(6, 1);
+            } else if (self->vf17(&tag)) {
+                *result = 1;
+            } else {
+                *result = 2;
+            }
+        }
+    }
+    return 1;
+}
