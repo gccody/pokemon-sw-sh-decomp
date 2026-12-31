@@ -1006,6 +1006,7 @@ u32 Unk_66c140(void*, void*, void*);
 u32 Unk_66c200(void*, void*, void*);
 void Unk_66efe0(Unk_66efd0*, s64, u64**);
 class Unk_23a0708;
+void Unk_670ad0(Unk_23a0708*);
 void Unk_671210(Unk_23a0708*);
 void Unk_671570(Unk_23a0708*);
 void Unk_67a1e0(void*);
@@ -1613,6 +1614,11 @@ Unk_670830_Return Unk_670830(void* a0) {
     result.field_0 = v0;
     result.field_8 = v1;
     return result;
+}
+
+// 0x71006711d0
+void Unk_6711d0(u64 a0) {
+    Unk_670ad0(reinterpret_cast<Unk_23a0708*>(a0 - 0x48));
 }
 
 // 0x71006711e0
