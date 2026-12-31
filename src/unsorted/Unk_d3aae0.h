@@ -118,6 +118,7 @@ class Unk_23e9938 : public Unk_23e99f0 {
 public:
     Unk_23e9938() { field_54 = 0; }
     ~Unk_23e9938() override;
+    bool Unk_IsOn() const { return field_ec && field_f0 != 0; }
 
     bool field_ec = false;
     u32 field_f0 = 0;
