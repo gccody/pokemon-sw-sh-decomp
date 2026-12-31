@@ -25,8 +25,8 @@ static bool Unk_2419550_IsReady(const Unk_2419550* self) {
 }
 
 // 0x71011294d0: fills the tables, unless it's ready already. (It checks
-// again before it does, so it never does.)
-void Unk_11294d0(Unk_2419550* self, void*) {
+// again before it does, so it never does.) It's given the Pokemon.
+void Unk_11294d0(Unk_2419550* self, Unk_239a418_Ref<Unk_239a418>) {
     if (Unk_2419550_IsReady(self))
         return;
     if (Unk_2419550_IsReady(self))
