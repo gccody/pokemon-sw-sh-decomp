@@ -49,7 +49,10 @@ namespace os {
 void FinalizeMutex(nn::os::MutexType*);
 }
 }  // namespace nn
-void Unk_673a80(void*);
+class Unk_673a80 {
+public:
+    ~Unk_673a80();
+};
 
 // 0x71007928e0
 void Unk_7928e0(void* a0) {
@@ -61,6 +64,6 @@ void Unk_7928e0(void* a0) {
     if (p0 == nullptr) {
         return;
     }
-    Unk_673a80(p0);
+    static_cast<Unk_673a80*>(p0)->~Unk_673a80();
     self->field_78->vf3(p0, self->field_80, self->field_88);
 }

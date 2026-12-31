@@ -79,12 +79,24 @@ public:
     virtual ~Unk_23a0c80();
 };
 
+// Takes over a new object; the deleter is assigned a field at a time (the member is probably one of
+// T's base class).
+template <class T>
+inline void Unk_673a80_Assign(std::unique_ptr<T, Unk_23f4660_Deleter>& to,
+                              std::unique_ptr<T, Unk_23f4660_Deleter>&& from) {
+    to.reset(from.release());
+    to.get_deleter().field_0 = from.get_deleter().field_0;
+    to.get_deleter().field_8 = from.get_deleter().field_8;
+    to.get_deleter().field_10 = from.get_deleter().field_10;
+}
+
 class Unk_673a80 {
 public:
     template <class T>
     using Ptr = std::unique_ptr<T, Unk_23f4660_Deleter>;
 
     explicit Unk_673a80(Unk_239a418_Allocator* allocator);
+    ~Unk_673a80();
 
     // Starts Wwise with the sizes of its two pools. Whether everything started.
     bool Unk_673da0(u32 size, u32 lowerSize);

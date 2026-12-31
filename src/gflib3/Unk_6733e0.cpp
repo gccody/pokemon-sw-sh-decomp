@@ -45,17 +45,6 @@ struct Reallocate {
     Unk_239a418_Allocator* heap;
 };
 
-// Makes a T for the member, whose deleter is assigned a field at a time (the member is probably one
-// of T's base class).
-template <class T>
-void Make(std::unique_ptr<T, Unk_23f4660_Deleter>& to, Unk_239a418_Allocator* allocator) {
-    auto from = Unk_2771620_MakeUnique<T>(allocator);
-    to.reset(from.release());
-    to.get_deleter().field_0 = from.get_deleter().field_0;
-    to.get_deleter().field_8 = from.get_deleter().field_8;
-    to.get_deleter().field_10 = from.get_deleter().field_10;
-}
-
 }  // namespace
 
 // Allocates, frees and allocates again.
@@ -84,10 +73,10 @@ Unk_673a80::Unk_673a80(Unk_239a418_Allocator* allocator)
     Hold(Unk_27787c0.field_0, Allocate{allocator});
     Hold(Unk_27787c0.field_80, Free{allocator});
     Hold(Unk_27787c0.field_100, Reallocate{allocator});
-    Make(field_40, allocator);
-    Make(field_60, allocator);
-    Make(field_80, allocator);
-    Make(field_a0, allocator);
-    Make(field_c0, allocator);
-    Make(field_e0, allocator);
+    Unk_673a80_Assign(field_40, Unk_2771620_MakeUnique<Unk_23a0a18>(allocator));
+    Unk_673a80_Assign(field_60, Unk_2771620_MakeUnique<Unk_23a0a50>(allocator));
+    Unk_673a80_Assign(field_80, Unk_2771620_MakeUnique<Unk_23a0a88>(allocator));
+    Unk_673a80_Assign(field_a0, Unk_2771620_MakeUnique<Unk_23a0be0>(allocator));
+    Unk_673a80_Assign(field_c0, Unk_2771620_MakeUnique<Unk_23a0c38>(allocator));
+    Unk_673a80_Assign(field_e0, Unk_2771620_MakeUnique<Unk_23a0c80>(allocator));
 }
