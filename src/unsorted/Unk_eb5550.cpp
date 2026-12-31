@@ -14,18 +14,6 @@ struct Unk_eb5750;
 bool Unk_eb5100_call(const Unk_eb5100* self);
 void Unk_eb5750_call(Unk_eb5750* self);
 
-// Whether a handle's object is still there.
-inline bool Unk_IsAlive(const Unk_eb08a0_Weak& weak) {
-    return weak.m_ptr != nullptr && weak.m_ptr->field_54.load(std::memory_order_acquire) != 0;
-}
-
-// Hands over what a call gives.
-inline Unk_eb08a0_Weak Unk_TakeWeak(Unk_eb08a0_Weak&& from) {
-    Unk_eb08a0_Weak result;
-    result.m_ptr = from.Release();
-    return result;
-}
-
 inline Unk_eb08a0_Weak Unk_WeakOf(Unk_239a418* object) {
     return object != nullptr ? Unk_TakeWeak(object->vf2()) : Unk_eb08a0_Weak();
 }
