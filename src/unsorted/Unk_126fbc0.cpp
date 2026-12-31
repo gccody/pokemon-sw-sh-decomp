@@ -46,7 +46,9 @@ struct Unk_1271e60 {
 PKMN_SIZE_ASSERT(Unk_1271e60, 0x18);
 
 bool Unk_1271cd0(void*, u64, u64);
-void Unk_126fef0(void* self, u64 arg1);
+class Unk_2428950;
+struct Unk_126fef0_Dish;
+void Unk_126fef0(Unk_2428950* self, Unk_126fef0_Dish* dish);
 void Unk_1273210(void*, u32, void*);
 void Unk_12732b0(void*, u32, void*);
 void Unk_12733f0(void*, void*);
@@ -122,7 +124,8 @@ void Unk_126fbc0(void* a0) {
     u64 found = 0;
     if (Unk_1271cd0(Unk_DynamicCast<Unk_2427960>(Unk_HandleObject(self->field_68))->field_60,
                     0xa768f3f26f75fc39, reinterpret_cast<u64>(&found)))
-        Unk_126fef0(self, found);
+        Unk_126fef0(reinterpret_cast<Unk_2428950*>(self),
+                    reinterpret_cast<Unk_126fef0_Dish*>(found));
     void* view = self->field_80.m_ptr;
     const Unk_add740_Callable callable(self, &Unk_1270970, &Unk_1271e30_call, &Unk_1271e50_update,
                                        &Unk_1271e60_set, &Unk_1271e80_set);
