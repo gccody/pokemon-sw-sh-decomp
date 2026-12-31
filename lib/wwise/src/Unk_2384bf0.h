@@ -43,7 +43,7 @@ struct Unk_3db3f0_Stage {
 };
 struct Unk_3db3f0_Effect : Unk_3db3f0_Stage {
     virtual u32 vf10(Unk_2384c90_Plugin* plugin, Unk_3db3f0_Ref* ref, u32 index, Unk_2384a98_T* owner, Unk_3db3f0_Format* format);
-    virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16(); virtual u32 vf17();
+    virtual void vf11(); virtual void vf12(); virtual bool vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16(); virtual Unk_24df148_Config vf17();
     void* field_8; void* field_10; void* field_18; Unk_2384bb0 field_20; bool field_88; u16 field_8a; u8 field_8c; u32 field_90;
 };
 struct Unk_2384bf0 : Unk_3db3f0_Effect { 
