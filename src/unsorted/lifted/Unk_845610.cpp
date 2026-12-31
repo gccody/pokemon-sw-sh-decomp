@@ -8,7 +8,7 @@ struct Unk_7ee6b0;
 struct Unk_804630_Flow;
 struct Unk_82a9b0;
 struct Unk_82aa10;
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 u8 Unk_7ca9f0_get(const Unk_7ca9f0*);
 u32 Unk_7f7690(u32);
@@ -18,7 +18,7 @@ bool Unk_807990(Unk_804630_Flow*, const Unk_7ee6b0*);
 
 // 0x7100845610
 u32 Unk_845610(void* a0, void* a1) {
-    u32 r0 = Unk_7eef50(a1, 0x11);
+    u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a1), 0x11);
     void* r1 = Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0));
     u8 r2 = Unk_7ca9f0_get(static_cast<const Unk_7ca9f0*>(r1));
     u32 v0 = static_cast<u16>(r0);

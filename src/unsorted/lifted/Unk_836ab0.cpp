@@ -14,7 +14,7 @@ struct Unk_836ab0_S0 {
 bool Unk_7f7c40(s32);
 void Unk_80a470(Unk_804630_Flow*, const Unk_7ee6b0*, const Unk_7ee6b0*, u32, u64);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7ef4e0(const Unk_7ee6b0*);
 void Unk_82bf50(void*, void*, void*);
 void* Unk_829080_getField1960(const Unk_829080*);
@@ -32,7 +32,7 @@ void Unk_836ab0(void* a0, void* a1, void* a2, u32 a3, void* a4) {
         return;
     }
     if (a3 == 0x10) {
-        u32 r0 = Unk_7eef50(a2, 0x12);
+        u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0x12);
         if (r0 != 0x100 && Unk_7ef4e0(static_cast<const Unk_7ee6b0*>(a2))) {
             return;
         }

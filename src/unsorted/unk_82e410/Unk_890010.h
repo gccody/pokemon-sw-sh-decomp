@@ -25,7 +25,7 @@ bool Unk_7ef220_get(const Unk_7ef220* self);
 bool Unk_7f0b70_check(const Unk_7f0b70* self);
 bool Unk_7ef2b0_call(void* self);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
-u32 Unk_7eef50(void* self, u32 index);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 u32 Unk_7f7990(Unk_7ee6b0* self, u32 divisor, bool check);
 u32 Unk_7f79e0(Unk_7ee6b0* self, u32 divisor, bool check);
 u64 Unk_7f78c0(u32 kind, u8 pokeId);

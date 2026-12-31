@@ -15,7 +15,7 @@ struct Unk_23f4760;
 void* Unk_7ef330_getField60(const Unk_7ef330*);
 bool Unk_7f33a0(void*);
 u32 Unk_7ef6a0(const Unk_7ee6b0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_14db420(u32, u32);
 void Unk_14bbf30(void*, void*, u32, u32, void*);
 void Unk_e83850_call(const Unk_e83850*, void*);  // stops an animation
@@ -98,7 +98,8 @@ void Unk_8f3e10(Unk_929530_Slot* self, Unk_929670_Member* member) {
         if (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(pokemon)) != 0) {
             key = &self->field_b0;
         } else {
-            switch (Unk_14db420(Unk_7eef50(pokemon, 13), Unk_7eef50(pokemon, 15))) {
+            switch (Unk_14db420(Unk_7eef50(static_cast<const Unk_7ee6b0*>(pokemon), 13),
+                                Unk_7eef50(static_cast<const Unk_7ee6b0*>(pokemon), 15))) {
                 case 1:
                     key = &self->field_98;
                     break;

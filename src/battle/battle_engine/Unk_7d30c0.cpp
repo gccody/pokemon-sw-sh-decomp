@@ -740,7 +740,7 @@ bool Unk_7d6b90(Unk_7d30c0_Self* self, void* message, u16, u8 turn) {
         void* poke = Unk_7d6d40(self);
         if (poke != nullptr) {
             const u8 level = Unk_7caa10_get(static_cast<const Unk_7caa10*>(self->field_58));
-            if (static_cast<u8>(Unk_7eef50(poke, 0x11)) > level) {
+            if (static_cast<u8>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11)) > level) {
                 Unk_8aabb0(message, 1, 0x1fb);
                 return false;
             }

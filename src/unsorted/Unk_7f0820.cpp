@@ -27,7 +27,8 @@ PKMN_OFFSET_ASSERT(Unk_7f0820_Self, field_2b6, 0x2b6);
 PKMN_OFFSET_ASSERT(Unk_7f0820_Self, field_2b7, 0x2b7);
 PKMN_OFFSET_ASSERT(Unk_7f0820_Self, field_460, 0x460);
 bool Unk_7ffe20(const Unk_7ee6b0_Field*, u32);
-u16 Unk_7eef50(void*, u32);
+struct Unk_7ee6b0;
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 inline u32 Unk_7f0820_Kind(Unk_7f0820_Self* self, u32 k) {
     const Unk_7ee6b0_Field* p = static_cast<const Unk_7ee6b0_Field*>(self->field_460);
@@ -70,7 +71,7 @@ inline u16 Unk_7f0820_Get(Unk_7f0820_Self* self, u32 k) {
         case 0xc:
             return self->field_2aa;
     }
-    return Unk_7eef50(self, k);
+    return Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), k);
 }
 // 0x71007f0820
 u16 Unk_7f0820(void* a0, u32 a1) {
@@ -78,5 +79,5 @@ u16 Unk_7f0820(void* a0, u32 a1) {
     if (Unk_7f0820_Is(self, a1)) {
         return Unk_7f0820_Get(self, Unk_7f0820_Kind(self, a1));
     }
-    return Unk_7eef50(self, a1);
+    return Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), a1);
 }

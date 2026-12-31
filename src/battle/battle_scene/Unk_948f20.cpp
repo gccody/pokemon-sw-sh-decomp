@@ -56,9 +56,10 @@ struct Unk_24ba6d8_Data {
 PKMN_OFFSET_ASSERT(Unk_24ba6d8_Data, field_278, 0x278);
 extern Unk_24ba6d8_Data* Unk_24ba6d8;
 
+struct Unk_7ee6b0;
 void* Unk_8a9070_getField58(const Unk_8a9070*);
 bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_94c450(void*);
 void Unk_9497e0(void*);
 void Unk_97ba90(Unk_23c4ef0_Poke*);
@@ -233,7 +234,8 @@ void Unk_94be20(void* a0) {
             continue;
         }
         void* given = self->vf253(i);
-        if (Unk_14db420(Unk_7eef50(given, 13), Unk_7eef50(given, 15)) == 2)
+        if (Unk_14db420(Unk_7eef50(static_cast<const Unk_7ee6b0*>(given), 13),
+                        Unk_7eef50(static_cast<const Unk_7ee6b0*>(given), 15)) == 2)
             Unk_981eb0(poke.m_ptr, true);
         ++i;
     }

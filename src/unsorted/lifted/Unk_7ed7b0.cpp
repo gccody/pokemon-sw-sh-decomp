@@ -94,7 +94,7 @@ struct Unk_7f4b10_Self_a10 {
 PKMN_OFFSET_ASSERT(Unk_7f4b10_Self_a10, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_7f4b10_Self_a10, field_60, 0x60);
 bool Unk_7ffe20(const Unk_7ee6b0_Field*, u32);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 extern "C" void* memset(void*, int, unsigned long);
 void Unk_7f38a0(void*, void*, void*, void*);
 void Unk_7f4000(void*, u64, void*);
@@ -132,7 +132,7 @@ u16 Unk_7ef3d0(Unk_7ee6b0* a0, u32 a1) {
         case 7:
             return 6;
         default:
-            return Unk_7eef50(self, v0);
+            return Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), v0);
         case 8:
             return self->field_2a2;
         case 9:

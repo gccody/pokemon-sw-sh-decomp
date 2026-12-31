@@ -3,6 +3,10 @@
 // Placeholder names: rename once the functions are known.
 #include "battle/battle_engine/Unk_7ee6b0.h"
 
+u32 Unk_7f7700(u32 value, u32 ratio);
+u16 Unk_7f7960(u16 value, u8 stage);
+u32 Unk_763e60(u64 party, u32 arg);
+
 // 0x71007eff10
 u32 Unk_7eff10(const Unk_7ee6b0* self, u8 slot) {
     return self->field_2c8[slot].field_0.field_0;
@@ -278,6 +282,108 @@ s32 Unk_7f0bb0(const Unk_7ee6b0* self) {
     f64 ratio =
         static_cast<f64>(self->field_60.field_14 * 100) / static_cast<f64>(self->field_60.field_12);
     return static_cast<s32>(ratio * 4096.0 + (ratio > 0.0 ? 0.5 : -0.5));
+}
+
+// Whether the field has defense and special defense trade places.
+static inline bool Unk_7ee6b0_Swapped(const Unk_7ee6b0* self) {
+    return self->field_460 != nullptr && Unk_7ffe20(self->field_460, 4);
+}
+
+// A fixed-point number (12 bits of fraction) as a float.
+static inline f64 Unk_7ee6b0_ToFloat(s32 value) {
+    const f64 high = static_cast<f64>(value >> 12);
+    f64 low = 0.0;
+    if ((value & 0xfff) != 0)
+        low = static_cast<f64>(value & 0xfff) * 0.000244140625;
+    return high + low;
+}
+
+static inline u16 Unk_Read16(const u16& v) {
+    return v;
+}
+
+// 0x71007eef50
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 stat) {
+    switch (Unk_7ee6b0_Stat(self, stat)) {
+        case 1:
+            return self->field_2b4;
+        case 2:
+            return self->field_2b5;
+        case 3:
+            return self->field_2b6;
+        case 4:
+            return self->field_2b7;
+        case 5:
+            return self->field_2b8;
+        case 6:
+            return self->field_2b9;
+        case 7:
+            return self->field_2ba;
+        case 8:
+            return Unk_7f7960(self->field_2a2, self->field_2b4);
+        case 9: {
+            u16 value;
+            if (Unk_7ee6b0_Swapped(self))
+                value = Unk_Read16(self->field_2a8);
+            else
+                value = Unk_Read16(self->field_2a4);
+            return Unk_7f7960(value, self->field_2b5);
+        }
+        case 10:
+            return Unk_7f7960(self->field_2a6, self->field_2b6);
+        case 11: {
+            u16 value;
+            if (Unk_7ee6b0_Swapped(self))
+                value = Unk_Read16(self->field_2a4);
+            else
+                value = Unk_Read16(self->field_2a8);
+            return Unk_7f7960(value, self->field_2b7);
+        }
+        case 12:
+            return Unk_7f7960(self->field_2aa, self->field_2b8);
+        case 13:
+            return self->field_60.field_14;
+        case 14: {
+            if (!self->field_298)
+                return self->field_60.field_14;
+            const s32 ratio = Unk_7f0bb0(self);
+            const u32 most = Unk_7eef50(self, 16);
+            u32 hp = Unk_7f7700(most, ratio) / 100;
+            if (Unk_7f7700(most, ratio) % 100 != 0)
+                ++hp;
+            if (Unk_7ee6b0_ToFloat(ratio) != 0.0 && hp == 0)
+                hp = 1;
+            return hp;
+        }
+        case 15:
+            return self->field_60.field_12;
+        case 16:
+            return static_cast<u16>(Unk_763e60(reinterpret_cast<u64>(self->field_60.field_0), 0));
+        case 17:
+            return self->field_60.field_1c;
+        case 19:
+            if ((self->field_60.field_30[16].field_0 & 7) != 0)
+                return 0;
+            if (self->field_460 != nullptr && !Unk_800290_call(self->field_460, self->field_338) &&
+                Unk_800280_check(reinterpret_cast<const Unk_800280*>(self->field_460)))
+                return 0;
+        case 18:
+            return self->field_338;
+        case 20:
+            return self->field_2af;
+        case 21:
+            return self->field_60.field_20;
+        case 22:
+            return self->field_60.field_8;
+        case 23:
+            return self->field_60.field_c;
+        case 24:
+            return self->field_60.field_1e;
+        case 25:
+            return self->field_60.field_1f;
+        default:
+            return 0;
+    }
 }
 
 // The stage of a stat (1 to 7), nullptr for others.

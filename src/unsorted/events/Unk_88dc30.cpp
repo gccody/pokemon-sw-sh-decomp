@@ -4,7 +4,8 @@
 // Written by tools/eventgen.py: regenerate, don't edit.
 #include "unsorted/unk_82e410/Params.h"
 
-u32 Unk_7eef50(void* self, u32 value);
+struct Unk_7ee6b0;
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 value);
 
 // 0x710088dc30
 void Unk_88dc30(void* self, u8 pokeId) {

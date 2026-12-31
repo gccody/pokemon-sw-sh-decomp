@@ -106,7 +106,7 @@ void* Unk_8c1f50_getField80(const Unk_8c1f50*);
 u32 Unk_7f2520_getField34c(const Unk_7f2520*);
 s32 Unk_8c63e0(void*, void*, void*, void*);
 void* Unk_8c1f40_getField78(const Unk_8c1f40*);
-s32 Unk_7eef50(void*, u32);
+s32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u16 Unk_8a86e0(void*, u8, u8, u32, bool, bool);
 bool Unk_7ef2b0_call(void*);
 u32 Unk_7efef0(void*, u8);
@@ -295,7 +295,9 @@ bool Unk_8c6180(void* a0) {
     if (r1 == nullptr) {
         return false;
     }
-    s32 r2 = Unk_7eef50(Unk_8c1f50_getField80(static_cast<const Unk_8c1f50*>(a0)), 0xd);
+    s32 r2 = Unk_7eef50(
+        static_cast<const Unk_7ee6b0*>(Unk_8c1f50_getField80(static_cast<const Unk_8c1f50*>(a0))),
+        0xd);
     void* r3 = Unk_8c1f10_getField68(static_cast<const Unk_8c1f10*>(a0));
     u32 r4 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0));
     u32 r5 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r1));

@@ -26,8 +26,8 @@ PKMN_OFFSET_ASSERT(Unk_7f1d20_Self, field_298, 0x298);
 // 0x71007f1d20
 void Unk_7f1d20(Unk_7f1d20_Self* self) {
     const bool second = self->field_298;
-    const u32 max = Unk_7eef50(self, 0xd);
-    const u32 old = Unk_7eef50(self, 0xf);
+    const u32 max = Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), 0xd);
+    const u32 old = Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), 0xf);
     u16 value = second ? Unk_7644a0(self->field_60, 0) : Unk_763e60(self->field_60, 0);
     if (self->field_273)
         value = Unk_7f36e0_getField20(self->field_278) * value;

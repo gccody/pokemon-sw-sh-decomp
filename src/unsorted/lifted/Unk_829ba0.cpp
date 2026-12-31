@@ -19,7 +19,7 @@ u32 Unk_7cb850_getField174(const Unk_7cb850*);
 u32 Unk_7cb490(u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 bool Unk_7cce80(void*, u8, u8);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 // 0x7100829ba0
 u32 Unk_829ba0(void* a0) {
@@ -40,7 +40,7 @@ u32 Unk_829ba0(void* a0) {
         u32 v1;
         if (!Unk_7cce80(Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0)),
                         static_cast<u8>(r1), static_cast<u8>(r2))) {
-            u32 r3 = Unk_7eef50(l1, 0x11);
+            u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(l1), 0x11);
             v1 = v0 < r3 ? r3 : v0;
         } else {
             v1 = v0;

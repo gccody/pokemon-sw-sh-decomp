@@ -3,6 +3,7 @@
 // names: rename once the class is known.
 #include "unsorted/unk_8bf520/Unk_8edc30.h"
 
+struct Unk_7ee6b0;
 struct Unk_7f2350;
 struct Unk_7f2360;
 struct Unk_8017b0;
@@ -23,7 +24,7 @@ u32 Unk_8edd90();
 bool Unk_8ed1c0(void*, void*, u32);
 void Unk_8ed490(void*, void*);
 bool Unk_8ed7b0(void*, void*, void*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7ef6a0(const Unk_7ee6b0*);
 struct alignas(16) Unk_8ecf40_Array {
     u8 _0[0x40];

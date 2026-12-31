@@ -73,7 +73,7 @@ void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_812600(const Unk_811d90_Self*, u8);
 void Unk_8126d0(const Unk_811d90_Self*, u8);
 void Unk_8124b0(void*, u8, u32, s32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
 void Unk_804ad0(Unk_804630_Flow*, u32, u32, u32, u32, void*, Unk_830590_Value*);
 void Unk_83fef0(void*, void*, void*);
@@ -134,7 +134,7 @@ void Unk_8546d0(Unk_23ae680* a0, Unk_8546d0_Result& a1, const Unk_8546d0_Arg& a2
     void* r10 = Unk_82a9e0_getField20(reinterpret_cast<const Unk_82a9e0*>(a0));
     u32 r11 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r0));
     u32 v4 = reinterpret_cast<Unk_8546d0_Arg2*>(const_cast<Unk_8546d0_Arg*>(&a2))->field_4;
-    Unk_8124b0(r10, static_cast<u8>(r11), v4, Unk_7eef50(r0, 0xc));
+    Unk_8124b0(r10, static_cast<u8>(r11), v4, Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xc));
     void* r12 = Unk_82aa10_getField38(reinterpret_cast<const Unk_82aa10*>(a0));
     u32 v5 = reinterpret_cast<Unk_8546d0_Arg2*>(const_cast<Unk_8546d0_Arg*>(&a2))->field_4;
     Unk_8546d0_Local80 l1;

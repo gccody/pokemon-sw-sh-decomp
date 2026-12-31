@@ -46,8 +46,8 @@ struct Unk_849d50_Out {
 
 inline u32 Unk_849d50_Rate(Unk_23acc98* self, void* poke, void* target) {
     if (Unk_7caa00_get(static_cast<const Unk_7caa00*>(Unk_23acc98_Field8(self)))) {
-        u8 level = Unk_7eef50(poke, 0x11);
-        u8 other = Unk_7eef50(target, 0x11);
+        u8 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11);
+        u8 other = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11);
         if (level < other)
             return 0x19a;
     }
@@ -79,7 +79,7 @@ void Unk_849d50(Unk_23acc98* self,
         return;
     }
     u8 most = Unk_7caa10_get(static_cast<const Unk_7caa10*>(Unk_23acc98_Field8(self)));
-    u8 level = Unk_7eef50(target, 0x11);
+    u8 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11);
     if (level > most) {
         Unk_849d50_Fail(self, place, item, 1);
         return;

@@ -37,7 +37,7 @@ bool Unk_805000(Unk_804630_Flow*,
                 u16*);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
 bool Unk_7ee800_getField273(const Unk_7ee800*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7fcc70(void*);
 
 // 0x7100833fd0
@@ -54,7 +54,7 @@ bool Unk_833fd0(void* a0, void* a1, void* a2, void* a3, u32 a4, u32 a5, bool a6,
         static_cast<const Unk_7ee6b0*>(a1), static_cast<const Unk_7ee6b0*>(a2),
         static_cast<const Unk_807e00_Move*>(a3), a4, a5, a6, 0, a7, v0, reinterpret_cast<u16*>(a8));
     if (Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(a2))) {
-        u32 r1 = Unk_7eef50(a2, 0xd);
+        u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0xd);
         u32 v1 = r1 - Unk_7fcc70(a2);
         if (v1 < *reinterpret_cast<u16*>(a8)) {
             *reinterpret_cast<u16*>(a8) = v1;

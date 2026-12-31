@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7ee6b0;
 struct Unk_7ecc90_Con;
 struct Unk_7fe1d0;
 struct Unk_7fc940_Self {
@@ -26,7 +27,7 @@ void* Unk_7ed5e0(Unk_7ecc90_Con*, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 bool Unk_7ef2b0_call(void*);
 extern "C" float sqrtf(float);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f8c20(void*, u64);
 extern const u8 Unk_1b145e0[] __attribute__((visibility("hidden")));
 
@@ -40,7 +41,7 @@ u8 Unk_7fc940(void* a0) {
     if (r0 == nullptr || self->field_10 == 0 || Unk_7ef2b0_call(r0)) {
         v0 = 0;
     } else {
-        f32 r1 = sqrtf(static_cast<f32>(Unk_7eef50(r0, 0x11)));
+        f32 r1 = sqrtf(static_cast<f32>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0x11)));
         f32 r2 = sqrtf(r1);
         v0 = static_cast<u32>(r2 * 1e+02f);
     }
@@ -51,7 +52,7 @@ u8 Unk_7fc940(void* a0) {
     if (r3 == nullptr || self->field_11 == 0 || Unk_7ef2b0_call(r3)) {
         v1 = 0;
     } else {
-        f32 r4 = sqrtf(static_cast<f32>(Unk_7eef50(r3, 0x11)));
+        f32 r4 = sqrtf(static_cast<f32>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 0x11)));
         f32 r5 = sqrtf(r4);
         v1 = static_cast<u32>(r5 * 1e+02f);
     }
@@ -62,7 +63,7 @@ u8 Unk_7fc940(void* a0) {
     if (r6 == nullptr || self->field_12 == 0 || Unk_7ef2b0_call(r6)) {
         v2 = 0;
     } else {
-        f32 r7 = sqrtf(static_cast<f32>(Unk_7eef50(r6, 0x11)));
+        f32 r7 = sqrtf(static_cast<f32>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(r6), 0x11)));
         f32 r8 = sqrtf(r7);
         v2 = static_cast<u32>(r8 * 1e+02f);
     }
@@ -74,7 +75,7 @@ u8 Unk_7fc940(void* a0) {
         if (self->field_13 == 0 || Unk_7ef2b0_call(r9)) {
             v3 = 0;
         } else {
-            f32 r10 = sqrtf(static_cast<f32>(Unk_7eef50(r9, 0x11)));
+            f32 r10 = sqrtf(static_cast<f32>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(r9), 0x11)));
             f32 r11 = sqrtf(r10);
             v3 = static_cast<u32>(r11 * 1e+02f);
         }

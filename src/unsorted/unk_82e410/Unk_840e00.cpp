@@ -20,7 +20,7 @@ u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 bool Unk_7ee6c0_getField298(const Unk_7ee6c0* self);
 bool Unk_7ee800_getField273(const Unk_7ee800* self);
 void* Unk_7ee810_getField278(const Unk_7ee810* self);
-u32 Unk_7eef50(void* poke, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 kind);
 void* Unk_7f36f0_getField0(const Unk_7f36f0* self);
 bool Unk_7fc800_check(const Unk_7fc800* self);
 bool Unk_8068f0(Unk_804630_Flow* self,
@@ -74,7 +74,7 @@ void Unk_83f8d0(void* a0, const void* move, void* object, void* info) {
     Unk_23acc98* self = static_cast<Unk_23acc98*>(a0);
     if (Unk_IsAlone(static_cast<const Unk_813270*>(info), object))
         return;
-    const u8 level = Unk_7eef50(object, 0x11);
+    const u8 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0x11);
     for (void* target = Unk_First(info); target != nullptr;
          target = Unk_813140(static_cast<Unk_813130*>(info))) {
         if ((Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(target)) &&
@@ -83,7 +83,8 @@ void Unk_83f8d0(void* a0, const void* move, void* object, void* info) {
                    Unk_7f36f0_getField0(static_cast<const Unk_7f36f0*>(
                        Unk_7ee810_getField278(static_cast<const Unk_7ee810*>(target))))))))) {
             Unk_80e1f0(Unk_23acc98_Field20(self), target, 0x128);
-        } else if (level < static_cast<u8>(Unk_7eef50(target, 0x11))) {
+        } else if (level <
+                   static_cast<u8>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11))) {
             Unk_80e1f0(Unk_23acc98_Field20(self), target, 0x128);
         } else {
             bool shown = false;

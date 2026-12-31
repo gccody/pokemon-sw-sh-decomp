@@ -138,7 +138,7 @@ bool Unk_8197f0_call(const Unk_8197f0*, u8, u8);
 void Unk_7f8cf0_set(Unk_7f8cf0*, u32, u8);
 u32 Unk_81bf40(const Unk_819600_Self*, u8);
 u8 Unk_81c1b0(const Unk_819600_Self*, const Unk_7f98e0_Arg*, void*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_819640_call(const Unk_819640*, u32, u32);
 u32 Unk_81b610(const Unk_819600_Self*, u8);
 u32 Unk_7ef3d0(Unk_7ee6b0*, u32);
@@ -286,9 +286,10 @@ void Unk_8874d0(void* a0, u32 a1) {
     if (r0 != 0) {
         u64 v0 = 0;
         do {
-            if (Unk_7eef50(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0),
-                                      reinterpret_cast<u8*>(&l1)[v0]),
-                           0x13) == 0x17) {
+            if (Unk_7eef50(
+                    static_cast<const Unk_7ee6b0*>(Unk_8196d0(
+                        static_cast<const Unk_819600_Self*>(a0), reinterpret_cast<u8*>(&l1)[v0])),
+                    0x13) == 0x17) {
                 return;
             }
             v0 = v0 + 1;

@@ -165,7 +165,7 @@ void Unk_819f70(const Unk_819600_Self*, const Unk_84d780_Arg&);
 void* Unk_819920_call(const Unk_819920*);
 u8 Unk_8198f0(const Unk_819600_Self*);
 u32 Unk_803930(const Unk_803830_Ring*, u32, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
 void Unk_819650_call(const Unk_819650*, u8);
 void Unk_819bc0(const Unk_819600_Self*, const Unk_8542e0_Arg&);
@@ -390,7 +390,7 @@ void Unk_87cf30(void* a0, u8 a1) {
         return;
     }
     void* r0 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
-    u32 r1 = Unk_7eef50(r0, 0xd);
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xd);
     if (r1 > Unk_7f79e0(static_cast<Unk_7ee6b0*>(r0), 3, true)) {
         return;
     }

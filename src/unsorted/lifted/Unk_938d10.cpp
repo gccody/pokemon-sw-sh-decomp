@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7ee6b0;
 struct Unk_17b5b70;
 struct Unk_23c4ef0_Poke;
 struct Unk_23f4660;
@@ -1850,7 +1851,7 @@ u32 Unk_7cb540(const Unk_7c2d80_Main*, u8);
 bool Unk_7ef2b0_call(void*);
 u32 Unk_7cb660(void*, u8);
 u8 Unk_7fc2f0(const Unk_7fc430_Party*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_14db420(u32, u32);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
 u32 Unk_ea4820(void*);
@@ -2639,8 +2640,8 @@ void Unk_95aa90(void* a0, u32 a1) {
         Unk_9bbed0(p1, 3);
         return;
     }
-    u32 r8 = Unk_7eef50(r2, 0xf);
-    u32 r9 = Unk_7eef50(r2, 0xd);
+    u32 r8 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0xf);
+    u32 r9 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0xd);
     u32 r10 = Unk_14db420(r9, r8);
     void* p2 = self->field_608;
     if (r10 == 2) {

@@ -115,7 +115,7 @@ u16 Unk_7f7720(u32 value, u32 ratio);
 
 u32 Unk_7811b0(u32 move);
 // Declared as src/unsorted/leaf/Unk_7ed7d0.cpp declares it.
-u32 Unk_7eef50(void* poke, u32 stat);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 stat);
 u32 Unk_7f7700(u32 value, u32 ratio);
 u32 Unk_7f7740(u32 value, u32 base);
 

@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7f1310;
 struct Unk_7f2520;
 struct Unk_7f2540;
@@ -22,7 +23,7 @@ bool Unk_7f0aa0(const Unk_7ee6b0*, u32);
 u64 Unk_7f87c0(u8, u8, u16);
 bool Unk_819d00(const Unk_819600_Self*, const Unk_836520_Arg&);
 void Unk_819640_call(const Unk_819640*, u32, u32);
-u8 Unk_7eef50(void*, u32);
+u8 Unk_7eef50(const Unk_7ee6b0*, u32);
 u8 Unk_7f1310_getField33f(const Unk_7f1310*);
 void Unk_819e30(const Unk_819600_Self*, const Unk_854180_Arg&);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
@@ -73,24 +74,24 @@ void Unk_871cf0(void* a0, u8 a1) {
     u32 r1 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 6);
     void* r2 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r1));
     void* r3 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
-    u8 r4 = Unk_7eef50(r3, 1);
-    u8 r5 = Unk_7eef50(r3, 2);
-    u8 r6 = Unk_7eef50(r3, 3);
-    u8 r7 = Unk_7eef50(r3, 4);
-    u8 r8 = Unk_7eef50(r3, 5);
-    u8 r9 = Unk_7eef50(r3, 6);
-    u8 r10 = Unk_7eef50(r3, 7);
+    u8 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 1);
+    u8 r5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 2);
+    u8 r6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 3);
+    u8 r7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 4);
+    u8 r8 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 5);
+    u8 r9 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 6);
+    u8 r10 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 7);
     u8 r11 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r3));
     {
         Unk_854180_Arg l0;
         l0.field_0 = a1;
-        l0.field_1 = Unk_7eef50(r2, 1);
-        l0.field_2 = Unk_7eef50(r2, 2);
-        l0.field_3 = Unk_7eef50(r2, 3);
-        l0.field_4 = Unk_7eef50(r2, 4);
-        l0.field_5 = Unk_7eef50(r2, 5);
-        l0.field_6 = Unk_7eef50(r2, 6);
-        l0.field_7 = Unk_7eef50(r2, 7);
+        l0.field_1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 1);
+        l0.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 2);
+        l0.field_3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 3);
+        l0.field_4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 4);
+        l0.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 5);
+        l0.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 6);
+        l0.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 7);
         l0.field_8 = r11;
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l0);
     }
@@ -126,18 +127,18 @@ void Unk_871f20(void* a0, u8 a1) {
     u32 r1 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 6);
     void* r2 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r1));
     void* r3 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
-    u8 r4 = Unk_7eef50(r3, 1);
-    u8 r5 = Unk_7eef50(r3, 3);
+    u8 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 1);
+    u8 r5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 3);
     {
         Unk_854180_Arg l0;
         l0.field_0 = a1;
-        l0.field_1 = Unk_7eef50(r2, 1);
-        l0.field_3 = Unk_7eef50(r2, 3);
-        l0.field_2 = Unk_7eef50(r3, 2);
-        l0.field_4 = Unk_7eef50(r3, 4);
-        l0.field_5 = Unk_7eef50(r3, 5);
-        l0.field_6 = Unk_7eef50(r3, 6);
-        l0.field_7 = Unk_7eef50(r3, 7);
+        l0.field_1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 1);
+        l0.field_3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 3);
+        l0.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 2);
+        l0.field_4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 4);
+        l0.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 5);
+        l0.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 6);
+        l0.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 7);
         l0.field_8 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r3));
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l0);
     }
@@ -146,11 +147,11 @@ void Unk_871f20(void* a0, u8 a1) {
         l1.field_0 = r1;
         l1.field_1 = r4;
         l1.field_3 = r5;
-        l1.field_2 = Unk_7eef50(r2, 2);
-        l1.field_4 = Unk_7eef50(r2, 4);
-        l1.field_5 = Unk_7eef50(r2, 5);
-        l1.field_6 = Unk_7eef50(r2, 6);
-        l1.field_7 = Unk_7eef50(r2, 7);
+        l1.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 2);
+        l1.field_4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 4);
+        l1.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 5);
+        l1.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 6);
+        l1.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 7);
         l1.field_8 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r2));
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l1);
     }
@@ -173,31 +174,31 @@ void Unk_872120(void* a0, u8 a1) {
     u32 r1 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 6);
     void* r2 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r1));
     void* r3 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
-    u8 r4 = Unk_7eef50(r3, 2);
-    u8 r5 = Unk_7eef50(r3, 4);
+    u8 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 2);
+    u8 r5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 4);
     {
         Unk_854180_Arg l0;
         l0.field_0 = a1;
-        l0.field_1 = Unk_7eef50(r3, 1);
-        l0.field_3 = Unk_7eef50(r3, 3);
-        l0.field_2 = Unk_7eef50(r2, 2);
-        l0.field_4 = Unk_7eef50(r2, 4);
-        l0.field_5 = Unk_7eef50(r3, 5);
-        l0.field_6 = Unk_7eef50(r3, 6);
-        l0.field_7 = Unk_7eef50(r3, 7);
+        l0.field_1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 1);
+        l0.field_3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 3);
+        l0.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 2);
+        l0.field_4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 4);
+        l0.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 5);
+        l0.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 6);
+        l0.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 7);
         l0.field_8 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r3));
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l0);
     }
     {
         Unk_854180_Arg l1;
         l1.field_0 = r1;
-        l1.field_1 = Unk_7eef50(r2, 1);
-        l1.field_3 = Unk_7eef50(r2, 3);
+        l1.field_1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 1);
+        l1.field_3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 3);
         l1.field_2 = r4;
         l1.field_4 = r5;
-        l1.field_5 = Unk_7eef50(r2, 5);
-        l1.field_6 = Unk_7eef50(r2, 6);
-        l1.field_7 = Unk_7eef50(r2, 7);
+        l1.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 5);
+        l1.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 6);
+        l1.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 7);
         l1.field_8 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r2));
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l1);
     }

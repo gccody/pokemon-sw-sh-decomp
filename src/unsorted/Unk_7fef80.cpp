@@ -20,7 +20,8 @@ u8 Unk_7cb490(u8);
 u32 Unk_7fc550(const Unk_7fc430_Party*, u8);
 void* Unk_7fc430(const Unk_7fc430_Party*, u8);
 u32 Unk_7f7740(u32, u32);
-u32 Unk_7eef50(void*, u32);
+struct Unk_7ee6b0;
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 // 0x71007fef80
 bool Unk_7fef80(void* a0, void* a1) {
@@ -33,8 +34,8 @@ bool Unk_7fef80(void* a0, void* a1) {
     u32 r7 = Unk_7fc550(static_cast<const Unk_7fc430_Party*>(r6), static_cast<u8>(v3));
     if (static_cast<u8>(r7) != 6) {
         void* r8 = Unk_7fc430(static_cast<const Unk_7fc430_Party*>(r6), static_cast<u8>(r7));
-        u32 r9 = Unk_7f7740(Unk_7eef50(r8, 0xf), v4);
-        if (Unk_7eef50(r8, 0xd) <= r9)
+        u32 r9 = Unk_7f7740(Unk_7eef50(static_cast<const Unk_7ee6b0*>(r8), 0xf), v4);
+        if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(r8), 0xd) <= r9)
             return true;
     }
     return false;

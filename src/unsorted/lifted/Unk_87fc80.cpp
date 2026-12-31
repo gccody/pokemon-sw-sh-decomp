@@ -340,7 +340,7 @@ void Unk_81a3c0(const Unk_819600_Self*, Unk_856d80_arg2*);
 u32 Unk_81bf40(const Unk_819600_Self*, u8);
 void Unk_7f8cf0_set(Unk_7f8cf0*, u32, u8);
 u8 Unk_81c1b0(const Unk_819600_Self*, const Unk_7f98e0_Arg*, void*);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 u8 Unk_81a390(const Unk_819600_Self*);
 u8 Unk_81a3b0_call(const Unk_81a3b0*);
 void Unk_819640_call(const Unk_819640*, u32, u32);
@@ -620,8 +620,9 @@ void Unk_881d00(void* a0, u8 a1) {
         u64 v0 = 0;
         do {
             u8 v1 = reinterpret_cast<u8*>(&l1)[v0];
-            if (v1 != a1 &&
-                Unk_7eef50(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1), 0x13) == 0xbd) {
+            if (v1 != a1 && Unk_7eef50(static_cast<const Unk_7ee6b0*>(
+                                           Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1)),
+                                       0x13) == 0xbd) {
                 return;
             }
             v0 = v0 + 1;
@@ -661,8 +662,9 @@ void Unk_881ee0(void* a0, u8 a1) {
         u64 v0 = 0;
         do {
             u8 v1 = reinterpret_cast<u8*>(&l1)[v0];
-            if (v1 != a1 &&
-                Unk_7eef50(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1), 0x13) == 0xbe) {
+            if (v1 != a1 && Unk_7eef50(static_cast<const Unk_7ee6b0*>(
+                                           Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1)),
+                                       0x13) == 0xbe) {
                 return;
             }
             v0 = v0 + 1;
@@ -702,8 +704,9 @@ void Unk_8820c0(void* a0, u8 a1) {
         u64 v0 = 0;
         do {
             u8 v1 = reinterpret_cast<u8*>(&l1)[v0];
-            if (v1 != a1 &&
-                Unk_7eef50(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1), 0x13) == 0xbf) {
+            if (v1 != a1 && Unk_7eef50(static_cast<const Unk_7ee6b0*>(
+                                           Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v1)),
+                                       0x13) == 0xbf) {
                 return;
             }
             v0 = v0 + 1;

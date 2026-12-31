@@ -159,7 +159,7 @@ u32 Unk_7ca1c0_getField150(const Unk_7ca1c0*);
 u32 Unk_7cad10_call(const Unk_7cad10*, u8, u32);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
 void* Unk_7ed1c0(Unk_7ecc90_Con*, u8, u8);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7ccca0(u64, u8);
 void* Unk_7ed1b0(const Unk_7ecc90_Con*, u32);
 u8 Unk_7fc2f0(const Unk_7fc430_Party*);
@@ -231,7 +231,7 @@ void Unk_7d3bc0(void* a0) {
     if (r1 == nullptr) {
         return;
     }
-    self->field_290 = Unk_7eef50(r1, 0xd);
+    self->field_290 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xd);
 }
 
 // 0x71007d4410

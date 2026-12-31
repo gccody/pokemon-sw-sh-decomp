@@ -14,7 +14,7 @@ struct Unk_8384c0;
 void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 bool Unk_7caaf0_check(const Unk_7caaf0*);
 void* Unk_8384c0_getField10(const Unk_8384c0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f2750(const Unk_7ee6b0*, u8);
 void Unk_7cbcf0(Unk_7c2d80_Main*, u32);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
@@ -30,7 +30,7 @@ bool Unk_8361e0(void* a0, void* a1) {
         return false;
     }
     void* r2 = Unk_8384c0_getField10(static_cast<const Unk_8384c0*>(a1));
-    u32 r3 = Unk_7eef50(r2, 0x11);
+    u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0x11);
     u32 r4 = Unk_7f2750(static_cast<const Unk_7ee6b0*>(r2), 3);
     u32 v0 = r3 * (r4 + 1) * 0x64;
     void* r5 = Unk_82a9b0_getField8(static_cast<const Unk_82a9b0*>(a0));

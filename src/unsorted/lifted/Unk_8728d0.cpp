@@ -175,7 +175,7 @@ void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
 bool Unk_81a190(const Unk_819600_Self*, const Unk_82fa10_Arg&);
 void Unk_819640_call(const Unk_819640*, u32, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void* Unk_8196d0(const Unk_819600_Self*, u8);
 bool Unk_7eb470(u32);
 bool Unk_7ee6c0_getField298(const Unk_7ee6c0*);
@@ -294,7 +294,9 @@ void Unk_8771d0(void* a0, u8 a1) {
     if (Unk_819600_call(static_cast<const Unk_819600*>(a0), 3) != a1) {
         return;
     }
-    u32 r0 = Unk_7eef50(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1), 0x12);
+    u32 r0 = Unk_7eef50(
+        static_cast<const Unk_7ee6b0*>(Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1)),
+        0x12);
     if (Unk_7eb470(r0)) {
         return;
     }
@@ -310,7 +312,7 @@ void Unk_8771d0(void* a0, u8 a1) {
         bool r4 = Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(r3));
         bool v2;
         if (!r4 && !Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(r3)) &&
-            Unk_7eef50(r3, 0x12) != 0x36) {
+            Unk_7eef50(static_cast<const Unk_7ee6b0*>(r3), 0x12) != 0x36) {
             Unk_8771d0_Local90 l0;
             *reinterpret_cast<u64*>(reinterpret_cast<u8*>(&l0) + 0x4) = 0;
             *reinterpret_cast<u16*>(&l0) = 0x1f1f;

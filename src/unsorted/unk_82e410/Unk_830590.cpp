@@ -9,7 +9,7 @@ struct Unk_82d670;
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 void* Unk_7fe2a0_getField148(const Unk_7fe2a0* self);
 void Unk_82d670_set(Unk_82d670* self);
-s32 Unk_7eef50(void* self, u32 index);
+s32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 bool Unk_7ef4c0(const Unk_7ee6b0* object, u32 index);
 bool Unk_8124b0(void* self, u8 id, u32 value, s32 arg3);
 void Unk_812570(void* self, u8 id, u32 value);
@@ -67,7 +67,7 @@ void Unk_8306f0(Unk_23acff8* self, void* object, Unk_830590_Value* value, Unk_83
     Unk_8308b0_Arg a;
     Unk_8124b0(Unk_23acc98_Field20(self),
                Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object)), value->field_0,
-               Unk_7eef50(object, 0xc));
+               Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0xc));
     Unk_803c60_set(reinterpret_cast<Unk_803c60*>(&block.field_c));
     Unk_82d670_set(reinterpret_cast<Unk_82d670*>(&block));
     Unk_8025a0(Unk_7fe2a0_getField148(static_cast<const Unk_7fe2a0*>(Unk_23acc98_Field10(self))),

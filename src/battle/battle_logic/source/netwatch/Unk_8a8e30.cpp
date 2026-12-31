@@ -20,9 +20,10 @@ Unk_7ee6b0* Unk_7ed560(Unk_7ecc90_Con* self, u8 position);
 Unk_7ee6b0* Unk_7ed220(Unk_7ecc90_Con* self, u8 pokeId);
 Unk_7fc430_Party* Unk_7ed1a0(Unk_7ecc90_Con* self, u32 client);
 
+struct Unk_7ee6b0;
 // src/battle/battle_engine/Unk_7ee6b0.cpp
 void Unk_7f13e0(Unk_7ee6b0* self, u16 amount);
-s32 Unk_7eef50(void* self, u32 index);
+s32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 // Copies a Pokémon's battle state (from +0x2a0) from another.
 void Unk_7eebd0(Unk_7ee6b0* self, const Unk_7ee6b0* other);
 

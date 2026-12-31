@@ -493,7 +493,7 @@ void Unk_81b430(const Unk_819600_Self*, u8);
 bool Unk_7ebb80(u16);
 void Unk_88cc10(void*, u8, u8);
 void Unk_88df70(void*, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f7990(Unk_7ee6b0*, u32, bool);
 void Unk_88e8b0(void*, u8);
 void Unk_88e970(void*, u32);
@@ -1228,7 +1228,7 @@ void Unk_88e070(void* a0, u8 a1) {
     if (r2) {
         return;
     }
-    u32 r3 = Unk_7eef50(r0, 0xd);
+    u32 r3 = Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(r0), 0xd);
     u32 r4 = Unk_7f7990(reinterpret_cast<Unk_7ee6b0*>(r0), 2, false);
     u8 v0 = r0->field_33d;
     u32 v1 = r3 > r4 ? v0 : 4;

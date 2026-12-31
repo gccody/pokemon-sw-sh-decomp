@@ -9,7 +9,7 @@ struct Unk_8094f0_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_8094f0_Self, field_8, 0x8);
 PKMN_OFFSET_ASSERT(Unk_8094f0_Self, field_10, 0x10);
-s32 Unk_7eef50(void*, u32);
+s32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_7e94d0(Unk_7e8a20*);
 void Unk_7e9610(Unk_7e8a20*, u16, u32);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
@@ -33,7 +33,7 @@ static inline bool Unk_8094f0_Roll(u8 k) {
 u8 Unk_8094f0(void* a0, void* a1, void* a2, bool a3, void* a4) {
     Unk_8094f0_Self* self = static_cast<Unk_8094f0_Self*>(a0);
     u16* p4_ = static_cast<u16*>(a4);
-    if (Unk_7eef50(a2, 0xd) > *p4_) {
+    if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0xd) > *p4_) {
         return 0;
     }
     Unk_7e94d0(static_cast<Unk_7e8a20*>(self->field_10));
@@ -54,6 +54,6 @@ u8 Unk_8094f0(void* a0, void* a1, void* a2, bool a3, void* a4) {
         }
         r = 5;
     }
-    *p4_ = Unk_7eef50(a2, 0xd) - 1;
+    *p4_ = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0xd) - 1;
     return r;
 }

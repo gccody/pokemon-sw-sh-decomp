@@ -64,7 +64,7 @@ struct Unk_7f09c0;
 void* Unk_7ef330_getField60(const Unk_7ef330* self);
 u16 Unk_7f09c0_getField76(const Unk_7f09c0* self);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
-u32 Unk_7eef50(void* self, u32 value);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 value);
 bool Unk_7ef4c0(const Unk_7ee6b0* poke, u32 condition);
 bool Unk_7ffe20(const Unk_7ee6b0_Field* self, u32 effect);
 bool Unk_767da0(void* object);

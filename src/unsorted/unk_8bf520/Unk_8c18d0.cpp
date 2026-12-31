@@ -25,7 +25,7 @@ struct Unk_7cb3d0;
 struct Unk_7eef40;
 u32 Unk_7ca1c0_getField150(const Unk_7ca1c0* self);
 u32 Unk_7cb3d0_call(const Unk_7cb3d0* self, u8 slot, u32 step);
-u32 Unk_7eef50(void* self, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 kind);
 u16 Unk_7eef40_getField70(const Unk_7eef40* self);
 bool Unk_8a8290(u8 id);
 u32 Unk_7f7b60(u32 species, u32 form, u32 kind);
@@ -176,7 +176,7 @@ u32 Unk_8c22a0(void* self, u32 index) {
     Unk_8c18d0_Context* context = static_cast<Unk_8c18d0_Context*>(self);
     void* object = Unk_8c20a0(self, index);
     bool other = index == 1 || index == 3;
-    u32 ability = Unk_7eef50(object, 0x13);
+    u32 ability = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0x13);
     if (other)
         return ability;
     if (ability == 0x17 || ability == 0x2a || ability == 0x47)

@@ -57,7 +57,7 @@ struct Unk_846110_S0 {
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
 u32 Unk_7f8030(s32, s32);
 u32 Unk_7f7740(u32, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_80f370(const Unk_80e920_Self*, const Unk_7ee6b0*, u16);
 void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 void Unk_80e1b0_call(const Unk_80e1b0*, u32, u32);
@@ -84,7 +84,8 @@ void Unk_846110(void* a0, void* a1, void* a2) {
     if (p1->field_e != 9) {
         return;
     }
-    u32 r0 = Unk_7f8030(Unk_7f7740(Unk_7eef50(p2_->field_0, 0x10), 0x19), 1);
+    u32 r0 = Unk_7f8030(
+        Unk_7f7740(Unk_7eef50(static_cast<const Unk_7ee6b0*>(p2_->field_0), 0x10), 0x19), 1);
     void* p2 = p2_->field_0;
     Unk_846110_Arg2_8* p3 = p2_->field_8;
     Unk_80f370(static_cast<const Unk_80e920_Self*>(

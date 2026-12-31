@@ -3,7 +3,8 @@
 struct Unk_7f09c0;
 struct Unk_7f2580;
 u32 Unk_7f05d0(void*);
-u32 Unk_7eef50(void*, u32);
+struct Unk_7ee6b0;
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u16 Unk_7f09c0_getField76(const Unk_7f09c0*);
 u16 Unk_7f2580_getField33a(const Unk_7f2580*);
 
@@ -19,7 +20,7 @@ u32 Unk_12fa050(void* a0) {
     if ((r0 & 0x7c00) == 0x800) {
         return 4;
     }
-    if (Unk_7eef50(a0, 0x13) == 0x1a) {
+    if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(a0), 0x13) == 0x1a) {
         return 4;
     }
     if (Unk_7f09c0_getField76(static_cast<const Unk_7f09c0*>(a0)) == 0x21d) {

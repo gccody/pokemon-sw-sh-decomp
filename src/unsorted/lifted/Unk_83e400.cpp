@@ -32,7 +32,7 @@ void* Unk_82a9e0_getField20(const Unk_82a9e0*);
 bool Unk_7f2e70_check(const Unk_7f2e70*);
 void Unk_80e1f0(void*, void*, u16);
 u32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_82abb0(void*, u8);
 void Unk_80fb90(void*, void*, u32, u32, u32, bool);
 void Unk_82c210(Unk_23acd98*, Unk_23acc98_Result&, const Unk_82c210_Arg&);
@@ -60,7 +60,7 @@ void Unk_83e400(void* a0, void* a1, void* a2) {
         return;
     }
     u32 r1 = Unk_7f79e0(static_cast<Unk_7ee6b0*>(p0), 4, true);
-    if (r1 < Unk_7eef50(p0, 0xe)) {
+    if (r1 < Unk_7eef50(static_cast<const Unk_7ee6b0*>(p0), 0xe)) {
         u32 r2 = Unk_82abb0(a0, static_cast<u8>(r0));
         if (static_cast<u8>(r2) == 5) {
             return;

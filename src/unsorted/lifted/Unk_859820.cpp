@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7efe00;
 struct Unk_819600;
 struct Unk_819600_Self;
@@ -19,7 +20,7 @@ u16 Unk_7f0130(const Unk_7ee6b0*, u8);
 void Unk_819a10_call(const Unk_819a10*);
 void Unk_81a5c0(const Unk_819600_Self*, const Unk_850fb0_Arg&);
 bool Unk_85b420(void*, u8, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f7990(Unk_7ee6b0*, u32, bool);
 
 // 0x7100859820
@@ -65,13 +66,13 @@ void Unk_859e60(void* a0, u8 a1, u32 a2, bool a3) {
             }
         } else {
             void* r0 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
-            u32 v0 = Unk_7eef50(r0, 0x13) == 0x52;
+            u32 v0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0x13) == 0x52;
             u32 v1 = a2 > 2;
-            u32 r1 = Unk_7eef50(r0, 0xf);
+            u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xf);
             u32 v2 = a2 >> (v1 & v0);
             u32 v3 = v2 != 0 ? v2 : 1;
-            if (r1 < 2 ||
-                Unk_7eef50(r0, 0xd) > Unk_7f7990(static_cast<Unk_7ee6b0*>(r0), v3, false)) {
+            if (r1 < 2 || Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xd) >
+                              Unk_7f7990(static_cast<Unk_7ee6b0*>(r0), v3, false)) {
                 return;
             }
         }
