@@ -11,6 +11,14 @@ template <class... Args>
 class Unk_Callable {
 public:
     Unk_Callable() = default;
+    template <class F>
+    explicit Unk_Callable(const F& function) {
+        ::new (static_cast<void*>(field_20)) F(function);
+        field_0.field_0 = &DoInvoke<F>;
+        field_0.field_8 = &DoDispose<F>;
+        field_0.field_10 = &DoCopy<F>;
+        field_0.field_18 = &DoMove<F>;
+    }
     ~Unk_Callable() { Clear(); }
 
     template <class F>
@@ -21,6 +29,14 @@ public:
         field_0.field_8 = &DoDispose<F>;
         field_0.field_10 = &DoCopy<F>;
         field_0.field_18 = &DoMove<F>;
+        return *this;
+    }
+    Unk_Callable& operator=(const Unk_Callable& other) {
+        Clear();
+        if (other.field_0.field_10 != nullptr) {
+            other.field_0.field_10(other.field_20, field_20);
+            field_0 = other.field_0;
+        }
         return *this;
     }
     void Clear() {
@@ -42,7 +58,7 @@ private:
 
     template <class F>
     static void DoInvoke(void* storage, Args... args) {
-        (*static_cast<F*>(storage))(args...);
+        (*static_cast<F*>(storage))(static_cast<Args&&>(args)...);
     }
     template <class F>
     static void DoDispose(void* storage) {
