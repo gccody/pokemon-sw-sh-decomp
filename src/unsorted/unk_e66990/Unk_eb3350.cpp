@@ -5,20 +5,12 @@
 #include "gflib3/Unk_Lock.h"
 #include "unsorted/Unk_eb08a0.h"
 
-struct Unk_23f5e10 : Unk_239a418 {};
 extern template Unk_239a418_Ref<Unk_23f5e10> Unk_Lock<Unk_23f5e10>(Unk_239a418_Handle*);
 
 // The other reference class, for the handles that are kept over the search.
 using Handle = Unk_239a418_Ref2<Unk_239a418_Handle>;
 inline Handle& AsHandle(Unk_eb08a0_Weak& weak) {
     return reinterpret_cast<Handle&>(weak);
-}
-
-inline void Unk_eb3350_Drop(void* owner, Unk_eb08a0_Weak item) {
-    Unk_eb1100(static_cast<Unk_eb08a0_Owner*>(owner), item);
-}
-inline void Unk_eb3350_Add(void* owner, Unk_eb08a0_Weak item) {
-    Unk_eb1b90(static_cast<Unk_eb08a0_Owner*>(owner), item);
 }
 
 // 0x7100eb3350
@@ -60,8 +52,8 @@ void Unk_eb3350(Unk_23f5ec8* self) {
             break;
     }
     if (Unk_IsAlive(self->field_60->field_0))
-        Unk_eb3350_Drop(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr).m_ptr,
-                        Unk_TakeWeak(self->vf2()));
+        Unk_eb1100(Unk_AsOwner(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr)),
+                   Unk_TakeWeak(self->vf2()));
     if (Unk_LockNode(self->field_60->field_30).m_ptr != nullptr) {
         if (Unk_LockNode(Unk_LockNode(self->field_60->field_30).m_ptr->field_60->field_a0).m_ptr ==
             nullptr) {
@@ -100,14 +92,15 @@ void Unk_eb3350(Unk_23f5ec8* self) {
                     Unk_LockNode(self->field_60->field_30).m_ptr->field_60->field_a8 = self->vf2();
             } else {
                 if (Unk_IsAlive(self->field_60->field_0))
-                    Unk_eb3350_Add(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr).m_ptr,
-                                   Unk_TakeWeak(self->vf2()));
+                    Unk_eb1b90(
+                        Unk_AsOwner(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr)),
+                        Unk_TakeWeak(self->vf2()));
                 self->field_60->field_28 = 0;
             }
         }
     } else if (Unk_IsAlive(self->field_60->field_0)) {
-        Unk_eb3350_Add(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr).m_ptr,
-                       Unk_TakeWeak(self->vf2()));
+        Unk_eb1b90(Unk_AsOwner(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr)),
+                   Unk_TakeWeak(self->vf2()));
     }
     self->field_60->field_18 = false;
     self->field_60->field_44 = 1;

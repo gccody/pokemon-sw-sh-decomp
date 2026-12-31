@@ -18,7 +18,8 @@ struct Unk_eb08a0_Node {
     u8 _10[8];
     bool field_18;
     bool field_19;
-    u8 _1a[0x6];
+    bool field_1a;
+    u8 _1b[0x5];
     u32 field_20;  // where it's put: under field_30, after field_38, last, or on its own
     u32 field_24;
     u32 field_28;
@@ -84,6 +85,12 @@ inline bool Unk_IsAlive(const Unk_eb08a0_Weak& weak) {
     return weak.m_ptr != nullptr && weak.m_ptr->field_54.load(std::memory_order_acquire) != 0;
 }
 
+// The owner's type: the class that Unk_eb08a0_Owner has the members of.
+struct Unk_23f5e10 : Unk_239a418 {};
+inline Unk_eb08a0_Owner* Unk_AsOwner(const Unk_239a418_Ref<Unk_23f5e10>& owner) {
+    return reinterpret_cast<Unk_eb08a0_Owner*>(owner.m_ptr);
+}
+
 // Hands over what a call gives.
 inline Unk_eb08a0_Weak Unk_TakeWeak(Unk_eb08a0_Weak&& from) {
     Unk_eb08a0_Weak result;
@@ -91,9 +98,14 @@ inline Unk_eb08a0_Weak Unk_TakeWeak(Unk_eb08a0_Weak&& from) {
     return result;
 }
 
-void Unk_eb08a0(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
-void Unk_eb0e30(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
-void Unk_eb1100(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
-void Unk_eb1b90(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
-void Unk_eb1e50(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
+void Unk_eb08a0(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb0b60(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb0e30(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb1100(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb13d0(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb1b90(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
+void Unk_eb1e50(Unk_eb08a0_Owner* self, Unk_eb08a0_Weak item);
 void Unk_eb2390(void* a0, void* a1);
+// Puts a node where it's asked to be, and takes it away from there.
+void Unk_eb3350(Unk_23f5ec8* self);
+void Unk_eb4ac0(Unk_23f5ec8* self);
