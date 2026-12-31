@@ -107,18 +107,6 @@ template Unk_23f7780* Unk_New::Create<Unk_23f7780>(Unk_239a418_Allocator*);
 // 0x7100ed9330
 template Unk_23f8680* Unk_New::Create<Unk_23f8680>(Unk_239a418_Allocator*);
 
-// A member function to call and the object to call it on.
-struct Unk_ed9410_Call {
-    Unk_239a418* m_object;
-    void (Unk_239a418::*m_method)(void* arg);
-};
-static_assert(sizeof(Unk_ed9410_Call) == 0x18, "Unk_ed9410_Call");
-
-// 0x7100ed9410: the call, with its argument.
-void Unk_ed9410(const Unk_ed9410_Call* self, void* arg) {
-    (self->m_object->*self->m_method)(arg);
-}
-
 // Fourteen references, three flags and a number, copied (0x7100ee5250) and
 // destroyed (0x7100ed9480) out of line.
 struct Unk_ed9480 {
