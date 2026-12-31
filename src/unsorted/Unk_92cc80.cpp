@@ -5,18 +5,14 @@
 #include <memory>
 
 #include "gflib3/Unk_239a418.h"
+#include "nn/os.h"
 #include "unsorted/Unk_12b1550.h"
 #include "unsorted/Unk_23f4660.h"
 #include "unsorted/Unk_2771620.h"
+#include "unsorted/Unk_91ed00.h"
 #include "unsorted/Unk_d0c0.h"
 // Placeholders: the signatures are what the calls pass.
-struct Unk_14aaec0_Parts;
-struct Unk_14aad40_Result;
-Unk_14aad40_Result* Unk_14aad40(const Unk_14aaec0_Parts*, const u64&);
-void* Unk_e83fe0(void*, u64);
-void* Unk_e84190(Unk_23f4760*, const u64&);
 void* Unk_8efdd0(void*, void*);
-Unk_5cfaf0_Name Unk_901440_call(u64);
 
 // Two hashed names.
 extern const u64 Unk_1f1b078 __attribute__((visibility("hidden")));
@@ -24,13 +20,8 @@ extern const u64 Unk_1f1b080 __attribute__((visibility("hidden")));
 
 // What an item is made from.
 struct Unk_92cc80_Data {
-    u64 field_0 = 0;
-    u64 field_8[8] = {};
-    u64 field_48 = 0;
-    u64 field_50 = 0;
-    u64 field_58 = 0;
-    u64 field_60 = 0;
-    u32 field_68 = 0;
+    void* field_0 = nullptr;
+    Unk_12b1550_Parts field_8{};
     Unk_239a418_Ref<Unk_239a418> field_70;
     u64 field_78[2];
     u32 field_88 = 0;
@@ -76,7 +67,8 @@ struct Unk_92cc80_Deleter {
 using Unk_23bf7b8_Ptr = std::unique_ptr<Unk_23bf7b8, Unk_92cc80_Deleter>;
 
 void Unk_92e6a0(void*);
-void Unk_92d230(void*, void*, u32);
+class Unk_92cc80_View;
+void Unk_92d230(Unk_92cc80_View* self, Unk_92cc80_Data* data, u32 index);
 void Unk_92e840(void*, void*);
 
 inline Unk_23bf7b8_Ptr Unk_23bf7b8_Make(Unk_239a418_Allocator* allocator, void* a, void* b) {
@@ -107,7 +99,7 @@ public:
     void* field_600[2];
     Unk_92cc80_Button* field_610;
     Unk_92cc80_Button* field_618;
-    Unk_14aad40_Result* field_620;
+    void* field_620;
     u8 _628[0x10];
     Unk_23bf7b8_Ptr field_638[6];
     u8 _6f8[8];
@@ -149,4 +141,56 @@ void Unk_92cc80(void* a0) {
     self->field_700 = Unk_8efdd0(self->Parts(), &a);
     self->field_708 = Unk_8efdd0(self->Parts(), &b);
     self->field_620 = Unk_14aad40(static_cast<Unk_14aaec0_Parts*>(self->Parts()), Unk_1f1b080);
+}
+
+// 0x710092d230
+void Unk_92d230(Unk_92cc80_View* self, Unk_92cc80_Data* data, u32 index) {
+    Unk_239a418_Ref<Unk_239a418> messages =
+        Unk_e7ea90(reinterpret_cast<Unk_91ed00_Files*>(self->field_60)->field_b0,
+                   Unk_5cfaf0_Name("common/btl_app.dat"), 10)
+            .m_ptr->field_60;
+    u32 kind;
+    switch (index) {
+        case 0:
+            data->field_0 = self->field_5e0[0];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_near1"));
+            data->field_70 = messages;
+            kind = 0;
+            break;
+        case 4:
+            data->field_0 = self->field_600[0];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_far1"));
+            data->field_70 = messages;
+            kind = 4;
+            break;
+        case 2:
+            data->field_0 = self->field_5e0[2];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_near3"));
+            data->field_70 = messages;
+            kind = 2;
+            break;
+        case 1:
+            data->field_0 = self->field_5e0[1];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_near2"));
+            data->field_70 = messages;
+            kind = 1;
+            break;
+        case 3:
+            data->field_0 = self->field_5e0[3];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_near4"));
+            data->field_70 = messages;
+            kind = 3;
+            break;
+        case 5:
+            data->field_0 = self->field_600[1];
+            data->field_8 = Unk_12b1550_Parts::Of(Unk_12b1550_Name::Literal("L_far2"));
+            data->field_70 = messages;
+            kind = 5;
+            break;
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    data->field_78[0] = 0xe88954670b1262c3;
+    data->field_78[1] = 0xc8e9c2e05cb54a73;
+    data->field_88 = kind;
 }
