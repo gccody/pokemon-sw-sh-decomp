@@ -224,7 +224,8 @@ namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
-void Unk_922090(void*);
+struct Unk_922090_Self;
+void Unk_922090(Unk_922090_Self*);
 extern u32 Unk_2771620;
 
 // 0x71009216c0
@@ -267,7 +268,7 @@ void Unk_9216c0(void* a0) {
     r1->field_88 = nullptr;
     u64 v5 = r2->field_80;
     r2->field_80 = v5 - 1;
-    Unk_922090(r1);
+    Unk_922090(reinterpret_cast<Unk_922090_Self*>(r1));
     Unk_9216c0_Self_80* p0 = self->field_80;
     self->field_80 = r1;
     Unk_9216c0_Self_88** p7;

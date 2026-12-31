@@ -75,21 +75,54 @@ static inline Unk_23beaa0_Ptr Unk_23beaa0_Make(Unk_239a418_Allocator* allocator,
     return result;
 }
 
+struct Unk_7ef330;
+struct Unk_1311c60;
+void Unk_e83930(Unk_23f4760* view, const u64& anime, f32 frame);
+struct Unk_e83b20;
+struct Unk_921ba0;
+void* Unk_7ef330_getField60(const Unk_7ef330* self);
+void Unk_1313e50(void* words, u32 index, void* pokemon);
+void Unk_67d450(Unk_239a418* messages, u64* name, Unk_239a418* text);
+void Unk_1311c60_call(Unk_1311c60* words, void* text, Unk_239a418& message);
+void* Unk_67bdb0_getField58(const Unk_23a0e68* text);
+void Unk_e83b20_call(const Unk_e83b20* view, void* pane, void* text, u32);
+void Unk_921ba0_call(Unk_921ba0* list, void* pocket);
+
 struct Unk_9202a0_Pane {
     u8 _0[0x142];
     bool field_142;
 };
 PKMN_OFFSET_ASSERT(Unk_9202a0_Pane, field_142, 0x142);
 
+// What the view shows: a pokemon's items, page by page.
+struct Unk_920d70_Pocket {
+    const Unk_7ef330* field_0;
+    u32 field_8;  // how many pages
+    bool field_c;
+    u8 field_d;
+    u8 _e[0x190 - 0xe];
+};
+PKMN_SIZE_ASSERT(Unk_920d70_Pocket, 0x190);
+
+class Unk_9202a0_Parts : public Unk_239a418 {
+public:
+    u8 _60[0x2e0 - 0x60];
+    Unk_239a418_Ref<Unk_239a418> field_2e0;  // the words put in messages
+    Unk_239a418_Ref<Unk_239a418> field_2e8;  // the message being made
+};
+PKMN_OFFSET_ASSERT(Unk_9202a0_Parts, field_2e0, 0x2e0);
+
 struct Unk_9202a0_Self {
     u8 _0[0x8];
     Unk_239a418_Allocator* field_8;
     u8 _10[0xf0];
     u8 field_100[0x1b0];
-    void* field_2b0;
+    Unk_239a418_Ref<Unk_9202a0_Parts> field_2b0;
     u8 _2b8[0x208];
     Unk_24450e8_Panes* field_4c0;
-    u8 _4c8[0x2a8];
+    u8 _4c8[0x5d8 - 0x4c8];
+    Unk_920d70_Pocket field_5d8;
+    u8 _768[0x770 - 0x768];
     Unk_239a418_Ref<Unk_23a0e68> field_770;
     u64 field_778;
     void* field_780;
@@ -113,8 +146,9 @@ static inline Unk_239a418_Ref<Unk_239a418> Unk_9202a0_Find(Unk_9202a0_Self* self
 
 static const Unk_5cfad0_Literal Unk_23bea88("common/btl_app.dat");
 
-// NON_MATCHING: the original has the copy into the node's callable in a block after the return.
-// 0x71009202a0
+// NON_MATCHING: clang ran its passes over the original twice (a call through a pointer became a
+// direct one the first time), which moves the copy into the node's callable to a block after the
+// return. 0x71009202a0
 void Unk_9202a0(Unk_9202a0_Self* self) {
     static const u64 title = 0x544235da55c01b2a;
     static const u64 label = 0xebd2a4356a159fb6;
@@ -122,7 +156,8 @@ void Unk_9202a0(Unk_9202a0_Self* self) {
     Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(self->field_100);
     Unk_239a418_Ref<Unk_239a418> object = Unk_9202a0_Find(self, Unk_23bea88.Unk_5cfad0());
     self->field_778 = Unk_12b1550_Parts{Unk_12b1550_Name("T_title_00")}.Pane();
-    self->field_780 = Unk_14aad40(static_cast<Unk_14aaec0_Parts*>(self->field_2b0), title);
+    self->field_780 =
+        Unk_14aad40(reinterpret_cast<Unk_14aaec0_Parts*>(self->field_2b0.m_ptr), title);
     {
         const Unk_12b1550_Parts parts{};
         self->field_7a0 = Unk_23beaa0_Make(self->field_8, self, view);
@@ -147,4 +182,43 @@ void Unk_9202a0(Unk_9202a0_Self* self) {
     }
     static_cast<Unk_9202a0_Pane*>(Unk_e83e60(view, 0x26f0b60e72ae5c64))->field_142 = false;
     static_cast<Unk_9202a0_Pane*>(Unk_e83e60(view, 0x26f0b70e72ae5e17))->field_142 = false;
+}
+
+// The words put in messages, and the message being made.
+static inline Unk_239a418_Ref<Unk_239a418> Unk_9202a0_Words(const Unk_9202a0_Self* self) {
+    return Unk_239a418_Ref<Unk_9202a0_Parts>(self->field_2b0).m_ptr->field_2e0;
+}
+static inline Unk_239a418_Ref<Unk_239a418> Unk_9202a0_Message(const Unk_9202a0_Self* self) {
+    return Unk_239a418_Ref<Unk_9202a0_Parts>(self->field_2b0).m_ptr->field_2e8;
+}
+
+// 0x7100920d70
+void Unk_920d70(void* a0, void* a1) {
+    Unk_9202a0_Self* self = static_cast<Unk_9202a0_Self*>(a0);
+    const Unk_920d70_Pocket* pocket = static_cast<const Unk_920d70_Pocket*>(a1);
+    self->field_5d8 = *pocket;
+    u64 name = pocket->field_c ? 0xc6645642a0b2f9fe : 0xc6645542a0b2f84b;
+    {
+        Unk_239a418_Ref<Unk_239a418> words = Unk_9202a0_Words(self);
+        Unk_239a418_Ref<Unk_239a418> messages = Unk_9202a0_Find(self, Unk_23bea88.Unk_5cfad0());
+        Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(self->field_100);
+        Unk_239a418_Ref<Unk_239a418> message = Unk_9202a0_Message(self);
+        Unk_1313e50(words.m_ptr, 0, Unk_7ef330_getField60(pocket->field_0));
+        Unk_67d450(messages.m_ptr, &name, message.m_ptr);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(words.m_ptr), self->field_770.m_ptr,
+                         *message.m_ptr);
+        Unk_e83b20_call(reinterpret_cast<const Unk_e83b20*>(view), &self->field_778,
+                        Unk_67bdb0_getField58(self->field_770.m_ptr), 10);
+    }
+    Unk_23f4760* view = reinterpret_cast<Unk_23f4760*>(self->field_100);
+    Unk_e83930(view, self->field_7c0[0], 1.0f);
+    Unk_e83930(view, self->field_7c0[1], 1.0f);
+    Unk_e83930(view, self->field_7c0[2], 1.0f);
+    Unk_e83930(view, self->field_7c0[3], 1.0f);
+    Unk_e83930(view, self->field_7c0[4], 1.0f);
+    for (u32 i = 0; i < self->field_5d8.field_8; ++i)
+        Unk_e83930(view, self->field_7c0[i], 0.0f);
+    Unk_921ba0_call(reinterpret_cast<Unk_921ba0*>(self->field_7a0.get()), &self->field_5d8);
+    static const u64 marks = 0x156430bd373b6782;
+    Unk_e83930(view, marks, pocket->field_d);
 }
