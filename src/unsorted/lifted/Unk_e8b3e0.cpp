@@ -465,7 +465,7 @@ Unk_e8b3e0_Self_28* Unk_e8b3e0(void* a0) {
 }
 
 // 0x7100e91da0
-void Unk_e91da0(u64) {
+void Unk_e91da0(void*) {
     Unk_24322c8* p0 = Unk_24ba4e0->field_258;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_258_48*>(&p0->field_48)->vf2();
