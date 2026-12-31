@@ -31,17 +31,17 @@ inline Unk_eb08a0_Weak Unk_WeakOf(Unk_239a418* object) {
 }
 
 inline Unk_239a418* Unk_NextOf(const Unk_eb08a0_Weak& item) {
-    return Unk_LockNode(item).m_ptr->field_60->field_60;
+    return Unk_LockNode(item).m_ptr->field_60->field_60.m_ptr;
 }
 
 // 0x7100eb1680
 void Unk_eb1680(void* a0) {
     Unk_eb08a0_Owner* self = static_cast<Unk_eb08a0_Owner*>(a0);
-    Unk_eb08a0_Weak item = Unk_WeakOf(self->field_148);
+    Unk_eb08a0_Weak item = Unk_WeakOf(self->field_148.m_ptr);
     while (Unk_LockNode(item).m_ptr != nullptr) {
         Unk_eb08a0_Weak next =
             Unk_NextOf(item) != nullptr
-                ? Unk_TakeWeak(Unk_LockNode(item).m_ptr->field_60->field_60->vf2())
+                ? Unk_TakeWeak(Unk_LockNode(item).m_ptr->field_60->field_60.m_ptr->vf2())
                 : Unk_eb08a0_Weak();
         Unk_eb5750_call(reinterpret_cast<Unk_eb5750*>(Unk_LockNode(item).m_ptr));
         item = next;
@@ -52,11 +52,11 @@ void Unk_eb1680(void* a0) {
 // 0x7100eb1820
 bool Unk_eb1820(void* a0) {
     Unk_eb08a0_Owner* self = static_cast<Unk_eb08a0_Owner*>(a0);
-    Unk_eb08a0_Weak item = Unk_WeakOf(self->field_148);
+    Unk_eb08a0_Weak item = Unk_WeakOf(self->field_148.m_ptr);
     while (Unk_LockNode(item).m_ptr != nullptr) {
         Unk_eb08a0_Weak next =
             Unk_NextOf(item) != nullptr
-                ? Unk_TakeWeak(Unk_LockNode(item).m_ptr->field_60->field_60->vf2())
+                ? Unk_TakeWeak(Unk_LockNode(item).m_ptr->field_60->field_60.m_ptr->vf2())
                 : Unk_eb08a0_Weak();
         if (!Unk_eb5100_call(reinterpret_cast<const Unk_eb5100*>(Unk_LockNode(item).m_ptr)))
             return false;

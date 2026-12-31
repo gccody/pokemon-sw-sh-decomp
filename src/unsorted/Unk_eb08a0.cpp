@@ -65,6 +65,24 @@ void Unk_eb1100(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item) {
     Unk_LockNode(item).m_ptr->field_60->field_98.Reset();
 }
 
+// Takes a node out of the list that keeps its nodes alive.
+// 0x7100eb13d0
+void Unk_eb13d0(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item) {
+    Unk_239a418_Ref<Unk_23f5ec8> node = Unk_LockNode(item);
+    Unk_eb08a0_Weak previous(Unk_LockNode(item).m_ptr->field_60->field_58);
+    Unk_239a418_Ref<Unk_23f5ec8> next(Unk_LockNode(item).m_ptr->field_60->field_60);
+    if (Unk_LockNode(previous).m_ptr != nullptr)
+        Unk_LockNode(previous).m_ptr->field_60->field_60 = next;
+    else
+        self->field_148 = next;
+    if (next.m_ptr != nullptr)
+        next.m_ptr->field_60->field_58 = previous;
+    else
+        self->field_150 = previous;
+    Unk_LockNode(item).m_ptr->field_60->field_58.Reset();
+    Unk_LockNode(item).m_ptr->field_60->field_60.Reset();
+}
+
 // 0x7100eb1b90
 void Unk_eb1b90(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item) {
     if (Unk_LockNode(self->field_188).m_ptr != nullptr) {
