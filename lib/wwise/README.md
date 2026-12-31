@@ -343,8 +343,6 @@ needed:
 - `0x7100395830`, `0x7100395920`, `0x7100395a20`, `0x7100395b30`-`0x7100396050`:
   classes built on `Unk_Registered`, whose template is in `registered.cpp`
   and would have to move to a header first.
-- `0x710035fa60` (1,176 bytes) parses a RIFF file (`RIFF`/`WAVE`/`fmt `/`data`
-  /`cue `/`LIST`/`smpl`... chunk tags in registers): not tried.
 
 
 ## Range 0x71003b6ee0-0x710040f550

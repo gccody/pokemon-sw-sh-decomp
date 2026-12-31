@@ -19,7 +19,7 @@ struct Unk_3de8d0_FileInfo {
     u32 field_0;
     const Unk_3de8d0_FileFormat* field_8;
 };
-u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 static inline u32 Unk_3de8d0_Seek(Unk_23850d8_T* self) {
     u32 position = Unk_3cc0e0(self);
     self->field_28 = position & ~0x3fu;
@@ -39,7 +39,7 @@ u32 Unk_3de8d0(void* a0, u8* data, u32 size) {
     Unk_3cd170_Data extra;
     extra.field_0 = 0;
     extra.field_8 = nullptr;
-    if (Unk_35fa60(data, size, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, reinterpret_cast<u64>(&extra), 0, 0) != 1)
+    if (Unk_35fa60(data, size, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, &extra, nullptr, false) != 1)
         return 7;
     const Unk_3de8d0_FileFormat* format = info.field_8;
     if (format->field_0 != 2)

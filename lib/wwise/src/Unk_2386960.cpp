@@ -8,7 +8,7 @@ struct Unk_403bc0_Info {
     u32 field_0;
     const Unk_2386960_FileFormat* field_8;
 };
-u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 // 0x7100403bc0
 u32 Unk_403bc0(void* a0, void* data, u32 size) {
     Unk_2386960_T* self = static_cast<Unk_2386960_T*>(a0);
@@ -18,7 +18,7 @@ u32 Unk_403bc0(void* a0, void* data, u32 size) {
     Unk_3cd170_Data extra;
     extra.field_0 = 0;
     extra.field_8 = nullptr;
-    u32 result = Unk_35fa60(data, size, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, reinterpret_cast<u64>(&extra), 0, 0);
+    u32 result = Unk_35fa60(data, size, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, &extra, nullptr, false);
     if (result != 1)
         return result;
     const Unk_2386960_FileFormat* format = info.field_8;

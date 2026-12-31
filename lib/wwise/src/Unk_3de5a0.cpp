@@ -27,7 +27,7 @@ struct Unk_3de5a0_FileInfo {
     u32 field_0;
     const Unk_3de5a0_FileFormat* field_8;
 };
-u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 void Unk_3cd170(Unk_2384080*, Unk_3cd170_Data*);
 // 0x71003de5a0
 u32 Unk_3de5a0(void* a0, void* data) {
@@ -36,7 +36,7 @@ u32 Unk_3de5a0(void* a0, void* data) {
     Unk_3cd170_Data extra;
     extra.field_0 = 0;
     extra.field_8 = nullptr;
-    u32 result = Unk_35fa60(data, self->field_68, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, reinterpret_cast<u64>(&extra), 0, 0);
+    u32 result = Unk_35fa60(data, self->field_68, &info, self->field_40, &self->field_34, &self->field_38, &self->field_2c, &self->field_30, &extra, nullptr, false);
     if (result != 1)
         return result;
     const Unk_3de5a0_FileFormat* format = info.field_8;

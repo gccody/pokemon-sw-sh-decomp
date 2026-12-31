@@ -11,7 +11,7 @@ void Unk_304740(int poolId, void* ptr);
 void* Unk_3046a0(int poolId, size_t size, u32 align);
 u32 Unk_34de90(void* reader, u32 size, void* skipped);
 u32 Unk_34e350(Unk_34e250_Reader* self, void* buffer, u32 size, u32* read);
-u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 
 // Where the format of a RIFF file is.
 struct Unk_344820_Format {
@@ -24,8 +24,8 @@ struct Unk_344820_Format {
 static inline void* Unk_Unpack(void* buffer, u32& size) {
     Unk_344820_Format format;
     u32 loopStart, loopEnd, dataSize, dataAt;
-    if (Unk_35fa60(buffer, size, &format, nullptr, &loopStart, &loopEnd, &dataSize, &dataAt, 0, 0,
-                   true) == 1 &&
+    if (Unk_35fa60(buffer, size, &format, nullptr, &loopStart, &loopEnd, &dataSize, &dataAt, nullptr,
+                   nullptr, true) == 1 &&
         dataSize + dataAt <= size && format.field_8->field_0 == 0xffff) {
         u32 header = dataAt;
         if (dataAt % 4 != 0)
