@@ -36,9 +36,8 @@ Unk_2399d08_Matrix Unk_65cdb0(const Unk_2399d08_Fieldc0* self);
 // 0x710065cf90: the same, with the parent's scale taken out.
 Unk_2399d08_Matrix Unk_65cf90(const Unk_2399d08_Fieldc0* self, const Unk_2399d08_Vector* scale);
 
-// 0x710059b970 (not decompiled yet). Placeholder: its real signature isn't
-// known.
-void Unk_59b970(void* self);
+// 0x710059b970 (not decompiled yet): the object's place, by way of its scene.
+Unk_2399d08_Matrix Unk_59b970(void* self);
 
 // claims Unk_2399d08
 class Unk_2399d08 : public Unk_2399bf0 {
@@ -62,8 +61,9 @@ public:
         }
         return field_80;
     }
-    virtual void vf15() { Unk_59b970(this); }
-    virtual u32 vf16() { return 0; }
+    // A joint's place, and the joint with a name.
+    virtual Unk_2399d08_Matrix vf15(u32 joint) { return Unk_59b970(this); }
+    virtual u32 vf16(u64 name) { return 0; }
 
     Unk_2399d08_Matrix field_80;
     Unk_2399d08_Fieldc0 field_c0;
