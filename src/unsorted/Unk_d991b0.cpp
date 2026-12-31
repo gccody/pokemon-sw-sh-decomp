@@ -12,15 +12,20 @@
 #include "unsorted/Unk_23f4e40.h"
 #include "unsorted/Unk_8e1ef0.h"
 #include "unsorted/Unk_d0c0.h"
+#include "unsorted/unk_133d350/Unk_13a4f20.h"
 
+// Its constructor is inlined here (0x71013a4980 is the copy that others call).
+inline Unk_13a4f20::Unk_13a4f20() {}
+
+// Makes a step from what's described (0x7100d99e70).
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_d99e70(void* self, void* owner, void* what);
 // Makes a step from its three values (0x7100d7edd0).
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_d7edd0(u32, bool, bool);
 
 // Unk_23ee6e0 (vtable 0x71023ee6f0), a step on Unk_23f4e40 with a
 // string and a handle of its own (+0x88, +0xa0), made by Unk_8e1ef0
 // (src/unsorted/spawns/Unk_d99090.cpp). vf_type is its key function, so its
-// vtables, its destructors and their thunks are emitted here. The member
-// slot 9 calls after Unk_d99360 (0x7100d994f0) isn't decompiled yet.
+// vtables, its destructors and their thunks are emitted here.
 // claims Unk_23ee6e0
 class Unk_23ee6e0 : public Unk_23f4e40 {
 public:
@@ -36,7 +41,7 @@ public:
     void vf10(Unk_23f4e40_Context* context) override;
 
     void Unk_d99360(bool flag);
-    // Makes a step from a name (0x7100d994f0, not decompiled).
+    // Makes a step from a name.
     Unk_239a418_Ref<Unk_239a418_Handle> Unk_d994f0(const Unk_5cfaf0_Name& name);
 
     // As its factory (0x7100d99cb0) sets them: 0, 1, 1, 1, 0 and 0.
@@ -110,6 +115,20 @@ void Unk_23ee6e0::Unk_d99360(bool flag) {
     step->field_88 = kind;
     step->field_90.Reset();
     step->field_98 = value;
+}
+
+// 0x7100d994f0 (Shield 0x7100d99520)
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_23ee6e0::Unk_d994f0(const Unk_5cfaf0_Name& name) {
+    Unk_13a4f20 what;
+    what.field_0.Unk_Copy(name);
+    what.field_20 = Unk_24ba560->field_48;
+    what.field_40c = false;
+    if (field_90 != 0) {
+        what.field_318[0].field_0 = field_90;
+        what.field_318[0].field_4 = true;
+    }
+    const Unk_239a418_Ref2<Unk_239a418> manager = Unk_24ba5a8->field_60;
+    return Unk_d99e70(manager.m_ptr, what.field_20, &what);
 }
 
 // 0x7100d998b0

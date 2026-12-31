@@ -15,9 +15,12 @@
 
 // What the steps are allocated with (the global Unk_24ba560 points to).
 struct Unk_8e1ef0_Steps {
-    u8 _0[0x68];
+    u8 _0[0x48];
+    void* field_48;
+    u8 _50[0x68 - 0x50];
     Unk_239a418_Allocator* field_68;
 };
+PKMN_OFFSET_ASSERT(Unk_8e1ef0_Steps, field_48, 0x48);
 PKMN_OFFSET_ASSERT(Unk_8e1ef0_Steps, field_68, 0x68);
 
 extern Unk_8e1ef0_Steps* Unk_24ba560;
