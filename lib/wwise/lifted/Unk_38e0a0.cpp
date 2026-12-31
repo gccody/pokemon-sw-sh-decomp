@@ -31,7 +31,7 @@ PKMN_OFFSET_ASSERT(Unk_38e0a0_Local40, field_8, 0x8);
 struct Unk_38e0a0_S0 {
     u32 _0[0x1];
 };
-u64 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u64 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 
 // 0x710038e0a0
 void* Unk_38e0a0(Unk_3dd7b0_Ctx* a0, u32* a1, u32* a2) {
@@ -52,7 +52,7 @@ void* Unk_38e0a0(Unk_3dd7b0_Ctx* a0, u32* a1, u32* a2) {
         Unk_38e0a0_Local40 l0;
         u32 l3;
         u32 l4;
-        u64 r0 = Unk_35fa60(p1, v2, &l0, nullptr, &l1, &l2, &l3, &l4, 0, 0, 1);
+        u64 r0 = Unk_35fa60(p1, v2, &l0, nullptr, &l1, &l2, &l3, &l4, nullptr, nullptr, true);
         s16* p2 = l0.field_8;
         s16 v3 = *p2;
         if (v3 == -2) {

@@ -29,7 +29,7 @@ void Unk_3cbca0(Unk_2383f80* self);
 u32 Unk_3cbff0(Unk_2383f80* self, u8* samples, u16 count, u32 arg3, u32 arg4,
                Unk_3dd7b0_Buffer* buffer);
 u32 Unk_3cc0e0(Unk_2383f80* self);
-u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, u64, u64, u8);
+u32 Unk_35fa60(void*, u32, void*, void*, void*, void*, void*, void*, void*, void*, bool);
 
 // 0x71003ddd60
 bool Unk_3ddd60(Unk_2383f80* self) {
@@ -113,7 +113,7 @@ u32 Unk_3dde20(Unk_2384ec0_T* self, u8* data, u32 size) {
     extra.field_0 = 0;
     extra.field_8 = nullptr;
     if (Unk_35fa60(data, size, &info, self->field_40, &self->field_34, &self->field_38,
-                   &self->field_2c, &self->field_30, reinterpret_cast<u64>(&extra), 0, 0) != 1)
+                   &self->field_2c, &self->field_30, &extra, nullptr, false) != 1)
         return 7;
     const Unk_3dde20_FileFormat* format = info.field_8;
     if (format->field_0 != -2)
