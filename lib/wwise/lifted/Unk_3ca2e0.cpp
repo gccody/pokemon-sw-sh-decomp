@@ -180,7 +180,7 @@ PKMN_OFFSET_ASSERT(Unk_3e16a0_Self_8, field_8, 0x8);
 void Unk_369380(Unk_3690b0_T*, Unk_369240_Ctx*, u32, u32);
 void Unk_390a10(void*, u32, void*, void*);
 extern void* Unk_24bbc10;
-void Unk_390d80(void*, u32, u64, void*);
+void Unk_390d80(void*, u32, void*, void*);
 bool Unk_3ceca0(void*);
 void Unk_3cb350(void*, void*, void*, void*, void*, u32, void*, f32);
 void Unk_3cb000(void*, void*, void*, void*, void*, f32, u16, void*);
@@ -271,7 +271,7 @@ void Unk_3cccd0(Unk_2384080* a0, u32 a1) {
     l1.field_0 = 0;
     if (r0 == 2) {
         l1.field_4 = 2;
-        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &l1);
+        Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, self, &l1);
         return;
     }
     p0->vf5(&l2);
@@ -286,7 +286,7 @@ void Unk_3cccd0(Unk_2384080* a0, u32 a1) {
         v5 = 0x11;
     }
     l1.field_4 = v5;
-    Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, reinterpret_cast<u64>(self), &l1);
+    Unk_390d80(Unk_24bbc10, self->field_18->field_1d8, self, &l1);
 }
 
 // 0x71003d4b20
