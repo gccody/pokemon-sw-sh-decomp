@@ -112,7 +112,7 @@ struct Unk_120dc20_Self_0_88 {
 PKMN_OFFSET_ASSERT(Unk_120dc20_Self_0_88, field_48, 0x48);
 s32 Unk_117a6c0(void*);
 bool Unk_6d1070(void*);
-bool Unk_12072c0(void*, void*, u16);
+bool Unk_12072c0(void*, const contents::pokecamp::pb::CookingData&, u16);
 void Unk_12074a0(void*);
 
 // 0x7101207180
@@ -136,7 +136,7 @@ void Unk_1207180(void* a0) {
         if (p1 != nullptr) {
             reinterpret_cast<Unk_1207180_Self_88_48*>(&p1->field_48)->vf2();
         }
-        bool r1 = Unk_12072c0(p1, &l0, 1);
+        bool r1 = Unk_12072c0(p1, l0, 1);
         if (p1 != nullptr) {
             reinterpret_cast<Unk_1207180_Self_88_48*>(&p1->field_48)->vf3();
         }
@@ -245,7 +245,7 @@ void Unk_120dc20(void* a0) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_120dc20_Self_0_88_48*>(&p1->field_48)->vf2();
     }
-    bool r0 = Unk_12072c0(p1, &l0, 3);
+    bool r0 = Unk_12072c0(p1, l0, 3);
     if (p1 != nullptr) {
         reinterpret_cast<Unk_120dc20_Self_0_88_48*>(&p1->field_48)->vf3();
     }

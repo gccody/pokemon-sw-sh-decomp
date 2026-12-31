@@ -24,6 +24,13 @@ template <>
 void Unk_23f4660_Deleter::operator()<Unk_6b8ad0_Message<Unk_11f5c80_Data>>(
     Unk_6b8ad0_Message<Unk_11f5c80_Data>*) const;
 Unk_6b8ad0_Message<Unk_11f5c80_Data> Unk_11f6cb0(void*, void*, void*);
+namespace contents {
+namespace pokecamp {
+namespace pb {
+class CookingData;
+}
+}  // namespace pokecamp
+}  // namespace contents
 struct Unk_12072c0_Self {
     u8 _0[0x78];
     Unk_239a418_Allocator* field_78;
@@ -40,15 +47,17 @@ PKMN_OFFSET_ASSERT(Unk_12072c0_Self, field_86, 0x86);
 PKMN_OFFSET_ASSERT(Unk_12072c0_Self, field_88, 0x88);
 PKMN_OFFSET_ASSERT(Unk_12072c0_Self, field_2a8, 0x2a8);
 
-// 0x71012072c0
-bool Unk_12072c0(void* a0, void* a1, u16 a2) {
+// 0x71012072c0: keeps a copy of the message to send, with its number.
+bool Unk_12072c0(void* a0, const contents::pokecamp::pb::CookingData& a1, u16 a2) {
     Unk_12072c0_Self* self = static_cast<Unk_12072c0_Self*>(a0);
     if (self->field_80 != 0x2)
         return false;
     if (self->field_2a8 == nullptr)
         return false;
     self->field_88 = Unk_6b8ad0_Keep<Unk_6b8ad0_Message<Unk_11f5c80_Data>>(
-        self->field_78, Unk_11f6cb0(self->field_2a8, a1, self->field_78));
+        self->field_78,
+        Unk_11f6cb0(self->field_2a8, const_cast<contents::pokecamp::pb::CookingData*>(&a1),
+                    self->field_78));
     self->field_86 = a2;
     if (self->field_80 != 0x10)
         self->field_80 = 0x3;
