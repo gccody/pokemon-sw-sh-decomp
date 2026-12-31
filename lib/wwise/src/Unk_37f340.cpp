@@ -123,6 +123,8 @@ struct Unk_35e470_Play {
     virtual void vf3();
     virtual void vf4();
     virtual void vf5(u32 id);
+    virtual void vf6();
+    virtual u32 vf7(u32, u32, u32, u32);
 
     u8 _8[0xe0];
     u32 field_e8;
@@ -149,6 +151,9 @@ struct Unk_35e470_Node {
     virtual void vf15();
     virtual void vf16();
     virtual u32 vf17();
+
+    u8 _8[8];
+    u32 field_10;  // its ID
 };
 
 #pragma pack(push, 4)
@@ -203,9 +208,11 @@ struct Unk_35e470_Self {
     void* field_1e8;
     u8 _1f0[0x7b];
     struct __attribute__((packed)) {
-        u64 field_26b_0 : 9;
+        u64 field_26b_0 : 8;
+        u64 field_26b_8 : 1;
         u64 field_26b_9 : 1;
-        u64 field_26b_10 : 2;
+        u64 field_26b_10 : 1;
+        u64 field_26b_11 : 1;
         u64 field_26b_12 : 1;
         u64 field_26b_13 : 1;
         u64 field_26b_14 : 1;
@@ -222,10 +229,11 @@ struct Unk_35e470_Self {
     void* field_2c0;
     u8 field_2c8[0x48];
     void* field_310;
-    u8 _318[4];
+    f32 field_318;  // a time in ms
     u32 field_31c;  // the ID of the node to play
     u8 field_320_0 : 4;
-    u8 field_320_4 : 4;
+    u8 field_320_4 : 1;
+    u8 field_320_5 : 3;
 };
 PKMN_OFFSET_ASSERT(Unk_35e470_Self, field_160, 0x160);
 PKMN_OFFSET_ASSERT(Unk_35e470_Self, field_1c4, 0x1c4);
@@ -299,4 +307,156 @@ void Unk_35e470(void* a0) {
     self->field_31c = 0;
     if (node != nullptr)
         node->vf3();
+}
+
+struct Unk_341cb0;
+struct Unk_341cc0;
+void Unk_341cb0_set(Unk_341cb0* play, bool value);
+void Unk_341cc0_set(Unk_341cc0* play, u64 a1, u32 a2);
+bool Unk_33cb20(void*, void*);
+void Unk_33c510(void*, u64);
+void Unk_38bb30(void*);
+void Unk_38b7f0(void*, u32);
+
+struct Unk_24bbc30_Settings {
+    u8 _0[0x20];
+    u32 field_20;
+};
+extern Unk_24bbc30_Settings Unk_24bbc30;
+extern u32 Unk_2382e68;  // samples per second
+extern u32 Unk_2382e78;  // samples per buffer
+
+static inline s32 Unk_Round(f64 value) {
+    return static_cast<s32>(value + (value > 0.0 ? 0.5 : -0.5));
+}
+static inline s32 Unk_GetSamples(f32 time) {
+    f64 rate = Unk_2382e68;
+    return Unk_Round(static_cast<f64>(time) * 0.001 * rate);
+}
+
+// 0x710035d8d0
+void Unk_35d8d0(void* a0, bool a1) {
+    Unk_35e470_Self* self = static_cast<Unk_35e470_Self*>(a0);
+    Unk_38bb30(self);
+    self->vf25(0);
+    if (self->field_31c == 0 && Unk_24bbbc0 != nullptr)
+        Unk_33c510(Unk_24bbbc0, reinterpret_cast<u64>(self));
+    if (self->field_31c != 0 && !self->field_26b_10 &&
+        !(self->field_26b_13 && (self->field_320_0 == 1 || self->field_320_0 == 2))) {
+        Unk_35e470_Node* node = Unk_3351b0(Unk_24bbbb8, self->field_31c, 0);
+        if (node != nullptr) {
+            Unk_35e470_Play* play = Unk_3414e0(0x503, 0, &self->field_2c0);
+            if (play != nullptr) {
+                play->field_e8 = self->field_284;
+                Unk_341b30(play, self->field_2c8);
+                play->vf5(node->field_10);
+                Unk_341b80(play, self->field_310);
+                Unk_33e830_set(reinterpret_cast<Unk_33e830*>(play), self->field_16c_11);
+                Unk_341ba0(reinterpret_cast<Unk_341ba0_Self*>(play), Unk_37f2f0(self->field_160),
+                           self->field_2a0, &self->field_29c);
+                Unk_341c60(play, self->field_68);
+                Unk_37f340_Item* item =
+                    static_cast<Unk_37f340_Item*>(Unk_3045e0(Unk_237e820, sizeof(Unk_37f340_Item)));
+                if (item != nullptr) {
+                    Unk_33c6d0(item, self->field_28);
+                    u32 result = Unk_3419a0(play, self->field_1e0, item);
+                    if (result == 1)
+                        result = Unk_341a10(play, self->field_1e8, item);
+                    if (result == 1) {
+                        Unk_341a80(play, self->field_118);
+                        bool wait = self->field_26b_11;
+                        bool set = self->field_320_4;
+                        if (wait || a1) {
+                            Unk_341cb0_set(reinterpret_cast<Unk_341cb0*>(play), set);
+                            s32 delay = Unk_GetSamples(self->field_318);
+                            s32 least = (Unk_24bbc30.field_20 + 10) *
+                                    static_cast<u16>(Unk_2382e78);
+                            if (self->field_320_0 != 3 || delay < least)
+                                delay = least;
+                            result = play->vf7(0xf, delay, 0, 0);
+                        } else if (self->field_320_0 == 3) {
+                            result = play->vf7(0xf, Unk_GetSamples(self->field_318), 0, 0);
+                        }
+                    }
+                    if (result == 1) {
+                        item->field_8 = play;
+                        item->field_30 = self->field_1c4.field_14;
+                        item->field_24 = self->field_1c4.field_8;
+                        item->field_1c = self->field_1c4.field_0;
+                        Unk_3382d0(Unk_24bbbc0, item);
+                        if (self->field_318 != 0.0f && self->field_284 != 0 &&
+                            self->field_1e8 == nullptr)
+                            Unk_33cb20(Unk_24bbbc0, item);
+                    } else {
+                        Unk_Delete(item);
+                    }
+                }
+                play->vf3();
+            }
+            if (self->field_26b_8)
+                self->field_26b_9 = 1;
+            node->vf3();
+        }
+    }
+    void* next = self->field_2c0;
+    self->field_2c0 = nullptr;
+    if (next != nullptr)
+        Unk_35b5d0(next);
+    if (self->field_26b_8 && self->field_26b_9)
+        self->field_26b_8 = 0;
+    Unk_38b7f0(self, a1);
+}
+
+// 0x710035e1b0
+void Unk_35e1b0(f32 time, void* a0) {
+    Unk_35e470_Self* self = static_cast<Unk_35e470_Self*>(a0);
+    if (self->field_26b_12 || self->field_26b_13)
+        return;
+    self->vf25(1);
+    bool wanted = self->field_320_0 == 1 || self->field_320_0 == 2;
+    if (!wanted || time < 50.0f || self->field_31c == 0)
+        return;
+    Unk_35e470_Play* play = Unk_3414e0(0x503, 0, &self->field_2c0);
+    if (play != nullptr) {
+        Unk_37f340_Item* item =
+            static_cast<Unk_37f340_Item*>(Unk_3045e0(Unk_237e820, sizeof(Unk_37f340_Item)));
+        if (item != nullptr) {
+            Unk_33c6d0(item, self->field_28);
+            play->field_e8 = self->field_284;
+            Unk_341b30(play, self->field_2c8);
+            play->vf5(self->field_31c);
+            Unk_341b80(play, self->field_310);
+            Unk_33e830_set(reinterpret_cast<Unk_33e830*>(play), self->field_16c_11);
+            Unk_341ba0(reinterpret_cast<Unk_341ba0_Self*>(play), Unk_37f2f0(self->field_160),
+                       self->field_2a0, &self->field_29c);
+            Unk_341c60(play, self->field_68);
+            Unk_341a10(play, self->field_1e8, item);
+            Unk_341a80(play, self->field_118);
+            f32 fade = self->field_318;
+            if (fade > time * 0.5f)
+                fade = time * 0.5f;
+            s32 delay = Unk_Round(static_cast<f64>(time - fade) * 0.001 *
+                                  static_cast<f64>(Unk_2382e68));
+            Unk_341cc0_set(reinterpret_cast<Unk_341cc0*>(play), reinterpret_cast<u64>(self),
+                           static_cast<s32>(fade));
+            if (play->vf7(0xf, delay, 0, 0) == 1) {
+                item->field_8 = play;
+                item->field_30 = self->field_1c4.field_14;
+                item->field_24 = self->field_1c4.field_8;
+                item->field_1c = self->field_1c4.field_0;
+                Unk_3382d0(Unk_24bbbc0, item);
+                if (static_cast<u16>(Unk_2382e78) <= delay && self->field_284 != 0)
+                    Unk_33cb20(Unk_24bbbc0, item);
+            } else {
+                Unk_Delete(item);
+            }
+        }
+        play->vf3();
+        self->field_26b_9 = 1;
+    }
+    void* next = self->field_2c0;
+    self->field_2c0 = nullptr;
+    if (next != nullptr)
+        Unk_35b5d0(next);
+    self->field_31c = 0;
 }

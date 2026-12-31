@@ -473,7 +473,7 @@ bool Unk_3bd790_get(const Unk_3bd790*);
 void Unk_3be1a0(u64, void*, void*);
 extern void* Unk_24bbbe8;
 void Unk_35b5d0(void*);
-void Unk_35d8d0(void*, u32);
+void Unk_35d8d0(void*, bool);
 void Unk_38c590(void*, u32, bool);
 void Unk_3637d0(void*);
 void Unk_3b3970(void*);
@@ -846,7 +846,7 @@ u32 Unk_35d580(void* a0) {
 
 // 0x710035dcc0
 void Unk_35dcc0(u64 a0, u32 a1) {
-    Unk_35d8d0(reinterpret_cast<void*>(a0 - 0x18), a1 & 1);
+    Unk_35d8d0(reinterpret_cast<void*>(a0 - 0x18), (a1 & 1) != 0);
 }
 
 // 0x710035e710
