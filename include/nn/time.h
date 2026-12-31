@@ -48,6 +48,11 @@ Result Initialize() noexcept;
 Result Finalize() noexcept;
 PosixTime ToPosixTimeFromUtc(const CalendarTime& calendarTime) noexcept;
 
+// The calendar's own functions: a date's number of days, and the dates there are.
+bool IsLeapYear(int year) noexcept;
+bool IsValidDate(int year, int month, int day) noexcept;
+int DateToDays(int year, int month, int day) noexcept;
+
 // What ToCalendarTime gives besides the calendar time. 0x7100ebed20 reports the text at +0x8 as the
 // time zone.
 struct CalendarAdditionalInfo {
