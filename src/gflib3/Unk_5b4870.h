@@ -18,7 +18,7 @@ class Unk_596d40 {
 public:
     explicit Unk_596d40(const Unk_5b4150_Table* table);
 
-    u8 _0[0x128];
+    u64 _0[0x128 / 8];
 };
 PKMN_SIZE_ASSERT(Unk_596d40, 0x128);
 
@@ -72,9 +72,15 @@ public:
 };
 PKMN_SIZE_ASSERT(Unk_5b4ee0_Callable, 0x80);
 
+// Which of its owner's it is, and whether it's one of them.
+struct Unk_2398c40_Id {
+    bool field_0;
+    u32 field_4;
+};
+
 class Unk_2398c40 : public Unk_239a4c0 {
 public:
-    Unk_2398c40(const Unk_5b4150_Table* table, u64 value);
+    Unk_2398c40(const Unk_5b4150_Table* table, Unk_2398c40_Id id);
     ~Unk_2398c40() override;
 
     void Unk_5b4dd0(Unk_239a418_Allocator* allocator,
