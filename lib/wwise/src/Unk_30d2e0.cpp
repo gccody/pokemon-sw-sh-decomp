@@ -58,8 +58,8 @@ u32 Unk_237c628::vf16() {
 }
 
 // 0x710030d7c0, and its thunk 0x710030d800
-void Unk_237c628::vf18() {
-    Unk_38d590(this);
+void Unk_237c628::vf18(Unk_38d590_Shared* shared) {
+    Unk_38d590(reinterpret_cast<Unk_38d4a0_Self*>(this), shared);
     field_80 = log10f(field_214) * 3986.3135f;  // 1200 / log10(2): cents
 }
 
