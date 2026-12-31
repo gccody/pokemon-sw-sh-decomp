@@ -42,7 +42,8 @@ struct Unk_1269010_Data {
     Unk_1269010_Data() { field_0 = 5; }
 
     u32 field_0;
-    f32 field_4[2] = {};
+    f32 field_4 = 0.0f;
+    f32 field_8 = 0.0f;
     Unk_239a418_Ref<Unk_239a418> field_10;
     u32 field_18 = 0;
     s32 field_1c = -1;
