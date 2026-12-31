@@ -24,19 +24,23 @@ template void std::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>::re
 template void std::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>::
     __emplace_back_slow_path<const Unk_653450_T&>(const Unk_653450_T&);
 
+// 0x7100656010
+template void std::vector<Unk_653450_T, Unk_2771620_Allocator<Unk_653450_T>>::
+    __emplace_back_slow_path<Unk_653450_T&>(Unk_653450_T&);
+
 // 0x71006566b0
 // NON_MATCHING: 0x7100655d40 copies the four vectors at +0x40 with its registers
 // in another order; everything else is the same.
 // 0x7100655d40 ~ vector<Unk_6566b0_Item, ::__swap_out
 // 0x7100655850 ~ Unk_2771620_Allocator<Unk_6566b0_Item>::destroy<
 template void std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item>>::
-    __push_back_slow_path<const Unk_6566b0_Item&>(const Unk_6566b0_Item&);
+    __emplace_back_slow_path<Unk_6566b0_Item&>(Unk_6566b0_Item&);
 
 // 0x7100656a10
 // 0x7100655950 ~ vector<Unk_656a10_Item, ::__swap_out
 // 0x7100655b30 ~ vector<Unk_6566b0_Item, ::__construct_at_end
 template void std::vector<Unk_656a10_Item, Unk_2771620_Allocator<Unk_656a10_Item>>::
-    __push_back_slow_path<const Unk_656a10_Item&>(const Unk_656a10_Item&);
+    __emplace_back_slow_path<Unk_656a10_Item&>(Unk_656a10_Item&);
 
 // 0x7100655110 ~ vector<Unk_6566b0_Item, ::reserve
 template void std::vector<Unk_6566b0_Item, Unk_2771620_Allocator<Unk_6566b0_Item>>::reserve(

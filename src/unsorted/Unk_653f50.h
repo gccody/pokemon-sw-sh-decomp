@@ -2,6 +2,8 @@
 // The items of the lists 0x7100653f50 and its neighbours build from a file:
 // groups of named parts, each with its bounds and lists of its own. Placeholder
 // names: rename once the classes are known.
+#include <arm_neon.h>
+
 #include <vector>
 
 #include <types.h>
@@ -21,6 +23,7 @@ struct alignas(16) Unk_653f50_Vector {
     };
 
     Unk_653f50_Vector() {}
+    explicit Unk_653f50_Vector(float32x4_t value) { vst1q_f32(&field_0.field_0, value); }
     Unk_653f50_Vector(const Unk_653f50_Vector& other) : field_0(other.field_0) {}
 
     Fields field_0;
@@ -73,6 +76,9 @@ PKMN_SIZE_ASSERT(Unk_653590_Item, 0x80);
 PKMN_OFFSET_ASSERT(Unk_653590_Item, field_48, 0x48);
 
 struct Unk_6566b0_Item {
+    explicit Unk_6566b0_Item(Unk_239a418_Allocator* allocator)
+        : field_80(Unk_2771620_Allocator<Unk_653450_T>(allocator)) {}
+
     Unk_5cf0f0_Name field_0;
     Unk_5cf0f0_Name field_20;
     Unk_653f50_Bounds field_40;
@@ -85,6 +91,9 @@ PKMN_OFFSET_ASSERT(Unk_6566b0_Item, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_6566b0_Item, field_b0, 0xb0);
 
 struct Unk_656a10_Item {
+    explicit Unk_656a10_Item(Unk_239a418_Allocator* allocator)
+        : field_40(Unk_2771620_Allocator<Unk_6566b0_Item>(allocator)) {}
+
     Unk_5cf0f0_Name field_0;
     Unk_653f50_Bounds field_20;
     Unk_653f50_List<Unk_6566b0_Item> field_40;
