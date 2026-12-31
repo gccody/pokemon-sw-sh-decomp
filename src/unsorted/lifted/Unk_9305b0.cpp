@@ -416,7 +416,10 @@ namespace detail {
 void Unk_92e1a0_call(Unk_92e1a0*, bool);
 u32 Unk_82d9a0(u32);
 void Unk_e807f0_call(Unk_e807f0*, bool);
-void Unk_92d8f0(void*, void*, u64, u32, u32, u32, u32, u32, bool);
+class Unk_92cc80_View;
+class Unk_23b9048;
+struct Unk_92d8f0_Data;
+void Unk_92d8f0(Unk_92cc80_View*, Unk_23b9048*, Unk_92d8f0_Data*, u32, u32, u32, bool, bool, bool);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 void Unk_92e140(void*);
 void Unk_930830(void*);
@@ -486,7 +489,8 @@ void Unk_9305b0(void* a0) {
     Unk_23bf6a8* p11 = self->field_80;
     Unk_9305b0_S1* p12 = p2->field_370;
     u64 v4 = p2->field_380;
-    Unk_92d8f0(p11, p12, v4, r2, v3,
+    Unk_92d8f0(reinterpret_cast<Unk_92cc80_View*>(p11), reinterpret_cast<Unk_23b9048*>(p12),
+               reinterpret_cast<Unk_92d8f0_Data*>(v4), r2, v3,
                Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p2->field_6f8)), 1, 0, 1);
     Unk_92e140(self->field_80);
     Unk_930830(self);
