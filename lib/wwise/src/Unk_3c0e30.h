@@ -12,6 +12,13 @@ struct Unk_3c0e30_Point {
 };
 PKMN_SIZE_ASSERT(Unk_3c0e30_Point, 0xc);
 
+// The way to a point as two angles: around the listener and above.
+struct Unk_3c0e30_Angles {
+    f32 field_0;
+    f32 field_4;
+};
+PKMN_SIZE_ASSERT(Unk_3c0e30_Angles, 8);
+
 // Three points by index. One of them can be the last one (Unk_3c0e30_T's
 // field_0 - 1), which isn't a real point: then it's a pair.
 struct Unk_3c0e30_Triangle {
@@ -43,8 +50,8 @@ struct Unk_3c0e30_T {
     Unk_3c0e30_Array field_28;
     Unk_3c0e30_Array field_38;
     Unk_3c0e30_Point* field_48;
-    u64* field_50;
-    u64* field_58;
+    Unk_3c0e30_Angles* field_50;  // the points' angles
+    Unk_3c0e30_Angles* field_58;  // and with the points turned upwards
 };
 PKMN_OFFSET_ASSERT(Unk_3c0e30_T, field_48, 0x48);
 PKMN_SIZE_ASSERT(Unk_3c0e30_T, 0x60);
