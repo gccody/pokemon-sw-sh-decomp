@@ -179,6 +179,7 @@ PKMN_OFFSET_ASSERT(Unk_d2ece0_Result_3e8, field_48, 0x48);
 struct Unk_d2af10_S0 {
     u8 _0[0x10];
 };
+struct Unk_d34470_Turn;
 struct Unk_d33080_Self {
     virtual void vf0();
     virtual void vf1();
@@ -198,7 +199,7 @@ struct Unk_d33080_Self {
     u32 field_60;
     u32 field_64;
     u8 _68[0x10];
-    void* field_78;
+    Unk_d34470_Turn* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_d33080_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_d33080_Self, field_64, 0x64);
@@ -236,7 +237,7 @@ PKMN_OFFSET_ASSERT(Unk_d33800_Self_78, field_108, 0x108);
 struct Unk_d33830_Self {
     u8 _0[0x70];
     u64 field_70;
-    void* field_78;
+    Unk_d34470_Turn* field_78;
 };
 PKMN_OFFSET_ASSERT(Unk_d33830_Self, field_70, 0x70);
 PKMN_OFFSET_ASSERT(Unk_d33830_Self, field_78, 0x78);
@@ -537,8 +538,8 @@ Unk_d2ece0_Result* Unk_d2ece0(void*);
 void Unk_ce2630(void*);
 extern u8 Unk_27d9bd0;
 void Unk_c5ad80(void*, u32, void*);
-void Unk_d330c0(void*);
-void Unk_d33860(void*);
+void Unk_d330c0(Unk_d34470_Turn*);
+void Unk_d33860(Unk_d34470_Turn*);
 namespace nn {
 namespace diag {
 namespace detail {
