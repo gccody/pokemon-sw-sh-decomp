@@ -266,7 +266,7 @@ public:
     virtual void vf6(Unk_13471e0_Entry* entry);
     virtual void vf7(const u32* key);
     virtual void vf8();
-    virtual void vf9();
+    virtual void vf9(Unk_13471e0_Entry* entry);
     virtual void vf10(const u32* key);
     virtual void vf11(const u32* key);
     virtual void vf12();

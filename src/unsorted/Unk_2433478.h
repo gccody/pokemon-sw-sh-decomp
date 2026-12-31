@@ -28,6 +28,13 @@ public:
         return false;
     }
 
+    // Reads from where the stream is, when there's enough left.
+    bool Unk_Read(void* dst, s64 size) {
+        if (vf5()->vf2(size, field_8))
+            return vf2(dst, size, 0);
+        return false;
+    }
+
     // XORs bytes with the key's, from the one for `offset` on.
     void Unk_Apply(u8* data, s64 size, s64 offset) {
         if (size > 0) {
@@ -85,3 +92,30 @@ public:
     Unk_24319a8* vf5() override;
 };
 PKMN_SIZE_ASSERT(Unk_2433478, 0x48);
+
+// The same, which a generator's words scramble too, from where it starts on.
+class Unk_24334e8_Base : public Unk_2433478_Base {
+public:
+    Unk_24334e8_Base(const Unk_2433478_Base& stream, const Unk_2431980& generator)
+        : Unk_2433478_Base(stream), field_48(generator), field_60(stream.field_8) {}
+
+    Unk_2431980 field_48;
+    s64 field_60;  // where the generator's words start
+};
+PKMN_OFFSET_ASSERT(Unk_24334e8_Base, field_48, 0x48);
+PKMN_OFFSET_ASSERT(Unk_24334e8_Base, field_60, 0x60);
+
+// vtable 0x71024334e8.
+class Unk_24334e8 : public Unk_24334e8_Base {
+public:
+    Unk_24334e8(const Unk_2433478_Base& stream, const Unk_2431980& generator)
+        : Unk_24334e8_Base(stream, generator) {}
+    Unk_24334e8(const Unk_2433478_Base& stream, const u32& key)
+        : Unk_24334e8(stream, Unk_2431980(key)) {}
+    ~Unk_24334e8() override {}
+    bool vf2(void* dst, s64 size, s64 offset) override;
+    bool vf3(const void* src, s64 size, s64 offset) override;
+    Unk_24319a8* vf4() override;
+    Unk_24319a8* vf5() override;
+};
+PKMN_SIZE_ASSERT(Unk_24334e8, 0x68);

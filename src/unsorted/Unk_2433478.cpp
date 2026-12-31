@@ -17,20 +17,6 @@ bool Unk_139ab30(void* a0, u64 src, u64 size, u64 offset) {
                                                                size, offset);
 }
 
-class Unk_24334e8 : public Unk_2433478_Base {
-public:
-    ~Unk_24334e8() override;
-    bool vf2(void* dst, s64 size, s64 offset) override;
-    bool vf3(const void* src, s64 size, s64 offset) override;
-    Unk_24319a8* vf4() override;
-    Unk_24319a8* vf5() override;
-
-    Unk_2431980 field_48;
-    s64 field_60;  // where the generator's words start
-};
-PKMN_OFFSET_ASSERT(Unk_24334e8, field_48, 0x48);
-PKMN_OFFSET_ASSERT(Unk_24334e8, field_60, 0x60);
-
 // 0x710139c830
 bool Unk_24334e8::vf2(void* dst, s64 size, s64 offset) {
     u64 start = field_8 - field_60 + offset;
