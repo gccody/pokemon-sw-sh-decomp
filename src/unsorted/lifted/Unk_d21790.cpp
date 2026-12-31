@@ -170,7 +170,7 @@ f32 Unk_990590(f32, f32);
 void Unk_ca28b0(void*, void*, u32, bool, bool, bool, f32);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
-void Unk_d27650(void*, void*, u32, u32, u32, u32);
+void Unk_d27650(void*, void*, u32, u32, bool, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 Unk_239a418_Ref<Unk_d29160_Local38_0> Unk_c9dcd0(const Unk_239a418_Ref<Unk_239a418_Handle>&);
 extern "C" float acosf(float);
@@ -256,7 +256,7 @@ bool Unk_d21790(const s64& a0, f32 a1, f32 a2, s32 a3, bool a4, bool a5) {
         reinterpret_cast<Unk_d21790_S1*>(reinterpret_cast<u8*>(p17) + 0x48)->vf2();
         l1 = p17;
         reinterpret_cast<Unk_d21790_S1*>(reinterpret_cast<u8*>(p17) + 0x48)->vf2();
-        Unk_d27650(&l1, &l0, 2, 7, 0, 0);
+        Unk_d27650(&l1, &l0, 2, 7, false, false);
         reinterpret_cast<Unk_d21790_S1*>(reinterpret_cast<u8*>(p17) + 0x48)->vf3();
         l1 = nullptr;
         reinterpret_cast<Unk_d21790_S1*>(reinterpret_cast<u8*>(p17) + 0x48)->vf3();

@@ -154,7 +154,7 @@ void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
                 const float32x4_t& place,
                 f32 rate);
 using Unk_d27000_Call = void (*)(void*, void*, void*, f32);
-void Unk_d27650(void*, void*, u32, u32, u32, u32);
+void Unk_d27650(void*, void*, u32, u32, bool, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
@@ -198,7 +198,7 @@ void Unk_d19b60(void* a0) {
         reinterpret_cast<void (*)(u64)>(
             reinterpret_cast<Unk_d19b60_S1*>(reinterpret_cast<u64>(p6) - 0x50)->field_48->field_10)(
             reinterpret_cast<u64>(p6) - 0x50 + 0x48);
-        Unk_d27650(&l3, &l1, 2, 0, 1, 0);
+        Unk_d27650(&l3, &l1, 2, 0, true, false);
         Unk_Release(l3);
     }
     self->field_2d0 = 1;

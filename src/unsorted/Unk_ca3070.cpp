@@ -52,7 +52,7 @@ void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
                 Unk_239a418_Ref<Unk_239a418_Handle> handle,
                 const float32x4_t& place,
                 f32 rate);
-void Unk_d27650(void* object, void* position, u32, u32, u32, u32);
+void Unk_d27650(void* object, void* position, u32, u32, bool, bool);
 
 namespace {
 const u64 kNoName = 0xcbf29ce484222645;

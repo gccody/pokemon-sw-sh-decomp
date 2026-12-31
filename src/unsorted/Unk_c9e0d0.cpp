@@ -53,7 +53,7 @@ void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
                 Unk_239a418_Ref<Unk_239a418_Handle> handle,
                 const float32x4_t& place,
                 f32 rate);
-void Unk_d27650(void*, void*, u32, u32, u32, u32);
+void Unk_d27650(void*, void*, u32, u32, bool, bool);
 
 template <typename T>
 inline void* Unk_ByValue(T value) {
@@ -73,13 +73,13 @@ void Unk_c9de70(void* a0, void* a1, bool a2) {
             Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system.Get())),
             Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0087266462f);
         if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
-            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 4, 0, 1, 1);
+            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 4, 0, true, true);
     } else {
         reinterpret_cast<Unk_Face>(Unk_d27000)(
             Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system)),
             Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0174532924f);
         if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
-            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 2, 0, 1, 1);
+            Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 2, 0, true, true);
     }
 }
 
