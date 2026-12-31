@@ -50,17 +50,33 @@ public:
     virtual void vf14(s32 joint);
     virtual void vf15(s32 joint);
     virtual void vf16(s32 joint);
+    virtual void vf17();
+    virtual void vf18();
+    virtual s32 vf19();
 };
+struct Unk_cfa610_Model;
+// The object that has the model.
+class Unk_239ca40 {
+public:
+    u8 _0[0x350];
+    Unk_cfa610_Model* field_350;
+};
+PKMN_OFFSET_ASSERT(Unk_239ca40, field_350, 0x350);
 // What keeps the leg where it stands.
 class Unk_23e4a40 {
 public:
-    u8 _0[0x80];
+    void Unk_SetHow(f32 how) { field_88 = how; }
+
+    u8 _0[0x78];
+    Unk_239ca40* field_78;
     Unk_23e4a40_Leg* field_80;
-    f32 field_88;
+    f32 field_88;  // how much
     bool field_8c;
+    float32x4_t field_90;  // where the leg stands
 };
 PKMN_OFFSET_ASSERT(Unk_23e4a40, field_80, 0x80);
 PKMN_OFFSET_ASSERT(Unk_23e4a40, field_8c, 0x8c);
+PKMN_OFFSET_ASSERT(Unk_23e4a40, field_90, 0x90);
 
 // A vector without its height.
 inline float32x4_t Unk_Flat(float32x4_t v) {
@@ -84,6 +100,11 @@ struct Unk_d34470_Turn {
         Unk_d34470_Self self = {this};
         return Unk_d34470(0.261799395f, &self, from, to);
     }
+    // Starts to go to the place, from where the character is.
+    void Unk_Start() {
+        field_40 = Unk_Flat(field_8->field_70->field_b0);
+        field_50 = reinterpret_cast<const Unk_d34470_Rotation&>(field_90);
+    }
     void Unk_Face(Unk_23ef5a8_Owner* owner) const {
         reinterpret_cast<Unk_d34470_Rotation&>(owner->field_a0) = field_20;
         owner->field_c0 = true;
@@ -106,20 +127,20 @@ struct Unk_d34470_Turn {
     float32x4_t field_90;
     bool field_a0;                 // whether it turns at the end
     Unk_d34470_Rotation field_b0;  // the rotation it ends with
-    u8 _c0[0xc4 - 0xc0];
-    f32 field_c4;  // how far a frame goes; 0 to go as far as the motion does
+    f32 field_c0;                  // how fast its motion plays
+    f32 field_c4;                  // how far a frame goes; 0 to go as far as the motion does
     bool field_c8;
     bool field_c9;
-    f32 field_cc;
-    f32 field_d0;
-    f32 field_d4;
+    f32 field_cc;  // how far it goes slowest at the start
+    f32 field_d0;  // over how far it gets faster
+    f32 field_d4;  // the same two at the end
     f32 field_d8;
     f32 field_dc;
-    f32 field_e0;
-    f32 field_e4;
-    f32 field_e8;
-    f32 field_ec;
-    f32 field_f0;
+    f32 field_e0;   // from which part of the turn to one side it goes, too
+    f32 field_e4;   // and to the other
+    f32 field_e8;   // how far a frame goes then: at first
+    f32 field_ec;   // and at last
+    f32 field_f0;   // how much the leg stands still
     f32 field_f4;   // the smallest turn, in degrees
     f32 field_f8;   // the largest
     s32 field_fc;   // the frames the smallest takes
