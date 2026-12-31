@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+class Unk_23e0710;
 struct Unk_c95020;
 struct Unk_c95040;
 struct Unk_dee850;
@@ -60,7 +61,7 @@ void Unk_dee830(void*, void*);
 void Unk_dee840_update();
 void Unk_dee850_set(const Unk_dee850*, Unk_dee850_arg1*);
 void Unk_dee860_set(const Unk_dee860*, Unk_dee860_arg1*);
-bool Unk_c94d10(void*, void*, void*, void*, bool, void*);
+bool Unk_c94d10(Unk_23e0710*, void*, void*, void*, bool, void*);
 void* Unk_c50b30(void*, s32);
 bool Unk_c95020_check(const Unk_c95020*);
 void Unk_c95040_get(Unk_c95040*);
@@ -81,7 +82,8 @@ bool Unk_dee1b0(void* a0, void* a1, bool a2) {
     l1.field_8 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_dee840_update));
     l1.field_10 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_dee850_set));
     l1.field_18 = reinterpret_cast<u64>(reinterpret_cast<void*>(&Unk_dee860_set));
-    bool r0 = Unk_c94d10(p0, &l0, &l1, a1, (a2 & 1) != 0, Unk_c50b30(Unk_27e06a0, 5));
+    bool r0 = Unk_c94d10(static_cast<Unk_23e0710*>(p0), &l0, &l1, a1, (a2 & 1) != 0,
+                         Unk_c50b30(Unk_27e06a0, 5));
     u64 v0 = l1.field_8;
     if (v0 != 0) {
         void* p1 = &l1.field_20;
