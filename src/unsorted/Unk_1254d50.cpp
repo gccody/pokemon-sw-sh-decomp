@@ -9,20 +9,20 @@
 #include "gflib3/Unk_New.h"
 #include "unsorted/Unk_23f43c8.h"
 
-// What the states of a frame share.
-class Unk_2426fc8_Base : public Unk_23f4318 {
-public:
-    explicit Unk_2426fc8_Base(void* frame) : Unk_23f4318(frame) {}
+// The second base of what the states share: without virtual functions, so its reference is cleared
+// before the vtables are stored.
+struct Unk_2426fc8_Mixin {
+    Unk_239a418_Ref<Unk_239a418> field_60;
 };
 
-class Unk_2426fc8 : public Unk_2426fc8_Base {
+// What the states of a frame share.
+class Unk_2426fc8 : public Unk_23f4318, public Unk_2426fc8_Mixin {
 public:
-    explicit Unk_2426fc8(void* frame) : Unk_2426fc8_Base(frame) {}
+    explicit Unk_2426fc8(void* frame) : Unk_23f4318(frame) {}
     ~Unk_2426fc8() override;
     static const Unk_239a418_Type* Unk_GetType();
     const Unk_239a418_Type* vf_type() override;
 
-    Unk_239a418_Ref<Unk_239a418> field_60;
     u32 field_68 = 0;
     u32 field_6c = 0;
     u32 field_70 = 0;
@@ -42,8 +42,6 @@ PKMN_OFFSET_ASSERT(Unk_1254d50_Self, field_2c8, 0x2c8);
 
 void* Unk_e7c160(void*);
 
-// NON_MATCHING: the original clears field_60 before it stores the vtables, and doesn't pair that
-// store with field_68's.
 // 0x7101254d50
 void* Unk_1254d50(void* a0) {
     Unk_1254d50_Self* self = static_cast<Unk_1254d50_Self*>(a0);
