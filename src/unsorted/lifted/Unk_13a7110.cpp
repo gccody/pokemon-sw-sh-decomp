@@ -5,7 +5,7 @@
 #include <types.h>
 #include <new>
 
-struct Unk_136b580;
+class Unk_2432540;
 struct Unk_239a418_Count {
     virtual void vf0();
     virtual void vf1();
@@ -160,7 +160,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1e8, field_48, 0x48);
 Unk_13a7110_Local38 Unk_12f4880(void*, void*);
 Unk_13a7110_Local38_ Unk_13a7240(void*, void*);
 extern u64 Unk_236d888;
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x71013a7110
@@ -210,7 +210,7 @@ Unk_2433fe8::Unk_2433fe8(u64 a0, void* a1, u64 a2) : Unk_23f4e40() {
 // 0x71013ad100
 u64 Unk_13ad100() {
     Unk_239a418_Ref<Unk_24ba4e0_Data_0_1e8> p0(Unk_24ba4e0->field_1e8);
-    u32 r0 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p0.m_ptr));
+    u32 r0 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p0.m_ptr));
     if (p0.m_ptr != nullptr) {
         return static_cast<u8>(static_cast<u64>(r0));
     }

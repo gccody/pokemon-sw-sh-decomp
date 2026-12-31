@@ -4,7 +4,6 @@
 #include "unsorted/Unk_136af10.h"
 #include "unsorted/unk_fd7eb0/Unk_fd7eb0.h"
 
-struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b770;
 struct Unk_fd8130;
@@ -32,7 +31,7 @@ PKMN_OFFSET_ASSERT(Unk_fdcee0_Self, field_98, 0x98);
 extern void* Unk_27f0358;
 
 Unk_1052c50_Return Unk_1052c50(void* a0, u8 index);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 u8 Unk_136b590_getField107(const Unk_136b590*);
 u8 Unk_136b770_getField12c(const Unk_136b770*);
 bool Unk_fd8130_check(const Unk_fd8130*);
@@ -55,7 +54,7 @@ bool Unk_fdcee0(void* a0) {
             Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(player.field_0->field_8));
         Unk_fd84f0_setSlot(
             self->field_98, i, name, value,
-            Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player.field_0->field_8)),
+            Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.field_0->field_8)),
             Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.field_0->field_8)));
     }
     return true;

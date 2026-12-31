@@ -8,9 +8,9 @@
 #include "unsorted/Unk_f71c60.h"
 
 struct Unk_1311c60;
-struct Unk_136b580;
+class Unk_2432540;
 struct Unk_e7ea90_Self;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 
 class Unk_f6e090_Entry : public Unk_239a418 {
 public:
@@ -94,7 +94,7 @@ PKMN_OFFSET_ASSERT(Unk_24ba4e0_Self, field_1e8, 0x1e8);
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Self, field_210, 0x210);
 extern Unk_24ba4e0_Self* Unk_24ba4e0;
 inline void Unk_f6e090_SetField48(Unk_f71c60_Params* params) {
-    params->field_48 = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(
+    params->field_48 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(
         Unk_239a418_Ref<Unk_239a418>(Unk_24ba4e0->field_1e8.Get()).m_ptr));
 }
 

@@ -49,13 +49,13 @@ struct Unk_7670b0;
 struct Unk_cb3440;
 struct Unk_cb3460;
 struct Unk_782c90;
-struct Unk_136b690;
+class Unk_2432540;
 class Unk_2432458;
 struct Unk_c99bb0;
 template <class T>
 bool Unk_61a530(Unk_239a498*);
 const Unk_239a418_Type* Unk_ce00e0();
-u32 Unk_136b690_getField100(const Unk_136b690*);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 bool Unk_1367890(Unk_2432458*, u16 id, u16 count);
 bool Unk_c99bb0_check(const Unk_c99bb0*);
 bool Unk_d633b0();
@@ -221,7 +221,7 @@ void Unk_cdd6b0(void* a0) {
     Unk_23e36f8* self = static_cast<Unk_23e36f8*>(a0);
     Unk_cdd480(self);
     Unk_239a418_Ref2<Unk_239a418> status(Unk_24ba4e0->field_1e8);
-    self->field_2a0 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(status.m_ptr));
+    self->field_2a0 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(status.m_ptr));
 }
 
 inline Unk_cdd740_Player* Unk_cdd740_FindPlayer() {
@@ -245,7 +245,7 @@ void Unk_cdd740(void* a0, u32 kind, void* a2) {
     Unk_cdd480(self);
     self->field_270 = *place;
     self->field_278 = kind;
-    self->field_2a0 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(status.m_ptr));
+    self->field_2a0 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(status.m_ptr));
     self->field_2a8.field_0.field_1 = false;
     switch (self->field_278) {
         case 0:

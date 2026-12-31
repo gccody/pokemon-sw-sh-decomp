@@ -12,10 +12,9 @@
 #include "unsorted/Unk_236d3d8.h"
 #include "unsorted/Unk_5dd790.h"
 
-struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b780;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 struct Unk_136b780_Kept;
 Unk_136b780_Kept* Unk_136b780_getField60Ptr(Unk_136b780* self);
@@ -91,7 +90,7 @@ void Unk_14bdd60(void* heap, void* a1) {
     const Unk_1106320_Node root =
         Unk_1106f30(Unk_5dd790_FileOf(file)->field_190, Unk_5dd790_FileOf(file)->field_180);
     player.m_ptr->Unk_136b530(card->field_0);
-    card->field_1a = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player.m_ptr));
+    card->field_1a = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.m_ptr));
     card->field_1b = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.m_ptr));
     card->field_1c = player.m_ptr->Unk_136b6a0();
     card->field_1b2 = Unk_13574b0(other.m_ptr);

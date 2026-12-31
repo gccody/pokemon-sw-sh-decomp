@@ -34,15 +34,14 @@ public:
     }
 };
 bool Unk_afa460(void* out, const Unk_239a418_Ref<Unk_239a418>& source);
-struct Unk_136b690;
+class Unk_2432540;
 struct Unk_136b550;
-struct Unk_136b580;
 struct Unk_136b590;
 struct Unk_136b710;
 struct Unk_136b770;
-u32 Unk_136b690_getField100(const Unk_136b690*);
+u32 Unk_136b690_getField100(const Unk_2432540*);
 u8 Unk_136b550_getField104(const Unk_136b550*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 u8 Unk_136b590_getField107(const Unk_136b590*);
 u64 Unk_136b710_getField138(const Unk_136b710*);
 u32 Unk_136b770_getField12c(const Unk_136b770*);
@@ -180,10 +179,10 @@ static inline bool Unk_af97c0_FillMembers(Unk_af97c0_Member* out,
 }
 static inline Unk_af97c0_Player Unk_af97c0_MakePlayer(Unk_239a418_Ref<Unk_2432540> p) {
     Unk_af97c0_Player r = {};
-    r.field_0 = Unk_136b690_getField100(reinterpret_cast<const Unk_136b690*>(p.Get()));
+    r.field_0 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(p.Get()));
     p.Get()->Unk_136b530(r.field_4);
     r.field_1e = Unk_136b550_getField104(reinterpret_cast<const Unk_136b550*>(p.Get()));
-    r.field_1f = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p.Get()));
+    r.field_1f = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p.Get()));
     r.field_20 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(p.Get()));
     return r;
 }

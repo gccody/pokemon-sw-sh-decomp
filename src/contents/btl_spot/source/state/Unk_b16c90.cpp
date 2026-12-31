@@ -130,9 +130,8 @@ PKMN_OFFSET_ASSERT(Unk_afb660_Object, field_1400, 0x1400);
 PKMN_OFFSET_ASSERT(Unk_afb660_Object, field_1409, 0x1409);
 
 // src/unsorted/leaf: getters of the Unk_2432540.
-struct Unk_136b580;
 struct Unk_136b590;
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 
 // The type 0x71027d7680 (its getter, 0x7100ab8fb0, is inlined here).

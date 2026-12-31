@@ -516,8 +516,8 @@ PKMN_OFFSET_ASSERT(Unk_7676e0, field_98, 0x98);
 void Unk_77d120(void*, u32);
 
 // 0x71007676e0
-void Unk_7676e0_call(const Unk_7676e0* self, u32 value) {
-    Unk_77d120(self->field_98, value);
+void Unk_7676e0_call(void* self, u32 value) {
+    Unk_77d120(static_cast<const Unk_7676e0*>(self)->field_98, value);
 }
 
 struct Unk_7676f0 {
@@ -690,8 +690,8 @@ PKMN_OFFSET_ASSERT(Unk_768ee0, field_98, 0x98);
 void Unk_778d60(void*, u32);
 
 // 0x7100768ee0
-void Unk_768ee0_call(const Unk_768ee0* self, u32 value) {
-    Unk_778d60(self->field_98, value);
+void Unk_768ee0_call(void* self, u32 value) {
+    Unk_778d60(static_cast<const Unk_768ee0*>(self)->field_98, value);
 }
 
 struct Unk_771260;

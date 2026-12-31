@@ -5,7 +5,7 @@
 #include <new>
 
 struct Unk_1331d50;
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b770;
 struct Unk_239a418_Handle;
 struct Unk_2430af8;
@@ -122,7 +122,7 @@ namespace pkmn {
 u8 GetVersion();
 }
 u8 Unk_7c2280();
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 u8 Unk_136b770_getField12c(const Unk_136b770*);
 void Unk_1335370(void*, void*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
@@ -175,7 +175,7 @@ void Unk_1336f90(void* a0, void* a1) {
     Unk_784e40(static_cast<Unk_1336f90_S1*>(p6)[v0].field_18, p1_->field_56);
     p1_->field_86a = pkmn::GetVersion();
     p1_->field_86b = Unk_7c2280();
-    p1_->field_86c = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p1));
+    p1_->field_86c = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p1));
     p1_->field_86d = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(p1));
     p1_->field_86e = false;
     Unk_1335370(self->field_8, p1_);

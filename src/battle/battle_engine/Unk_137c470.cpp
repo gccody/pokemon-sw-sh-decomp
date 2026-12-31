@@ -22,15 +22,15 @@ extern Unk_24ba5a8_Type* Unk_24ba5a8;
 
 // What Unk_24ba4e0 holds at +0x1e8: its byte at +0x105 picks what 0x7100b751c0
 // looks in.
-class Unk_136b580 : public Unk_239a418 {};
+class Unk_2432540 : public Unk_239a418 {};
 
 // 0x710136b580 (src/unsorted/leaf/Unk_1361f80.cpp)
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 
 // The owner of the block stores (src/unsorted/Unk_1298270.h).
 struct Unk_24ba4e0_Type {
     u8 _0[0x1e8];
-    Unk_136b580* field_1e8;
+    Unk_2432540* field_1e8;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Type, field_1e8, 0x1e8);
 
@@ -109,7 +109,7 @@ bool Unk_2432c78::Unk_137c850(s32 index, u32 bit) {
 }
 
 static u8 Unk_Kind() {
-    Unk_239a418_Ref<Unk_136b580> owner(Unk_24ba4e0->field_1e8);
+    Unk_239a418_Ref<Unk_2432540> owner(Unk_24ba4e0->field_1e8);
     return Unk_136b580_getField105(owner.m_ptr);
 }
 

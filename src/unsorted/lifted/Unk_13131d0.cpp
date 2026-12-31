@@ -4,7 +4,7 @@
 #include <types.h>
 
 struct Unk_1305db0;
-struct Unk_136b580;
+struct Unk_2432540;
 struct Unk_136b590;
 struct Unk_67be10;
 struct Unk_67be10_arg1;
@@ -86,7 +86,7 @@ struct Unk_23a0ed0;
 struct Unk_239a418;
 u16 Unk_67d080(Unk_23a0ed0*, u32, Unk_239a418*);
 void Unk_67be10_call(Unk_67be10*, const Unk_67be10_arg1*);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 u32 Unk_7c2af0(u8, bool);
 u32 Unk_136b590_getField107(const Unk_136b590*);
 u32 Unk_7c2b60(void*);
@@ -118,7 +118,7 @@ void Unk_13149a0(void* a0, u32 a1, void* a2) {
     Unk_13149a0_Self* self = static_cast<Unk_13149a0_Self*>(a0);
     void* p0 = self->field_170;
     static_cast<Unk_2432540*>(a2)->Unk_136b520(static_cast<Unk_23a0e68*>(p0));
-    u32 r0 = Unk_136b580_getField105(static_cast<const Unk_136b580*>(a2));
+    u32 r0 = Unk_136b580_getField105(static_cast<const Unk_2432540*>(a2));
     u32 r1 = Unk_7c2af0(
         static_cast<u8>(Unk_136b590_getField107(static_cast<const Unk_136b590*>(a2))), false);
     void* p1 = Unk_24ba5d8;

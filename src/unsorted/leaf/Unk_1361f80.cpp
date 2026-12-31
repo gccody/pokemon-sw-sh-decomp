@@ -95,17 +95,6 @@ void Unk_136b560_set(Unk_136b560* self, u8 value) {
     self->field_60 = (value & 0xff) == 1;
 }
 
-struct Unk_136b580 {
-    u8 _0[0x105];
-    u8 field_105;
-};
-PKMN_OFFSET_ASSERT(Unk_136b580, field_105, 0x105);
-
-// 0x710136b580
-u8 Unk_136b580_getField105(const Unk_136b580* self) {
-    return self->field_105;
-}
-
 struct Unk_136b590 {
     u8 _0[0x107];
     u8 field_107;
@@ -137,17 +126,6 @@ PKMN_OFFSET_ASSERT(Unk_136b680, field_100, 0x100);
 // 0x710136b680
 void Unk_136b680_setField100(Unk_136b680* self, u32 value) {
     self->field_100 = value;
-}
-
-struct Unk_136b690 {
-    u8 _0[0x100];
-    u32 field_100;
-};
-PKMN_OFFSET_ASSERT(Unk_136b690, field_100, 0x100);
-
-// 0x710136b690
-u32 Unk_136b690_getField100(const Unk_136b690* self) {
-    return self->field_100;
 }
 
 struct Unk_136b6d0 {

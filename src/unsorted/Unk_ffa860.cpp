@@ -23,7 +23,6 @@ struct Unk_1052c20_Result {
 struct Unk_240b460;
 Unk_1052c20_Result Unk_1052c20(Unk_240b460* self);
 extern Unk_240b460* Unk_27f0358;
-struct Unk_136b580;
 struct Unk_136b590;
 
 // A string's buffer: its constructor is 0x710067b990.
@@ -36,7 +35,7 @@ PKMN_SIZE_ASSERT(Unk_23a0e68, 0x80);
 
 struct Unk_106eb00;
 u64 Unk_67bdb0_getField58(const Unk_23a0e68* self);
-u8 Unk_136b580_getField105(const Unk_136b580* self);
+u8 Unk_136b580_getField105(const Unk_2432540* self);
 u8 Unk_136b590_getField107(const Unk_136b590* self);
 
 // The packet (src/unsorted/lifted/Unk_106e860.cpp): what a player is told of, with an optional
@@ -72,7 +71,7 @@ PKMN_OFFSET_ASSERT(Unk_ffa860_Self, field_68, 0x68);
 inline void Unk_ffa860_SetPlayer(void* packet, Unk_2432540* player, Unk_23a0e68* name) {
     player->Unk_136b520(name);
     const u64 string = Unk_67bdb0_getField58(name);
-    const bool isFirst = Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(player)) != 0;
+    const bool isFirst = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player)) != 0;
     Unk_106ea50(packet, string, isFirst,
                 Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player)));
 }

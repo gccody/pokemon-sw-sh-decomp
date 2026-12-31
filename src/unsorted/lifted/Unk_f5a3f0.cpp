@@ -3,7 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
-struct Unk_136b580;
+class Unk_2432540;
 struct Unk_24ba4e0_Data_0_218_48 {
     virtual void vf0();
     virtual void vf1();
@@ -90,7 +90,7 @@ struct Unk_24ba4e0_Data_0_1e8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data_0_1e8, field_48, 0x48);
-u8 Unk_136b580_getField105(const Unk_136b580*);
+u8 Unk_136b580_getField105(const Unk_2432540*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 
 // 0x7100f5a3f0
@@ -107,7 +107,7 @@ void Unk_f5a3f0(void* a0) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1e8_48*>(&p1->field_48)->vf2();
     }
-    if (Unk_136b580_getField105(reinterpret_cast<const Unk_136b580*>(p1)) != 0) {
+    if (Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p1)) != 0) {
         u32 v0 = self->field_bc;
         if (v0 != static_cast<u32>(-1)) {
             p0->Unk_137c9c0(self->field_b8, v0, true);
