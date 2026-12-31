@@ -69,7 +69,7 @@ public:
     Unk_23a0708_Vector field_1e0 = Unk_ConstantAs<Unk_23a0708_Vector>(Unk_1f07af0);
     bool field_1f0 = false;
     f32 field_1f4 = 0.0f;
-    f32 field_1f8 = 0.0f;
+    s32 field_1f8 = 0;
     f32 field_1fc = 0.0f;
     f32 field_200 = 0.0f;
     f32 field_204 = 0.0f;
