@@ -6,6 +6,14 @@
 // and D0s of the small objects Unk_23bde48 constructs.
 #include "unsorted/battle_app/Unk_90e980.h"
 
+// What it makes for itself is reference-counted (src/unsorted/battle_app/Unk_90f1e0.cpp).
+class Unk_23bdfd0 : public Unk_239a4c0 {
+public:
+    ~Unk_23bdfd0() override;
+    u8 _58[0x28];
+};
+static_assert(sizeof(Unk_23bdfd0) == 0x80, "Unk_23bdfd0");
+
 // 0x710090e980
 // NON_MATCHING: ordering. The same 259 instructions, but the stores are
 // scheduled in another order (and so paired differently: the vptrs at +0x0
