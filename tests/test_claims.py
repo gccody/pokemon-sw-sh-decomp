@@ -195,6 +195,8 @@ def test_claims_apply_and_lint(tmp_path):
     assert C.claims(tmp_path) == {"Unk_2399648": ["src/gflib3/Unk_5d7670.cpp"]}
     assert C.lint(tmp_path) == [
         "src/unsorted/virtual/Unk_5d5130.cpp: defines 1 members of claimed classes: run tools/claims.py apply"]
+    assert C.unstripped({"Unk_2399648", "Unk_5d7670"}, tmp_path) == {
+        "Unk_2399648": ["src/unsorted/virtual/Unk_5d5130.cpp"]}
     changes = C.apply(tmp_path)
     assert changes["src/unsorted/virtual/Unk_5d5130.cpp"].renamed_to == "src/unsorted/virtual/Unk_5d8510.cpp"
     assert not (tmp_path / "src/unsorted/virtual/Unk_5d5130.cpp").exists()
