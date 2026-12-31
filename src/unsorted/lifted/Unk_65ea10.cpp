@@ -494,7 +494,7 @@ void Unk_674120(void*, u64, Unk_674120_Placement);
 extern u32 Unk_2385820;
 extern u8 Unk_27787b8;
 bool Unk_67b6c0(u64, void*);
-u32 Unk_679270(void*, u64, void*, u64, u32, void*);
+u32 Unk_679270(void*, u64, void*, u32, u32, void*);
 extern Unk_24df328_Data_0* Unk_24df328;
 void Unk_67b0f0(void*);
 void Unk_67a8e0(void*, void*);
