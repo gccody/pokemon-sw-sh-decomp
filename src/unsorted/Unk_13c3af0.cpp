@@ -109,7 +109,20 @@ struct Unk_13c3af0_Locala8_0 {
 PKMN_OFFSET_ASSERT(Unk_13c3af0_Locala8_0, field_48, 0x48);
 Unk_13c3af0_Local70 Unk_b4c060_call(const Unk_b4c060*);
 float32x4_t Unk_13c9280(f32, f32, void*);
-u32 Unk_13c7f70(void*, void*, void*, u64, u32, u32, u32);
+// As they're called here: with the addresses of the references they take by value.
+template <typename T>
+struct Unk_239a418_Ref;
+class Unk_b33500;
+class Unk_239a418_Handle;
+class Unk_239a418;
+u32 Unk_13c7f70(Unk_239a418_Ref<Unk_b33500> system,
+                const s64& name,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                s32 count,
+                bool look,
+                bool flag);
+using Unk_13c7f70_Call = u32 (*)(void*, void*, void*, u64, u32, u32, u32);
 void Unk_13c87e0(void*, void*, void*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_27d6158_Data_0* Unk_27d6158;
@@ -154,7 +167,8 @@ u64 Unk_13c3af0(void* a0, void* a1) {
                 Unk_13c3af0_Locala8_0* p6 = l4.field_0;
                 l4.field_0 = nullptr;
                 l5 = p6;
-                u32 r1 = Unk_13c7f70(&l2, &l0, &l5, reinterpret_cast<u64>(&l3), v6, v8, v7);
+                u32 r1 = reinterpret_cast<Unk_13c7f70_Call>(Unk_13c7f70)(
+                    &l2, &l0, &l5, reinterpret_cast<u64>(&l3), v6, v8, v7);
                 if (p6 != nullptr) {
                     reinterpret_cast<Unk_13c3af0_Locala8_0_48*>(&p6->field_48)->vf3();
                     l5 = nullptr;

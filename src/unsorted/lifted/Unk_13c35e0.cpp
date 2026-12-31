@@ -109,8 +109,25 @@ struct Unk_13c35e0_Localb0_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_13c35e0_Localb0_0, field_48, 0x48);
 Unk_13c35e0_Local68 Unk_b4c060_call(const Unk_b4c060*);
-float32x4_t Unk_13c9150(void*, void*);
-u32 Unk_13c7f70(void*, void*, void*, u64, u32, u32, u32);
+// As they're called here: with the addresses of the references they take by value.
+template <typename T>
+struct Unk_239a418_Ref;
+class Unk_b33500;
+class Unk_239a418_Handle;
+class Unk_239a418;
+struct Unk_13c7f70_Place;
+Unk_13c7f70_Place Unk_13c9150(Unk_239a418_Ref<Unk_b33500> system,
+                              const s64& name,
+                              Unk_239a418_Ref<Unk_239a418> object);
+using Unk_13c9150_Call = float32x4_t (*)(void*, void*);
+u32 Unk_13c7f70(Unk_239a418_Ref<Unk_b33500> system,
+                const s64& name,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                s32 count,
+                bool look,
+                bool flag);
+using Unk_13c7f70_Call = u32 (*)(void*, void*, void*, u64, u32, u32, u32);
 void Unk_13c87e0(void*, void*, void*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_27d6158_Data_0* Unk_27d6158;
@@ -148,7 +165,7 @@ u64 Unk_13c35e0(void* a0, void* a1) {
                     reinterpret_cast<Unk_13c35e0_Local68_0_48*>(&p5->field_48)->vf2();
                 }
                 reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf2();
-                l4 = Unk_13c9150(&l3, &l1);
+                l4 = reinterpret_cast<Unk_13c9150_Call>(Unk_13c9150)(&l3, &l1);
                 reinterpret_cast<Unk_27d6158_Data_0_b0_0_48*>(&p4->field_48)->vf3();
                 Unk_13c35e0_Local68_0* l5;
                 if (p5 != nullptr) {
@@ -169,7 +186,8 @@ u64 Unk_13c35e0(void* a0, void* a1) {
                 Unk_13c35e0_Localb0_0* p8 = l6.field_0;
                 l6.field_0 = nullptr;
                 l7 = p8;
-                u32 r0 = Unk_13c7f70(&l5, &l0, &l7, reinterpret_cast<u64>(&l4), v5, v7, v6);
+                u32 r0 = reinterpret_cast<Unk_13c7f70_Call>(Unk_13c7f70)(
+                    &l5, &l0, &l7, reinterpret_cast<u64>(&l4), v5, v7, v6);
                 if (p8 != nullptr) {
                     reinterpret_cast<Unk_13c35e0_Localb0_0_48*>(&p8->field_48)->vf3();
                     l7 = nullptr;
