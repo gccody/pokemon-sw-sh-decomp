@@ -1282,7 +1282,8 @@ bool Unk_6d1070(void*);
 void Unk_11debf0(void*, u64);
 s32 Unk_117a970(void*, u64);
 u64 Unk_1061810(u64);
-void Unk_11f3f20(void*);
+struct Unk_11f3f20_Self;
+void Unk_11f3f20(Unk_11f3f20_Self*);
 void Unk_11d26c0(void*, bool);
 void* Unk_11c9150(void*, void*);
 void* Unk_11c9430(void*, void*);
@@ -1919,7 +1920,7 @@ void Unk_11f3e50(void* a0, u32 a1, u64 a2) {
         if (r0 == 0) {
             return;
         }
-        Unk_11f3f20(self);
+        Unk_11f3f20(reinterpret_cast<Unk_11f3f20_Self*>(self));
         return;
     }
     Unk_11f3e50_S0* p0 = reinterpret_cast<Unk_11f3e50_S0*>(reinterpret_cast<u8*>(self) +
@@ -1935,7 +1936,7 @@ void Unk_11f3e50(void* a0, u32 a1, u64 a2) {
 // 0x71011f4690
 void Unk_11f4690(void* a0) {
     Unk_11f4690_Self* self = static_cast<Unk_11f4690_Self*>(a0);
-    Unk_11f3f20(self);
+    Unk_11f3f20(reinterpret_cast<Unk_11f3f20_Self*>(self));
     reinterpret_cast<Unk_11f4690_Self_5a0*>(&self->field_5a0)->vf12();
     Unk_11f4690_Locala0 l0;
     l0.field_10 = 0;
