@@ -145,7 +145,8 @@ struct Unk_11f1570_S0 {
 };
 void Unk_112e3e0(void*, bool);
 void Unk_c43ed0(u64, u32, u32, u32);
-void Unk_11e8cc0(void*);
+struct Unk_11e9050_Self;
+void Unk_11e8cc0(Unk_11e9050_Self*);
 extern u64 Unk_24ba638;
 template <class T0>
 T0* Unk_59bee0(Unk_27771c8*, const Unk_59bee0_Tag<T0>&);
@@ -188,7 +189,7 @@ void Unk_11e7dc0(void* a0) {
         }
         Unk_c43ed0(Unk_24ba638, 0, 0, 0xa);
         self->field_800 = 0;
-        Unk_11e8cc0(self);
+        Unk_11e8cc0(reinterpret_cast<Unk_11e9050_Self*>(self));
         v1 = 2;
         self->field_810 = v1;
         return;
