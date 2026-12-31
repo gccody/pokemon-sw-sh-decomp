@@ -247,11 +247,12 @@ struct Unk_11ea0f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_11ea0f0, field_0, 0x0);
 
-void Unk_11e9050(void*);
+struct Unk_11e9050_Self;
+void Unk_11e9050(Unk_11e9050_Self*);
 
 // 0x71011ea0f0
 void Unk_11ea0f0_call(const Unk_11ea0f0* self) {
-    Unk_11e9050(self->field_0);
+    Unk_11e9050(static_cast<Unk_11e9050_Self*>(self->field_0));
 }
 
 // 0x71011ea100
@@ -358,11 +359,11 @@ struct Unk_11ea2f0 {
 };
 PKMN_OFFSET_ASSERT(Unk_11ea2f0, field_0, 0x0);
 
-void Unk_11e8cc0(void*);
+void Unk_11e8cc0(Unk_11e9050_Self*);
 
 // 0x71011ea2f0
 void Unk_11ea2f0_call(const Unk_11ea2f0* self) {
-    Unk_11e8cc0(self->field_0);
+    Unk_11e8cc0(static_cast<Unk_11e9050_Self*>(self->field_0));
 }
 
 // 0x71011ea300
