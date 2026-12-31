@@ -1005,8 +1005,9 @@ u32 Unk_66c9f0(void*, u64, u32);
 u32 Unk_66c140(void*, void*, void*);
 u32 Unk_66c200(void*, void*, void*);
 void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_671210(void*);
-void Unk_671570(void*);
+class Unk_23a0708;
+void Unk_671210(Unk_23a0708*);
+void Unk_671570(Unk_23a0708*);
 void Unk_67a1e0(void*);
 extern u64 Unk_27787b8;
 void Unk_67b0f0(void*);
@@ -1616,14 +1617,14 @@ Unk_670830_Return Unk_670830(void* a0) {
 
 // 0x71006711e0
 void Unk_6711e0(void* a0) {
-    Unk_671210(a0);
-    Unk_671570(a0);
+    Unk_671210(static_cast<Unk_23a0708*>(a0));
+    Unk_671570(static_cast<Unk_23a0708*>(a0));
 }
 
 // 0x7100671aa0
 void Unk_671aa0(u64 a0) {
-    Unk_671210(reinterpret_cast<void*>(a0 - 0x48));
-    Unk_671570(reinterpret_cast<void*>(a0 - 0x48));
+    Unk_671210(reinterpret_cast<Unk_23a0708*>(a0 - 0x48));
+    Unk_671570(reinterpret_cast<Unk_23a0708*>(a0 - 0x48));
 }
 
 // 0x7100672850
