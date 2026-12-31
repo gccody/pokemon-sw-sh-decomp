@@ -175,13 +175,15 @@ struct Unk_eaa8c0_Queue {
     void Unk_Cancel() {
         nn::hid::PalmaOperationInfo info;
         memset(&info, 0, sizeof(info));
-        if (field_10 && field_d0.m_size != 0) {
+        if (field_10) {
             Unk_eaa8c0_Entry* entry = field_d0.m_data;
             Unk_eaa8c0_Entry* end = entry + field_d0.m_size;
-            do {
-                field_10(entry->field_4, false, info);
-                ++entry;
-            } while (entry != end && field_10);
+            if (entry != end) {
+                do {
+                    field_10(entry->field_4, false, info);
+                    ++entry;
+                } while (entry != end && field_10);
+            }
         }
     }
 
@@ -380,7 +382,6 @@ Unk_23f5c48::Unk_23f5c48() {
 // 0x7100eab2a0: thunk of D0
 Unk_23f5c48::~Unk_23f5c48() {}
 
-// NON_MATCHING: the original loads the size of an entry again for the new memory.
 // 0x7100eab670: adds an operation and gives its number, all ones when there's no room.
 u64 Unk_eab670(void* a0, void* a1) {
     Unk_eaa8c0_Queue* self = static_cast<Unk_eaa8c0_Queue*>(a0);
@@ -393,7 +394,6 @@ u64 Unk_eab670(void* a0, void* a1) {
     return ~0ull;
 }
 
-// NON_MATCHING: the original keeps the address of the list's count in a register.
 // 0x7100eabd00: drops the operations that wait.
 void Unk_eabd00(void* a0) {
     Unk_eaa8c0_Queue* self = static_cast<Unk_23f5c48*>(a0)->field_58.get();
