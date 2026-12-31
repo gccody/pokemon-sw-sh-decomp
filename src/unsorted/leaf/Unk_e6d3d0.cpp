@@ -234,11 +234,11 @@ struct Unk_e6fe90 {
 };
 PKMN_OFFSET_ASSERT(Unk_e6fe90, field_18, 0x18);
 
-void Unk_e70c10(void*);
+bool Unk_e70c10(void*);
 
 // 0x7100e6fe90
-void Unk_e6fe90_call(const Unk_e6fe90* self) {
-    Unk_e70c10(self->field_18);
+bool Unk_e6fe90_call(const Unk_e6fe90* self) {
+    return Unk_e70c10(self->field_18);
 }
 
 struct Unk_27e046c_Data {
