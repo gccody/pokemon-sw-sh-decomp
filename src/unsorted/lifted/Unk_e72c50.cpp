@@ -372,7 +372,7 @@ u64 Unk_e7b290(void*, void*, void*);
 void Unk_5d0e50(void*);
 u32 Unk_67bdc0_getField7a(const Unk_67bdc0*);
 void Unk_e78b80(u64, void*, void*, void*) __attribute__((visibility("hidden")));
-void Unk_e79170(u64, void*, void*, void*) __attribute__((visibility("hidden")));
+bool Unk_e79170(void*, void*, void*, u64) __attribute__((visibility("hidden")));
 
 // 0x7100e787b0
 u64 Unk_e787b0(void* a0, void* a1) {
