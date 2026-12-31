@@ -47,9 +47,9 @@ void Unk_5b49f0(void* weak) {
 }
 
 // 0x71005b4c20
-Unk_2398c40::Unk_2398c40(const Unk_5b4150_Table* table, u64 value)
+Unk_2398c40::Unk_2398c40(const Unk_5b4150_Table* table, Unk_2398c40_Id id)
     : field_58(table),
-      field_60(value),
+      field_60(reinterpret_cast<const u64&>(id)),
       field_88(table != nullptr ? table->GetPointer<Unk_5b4150_Table>(8) : nullptr) {
     if (field_58 != nullptr)
         field_68 = Unk_5b4150_Name(field_58->GetPointer<Unk_5b4150_String>(6)->c_str());

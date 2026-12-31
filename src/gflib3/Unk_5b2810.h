@@ -73,6 +73,8 @@ PKMN_OFFSET_ASSERT(Unk_2398848_Id, field_4, 0x4);
 
 // A weak reference to one of the values (src/gflib3/Unk_5b4370.h).
 struct Unk_5b9680_Weak;
+// A flatbuffers table (src/gflib3/Unk_5b4370.h).
+struct Unk_5b4150_Table;
 
 // The interface at +0x48: Unk_239a458's slots, then 28 of its own. Slot 6
 // makes a weak reference to a value from its name. Then each of Unk_2398848's
@@ -228,6 +230,7 @@ using Unk_2398848_Vector = std::vector<T, Unk_2771620_Allocator<T>>;
 // (src/unsorted/types/Unk_59b7e0.cpp).
 class Unk_2398848 : public Unk_2398ab8 {
 public:
+    explicit Unk_2398848(const Unk_5b4150_Table* table);  // 0x71005affa0
     ~Unk_2398848() override;
     const Unk_239a418_Type* vf_type() override;
     Unk_5b9680_Weak vf6(const Unk_8a9570_Name& name) override;
