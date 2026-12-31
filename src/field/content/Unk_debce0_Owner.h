@@ -7,10 +7,22 @@
 
 #include <types.h>
 
-// The spawner's areas, copied by value into Unk_c8dd50: a 0x20-byte header, then four
-// 0x20-byte areas Unk_c8dd50 picks by index (create, vanish, ...), aborting past 4.
+// An area around a place: a circle (kind 1) or a turned rectangle (kind 2).
+struct Unk_debce0_Area {
+    s32 field_0;           // its kind
+    f32 field_4;           // the circle's radius, or the rectangle's width
+    f32 field_8;           // the rectangle's depth
+    f32 field_c;           // the rectangle's angle, in degrees
+    float32x4_t field_10;  // from the place
+};
+PKMN_SIZE_ASSERT(Unk_debce0_Area, 0x20);
+
+// The spawner's areas, copied by value into Unk_c8dd50: its place, then four areas
+// Unk_c8dd50 picks by index (create, vanish, ...), aborting past 4.
 struct Unk_debce0_Areas {
-    u8 _0[0xa0];
+    float32x4_t field_0;
+    u8 _10[0x10];
+    Unk_debce0_Area field_20[4];
 };
 PKMN_SIZE_ASSERT(Unk_debce0_Areas, 0xa0);
 
