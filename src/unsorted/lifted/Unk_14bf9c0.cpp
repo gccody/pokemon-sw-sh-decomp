@@ -1381,8 +1381,8 @@ struct Unk_14dbff0_Self {
 PKMN_OFFSET_ASSERT(Unk_14dbff0_Self, field_10, 0x10);
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_14c93e0_call(const Unk_14c93e0*);
-bool Unk_e7e5e0(void*);
 class Unk_23f44d8;
+bool Unk_e7e5e0(Unk_23f44d8*);
 struct Unk_23f4660_Deleter {
     template <class T>
     void operator()(T* p) const;
@@ -1618,7 +1618,7 @@ bool Unk_14c1b80(void* a0) {
     if (p0 == nullptr) {
         return true;
     }
-    if (!Unk_e7e5e0(p0)) {
+    if (!Unk_e7e5e0(static_cast<Unk_23f44d8*>(p0))) {
         return false;
     }
     void* p1 = self->field_1b8;
