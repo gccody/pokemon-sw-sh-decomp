@@ -2241,13 +2241,15 @@ void Unk_cdbe90_set(const Unk_cdbe90* self, Unk_cdbe90* value) {
     *value = *self;
 }
 
+struct Unk_eec870_Model;
 struct Unk_cdc030_arg1 {
-    u64 field_0;
+    Unk_eec870_Model* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_cdc030_arg1, field_0, 0x0);
 
+struct Unk_eec870_Lights;
 struct Unk_cdc030_0 {
-    u64 field_0;
+    const Unk_eec870_Lights* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_cdc030_0, field_0, 0x0);
 
@@ -2256,7 +2258,7 @@ struct Unk_cdc030 {
 };
 PKMN_OFFSET_ASSERT(Unk_cdc030, field_0, 0x0);
 
-void Unk_eec870(u64, u64, u32);
+void Unk_eec870(Unk_eec870_Model*, const Unk_eec870_Lights*, u32);
 
 // 0x7100cdc030
 void Unk_cdc030_call(const Unk_cdc030* self, const Unk_cdc030_arg1* value) {
@@ -2296,13 +2298,15 @@ void Unk_cdc070_set(const Unk_cdc070* self, Unk_cdc070_arg1* value) {
     value->field_0 = self->field_0;
 }
 
+struct Unk_eec870_Model;
 struct Unk_cdc080_arg2 {
-    u64 field_0;
+    Unk_eec870_Model* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_cdc080_arg2, field_0, 0x0);
 
+struct Unk_eec870_Lights;
 struct Unk_cdc080_0 {
-    u64 field_0;
+    const Unk_eec870_Lights* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_cdc080_0, field_0, 0x0);
 
@@ -2310,8 +2314,6 @@ struct Unk_cdc080 {
     Unk_cdc080_0* field_0;
 };
 PKMN_OFFSET_ASSERT(Unk_cdc080, field_0, 0x0);
-
-void Unk_eec870(u64, u64, u32);
 
 // 0x7100cdc080
 void Unk_cdc080_call(const Unk_cdc080* self, u64 /*unused*/, const Unk_cdc080_arg2* arg2) {
