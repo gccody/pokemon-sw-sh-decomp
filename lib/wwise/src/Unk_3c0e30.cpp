@@ -23,8 +23,10 @@ u32 Unk_3c0e30(Unk_3c0e30_T* self, Unk_3c0e30_Alloc* alloc, u32 count) {
     self->field_38.Reserve(self->field_0 * 2);
     self->field_48 =
         static_cast<Unk_3c0e30_Point*>(alloc->vf2(sizeof(Unk_3c0e30_Point) * self->field_0));
-    self->field_50 = static_cast<u64*>(alloc->vf2(sizeof(u64) * self->field_0));
-    self->field_58 = static_cast<u64*>(alloc->vf2(sizeof(u64) * self->field_0));
+    self->field_50 =
+        static_cast<Unk_3c0e30_Angles*>(alloc->vf2(sizeof(Unk_3c0e30_Angles) * self->field_0));
+    self->field_58 =
+        static_cast<Unk_3c0e30_Angles*>(alloc->vf2(sizeof(Unk_3c0e30_Angles) * self->field_0));
     if (self->field_48 == nullptr || self->field_50 == nullptr || self->field_58 == nullptr) {
         Unk_3c0fb0(self, alloc);
         return 0x34;
