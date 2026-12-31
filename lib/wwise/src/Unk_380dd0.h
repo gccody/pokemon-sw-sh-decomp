@@ -172,6 +172,20 @@ struct Unk_380dd0_Next {
     u8 field_4_0 : 1;
 };
 
+// Cleared when it is made, and again with the rest.
+struct Unk_380dd0_140 {
+    Unk_380dd0_140() { Clear(); }
+    void Clear() {
+        field_0 = 0;
+        field_8 = 0;
+        field_10 = 0;
+    }
+
+    u64 field_0;
+    u64 field_8;
+    u32 field_10;
+};
+
 struct Unk_380dd0_168 {
     void Clear() {
         field_0 = 0;
@@ -226,6 +240,8 @@ struct Unk_3921b0_EntriesRef {
 // The containers on the way to what is played, and what they play it with.
 struct Unk_380dd0_List {
     Unk_380dd0_List() : field_0(0), field_8(0), field_10(0), field_20(0) {}
+    Unk_380dd0_List(u64 a1, u64 a2, u64 a3, u32 a4)
+        : field_0(a1), field_8(a2), field_10(a3), field_20(a4) {}
     ~Unk_380dd0_List() {
         Unk_3790e0(reinterpret_cast<Unk_378d40_Array*>(&field_28));
     }
@@ -241,12 +257,11 @@ PKMN_SIZE_ASSERT(Unk_380dd0_List, 0x38);
 
 struct Unk_380dd0_Params {
     Unk_380dd0_Params()
-        : field_20(nullptr), field_90(0), field_94(0), field_140(0), field_148(0) {
+        : field_20(nullptr), field_90(0), field_94(0) {
         Init();
     }
     explicit Unk_380dd0_Params(const Unk_380dd0_History& history)
-        : field_20(nullptr), field_38(history), field_90(0), field_94(0),
-          field_140(0), field_148(0) {
+        : field_20(nullptr), field_38(history), field_90(0), field_94(0) {
         Init();
     }
     ~Unk_380dd0_Params() {
@@ -259,15 +274,18 @@ struct Unk_380dd0_Params {
     void Init() {
         field_a8 = 0.0f;
         field_ac = 1.0f;
+        field_b0.Clear();
         field_c8.field_0 = 0;
+        field_c8.Clear();
         field_d0.Clear();
-        field_c8.field_4_0 = false;
-        field_c8.field_4_1 = false;
-        field_130.RemoveAll();
-        field_150 = 0;
+        // The bits are cleared again: the original writes both bytes before and after the memset.
+        field_c8.Clear();
         field_d0.field_5c = false;
         field_d0.field_5d = false;
-        field_b0.Clear();
+        field_140.Clear();
+        field_b0.field_14_0 = false;
+        field_b0.field_14_1 = false;
+        field_130.RemoveAll();
         field_168.Clear();
         field_188_0 = true;
         field_188_1 = true;
@@ -307,9 +325,7 @@ struct Unk_380dd0_Params {
     Unk_380dd0_C8 field_c8;
     Unk_380dd0_D0 field_d0;
     Unk_380dd0_Array field_130;
-    u64 field_140;
-    u64 field_148;
-    u32 field_150;
+    Unk_380dd0_140 field_140;
     Unk_380dd0_Array field_158;
     Unk_380dd0_168 field_168;
     u8 field_188_0 : 1;
@@ -324,6 +340,7 @@ PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_98, 0x98);
 PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_b0, 0xb0);
 PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_d0, 0xd0);
 PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_130, 0x130);
+PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_140, 0x140);
 PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_158, 0x158);
 PKMN_OFFSET_ASSERT(Unk_380dd0_Params, field_168, 0x168);
 

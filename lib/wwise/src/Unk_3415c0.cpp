@@ -14,14 +14,6 @@ extern void* Unk_24bbbf0;
 extern u32 Unk_24bcb48;
 
 void Unk_38acc0(Unk_Array<Unk_38acc0_Item*, Unk_PoolDefault, 1>*, Unk_38acc0_Item*);
-struct Unk_3415c0_List : Unk_380dd0_List {
-    Unk_3415c0_List(u64 a0, u64 a1, void* a2, u32 a3) {
-        field_0 = a0;
-        field_8 = a1;
-        field_10 = reinterpret_cast<u64>(a2);
-        field_20 = a3;
-    }
-};
 struct Unk_3415c0_Transition {
     u32 field_0;
     u32 field_4;
@@ -81,7 +73,7 @@ PKMN_OFFSET_ASSERT(Unk_3415c0_Event, field_1c, 0x1c);
 PKMN_OFFSET_ASSERT(Unk_3415c0_Event, field_40, 0x40);
 
 // 0x71003415c0
-// NON_MATCHING: the constructor of the event's parameters clears them in an order that isn't known yet.
+// NON_MATCHING: the stores of the parameters' constructor before its memset are scheduled in another order.
 u32 Unk_3415c0(void* a0, void* a1) {
     Unk_3415c0_Self* self = static_cast<Unk_3415c0_Self*>(a0);
     Unk_3415c0_Event* event = static_cast<Unk_3415c0_Event*>(a1);
@@ -96,7 +88,7 @@ u32 Unk_3415c0(void* a0, void* a1) {
     Unk_380dd0_Node* node = Unk_33e810(static_cast<Unk_35f4e0_Item*>(a0));
     if (node == nullptr)
         return 0xf;
-    Unk_3415c0_List list(self->field_40, self->field_48, &self->field_50, self->field_e8);
+    Unk_380dd0_List list(self->field_40, self->field_48, reinterpret_cast<u64>(&self->field_50), self->field_e8);
     list.field_18.Set(self->field_60.field_0);
     Unk_380dd0_Params params(self->field_68);
     *reinterpret_cast<Unk_380dd0_Next*>(&params.field_168.field_18) = self->field_c8;
