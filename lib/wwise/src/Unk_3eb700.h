@@ -80,7 +80,9 @@ struct Unk_3eb700_Box {
 struct Unk_3eb700_Plane;
 
 struct Unk_3eb700_Triangle {
-    u8 _0[0x30];
+    f32 field_0[4];  // its plane
+    f32 field_10[4];  // two more planes, for the part of two of the corners
+    f32 field_20[4];
     Unk_3eb700_Vector field_30[3];  // corners
     u8 _54[4];
     Unk_3eb700_Plane* field_58;

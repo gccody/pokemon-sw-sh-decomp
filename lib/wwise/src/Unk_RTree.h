@@ -17,6 +17,11 @@ public:
         Node* m_child;
         DATATYPE m_data;
     };
+    struct Node {
+        int m_count;
+        int m_level;
+        Branch m_branch[TMAXNODES];
+    };
 
     bool InsertRect(const Branch& a_branch, Node** a_root, int a_level, int& a_result);
     bool RemoveRect(Rect* a_rect, const DATATYPE& a_id, Node** a_root, int& a_result);
