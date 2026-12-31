@@ -180,7 +180,8 @@ PKMN_OFFSET_ASSERT(Unk_3eb700_Self, field_88, 0x88);
 // Takes a triangle out of the tree and its plane, and frees the plane when it
 // has no other one.
 // NON_MATCHING: in the search for the plane the original keeps the next
-// pointer besides the current one.
+// pointer besides the current one. A loop with a `current` and a `next` gives
+// that, but with the two instructions before the loop in the other order.
 // 0x71003ebb80
 u32 Unk_3ebb80(void* a0, void* a1) {
     Unk_3eb700_Self* self = static_cast<Unk_3eb700_Self*>(a0);
@@ -221,9 +222,10 @@ u32 Unk_3ebed0(Unk_3eb700_Self* self, Unk_3eb700_Triangle* triangle) {
         }
     }
     if (!found) {
+        auto& pool = self->field_88;
         Unk_3eb700_Vector v0 = triangle->field_30[0];
         Unk_3eb700_Vector cross = triangle->GetCross();
-        Unk_3eb700_Plane* plane = self->field_88.Take();
+        Unk_3eb700_Plane* plane = pool.Take();
         if (plane != nullptr) {
             new (plane, Unk_Placement()) Unk_3eb700_Plane(v0, cross);
             if (plane->Unk_3ee040(triangle) && plane->field_18.AddLastGrow(triangle) != nullptr) {
@@ -233,7 +235,7 @@ u32 Unk_3ebed0(Unk_3eb700_Self* self, Unk_3eb700_Triangle* triangle) {
             if (triangle->field_58 != nullptr) {
                 self->field_90.AddLastGrow(plane);
             } else {
-                self->field_88.Delete(plane);
+                pool.Delete(plane);
             }
         }
     }
@@ -245,8 +247,6 @@ u32 Unk_3ebed0(Unk_3eb700_Self* self, Unk_3eb700_Triangle* triangle) {
 }
 
 // Sets the triangles of a key: takes them from the message.
-// NON_MATCHING: `result = 2` comes before the two stores that clear the
-// message's array.
 // 0x71003eb700
 u32 Unk_3eb700(void* a0, void* a1) {
     Unk_3eb700_Self* self = static_cast<Unk_3eb700_Self*>(a0);
@@ -263,25 +263,25 @@ u32 Unk_3eb700(void* a0, void* a1) {
             }
         }
     }
-    if (item == nullptr) {
-        params->field_8.Term();
-        return 2;
+    if (item != nullptr) {
+        for (u64 i = 0; i < item->field_8.field_0; i++)
+            Unk_3ebb80(self, item->field_8.field_8 + i);
+        item->field_8.Term();
+        item->field_8.Transfer(params->field_8);
+        u32 result = 1;
+        u64 i = 0;
+        while (result == 1 && i < item->field_8.field_0) {
+            result = Unk_3ebed0(self, item->field_8.field_8 + i);
+            ++i;
+        }
+        if (result != 1) {
+            for (u32 j = 0; j < static_cast<u32>(i); j++)
+                Unk_3ebb80(self, item->field_8.field_8 + j);
+            self->field_30.Unset(item->field_0);
+            Unk_3eba40(&self->field_80, item);
+        }
+        return result;
     }
-    for (u64 i = 0; i < item->field_8.field_0; i++)
-        Unk_3ebb80(self, item->field_8.field_8 + i);
-    item->field_8.Term();
-    item->field_8.Transfer(params->field_8);
-    u32 result = 1;
-    u64 i = 0;
-    while (result == 1 && i < item->field_8.field_0) {
-        result = Unk_3ebed0(self, item->field_8.field_8 + i);
-        ++i;
-    }
-    if (result != 1) {
-        for (u32 j = 0; j < static_cast<u32>(i); j++)
-            Unk_3ebb80(self, item->field_8.field_8 + j);
-        self->field_30.Unset(item->field_0);
-        Unk_3eba40(&self->field_80, item);
-    }
-    return result;
+    params->field_8.Term();
+    return 2;
 }
