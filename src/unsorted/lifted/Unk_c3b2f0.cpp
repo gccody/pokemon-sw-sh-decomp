@@ -37,7 +37,10 @@ struct Unk_c3b350_Arg1_b8 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_c3b350_Arg1_b8, field_48, 0x48);
-void Unk_13ff930(void*);
+class Unk_2437338 {
+public:
+    void Unk_13ff930();
+};
 bool Unk_1400210(void*);
 
 // 0x7100c3b2f0
@@ -46,11 +49,11 @@ void Unk_c3b2f0(void*, void* a1) {
     Unk_c3b2f0_Arg1_b8* p0 = p1_->field_b8;
     if (p0 != nullptr) {
         reinterpret_cast<Unk_c3b2f0_Arg1_b8_48*>(&p0->field_48)->vf2();
-        Unk_13ff930(p0);
+        reinterpret_cast<Unk_2437338*>(p0)->Unk_13ff930();
         reinterpret_cast<Unk_c3b2f0_Arg1_b8_48*>(&p0->field_48)->vf3();
         return;
     }
-    Unk_13ff930(nullptr);
+    static_cast<Unk_2437338*>(nullptr)->Unk_13ff930();
 }
 
 // 0x7100c3b350

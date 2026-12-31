@@ -222,7 +222,7 @@ struct Unk_d8ce90_24ba4e0 {
 };
 extern Unk_d8ce90_24ba4e0* Unk_24ba4e0;
 
-Unk_239a418_Ref<Unk_239a418_Handle> Unk_1401490(void* name, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
+Unk_239a418_Ref<Unk_239a418_Handle> Unk_1401490(u64 name, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5);
 bool Unk_1402550(void* event);
 u32 Unk_135a760(void* save, u64 name);
 Unk_d8ce90_Player* Unk_d25bd0();
@@ -251,7 +251,7 @@ inline Unk_239a418_Ref<Unk_239a418> Unk_ReadWith(const Unk_239a418_Ref<Unk_239a4
 }
 
 inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_Show(const Unk_d8ce90_Object* object) {
-    return Unk_1401490(reinterpret_cast<void*>(object->field_188), object->field_1a0, 0, 0, 0, 0);
+    return Unk_1401490(object->field_188, object->field_1a0, 0, 0, 0, 0);
 }
 
 }  // namespace
@@ -966,9 +966,8 @@ static bool Unk_d8e8e0_Start(const Unk_d8c690_Args* args, Unk_d8e8e0_Object* obj
     }
     Unk_239a418_Ref<Unk_239a418> screen = Unk_d8e8e0_Get790(args->field_0);
     Unk_cb1610_set(reinterpret_cast<Unk_cb1610*>(screen.m_ptr), true);
-    Unk_239a418_Ref<Unk_239a418_Handle> event =
-        Unk_1401490(reinterpret_cast<void*>(0x233d326bbb672632), object->field_1a0,
-                    object->field_5c0, otherId, otherName, 0);
+    Unk_239a418_Ref<Unk_239a418_Handle> event = Unk_1401490(
+        0x233d326bbb672632, object->field_1a0, object->field_5c0, otherId, otherName, 0);
     return true;
 }
 
