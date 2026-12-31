@@ -116,7 +116,7 @@ void Unk_c73490(void*, bool);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 void Unk_d2b100(void*, bool);
 bool Unk_d25a40(void*);
-void Unk_13c9e50(f32);
+f32 Unk_13c9e50(f32);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 void Unk_cf13a0(void*, f32, f32, u32, u32);
@@ -215,23 +215,18 @@ bool Unk_d25930(void* a0) {
 }
 
 // 0x7100d27e60
-void Unk_d27e60(void* a0, void* a1, void* a2) {
-    float32x4_t* self = static_cast<float32x4_t*>(a0);
-    float32x4_t* p1_ = static_cast<float32x4_t*>(a1);
-    float32x4_t* p2_ = static_cast<float32x4_t*>(a2);
-    f32 v0 = Unk_Sum(Unk_Normalize(vsetq_lane_f32(0.0f, *p1_ - *self, 1)) *
-                     Unk_Rotate(float32x4_t{0.0f, 0.0f, 1.0f, 0.0f}, *p2_));
-    Unk_13c9e50(v0 < -1.0f ? -1.0f : 1.0f < v0 ? 1.0f : v0);
+f32 Unk_d27e60(const float32x4_t& from, const float32x4_t& to, const float32x4_t& rotation) {
+    f32 v0 = Unk_Sum(Unk_Normalize(vsetq_lane_f32(0.0f, to - from, 1)) *
+                     Unk_Rotate(float32x4_t{0.0f, 0.0f, 1.0f, 0.0f}, rotation));
+    return Unk_13c9e50(v0 < -1.0f ? -1.0f : 1.0f < v0 ? 1.0f : v0);
 }
 
 // 0x7100d28000
-void Unk_d28000(void* a0, void* a1) {
-    float32x4_t* self = static_cast<float32x4_t*>(a0);
-    float32x4_t* p1_ = static_cast<float32x4_t*>(a1);
-    float32x4_t v0 = Unk_Normalize(*p1_ - *self);
+f32 Unk_d28000(const float32x4_t& from, const float32x4_t& to) {
+    float32x4_t v0 = Unk_Normalize(to - from);
     f32 v1 = Unk_Sum(v0 * Unk_Normalize(vcombine_f32(float32x2_t{vgetq_lane_f32(v0, 0), 0.0f},
                                                      float32x2_t{vgetq_lane_f32(v0, 2), 0.0f})));
-    Unk_13c9e50(v1 < -1.0f ? -1.0f : 1.0f < v1 ? 1.0f : v1);
+    return Unk_13c9e50(v1 < -1.0f ? -1.0f : 1.0f < v1 ? 1.0f : v1);
 }
 
 // 0x7100d280d0

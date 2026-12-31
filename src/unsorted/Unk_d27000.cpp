@@ -1,4 +1,5 @@
 // Scope: common
+#include <arm_neon.h>
 #include <types.h>
 struct Unk_239a418_Count {
     virtual void vf0();
@@ -45,25 +46,26 @@ template <typename T>
 inline T Unk_Get(const T& member) {
     return member;
 }
-struct Unk_d27000_Object;
+class Unk_b33500;
+class Unk_239a418_Handle;
 void Unk_b96fd0(void*, void*, void*);
 void Unk_b976e0(void*, void*, f32);
-void Unk_b97b00(void*, void*);
+void Unk_b97b00(Unk_239a418_Ref<Unk_b33500> system, Unk_239a418_Ref<Unk_239a418_Handle> handle);
 void Unk_b96930(void*, void*);
 
 // 0x7100d27000
-void Unk_d27000(void* a0, void* a1, void* a2, f32 a3) {
-    void** self = static_cast<void**>(a0);
-    void** p1_ = static_cast<void**>(a1);
+void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                f32 rate) {
+    void* const* self = reinterpret_cast<void* const*>(&system);
+    void* const* p1_ = reinterpret_cast<void* const*>(&handle);
     Unk_b96fd0(Unk_ByValue(Unk_239a418_Ref<void>(*self)), Unk_ByValue(Unk_239a418_Ref<void>(*p1_)),
-               a2);
-    if (a3 > 0.0f) {
+               const_cast<float32x4_t*>(&place));
+    if (rate > 0.0f)
         Unk_b976e0(Unk_ByValue(Unk_239a418_Ref<void>(*self)),
-                   Unk_ByValue(Unk_239a418_Ref<void>(*p1_)), a3);
-    } else {
-        Unk_b97b00(Unk_ByValue(Unk_239a418_Ref<Unk_d27000_Object>(
-                       *reinterpret_cast<Unk_d27000_Object**>(self))),
-                   Unk_ByValue(Unk_239a418_Ref<void>(*p1_)));
-    }
+                   Unk_ByValue(Unk_239a418_Ref<void>(*p1_)), rate);
+    else
+        Unk_b97b00(system, handle);
     Unk_b96930(Unk_ByValue(Unk_239a418_Ref<void>(*self)), Unk_ByValue(Unk_239a418_Ref<void>(*p1_)));
 }

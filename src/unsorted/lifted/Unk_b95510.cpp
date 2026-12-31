@@ -204,14 +204,17 @@ void Unk_b95510(void* a0, bool a1, bool a2) {
     reinterpret_cast<Unk_b95510_Local38_0_48*>(&p1->field_48)->vf3();
 }
 
+class Unk_b33500;
+class Unk_239a418_Handle;
+
 // 0x7100b97320
-u32 Unk_b97320(void* a0, void* a1) {
-    void** self = static_cast<void**>(a0);
-    Unk_239a418** p1_ = static_cast<Unk_239a418**>(a1);
+u32 Unk_b97320(Unk_239a418_Ref<Unk_b33500> system, Unk_239a418_Ref<Unk_239a418_Handle> handle) {
+    const Unk_b33500_Self* const* self = reinterpret_cast<const Unk_b33500_Self* const*>(&system);
+    Unk_239a418** p1_ = reinterpret_cast<Unk_239a418**>(&handle);
     u32 v0;
     {
-        Unk_239a418_Ref<Unk_b97320_Local28_0> l0 = Unk_b33a30(
-            static_cast<const Unk_b33500_Self*>(*self), Unk_239a418_Ref<Unk_239a418>(*p1_));
+        Unk_239a418_Ref<Unk_b97320_Local28_0> l0 =
+            Unk_b33a30(*self, Unk_239a418_Ref<Unk_239a418>(*p1_));
         Unk_b97320_Local28_0* p0 = l0.m_ptr;
         if (p0 == nullptr) {
             return 0;

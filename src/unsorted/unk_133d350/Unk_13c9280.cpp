@@ -4,7 +4,11 @@
 #include "gflib3/Unk_VectorMath.h"
 #include "unsorted/Unk_c0caf0_System.h"
 
-float32x4_t Unk_13c9150(void* system, void* id);
+struct Unk_13c7f70_Place;
+Unk_13c7f70_Place Unk_13c9150(Unk_239a418_Ref<Unk_b33500> system,
+                              const s64& name,
+                              Unk_239a418_Ref<Unk_239a418> object);
+using Unk_13c9150_Call = float32x4_t (*)(void*, void*);
 float32x4_t Unk_972c70(f32 y, f32 x, f32 z);
 
 // 0x71013c9280 (Shield 0x71013c92b0)
@@ -19,7 +23,7 @@ float32x4_t Unk_13c9280(f32 y, f32 x, void* id) {
         Unk_239a418_Ref<Unk_b33500> held(captured);
         {
             Unk_239a418_Ref<Unk_13f1360_Object> target(object);
-            pos = Unk_13c9150(&captured, id);
+            pos = reinterpret_cast<Unk_13c9150_Call>(Unk_13c9150)(&captured, id);
         }
         if (held.m_ptr) {
             held.Clear();

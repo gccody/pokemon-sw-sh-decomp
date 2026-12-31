@@ -127,12 +127,15 @@ Unk_239a418_Ref<Unk_b97b00_Local40_0> Unk_b33a30(const Unk_b33500_Self*,
                                                  Unk_239a418_Ref<Unk_239a418>);
 void Unk_59a6f0(void*);
 
+class Unk_b33500;
+class Unk_239a418_Handle;
+
 // 0x7100b97b00
-void Unk_b97b00(void* a0, void* a1) {
-    void** self = static_cast<void**>(a0);
-    Unk_239a418** p1_ = static_cast<Unk_239a418**>(a1);
+void Unk_b97b00(Unk_239a418_Ref<Unk_b33500> system, Unk_239a418_Ref<Unk_239a418_Handle> handle) {
+    const Unk_b33500_Self* const* self = reinterpret_cast<const Unk_b33500_Self* const*>(&system);
+    Unk_239a418** p1_ = reinterpret_cast<Unk_239a418**>(&handle);
     Unk_239a418_Ref<Unk_b97b00_Local28_0> l0 =
-        Unk_b33aa0(static_cast<const Unk_b33500_Self*>(*self), Unk_239a418_Ref<Unk_239a418>(*p1_));
+        Unk_b33aa0(*self, Unk_239a418_Ref<Unk_239a418>(*p1_));
     Unk_b97b00_Local28_0* p0 = l0.m_ptr;
     if (p0 != nullptr) {
         if (__atomic_load_n(&p0->field_54, __ATOMIC_ACQUIRE) != 0) {
@@ -153,7 +156,7 @@ void Unk_b97b00(void* a0, void* a1) {
         }
     }
     Unk_239a418_Ref<Unk_b97b00_Local40_0> l1 =
-        Unk_b33a30(static_cast<const Unk_b33500_Self*>(*self), Unk_239a418_Ref<Unk_239a418>(*p1_));
+        Unk_b33a30(*self, Unk_239a418_Ref<Unk_239a418>(*p1_));
     Unk_b97b00_Local40_0* p3 = l1.m_ptr;
     if (p3 != nullptr) {
         if (__atomic_load_n(&p3->field_54, __ATOMIC_ACQUIRE) != 0) {

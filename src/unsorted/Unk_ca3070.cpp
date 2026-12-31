@@ -43,8 +43,15 @@ PKMN_OFFSET_ASSERT(Unk_ca3070_Self, field_110, 0x110);
 
 Unk_239a418_Ref<Unk_b33500_Self> Unk_b4c060_call(const Unk_b4c060* self);
 void Unk_ca0df0(void* self);
-float32x4_t Unk_13c9150(void* system, void* name);
-void Unk_d27000(void* system, void* handle, void* position, f32 angle);
+class Unk_b33500;
+struct Unk_13c7f70_Place;
+Unk_13c7f70_Place Unk_13c9150(Unk_239a418_Ref<Unk_b33500> system,
+                              const s64& name,
+                              Unk_239a418_Ref<Unk_239a418> object);
+void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                f32 rate);
 void Unk_d27650(void* object, void* position, u32, u32, u32, u32);
 
 namespace {

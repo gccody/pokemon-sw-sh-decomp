@@ -143,8 +143,17 @@ struct Unk_23e4758 {
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 Unk_239a418_Ref<void> Unk_b4c060_call(const Unk_b4c060*);
-float32x4_t Unk_13ca060(void*, void*);
-void Unk_d27000(void*, void*, void*, f32);
+class Unk_b33500;
+class Unk_239a418_Handle;
+class Unk_13f1360_Object;
+float32x4_t Unk_13ca060(Unk_239a418_Ref<Unk_b33500> system,
+                        Unk_239a418_Ref<Unk_13f1360_Object> object);
+using Unk_13ca060_Call = float32x4_t (*)(void*, void*);
+void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                f32 rate);
+using Unk_d27000_Call = void (*)(void*, void*, void*, f32);
 void Unk_d27650(void*, void*, u32, u32, u32, u32);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -175,11 +184,12 @@ void Unk_d19b60(void* a0) {
     Unk_239a418_Ref<void> l0 =
         Unk_b4c060_call(static_cast<const Unk_b4c060*>(Unk_24ba5a8->field_78));
     float32x4_t l1;
-    l1 = Unk_13ca060(Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)),
-                     Unk_ByValue(Unk_239a418_Ref<void>(p5)));
+    l1 = reinterpret_cast<Unk_13ca060_Call>(Unk_13ca060)(
+        Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)), Unk_ByValue(Unk_239a418_Ref<void>(p5)));
     Unk_239a418_Ref<void> l2 = self->field_70->vf2();
-    Unk_d27000(Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)),
-               Unk_ByValue(Unk_239a418_Ref<void>(l2.m_ptr)), &l1, 0.017453292f);
+    reinterpret_cast<Unk_d27000_Call>(Unk_d27000)(Unk_ByValue(Unk_239a418_Ref<void>(l0.m_ptr)),
+                                                  Unk_ByValue(Unk_239a418_Ref<void>(l2.m_ptr)), &l1,
+                                                  0.017453292f);
     Unk_d19b60_Self_70_50* p6 = reinterpret_cast<Unk_d19b60_Self_70_50*>(&self->field_70->field_50);
     void* r0 = p6->vf0();
     if (Unk_IsKind(static_cast<Unk_239a418_Type*>(r0), Unk_23e4758::Unk_GetType())) {

@@ -4,6 +4,7 @@
 // Placeholder names: rename once the classes are known.
 #include <utility>
 
+#include <arm_neon.h>
 #include <types.h>
 
 #include "gflib3/Unk_239a418.h"
@@ -47,13 +48,19 @@ inline T* Unk_Cast(Unk_27effd0_Owner* object) {
     return Unk_61a530<T>(&interface) ? &static_cast<T&>(interface) : nullptr;
 }
 
-void Unk_d27000(void*, void*, void*, f32);
+class Unk_b33500;
+void Unk_d27000(Unk_239a418_Ref<Unk_b33500> system,
+                Unk_239a418_Ref<Unk_239a418_Handle> handle,
+                const float32x4_t& place,
+                f32 rate);
 void Unk_d27650(void*, void*, u32, u32, u32, u32);
 
 template <typename T>
 inline void* Unk_ByValue(T value) {
     return &value;
 }
+// As it's called here: with the addresses of the references it takes by value.
+using Unk_Face = void (*)(void*, void*, void*, f32);
 
 // 0x7100c9de70
 void Unk_c9de70(void* a0, void* a1, bool a2) {
@@ -62,13 +69,15 @@ void Unk_c9de70(void* a0, void* a1, bool a2) {
     Unk_239a418_Ref<Unk_b33500_Self> system = Unk_b4c060_call(Unk_24ba5a8->field_78);
     self->field_a0 = true;
     if (a2) {
-        Unk_d27000(Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system.Get())),
-                   Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0087266462f);
+        reinterpret_cast<Unk_Face>(Unk_d27000)(
+            Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system.Get())),
+            Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0087266462f);
         if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
             Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 4, 0, 1, 1);
     } else {
-        Unk_d27000(Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system)),
-                   Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0174532924f);
+        reinterpret_cast<Unk_Face>(Unk_d27000)(
+            Unk_ByValue(Unk_239a418_Ref<Unk_b33500_Self>(system)),
+            Unk_ByValue(Unk_239a418_Ref<Unk_239a418_Handle>(handle)), a1, 0.0174532924f);
         if (Unk_23e4758* object = Unk_Cast<Unk_23e4758>(self->field_70))
             Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_239a418>(object)), a1, 2, 0, 1, 1);
     }
