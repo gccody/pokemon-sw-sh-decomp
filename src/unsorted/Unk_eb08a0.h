@@ -18,7 +18,13 @@ struct Unk_eb08a0_Node {
     u8 _10[8];
     bool field_18;
     bool field_19;
-    u8 _1a[0x2a];
+    u8 _1a[0x6];
+    u32 field_20;  // where it's put: under field_30, after field_38, last, or on its own
+    u32 field_24;
+    u32 field_28;
+    Unk_eb08a0_Weak field_30;
+    Unk_eb08a0_Weak field_38;
+    u32 field_40;
     u32 field_44;
     u8 _48[0x4];
     u32 field_4c;
@@ -35,6 +41,7 @@ struct Unk_eb08a0_Node {
     Unk_eb08a0_Weak field_a0;
     Unk_eb08a0_Weak field_a8;
 };
+PKMN_OFFSET_ASSERT(Unk_eb08a0_Node, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_eb08a0_Node, field_44, 0x44);
 PKMN_OFFSET_ASSERT(Unk_eb08a0_Node, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_eb08a0_Node, field_a8, 0xa8);
@@ -49,7 +56,7 @@ struct Unk_23f5ec8 : Unk_239a418 {
     virtual void vf7();
     virtual void vf8();
     virtual u32 vf9();
-    virtual void vf10();
+    virtual void vf10(u32 value);
     virtual void vf11();
     std::unique_ptr<Unk_eb08a0_Node, Unk_23f4660_Deleter> field_60;
 };
@@ -86,5 +93,7 @@ inline Unk_eb08a0_Weak Unk_TakeWeak(Unk_eb08a0_Weak&& from) {
 
 void Unk_eb08a0(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
 void Unk_eb0e30(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
+void Unk_eb1100(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
+void Unk_eb1b90(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
 void Unk_eb1e50(Unk_eb08a0_Owner* self, const Unk_eb08a0_Weak& item);
 void Unk_eb2390(void* a0, void* a1);
