@@ -45,7 +45,8 @@ void Unk_3831c0(Unk_2382098* self, void* target, u32 prop, f32 value, u32 mode, 
     if (p->field_8 != nullptr) {
         if (mode == 1)
             value -= self->GetProp(prop).f;
-        Unk_3be290(Unk_24bbbe8, p->field_8, prop, value, time, curve, mode);
+        Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(p->field_8), prop, value, time,
+                   curve, mode);
         return;
     }
     f32 from = p->field_0;
@@ -74,7 +75,8 @@ void Unk_383410(Unk_2382098* self, void* a1, u32 curve, u32 time, f32 value) {
     if (p == nullptr)
         return;
     if (p->field_8 != nullptr) {
-        Unk_3be290(Unk_24bbbe8, p->field_8, 0xb, value, time, curve, 0);
+        Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(p->field_8), 0xb, value, time,
+                   curve, 0);
     } else if (time != 0) {
         Unk_3bdd90_Params params(a1, 0xb, p->field_0, value, time, curve, false, true, false);
         p->field_8 = Unk_3bdd90(static_cast<Unk_3bdca0*>(Unk_24bbbe8), &params, true, 0);

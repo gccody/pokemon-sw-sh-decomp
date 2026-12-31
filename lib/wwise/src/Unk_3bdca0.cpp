@@ -112,6 +112,7 @@ bool Unk_3bd7c0(Unk_3bd6b0* self, u32 time) {
     return done;
 }
 
+void Unk_3bd730(void* self, u32 time);
 u32 Unk_3bd940(Unk_3bd6b0* self, Unk_3bdd90_Params* params, u32 time);
 void Unk_3bdcd0(Unk_3bdca0* self, Unk_3bdca0_List* list);
 void Unk_3be5a0(Unk_3bdca0* self, u32 time, Unk_3bdca0_List* list);
@@ -254,6 +255,49 @@ void Unk_3be230(Unk_3bdca0* /*self*/, Unk_3bd6b0* transition) {
 // 0x71003be260
 void Unk_3be260(Unk_3bdca0* /*self*/, Unk_3bd6b0* transition) {
     Unk_3bdca0_Resume(transition);
+}
+
+// 0x71003be290: a transition goes to another level from where it is
+void Unk_3be290(void* /*self*/, Unk_3bd6b0* transition, u64 target, f32 value, u32 time, u32 curve,
+                u32 mode) {
+    void* old = transition->field_0;
+    transition->field_0 = reinterpret_cast<void*>(target);
+    Unk_3bd730(transition, time);
+    f32 from;
+    if (transition->field_40_0) {
+        from = Unk_FromDecibels(transition->field_10);
+        transition->field_8 = from;
+        if (mode == 2) {
+            f32 scale = Unk_FromDecibels(value);
+            value = transition->field_c * scale;
+            transition->field_c = value;
+            transition->field_14 = Unk_3bd7c0_ToDecibels(value);
+        } else {
+            transition->field_14 = value;
+            value = Unk_FromDecibels(value);
+            transition->field_c = value;
+        }
+    } else {
+        from = transition->field_10;
+        transition->field_8 = from;
+        if (mode == 2)
+            value += transition->field_c;
+        transition->field_c = value;
+        transition->field_14 = value;
+    }
+    // The curve is the other way round when the level goes down.
+    curve = from < value || curve == 3 || curve == 5 ? curve : 8 - curve;
+    transition->field_38 = curve;
+    u32 now = Unk_24bbbc0->field_78;
+    u32 frames = (static_cast<s32>(time) + Unk_2382e6c - 1) / Unk_2382e6c;
+    if ((target & 0xf000000) != 0 && old == transition->field_0) {
+        u32 rest = transition->field_18 - now;
+        u32 left = transition->field_1c + rest;
+        frames = frames < left ? frames : left;
+    }
+    transition->field_18 = now;
+    transition->field_1c = frames;
+    transition->field_24 = now;
 }
 
 // 0x71003be570: the time goes on for both lists

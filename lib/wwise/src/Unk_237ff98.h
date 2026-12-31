@@ -171,7 +171,8 @@ struct Unk_352df0_Out {
 PKMN_OFFSET_ASSERT(Unk_352df0_Out, field_64, 0x64);
 PKMN_OFFSET_ASSERT(Unk_352df0_Out, field_80, 0x80);
 
-void Unk_3be290(void* self, void* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
+struct Unk_3bd6b0;
+void Unk_3be290(void* self, Unk_3bd6b0* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
 extern void* Unk_24bbbe8;
 
 class Unk_237ff98 : public Unk_NodeActiveParent<Unk_NodeParent<Unk_2382098>> {
@@ -274,7 +275,7 @@ public:
         void* change = user->field_10;
         user->field_1c = false;
         if (change != nullptr)
-            Unk_3be290(Unk_24bbbe8, change, prop, value, 0, 4, 1);
+            Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(change), prop, value, 0, 4, 1);
         else
             user->vf0(prop, value, true);
     }

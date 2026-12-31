@@ -25,7 +25,8 @@ PKMN_OFFSET_ASSERT(Unk_38be60_Message, field_22, 0x22);
 PKMN_OFFSET_ASSERT(Unk_38be60_Message, field_28, 0x28);
 
 extern void* Unk_24bbbe8;
-void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
+struct Unk_3bd6b0;
+void Unk_3be290(void*, Unk_3bd6b0*, u64, f32, u32, u32, u32);
 struct Unk_3be850_Ctx;
 struct Unk_3bff70_Transition;
 void Unk_34f510(void*);
@@ -55,7 +56,7 @@ void Unk_38be60(void* a0, void* a1) {
         } else if (self->field_26a_3 == 0) {
             self->vf19(false);
         } else if (self->field_1e8 != nullptr) {
-            Unk_3be290(Unk_24bbbe8, self->field_1e8, 0x4000000, 0.0f, 0, 4, 0);
+            Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(self->field_1e8), 0x4000000, 0.0f, 0, 4, 0);
         } else {
             self->vf19(true);
         }
@@ -67,7 +68,7 @@ void Unk_38be60(void* a0, void* a1) {
         if (message->field_14 != 0) {
             Unk_38c410(self, false, 0x8000000, *reinterpret_cast<u64*>(message->_14), message->field_1c);
         } else if (self->field_1e8 != nullptr) {
-            Unk_3be290(Unk_24bbbe8, self->field_1e8, 0x8000000, 1.0f, 0, 4, 0);
+            Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(self->field_1e8), 0x8000000, 1.0f, 0, 4, 0);
         } else {
             self->field_21c = 1.0f;
             self->vf13();
