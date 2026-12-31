@@ -2,7 +2,9 @@
 #include <arm_neon.h>
 #include <types.h>
 
+#include <nn/util.h>
 #include "gflib3/Unk_239a418.h"
+#include "gflib3/Unk_VectorMath.h"
 #include "unsorted/Unk_d9fa10.h"
 
 struct Unk_23e4758;
@@ -33,7 +35,7 @@ struct Unk_d21110_Object {
     u8 _58[0x58];
     Unk_Vector field_b0;
     u8 _c0[0xe0];
-    u64 field_1a0;
+    s64 field_1a0;
     u8 _1a8[0x1d0];
     u8 field_378;
 };
@@ -57,8 +59,28 @@ struct Unk_d21110_Part {
 PKMN_OFFSET_ASSERT(Unk_d21110_Part, field_60, 0x60);
 
 struct Unk_d21110_Character {
-    u8 _0[0x1a0];
-    u64 field_1a0;
+    // Its matrix, brought up to date.
+    const Unk_Rows& Unk_GetRows() {
+        if (field_c0) {
+            Unk_Rows rows = Unk_RowsOf(field_a0, field_d0);
+            field_90 = field_b0;
+            field_60.x = rows.x;
+            field_60.y = rows.y;
+            field_60.z = rows.z;
+            field_c0 = false;
+        }
+        return field_60;
+    }
+
+    u8 _0[0x60];
+    Unk_Rows field_60;
+    float32x4_t field_90;
+    float32x4_t field_a0;  // its rotation
+    float32x4_t field_b0;  // its place
+    bool field_c0;
+    float32x4_t field_d0;
+    u8 _e0[0xc0];
+    s64 field_1a0;
     u8 _1a8[0x258];
     Unk_d21110_Part* field_400;
     u8 _408[0x180];
@@ -99,7 +121,7 @@ bool Unk_61a530(Unk_239a498*);
 s32 Unk_612ef0(const Unk_cfa610_Model*, const Unk_5cfaf0_Name&);
 void Unk_612f70(Unk_cfa610_Model*, s32);
 void Unk_cf13a0(void*, f32, f32, u32, u32);
-void Unk_d27650(void*, void*, u32, u32, u32, u32);
+void Unk_d27650(void*, void*, u32, u32, bool, bool);
 
 template <>
 inline Unk_239a418_Ref<Unk_d21110_Character>::Unk_239a418_Ref(Unk_d21110_Character* ptr)
@@ -139,7 +161,7 @@ inline Unk_239a418_Ref<Unk_d21110_Object>::~Unk_239a418_Ref() {
     }
 }
 
-inline Unk_239a418_Ref<Unk_d21110_Character> Unk_d21110_FindCharacter(const u64& id) {
+inline Unk_239a418_Ref<Unk_d21110_Character> Unk_d21110_FindCharacter(const s64& id) {
     Unk_27d6158_Data_0* manager = Unk_27d6158;
     Unk_d21110_Object** end = manager->field_b8;
     for (Unk_d21110_Object** it = manager->field_b0; it != end; ++it) {
@@ -210,7 +232,7 @@ inline void Unk_d21110_SetAngles(Unk_239a418_Ref<Unk_d21110_Character> character
 // 0x7100d21110
 void Unk_d21110(void* id, u32 a1, u32 a2, bool a3, bool a4, f32 a5, f32 a6) {
     Unk_239a418_Ref<Unk_d21110_Character> character =
-        Unk_d21110_FindCharacter(*static_cast<u64*>(id));
+        Unk_d21110_FindCharacter(*static_cast<s64*>(id));
     if (character.m_ptr != nullptr)
         Unk_d21110_SetAngles(character, a1, a2, a3, a4, a5, a6);
 }
@@ -222,9 +244,11 @@ inline Unk_d21110_Joint* Unk_d21110_FindJoint(Unk_cfa610_Model* model,
         return nullptr;
     return &model->field_1b8[index];
 }
+
 inline Unk_d21110_Joint* Unk_d21110_Head(Unk_d21110_ModelOwner* owner) {
     return Unk_d21110_FindJoint(owner->field_350, "Head");
 }
+
 inline Unk_d21110_ModelOwner* Unk_d21110_AsModelOwner(Unk_239a498* object) {
     return Unk_61a530<Unk_239ca40>(object)
                ? reinterpret_cast<Unk_d21110_ModelOwner*>(reinterpret_cast<u64>(object) - 0x50)
@@ -281,9 +305,108 @@ void Unk_d27470(Unk_239a418_Ref<Unk_d21110_Character> character,
 // 0x7100d21580
 void Unk_d21580(void* id, void* target_id, u32 a2, u32 a3, bool a4, bool a5) {
     Unk_239a418_Ref<Unk_d21110_Character> character =
-        Unk_d21110_FindCharacter(*static_cast<u64*>(id));
+        Unk_d21110_FindCharacter(*static_cast<s64*>(id));
     Unk_239a418_Ref<Unk_d21110_Object> target =
         Unk_d21110_FindObject(*static_cast<u64*>(target_id));
     if (character.m_ptr != nullptr && target.m_ptr != nullptr)
         Unk_d27470(character, target, a2, a3, a4, a5);
+}
+
+f32 Unk_13c9e50(f32 cosine);
+
+inline f32 Unk_d27650_Clamp(f32 v, f32 lo, f32 hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+}
+
+// The angle between two directions of length 1, in degrees.
+inline f32 Unk_d27650_Angle(float32x4_t a, float32x4_t b) {
+    return Unk_13c9e50(Unk_d27650_Clamp(Unk_Sum(a * b), -1.0f, 1.0f)) * 180.0f / 3.14159274f;
+}
+
+// The shortest rotation from one unit vector to another; half a turn about x for
+// opposite ones (as in src/field/content/Unk_cfc100.cpp).
+inline float32x4_t Unk_d27650_Between(float32x4_t from, float32x4_t to) {
+    float32x4_t cross = Unk_Cross(from, to);
+    float32x4_t product = vmulq_f32(from, to);
+    float32x2_t sum = vadd_f32(vget_high_f32(product), vget_low_f32(product));
+    sum = vpadd_f32(sum, sum);
+    float32x4_t cosine = vaddq_f32(vcombine_f32(sum, sum), vdupq_n_f32(1.0f));
+    float32x4_t length = vsqrtq_f32(vaddq_f32(cosine, cosine));
+    float32x4_t r = vdivq_f32(cross, length);
+    float32x4_t half = vmulq_f32(length, vdupq_n_f32(0.5f));
+    uint32x4_t opposite = vcgeq_f32(vdupq_n_f32(nn::util::detail::FloatUlp), cosine);
+    r = vsetq_lane_f32(vgetq_lane_f32(half, 3), r, 3);
+    return vbslq_f32(opposite, float32x4_t{1.0f, 0.0f, 0.0f, 0.0f}, r);
+}
+
+// Turns the look by the two angles, if there is a character.
+inline void Unk_d27650_Set(const Unk_239a418_Ref<Unk_d21110_Character>& held,
+                           u32 a2,
+                           u32 a3,
+                           bool a4,
+                           bool a5,
+                           f32 x,
+                           f32 y) {
+    if (held.m_ptr != nullptr)
+        Unk_d21110_SetAngles(held, a2, a3, a4, a5, x, y);
+}
+
+// The address of a reference passed by value.
+template <typename T>
+inline void* Unk_ByValue(T value) {
+    return &value;
+}
+
+// A vector's part along the ground.
+inline float32x4_t Unk_d27650_Level(float32x4_t v) {
+    return vcombine_f32(vset_lane_f32(v[0], vdup_n_f32(0.0f), 0),
+                        vset_lane_f32(v[2], vdup_n_f32(0.0f), 0));
+}
+
+// Turns a character's look to a place.
+// 0x7100d27650
+void Unk_d27650(void* a0, void* a1, u32 a2, u32 a3, bool a4, bool a5) {
+    const auto& character = *static_cast<const Unk_239a418_Ref<Unk_d21110_Character>*>(a0);
+    const float32x4_t& place = *static_cast<const float32x4_t*>(a1);
+    if (character.m_ptr == nullptr)
+        return;
+    const float32x4_t rotation = character.m_ptr->field_a0;
+    float32x4_t position = character.m_ptr->field_b0;
+    Unk_d21110_Joint* head =
+        Unk_d21110_Head(Unk_d21110_AsModelOwner(character.m_ptr->field_400->field_60));
+    if (head != nullptr) {
+        Unk_cfa610_Model* model = head->field_120;
+        s32 index = head->field_128->field_40;
+        Unk_612f70(model, index);
+        const Unk_d21110_Joint* joint = &model->field_1b8[index];
+        float32x4_t zero = vdupq_n_f32(0.0f);
+        float32x4_t x = joint->field_a0[0];
+        float32x4_t y = joint->field_a0[1];
+        float32x4_t z = joint->field_a0[2];
+        float32x4_t w = joint->field_a0[3];
+        position = position + (w + vfmaq_f32(vfmaq_f32(x * zero, zero, y), zero, z));
+    }
+    const float32x4_t front = {0.0f, 0.0f, 1.0f, 0.0f};
+    float32x4_t way = Unk_Normalize(place - position);
+    float32x4_t between = Unk_d27650_Between(character.m_ptr->Unk_GetRows().z, front);
+    float32x4_t axis = Unk_Cross(front, Unk_Rotate(way, between));
+    const f32 signX = axis[1] > 0.0f ? -1.0f : 1.0f;
+    const f32 signY = axis[0] > 0.0f ? -1.0f : 1.0f;
+    float32x4_t flat = Unk_Normalize(vsetq_lane_f32(0.0f, place - position, 1));
+    float32x4_t faced = Unk_Rotate(front, rotation);
+    const f32 round = Unk_d27650_Angle(flat, faced);
+    way = Unk_Normalize(place - position);
+    const f32 up = signY * Unk_d27650_Angle(way, Unk_Normalize(Unk_d27650_Level(way)));
+    const f32 tilt = a4 ? up : 0.0f;
+    Unk_d27650_Set(character, a2, a3, a4, a5, signX * round, tilt);
+}
+
+// Turns the look of the character with an ID to a place.
+// 0x7100d21a30
+void Unk_d21a30(const s64& id, const float32x4_t& place, u32 a2, u32 a3, bool a4, bool a5) {
+    Unk_239a418_Ref<Unk_d21110_Character> character = Unk_d21110_FindCharacter(id);
+    if (character.m_ptr != nullptr) {
+        Unk_d27650(Unk_ByValue(Unk_239a418_Ref<Unk_d21110_Character>(character)),
+                   const_cast<float32x4_t*>(&place), a2, a3, a4, a5);
+    }
 }
