@@ -52,7 +52,7 @@ struct Unk_2399f88 {
     virtual void vf1();
     Unk_2399f88() {}
 };
-void Unk_e7e5e0(void*);
+void Unk_e7e5e0(Unk_23f44d8*);
 
 // 0x7100e7d2b0
 Unk_23f44d8::~Unk_23f44d8() {

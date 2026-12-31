@@ -530,7 +530,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 void Unk_eb8990(Unk_23f6328*, const Unk_eb8930_Params&, const Unk_eb8990_Params&);
 void Unk_11061d0_set(Unk_11061d0*);
 void Unk_1106200_set(Unk_1106200*, const Unk_1106200_arg1*);
-void Unk_e7e5e0(void*);
+void Unk_e7e5e0(Unk_23f44d8*);
 extern "C" void* memset(void*, int, unsigned long);
 bool Unk_1376420(u32, u64);
 void* Unk_105b2c0_get();
@@ -739,7 +739,7 @@ Unk_23f6c80::~Unk_23f6c80() {
     }
     reinterpret_cast<Unk_23a7fc0*>(field_1270)->~Unk_23a7fc0();
     new (reinterpret_cast<u8*>(this) + 0x5d0) Unk_23f44d8;
-    Unk_e7e5e0(field_5d0);
+    Unk_e7e5e0(reinterpret_cast<Unk_23f44d8*>(field_5d0));
     v0 = 0;
     for (;;) {
         p5 = reinterpret_cast<Unk_ec2fc0_S0*>(reinterpret_cast<u8*>(this) + v0);
