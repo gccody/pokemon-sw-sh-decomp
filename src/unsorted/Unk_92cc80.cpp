@@ -29,9 +29,63 @@ struct Unk_92cc80_Data {
 };
 PKMN_OFFSET_ASSERT(Unk_92cc80_Data, field_88, 0x88);
 
+// The item's panes.
 struct Unk_92cc80_List {
-    u64 field_0[16] = {};
-    u32 field_80 = 0;
+    void* field_0 = nullptr;
+    void* field_8 = nullptr;
+    u64 field_10 = 0;
+    u64 field_18 = 0;
+    Unk_12b1550_Parts field_20{};
+};
+PKMN_SIZE_ASSERT(Unk_92cc80_List, 0x88);
+
+// Its animations.
+struct Unk_92cc80_Animations {
+    u64 field_0 = 0;
+    u64 field_8 = 0;
+    u64 field_10 = 0;
+    u64 field_18 = 0;
+    u64 field_20 = 0;
+    u64 field_28 = 0;
+    u64 field_30 = 0;
+    u64 field_38 = 0;
+};
+
+// What a Pokémon's icon is made from: its part of the layout and its place.
+struct Unk_8f3750_Setup {
+    Unk_12b1550_Parts field_0{};
+    s32 field_64 = -1;
+};
+PKMN_SIZE_ASSERT(Unk_8f3750_Setup, 0x68);
+
+// The icon.
+class Unk_23bd490 final {
+public:
+    Unk_23bd490(void* a, void* b) : field_8(a), field_10(b) {}
+    virtual ~Unk_23bd490() {}
+    virtual void vf2();
+
+    void* field_8;
+    void* field_10;
+    Unk_8f3750_Setup field_18;
+    u64 field_80[10] = {};
+};
+PKMN_SIZE_ASSERT(Unk_23bd490, 0xd0);
+
+// As Unk_23f4660_Deleter, but the memory is freed as a plain pointer: made one before the
+// allocator is read, it keeps the addresses of the three fields in registers (0x710092e840).
+struct Unk_92e840_Deleter {
+    template <class T>
+    void operator()(T* p) const {
+        p->~T();
+        Unk_Free(p);
+    }
+
+    void Unk_Free(void* memory) const { field_0->Unk_Free(memory, field_8, field_10); }
+
+    Unk_239a418_Allocator* field_0;
+    u64 field_8;
+    u64 field_10;
 };
 
 // An item (vtable 0x71023bf7b8).
@@ -44,8 +98,8 @@ public:
     void* field_10;
     Unk_92cc80_Data field_18;
     Unk_92cc80_List field_a8;
-    u64 field_130[8] = {};
-    std::unique_ptr<u64, Unk_23f4660_Deleter> field_170;
+    Unk_92cc80_Animations field_130;
+    std::unique_ptr<Unk_23bd490, Unk_92e840_Deleter> field_170;
     Unk_239a418_Ref<Unk_239a418> field_190;
     Unk_239a418_Ref<Unk_239a418> field_198;
 };
@@ -70,7 +124,7 @@ using Unk_23bf7b8_Ptr = std::unique_ptr<Unk_23bf7b8, Unk_92cc80_Deleter>;
 void Unk_92e6a0(void*);
 class Unk_92cc80_View;
 void Unk_92d230(Unk_92cc80_View* self, Unk_92cc80_Data* data, u32 index);
-void Unk_92e840(void*, void*);
+void Unk_92e840(Unk_23bf7b8* self, const Unk_92cc80_Data* data);
 
 inline Unk_23bf7b8_Ptr Unk_23bf7b8_Make(Unk_239a418_Allocator* allocator, void* a, void* b) {
     void* p = allocator->vf2(sizeof(Unk_23bf7b8), 8);
@@ -432,4 +486,87 @@ void Unk_92d8f0(Unk_92cc80_View* self,
     }
     Unk_17919c0_set(static_cast<Unk_17919c0*>(self->field_700));
     Unk_17919c0_set(static_cast<Unk_17919c0*>(self->field_708));
+}
+
+void Unk_8f3750(void* icon, void* setup);
+Unk_239a418_Allocator* Unk_e7f7f0(void* self);
+void* Unk_fb7470(void* parts, void* key);
+void Unk_67d450(Unk_239a418* messages, u64* key, Unk_239a418* text);
+
+inline void* Unk_92e840_Parts(Unk_23f4760* view) {
+    return *reinterpret_cast<void**>(reinterpret_cast<u8*>(view) + 0x1b0);
+}
+
+inline void* Unk_92e840_FindList(Unk_23f4760* view, const u64& name) {
+    return Unk_14aad40(static_cast<Unk_14aaec0_Parts*>(Unk_92e840_Parts(view)), name);
+}
+
+inline void* Unk_92e840_Find(Unk_23f4760* view, u64 name) {
+    if (name == Unk_5cfaf0_Name::Hash("") || name == 0) {
+        return nullptr;
+    }
+    void* parts = Unk_92e840_Parts(view);
+    u64 key = name;
+    return Unk_fb7470(parts, &key);
+}
+
+// Puts a message in a text, if there are both.
+inline void Unk_92e840_SetText(const Unk_239a418_Ref<Unk_239a418>& messages,
+                               const u64& name,
+                               Unk_239a418_Ref<Unk_239a418> text) {
+    if (name != 0 && messages.m_ptr != nullptr) {
+        u64 key = name;
+        Unk_67d450(messages.m_ptr, &key, text.m_ptr);
+    }
+}
+
+template <class T, class... Args>
+inline std::unique_ptr<T, Unk_92e840_Deleter> Unk_92e840_Make(Unk_239a418_Allocator* allocator,
+                                                              Args&&... args) {
+    void* p = allocator->vf2(sizeof(T), alignof(T));
+    T* icon;
+    {
+        Unk_2771620_Scope scope(allocator);
+        icon = ::new (p) T(std::forward<Args>(args)...);
+    }
+    icon->vf2();
+    return std::unique_ptr<T, Unk_92e840_Deleter>(
+        icon, Unk_92e840_Deleter{allocator, sizeof(T), alignof(T)});
+}
+
+// 0x710092e840
+void Unk_92e840(Unk_23bf7b8* self, const Unk_92cc80_Data* data) {
+    Unk_23f4760* view = static_cast<Unk_23f4760*>(self->field_10);
+    self->field_18 = *data;
+    const Unk_12b1550_Parts& parts = self->field_18.field_8;
+    self->field_a8.field_0 = Unk_92e840_FindList(view, parts.Pane("P_plus_00"));
+    self->field_a8.field_8 = Unk_92e840_Find(view, parts.Pane("L_cursor00"));
+    self->field_a8.field_10 = parts.Pane("T_poke_00");
+    self->field_a8.field_18 = parts.Pane("T_player_00");
+    self->field_a8.field_20 = parts.Sub2(Unk_12b1550_Name::Literal("L_seibetsu_00"));
+    self->field_130.field_0 = parts.Anime("me");
+    self->field_130.field_8 = parts.Anime("pattern_effect");
+    self->field_130.field_10 = parts.Anime("player");
+    self->field_130.field_28 = parts.Anime("hinshi");
+    self->field_130.field_30 = parts.Anime("select");
+    self->field_130.field_38 = parts.Anime("unselect");
+    {
+        const Unk_12b1550_Parts cursor = parts.Sub2(Unk_12b1550_Name::Literal("L_cursor00"));
+        self->field_130.field_18 = cursor.Anime("keep");
+        self->field_130.field_20 = cursor.Anime("select");
+    }
+    if (self->field_190.m_ptr != nullptr) {
+        Unk_92e840_SetText(self->field_18.field_70, self->field_18.field_78[0], self->field_190);
+    }
+    if (self->field_198.m_ptr != nullptr) {
+        Unk_92e840_SetText(self->field_18.field_70, self->field_18.field_78[1], self->field_198);
+    }
+    Unk_8f3750_Setup setup;
+    setup.field_0 = data->field_8.Sub2(Unk_12b1550_Name::Literal("L_pokeicon_00"));
+    setup.field_64 = data->field_88;
+    if (strlen(setup.field_0.field_0.field_0) != 0) {
+        self->field_170 =
+            Unk_92e840_Make<Unk_23bd490>(Unk_e7f7f0(self), self->field_8, self->field_10);
+        Unk_8f3750(self->field_170.get(), &setup);
+    }
 }
