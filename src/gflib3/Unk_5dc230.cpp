@@ -2,46 +2,10 @@
 // What follows an object's joint and hangs another object from it (Unk_2399e38): what it's told to
 // follow, and how it's kept in place. Placeholder names: rename once the classes are known.
 #include "gflib3/Unk_2399e38.h"
+#include "gflib3/Unk_27771c8.h"
 #include "gflib3/Unk_Frame.h"
-#include "gflib3/Unk_Lock.h"
 #include "gflib3/Unk_MatrixMath.h"
 #include "gflib3/Unk_VectorMath.h"
-
-class Unk_27771d8 {
-public:
-    static const Unk_239a418_Type* Unk_GetType();
-};
-// The scene that an object is in, or anything else with a place: its matrix, and the rotation, the
-// position and the scale it's made from when one of them has changed.
-class Unk_27771c8 : public Unk_239a418 {
-public:
-    static const Unk_239a418_Type* Unk_GetType() {
-        static Unk_239a418_Type type(Unk_27771d8::Unk_GetType());
-        return &type;
-    }
-
-    const Unk_2399d08_Matrix& Unk_GetMatrix() {
-        if (field_c0) {
-            const Unk_Rows rows = Unk_RowsOf(field_a0, field_d0);
-            field_60 = {{{rows.x}, {rows.y}, {rows.z}, {field_b0}}};
-            field_c0 = false;
-        }
-        return field_60;
-    }
-    void Unk_SetMatrix(const Unk_2399d08_Matrix& matrix) {
-        field_60 = matrix;
-        field_c0 = false;
-    }
-
-    Unk_2399d08_Matrix field_60;
-    float32x4_t field_a0;
-    float32x4_t field_b0;
-    bool field_c0;
-    float32x4_t field_d0;
-};
-PKMN_OFFSET_ASSERT(Unk_27771c8, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_27771c8, field_c0, 0xc0);
-PKMN_OFFSET_ASSERT(Unk_27771c8, field_d0, 0xd0);
 
 // 0x71005dbd20
 void Unk_5dbd20(void* self, void* first, void* second);
@@ -66,14 +30,6 @@ inline Unk_27771c8* Unk_GetScene(const Unk_2399d08* object) {
     if (!Unk_IsKind(interface->vf_type(), Unk_27771c8::Unk_GetType()))
         return nullptr;
     return reinterpret_cast<Unk_27771c8*>(reinterpret_cast<u8*>(interface) - 0x50);
-}
-
-// A reference to what a handle leads to, if it's there and a T.
-template <class T>
-inline Unk_239a418_Ref<T> Unk_LockRef(const Unk_239a418_Ref<Unk_239a418_Handle>& ref) {
-    if (ref.m_ptr == nullptr)
-        return Unk_239a418_Ref<T>();
-    return Unk_Lock<T>(ref.m_ptr);
 }
 
 // The matrix that takes back what another did.
