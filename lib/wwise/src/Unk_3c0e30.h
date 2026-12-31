@@ -37,11 +37,19 @@ struct Unk_3c0e30_Item {
     f32 field_c;
     f32 field_10;
     f32 field_14;  // radius
+
+    Unk_3c0e30_Item& operator=(const Unk_3c0e30_Item& other) {
+        field_0 = other.field_0;
+        field_c = other.field_c;
+        field_10 = other.field_10;
+        field_14 = other.field_14;
+        return *this;
+    }
 };
 PKMN_OFFSET_ASSERT(Unk_3c0e30_Item, field_c, 0xc);
 PKMN_SIZE_ASSERT(Unk_3c0e30_Item, 0x18);
 
-typedef Unk_Array<Unk_3c0e30_Item, Unk_Pool2381488> Unk_3c0e30_Array;
+typedef Unk_Array<Unk_3c0e30_Item, Unk_Pool2381488, 4> Unk_3c0e30_Array;
 
 struct Unk_3c0e30_T {
     u32 field_0;  // number of points and one
