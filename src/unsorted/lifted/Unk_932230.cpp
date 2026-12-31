@@ -429,7 +429,10 @@ void Unk_92e1a0_call(Unk_92e1a0*, bool);
 void Unk_8ed2e0_call(void*, void*);
 void Unk_e807f0_call(Unk_e807f0*, bool);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-void Unk_92d8f0(void*, void*, u64, u32, u32, u32, u32, u32, bool);
+class Unk_92cc80_View;
+class Unk_23b9048;
+struct Unk_92d8f0_Data;
+void Unk_92d8f0(Unk_92cc80_View*, Unk_23b9048*, Unk_92d8f0_Data*, u32, u32, u32, bool, bool, bool);
 void Unk_92e140(void*);
 
 // 0x7100932230
@@ -495,7 +498,8 @@ void Unk_932230(void* a0) {
     Unk_932230_S1* p18 = p2->field_370;
     void* p19 = p2->field_380;
     bool v2 = self->field_8c;
-    Unk_92d8f0(p17, p18, reinterpret_cast<u64>(p19), r4, 0, r2, 0, 1, v2);
+    Unk_92d8f0(reinterpret_cast<Unk_92cc80_View*>(p17), reinterpret_cast<Unk_23b9048*>(p18),
+               static_cast<Unk_92d8f0_Data*>(p19), r4, 0, r2, 0, 1, v2);
     Unk_23bf6a8* p20 = self->field_80;
     Unk_92e140(p20);
 }
