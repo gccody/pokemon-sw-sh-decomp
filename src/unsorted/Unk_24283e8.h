@@ -58,11 +58,12 @@ struct Unk_1269010_Data {
     u32 field_68 = 0;
     bool field_6c = false;
     u32 field_70 = 0;
-    Unk_c6e010_Callable field_80{Unk_c6e010_Words(&Unk_a75fe0_update,
-                                                  &Unk_a75ff0_update,
-                                                  &Unk_a76000_update,
-                                                  &Unk_a76010_update),
-                                 Unk_1269010_Nothing()};
+    Unk_c6e010_Callable field_80{
+        {reinterpret_cast<void*>(&Unk_a75fe0_update),
+         reinterpret_cast<void (*)(void*)>(&Unk_a75ff0_update),
+         reinterpret_cast<void (*)(const void*, void*)>(&Unk_a76000_update),
+         reinterpret_cast<void (*)(void*, void*)>(&Unk_a76010_update)},
+        Unk_1269010_Nothing()};
     u32 field_100 = 0;
     Unk_c6e010_Callable field_110;
     Unk_c6e010_Callable field_190;
