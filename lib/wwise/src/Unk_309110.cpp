@@ -25,7 +25,7 @@ struct Unk_309110_Arg {
     u32 field_4;
     s32 field_8;
 };
-struct Unk_309110_Change {
+struct Unk_3bd6b0 {
     u8 _0[0x18];
     s32 field_18;
 };
@@ -46,8 +46,8 @@ struct Unk_309110_Self {
     virtual void vf13();
     u8 _8[0x20];
     u8 field_28[0x10];
-    Unk_309110_Change* field_38;
-    Unk_309110_Change* field_40;
+    Unk_3bd6b0* field_38;
+    Unk_3bd6b0* field_40;
     u8 _48[8];
     f32 field_50;
     u8 _54[4];
@@ -60,7 +60,7 @@ PKMN_OFFSET_ASSERT(Unk_309110_Self, field_50, 0x50);
 PKMN_OFFSET_ASSERT(Unk_309110_Self, field_58, 0x58);
 PKMN_OFFSET_ASSERT(Unk_309110_Self, field_5a, 0x5a);
 
-void Unk_3be290(void* self, void* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
+void Unk_3be290(void* self, Unk_3bd6b0* change, u64 prop, f32 a6, u32 a3, u32 a4, u32 a5);
 void* Unk_3bdd90(Unk_3bdca0* self, Unk_3bdd90_Params* params, bool paused, u32 kind);
 extern void* Unk_24bbbe8;
 extern u16 Unk_2382e78;
@@ -74,7 +74,7 @@ void Unk_309110(Unk_310160_T* a0, Unk_309110_Arg* time) {
         Unk_3be290(Unk_24bbbe8, self->field_38, 0x1000000, 1.0f, time->field_0, time->field_4, 0);
     } else if (time->field_0 > 0) {
         Unk_3bdd90_Params params(self->field_28, 0x1000000, 0.0f, 1.0f, time->field_0, time->field_4);
-        self->field_38 = static_cast<Unk_309110_Change*>(Unk_3bdd90(static_cast<Unk_3bdca0*>(Unk_24bbbe8), &params, true, 0));
+        self->field_38 = static_cast<Unk_3bd6b0*>(Unk_3bdd90(static_cast<Unk_3bdca0*>(Unk_24bbbe8), &params, true, 0));
         if (self->field_38 == nullptr) {
             self->vf12(params.field_8, params.field_14, true);
         } else if (time->field_8 != 0) {
@@ -96,7 +96,7 @@ void Unk_309480(void* a0, void* a1, bool a2) {
             Unk_3be290(Unk_24bbbe8, self->field_40, 0x8000000, 1.0f, time->field_0, time->field_4, 0);
         } else if (time->field_0 > 0) {
             Unk_3bdd90_Params params(self->field_28, 0x8000000, self->field_50, 1.0f, time->field_0, time->field_4);
-            self->field_40 = static_cast<Unk_309110_Change*>(Unk_3bdd90(static_cast<Unk_3bdca0*>(Unk_24bbbe8), &params, true, 0));
+            self->field_40 = static_cast<Unk_3bd6b0*>(Unk_3bdd90(static_cast<Unk_3bdca0*>(Unk_24bbbe8), &params, true, 0));
             if (self->field_40 == nullptr)
                 self->vf12(params.field_8, params.field_14, true);
         } else {

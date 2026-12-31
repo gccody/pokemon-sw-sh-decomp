@@ -79,7 +79,8 @@ void Unk_389590(void*);
 void Unk_3047c0(s32, void*);
 extern u32 Unk_237e820;
 void Unk_38c410(void*, bool, u64, u64, u32);
-void Unk_3be290(void*, void*, u64, f32, u32, u32, u32);
+struct Unk_3bd6b0;
+void Unk_3be290(void*, Unk_3bd6b0*, u64, f32, u32, u32, u32);
 extern void* Unk_24bbbe8;
 
 // 0x710038ab60
@@ -157,7 +158,7 @@ void Unk_38c220(Unk_3c44e0_Ctx* a0, Unk_23837d0_Transition* a1, bool a2) {
             }
             void* p0 = self->field_1e8;
             if (p0 != nullptr) {
-                Unk_3be290(Unk_24bbbe8, p0, 0x8000000, 1.0f, 0, 4, 0);
+                Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(p0), 0x8000000, 1.0f, 0, 4, 0);
                 return;
             }
             self->field_21c = 0x3f800000;
@@ -175,7 +176,7 @@ void Unk_38c220(Unk_3c44e0_Ctx* a0, Unk_23837d0_Transition* a1, bool a2) {
     }
     void* p1 = self->field_1e8;
     if (p1 != nullptr) {
-        Unk_3be290(Unk_24bbbe8, p1, 0x8000000, 1.0f, 0, 4, 0);
+        Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(p1), 0x8000000, 1.0f, 0, 4, 0);
         return;
     }
     self->field_21c = 0x3f800000;

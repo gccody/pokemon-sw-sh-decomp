@@ -979,7 +979,7 @@ void Unk_237ff98::Unk_355510(u32 id, u32 a2, u32 a3, u32 prop) {
             void* change = item.field_8.field_10;
             item.field_8.field_1c = true;
             if (change != nullptr) {
-                Unk_3be290(Unk_24bbbe8, change, prop, 0.0f, a2, a3, 0);
+                Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(change), prop, 0.0f, a2, a3, 0);
             } else {
                 Unk_237ff98_Item28_8* user = item.User();
                 if (a2 != 0 && item.field_8.field_18 != 0.0f) {
@@ -1037,7 +1037,7 @@ void Unk_237ff98::Unk_3552e0(u32 id, f32 target, u32 a3, u32 a4, u32 prop) {
     void* change = item->field_10;
     item->field_1c = false;
     if (change != nullptr) {
-        Unk_3be290(Unk_24bbbe8, change, prop, target, a3, a4, 2);
+        Unk_3be290(Unk_24bbbe8, static_cast<Unk_3bd6b0*>(change), prop, target, a3, a4, 2);
     } else if (a3 != 0 && item->field_18 != target) {
         Unk_3bdd90_Params params;
         params.field_0 = item;
