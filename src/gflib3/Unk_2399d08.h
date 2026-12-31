@@ -7,6 +7,8 @@
 
 #include "gflib3/Unk_5db1b0.h"
 
+struct Unk_5cfaf0_Name;
+
 struct Unk_2399d08_Vector {
     float32x4_t field_0;
 };
@@ -53,8 +55,9 @@ public:
 
     const Unk_239a418_Type* vf_type() override { return Unk_GetType(); }
 
-    // The matrix, made again from +0xc0 when that has changed (+0xf0).
-    virtual Unk_2399d08_Matrix vf14() {
+    // The matrix, made again from +0xc0 when that has changed (+0xf0). A model gives a joint's
+    // (Unk_618c70).
+    virtual Unk_2399d08_Matrix vf14(u32 joint) {
         if (field_f0) {
             field_80 = Unk_65cdb0(&field_c0);
             field_f0 = 0;
@@ -63,7 +66,7 @@ public:
     }
     // A joint's place, and the joint with a name.
     virtual Unk_2399d08_Matrix vf15(u32 joint) { return Unk_59b970(this); }
-    virtual u32 vf16(u64 name) { return 0; }
+    virtual u32 vf16(const Unk_5cfaf0_Name& name) { return 0; }
 
     Unk_2399d08_Matrix field_80;
     Unk_2399d08_Fieldc0 field_c0;
