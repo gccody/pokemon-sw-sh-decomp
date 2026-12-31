@@ -13,7 +13,6 @@
 
 struct Unk_c63670;
 struct Unk_c63690;
-struct Unk_cfa610_Model;
 void Unk_c63670_set(const Unk_c63670* self, bool value);
 bool Unk_c63690_check(const Unk_c63690* self);
 s32 Unk_612ef0(const Unk_cfa610_Model* model, const Unk_5cfaf0_Name& name);
@@ -23,13 +22,6 @@ template <class T>
 struct Unk_59bee0_Tag {};
 template <class T>
 T* Unk_59bee0(Unk_27771c8* owner, const Unk_59bee0_Tag<T>& tag);
-
-class Unk_239ca40 {
-public:
-    u8 _0[0x350];
-    Unk_cfa610_Model* field_350;
-};
-PKMN_OFFSET_ASSERT(Unk_239ca40, field_350, 0x350);
 
 inline bool Unk_IsPushed(const Unk_23ef5a8_Request* request) {
     return request != nullptr && request->Unk_IsPushed();
