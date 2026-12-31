@@ -132,7 +132,7 @@ struct Unk_785900_Self {
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(u32, f64);
+    virtual void* vf10(u32);
     u8 _8[0x80];
     u8 field_88;
 };
@@ -244,7 +244,7 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 void Unk_76f6c0(void*, Unk_23a7aa8&);
-f64 Unk_7691d0(void*, u32);
+void Unk_7691d0(void*, u32);
 u64 Unk_785ce0(u64, u16);
 extern u64 Unk_27cecf0;
 Unk_7871c0_Local38 Unk_7872d0(void*, Unk_762930*, Unk_762930*, const Unk_7871c0_Arg&);
@@ -392,20 +392,10 @@ void Unk_784d90(void* a0) {
 }
 
 // 0x7100785900
-void Unk_785900(void* a0, u32 a1, f64 a2) {
+void Unk_785900(void* a0, u32 a1) {
     Unk_785900_Self* self = static_cast<Unk_785900_Self*>(a0);
-    u8 v0 = self->field_88;
-    if (v0 == 0) {
-        return;
-    }
-    u32 v1 = 0;
-    f64 v2 = a2;
-    do {
-        f64 r0 = Unk_7691d0(self->vf10(v1, v2), a1);
-        u32 v3 = v1 + 1;
-        v1 = v3;
-        v2 = r0;
-    } while (v0 != v1);
+    for (u32 i = 0, count = self->field_88; i < count; ++i)
+        Unk_7691d0(self->vf10(i), a1);
 }
 
 // 0x71007863b0

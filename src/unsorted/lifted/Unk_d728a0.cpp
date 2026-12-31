@@ -154,7 +154,8 @@ PKMN_OFFSET_ASSERT(Unk_27dd6e4_Data, field_1a4, 0x1a4);
 PKMN_OFFSET_ASSERT(Unk_27dd6e4_Data, field_1ac, 0x1ac);
 PKMN_OFFSET_ASSERT(Unk_27dd6e4_Data, field_1b4, 0x1b4);
 void Unk_135a4b0(void*, u64, u32);
-void Unk_eaef70(u64, void*);
+struct Unk_239a418;
+void Unk_eaef70(void*, Unk_239a418_Ref<Unk_239a418> player);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern u64 Unk_24ba6e8;
@@ -180,25 +181,12 @@ void Unk_d728a0(void* a0) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p1->field_48)->vf2();
     }
     if (self->field_98 == 1) {
-        u64 v1;
-        u32 v2;
-        if (self->field_b8 != 0) {
-            u32 v0 = self->field_ac;
-            v1 = 0x8e8a2466355c8314;
-            v2 = v0;
-            Unk_135a4b0(p1, v1, v2);
-            u64 v3 = Unk_24ba6e8;
-            Unk_239a418_Ref<Unk_d728a0_Local28_0> l0((p0));
-            Unk_eaef70(v3, &l0);
-        } else {
-            u32 v4 = self->field_a8;
-            v1 = 0x4a053a780d987d50;
-            v2 = v4;
-            Unk_135a4b0(p1, v1, v2);
-            u64 v5 = Unk_24ba6e8;
-            Unk_239a418_Ref<Unk_d728a0_Local28_0> l1((p0));
-            Unk_eaef70(v5, &l1);
-        }
+        if (self->field_b8 != 0)
+            Unk_135a4b0(p1, 0x8e8a2466355c8314, self->field_ac);
+        else
+            Unk_135a4b0(p1, 0x4a053a780d987d50, self->field_a8);
+        Unk_eaef70(reinterpret_cast<void*>(Unk_24ba6e8),
+                   Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(p0)));
     }
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_1b8_48*>(&p1->field_48)->vf3();
