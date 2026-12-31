@@ -60,9 +60,8 @@ struct Unk_939230_Self;
 void Unk_9394d0(Unk_939230_Self* self, void* text, bool on, u32 mode);
 
 // 0x710098a570
-void Unk_23c4ef0_Scene::Unk_98a570(u64 arg1, bool arg2) {
-    Unk_9394d0(reinterpret_cast<Unk_939230_Self*>(Unk_98a420_Sub58(this)),
-               reinterpret_cast<void*>(arg1), arg2, 0);
+void Unk_23c4ef0_Scene::Unk_98a570(void* text, bool arg2) {
+    Unk_9394d0(reinterpret_cast<Unk_939230_Self*>(Unk_98a420_Sub58(this)), text, arg2, 0);
 }
 
 void Unk_939600_call(void* self, u64 arg1, bool arg2);

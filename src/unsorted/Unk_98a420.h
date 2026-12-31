@@ -108,7 +108,7 @@ PKMN_OFFSET_ASSERT(Unk_98a950_Self, field_10, 0x10);
 struct Unk_23c4ef0_Scene {
     void Unk_98a440(bool arg1, u32 arg2);
     void Unk_98a530(u64 arg1, bool arg2);
-    void Unk_98a570(u64 arg1, bool arg2);
+    void Unk_98a570(void* text, bool arg2);
     void Unk_98a5b0(u64 arg1, bool arg2);
     void Unk_98a5f0(u64 arg1, bool arg2);
     void Unk_98a630(u64 arg1, bool arg2);

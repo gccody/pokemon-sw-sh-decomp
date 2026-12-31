@@ -375,19 +375,8 @@ void Unk_23c41f8::vf7(s32) {
     }
 }
 
-// vtable 0x71023c42c0: counts its steps, done after the eleventh.
-class Unk_23c42b0 : public Unk_23c44f8 {
-public:
-    Unk_23c42b0();
-
-    void vf7(s32 arg) override;
-
-    s32 field_80;
-};
-static_assert(sizeof(Unk_23c42b0) == 0x88, "Unk_23c42b0");
-
 // 0x71009942f0
-Unk_23c42b0::Unk_23c42b0() : field_80(0) {}
+Unk_23c42b0::Unk_23c42b0(Unk_23c4ef0_Owner*) : field_80(0) {}
 
 // 0x7100994330
 void Unk_23c42b0::vf7(s32) {

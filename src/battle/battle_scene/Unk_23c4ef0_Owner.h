@@ -561,17 +561,17 @@ public:
     virtual void vf273();
     virtual void vf274();
     virtual void vf275();
-    virtual void vf276();
+    virtual u8 vf276();
     virtual void vf277();
-    virtual void vf278();
+    virtual u8 vf278(u32 arg1);
     virtual void vf279();
     virtual void vf280();
     virtual u32 vf281(u8 arg1, u32 arg2);
-    virtual void vf282();
+    virtual u8 vf282(u32 position);
     virtual void vf283();
     virtual void vf284();
     virtual void vf285();
-    virtual void vf286();
+    virtual u16 vf286(u8 arg1);
     virtual void vf287();
     virtual void vf288();
     virtual void vf289();
@@ -613,10 +613,10 @@ public:
     virtual void vf325();
     virtual void* vf326();
     virtual void vf327();
-    virtual void vf328();
+    virtual const u8* vf328(u8 arg1);
     virtual void vf329();
     virtual void vf330();
-    virtual void vf331();
+    virtual u8 vf331();
     virtual void vf332();
     virtual void vf333();
     virtual void vf334();
@@ -712,7 +712,9 @@ public:
     void* field_5b8;
     void* field_5c0;
     Unk_23c4ef0_Scene* field_5c8;
-    u8 _5d0[0x640 - 0x5d0];
+    u8 _5d0[0x628 - 0x5d0];
+    void* field_628;  // the message's text
+    u8 _630[0x640 - 0x630];
     Unk_23c4ef0_Groups* field_640;
     u8 _648[0x660 - 0x648];
     Unk_23c4ef0_Groups* field_660;
@@ -754,7 +756,8 @@ public:
     u8 _1f32;
     bool field_1f33;  // rules out the rows with "isDistCamExcept"
     u32 field_1f34;
-    u8 _1f38[0x1f40 - 0x1f38];
+    u8 field_1f38;
+    u8 _1f39[0x1f40 - 0x1f39];
     Unk_23c4ef0_Range field_1f40[3];
     u8 _1f70[0x1fe8 - 0x1f70];
     u32 field_1fe8;
@@ -774,6 +777,7 @@ PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_548, 0x548);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_580, 0x580);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_5b8, 0x5b8);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_5c8, 0x5c8);
+PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_628, 0x628);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_640, 0x640);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_660, 0x660);
 PKMN_OFFSET_ASSERT(Unk_23c4ef0_Owner, field_6a0, 0x6a0);

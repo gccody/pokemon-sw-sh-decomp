@@ -164,12 +164,25 @@ public:
 static_assert(sizeof(Unk_23c41f8) == 0x90, "Unk_23c41f8");
 PKMN_OFFSET_ASSERT(Unk_23c41f8, field_8c, 0x8c);
 
+// vtable 0x71023c42c0: counts its steps, done after the eleventh.
+class Unk_23c42b0 : public Unk_23c44f8 {
+public:
+    // 0x71009942f0
+    explicit Unk_23c42b0(Unk_23c4ef0_Owner* owner);
+
+    void vf7(s32 arg) override;
+
+    s32 field_80;
+};
+static_assert(sizeof(Unk_23c42b0) == 0x88, "Unk_23c42b0");
+
 // What the view system holds at +0x5c8.
 struct Unk_23c4ef0_Scene {
     void Unk_98a1c0();
     void Unk_98a1e0(u8 arg1, u8 arg2, s32 arg3);
     void Unk_98a230();
     void Unk_98a290(u8 arg1, u32 arg2, bool arg3);
+    void Unk_98a570(void* text, bool arg2);
     void Unk_98a8b0();
     void Unk_98aa50(u64 flags);
 };

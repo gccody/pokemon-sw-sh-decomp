@@ -553,7 +553,7 @@ void Unk_9b3a70(Unk_9b34e0_Self* self, bool arg1) {
         Unk_27d6bc0 = 0x431;
     }
     self->field_16f4 = 0;
-    self->field_5c8->Unk_98a570(self->field_628, arg1);
+    self->field_5c8->Unk_98a570(reinterpret_cast<void*>(self->field_628), arg1);
 }
 
 // 0x71009b3ab0
