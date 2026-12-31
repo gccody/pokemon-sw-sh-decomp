@@ -54,8 +54,7 @@ Unk_106fa30_Return Unk_106fa30() {
     Unk_106fa30_Return result;
     const Unk_24ba4e0_Type* data = Unk_24ba4e0;
     Unk_239a418_Ref2<Unk_2432540>(data->field_1e8.m_ptr).m_ptr->Unk_136b530(result.field_0);
-    result.field_1c = Unk_136b580_getField105(
-                          reinterpret_cast<const Unk_2432540*>(Unk_106fa30_Player().m_ptr)) != 0;
+    result.field_1c = Unk_136b580_getField105(Unk_106fa30_Player().m_ptr) != 0;
     result.field_20 = PKMN_SW_SH(0, 1);
     result.field_24 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(
         Unk_239a418_Ref2<Unk_2432540>(data->field_1e8.m_ptr).m_ptr));

@@ -73,7 +73,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_af88a0(void* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
+                    *arg1 = Unk_136b580_getField105(object);
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }
@@ -97,7 +97,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_afe380(void* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
+                    *arg1 = Unk_136b580_getField105(object);
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }
@@ -123,7 +123,7 @@ Unk_239a418_Ref<Unk_23a0e68> Unk_b17fd0(Unk_23ce028* self, u8* arg1, u8* arg2) {
                     Unk_239a418_Ref<Unk_23a0e68> made(
                         Unk_New().Create<Unk_23a0e68>(allocator, 0xd));
                     object->Unk_136b520(made.Get());
-                    *arg1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(object));
+                    *arg1 = Unk_136b580_getField105(object);
                     *arg2 = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(object));
                     return made;
                 }

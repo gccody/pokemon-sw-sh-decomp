@@ -115,7 +115,7 @@ void Unk_1331ed0(void* a0, void* a1) {
     Unk_784e40(p1_->field_18, self->field_2b6);
     self->field_aca = pkmn::GetVersion();
     self->field_acb = Unk_7c2280();
-    self->field_acc = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p0.m_ptr));
+    self->field_acc = Unk_136b580_getField105(p0.m_ptr);
     self->field_acd = Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(p0.m_ptr));
     self->field_ace = false;
 }

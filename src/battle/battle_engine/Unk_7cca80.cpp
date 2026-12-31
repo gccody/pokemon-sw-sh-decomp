@@ -24,7 +24,7 @@ bool Unk_7cce80(void* main, u8 position, u8 other);
 // 0x71007cca80
 void Unk_7cca80(const Unk_7c2d80_Main* self, Unk_7cca80_Client* entry) {
     entry->field_28 = 0;
-    u8 kind = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(entry->field_0.m_ptr));
+    u8 kind = Unk_136b580_getField105(entry->field_0.m_ptr);
     entry->field_2d = kind;
     entry->field_2a = kind != 0;
     Unk_23a0e68* object = Unk_New().Create<Unk_23a0e68>(self->field_60, 0xd);

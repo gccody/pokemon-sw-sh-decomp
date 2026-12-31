@@ -53,8 +53,7 @@ bool Unk_fdcee0(void* a0) {
         u8 value =
             Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(player.field_0->field_8));
         Unk_fd84f0_setSlot(
-            self->field_98, i, name, value,
-            Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.field_0->field_8)),
+            self->field_98, i, name, value, Unk_136b580_getField105(player.field_0->field_8),
             Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.field_0->field_8)));
     }
     return true;

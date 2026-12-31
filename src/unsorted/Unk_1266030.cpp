@@ -47,8 +47,7 @@ void Unk_1266030(void* a0) {
         Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(self->field_78->field_10));
     player.field_30 =
         Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(self->field_78->field_10));
-    player.field_31 =
-        Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(self->field_78->field_10));
+    player.field_31 = Unk_136b580_getField105(self->field_78->field_10);
     player.field_20 = self->field_78->field_0;
     player.field_38 = Unk_1266030_Now();
     Unk_1046880(reinterpret_cast<u64>(&self->field_b8), &player);

@@ -378,7 +378,7 @@ Unk_239a418_Ref<Unk_23a7aa8> Unk_2431a38::Unk_134ae00(Unk_239a418_Allocator* all
     owner_1e8.m_ptr->Unk_136b520(object.m_ptr);
     Unk_2431a20.Unk_ead0f0(field_60.field_0[index].field_298);
     Unk_7871c0_Arg arg = {
-        Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(owner_1e8.m_ptr)),
+        Unk_136b690_getField100(owner_1e8.m_ptr),
         object.m_ptr,
         Unk_1367890(reinterpret_cast<Unk_2432458*>(owner_1d8.m_ptr), 0x278, 1),
         Unk_134a210,

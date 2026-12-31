@@ -102,7 +102,7 @@ bool Unk_aab070(void* a0, u32 a1) {
             }
             Unk_2432540* p3 = l0.field_0->field_8;
             void* p4 = self->field_638;
-            u8 r1 = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(p3));
+            u8 r1 = Unk_136b580_getField105(p3);
             Unk_1314a80(
                 p2, a1, *reinterpret_cast<Unk_239a418*>(p4), r1,
                 Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(l0.field_0->field_8)));
