@@ -47,28 +47,25 @@ struct Unk_11da9d0_Capture {
     u64 adjustment;
 };
 
-inline void Unk_11da9d0_Set(Unk_11da9d0_Setting& setting,
-                            u8 value,
-                            u8 field_4,
-                            f32 field_8,
-                            u8 field_14) {
+// Fills one of the three settings in, and tells the next one its index.
+inline void Unk_11da9d0_Set(Unk_11da9d0_Self* self, s32 index, u8 value, u8 field_4, f32 field_8) {
+    Unk_11da9d0_Setting& setting = self->field_98[index];
+    s32 next = (index + 1) % 3;
     setting.field_4 = field_4;
     setting.field_5 = value;
     setting.field_8 = field_8;
-    setting.field_14 = field_14;
+    self->field_98[next].field_14 = next;
     setting.field_0[0] = value;
     setting.field_0[1] = value;
     setting.field_0[2] = value;
     setting.field_0[3] = value;
 }
-
-// NON_MATCHING: the original stores an entry's field_14 before the four bytes of the entry before
-// it (the same instructions otherwise). 0x71011da9d0
+// 0x71011da9d0
 void Unk_11da9d0(void* a0) {
     Unk_11da9d0_Self* self = static_cast<Unk_11da9d0_Self*>(a0);
-    Unk_11da9d0_Set(self->field_98[0], 1, 0, 21.0f, 0);
-    Unk_11da9d0_Set(self->field_98[1], 2, 0, 18.0f, 1);
-    Unk_11da9d0_Set(self->field_98[2], 3, 3, 6.5f, 2);
+    Unk_11da9d0_Set(self, 0, 1, 0, 21.0f);
+    Unk_11da9d0_Set(self, 1, 2, 0, 18.0f);
+    Unk_11da9d0_Set(self, 2, 3, 3, 6.5f);
     self->field_80 = self->field_98[0];
     if (void (*manager)(void*) = self->field_e0.field_8) {
         self->field_e0.Clear();

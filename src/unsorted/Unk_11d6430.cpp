@@ -57,18 +57,6 @@ struct Unk_2420ad0 : Unk_2420ad0_0, Unk_2420ad0_48, Unk_2420ad0_50 {
     u8 _58[0x30];
 };
 
-struct Unk_2420fb0_Z {
-    Unk_2420fb0_Z() : x(0), y(0), z(0) {}
-    u64 x, y, z;
-};
-struct Unk_2420fb0_P {
-    Unk_2420fb0_P() : p(0) {}
-    u64 p;
-};
-struct Unk_2420fb0_Y {
-    Unk_2420fb0_P a;
-    Unk_2420fb0_Z b;
-};
 struct Unk_2420fb0_Base : Unk_2420ad0 {
     void vf0();
     explicit Unk_2420fb0_Base(u32 arg) : Unk_2420ad0(arg), field_150(0) {}
@@ -84,7 +72,10 @@ struct Unk_2420fb0 : Unk_2420fb0_Base {
     u64 field_160[4];
     u8 _180[0x60];
     u64 field_1e0;
-    Unk_2420fb0_Y field_1e8;
+    u64 field_1e8;
+    u64 field_1f0;
+    u64 field_1f8;
+    u64 field_200;
     u64 field_208;
     u8 field_210;
     u32 field_214;
@@ -95,12 +86,13 @@ struct Unk_2420fb0 : Unk_2420fb0_Base {
     u32 field_228;
 };
 // 0x71011d6430
-// NON_MATCHING: the same stores; the last 24 bytes at +0x1f0 are cleared as 8 and 16 here,
-// as 16 and 8 in the original.
 Unk_2420fb0::Unk_2420fb0(u32 arg)
     : Unk_2420fb0_Base(arg),
       field_160{},
-      field_1e8(),
+      field_1e8(0),
+      field_1f0(0),
+      field_1f8(0),
+      field_200(0),
       field_208(0),
       field_210(0),
       field_214(0),
@@ -108,9 +100,11 @@ Unk_2420fb0::Unk_2420fb0(u32 arg)
     memset(field_c0, 0, sizeof(field_c0));
     field_1e0 = 0;
     field_21c = 5;
+    field_1f0 = 0;
+    field_1f8 = 0;
     field_220 = 22;
     field_224 = 0;
     field_228 = 0;
-    field_1e8.a.p = 0;
-    memset(&field_1e8.b, 0, 24);
+    field_200 = 0;
+    field_1e8 = 0;
 }
