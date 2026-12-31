@@ -243,15 +243,3 @@ bool Unk_ea0fd0(u64 a0, void* a1) {
     }
     return true;
 }
-
-// 0x7100ea23d0
-void Unk_ea23d0(void* a0, u64 a1) {
-    void** self = static_cast<void**>(a0);
-    void* p0 = *self;
-    Unk_24ba5a8->field_c8 = a1;
-    Unk_105c2b0(Unk_24ba668);
-    Unk_ea1100(p0, Unk_f17a80_call(static_cast<Unk_f17a80*>(Unk_24ba708)));
-    Unk_791d40(Unk_24ba4f0);
-    Unk_105c360_call(reinterpret_cast<u64>(Unk_24ba668));
-    Unk_24ba5a8->field_c8 = 0;
-}

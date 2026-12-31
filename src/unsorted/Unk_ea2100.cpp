@@ -116,7 +116,6 @@ PKMN_OFFSET_ASSERT(Unk_2399590, field_20, 0x20);
 struct Unk_New {
     template <class T0, class... T1>
     T0* Create(Unk_239a418_Allocator*, T1&&...);
-    Unk_2399590* Unk_ea2100(void*);
 };
 struct Unk_23f5668 : Unk_2399590 {
     ~Unk_23f5668();
@@ -152,8 +151,9 @@ inline Unk_23f5668::Unk_23f5668() : Unk_2399590() {
 }
 
 // 0x7100ea2100
-Unk_2399590* Unk_New::Unk_ea2100(void* a0) {
-    Unk_ea2100_Arg1* p1_ = static_cast<Unk_ea2100_Arg1*>(a0);
+template <>
+Unk_23f5668* Unk_New::Create<Unk_23f5668>(Unk_239a418_Allocator* a0) {
+    Unk_ea2100_Arg1* p1_ = reinterpret_cast<Unk_ea2100_Arg1*>(a0);
     Unk_23f5668* r0;
     {
         Unk_2771620_Scope s0(p1_);
