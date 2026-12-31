@@ -30,6 +30,12 @@ struct alignas(16) Unk_653f50_Vector {
 };
 
 struct Unk_653f50_Bounds {
+    Unk_653f50_Bounds() {}
+    Unk_653f50_Bounds(const Unk_653f50_Bounds& other) {
+        field_0 = other.field_0;
+        field_10 = other.field_10;
+    }
+
     Unk_653f50_Vector field_0;
     Unk_653f50_Vector field_10;
 };
