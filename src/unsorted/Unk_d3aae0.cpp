@@ -5,6 +5,7 @@
 // interface at +0x48 here. Placeholder names: rename once the classes are
 // known.
 #include "unsorted/Unk_d3aae0.h"
+#include "unsorted/Unk_d34f60.h"
 
 #include "gflib3/Unk_LockHandle.h"
 #include "gflib3/Unk_VectorMath.h"
@@ -134,4 +135,85 @@ void Unk_23e9aa8::vf11() {
     p4->field_a0 = Unk_RotationOf(turned);
     p4->field_390->field_a0->field_d0 = p4->field_3cc;
     p4->field_390->field_a0->field_d4 = p4->field_3d0;
+}
+
+inline bool Unk_IsAlive(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+    return handle.m_ptr != nullptr && handle.m_ptr->field_54.load(std::memory_order_acquire) != 0;
+}
+
+template <class T>
+inline Unk_239a418_Ref<T> Unk_LockOf(const Unk_239a418_Ref<Unk_239a418_Handle>& handle) {
+    return handle.m_ptr != nullptr ? Unk_Lock<T>(handle.m_ptr) : Unk_239a418_Ref<T>();
+}
+
+// The type 0x71027da5e8 (src/unsorted/types/Unk_cac7b0.cpp).
+struct Unk_27da5e8 {
+    static const Unk_239a418_Type* Unk_GetType() {
+        static Unk_239a418_Type type(Unk_27da5a8::Unk_GetType());
+        return &type;
+    }
+};
+
+// Its description: whether what it gives is where the camera looks at already.
+class Unk_d3a480_Desc : public Unk_d39c60_Desc {
+public:
+    static const Unk_239a418_Type* Unk_GetType() { return Unk_27da5e8::Unk_GetType(); }
+
+    bool field_90;
+};
+PKMN_OFFSET_ASSERT(Unk_d3a480_Desc, field_90, 0x90);
+
+// 0x7100d3a480
+void Unk_23e9aa8::vf5(Unk_d39c60_Desc& base) {
+    Unk_d3a480_Desc* desc = base.Unk_Cast<Unk_d3a480_Desc>();
+    if (!Unk_IsAlive(field_58))
+        return;
+    Unk_239a418_Ref<Unk_23de150> camera = Unk_LockOf<Unk_23de150>(field_58);
+    field_ec = desc->field_90;
+    Unk_ce9be0_Value view = desc->field_10;
+    const float32x4_t aside = camera.m_ptr->vf47();
+    const float32x4_t target = view.field_10 + aside;
+    const float32x4_t turn = Unk_972c70(view.field_20[0], view.field_20[1], 0.0f);
+    view.field_0 = target + Unk_Rotate(view.field_0, turn);
+    view.field_10 = field_ec ? view.field_10 : target;
+    view.field_20[0] = 0.0f;
+    view.field_20[1] = 0.0f;
+    field_60 = view;
+    field_a0 = desc->field_50;
+    field_e0 = 0.0f;
+    field_e4 = field_a0.field_38;
+}
+
+// 0x7100d3a7e0
+bool Unk_d3a7e0(Unk_23e9aa8* self, Unk_d39c60_Desc* desc) {
+    if (!Unk_IsAlive(self->field_58))
+        return false;
+    Unk_239a418_Ref<Unk_23de150> camera = Unk_LockOf<Unk_23de150>(self->field_58);
+    Unk_ce9be0_Value view = reinterpret_cast<Unk_ce9be0_Value&>(camera.m_ptr->field_3a0);
+    const bool on = self->field_ec;
+    const float32x4_t aside = camera.m_ptr->vf47();
+    float32x4_t target = view.field_10;
+    float32x4_t place = view.field_10;
+    if (on)
+        target = target + aside;
+    else
+        place = place - aside;
+    view.field_0 = view.field_0 - target;
+    view.field_10 = place;
+    float32x4_t way = view.field_0;
+    f32 side = 0.0f;
+    f32 height = 0.0f;
+    if (way[0] != 0.0f || way[1] != 0.0f) {
+        side += Unk_AngleOf(way);
+        height -= Unk_HeightAngleOf(way);
+        way = Unk_AheadBy(way);
+    }
+    view.field_20[1] = height;
+    view.field_20[0] = side;
+    view.field_0 = way;
+    reinterpret_cast<Unk_ce9be0_Value&>(camera.m_ptr->field_3a0) = view;
+    if (desc == nullptr)
+        return false;
+    desc->field_10 = view;
+    return true;
 }

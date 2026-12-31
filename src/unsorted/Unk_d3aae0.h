@@ -118,19 +118,22 @@ class Unk_23e9938 : public Unk_23e99f0 {
 public:
     Unk_23e9938() { field_54 = 0; }
     ~Unk_23e9938() override;
+    void vf5(Unk_d39c60_Desc& desc) override;
     bool Unk_IsOn() const { return field_ec && field_f0 != 0; }
 
     bool field_ec = false;
     u32 field_f0 = 0;
-    Unk_239a418_Ref<Unk_239a418> field_f8;
-    f32 field_100[5] = {};
-    bool field_114 = false;
+    Unk_239a418_Ref<Unk_239a418_Handle> field_f8;  // what it follows
+    float32x4_t field_100 = {};                    // or the place it goes to
+    u32 field_110 = 0;                             // whether it keeps its way to that (1)
+    bool field_114 = false;                        // whether it follows something
     f32 field_118 = 0.5f;
     bool field_11c = false;
     Unk_ce9be0_Value field_120;
     Unk_ce9be0_Value field_160;
     Unk_ce9be0_Value field_1a0;
-    u8 _1e0[0x20];
+    float32x4_t field_1e0;
+    float32x4_t field_1f0;
 };
 PKMN_OFFSET_ASSERT(Unk_23e9938, field_ec, 0xec);
 PKMN_OFFSET_ASSERT(Unk_23e9938, field_f8, 0xf8);
@@ -167,6 +170,7 @@ class Unk_23e9aa8 : public Unk_23e99f0 {
 public:
     Unk_23e9aa8() { field_54 = 3; }
     ~Unk_23e9aa8() override;
+    void vf5(Unk_d39c60_Desc& desc) override;
     void vf11() override;
 
     bool field_ec = false;
