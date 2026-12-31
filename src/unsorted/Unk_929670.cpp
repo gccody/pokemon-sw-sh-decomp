@@ -10,6 +10,15 @@ struct Unk_8f40a0;
 struct Unk_e7f7e0;
 struct Unk_e7ea90_Self;
 
+// The members of a side, as they are when the battle starts.
+struct Unk_929670_Trainer : Unk_239a418 {
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void* vf10(u32 index);
+};
+
 struct Unk_929530_Battle {
     virtual void vf0();
     virtual void vf1();
@@ -258,7 +267,7 @@ struct Unk_929530_Battle {
     virtual void vf244();
     virtual void vf245();
     virtual void vf246();
-    virtual void vf247();
+    virtual Unk_239a418_Ref<Unk_239a418> vf247(u32);
     virtual void vf248();
     virtual void vf249();
     virtual void vf250();
@@ -270,7 +279,7 @@ struct Unk_929530_Battle {
     virtual void vf256();
     virtual void vf257();
     virtual void vf258();
-    virtual void vf259();
+    virtual void* vf259(u32);
     virtual void vf260();
     virtual void vf261();
     virtual void vf262();
@@ -290,6 +299,40 @@ struct Unk_929530_Battle {
     virtual u8 vf276();
     virtual u8 vf277();
     virtual u8 vf278(u32);
+    virtual void vf279();
+    virtual void vf280();
+    virtual void vf281();
+    virtual void vf282();
+    virtual void vf283();
+    virtual void vf284();
+    virtual void vf285();
+    virtual void vf286();
+    virtual void vf287();
+    virtual void vf288();
+    virtual void vf289();
+    virtual void vf290();
+    virtual void vf291();
+    virtual void vf292();
+    virtual void vf293();
+    virtual void vf294();
+    virtual void vf295();
+    virtual void vf296();
+    virtual void vf297();
+    virtual void vf298();
+    virtual void vf299();
+    virtual void vf300();
+    virtual void vf301();
+    virtual void vf302();
+    virtual void vf303();
+    virtual void vf304();
+    virtual void vf305();
+    virtual void vf306();
+    virtual void vf307();
+    virtual void vf308();
+    virtual void vf309();
+    virtual void vf310();
+    virtual void vf311();
+    virtual Unk_929670_Trainer** vf312(u32);
 };
 
 struct Unk_929530_Slot {
@@ -318,11 +361,13 @@ struct Unk_929530_Self {
     Unk_929530_Panel* field_5d8;
     u8 _5e0[0x18];
     Unk_929530_Slot* field_5f8;
-    u8 _600[0x48];
+    u8 _600[0x18];
+    void* field_618[6];
     Unk_929530_Icon field_648[36];
 };
 PKMN_OFFSET_ASSERT(Unk_929530_Self, field_5d4, 0x5d4);
 PKMN_OFFSET_ASSERT(Unk_929530_Self, field_5f8, 0x5f8);
+PKMN_OFFSET_ASSERT(Unk_929530_Self, field_618, 0x618);
 PKMN_OFFSET_ASSERT(Unk_929530_Self, field_648, 0x648);
 
 struct Unk_929530_Owner {
@@ -347,7 +392,7 @@ struct Unk_929670_Member {
 PKMN_SIZE_ASSERT(Unk_929670_Member, 0x10);
 
 struct Unk_929670_View {
-    Unk_239a418_Ref<Unk_239a418> field_0;
+    Unk_239a418_Ref2<Unk_239a418> field_0;
     u32 field_8 = 0;
     u32 field_c = 0;
     u32 field_10 = 0;
@@ -392,7 +437,12 @@ extern Unk_5cfad0_Literal Unk_23bf410 __attribute__((visibility("hidden")));
 void Unk_e83870(Unk_23f4760*, const char*, f32);
 struct Unk_e807f0;
 void Unk_eb6230(Unk_e807f0*, u32);
-void Unk_9299d0(void*, Unk_929670_Views*, Unk_929670_Member*, void*, u32, bool);
+void Unk_9299d0(Unk_929530_Self* self,
+                Unk_929670_Views* views,
+                Unk_929670_Member* members,
+                Unk_929530_Battle* battle,
+                u32 client,
+                bool foe);
 void Unk_ec4700(void*, u32, void*);
 u64 Unk_929cb0(u32);
 Unk_239a418_Ref<Unk_929670_Part> Unk_e7ea90(Unk_e7ea90_Self*, const Unk_5cfaf0_Name&, u32);
@@ -469,4 +519,105 @@ void Unk_929530(Unk_929530_Self* self, Unk_929530_Battle** a1) {
         }
     }
     Unk_eb6230(reinterpret_cast<Unk_e807f0*>(self), 2);
+}
+
+struct Unk_7847d0;
+struct Unk_7fc2e0;
+struct Unk_7fc430_Party;
+struct Unk_7ee6b0;
+struct Unk_7ee6c0;
+struct Unk_7ef320;
+struct Unk_7f09c0;
+struct Unk_762d90;
+u32 Unk_7847d0_getField88(const Unk_7847d0* self);
+u8 Unk_7fc2e0_getField30(const Unk_7fc2e0* self);
+Unk_7ee6b0* Unk_7fc450(Unk_7fc430_Party* party, u8 index);
+u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
+void Unk_7eebd0(Unk_7ee6b0* self, const Unk_7ee6b0* other);
+u8 Unk_8abf80(unsigned long self, u8 index);
+bool Unk_8abfc0(void* self, u8 index);
+void Unk_7edcf0(void* self, void* setup);
+bool Unk_7ee6c0_getField298(const Unk_7ee6c0* self);
+bool Unk_7f33a0(void* self);
+u64 Unk_7ef320_getField60(const Unk_7ef320* self);
+u16 Unk_7f09c0_getField76(const Unk_7f09c0* self);
+void Unk_762d90_call(const Unk_762d90* self, u16 item);
+bool Unk_7ef2b0_call(void* self);
+
+struct alignas(16) Unk_929670_Setup {
+    void* field_0;
+    u64 field_8[5];
+    u8 field_30;  // its place
+};
+PKMN_OFFSET_ASSERT(Unk_929670_Setup, field_30, 0x30);
+PKMN_SIZE_ASSERT(Unk_929670_Setup, 0x40);
+
+// 0x71009299d0
+void Unk_9299d0(Unk_929530_Self* self,
+                Unk_929670_Views* views,
+                Unk_929670_Member* members,
+                Unk_929530_Battle* battle,
+                u32 client,
+                bool foe) {
+    Unk_929670_Trainer** holder = battle->vf312(client);
+    Unk_239a418_Ref<Unk_239a418> order = battle->vf247(client);
+    Unk_929670_Trainer* trainer = *holder;
+    u32 count = Unk_7847d0_getField88(reinterpret_cast<const Unk_7847d0*>(trainer));
+    void* party = battle->vf259(client);
+    u8 partyCount = Unk_7fc2e0_getField30(static_cast<const Unk_7fc2e0*>(party));
+    views->field_90 = foe;
+    views->field_94 = false;
+    views->field_96.field_0[0] = 0;
+    for (s32 i = 0; i < count; ++i) {
+        const u8 id = Unk_8abf80(reinterpret_cast<unsigned long>(order.m_ptr), i);
+        void* poke = self->field_618[i];
+        bool known = false;
+        if (id == 0x1f) {
+            Unk_929670_Setup setup = {};
+            setup.field_0 = trainer->vf10(i);
+            setup.field_30 = 0x1f;
+            Unk_7edcf0(poke, &setup);
+        } else {
+            for (u32 j = 0; j < partyCount; ++j) {
+                Unk_7ee6b0* member = Unk_7fc450(static_cast<Unk_7fc430_Party*>(party), j);
+                if (Unk_7ee6b0_getField7d(member) == id) {
+                    Unk_7eebd0(static_cast<Unk_7ee6b0*>(poke), member);
+                    known = Unk_8abfc0(order.m_ptr, i);
+                    break;
+                }
+            }
+        }
+        if (poke == nullptr) {
+            break;
+        }
+        const bool shown = Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(poke));
+        const bool rare = Unk_7f33a0(poke);
+        Unk_239a418* icon = reinterpret_cast<Unk_239a418*>(
+            Unk_7ef320_getField60(static_cast<const Unk_7ef320*>(poke)));
+        Unk_929670_View& view = views->field_0[i];
+        Unk_239a418_Ref2<Unk_239a418>(icon).Swap(view.field_0);
+        if (shown) {
+            view.field_8 = rare ? 2 : 1;
+        } else {
+            view.field_8 = 0;
+        }
+        view.field_c = 0;
+        view.field_10 = foe;
+        view.field_14 = false;
+        if (view.field_0.m_ptr != nullptr) {
+            if (foe) {
+                Unk_762d90_call(reinterpret_cast<const Unk_762d90*>(view.field_0.m_ptr), 0);
+            } else {
+                Unk_762d90_call(reinterpret_cast<const Unk_762d90*>(view.field_0.m_ptr),
+                                Unk_7f09c0_getField76(static_cast<const Unk_7f09c0*>(poke)));
+            }
+        }
+        const bool down = Unk_7ef2b0_call(poke);
+        Unk_929670_Member& member = members[i];
+        member.field_0 = poke;
+        member.field_8 = false;
+        member.field_9 = Unk_7ee6c0_getField298(static_cast<const Unk_7ee6c0*>(poke));
+        member.field_c = down || !known;
+        member.field_a = true;
+    }
 }
