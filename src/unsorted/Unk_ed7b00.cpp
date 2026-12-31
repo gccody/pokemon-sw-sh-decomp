@@ -58,7 +58,12 @@ public:
     virtual bool vf11();
 };
 
-struct Unk_ed7b00_Self {
+// What draws a scene in passes (src/unsorted/unk_e66990/Unk_ed5370.cpp).
+struct Unk_2399590_Arg;
+class Unk_23f79b0 {
+public:
+    void Unk_ed7b00(Unk_2399590_Arg* arg);
+
     u8 _0[0x60];
     Unk_ed7b00_Owner* field_60;
     u8 _68[0x188 - 0x68];
@@ -74,11 +79,11 @@ struct Unk_ed7b00_Self {
     u8 field_1d8[0xc8];
     bool field_2a0;
 };
-PKMN_OFFSET_ASSERT(Unk_ed7b00_Self, field_60, 0x60);
-PKMN_OFFSET_ASSERT(Unk_ed7b00_Self, field_188, 0x188);
-PKMN_OFFSET_ASSERT(Unk_ed7b00_Self, field_1a0, 0x1a0);
-PKMN_OFFSET_ASSERT(Unk_ed7b00_Self, field_1d8, 0x1d8);
-PKMN_OFFSET_ASSERT(Unk_ed7b00_Self, field_2a0, 0x2a0);
+PKMN_OFFSET_ASSERT(Unk_23f79b0, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_23f79b0, field_188, 0x188);
+PKMN_OFFSET_ASSERT(Unk_23f79b0, field_1a0, 0x1a0);
+PKMN_OFFSET_ASSERT(Unk_23f79b0, field_1d8, 0x1d8);
+PKMN_OFFSET_ASSERT(Unk_23f79b0, field_2a0, 0x2a0);
 
 inline void Unk_ed7b00_Draw(void* to, Unk_239a418_Ref<Unk_239a418> object) {
     Unk_eea350(to, &object, false);
@@ -89,23 +94,20 @@ inline f32 Unk_ed7b00_Rest(f32 size, f32 scale) {
 }
 
 // 0x7100ed7b00
-void Unk_ed7b00(void* a0) {
-    Unk_ed7b00_Self* self = static_cast<Unk_ed7b00_Self*>(a0);
-    if (self->field_2a0 || self->field_60->field_78 != -1)
+void Unk_23f79b0::Unk_ed7b00(Unk_2399590_Arg*) {
+    if (field_2a0 || field_60->field_78 != -1)
         return;
-    const bool both = self->field_188 != nullptr && self->field_188->field_78 == -1;
+    const bool both = field_188 != nullptr && field_188->field_78 == -1;
     const f32 scale = Unk_24ba728->field_85c4;
-    if (self->field_1a0->vf11()) {
-        self->field_1b0->Unk_Set(0);
-        self->field_1b0->Unk_SetViewport(0.0f, Unk_ed7b00_Rest(Unk_5f8c40(self->field_1c8), scale),
-                                         scale * Unk_5f8bc0(self->field_1c0),
-                                         scale * Unk_5f8c40(self->field_1c0));
+    if (field_1a0->vf11()) {
+        field_1b0->Unk_Set(0);
+        field_1b0->Unk_SetViewport(0.0f, Unk_ed7b00_Rest(Unk_5f8c40(field_1c8), scale),
+                                   scale * Unk_5f8bc0(field_1c0), scale * Unk_5f8c40(field_1c0));
     }
-    if (both && self->field_1a8->vf11()) {
-        self->field_1b8->Unk_Set(0);
-        self->field_1b8->Unk_SetViewport(0.0f, Unk_ed7b00_Rest(Unk_5f8c40(self->field_1c8), scale),
-                                         scale * Unk_5f8bc0(self->field_1c8),
-                                         scale * Unk_5f8c40(self->field_1c8));
+    if (both && field_1a8->vf11()) {
+        field_1b8->Unk_Set(0);
+        field_1b8->Unk_SetViewport(0.0f, Unk_ed7b00_Rest(Unk_5f8c40(field_1c8), scale),
+                                   scale * Unk_5f8bc0(field_1c8), scale * Unk_5f8c40(field_1c8));
     }
-    Unk_ed7b00_Draw(self->field_1d8, self->field_1d0);
+    Unk_ed7b00_Draw(field_1d8, field_1d0);
 }
