@@ -12,7 +12,7 @@
 
 // A string and its hash, as Unk_5cfaf0_Name's: the hash comes second.
 struct Unk_13a4f20_Literal {
-    Unk_13a4f20_Literal() : field_8("") { field_0 = 0xcbf29ce484222645; }
+    Unk_13a4f20_Literal() : field_0(0xcbf29ce484222645), field_8("") {}
 
     u64 field_0;
     const char* field_8;

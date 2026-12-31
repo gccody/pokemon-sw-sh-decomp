@@ -346,7 +346,7 @@ struct Unk_762950_Self;
 void Unk_762950(Unk_762950_Self*, void*, void*);
 extern Unk_27d9488_Data_0* Unk_27d9488;
 extern u32 Unk_2771620;
-u64 Unk_c402b0(void*, void*);
+void Unk_c402b0(void*, void*);
 
 // 0x7100c3fc20
 Unk_23db1b8::~Unk_23db1b8() {
@@ -564,7 +564,7 @@ u64 Unk_c3fdb0(void* a0) {
 }
 
 // 0x7100c42430
-u64 Unk_c42430(void* a0) {
+void Unk_c42430(void* a0) {
     Unk_c42430_Self* self = static_cast<Unk_c42430_Self*>(a0);
     Unk_c42430_Self_70* p0;
     Unk_c42430_Self_68* p1;
@@ -576,9 +576,7 @@ u64 Unk_c42430(void* a0) {
     Unk_239a418_Type* p6;
     Unk_239a418_Type* p7;
     void* p8;
-    u64 r1;
     Unk_239a418_Type* p9;
-    u64 r2;
     Unk_c42430_Result* r3;
     Unk_c42430_Result* r4;
     Unk_c42430_Result* p10;
@@ -607,9 +605,7 @@ u64 Unk_c42430(void* a0) {
                     for (;;) {
                         if (p7 == nullptr) {
                             p8 = nullptr;
-                            r1 = Unk_c402b0(p3, p8);
-                            self->field_78 = 0;
-                            return r1;
+                            goto label1;
                         }
                         if (p7 == p6) {
                             break;
@@ -624,9 +620,10 @@ u64 Unk_c42430(void* a0) {
             } else {
                 p8 = nullptr;
             }
-            r2 = Unk_c402b0(p3, p8);
+        label1:;
+            Unk_c402b0(p3, p8);
             self->field_78 = 0;
-            return r2;
+            return;
         }
         r3 = p2->vf0();
         r4 = Unk_23db1b8::Unk_GetType();
