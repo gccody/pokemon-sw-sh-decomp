@@ -706,12 +706,6 @@ struct Unk_675780_Arg1 {
     u64 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_675780_Arg1, field_8, 0x8);
-struct Unk_679c00_Self_0 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(u64, u64, u64);
-};
 void* Unk_65e720(void*, u64);
 void* Unk_65e560(void*, void*, u64, u64);
 namespace nn {
@@ -1597,12 +1591,4 @@ bool Unk_675780(void* a0, const Unk_5cfaf0_Name* a1, s64 a2, u32 a3, f32 a4) {
     Unk_675780_Arg1* p1_ = reinterpret_cast<Unk_675780_Arg1*>(const_cast<Unk_5cfaf0_Name*>(a1));
     u64 v0 = p1_->field_8;
     return self->field_80->vf16(v0, a2, a3, 4, 0) == 1;
-}
-
-// 0x7100679c00
-void Unk_679c00(void* a0, void* a1) {
-    Unk_679c00_Self_0** self = static_cast<Unk_679c00_Self_0**>(a0);
-    u64* p1_ = static_cast<u64*>(a1);
-    u64 v0 = *p1_;
-    (*self)->vf3(v0, 0, 8);
 }

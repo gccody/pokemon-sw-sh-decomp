@@ -236,17 +236,6 @@ struct Unk_67ece0_Result {
 };
 PKMN_OFFSET_ASSERT(Unk_67ece0_Result, field_48, 0x48);
 
-// 0x710067b080
-void Unk_67b080(void* a0) {
-    Unk_67b080_Self* self = static_cast<Unk_67b080_Self*>(a0);
-    new (self) Unk_23a0de8;
-    new (reinterpret_cast<u8*>(self) + 0x8) Unk_23a0e18;
-    new (reinterpret_cast<Unk_23a0ce8*>(self->field_10)) Unk_23a0ce8();
-    self->field_328 = false;
-    new (self) Unk_23a0d08;
-    self->field_324 = static_cast<u32>(-1);
-}
-
 // 0x710067eb50
 Unk_67eb50_Self_78* Unk_67eb50(void* a0) {
     Unk_67eb50_Self* self = static_cast<Unk_67eb50_Self*>(a0);
