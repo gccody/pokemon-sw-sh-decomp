@@ -3,7 +3,6 @@
 // leaves another (0x7100eb5550). Placeholder names: rename once the classes are known.
 #include "unsorted/Unk_eb08a0.h"
 
-struct Unk_23f5e10 : Unk_239a418 {};
 class Unk_23d9770 : public Unk_239a418 {
 public:
     const Unk_239a418_Type* vf_type() override;
@@ -56,9 +55,6 @@ bool Unk_eb1820(void* a0) {
 inline void Unk_eb5550_Add(void* owner, Unk_eb08a0_Weak item) {
     Unk_eb2390(owner, &item);
 }
-inline void Unk_eb5550_Drop(void* owner, Unk_eb08a0_Weak item) {
-    Unk_eb0e30(static_cast<Unk_eb08a0_Owner*>(owner), item);
-}
 
 // 0x7100eb5550
 void Unk_eb5550(void* a0) {
@@ -75,7 +71,7 @@ void Unk_eb5550(void* a0) {
     } else if (self->field_60->field_18) {
         self->field_60->field_18 = false;
         if (Unk_IsAlive(self->field_60->field_0))
-            Unk_eb5550_Drop(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr).m_ptr,
-                            Unk_TakeWeak(self->vf2()));
+            Unk_eb0e30(Unk_AsOwner(Unk_LockHandle<Unk_23f5e10>(self->field_60->field_0.m_ptr)),
+                       Unk_TakeWeak(self->vf2()));
     }
 }
