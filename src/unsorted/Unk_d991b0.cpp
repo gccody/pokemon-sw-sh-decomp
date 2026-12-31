@@ -17,8 +17,31 @@
 // Its constructor is inlined here (0x71013a4980 is the copy that others call).
 inline Unk_13a4f20::Unk_13a4f20() {}
 
+struct Unk_24ba4e0_Data {
+    u8 _0[0x1e8];
+    Unk_239a418_Ref<Unk_239a418> field_1e8;  // the player's status
+};
+PKMN_OFFSET_ASSERT(Unk_24ba4e0_Data, field_1e8, 0x1e8);
+extern Unk_24ba4e0_Data* Unk_24ba4e0;
+
+// What the messages come from: a reference of its own.
+class Unk_d9b370_Messages : public Unk_239a418 {
+public:
+    Unk_239a418_Ref<Unk_239a418> field_60;
+};
+PKMN_OFFSET_ASSERT(Unk_d9b370_Messages, field_60, 0x60);
+
+struct Unk_1311c60;
+void Unk_67d450(Unk_239a418* messages, u64* key, Unk_239a418* text);
+void Unk_1311c60_call(Unk_1311c60* words, void* to, Unk_239a418& from);
+void Unk_13149a0(void* words, u32 index, void* status);
 // Makes a step from what's described (0x7100d99e70).
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_d99e70(void* self, void* owner, void* what);
+inline Unk_239a418_Ref<Unk_239a418_Handle> Unk_Open(void* owner, Unk_13a4f20* what) {
+    const Unk_239a418_Ref2<Unk_239a418> manager = Unk_24ba5a8->field_60;
+    return Unk_d99e70(manager.m_ptr, owner, what);
+}
+
 // Makes a step from its three values (0x7100d7edd0).
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_d7edd0(u32, bool, bool);
 
@@ -127,8 +150,7 @@ Unk_239a418_Ref<Unk_239a418_Handle> Unk_23ee6e0::Unk_d994f0(const Unk_5cfaf0_Nam
         what.field_318[0].field_0 = field_90;
         what.field_318[0].field_4 = true;
     }
-    const Unk_239a418_Ref2<Unk_239a418> manager = Unk_24ba5a8->field_60;
-    return Unk_d99e70(manager.m_ptr, what.field_20, &what);
+    return Unk_Open(what.field_20, &what);
 }
 
 // 0x7100d998b0
@@ -222,9 +244,8 @@ u32 Unk_23ee7b0::vf9(Unk_23f4e40_Context* /*context*/) {
 // references of its own (+0x88 to +0xb0), made by its factory 0x7100d9bb60
 // (src/gflib3/families/Unk_1085320.cpp). Its destructor is its key function,
 // so its vtables and thunks are emitted here: defined out of line, it isn't
-// inlined into the D0 and the thunks, which call it as an alias. Slots 8
-// (0x7100d9ad80) and 9 (0x7100d9b0d0), and the member slot 9 calls
-// (0x7100d9b370), aren't decompiled yet.
+// inlined into the D0 and the thunks, which call it as an alias. Slot 9
+// (0x7100d9b0d0) is src/unsorted/Unk_d9b0d0.cpp's.
 // claims Unk_23ee880
 class Unk_23ee880 : public Unk_23f4e40 {
 public:
@@ -242,7 +263,7 @@ public:
 
     // A handle (slot 9 tests its count).
     Unk_239a418_Ref<Unk_239a418_Handle> field_88;
-    Unk_239a418_Ref<Unk_239a418> field_90;
+    Unk_239a418_Ref<Unk_d9b370_Messages> field_90;
     Unk_239a418_Ref<Unk_239a418> field_98;
     Unk_239a418_Ref<Unk_239a418> field_a0;
     Unk_239a418_Ref<Unk_239a418> field_a8;
@@ -267,6 +288,34 @@ void Unk_d9b230() {
     step->field_88 = 2;
     step->field_90.Reset();
     step->field_98 = false;
+}
+
+// 0x7100d9b370 (Shield 0x7100d9b3a0; slot 9 calls it): opens the menu "d994" with its two texts.
+void Unk_d9b370(void* a0) {
+    Unk_23ee880* self = static_cast<Unk_23ee880*>(a0);
+    Unk_13a4f20 what;
+    what.field_0.Unk_Set("d994");
+    what.field_20 = Unk_24ba560->field_48;
+    what.field_40c = false;
+    const Unk_239a418_Ref<Unk_239a418> text = self->field_b0;
+    const Unk_239a418_Ref<Unk_239a418> messages = self->field_90.m_ptr->field_60;
+    {
+        const Unk_239a418_Ref<Unk_239a418> question = self->field_a0;
+        const Unk_239a418_Ref<Unk_239a418> status = Unk_24ba4e0->field_1e8;
+        u64 key = 0xb6c030d1b576ea1f;
+        Unk_67d450(messages.m_ptr, &key, text.m_ptr);
+        Unk_13149a0(self->field_98.m_ptr, 0, status.m_ptr);
+        Unk_1311c60_call(reinterpret_cast<Unk_1311c60*>(self->field_98.m_ptr), question.m_ptr,
+                         *text.m_ptr);
+        what.field_278[0] = question;
+    }
+    {
+        const Unk_239a418_Ref<Unk_239a418> answer = self->field_a8;
+        u64 key = 0x605a84ca1a0d5caa;
+        Unk_67d450(messages.m_ptr, &key, answer.m_ptr);
+        what.field_278[1] = answer;
+    }
+    self->field_88 = Unk_Open(what.field_20, &what);
 }
 
 // 0x7100d9b8e0
