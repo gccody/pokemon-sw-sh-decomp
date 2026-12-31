@@ -42,6 +42,25 @@ PKMN_OFFSET_ASSERT(Unk_13a0f80_Hash, field_80, 0x80);
 
 extern const u8 Unk_1f3472c[0x7f] __attribute__((visibility("hidden")));
 
+// A key that was read, or nothing.
+class Unk_1398e10_Key {
+public:
+    Unk_1398e10_Key() : m_has(false) {}
+    Unk_1398e10_Key(bool has, u32 key) : m_has(false) {
+        if (has) {
+            m_key = key;
+            m_has = true;
+        }
+    }
+    ~Unk_1398e10_Key() {
+        if (m_has)
+            m_has = false;
+    }
+
+    bool m_has;
+    u32 m_key;
+};
+
 // Reads a store (vtable 0x7102433448), and writes one (vtable 0x7102433528).
 class Unk_2433448 {
 public:
@@ -49,6 +68,24 @@ public:
     virtual ~Unk_2433448() {}
     virtual Unk_2433478* vf2();
     virtual Unk_2433478* vf3();
+
+    // Whether there are `size` more bytes.
+    bool Unk_CanRead(s64 size) {
+        Unk_2433478* stream = vf3();
+        return stream->vf5()->vf2(size, stream->field_8);
+    }
+    // Reads bytes and goes past them.
+    bool Unk_Read(void* data, s64 size) {
+        Unk_2433478* stream = vf3();
+        const bool ok = data != nullptr && stream->Unk_Read(data, size);
+        vf2()->field_8 += size;
+        return ok;
+    }
+    Unk_1398e10_Key Unk_ReadKey() {
+        u32 key;
+        const bool ok = Unk_Read(&key, sizeof(key));
+        return Unk_1398e10_Key(ok, key);
+    }
 
     Unk_2433478 field_8;
 };
@@ -62,9 +99,134 @@ public:
     Unk_2433478 field_8;
 };
 
-bool Unk_1398e10(Unk_13471e0_Store* self, Unk_2433448* from);
 u64 Unk_1399b40(void* file, void* path, u64 size, void* allocator);
 u64 Unk_5e8aa0(void* file, u64 data, u64 size);
+
+// What Unk_13477b0 reads of a block's header: its kind or type, the type of an array's elements and
+// its count or size (src/unsorted/Unk_1345aa0.h).
+struct Unk_13477b0_Header {
+    u8 field_0;
+    u8 field_1;
+    u8 field_2;
+    u32 field_4;
+};
+PKMN_SIZE_ASSERT(Unk_13477b0_Header, 0x8);
+PKMN_OFFSET_ASSERT(Unk_13477b0_Header, field_4, 0x4);
+
+// 0x71013477b0: reads a block's header.
+Unk_13477b0_Header Unk_13477b0(Unk_2431910* self);
+
+// How many bytes a block has, by its header (0x710139ad40, src/unsorted/Unk_139b4b0.cpp).
+struct Unk_139b4b0_Reader;
+struct Unk_139b4b0_Return {
+    u8 field_0;
+    u64 field_8;
+};
+Unk_139b4b0_Return Unk_139ad40(Unk_139b4b0_Reader* reader);
+
+// Reads a block out of a store's file (vtable 0x71024334b8).
+class Unk_24334b8 {
+public:
+    Unk_24334b8(const Unk_2433478_Base& stream, const u32& key) : field_8(stream, key) {}
+    virtual ~Unk_24334b8() {}
+    virtual Unk_24334e8* vf2();
+    virtual Unk_24334e8* vf3();
+
+    Unk_24334e8 field_8;
+};
+PKMN_SIZE_ASSERT(Unk_24334b8, 0x70);
+
+// Whether a type is one of the fixed-size ones (8 to 17).
+static inline bool Unk_IsFixed(u8 type) {
+    return type >= 8 && type < 18;
+}
+static inline bool Unk_IsArray(const Unk_13477b0_Header& a) {
+    return a.field_0 == 5 && (Unk_IsFixed(a.field_1) || a.field_1 == 3);
+}
+// What kind of block it is: an array (1), a value (2), one with a size (3) or none of these (0).
+static inline u32 Unk_KindOf(const Unk_13477b0_Header& a) {
+    if (Unk_IsArray(a))
+        return 1;
+    if (Unk_IsFixed(a.field_0))
+        return 2;
+    if (a.field_0 == 3 || a.field_0 == 4)
+        return 3;
+    return 0;
+}
+// Whether the counts are the same, or neither has to be.
+static inline bool Unk_SameSize(const Unk_13477b0_Header& a, const Unk_13477b0_Header& b) {
+    return (b.field_2 == 0 && a.field_2 == 0) ||
+           std::memcmp(&a.field_4, &b.field_4, sizeof(a.field_4)) == 0;
+}
+static inline bool Unk_SameHeader(const Unk_13477b0_Header& a, const Unk_13477b0_Header& b) {
+    if (a.field_0 != b.field_0)
+        return false;
+    if (Unk_KindOf(a) == 0 || Unk_KindOf(b) == 0)
+        return false;
+    if (a.field_0 == 5)
+        return Unk_IsArray(b) && a.field_1 == b.field_1 && Unk_SameSize(a, b);
+    if (a.field_0 == 4)
+        return Unk_SameSize(a, b);
+    return true;
+}
+
+// How many bytes the block at the stream has, and what its header says.
+static inline Unk_139b4b0_Return Unk_1398e10_SizeOf(Unk_2433448* from, const u32& key) {
+    Unk_24334b8 reader(from->field_8, key);
+    return Unk_139ad40(reinterpret_cast<Unk_139b4b0_Reader*>(&reader));
+}
+static inline Unk_13477b0_Header Unk_1398e10_HeaderOf(Unk_2433448* from, const u32& key) {
+    Unk_24334b8 reader(from->field_8, key);
+    return Unk_13477b0(reinterpret_cast<Unk_2431910*>(&reader));
+}
+
+// 0x7101398e10: reads the blocks of a store back.
+bool Unk_1398e10(Unk_13471e0_Store* self, Unk_2433448* from) {
+    Unk_13471e0_Lock lock(&self->field_78);
+    if (self->field_98.load()) {
+        if (self->field_58 != nullptr)
+            self->field_58->vf12();
+        return false;
+    }
+    while (from->Unk_CanRead(1)) {
+        const Unk_1398e10_Key key = from->Unk_ReadKey();
+        if (!key.m_has)
+            return false;
+        const Unk_139b4b0_Return size = Unk_1398e10_SizeOf(from, key.m_key);
+        if (!size.field_0 || !from->Unk_CanRead(size.field_8))
+            return false;
+        auto it = std::find_if(
+            self->field_8.begin(), self->field_8.end(),
+            [&key](const Unk_13471e0_Entry& entry) { return entry.field_0 == key.m_key; });
+        Unk_13471e0_Entry* entry;
+        if (it == self->field_8.end()) {
+            const Unk_1347cd0_Result added = self->Unk_1347cd0(key.m_key, size.field_8);
+            if (added.field_0 == nullptr) {
+                self->field_8.pop_back();
+                return false;
+            }
+            entry = added.field_0;
+        } else {
+            entry = &*it;
+            {
+                Unk_2431910 stored = Unk_13471e0_Store::Unk_Reader(entry);
+                const Unk_13477b0_Header had = Unk_13477b0(&stored);
+                const Unk_13477b0_Header has = Unk_1398e10_HeaderOf(from, key.m_key);
+                if (!Unk_SameHeader(had, has) && self->field_58 != nullptr)
+                    self->field_58->vf11(&key.m_key);
+            }
+            if (!self->Unk_Resize(entry, size.field_8)) {
+                self->field_8.erase(it);
+                return false;
+            }
+        }
+        from->Unk_Read(entry->field_8, size.field_8);
+        if (self->field_58 != nullptr)
+            self->field_58->vf9(entry);
+    }
+    self->Unk_Sort();
+    return true;
+}
 
 // How many bytes the blocks and their keys take.
 inline u64 Unk_13989d0_SizeOf(Unk_13471e0_Store* self) {
