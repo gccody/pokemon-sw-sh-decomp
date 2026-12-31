@@ -7,7 +7,7 @@ struct Unk_3f3470_Vector {
     f32 x, y, z;
 };
 
-// The same with arithmetic, copied one by one.
+// The same with arithmetic; copied one part at a time.
 struct Unk_3f3470_Vector3 : Unk_3f3470_Vector {
     Unk_3f3470_Vector3() {}
     Unk_3f3470_Vector3(f32 x_, f32 y_, f32 z_) {
@@ -39,6 +39,12 @@ struct Unk_3f3470_Vector3 : Unk_3f3470_Vector {
         return Unk_3f3470_Vector3(x + o.x, y + o.y, z + o.z);
     }
     Unk_3f3470_Vector3 operator*(f32 f) const { return Unk_3f3470_Vector3(x * f, y * f, z * f); }
+    Unk_3f3470_Vector3& operator+=(const Unk_3f3470_Vector& o) {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
     f32 Dot(const Unk_3f3470_Vector& o) const { return x * o.x + y * o.y + z * o.z; }
     Unk_3f3470_Vector3 Cross(const Unk_3f3470_Vector& o) const {
         return Unk_3f3470_Vector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
@@ -58,12 +64,12 @@ static inline f32 Unk_Max(f32 a, f32 b) { return a > b ? a : b; }
 
 // An opening: a box with its middle, half its size along each side, and the sides.
 struct Unk_3f3470_Opening {
-    Unk_3f3470_Vector field_0;
-    Unk_3f3470_Vector field_c;
+    Unk_3f3470_Vector3 field_0;
+    Unk_3f3470_Vector3 field_c;
     u8 _18[0x30];
     Unk_3f3470_Vector field_48;  // middle
     Unk_3f3470_Vector field_54;  // half the size
-    Unk_3f3470_Vector field_60;
+    Unk_3f3470_Vector3 field_60;
     u8 _6c[0x20];
     f32 field_8c;
 };
@@ -93,3 +99,6 @@ struct Unk_3f3470_Angle {
 
 void Unk_3f3470(Unk_3f3470_Path* path, const Unk_3f3470_Vector* from, const Unk_3f3470_Transform* to,
                 Unk_3f3470_Transform* out, Unk_3f3470_Vector* points, s32 count, Unk_3f3470_Angle* angle);
+// 0x71003eace0: where the way from `from` to `to` goes through the opening.
+void Unk_3eace0(const Unk_3f3470_Opening* opening, const Unk_3f3470_Vector* from,
+                const Unk_3f3470_Vector* to, Unk_3f3470_Vector3* out);
