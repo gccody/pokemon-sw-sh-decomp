@@ -1037,16 +1037,15 @@ void Unk_e8d3f0(void* a0) {
 }
 
 // 0x7100e902c0
-Unk_e902c0_Return Unk_e902c0(void* a0, void* a1, void* a2) {
-    void** p1_ = static_cast<void**>(a1);
+Unk_e902c0_Return Unk_e902c0(const char* folder, const char* const& name, const char* extension) {
     Unk_e902c0_Return result;
-    u64 r0 = strlen(static_cast<const char*>(a0));
-    u64 r1 = strlen(static_cast<const char*>(*p1_));
-    u8* p0 = static_cast<u8*>(__builtin_alloca(r0 + r1 + strlen(static_cast<const char*>(a2)) + 1));
+    u64 r0 = strlen(folder);
+    u64 r1 = strlen(name);
+    u8* p0 = static_cast<u8*>(__builtin_alloca(r0 + r1 + strlen(extension) + 1));
     *p0 = 0;
-    strcat(reinterpret_cast<char*>(p0), static_cast<const char*>(a0));
-    strcat(reinterpret_cast<char*>(p0), static_cast<const char*>(*p1_));
-    strcat(reinterpret_cast<char*>(p0), static_cast<const char*>(a2));
+    strcat(reinterpret_cast<char*>(p0), folder);
+    strcat(reinterpret_cast<char*>(p0), name);
+    strcat(reinterpret_cast<char*>(p0), extension);
     u8 v0 = *p0;
     result.field_0 = nullptr;
     if (v0 != 0) {

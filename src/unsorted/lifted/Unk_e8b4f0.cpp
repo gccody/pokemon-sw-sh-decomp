@@ -754,7 +754,9 @@ void Unk_e8c150(void*);
 void Unk_c4ff70(void*);
 void Unk_e8c570(void*);
 void Unk_e8c910(void*);
-void Unk_e904a0(void*);
+struct Unk_e9c7a0 {
+    ~Unk_e9c7a0();  // src/unsorted/unk_e66990/Unk_e8fd90.cpp
+};
 extern Unk_27d6158_Data_0* Unk_27d6158;
 extern Unk_27e0688_Data_0* Unk_27e0688;
 extern void* Unk_27e0698;
@@ -1129,7 +1131,7 @@ Unk_23f4920::~Unk_23f4920() {
     Unk_e8b4f0_Self_3d8* p77 = p76;
     while (p77 != nullptr) {
         Unk_e8b4f0_Self_3d8* p78 = p77->field_0;
-        Unk_e904a0(p77->field_20);
+        reinterpret_cast<Unk_e9c7a0*>(p77->field_20)->~Unk_e9c7a0();
         Unk_e8b4f0_Self_3e0* p79 = field_3e0;
         p79->vf3(p77, 0x250, 0x10);
         p77 = p78;
