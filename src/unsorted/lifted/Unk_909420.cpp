@@ -142,6 +142,7 @@ PKMN_OFFSET_ASSERT(Unk_909420_Self, field_540, 0x540);
 PKMN_OFFSET_ASSERT(Unk_909420_Self, field_5b8, 0x5b8);
 PKMN_OFFSET_ASSERT(Unk_909420_Self, field_5c0, 0x5c0);
 PKMN_OFFSET_ASSERT(Unk_909420_Self, field_618, 0x618);
+struct Unk_239a418;
 struct Unk_23bdd98;
 struct Unk_90a310_Self_2c8_8 {
     virtual void vf0();
@@ -175,7 +176,7 @@ struct Unk_23bdd98 {
     virtual void vf0();
     virtual void vf1();
     virtual Unk_239a418_Ref<Unk_90a310_Local38_0> vf2();
-    Unk_23bdd98(u64);
+    Unk_23bdd98(Unk_239a418& app);
     static Unk_90a310_Result3* Unk_GetType();
     Unk_90a310_Self_2c8_8* field_8;
     Unk_23bdd98* field_10;
@@ -537,7 +538,7 @@ u64 Unk_90a310(void* a0) {
     if (r2 == nullptr) {
         r0->vf23();
     }
-    new (r2) Unk_23bdd98(reinterpret_cast<u64>(self));
+    new (r2) Unk_23bdd98(*reinterpret_cast<Unk_239a418*>(self));
     r2->field_8 = r0;
     r2->field_10 = r2;
     r2->field_18 = 0xbf0;
