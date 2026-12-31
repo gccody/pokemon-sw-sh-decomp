@@ -8,6 +8,7 @@
 
 #include "gflib3/Unk_2399708.h"
 #include "gflib3/Unk_239b8d8.h"
+#include "gflib3/Unk_5efcd0.h"
 #include "gflib3/Unk_New.h"
 
 // The task that runs it a step (src/gflib3/Unk_600940.cpp).
@@ -152,10 +153,9 @@ struct Unk_5f8bc0_Self;
 u32 Unk_5f8c10(const Unk_5f8bc0_Self* self, u32 mode);
 u32 Unk_5f8c90(const Unk_5f8bc0_Self* self, u32 mode);
 
-// 0x7100600290: what the task's callable runs: fits the viewport, the scissor
-// and the mode's rectangle to the screen.
-void Unk_600290(void* storage) {
-    Unk_239b8d8* object = *static_cast<Unk_239b8d8**>(storage);
+namespace {
+// Fits the viewport, the scissor and the mode's rectangle to the screen.
+inline void Fit(Unk_239b8d8* object) {
     const Unk_5f8bc0_Self* screen =
         object->field_130.m_ptr != nullptr
             ? reinterpret_cast<const Unk_5f8bc0_Self*>(object->field_130.m_ptr)
@@ -175,6 +175,12 @@ void Unk_600290(void* storage) {
         object->field_1b0[mode].field_c = height;
     }
 }
+}  // namespace
+
+// 0x7100600290: what the task's callable runs.
+void Unk_600290(void* storage) {
+    Fit(*static_cast<Unk_239b8d8**>(storage));
+}
 
 // 0x71005ffce0
 Unk_239b9d8::Unk_239b9d8(Unk_239b8d8* object) : Unk_239ba98(object, true) {
@@ -182,4 +188,154 @@ Unk_239b9d8::Unk_239b9d8(Unk_239b8d8* object) : Unk_239ba98(object, true) {
     node.m_ptr->field_2a0.Unk_Bind(object);
     Unk_239a418_Ref<Unk_239a418> added(node.m_ptr);
     Unk_5d1d30(this, &added);
+}
+
+// The nx middleware's: what's drawn to, clears, barriers and the area.
+struct Unk_1788560_View;
+struct Unk_17893e0_Viewport;
+struct Unk_17894b0_Scissor;
+void Unk_1788560(Unk_1787d90_CommandBuffer* commands,
+                 s32 count,
+                 const Unk_1788560_View* const* views,
+                 const Unk_1788560_View* depth);
+void Unk_1788f20(Unk_1787d90_CommandBuffer* commands,
+                 const Unk_1788560_View* view,
+                 const f32* color,
+                 const s32* rect);
+void Unk_1789130(Unk_1787d90_CommandBuffer* commands,
+                 const Unk_1788560_View* view,
+                 f32 depth,
+                 s32 stencil,
+                 s32 which,
+                 const s32* rect);
+void Unk_1789270(Unk_1787d90_CommandBuffer* commands, s32 what);
+void Unk_17892a0(Unk_1787d90_CommandBuffer* commands, s32 what);
+void Unk_17893e0(Unk_1787d90_CommandBuffer* commands,
+                 s32 first,
+                 s32 count,
+                 const Unk_17893e0_Viewport* viewports);
+void Unk_17894b0(Unk_1787d90_CommandBuffer* commands,
+                 s32 first,
+                 s32 count,
+                 const Unk_17894b0_Scissor* scissors);
+
+// A target to draw to, whose slot 7 gives the view of one of its layers.
+class Unk_600390_Target {
+public:
+    virtual ~Unk_600390_Target();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual const Unk_1788560_View* vf7(u32 layer, u32 level);
+
+    u8 _8[0x90];
+    f32 field_98[4];
+};
+PKMN_OFFSET_ASSERT(Unk_600390_Target, field_98, 0x98);
+// A target with a depth: what it's cleared to.
+struct Unk_600390_Depth {
+    u8 _0[0x580];
+    f32 field_580;
+    u32 field_584;
+};
+PKMN_OFFSET_ASSERT(Unk_600390_Depth, field_584, 0x584);
+// The view of one of its layers.
+void* Unk_5f3280(void* self, u32 a, u32 b);
+
+namespace {
+// Commands of a frame's buffer.
+inline Unk_1787d90_CommandBuffer* At(const Unk_5efcd0_CommandList* list, s32 frame) {
+    return reinterpret_cast<Unk_1787d90_CommandBuffer*>(&list->field_58[frame]);
+}
+inline const Unk_5efcd0_CommandList* ListOf(const Unk_239b8d8* self) {
+    return reinterpret_cast<const Unk_5efcd0_CommandList*>(self->field_60.Get());
+}
+inline void ClearColor(const Unk_5efcd0_CommandList* list,
+                       const Unk_1788560_View* view,
+                       const f32* color,
+                       s32 frame) {
+    Unk_1788f20(At(list, frame), view, color, nullptr);
+}
+inline void ClearDepth(const Unk_5efcd0_CommandList* list,
+                       const Unk_1788560_View* view,
+                       f32 depth,
+                       u32 stencil,
+                       s32 frame) {
+    Unk_1789130(At(list, frame), view, depth, stencil, 3, nullptr);
+}
+inline void SetTargets(const Unk_5efcd0_CommandList* list,
+                       u32 count,
+                       const Unk_1788560_View* const* views,
+                       const Unk_1788560_View* depth,
+                       s32 frame) {
+    Unk_1788560(At(list, frame), count, views, depth);
+}
+// Adds a target's view to those that are drawn to, cleared first if it asks for it.
+inline void Add(Unk_239b8d8* self,
+                const Unk_239a418_Ref<Unk_239a418>& ref,
+                const u8& clear,
+                const Unk_1788560_View** views,
+                u32& count) {
+    if (ref.m_ptr == nullptr)
+        return;
+    const Unk_1788560_View* view =
+        reinterpret_cast<Unk_600390_Target*>(ref.m_ptr)->vf7(self->field_200, self->field_204);
+    views[count] = view;
+    if (clear) {
+        const f32* color = reinterpret_cast<Unk_600390_Target*>(ref.m_ptr)->field_98;
+        ClearColor(ListOf(self), view, color, Unk_2777120);
+    }
+    ++count;
+}
+}  // namespace
+
+// 0x7100600390: draws every layer of every level: sets its targets and what of them is drawn to,
+// has the class draw, and waits for what was written.
+void Unk_600390(void* a0) {
+    Unk_239b8d8* self = static_cast<Unk_239b8d8*>(a0);
+    for (u32 level = 0; level < self->field_1fc; ++level) {
+        for (u32 layer = 0; layer < self->field_1f8; ++layer) {
+            self->field_200 = self->field_1f0 + layer;
+            self->field_204 = self->field_1f4 + level;
+            const Unk_1788560_View* views[8] = {};
+            u32 count = 0;
+            Add(self, self->field_b0, self->field_b8, views, count);
+            Add(self, self->field_c0, self->field_c8, views, count);
+            Add(self, self->field_d0, self->field_d8, views, count);
+            Add(self, self->field_e0, self->field_e8, views, count);
+            Add(self, self->field_f0, self->field_f8, views, count);
+            Add(self, self->field_100, self->field_108, views, count);
+            Add(self, self->field_110, self->field_118, views, count);
+            Add(self, self->field_120, self->field_128, views, count);
+            Fit(self);
+            Unk_17893e0(At(ListOf(self), Unk_2777120), 0, 1,
+                        reinterpret_cast<const Unk_17893e0_Viewport*>(&self->field_158));
+            Unk_17894b0(At(ListOf(self), Unk_2777120), 0, 1,
+                        reinterpret_cast<const Unk_17894b0_Scissor*>(&self->field_188));
+            const Unk_1788560_View* depth = nullptr;
+            if (self->field_130.m_ptr != nullptr) {
+                depth = static_cast<const Unk_1788560_View*>(
+                    Unk_5f3280(self->field_130.m_ptr, layer, level));
+                if (depth != nullptr && self->field_1ac) {
+                    const Unk_5efcd0_CommandList* list = ListOf(self);
+                    const Unk_600390_Depth* target =
+                        reinterpret_cast<const Unk_600390_Depth*>(self->field_130.m_ptr);
+                    ClearDepth(list, depth, target->field_580, target->field_584, Unk_2777120);
+                }
+            }
+            if (count != 0)
+                SetTargets(ListOf(self), count, views, depth, Unk_2777120);
+            else if (depth != nullptr)
+                SetTargets(ListOf(self), 0, nullptr, depth, Unk_2777120);
+            const bool drawn = count != 0;
+            self->vf16();
+            u32 what = static_cast<u32>(drawn) << 7;
+            if (depth != nullptr)
+                what |= 0x100;
+            Unk_1789270(At(ListOf(self), Unk_2777120), what);
+            Unk_17892a0(At(ListOf(self), Unk_2777120), 0x20);
+        }
+    }
 }
