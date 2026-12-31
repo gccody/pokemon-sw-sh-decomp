@@ -1,18 +1,41 @@
 // Scope: common
 //
-// Unk_23bde48's constructor and destructor, and Unk_23bdd98's destructor
+// Unk_23bde48's and Unk_23bdd98's constructors and destructors
 // (src/unsorted/battle_app/Unk_90e980.h): the destructors are the key
 // functions, so the vtables, D0s and thunks come out here, with the vtables
 // and D0s of the small objects Unk_23bde48 constructs.
 #include "unsorted/battle_app/Unk_90e980.h"
 
-// What it makes for itself is reference-counted (src/unsorted/battle_app/Unk_90f1e0.cpp).
+#include "contents/common/cast.h"
+#include "gflib3/Unk_New.h"
+
+class Unk_23bdbb0 : public Unk_239a418 {
+public:
+    static const Unk_239a418_Type* Unk_GetType();
+};
+extern template bool Unk_61a530<Unk_23bdbb0>(Unk_239a498* object);
+
+// Reference-counted, and not made here (src/unsorted/battle_app/Unk_90f1e0.cpp).
 class Unk_23bdfd0 : public Unk_239a4c0 {
 public:
     ~Unk_23bdfd0() override;
     u8 _58[0x28];
 };
-static_assert(sizeof(Unk_23bdfd0) == 0x80, "Unk_23bdfd0");
+extern template Unk_23bdfd0* Unk_New::Create<Unk_23bdfd0>(Unk_239a418_Allocator*);
+void Unk_8ecc80(void*);
+
+// The object as a T, or null when it isn't one.
+template <class T>
+inline T* Unk_As(Unk_239a498& object) {
+    return Unk_61a530<T>(&object) ? static_cast<T*>(&object) : nullptr;
+}
+
+// 0x710090e4c0
+Unk_23bdd98::Unk_23bdd98(Unk_239a418& app)
+    : Unk_23f4318(&app), field_630(Unk_As<Unk_23bdbb0>(app)) {
+    field_380 = Unk_239a4c0_Ref<Unk_23bdfd0>(Unk_New().Create<Unk_23bdfd0>(field_8));
+    Unk_8ecc80(field_380.Get());
+}
 
 // 0x710090e980
 // NON_MATCHING: ordering. The same 259 instructions, but the stores are

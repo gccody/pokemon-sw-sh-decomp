@@ -9,6 +9,7 @@
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_239a4c0.h"
 #include "unsorted/Unk_10473b0.h"
+#include "unsorted/Unk_12c98f0.h"
 #include "unsorted/Unk_23f43c8.h"
 #include "unsorted/Unk_8ecd50_Array.h"
 #include "unsorted/Unk_c6e010_Callable.h"
@@ -295,97 +296,12 @@ struct Unk_23bdd98_C {
     u64 field_8 = 0;
 };
 
-// One of three below: two flags and a reference.
-struct Unk_23bdd98_Part {
-    bool field_0;
-    bool field_1;
-    Unk_239a418_Ref<Unk_239a418> field_8;
-};
-struct Unk_23bdd98_70 {
-    Unk_239a418_Ref<Unk_239a418> field_0;
-    s32 field_8 = -1;
-    u32 field_c = 0;
-    s64 field_10 = -1;
-    Unk_239a418_Ref<Unk_239a418> field_18;
-    Unk_23bdd98_Part field_20[3];
-    bool field_50;
-    bool field_51;
-    alignas(8) u32 field_58 = 0;
-    s32 field_5c = -1;
-    u64 field_60[15] = {};
-    s64 field_d8 = -1;
-    u8 _e0[0x18];
-    bool field_f8 = true;
-    s32 field_fc = -1;
-    u64 field_100 = 3;
-    bool field_108 = false;
-    bool field_109 = false;
-    Unk_23bdd98_70() {
-        for (Unk_23bdd98_Part& part : field_20) {
-            part.field_0 = false;
-            part.field_1 = false;
-            part.field_8 = nullptr;
-        }
-        field_50 = false;
-        field_51 = false;
-    }
-};
-struct Unk_23bdd98_180 {
-    Unk_239a418_Ref<Unk_239a418> field_0;
-    u8 field_8[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
-    u32 field_10 = 8;
-    s32 field_14 = -1;
-    s32 field_18 = -1;
-    u32 field_1c = 6;
-    s32 field_20 = -1;
-    bool field_24 = false;
-    bool field_25 = false;
-    u64 field_28 = 0;
-    Unk_239a418_Ref<Unk_239a418> field_30;
-    Unk_239a418_Ref<Unk_239a418> field_38;
-    u64 field_40 = 0;
-    bool field_48 = false;
-    u32 field_4c = 3;
-    bool field_50 = true;
-    bool field_51 = false;
-    bool field_52 = false;
-    bool field_53 = false;
-    Unk_239a418_Ref<Unk_239a418> field_58;
-};
-struct Unk_23bdd98_1f0 {
-    u32 field_0 = 0;
-    u32 field_4 = 0;
-    u32 field_8 = 0;
-    Unk_239a418_Ref<Unk_239a418> field_10;
-    u32 field_18 = 0;
-    s32 field_1c = -1;
-    s32 field_20 = -1;
-    u32 field_24[2] = {};
-    bool field_2c = true;
-    u64 field_30 = 0;
-    u8 field_38[0x15] = {};
-    alignas(8) u8 field_50[0xb] = {};
-    u32 field_5c = 0;
-    u32 field_60 = 8;
-    bool field_64 = false;
-    u32 field_68 = 0;
-    bool field_6c = false;
-    u32 field_70 = 0;
-};
-
 // Constructed by 0x71010466c0.
 void Unk_10466c0_call(void*);
 struct Unk_23bdd98_Own {
     Unk_23bdd98_Own() { Unk_10466c0_call(this); }
     u64 field_0;
 };
-
-// The functions of a callable that does nothing.
-void Unk_a75fe0_update();
-void Unk_a75ff0_update();
-void Unk_a76000_update();
-void Unk_a76010_update();
-struct Unk_23bdd98_Nothing {};
 
 // The app (its type is in src/unsorted/types/Unk_90e070.cpp).
 class Unk_23bdbb0;
@@ -404,16 +320,18 @@ public:
     u8 field_60 = 0;
     u32 field_64 = 0;
     u32 field_68 = 0;
-    Unk_23bdd98_70 field_70;
-    Unk_23bdd98_180 field_180;
+    Unk_242cf00_90 field_70;
+    Unk_239a418_Ref<Unk_239a418> field_180;
+    u8 field_188[6] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f};
+    Unk_242cf00_1a8 field_190;
     Unk_239a418_Ref<Unk_239a418> field_1e0;
     u8 field_1e8 = 0;
-    Unk_23bdd98_1f0 field_1f0;
+    Unk_242cf00_200 field_1f0;
     Unk_c6e010_Callable field_270{Unk_c6e010_Words(&Unk_a75fe0_update,
                                                    &Unk_a75ff0_update,
                                                    &Unk_a76000_update,
                                                    &Unk_a76010_update),
-                                  Unk_23bdd98_Nothing()};
+                                  Unk_242cf00_Nothing()};
     Unk_239a418_Ref<Unk_239a418> field_2f0;
     u8 field_2f8 = 0;
     u64 field_300[7] = {};
@@ -421,7 +339,8 @@ public:
     Unk_239a418_Ref<Unk_239a418> field_340;
     u32 field_348 = 1;
     u32 field_34c = 0;
-    u16 field_350 = 0;
+    bool field_350 = false;
+    bool field_351 = false;
     alignas(8) u8 field_358[7] = {};
     Unk_239a418_Ref<Unk_239a418> field_360;
     u8 field_368 = 0;
@@ -449,6 +368,7 @@ public:
     s64 field_be0 = -1;
 };
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_70, 0x70);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_190, 0x190);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_180, 0x180);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_1f0, 0x1f0);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_270, 0x270);
