@@ -10,7 +10,7 @@
 struct Unk_ace0c0;
 void Unk_ace0c0_call(Unk_ace0c0* self);
 
-void Unk_ec3340(Unk_23bf428* self, const Unk_ec3340_Name& name, bool arg2, bool arg3);
+void Unk_ec3340(Unk_23bf428* self, Unk_ec3340_Name name, u8 arg2, u8 arg3);
 
 // Unk_23f4660's member at +0x100 (Unk_23f4760) is opaque in its header: the
 // reference it holds at +0x1b0 (Unk_23f4660's +0x2b0).
@@ -71,7 +71,7 @@ public:
 // 0x7100adb130
 void Unk_23c9ff0::vf8() {
     Unk_23c9470::vf8();
-    Unk_ec3340(field_610.get(), Unk_ec3340_Name("L_license_btlteam_00"), false, false);
+    Unk_ec3340(field_610.get(), Unk_ec3340_Name("L_license_btlteam_00"), 0, 0);
     field_630->field_58 &= ~1;
 }
 
