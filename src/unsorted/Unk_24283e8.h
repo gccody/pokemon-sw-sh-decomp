@@ -64,7 +64,12 @@ struct Unk_1269010_Data {
                                                   &Unk_a76010_update),
                                  Unk_1269010_Nothing()};
     u32 field_100 = 0;
-    Unk_c6e010_Callable field_110[6];
+    Unk_c6e010_Callable field_110;
+    Unk_c6e010_Callable field_190;
+    Unk_c6e010_Callable field_210;
+    Unk_c6e010_Callable field_290;
+    Unk_c6e010_Callable field_310;
+    Unk_c6e010_Callable field_390;
     u64 field_410[7] = {};
     u32 field_448 = 60;
     bool field_44c = false;
