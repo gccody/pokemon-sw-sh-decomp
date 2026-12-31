@@ -407,6 +407,19 @@ def pending(root: Path = ROOT, classes: set[str] | None = None) -> dict[str, Str
     return out
 
 
+def unstripped(classes: set[str], root: Path = ROOT) -> dict[str, list[str]]:
+    """Claimed class -> the generated files that `apply` would still take it
+    out of. One pass over the tree, then each class only in the files that
+    change at all."""
+    out: dict[str, list[str]] = {}
+    for rel in sorted(pending(root, classes)):
+        text = (root / rel).read_text(encoding="utf-8")
+        for c in classes:
+            if last(c) in text and strip(text, {c}, header=not rel.endswith(".cpp")).changed:
+                out.setdefault(c, []).append(rel)
+    return out
+
+
 def first_address(text: str) -> int | None:
     """The smallest address of a file's address comments (what the generators
     name their files after: `Unk_<hex>.cpp`)."""
@@ -501,8 +514,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "list":
         cs = claims()
+        left_in = unstripped(set(cs))
         for c, files in sorted(cs.items()):
-            left = sorted(pending(classes={c}))
+            left = left_in.get(c, ())
             print(f"{c}  {', '.join(files)}" + (f"  (still in {', '.join(left)})" if left else ""))
         print(f"{len(cs)} claimed classes")
         return 0
