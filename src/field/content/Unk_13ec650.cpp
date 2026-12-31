@@ -239,7 +239,7 @@ s64 Unk_13ecba0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_239a418_Ref2<Unk_13ec650_Field68> owner = Unk_24ba5a8->field_68;
     Unk_d74aa0_Request request;
     Unk_d74aa0(owner, request);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 
@@ -262,6 +262,6 @@ s64 Unk_13eccc0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 s64 Unk_13ecd50(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_239a418_Ref2<Unk_13ec650_Field68> owner = Unk_24ba5a8->field_68;
     Unk_239a418_Ref<Unk_239a418> result = Unk_d75500(owner);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }

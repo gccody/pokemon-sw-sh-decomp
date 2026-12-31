@@ -561,30 +561,6 @@ struct Unk_66b8c0_Self {
     u32 field_278;
 };
 PKMN_OFFSET_ASSERT(Unk_66b8c0_Self, field_278, 0x278);
-struct Unk_670690_Arg1 {
-    u8 _0[0x8];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_670690_Arg1, field_8, 0x8);
-struct Unk_6706b0_Arg1 {
-    u8 _0[0x8];
-    u64 field_8;
-};
-PKMN_OFFSET_ASSERT(Unk_6706b0_Arg1, field_8, 0x8);
-struct Unk_6706d0_Arg1 {
-    u8 _0[0x8];
-    s64 field_8;
-    s64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_6706d0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_6706d0_Arg1, field_10, 0x10);
-struct Unk_6706e0_Arg1 {
-    u8 _0[0x8];
-    s64 field_8;
-    s64 field_10;
-};
-PKMN_OFFSET_ASSERT(Unk_6706e0_Arg1, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_6706e0_Arg1, field_10, 0x10);
 struct Unk_670830_Return {
     u64 field_0;
     u64 field_8;
@@ -1001,10 +977,10 @@ void StartThread(ThreadType*);
 }  // namespace nn
 void Unk_5f3730(void*);
 void Unk_66aa30(void*, void*);
-u32 Unk_66c9f0(void*, u64, u32);
-u32 Unk_66c140(void*, void*, void*);
-u32 Unk_66c200(void*, void*, void*);
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
+extern "C" u32 amx_Exec(void*, u64, u32);
+extern "C" u32 amx_FindPublic(void*, void*, void*);
+extern "C" u32 amx_FindPubVar(void*, void*, void*);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
 class Unk_23a0708;
 void Unk_670ad0(Unk_23a0708*);
 void Unk_671210(Unk_23a0708*);
@@ -1523,10 +1499,9 @@ u64 Unk_66b730(void* a0, u32 a1) {
         return 0;
     }
     u64 l0;
-    if (Unk_66c9f0(self->field_60, reinterpret_cast<u64>(&l0), a1) == 0xc) {
+    if (amx_Exec(self->field_60, reinterpret_cast<u64>(&l0), a1) == 0xc) {
         do {
-        } while (Unk_66c9f0(self->field_60, reinterpret_cast<u64>(&l0), static_cast<u32>(-2)) ==
-                 0xc);
+        } while (amx_Exec(self->field_60, reinterpret_cast<u64>(&l0), static_cast<u32>(-2)) == 0xc);
     }
     u64 v0 = l0;
     return v0;
@@ -1536,7 +1511,7 @@ u64 Unk_66b730(void* a0, u32 a1) {
 u32 Unk_66b790(void* a0, void* a1) {
     Unk_66b790_Self* self = static_cast<Unk_66b790_Self*>(a0);
     u32 l0;
-    if (Unk_66c140(self->field_60, a1, &l0) != 0) {
+    if (amx_FindPublic(self->field_60, a1, &l0) != 0) {
         l0 = static_cast<u32>(-1);
         return static_cast<u32>(-1);
     }
@@ -1548,11 +1523,11 @@ u32 Unk_66b790(void* a0, void* a1) {
 u64 Unk_66b7d0(void* a0, void* a1) {
     Unk_66b7d0_Self* self = static_cast<Unk_66b7d0_Self*>(a0);
     u64 l0;
-    if (Unk_66c200(self->field_60, a1, &l0) != 0) {
+    if (amx_FindPubVar(self->field_60, a1, &l0) != 0) {
         return 0;
     }
     u64 l1;
-    Unk_66efe0(reinterpret_cast<Unk_66efd0*>(self->field_60), l0, reinterpret_cast<u64**>(&l1));
+    amx_GetAddr(reinterpret_cast<Unk_66efd0*>(self->field_60), l0, reinterpret_cast<u64**>(&l1));
     u64 v0 = l1;
     return v0;
 }
@@ -1569,36 +1544,6 @@ u32 Unk_66b8c0(void* a0) {
         return static_cast<u32>(-1);
     }
     return self->vf9();
-}
-
-// 0x7100670690
-u64 Unk_670690(void*, void* a1) {
-    Unk_670690_Arg1* p1_ = static_cast<Unk_670690_Arg1*>(a1);
-    u64 v0 = p1_->field_8;
-    return static_cast<u32>(v0) - 0x41 < 0x1a ? v0 + 0x20 : v0;
-}
-
-// 0x71006706b0
-u64 Unk_6706b0(void*, void* a1) {
-    Unk_6706b0_Arg1* p1_ = static_cast<Unk_6706b0_Arg1*>(a1);
-    u64 v0 = p1_->field_8;
-    return static_cast<u32>(v0) - 0x61 < 0x1a ? v0 - 0x20 : v0;
-}
-
-// 0x71006706d0
-s64 Unk_6706d0(void*, void* a1) {
-    Unk_6706d0_Arg1* p1_ = static_cast<Unk_6706d0_Arg1*>(a1);
-    s64 v0 = p1_->field_8;
-    s64 v1 = p1_->field_10;
-    return v0 > v1 ? v1 : v0;
-}
-
-// 0x71006706e0
-s64 Unk_6706e0(void*, void* a1) {
-    Unk_6706e0_Arg1* p1_ = static_cast<Unk_6706e0_Arg1*>(a1);
-    s64 v0 = p1_->field_8;
-    s64 v1 = p1_->field_10;
-    return v0 < v1 ? v1 : v0;
 }
 
 // 0x7100670830

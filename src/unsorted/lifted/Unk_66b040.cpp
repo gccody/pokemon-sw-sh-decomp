@@ -133,7 +133,7 @@ struct Unk_674690_Arg1 {
     u64 field_8;
 };
 PKMN_OFFSET_ASSERT(Unk_674690_Arg1, field_8, 0x8);
-void Unk_66c130(void*);
+extern "C" void amx_Cleanup(void*);
 extern "C" void* memset(void*, int, unsigned long);
 extern "C" void* memcpy(void*, const void*, unsigned long);
 inline Unk_239a418::~Unk_239a418() {
@@ -149,7 +149,7 @@ inline Unk_239a418::~Unk_239a418() {
 Unk_239fd60::~Unk_239fd60() {
     void* p1 = &field_60;
     if (field_60 != 0) {
-        Unk_66c130(p1);
+        amx_Cleanup(p1);
         u64 v0 = field_60;
         if (v0 != 0) {
             u64 v1 = field_268;
@@ -167,7 +167,7 @@ void Unk_66b600(void* a0, void* a1) {
     Unk_66b600_Arg1_0** p1_ = static_cast<Unk_66b600_Arg1_0**>(a1);
     void* p0 = &self->field_60;
     if (self->field_60 != nullptr) {
-        Unk_66c130(p0);
+        amx_Cleanup(p0);
         void* p1 = self->field_60;
         if (p1 != nullptr) {
             u64 v0 = self->field_268;

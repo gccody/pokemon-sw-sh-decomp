@@ -7,10 +7,10 @@
 struct Unk_66c2b0_Command;
 struct Unk_66efd0;
 
-void Unk_66c2b0(Unk_66efd0*, Unk_66c2b0_Command const*, int);
+extern "C" void amx_Register(Unk_66efd0*, Unk_66c2b0_Command const*, int);
 
 // 0x710066b5f0
 void Unk_66b5f0(u64 p0, void* p1) {
     Unk_66efd0* v0 = reinterpret_cast<Unk_66efd0*>(p0 + 0x60);
-    Unk_66c2b0(v0, static_cast<Unk_66c2b0_Command const*>(p1), -1);
+    amx_Register(v0, static_cast<Unk_66c2b0_Command const*>(p1), -1);
 }

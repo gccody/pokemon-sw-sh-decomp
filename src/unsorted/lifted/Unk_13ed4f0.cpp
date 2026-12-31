@@ -217,7 +217,7 @@ bool Unk_13f9140_check(const Unk_13f9140*);
 Unk_13ed4f0_Local28 Unk_13f9120(void*);
 void Unk_13f9360(void*, void*);
 void Unk_13f9150(void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -258,7 +258,7 @@ u64 Unk_13ed4f0(void* a0, void* a1) {
         }
     }
     p0->field_278 = 1;
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return 0;
 }
 
@@ -303,7 +303,7 @@ u64 Unk_13ee0a0(void* a0, void* a1) {
     }
     void* p3 = p0->field_60;
     p0->field_380 = r1;
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(p3), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(p3), 0xc);
     return 0;
 }
 

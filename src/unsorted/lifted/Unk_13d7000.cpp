@@ -152,7 +152,7 @@ struct Unk_13de350_Self_0_90 {
 PKMN_OFFSET_ASSERT(Unk_13de350_Self_0_90, field_60, 0x60);
 s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 u64 Unk_13a8100(u64, void*);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
@@ -195,12 +195,12 @@ u64 Unk_13d7000(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     s64 v0 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     s64 v1 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     Unk_13d7000_Self_0_90* p4 = p0->field_90;
     s64 v2 = static_cast<s64>(r0);
-    Unk_66c4e0(p4->field_60, v2);
+    amx_Push(p4->field_60, v2);
     l0.field_0 = 0x1430fe8faf1fc04a;
     l0.field_8 = "CS_WordSetMonsNameRomVersion";
     l0.field_10 = 0x1c;
@@ -243,11 +243,11 @@ u64 Unk_13db050(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     s64 v0 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     s64 v1 = static_cast<s64>(r1);
     void* p3 = p0->field_90->field_60;
-    Unk_66c4e0(p3, v1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p3, v1);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x6cabc9cd42e27818;
     l0.field_8 = "CS_FObjSetFace";
     l0.field_10 = 0xe;
@@ -299,13 +299,13 @@ u64 Unk_13de100(void* a0, void* a1) {
         reinterpret_cast<Unk_13de100_Local60_18_48*>(&p3->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_66c4e0(p0->field_90->field_60, 1);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
+    amx_Push(p0->field_90->field_60, 1);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
     s64 v0 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, 0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0xd7b8085edea418d5;
     l0.field_8 = "CS_FObjACPathMove";
     l0.field_10 = 0x11;
@@ -369,13 +369,13 @@ u64 Unk_13de350(void* a0, void* a1) {
     }
     u64 v0 = static_cast<u64>(r4);
     void* p5 = p0->field_90->field_60;
-    Unk_66c4e0(p5, v0);
+    amx_Push(p5, v0);
     u64 v1 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v2 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0xb2af12e7a8f00da4;
     l0.field_8 = "CS_FObjACRot";
     l0.field_10 = 0xc;

@@ -54,7 +54,7 @@ void* Unk_680be0_getField8Ptr(Unk_680be0*);
 s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 
 // 0x71013aa500
 void Unk_13aa500(void* a0, void* a1) {
@@ -104,14 +104,14 @@ void Unk_13aa500(void* a0, void* a1) {
         r7 = Unk_680e70(a1, Unk_680c80(a1, &l6));
     }
     u64 v5 = !r7 ? 7 : 6;
-    Unk_66c4e0(p0->field_90->field_60, v5);
-    Unk_66c4e0(Unk_Get(p0->field_90)->field_60, v4);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v5);
+    amx_Push(Unk_Get(p0->field_90)->field_60, v4);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v6 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v6);
+    amx_Push(p0->field_90->field_60, v6);
     s64 v7 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v7);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v7);
+    amx_Push(p0->field_90->field_60, r0);
 }

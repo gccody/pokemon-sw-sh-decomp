@@ -11,9 +11,9 @@
 #include "unsorted/Unk_5e7640.h"
 
 // Where the script's argument `index` is (0 when it's found).
-u32 Unk_66efe0(Unk_66efd0* self, s64 index, u64** out);
+extern "C" u32 amx_GetAddr(Unk_66efd0* self, s64 index, u64** out);
 // Unpacks the string at `src` into `dst`.
-u32 Unk_66f050(void* dst, const u64* src, u32 wide, u64 size);
+extern "C" u32 amx_GetString(void* dst, const u64* src, u32 wide, u64 size);
 
 // The empty string's characters.
 extern const char* const Unk_236d888;
@@ -48,8 +48,8 @@ extern Unk_24ba5a8_Type* Unk_24ba5a8;
 inline Unk_5e7640_String Unk_StringArgument(Unk_66efd0* self, s64 index) {
     char str[0x80] = {};
     u64* arg = nullptr;
-    Unk_66efe0(self, index, &arg);
-    Unk_66f050(str, arg, false, sizeof(str));
+    amx_GetAddr(self, index, &arg);
+    amx_GetString(str, arg, false, sizeof(str));
     return Unk_5e7640_String(str);
 }
 

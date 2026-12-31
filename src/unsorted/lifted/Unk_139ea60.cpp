@@ -304,7 +304,7 @@ void* Unk_13a3530_get();
 void* Unk_13ed4e0();
 void* Unk_13ef8a0_get();
 u32 Unk_66b790(void*, void*);
-u16 Unk_66c9f0(void*, u64, u32);
+extern "C" u16 amx_Exec(void*, u64, u32);
 
 // 0x710139ea60
 void* Unk_139ea60(void* a0) {
@@ -522,7 +522,7 @@ bool Unk_13a3400(void* a0, void* a1) {
     if (*reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0xe4) == 0) {
         return false;
     }
-    u16 r1 = Unk_66c9f0(self->field_60, 0, self->field_368 == 0xc ? static_cast<u32>(-2) : r0);
+    u16 r1 = amx_Exec(self->field_60, 0, self->field_368 == 0xc ? static_cast<u32>(-2) : r0);
     self->field_368 = r1;
     return r1 == 0xc;
 }

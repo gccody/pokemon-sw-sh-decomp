@@ -77,7 +77,7 @@ Unk_13dc4e0_Local60 Unk_680f00(void*, u64);
 u64 Unk_680c80(void*, void*);
 f32 Unk_680e00(void*, u64);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 
 // 0x71013dc4e0
@@ -165,12 +165,12 @@ u64 Unk_13dc4e0(void* a0, void* a1) {
         }
     }
     u64 v2 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v2);
     u64 v3 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x8669f098304271ed;
     l0.field_8 = "CS_FObjLookAtDirectionSpeed";
     l0.field_10 = 0x1b;

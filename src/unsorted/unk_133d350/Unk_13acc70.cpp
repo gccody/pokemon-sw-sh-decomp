@@ -7,7 +7,7 @@
 #include "unsorted/unk_133d350/Unk_13aeed0.h"
 
 Unk_d0c0_String Unk_13b13b0(void* file, void* label);
-void Unk_66c710(u64* dst, const void* src, u32, u32, s64 size);
+extern "C" void amx_SetString(u64* dst, const void* src, u32, u32, s64 size);
 
 struct Unk_13acc70_Args {
     s64 field_0;
@@ -19,8 +19,8 @@ struct Unk_13acc70_Args {
 // Writes characters into the script's string argument `index`.
 inline void Unk_13acc70_Set(Unk_66efd0* self, s64 index, const char* chars) {
     u64* out = nullptr;
-    Unk_66efe0(self, index, &out);
-    Unk_66c710(out, chars, 1, 0, 0x7fffffff);
+    amx_GetAddr(self, index, &out);
+    amx_SetString(out, chars, 1, 0, 0x7fffffff);
 }
 
 // 0x71013acc70

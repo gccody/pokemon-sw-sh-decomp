@@ -177,7 +177,7 @@ PKMN_OFFSET_ASSERT(Unk_13e8f50_Arg1, field_10, 0x10);
 struct Unk_13e8f50_Self;
 template <class T0, class... T1>
 Unk_239a418_Ref<Unk_239a418_Handle> Unk_8e1ef0(Unk_8e1ef0_Manager*, T1&&...);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 u32 Unk_7847d0_getField88(const Unk_7847d0*);
 class Unk_23a7aa8;
@@ -209,7 +209,7 @@ u64 Unk_13e7ef0(void* a0, void* a1) {
         if (p2 != nullptr) {
             reinterpret_cast<Unk_23ec918_Object_48*>(&p2->field_48)->vf3();
         }
-        Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+        amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     }
     if (p0 == nullptr) {
         return 0;
@@ -304,7 +304,7 @@ u64 Unk_13e8f50(void* a0, void* a1) {
             v3 = 0;
         } else {
             Unk_d839d0(reinterpret_cast<u64>(r0), v0, v2);
-            Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+            amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
             v3 = 1;
         }
     } else {

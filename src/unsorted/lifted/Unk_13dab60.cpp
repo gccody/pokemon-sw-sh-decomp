@@ -171,7 +171,7 @@ struct Unk_13df930_Self_0_90 {
 PKMN_OFFSET_ASSERT(Unk_13df930_Self_0_90, field_60, 0x60);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 u64 Unk_13a8100(u64, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 
 // 0x71013dab60
@@ -181,7 +181,7 @@ Unk_13dab60_Local40_18* Unk_13dab60(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13dab60_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
     Unk_13dab60_Local40 l0;
     l0.field_0 = 0x1004a9535a696822;
     l0.field_8 = reinterpret_cast<u64>("CS_FObjEyeBlink");
@@ -204,7 +204,7 @@ Unk_13dad70_Local40_18* Unk_13dad70(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13dad70_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
     Unk_13dad70_Local40 l0;
     l0.field_0 = 0x6e9ac10302184193;
     l0.field_8 = reinterpret_cast<u64>("CS_FObjResetEye");
@@ -227,7 +227,7 @@ Unk_13daf80_Local40_18* Unk_13daf80(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13daf80_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
     Unk_13daf80_Local40 l0;
     l0.field_0 = 0x67b539b4202c6d3d;
     l0.field_8 = reinterpret_cast<u64>("CS_FObjResetMouth");
@@ -250,7 +250,7 @@ Unk_13db200_Local40_18* Unk_13db200(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13db200_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
     Unk_13db200_Local40 l0;
     l0.field_0 = 0xabf7b204f916c0cb;
     l0.field_8 = reinterpret_cast<u64>("CS_FObjResetFace");
@@ -273,7 +273,7 @@ Unk_13df930_Local40_18* Unk_13df930(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13df930_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
     Unk_13df930_Local40 l0;
     l0.field_0 = 0x5cfcac465a2c548c;
     l0.field_8 = reinterpret_cast<u64>("CS_FObjMotionReset");

@@ -108,7 +108,7 @@ struct Unk_13ef0a0_Self {
 PKMN_OFFSET_ASSERT(Unk_13ef0a0_Self, field_60, 0x60);
 PKMN_OFFSET_ASSERT(Unk_13ef0a0_Self, field_380, 0x380);
 extern u32 Unk_2771620;
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 namespace nn {
 namespace os {
 Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
@@ -156,5 +156,5 @@ void Unk_13ef0a0(void* a0, void* a1, u64 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32
         self->field_380 = nullptr;
     }
     self->field_380 = r0;
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self->field_60), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self->field_60), 0xc);
 }

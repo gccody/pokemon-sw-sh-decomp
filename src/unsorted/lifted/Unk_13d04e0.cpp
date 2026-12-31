@@ -436,7 +436,7 @@ bool Unk_13d0ec0(void*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 bool Unk_680e70(void*, u64);
 u64 Unk_680c80(void*, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 u64 Unk_13a8100(u64, void*);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 void Unk_13a8200(void*, void*);
@@ -517,7 +517,7 @@ void Unk_13d6060(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
 }
 
 // 0x71013da3e0
@@ -538,8 +538,8 @@ u64 Unk_13da3e0(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x971684cb9a820ef9;
     l0.field_8 = "CS_FObjSetVisibility";
     l0.field_10 = 0x14;
@@ -572,8 +572,8 @@ u64 Unk_13da520(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x556e5df226526be9;
     l0.field_8 = "CS_FObjSetFloat";
     l0.field_10 = 0xf;
@@ -606,8 +606,8 @@ u64 Unk_13da660(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0xa467f940057032a5;
     l0.field_8 = "CS_FObjSetActiveCollision";
     l0.field_10 = 0x19;
@@ -640,8 +640,8 @@ u64 Unk_13da7a0(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x7b6a4e279a5a5bb3;
     l0.field_8 = "CS_FObjSetActiveStaticCollision";
     l0.field_10 = 0x1f;
@@ -674,8 +674,8 @@ u64 Unk_13da8e0(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x9146d5c54cb5b8be;
     l0.field_8 = "CS_FObjSetShadowEnable";
     l0.field_10 = 0x16;
@@ -708,8 +708,8 @@ u64 Unk_13daa20(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0xe31b8880cbca8557;
     l0.field_8 = "CS_FObjSetAlwaysVisibleInEvent";
     l0.field_10 = 0x1e;
@@ -742,8 +742,8 @@ u64 Unk_13dac30(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     s64 v0 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x8416566cb38753ce;
     l0.field_8 = "CS_FObjSetEye";
     l0.field_10 = 0xd;
@@ -776,8 +776,8 @@ u64 Unk_13dae40(void* a0, void* a1) {
         l0.field_18 = nullptr;
     }
     s64 v0 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x55b75de01ad2f510;
     l0.field_8 = "CS_FObjSetMouth";
     l0.field_10 = 0xf;

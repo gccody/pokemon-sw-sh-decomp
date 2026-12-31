@@ -34,7 +34,7 @@ Unk_13a67a0_Result* Unk_13a67a0(Unk_13f1360_Manager*, const Unk_13f1360_Find&);
 void* Unk_d25bd0();
 void Unk_d46d40(void*, bool);
 void Unk_f97380(void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern void* Unk_27d6158;
 extern void* Unk_24ba5a8;
 
@@ -57,7 +57,7 @@ bool Unk_13a3d20(void* a0, void* a1) {
         Unk_d46d40(r1, 1);
         l1.field_0 = r0->field_56c;
         Unk_f97380(Unk_24ba5a8, &l1);
-        Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+        amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     }
     reinterpret_cast<Unk_13a67a0_Result_48*>(&r0->field_48)->vf3();
     return true;

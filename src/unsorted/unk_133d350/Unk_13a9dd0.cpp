@@ -27,7 +27,7 @@ struct Unk_13aa120_Id {
     Unk_13aa120_Id(s64 id) : field_0(id) {}
     s64 field_0;
 };
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 s64 Unk_13a8100(u64 owner, void* name);
 void Unk_13a81b0(u64 owner, void*, u64, void* name);
 void Unk_13a8200(void* owner, void* name);
@@ -38,11 +38,11 @@ struct Unk_66efd0;
 u64 Unk_13bb9c0(Unk_66efd0*, void*);
 u64 Unk_13bb410(Unk_66efd0*, void*);
 void Unk_67f4c0(void*, void* name);
-void Unk_66c570(void*, void*, void*, void* text, u32, u32);
+extern "C" void amx_PushString(void*, void*, void*, void* text, u32, u32);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 
 inline void Unk_13aa120_Push(Unk_13aa120_Owner* owner, s64 value) {
-    Unk_66c4e0(owner->field_90->field_60, value);
+    amx_Push(owner->field_90->field_60, value);
 }
 inline s64 Unk_13aa120_Object(Unk_13aa120_Owner* owner, const Unk_5cfaf0_Name& name) {
     return Unk_13a8100(reinterpret_cast<u64>(owner), const_cast<Unk_5cfaf0_Name*>(&name));
@@ -269,8 +269,8 @@ void Unk_13d6740(void* a0, void* a1) {
     bool cancel = params->Unk_Bool("IsCancel");
     Unk_13aa120_Push(owner, cancel);
     Unk_13aa120_Push(owner, first);
-    Unk_66c570(owner->field_90->field_60, nullptr, nullptr, const_cast<char*>(position.field_8), 0,
-               0);
+    amx_PushString(owner->field_90->field_60, nullptr, nullptr, const_cast<char*>(position.field_8),
+                   0, 0);
     Unk_13aa120_Push(owner, extra);
     for (int i = 0; i < 7; ++i)
         Unk_13aa120_Push(owner, hashes[i]);

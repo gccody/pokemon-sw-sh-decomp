@@ -6,7 +6,6 @@
 
 struct Unk_666600;
 struct Unk_667c40;
-struct Unk_66c2b0_Command;
 struct Unk_66efd0;
 namespace movie {
 struct MediaData;
@@ -603,9 +602,6 @@ namespace audio {
 u64 GetSampleByteSize(nn::audio::SampleFormat);
 }
 }  // namespace nn
-void Unk_66c2b0(Unk_66efd0*, const Unk_66c2b0_Command*, s32);
-extern u8 Unk_23a0610;
-extern u8 Unk_23a0630;
 void Unk_330d50(u32, u64, u32, u64, u64, u32, u64, u32);
 void Unk_331390(const char*, u64, u32, u64, u64, u32, u64, u32);
 
@@ -906,18 +902,6 @@ u32 Unk_666f50(void* a0, u64 a1, u64 a2, u64 a3, void* a4) {
     *p4_ = static_cast<s64>(static_cast<s32>(v5 * static_cast<u32>(nn::audio::GetSampleByteSize(
                                                       static_cast<nn::audio::SampleFormat>(v6)))));
     return 0;
-}
-
-// 0x7100670340
-void Unk_670340(void* a0) {
-    Unk_66c2b0(static_cast<Unk_66efd0*>(a0),
-               reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_23a0610), -1);
-}
-
-// 0x71006707d0
-void Unk_6707d0(void* a0) {
-    Unk_66c2b0(static_cast<Unk_66efd0*>(a0),
-               reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_23a0630), -1);
 }
 
 // 0x7100671b00

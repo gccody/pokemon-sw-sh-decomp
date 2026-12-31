@@ -347,7 +347,7 @@ Unk_17e9010_Result* GetTlsValue(nn::os::TlsSlot);
 }
 }  // namespace nn
 void Unk_1409980(void*, u64);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern u32 Unk_2771620;
 extern void* Unk_24ba4e0;
@@ -1073,7 +1073,7 @@ u64 Unk_13ac870(void* a0) {
     }
     void* p3 = p1->field_60;
     p1->field_380 = r1;
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(p3), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(p3), 0xc);
     return 0;
 }
 

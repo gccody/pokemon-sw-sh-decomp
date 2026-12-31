@@ -24,12 +24,12 @@ void Unk_ca4e10_call(const Unk_ca4e10* self);
 bool Unk_ca4e20_check(const Unk_ca4e20* self);
 
 // Where the script's argument `index` is (0 when it's found).
-u32 Unk_66efe0(Unk_66efd0* self, s64 index, u64** out);
+extern "C" u32 amx_GetAddr(Unk_66efd0* self, s64 index, u64** out);
 // Unpacks the string at `src` into `dst` (`size` characters at most, of 32
 // bits when `wide`, else of 8).
-u32 Unk_66f050(void* dst, const u64* src, u32 wide, u64 size);
+extern "C" u32 amx_GetString(void* dst, const u64* src, u32 wide, u64 size);
 // Packs the string at `src` into `dst`.
-u32 Unk_66c710(u64* dst, const void* src, u32 arg2, u32 arg3, s64 size);
+extern "C" u32 amx_SetString(u64* dst, const void* src, u32 arg2, u32 arg3, s64 size);
 
 // 0x71013b0e80
 s64 Unk_13b0e80(Unk_66efd0* self, const Unk_13f1360_Args* args) {
@@ -67,16 +67,16 @@ s64 Unk_13b1150(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 u64 Unk_13b12d0(Unk_66efd0* self, s64 index) {
     char str[0x80] = {};
     u64* arg = nullptr;
-    Unk_66efe0(self, index, &arg);
-    Unk_66f050(str, arg, false, sizeof(str));
+    amx_GetAddr(self, index, &arg);
+    amx_GetString(str, arg, false, sizeof(str));
     return Unk_5cfaf0_Name::Hash(str);
 }
 
 // 0x71013b1370: sets the string argument `index` to `str`.
 u32 Unk_13b1370(Unk_66efd0* self, s64 index, const char* str) {
     u64* arg = nullptr;
-    Unk_66efe0(self, index, &arg);
-    return Unk_66c710(arg, str, true, false, 0x7fffffff);
+    amx_GetAddr(self, index, &arg);
+    return amx_SetString(arg, str, true, false, 0x7fffffff);
 }
 
 // 0x71013b14c0 makes a step and adds it to a manager, as

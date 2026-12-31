@@ -349,8 +349,8 @@ PKMN_OFFSET_ASSERT(Unk_13e0f30_Self_0_90, field_60, 0x60);
 Unk_5cfaf0_Name Unk_680f00(void*, u64);
 u64 Unk_680c80(void*, void*);
 s32 Unk_13a8270(u64, void*);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
 u64 Unk_13a8100(u64, void*);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 s32 Unk_680d80(void*, u64);
@@ -368,11 +368,11 @@ void Unk_13d4ca0(void* a0, void* a1) {
     Unk_5cfaf0_Name l0 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Type"))));
     Unk_5cfaf0_Name l1 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Pos"))));
     s32 r0 = Unk_13a8270(reinterpret_cast<u64>(p0), a1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
     s64 v1 = static_cast<s64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v0);
 }
 
 // 0x71013d53c0
@@ -410,15 +410,15 @@ void Unk_13d53c0(void* a0, void* a1) {
     Unk_5cfaf0_Name l1 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Type"))));
     Unk_5cfaf0_Name l2 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Pos"))));
     s32 r4 = Unk_13a8270(reinterpret_cast<u64>(p0), a1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
     s64 v4 = static_cast<s64>(r4);
-    Unk_66c4e0(p0->field_90->field_60, v4);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v4);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v0);
 }
 
 // 0x71013d5940
@@ -445,14 +445,14 @@ void Unk_13d5940(void* a0, void* a1) {
     Unk_5cfaf0_Name l1 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Type"))));
     Unk_5cfaf0_Name l2 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Pos"))));
     s32 r2 = Unk_13a8270(reinterpret_cast<u64>(p0), a1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
     s64 v3 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v0);
 }
 
 // 0x71013d5e10
@@ -462,10 +462,10 @@ void Unk_13d5e10(void* a0, void* a1) {
     u64 v0 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MessageLabel")))).field_0;
     Unk_5cfaf0_Name l0 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Pos"))));
     s32 r0 = Unk_13a8270(reinterpret_cast<u64>(p0), a1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     s64 v1 = static_cast<s64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v0);
 }
 
 // 0x71013d6e70
@@ -475,9 +475,9 @@ void Unk_13d6e70(void* a0, void* a1) {
     s32 r0 = Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("BufId"))));
     s32 r1 = Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MonsNo"))));
     s64 v0 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     s64 v1 = static_cast<s64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_WordSetMonsName")));
 }
 
@@ -490,8 +490,8 @@ void Unk_13da100(void* a0, void* a1) {
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0),
                          Unk_AddressOf(Unk_680f00(
                              a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("TargetHash"))))));
-    Unk_66c4e0(p0->field_90->field_60, r1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, r1);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjSetAngTarget")));
 }
 
@@ -530,14 +530,14 @@ void Unk_13ddab0(void* a0, void* a1) {
     bool r5 =
         Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsTerrainHeightAdjust"))));
     u64 v0 = static_cast<u64>(r5);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r4)));
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r4)));
     s64 v1 = static_cast<s64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v2 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACMoveFrame")));
 }
 
@@ -554,12 +554,12 @@ void Unk_13dddc0(void* a0, void* a1) {
         reinterpret_cast<u64>(p0),
         Unk_AddressOf(Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Target"))))));
     f32 r5 = Unk_680e00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MoveSpeed"))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r5)));
-    Unk_66c4e0(p0->field_90->field_60, r4);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r5)));
+    amx_Push(p0->field_90->field_60, r4);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACMoveTurnToTarget")));
 }
 
@@ -576,13 +576,13 @@ void Unk_13de5f0(void* a0, void* a1) {
     bool r3 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsPerfectRotate"))));
     bool r4 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsFixedFrame"))));
     u64 v0 = static_cast<u64>(r4);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v2 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, r1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, r1);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACRotTarget")));
 }
 
@@ -598,14 +598,14 @@ void Unk_13de8b0(void* a0, void* a1) {
     bool r4 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsPerfectRotate"))));
     bool r5 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsFixedFrame"))));
     u64 v0 = static_cast<u64>(r5);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r4);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v2 = static_cast<s64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACRotTargetPos")));
 }
 
@@ -620,9 +620,9 @@ void Unk_13debc0(void* a0, void* a1) {
         Unk_AddressOf(Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Target"))))));
     s32 r2 = Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("DelayFrame"))));
     s64 v0 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r1);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACRotEach")));
 }
 
@@ -636,9 +636,9 @@ void Unk_13deec0(void* a0, void* a1) {
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MotionType"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsInstantTransiting"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjMotionPlayOneShot")));
 }
 
@@ -652,9 +652,9 @@ void Unk_13df0a0(void* a0, void* a1) {
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MotionType"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsInstantTransiting"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjMotionPlayLoopIn")));
 }
 
@@ -668,9 +668,9 @@ void Unk_13df280(void* a0, void* a1) {
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("MotionType"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsInstantTransiting"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjMotionPlayLoopOut")));
 }
 
@@ -683,9 +683,9 @@ void Unk_13df460(void* a0, void* a1) {
     Unk_5cfaf0_Name l0 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("WaitType"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsInstantTransiting"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjMotionChangeWaitType")));
 }
 
@@ -697,8 +697,8 @@ void Unk_13df760(void* a0, void* a1) {
                          Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
     Unk_5cfaf0_Name l0 =
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("StateName"))));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
 }
 
 // 0x71013dfa00
@@ -709,8 +709,8 @@ void Unk_13dfa00(void* a0, void* a1) {
                          Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
     Unk_5cfaf0_Name l0 =
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("ParameterName"))));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_StateSetTrigger")));
 }
 
@@ -724,9 +724,9 @@ void Unk_13dfb70(void* a0, void* a1) {
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("ParameterName"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Enabled"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_StateSetBool")));
 }
 
@@ -740,9 +740,9 @@ void Unk_13dfd50(void* a0, void* a1) {
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("ParameterName"))));
     s32 r1 = Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Value"))));
     s64 v0 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_StateSetInt")));
 }
 
@@ -755,9 +755,9 @@ void Unk_13dff30(void* a0, void* a1) {
     Unk_5cfaf0_Name l0 =
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("ParameterName"))));
     f32 r1 = Unk_680e00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Value"))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_StateSetFloat")));
 }
 
@@ -775,16 +775,16 @@ void Unk_13e0110(void* a0, void* a1) {
     bool r3 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsFollow"))));
     s64 v0 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("UniqueID")))));
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
     u64 v1 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
-    Unk_66c4e0(p0->field_90->field_60, r0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
+    amx_Push(p0->field_90->field_60, r0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EffectPlay")));
 }
 
@@ -800,13 +800,13 @@ void Unk_13e0510(void* a0, void* a1) {
     bool r3 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsFollow"))));
     s64 v0 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("UniqueID")))));
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EffectPlayHead")));
 }
 
@@ -822,15 +822,15 @@ void Unk_13e0840(void* a0, void* a1) {
     f32 r4 = Unk_680e00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Scale"))));
     s64 v0 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("UniqueID")))));
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r4)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 0))));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r4)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 0))));
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EffectPlayOnCamera")));
 }
 
@@ -843,12 +843,12 @@ void Unk_13e0c60(void* a0, void* a1) {
     f32 r1 = Unk_680e00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Scale"))));
     s64 v0 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("UniqueID")))));
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 0))));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r0, 0))));
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EffectPlayWorld")));
 }
 
@@ -864,12 +864,12 @@ void Unk_13e0f30(void* a0, void* a1) {
     bool r3 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsFollow"))));
     s64 v0 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("UniqueID")))));
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EffectPlayHead")));
 }

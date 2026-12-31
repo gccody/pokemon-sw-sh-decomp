@@ -2713,6 +2713,64 @@ python tools/compiler_sweep.py --compiler toolchain/candidates/clang-7.0.1 --var
 diff <(tr -d '\r' < toolchain/candidates/download/miniz/miniz.c) lib/miniz/miniz.c   # the 3 YEBIS lines
 ```
 
+## Pawn
+
+**Result: the machine that runs the game's scripts is the abstract machine of
+CompuPhase's Pawn, `amx.c` 4057 of 2009-01-15 (compuphase/pawn `6d82fa4bfa`),
+with its floating-point, console and core functions and with changes by Game
+Freak, built with clang 7.0.1 `-O3` and the game's global flags. All 50 of its
+functions in the executable (19,892 bytes) match, in both games, in `lib/pawn`.**
+
+### Where it is
+
+`0x710066b920`-`0x71006707e0`, at the same addresses in both games, in the
+order of upstream's files: `amx.c` (`amx_Callback` to `amx_GetString`,
+`0x710066f0a4`), `float.c` (from `0x710066f180`), `amxcons.c` (from
+`0x710066f6a0`) and `amxcore.c` (from `0x7100670350`). The tables of the
+functions that scripts can call, `float_Natives` (`0x71023a0500`),
+`console_Natives` (`0x71023a0610`, only "printf") and `core_Natives`
+(`0x71023a0630`), have upstream's names for them.
+
+### Version
+
+Each revision's own `amx.c` with the settings below, and with the mask of the
+packed opcodes computed in 64 bits (see `lib/pawn/README.md`). Seven of
+`amx.c`'s functions in the executable have no change by Game Freak; `amx_Callback`,
+`amx_Cleanup`, `amx_RaiseError` and `amx_GetAddr` are the same in every
+revision from 3875 to 4057, and the other three separate them:
+
+| Revision of `amx.c` | Of the seven | `VerifyPcode` | `amx_SetString` | `amx_GetString` |
+|---|---:|---|---|---|
+| 3875, 3903, 3927 (2007-12 to 2008-03) | 5 | no | yes | no |
+| 4032 (2008-11-14) | 6 | yes | yes | no |
+| **4057 (2009-01-15)** | **7** | **yes** | **yes** | **yes** |
+| 4708 (2012-05-18) | 4 | no | yes | yes |
+| 5181 (2015-01-21) | 3 | no | no | yes |
+
+Earlier revisions (3763 to 3872) weren't compared: they don't compile with these
+settings as they are.
+
+### Build configuration
+
+- **`PAWN_CELL_SIZE=64`, `HAVE_I64`.** Cells are 8 bytes (every operand, and
+  the arguments of the natives).
+- **`AMX_TOKENTHREADING`.** `amx_Exec` indexes a table with each opcode, and
+  `amx_Init` leaves the code as it is.
+- **`NDEBUG`.** No assertion is left.
+- **`AMX_NODYNALOAD`.** `amx_Init` and `amx_Cleanup` don't load the natives'
+  libraries: `amx_Cleanup` returns 0.
+- **`AMX_STRING_LIB`.** `amxcons.c` has no console of its own: the default
+  output functions (`0x710066fc10`, `0x710066fc20`) only return 0. (How Game
+  Freak removed it isn't known; this is upstream's own switch for it.)
+- **`FLOATPOINT`.** `%f` and `%r` print a `double`.
+- **`AMX_NOPROPLIST`.** `core_Natives` ends with "random".
+- **One TU.** `n_strfloat`, `dochar`, `n_printf` and `funcidx` have functions
+  of `amx.c` inlined (`amx_GetAddr`, `amx_StrLen`, `amx_GetString`,
+  `amx_FindPublic`), so the four files were compiled together:
+  `lib/pawn/pawn.c` includes them. The name of Game Freak's file isn't known.
+- **Not in the executable.** The other functions of the four files are in
+  `data/absent_functions.csv`.
+
 ## KISS FFT 1.3.0
 
 **Result: the granular pitch effect that Game Freak wrote for Wwise

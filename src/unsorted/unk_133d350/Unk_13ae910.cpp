@@ -67,7 +67,7 @@ struct Unk_13faad0;
 void Unk_13faad0_set(const Unk_13faad0*);
 Unk_239a418_Ref<Unk_239a418> Unk_d7f3c0(void* desc);
 Unk_239a418_Ref<Unk_239a418> Unk_d7eea0(void* desc);
-void Unk_66efd0_update(Unk_66efd0* self, u32 size);
+extern "C" void amx_RaiseError(Unk_66efd0* self, u32 size);
 struct __attribute__((packed)) Unk_13ae910_Script {
     u8 _0[0x84];
     Unk_13faad0* field_84;
@@ -124,6 +124,6 @@ u64 Unk_13ae910(void* a0, void* a1) {
     } else {
         Unk_d7eea0(&desc);
     }
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     return 0;
 }

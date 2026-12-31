@@ -30,6 +30,6 @@ s64 Unk_13a39a0(Unk_66efd0* self, const Unk_13bd600_Arg* args) {
     message.field_f = args[6].i != 0;
     message.field_10 = args[7].i != 0;
     Unk_d98ea0(&message);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }

@@ -79,7 +79,7 @@ s64 Unk_13f1b70_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 s64 Unk_13f1c00_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     s64 id = args->field_8;
     Unk_d7b040(id);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 
@@ -184,7 +184,7 @@ s64 Unk_13f1ff0_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 // 0x71013f2190
 s64 Unk_13f2190_call(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_d9cd00();
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 

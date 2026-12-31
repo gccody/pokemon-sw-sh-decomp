@@ -27,35 +27,35 @@ u32 Unk_13f2170_call() {
 }
 
 struct Unk_66efd0;
-u32 Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" u32 amx_RaiseError(Unk_66efd0*, u32);
 void Unk_d720e0(u32);
 
 // 0x71013f4200
 u32 Unk_13f4200_call(Unk_66efd0* self) {
     Unk_d720e0(0);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 
 struct Unk_66efd0;
-u32 Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" u32 amx_RaiseError(Unk_66efd0*, u32);
 void Unk_d720e0(u32);
 
 // 0x71013f4240
 u32 Unk_13f4240_call(Unk_66efd0* self) {
     Unk_d720e0(1);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 
 struct Unk_66efd0;
-u32 Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" u32 amx_RaiseError(Unk_66efd0*, u32);
 void Unk_d6cb90();
 
 // 0x71013f5d50
 u32 Unk_13f5d50_call(Unk_66efd0* self) {
     Unk_d6cb90();
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 

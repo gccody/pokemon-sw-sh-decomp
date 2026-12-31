@@ -77,8 +77,8 @@ f32 Unk_680e00(void*, u64);
 u64 Unk_680c80(void*, void*);
 s32 Unk_680d80(void*, u64);
 Unk_13b8740_Local60 Unk_680f00(void*, u64);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 
 // 0x71013b8740
@@ -127,11 +127,11 @@ u64 Unk_13b8740(void* a0, void* a1) {
         reinterpret_cast<Unk_13b8740_Local80_18_48*>(&p4->field_48)->vf3();
         l1.field_18 = nullptr;
     }
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     s64 v0 = static_cast<s64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
     l1.field_0 = 0x3eca243324e8cae1;
     l1.field_8 = "CS_PfxDofStart";
     l1.field_10 = 0xe;

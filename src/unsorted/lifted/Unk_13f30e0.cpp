@@ -588,7 +588,7 @@ struct Unk_23e5c50 {
     }
 };
 Unk_13f30e0_Self_84_380* Unk_13f6eb0(void*, void*, void*, void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -640,7 +640,7 @@ bool Unk_13f30e0(void* a0, void* a1) {
         }
         void* p6 = p4->field_60;
         p4->field_380 = r0;
-        Unk_66efd0_update(static_cast<Unk_66efd0*>(p6), 0xc);
+        amx_RaiseError(static_cast<Unk_66efd0*>(p6), 0xc);
     }
     if (p3 != nullptr) {
         reinterpret_cast<Unk_24ba4e0_Data_0_270_48*>(&p3->field_48)->vf3();

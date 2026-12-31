@@ -301,7 +301,7 @@ struct Unk_239a418_Handle {
 };
 u8 Unk_e921d0(Unk_239a418*);
 void Unk_d6c410(void*, void*, u64);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba560_Data_0* Unk_24ba560;
 namespace nn {
@@ -356,7 +356,7 @@ bool Unk_13a3de0(void* a0, void* a1) {
         Unk_239a418_Ref<Unk_13a3de0_Local58_0> l0((r0));
         Unk_d6c410(p0, &l0, v3);
     }
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     reinterpret_cast<Unk_13a3de0_Local58_0_48*>(&r0->field_48)->vf3();
     return true;
 }

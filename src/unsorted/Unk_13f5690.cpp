@@ -38,6 +38,6 @@ s64 Unk_13f5690(Unk_66efd0* self, const Unk_13bd600_Arg* args) {
         }
     }
     Unk_ef0540(set);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }

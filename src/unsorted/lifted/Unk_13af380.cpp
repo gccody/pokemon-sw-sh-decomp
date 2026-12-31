@@ -99,8 +99,8 @@ struct Unk_24ba4f0_Data_0 {
     u8 field_108[0x8];
 };
 PKMN_OFFSET_ASSERT(Unk_24ba4f0_Data_0, field_108, 0x108);
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66f050(void*, const u64*, u32, u64);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
+extern "C" void amx_GetString(void*, const u64*, u32, u64);
 Unk_13af380_Local18 Unk_5cff50(Unk_236d838*, const char*);
 void* Unk_5e6770();
 extern void* Unk_24ba100;
@@ -139,8 +139,8 @@ u64 Unk_13af380(void* a0, void* a1) {
     void* l1;
     l1 = nullptr;
     *reinterpret_cast<u64*>(&l0) = 0;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), v0, reinterpret_cast<u64**>(&l1));
-    Unk_66f050(&l0, static_cast<const u64*>(l1), 0, 0x80);
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), v0, reinterpret_cast<u64**>(&l1));
+    amx_GetString(&l0, static_cast<const u64*>(l1), 0, 0x80);
     u8 v1 = l0.field_0;
     Unk_d0c0_String l2;
     l2.field_0 = nullptr;

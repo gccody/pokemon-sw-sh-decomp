@@ -494,7 +494,7 @@ struct Unk_13c4400_Script;
 struct Unk_13c4400_Args;
 u64 Unk_13c4400(Unk_13c4400_Script* script, const Unk_13c4400_Args* args);
 void Unk_13c4930(u64, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 
 // 0x71013d0a70
 Unk_13d0a70_Self_108* Unk_13d0a70(void* a0, void* a1) {
@@ -836,7 +836,7 @@ void Unk_13deda0(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13deda0_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
 }
 
 // 0x71013dee10
@@ -865,7 +865,7 @@ void Unk_13df640(void* a0, void* a1) {
     void* r0 = Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1));
     u64 r1 = Unk_13a8100(reinterpret_cast<u64>(p0), r0);
     Unk_13df640_Self_0_90* p1 = p0->field_90;
-    Unk_66c4e0(p1->field_60, r1);
+    amx_Push(p1->field_60, r1);
 }
 
 // 0x71013df6b0

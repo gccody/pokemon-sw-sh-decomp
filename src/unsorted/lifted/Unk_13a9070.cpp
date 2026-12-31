@@ -139,10 +139,10 @@ struct Unk_13abfb0_Self_0 {
 PKMN_OFFSET_ASSERT(Unk_13abfb0_Self_0, field_98, 0x98);
 Unk_5cfaf0_Name Unk_680f00(void*, u64);
 u64 Unk_680c80(void*, void*);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
 void Unk_13a8200(void*, void*);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 u64 Unk_13a8100(u64, void*);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 void Unk_13a81b0(u64, void*, u64, void*);
@@ -162,8 +162,8 @@ void Unk_13a9070(void* a0, void* a1) {
     Unk_5cfaf0_Name l0 =
         Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("FrameType"))));
     Unk_5cfaf0_Name l1 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("FadeType"))));
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FadeIn")));
 }
 
@@ -177,11 +177,11 @@ void Unk_13a9240(void* a0, void* a1) {
     bool r0 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("CaptureFlag"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("SEPlay"))));
     u64 v0 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FadeOut")));
 }
 
@@ -196,10 +196,10 @@ void Unk_13aa970(void* a0, void* a1) {
     Unk_5cfaf0_Name l0 = Unk_680f00(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("CardId"))));
     bool r1 = Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsRare"))));
     u64 v1 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, r0);
 }
 
 // 0x71013ab980

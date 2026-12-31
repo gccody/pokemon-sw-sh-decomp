@@ -85,7 +85,7 @@ static inline void Start(Unk_13bd600_Owner* owner,
         Unk_New::Unk_Record<Unk_2437c90>(p, heap);
     }
     owner->field_380 = Unk_239a418_Ref<Unk_239a418>(task);
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(owner->field_60), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(owner->field_60), 0xc);
 }
 
 // 0x71013bd7b0 (Shield 0x71013bd7e0)

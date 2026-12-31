@@ -145,7 +145,7 @@ u64 Unk_680c80(void*, void*);
 Unk_13b4480_Local50 Unk_680f00(void*, u64);
 s32 Unk_13b2a90(void*);
 void Unk_13b9200(u64, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 void Unk_13bb120(u64, void*);
 
@@ -203,7 +203,7 @@ u64 Unk_13b7990(void* a0, void* a1) {
         reinterpret_cast<Unk_13b7990_Local40_18_48*>(&p1->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     l0.field_0 = 0x35be907867a216a6;
     l0.field_8 = "CS_EvCameraShakeEndAll";
     l0.field_10 = 0x16;

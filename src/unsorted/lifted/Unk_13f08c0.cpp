@@ -387,7 +387,7 @@ Unk_13f6ad0_Result* Unk_13f6ad0(void*);
 extern Unk_27d6158_Data_0* Unk_27d6158;
 u32 Unk_135a760(void*, u64);
 void Unk_eecbc0(void*, u32);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 void Unk_1313580(void*, u32, void*);
@@ -454,7 +454,7 @@ bool Unk_13f2d40(void* a0) {
     u32 r0 = Unk_135a760(p3, 0x6d7df14d32c4f443);
     Unk_24ba5a8_Data_0* p4 = Unk_24ba5a8;
     Unk_eecbc0(p4, r0);
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     if (p3 == nullptr) {
         return true;
     }
@@ -612,7 +612,7 @@ bool Unk_13f4700(void* a0, void* a1) {
     u64 l1;
     l1 = p1_->field_10;
     Unk_dcbe80(&l0, &l1);
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     return true;
 }
 
