@@ -21,7 +21,7 @@ struct Unk_9075a0_Self {
     u8 _0[0x10];
     Unk_23f4760* field_10;
     u8 _18[0xfc - 0x18];
-    bool field_fc;  // the other way round
+    u8 field_fc;  // the other way round
     void* field_100;
     Unk_9075a0_Pane* field_108[6];
     u8 _138[0x150 - 0x138];
@@ -45,28 +45,27 @@ inline f32 Unk_9075a0_Frame(void* member) {
     return Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(member)) != 0 ? 1.0f : 0.0f;
 }
 
+// The pokemon a mark shows: with three of them, the last marks have none (6).
+inline u8 Unk_9075a0_At(const Unk_9075a0_Self* self, u8 back, u32 i) {
+    if (self->field_181)
+        return i < 3 ? (!back ? i : 2 - i) : 6;
+    return !back ? i : 5 - i;
+}
+
 // 0x71009075a0
-// NON_MATCHING: the first mark is kept in registers where the original reads it again from the
-// stack, and the choices of the order are made in another order.
-void Unk_9075a0(void* a0, void* a1) {
-    Unk_9075a0_Self* self = static_cast<Unk_9075a0_Self*>(a0);
-    Unk_7fc430_Party* party = static_cast<Unk_7fc430_Party*>(a1);
+void Unk_9075a0(Unk_9075a0_Self* self, Unk_7fc430_Party* party) {
     if (!self->field_180)
         return;
-    const bool back = self->field_fc;
-    const u8 six[6] = {static_cast<u8>(!back ? 0 : 5), static_cast<u8>(!back ? 1 : 4),
-                       static_cast<u8>(!back ? 2 : 3), static_cast<u8>(!back ? 3 : 2),
-                       static_cast<u8>(!back ? 4 : 1), static_cast<u8>(!back ? 5 : 0)};
-    const u8 three[3] = {static_cast<u8>(!back ? 0 : 2), static_cast<u8>(1),
-                         static_cast<u8>(!back ? 2 : 0)};
-    Unk_9075a0_Mark marks[6];
-    for (u32 i = 0; i < 6; ++i) {
-        marks[i].field_0 = self->field_108[i];
-        marks[i].field_8 =
-            Unk_7fc450(party, self->field_181 ? (i < 3 ? static_cast<u8>(three[i]) : 6)
-                                              : static_cast<u8>(six[i]));
-        marks[i].field_10 = self->field_150[i];
-    }
+
+    const u8 back = self->field_fc;
+    Unk_9075a0_Mark marks[] = {
+        {self->field_108[0], Unk_7fc450(party, Unk_9075a0_At(self, back, 0)), self->field_150[0]},
+        {self->field_108[1], Unk_7fc450(party, Unk_9075a0_At(self, back, 1)), self->field_150[1]},
+        {self->field_108[2], Unk_7fc450(party, Unk_9075a0_At(self, back, 2)), self->field_150[2]},
+        {self->field_108[3], Unk_7fc450(party, Unk_9075a0_At(self, back, 3)), self->field_150[3]},
+        {self->field_108[4], Unk_7fc450(party, Unk_9075a0_At(self, back, 4)), self->field_150[4]},
+        {self->field_108[5], Unk_7fc450(party, Unk_9075a0_At(self, back, 5)), self->field_150[5]},
+    };
     for (Unk_9075a0_Mark& mark : marks) {
         if (mark.field_8 != nullptr) {
             mark.field_0->field_58_0 = true;
