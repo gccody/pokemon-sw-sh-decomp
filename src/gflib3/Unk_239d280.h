@@ -77,10 +77,12 @@ class Unk_6228f0_Shader : public Unk_239a418 {
 public:
     struct Item {
         Unk_239a4c0_Ref<Unk_239c738> field_0;
-        u64 field_8;
+        u32 field_8;  // which of the scene's lights
+        s32 field_c;  // which of the scene's shadows, or below 0
     };
 
     Unk_239c738* Unk_GetProgram(u32 index) const { return field_170[index].field_0.Get(); }
+    s32 Unk_GetShadow(s32 index) const { return field_170[index].field_c; }
 
     u8 _60[0x110];
     std::vector<Item> field_170;

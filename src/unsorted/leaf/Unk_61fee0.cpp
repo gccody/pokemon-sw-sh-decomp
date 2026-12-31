@@ -51,7 +51,7 @@ PKMN_OFFSET_ASSERT(Unk_621410, field_0, 0x0);
 PKMN_OFFSET_ASSERT(Unk_621410, field_8, 0x8);
 
 // 0x7100621410
-u64 Unk_621410_get(const Unk_621410* self) {
+u32 Unk_621410_get(const Unk_621410* self) {
     return (self->field_8 - self->field_0) >> 3;
 }
 
