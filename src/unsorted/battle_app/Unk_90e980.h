@@ -14,25 +14,40 @@
 #include "unsorted/Unk_8ecd50_Array.h"
 #include "unsorted/Unk_c6e010_Callable.h"
 
-// The family's base (vtable 0x71023bd140): three words. Its vf2 (0x71008ea080)
-// isn't written here, so its vtable comes out with it; its destructor is
-// empty and inline, every class of the family gets it as its D2.
-class Unk_23bd130 {
+// The family's base: an app, what holds its battle and a word. Its destructor
+// is empty and inline, every class of the family gets it as its D2.
+class Unk_23bd130_Base {
 public:
-    Unk_23bd130() : field_8(0), field_10(0), field_18(0) {}
-    virtual ~Unk_23bd130() {}
-    virtual void vf2();
+    Unk_23bd130_Base() : field_8(0), field_10(0), field_18(0) {}
+    virtual ~Unk_23bd130_Base() {}
+    virtual void vf2() = 0;
 
     u64 field_8;
     u64 field_10;
     u64 field_18;
 };
-static_assert(sizeof(Unk_23bd130) == 0x20, "Unk_23bd130");
+static_assert(sizeof(Unk_23bd130_Base) == 0x20, "Unk_23bd130_Base");
+
+// The Battle Tower's views (vtable 0x71023bd140;
+// src/unsorted/unk_8bf520/Unk_8e9e00.h has what they are): its vf2
+// (0x71008ea080) isn't written here, so its vtable comes out with it.
+class Unk_23bd130 : public Unk_23bd130_Base {
+public:
+    void vf2() override;
+
+    void* field_20 = nullptr;
+    void* field_28 = nullptr;
+    void* field_30 = nullptr;
+    void* field_38 = nullptr;
+    void* field_40 = nullptr;
+    bool field_48 = false;
+};
+static_assert(sizeof(Unk_23bd130) == 0x50, "Unk_23bd130");
 
 // The family's classes from game/unk_8bf520 (vtables 0x71023bd168,
 // 0x71023bd190, 0x71023bd1b8, 0x71023bd1e0, 0x71023bd208): their vf2s are out
 // of line there.
-class Unk_23bd158 : public Unk_23bd130 {
+class Unk_23bd158 : public Unk_23bd130_Base {
 public:
     Unk_23bd158() : field_20(0) {}
     void vf2() override;
@@ -41,7 +56,7 @@ public:
 };
 static_assert(sizeof(Unk_23bd158) == 0x28, "Unk_23bd158");
 
-class Unk_23bd180 : public Unk_23bd130 {
+class Unk_23bd180 : public Unk_23bd130_Base {
 public:
     Unk_23bd180() : field_20(0) {}
     void vf2() override;
@@ -50,7 +65,7 @@ public:
 };
 static_assert(sizeof(Unk_23bd180) == 0x28, "Unk_23bd180");
 
-class Unk_23bd1a8 : public Unk_23bd130 {
+class Unk_23bd1a8 : public Unk_23bd130_Base {
 public:
     Unk_23bd1a8() : field_20(0) {}
     void vf2() override;
@@ -59,7 +74,7 @@ public:
 };
 static_assert(sizeof(Unk_23bd1a8) == 0x28, "Unk_23bd1a8");
 
-class Unk_23bd1d0 : public Unk_23bd130 {
+class Unk_23bd1d0 : public Unk_23bd130_Base {
 public:
     Unk_23bd1d0() : field_20(0) {}
     void vf2() override;
@@ -77,7 +92,7 @@ struct Unk_23bd1f8_Pair {
 };
 static_assert(sizeof(Unk_23bd1f8_Pair) == 0x10, "Unk_23bd1f8_Pair");
 
-class Unk_23bd1f8 : public Unk_23bd130 {
+class Unk_23bd1f8 : public Unk_23bd130_Base {
 public:
     Unk_23bd1f8() : field_20(0), field_28(0), field_30(), field_38(0), field_50(0), field_54(0) {}
     void vf2() override;
@@ -97,7 +112,7 @@ PKMN_OFFSET_ASSERT(Unk_23bd1f8, field_54, 0x54);
 // The battle app's classes of the family (vtable 0x71023bdd80): its vf2
 // (0x710090e2d0, empty) is out of line, the others' vtables and D0s come out
 // where they're constructed.
-class Unk_23bdd70 : public Unk_23bd130 {
+class Unk_23bdd70 : public Unk_23bd130_Base {
 public:
     void vf2() override;
 };
@@ -106,106 +121,157 @@ static_assert(sizeof(Unk_23bdd70) == 0x20, "Unk_23bdd70");
 // vtable 0x71023bde78
 class Unk_23bde68 : public Unk_23bdd70 {
 public:
-    Unk_23bde68() : field_20(0), field_28(0), field_30(0), field_38(0) {}
+    Unk_23bde68()
+        : field_20(0),
+          field_28(0),
+          field_29(0),
+          field_2a(0),
+          field_2b(0),
+          field_30(0),
+          field_38(false),
+          field_39(false) {}
 
     u64 field_20;
-    u32 field_28;
+    u8 field_28;
+    u8 field_29;
+    u8 field_2a;
+    u8 field_2b;
     u64 field_30;
-    u16 field_38;
+    bool field_38;
+    bool field_39;
 };
 static_assert(sizeof(Unk_23bde68) == 0x40, "Unk_23bde68");
 
 // vtable 0x71023bdea0
 class Unk_23bde90 : public Unk_23bdd70 {
 public:
-    Unk_23bde90() : field_20(0), field_28(0), field_30(0), field_38(0), field_3a(0) {}
+    Unk_23bde90()
+        : field_20(0),
+          field_28(0),
+          field_30(0),
+          field_38(false),
+          field_39(false),
+          field_3a(false) {}
 
     u64 field_20;
     u8 field_28;
     u64 field_30;
-    u16 field_38;
-    u8 field_3a;
+    bool field_38;
+    bool field_39;
+    bool field_3a;
 };
 static_assert(sizeof(Unk_23bde90) == 0x40, "Unk_23bde90");
 
 // vtable 0x71023bdec8
 class Unk_23bdeb8 : public Unk_23bdd70 {
 public:
-    Unk_23bdeb8() : field_20(0), field_24(0), field_26(0), field_28(0), field_2a(0), field_2c(0) {}
+    Unk_23bdeb8()
+        : field_20(),
+          field_26(0),
+          field_28(0),
+          field_29(0),
+          field_2a(false),
+          field_2b(false),
+          field_2c(0),
+          field_2d(0) {}
 
-    u32 field_20;
-    u8 field_24;
+    u8 field_20[5];
     u16 field_26;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
+    u8 field_28;
+    u8 field_29;
+    bool field_2a;
+    bool field_2b;
+    u8 field_2c;
+    u8 field_2d;
 };
 static_assert(sizeof(Unk_23bdeb8) == 0x30, "Unk_23bdeb8");
 
 // vtable 0x71023bdef0
 class Unk_23bdee0 : public Unk_23bdd70 {
 public:
-    Unk_23bdee0() : field_20(0), field_24(0), field_28(0), field_2a(0), field_2c(0) {}
+    Unk_23bdee0() : field_20(0), field_24(0), field_28(), field_2c(false), field_2d(false) {}
 
     u8 field_20;
     u32 field_24;
-    u16 field_28;
-    u16 field_2a;
-    u16 field_2c;
+    u8 field_28[4];
+    bool field_2c;
+    bool field_2d;
 };
 static_assert(sizeof(Unk_23bdee0) == 0x30, "Unk_23bdee0");
 
-// vtable 0x71023bdf18
-class Unk_23bdf08 : public Unk_23bdd70 {
-public:
-    Unk_23bdf08() : field_20() {}
-
-    u8 field_20[14];
-};
-static_assert(sizeof(Unk_23bdf08) == 0x30, "Unk_23bdf08");
-
-// What Unk_23bde48 holds 48 of.
-struct Unk_23bde48_Entry {
-    Unk_23bde48_Entry() : field_0(0), field_4(0) {}
+// What Unk_23bdf08 holds: a few values and 48 entries. 0x71008eca00
+// (src/unsorted/lifted/Unk_8eca00.cpp) clears something laid out the same way;
+// whether it is this isn't known.
+struct Unk_23bdf08_Entry {
+    Unk_23bdf08_Entry() : field_0(0), field_4(0) {}
 
     u16 field_0;
     u32 field_4;
 };
-static_assert(sizeof(Unk_23bde48_Entry) == 0x8, "Unk_23bde48_Entry");
+static_assert(sizeof(Unk_23bdf08_Entry) == 0x8, "Unk_23bdf08_Entry");
+struct Unk_23bdf08_Data {
+    u64 field_0 = 0;
+    u32 field_8 = 0;
+    bool field_c = false;
+    bool field_d = false;
+    Unk_23bdf08_Entry field_10[48];
+};
+static_assert(sizeof(Unk_23bdf08_Data) == 0x190, "Unk_23bdf08_Data");
+
+// vtable 0x71023bdf18
+class Unk_23bdf08 : public Unk_23bdd70 {
+public:
+    Unk_23bdf08_Data field_20;
+    bool field_1b0 = false;
+    bool field_1b1 = false;
+};
+static_assert(sizeof(Unk_23bdf08) == 0x1b8, "Unk_23bdf08");
 
 // vtable 0x71023bdf40
 class Unk_23bdf30 : public Unk_23bdd70 {
 public:
-    Unk_23bdf30() : field_20(0), field_28(0), field_2c(0), field_30(0), field_38(0), field_3a(1) {}
+    Unk_23bdf30()
+        : field_20(0),
+          field_28(0),
+          field_2c(0),
+          field_30(0),
+          field_38(false),
+          field_39(false),
+          field_3a(true) {}
 
     u64 field_20;
     u32 field_28;
     u8 field_2c;
     u64 field_30;
-    u16 field_38;
-    u8 field_3a;
+    bool field_38;
+    bool field_39;
+    bool field_3a;
 };
 static_assert(sizeof(Unk_23bdf30) == 0x40, "Unk_23bdf30");
 
 // vtable 0x71023bdf68
 class Unk_23bdf58 : public Unk_23bdd70 {
 public:
-    Unk_23bdf58() : field_20(0), field_24(0), field_28(0) {}
+    Unk_23bdf58()
+        : field_20(false), field_21(false), field_24(0), field_28(false), field_29(false) {}
 
-    u16 field_20;
+    bool field_20;
+    bool field_21;
     u32 field_24;
-    u16 field_28;
+    bool field_28;
+    bool field_29;
 };
 static_assert(sizeof(Unk_23bdf58) == 0x30, "Unk_23bdf58");
 
 // vtable 0x71023bdf90: a reference (its D2 0x710090f2b0, D0 0x710090f300).
 class Unk_23bdf80 : public Unk_23bdd70 {
 public:
-    Unk_23bdf80() : field_d0(0) {}
+    Unk_23bdf80() : field_d0(false), field_d1(false) {}
 
     Unk_239a418_Ref<Unk_239a418> field_20;
     u8 field_28[0xa8];
-    u16 field_d0;
+    bool field_d0;
+    bool field_d1;
 };
 static_assert(sizeof(Unk_23bdf80) == 0xd8, "Unk_23bdf80");
 PKMN_OFFSET_ASSERT(Unk_23bdf80, field_d0, 0xd0);
@@ -213,9 +279,10 @@ PKMN_OFFSET_ASSERT(Unk_23bdf80, field_d0, 0xd0);
 // vtable 0x71023bdfb8
 class Unk_23bdfa8 : public Unk_23bdd70 {
 public:
-    Unk_23bdfa8() : field_20(0) {}
+    Unk_23bdfa8() : field_20(false), field_21(false) {}
 
-    u16 field_20;
+    bool field_20;
+    bool field_21;
 };
 static_assert(sizeof(Unk_23bdfa8) == 0x28, "Unk_23bdfa8");
 
@@ -231,15 +298,7 @@ public:
     Unk_23bdeb8 field_e0;
     Unk_23bdee0 field_110;
     Unk_23bdf08 field_140;
-    Unk_23bde48_Entry field_170[48];
-    u16 field_2f0;
     Unk_23bd130 field_2f8;
-    u64 field_318;
-    u64 field_320;
-    u64 field_328;
-    u64 field_330;
-    u64 field_338;
-    u8 field_340;
     Unk_23bd158 field_348;
     Unk_23bd180 field_370;
     Unk_23bd1a8 field_398;
@@ -248,8 +307,9 @@ public:
     u64 field_408;
     u8 field_410[13];
     u64 field_420;
-    u16 field_428;
-    u8 field_42a;
+    bool field_428;
+    bool field_429;
+    bool field_42a;
     Unk_23bdf30 field_430;
     Unk_23bdf58 field_470;
     Unk_23bdf80 field_4a0;
