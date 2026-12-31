@@ -539,7 +539,7 @@ bool Unk_7d6ac0(void* self);
 void* Unk_7d6d40(void* self);
 u32 Unk_7c58b0_get(const Unk_7c58b0* self);
 u8 Unk_7caa10_get(const Unk_7caa10* self);
-u32 Unk_7eef50(void* self, u32 arg1);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 arg1);
 void Unk_7d7050(void* self);
 u8 Unk_7d4d80(Unk_7d30c0_Self* self, Unk_7ee6b0* poke, bool all, bool* moves);
 bool Unk_7d4640(Unk_7d30c0_Self* self, u32* step);

@@ -3,6 +3,7 @@
 // types and names. Rename and move once the owning classes are known.
 #include <types.h>
 
+struct Unk_7ee6b0;
 struct Unk_7c56e0;
 struct Unk_7cd1f0;
 struct Unk_7ee810;
@@ -34,7 +35,7 @@ struct Unk_7cd1f0_Result {
     u8 field_1a0;
 };
 PKMN_OFFSET_ASSERT(Unk_7cd1f0_Result, field_1a0, 0x1a0);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void* Unk_7ee810_getField278(const Unk_7ee810*);
 u8 Unk_7f37f0(const Unk_7f3610_Self*);
 bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
@@ -60,17 +61,17 @@ void Unk_7fc7b0(void* a0) {
 
 // 0x71007fcc00
 bool Unk_7fcc00(void* a0) {
-    u32 r0 = Unk_7eef50(a0, 0xd);
+    u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a0), 0xd);
     u8 r1 = Unk_7f37f0(static_cast<const Unk_7f3610_Self*>(
         Unk_7ee810_getField278(static_cast<const Unk_7ee810*>(a0))));
-    return r0 <= Unk_7eef50(a0, 0xf) * r1 / 0x64;
+    return r0 <= Unk_7eef50(static_cast<const Unk_7ee6b0*>(a0), 0xf) * r1 / 0x64;
 }
 
 // 0x71007fcc70
 u64 Unk_7fcc70(void* a0) {
     u8 r0 = Unk_7f37f0(static_cast<const Unk_7f3610_Self*>(
         Unk_7ee810_getField278(static_cast<const Unk_7ee810*>(a0))));
-    return Unk_7eef50(a0, 0xf) * r0 / 0x64;
+    return Unk_7eef50(static_cast<const Unk_7ee6b0*>(a0), 0xf) * r0 / 0x64;
 }
 
 // 0x71007fcf30

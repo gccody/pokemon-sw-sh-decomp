@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7ef220;
 struct Unk_7f1310;
 struct Unk_7f2520;
@@ -71,7 +72,7 @@ void Unk_868bf0(void*, Unk_7ee6b0*, u32);
 void Unk_81a060(const Unk_819600_Self*, const Unk_8565c0_arg2*);
 u8 Unk_7f0ba0(const Unk_7ee6b0*, u32);
 void Unk_81a6b0(const Unk_819600_Self*, const Unk_855ba0_Arg&);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_819bc0(const Unk_819600_Self*, const Unk_8542e0_Arg&);
 void Unk_81a590(const Unk_819600_Self*, const Unk_82c210_Arg&);
 void Unk_8025a0(void*, Unk_8306f0_Block*);
@@ -377,8 +378,8 @@ void Unk_86fa70(void* a0, u8 a1) {
     u32 r0 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 6);
     void* r1 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
     void* r2 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r0));
-    u32 r3 = Unk_7eef50(r1, 0xe);
-    u32 r4 = Unk_7eef50(r2, 0xe);
+    u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xe);
+    u32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0xe);
     {
         Unk_8542e0_Arg l0;
         u32 v0 = r4 + r3 >> 1;
@@ -812,13 +813,13 @@ void Unk_879200(void* a0, u8 a1) {
     }
     u32 r0 = Unk_819600_call(static_cast<const Unk_819600*>(a0), 6);
     void* r1 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), static_cast<u8>(r0));
-    u32 r2 = Unk_7eef50(r1, 1);
-    u32 r3 = Unk_7eef50(r1, 2);
-    u32 r4 = Unk_7eef50(r1, 3);
-    u32 r5 = Unk_7eef50(r1, 4);
-    u32 r6 = Unk_7eef50(r1, 5);
-    u32 r7 = Unk_7eef50(r1, 6);
-    u32 r8 = Unk_7eef50(r1, 7);
+    u32 r2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 1);
+    u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 2);
+    u32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 3);
+    u32 r5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 4);
+    u32 r6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 5);
+    u32 r7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 6);
+    u32 r8 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 7);
     if (r2 == 6 && r3 == 6 && r4 == 6 && r5 == 6 && r6 == 6 && r7 == 6 && r8 == 6) {
         return;
     }

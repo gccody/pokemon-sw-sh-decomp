@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7f1310;
 struct Unk_803d20;
 struct Unk_819600;
@@ -11,7 +12,7 @@ struct Unk_819600_Self;
 struct Unk_819640;
 u32 Unk_819600_call(const Unk_819600*, u32);
 void* Unk_8196d0(const Unk_819600_Self*, u8);
-u8 Unk_7eef50(void*, u32);
+u8 Unk_7eef50(const Unk_7ee6b0*, u32);
 u8 Unk_7f1310_getField33f(const Unk_7f1310*);
 void Unk_819e30(const Unk_819600_Self*, const Unk_854180_Arg&);
 bool Unk_7f05a0(const Unk_7ee6b0*, u32);
@@ -36,13 +37,13 @@ void Unk_871af0(void* a0, u8 a1) {
     {
         Unk_854180_Arg l0;
         l0.field_0 = a1;
-        l0.field_1 = Unk_7eef50(r2, 1);
-        l0.field_2 = Unk_7eef50(r2, 2);
-        l0.field_3 = Unk_7eef50(r2, 3);
-        l0.field_4 = Unk_7eef50(r2, 4);
-        l0.field_5 = Unk_7eef50(r2, 5);
-        l0.field_6 = Unk_7eef50(r2, 6);
-        l0.field_7 = Unk_7eef50(r2, 7);
+        l0.field_1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 1);
+        l0.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 2);
+        l0.field_3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 3);
+        l0.field_4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 4);
+        l0.field_5 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 5);
+        l0.field_6 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 6);
+        l0.field_7 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 7);
         l0.field_8 = Unk_7f1310_getField33f(static_cast<const Unk_7f1310*>(r2));
         Unk_819e30(static_cast<const Unk_819600_Self*>(a0), l0);
     }

@@ -3,7 +3,8 @@
 // battlers one after another, and what stops a condition (0x7100836da0).
 #include "unsorted/unk_82e410/Sections.h"
 
-u32 Unk_7eef50(void* self, u32 index);
+struct Unk_7ee6b0;
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 void Unk_80a0d0(Unk_804630_Flow* self,
                 const Unk_7ee6b0* user,
                 const Unk_7ee6b0* poke,
@@ -110,7 +111,7 @@ bool Unk_835f30(void* a0, void* a1, void* a2, u32 kind, void* a4, void* a5) {
         Unk_8384c0_getField10(reinterpret_cast<const Unk_8384c0*>(record)));
     if (kind == 7) {
         u32 a = Unk_7eef50(const_cast<Unk_7ee6b0*>(user), 0x14);
-        u32 b = Unk_7eef50(a2, 0x14);
+        u32 b = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0x14);
         if (a == 2 || b == 2 || a == b)
             return false;
     } else if (kind == 8) {

@@ -180,11 +180,11 @@ u8 Unk_7ef250_getField271(const Unk_7ef250* self) {
     return self->field_271;
 }
 
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 // 0x71007ef2b0
 bool Unk_7ef2b0_call(void* self) {
-    u32 r0 = Unk_7eef50(self, 0xd);
+    u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(self), 0xd);
     return r0 == 0;
 }
 
@@ -267,12 +267,12 @@ bool Unk_7ef530_check(const Unk_7ef530* self) {
     return self->field_2bc == 0x1fe;
 }
 
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 // 0x71007ef540
 bool Unk_7ef540_call(void* self) {
-    u32 r0 = Unk_7eef50(self, 0xd);
-    u32 r1 = Unk_7eef50(self, 0xf);
+    u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(self), 0xd);
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(self), 0xf);
     return r0 == r1;
 }
 

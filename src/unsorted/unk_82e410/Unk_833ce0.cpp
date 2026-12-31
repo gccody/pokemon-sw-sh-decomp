@@ -5,7 +5,7 @@ struct Unk_7f2e70;
 struct Unk_7f2e80;
 struct Unk_82ac10;
 struct Unk_832eb0_Table;
-u32 Unk_7eef50(void* self, u32 index);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 bool Unk_7f2e70_check(const Unk_7f2e70* self);
 u32 Unk_7f2e80_getField456(const Unk_7f2e80* self);
@@ -85,7 +85,7 @@ void Unk_833ce0(void* a0, void* a1, void* a2) {
                 Unk_Min(Unk_7f2e80_getField456(static_cast<const Unk_7f2e80*>(target)), amount);
             result.Unk_Get(i).field_8 = 0;
         } else {
-            u16 n = Unk_Min(Unk_7eef50(target, 0xd), amount);
+            u16 n = Unk_Min(Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0xd), amount);
             result.Unk_Get(i).field_8 =
                 Unk_8094f0(Unk_23acc98_Field38(self), object, target, true, &n);
             result.Unk_Get(i).field_0 = n;

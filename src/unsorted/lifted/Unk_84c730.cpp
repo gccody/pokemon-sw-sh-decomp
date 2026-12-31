@@ -64,7 +64,7 @@ u8 Unk_803790(void*, u8);
 void* Unk_7fe250_getFielda8(const Unk_7fe250*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 u32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 u8 Unk_7f8b70_get(const Unk_7f8b70*);
 void Unk_803c60_set(Unk_803c60*);
@@ -95,7 +95,7 @@ void Unk_84c730(void* a0, void* a1) {
         return;
     }
     u32 r2 = Unk_7f79e0(static_cast<Unk_7ee6b0*>(a1), 8, true);
-    u32 r3 = Unk_7eef50(a1, 0xd);
+    u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a1), 0xd);
     u32 v0 = static_cast<u16>(r3) >= static_cast<u16>(r2) ? r2 : r3;
     u32 r4 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(a1));
     u8 r5 = Unk_7f8b70_get(reinterpret_cast<const Unk_7f8b70*>(&l0));

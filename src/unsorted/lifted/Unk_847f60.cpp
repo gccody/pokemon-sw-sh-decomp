@@ -40,7 +40,7 @@ u8 Unk_7fc2e0_getField30(const Unk_7fc2e0*);
 void* Unk_7fc450(Unk_7fc430_Party*, u8);
 void Unk_803c60_set(Unk_803c60*);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_81c460(Unk_23acbb8*, Unk_23acc98_Result&, const Unk_81c460_Arg&);
 void* Unk_828b90_getFieldf20(const Unk_828b90*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
@@ -83,7 +83,7 @@ void Unk_848260(void* a0, u32 a1) {
             l0.field_2 = 0;
             Unk_803c60_set(reinterpret_cast<Unk_803c60*>(l0.field_4));
             l0.field_0 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(r2));
-            l0.field_2 = Unk_7eef50(r2, 0xf);
+            l0.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0xf);
             Unk_81c460(
                 static_cast<Unk_23acbb8*>(Unk_828b90_getFieldf20(static_cast<const Unk_828b90*>(
                     Unk_82aa80_getField60(static_cast<const Unk_82aa80*>(a0))))),

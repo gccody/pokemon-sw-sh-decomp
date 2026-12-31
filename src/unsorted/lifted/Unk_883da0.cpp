@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_819600;
 struct Unk_819600_Self;
 struct Unk_883da0_S0 {
@@ -12,7 +13,7 @@ struct Unk_883da0_S0 {
 u32 Unk_819600_call(const Unk_819600*, u32);
 u8 Unk_81c100(const Unk_819600_Self*, u8, u8*);
 void* Unk_8196d0(const Unk_819600_Self*, u8);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_819df0(const Unk_819600_Self*, const Unk_84a910_Arg&);
 
 // 0x7100883da0
@@ -32,9 +33,9 @@ void Unk_883da0(void* a0, u8 a1) {
     do {
         u8 v3 = *(reinterpret_cast<u8*>(&l0) + static_cast<u64>(v0));
         void* r2 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), v3);
-        u32 r3 = Unk_7eef50(r2, 9);
+        u32 r3 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 9);
         u32 v4 = r3 + v1;
-        u32 r4 = Unk_7eef50(r2, 0xb);
+        u32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r2), 0xb);
         u32 v5 = r4 + v2;
         u32 v6 = static_cast<u16>(v4);
         u32 v7 = static_cast<u16>(v5);

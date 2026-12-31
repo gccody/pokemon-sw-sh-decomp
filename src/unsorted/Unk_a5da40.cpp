@@ -8,12 +8,13 @@ struct Unk_7caa70;
 struct Unk_7ca1c0;
 struct Unk_7caa10;
 
+struct Unk_7ee6b0;
 void* Unk_8a9060_getField58(const Unk_8a9060*);
 bool Unk_7c56e0_check(const Unk_7c56e0*, u32);
 bool Unk_7caa70_check(const Unk_7caa70*);
 u32 Unk_7ca1c0_getField150(const Unk_7ca1c0*);
 u8 Unk_7caa10_get(const Unk_7caa10*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 template <class T>
 static inline const T* Unk_a5da40_Rule(const void* self) {
@@ -56,7 +57,7 @@ u32 Unk_a5da40(const void* self, void* poke, u32 kind) {
                Unk_7caa70_check(Unk_a5da40_Rule<Unk_7caa70>(self)) &&
                Unk_7ca1c0_getField150(Unk_a5da40_Rule<Unk_7ca1c0>(self)) != 2) {
         const u8 limit = Unk_7caa10_get(Unk_a5da40_Rule<Unk_7caa10>(self));
-        const u8 level = Unk_7eef50(poke, 0x11);
+        const u8 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11);
         if (level > limit)
             return Unk_a5da40_Raised(kind);
     }

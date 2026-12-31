@@ -6,10 +6,11 @@
 
 #include "battle/battle_logic/source/netwatch/Unk_8a9b50.h"
 
+struct Unk_7ee6b0;
 struct Unk_7fc2e0;
 u8 Unk_7fc2e0_getField30(const Unk_7fc2e0*);
 void* Unk_7fc450(Unk_7fc430_Party*, u8);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 
 struct Unk_9ab950_Self {
     void* field_0;
@@ -21,8 +22,8 @@ inline void Unk_9ab950_Add(const Unk_7fc430_Party* party, s32& left, s32& most) 
     u8 count = Unk_7fc2e0_getField30(reinterpret_cast<const Unk_7fc2e0*>(party));
     for (u8 i = 0; i < count; ++i) {
         void* member = Unk_7fc450(const_cast<Unk_7fc430_Party*>(party), i);
-        most += Unk_7eef50(member, 15);
-        left += Unk_7eef50(member, 13);
+        most += Unk_7eef50(static_cast<const Unk_7ee6b0*>(member), 15);
+        left += Unk_7eef50(static_cast<const Unk_7ee6b0*>(member), 13);
     }
 }
 inline s32 Unk_9ab950_Ratio(s32 left, s32 most) {

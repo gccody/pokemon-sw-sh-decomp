@@ -21,7 +21,7 @@ PKMN_OFFSET_ASSERT(Unk_844960_Local60, field_8, 0x8);
 struct Unk_844960_S0 {
     u32 _0[0x1];
 };
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f7690(u32);
 u32 Unk_7f7590(u32, u32, u32, u32);
 void Unk_80b4a0(Unk_804630_Flow*, const Unk_7ee6b0*, u16*);
@@ -40,9 +40,9 @@ void Unk_844960(void* a0, void* a1, void* a2) {
     void** p2_ = static_cast<void**>(a2);
     *p1_ = 0;
     void* p0 = *p2_;
-    u32 r0 = Unk_7eef50(p0, 8);
-    u32 r1 = Unk_7eef50(p0, 9);
-    u32 r2 = Unk_7eef50(p0, 0x11);
+    u32 r0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(p0), 8);
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(p0), 9);
+    u32 r2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(p0), 0x11);
     u32 v0 = 0x64 - Unk_7f7690(0x10);
     u32 v1 = static_cast<u16>(Unk_7f7590(0x28, r0, r2, r1)) * v0 / 100;
     void* p1 = *p2_;

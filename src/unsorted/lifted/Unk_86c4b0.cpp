@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7e8a20;
 struct Unk_7e9ba0;
 struct Unk_7ee800;
@@ -63,7 +64,7 @@ bool Unk_7ef5d0(Unk_7ee6b0*, u32);
 void Unk_819c80(const Unk_819600_Self*, const void*);
 s32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
 u32 Unk_7f0c80(const Unk_7ee6b0*, u32);
-s32 Unk_7eef50(void*, u32);
+s32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_819bc0(const Unk_819600_Self*, const Unk_8542e0_Arg&);
 void Unk_819df0(const Unk_819600_Self*, const Unk_84a910_Arg&);
 void Unk_81a590(const Unk_819600_Self*, const Unk_82c210_Arg&);
@@ -206,7 +207,7 @@ void Unk_86fbc0(void* a0, u8 a1) {
     void* r1 = Unk_8196d0(static_cast<const Unk_819600_Self*>(a0), a1);
     s32 r2 = Unk_7f79e0(static_cast<Unk_7ee6b0*>(r1), 2, true);
     u32 r3 = Unk_7f0c80(static_cast<const Unk_7ee6b0*>(r1), 1);
-    s32 r4 = Unk_7eef50(r1, 0xe);
+    s32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xe);
     if (r3 == 0) {
         return;
     }

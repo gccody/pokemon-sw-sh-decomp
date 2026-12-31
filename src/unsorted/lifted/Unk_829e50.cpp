@@ -33,7 +33,7 @@ void Unk_829fc0(void*, void*);
 void Unk_82a050(void*, u64);
 bool Unk_82ad10(void*);
 bool Unk_82ad30_call(const Unk_82ad30*);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_82c080(void*, void*, void*);
 void* Unk_828d90_getField1360(const Unk_828d90*);
 
@@ -59,7 +59,7 @@ void Unk_829e50(void* a0, void*, void* a2) {
     if (r0 && Unk_82ad30_call(static_cast<const Unk_82ad30*>(a0))) {
         return;
     }
-    if (Unk_7eef50(p0, 0x13) != 0x7f) {
+    if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(p0), 0x13) != 0x7f) {
         return;
     }
     l0.field_0 = p0;

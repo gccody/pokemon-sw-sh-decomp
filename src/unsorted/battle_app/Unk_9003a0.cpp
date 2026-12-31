@@ -5,13 +5,14 @@
 #include "gflib3/Unk_239a418.h"
 #include "unsorted/Unk_91ed00.h"
 
+struct Unk_7ee6b0;
 struct Unk_14abe00_Parts;
 struct Unk_7ef330;
 void Unk_1313580(void* words, u32 index, void* pokemon);
 void Unk_1314d30(void* words, u32 index, u32 value);
 void Unk_14ac370(Unk_14abe00_Parts* parts, u64 pane, u32 length);
 void Unk_67d450(Unk_239a418* message, u64* text, Unk_239a418* writer);
-u32 Unk_7eef50(void* poke, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 kind);
 u64 Unk_7ef330_getField60(const Unk_7ef330* poke);
 
 class Unk_9003a0_Parts : public Unk_239a418 {
@@ -45,7 +46,7 @@ void Unk_9003a0(u64 a0, u64 a1, u64 a2) {
         Unk_1313580(
             words.m_ptr, 0,
             reinterpret_cast<void*>(Unk_7ef330_getField60(static_cast<const Unk_7ef330*>(poke))));
-        Unk_1314d30(words.m_ptr, 1, Unk_7eef50(poke, 0x12));
+        Unk_1314d30(words.m_ptr, 1, Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x12));
         Unk_14ac370(reinterpret_cast<Unk_14abe00_Parts*>(parts.m_ptr), reinterpret_cast<u64>(&pane),
                     10);
     };

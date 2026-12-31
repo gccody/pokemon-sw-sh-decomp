@@ -9,6 +9,7 @@
 #include "unsorted/Unk_76f440.h"
 #include "unsorted/battle_app/Unk_90e980.h"
 
+struct Unk_7ee6b0;
 struct Unk_762d90;
 struct Unk_765ac0;
 struct Unk_765d90;
@@ -42,7 +43,7 @@ u32 Unk_765d90_call(const Unk_765d90* self, u8 slot);
 void Unk_765db0(void* self, u32 slot, u8 value);
 void Unk_7664a0(void* self, u8 slot, u32 value);
 void Unk_76f650(void* object, void* allocator, void* from);
-u32 Unk_7eef50(void* poke, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 kind);
 u64 Unk_7ef320_getField60(const Unk_7ef320* poke);
 u64 Unk_7ef330_getField60(const Unk_7ef330* poke);
 u32 Unk_7ef6a0(const Unk_7ee6b0* poke);

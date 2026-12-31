@@ -46,7 +46,7 @@ u32 Unk_7f9a10(u32 rule, u8 arg1, u32 client);
 u32 Unk_7f8540(void* setup, const Unk_7ecc90_Con* con);
 u32 Unk_7ff6d0(const Unk_7ff630_Ids* self, void* target, u32 arg, u32 kind);
 Unk_7ee6b0* Unk_7ed1e0(Unk_7ecc90_Con* self, u8 pokeId);
-u32 Unk_7eef50(void* self, u32 value);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 value);
 void Unk_7ef340(Unk_7ee6b0* self, u8 pokeId);
 void Unk_7f1cf0(Unk_7ee6b0* self);
 u8 Unk_7fc5b0(Unk_7fc430_Party* self);

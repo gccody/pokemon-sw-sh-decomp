@@ -17,7 +17,8 @@ struct Unk_7f8d00;
 struct Unk_7f8d00_arg1;
 struct Unk_7f98e0_Arg;
 
-u32 Unk_7eef50(void* self, u32 value);
+struct Unk_7ee6b0;
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 value);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 bool Unk_7f0670(const Unk_7ee6b0* poke, u32 type);
 u32 Unk_7811e0(u32 move);

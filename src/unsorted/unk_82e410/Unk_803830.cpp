@@ -158,7 +158,7 @@ bool Unk_803a90(u32 kind, const u64* arg1, const Unk_7ee6b0* arg2, u16 arg3, voi
 }
 
 bool Unk_7eb420(u32 value);
-u32 Unk_7eef50(void* self, u32 index);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 
 // 0x7100803b90
 bool Unk_803b90(u32 kind, void* poke) {
@@ -176,7 +176,7 @@ bool Unk_803b90(u32 kind, void* poke) {
         case 36:
             return true;
         case 16:
-            return !Unk_7eb420(Unk_7eef50(poke, 0x12));
+            return !Unk_7eb420(Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x12));
         default:
             return false;
     }

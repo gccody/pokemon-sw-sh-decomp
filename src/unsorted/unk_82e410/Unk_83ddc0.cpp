@@ -10,7 +10,7 @@ struct Unk_811d90_Self;
 struct Unk_812de0;
 struct Unk_813270;
 void* Unk_813110(const Unk_813270* list, u32 index);
-u32 Unk_7eef50(void* poke, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 kind);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 void Unk_7f2370_setField338(Unk_7f2370* self, u16 value);
 void Unk_80cbb0(Unk_804630_Flow* self, u8 pokeId, u32 from, u16 to);
@@ -54,8 +54,8 @@ inline void Unk_CallUnk_83e190(Unk_23acc98* self, void* object, u32 from, u32 to
 void Unk_83ddc0(Unk_23ad898* self, Unk_23acc98_Result& /*result*/, const Unk_83ddc0_Arg& arg) {
     void* object = arg.field_0;
     void* target = Unk_813110(arg.field_8, 0);
-    const u32 value = Unk_7eef50(object, 0x12);
-    const u32 other = Unk_7eef50(target, 0x12);
+    const u32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0x12);
+    const u32 other = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x12);
     if (Unk_83dfb0(self, object, target, arg.field_11)) {
         if (arg.field_10)
             Unk_80e820_call(static_cast<const Unk_80e820*>(Unk_23acc98_Field20(self)));

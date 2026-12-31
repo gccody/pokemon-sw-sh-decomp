@@ -55,7 +55,7 @@ bool Unk_7ffe20(const Unk_7ee6b0_Field* self, u32 effect);
 // conditions (Unk_7f8780_get() for none) with their turn counters.
 struct Unk_7ee6b0_Core {
     void* field_0;
-    u8 _8[0xc - 0x8];
+    u32 field_8;
     u32 field_c;
     u16 field_10;
     u16 field_12;  // max HP
@@ -63,9 +63,12 @@ struct Unk_7ee6b0_Core {
     u16 field_16;
     u8 _18[0x1a - 0x18];
     u16 field_1a;
-    u8 _1c;
+    u8 field_1c;
     u8 field_1d;  // id
-    u8 _1e[0x27 - 0x1e];
+    u8 field_1e;
+    u8 field_1f;
+    u8 field_20;
+    u8 _21[0x27 - 0x21];
     u8 field_27_0 : 5;
     u8 field_27_5 : 1;
     u8 field_27_6 : 1;
@@ -107,7 +110,7 @@ struct Unk_7ee6b0 {
     u8 field_2ac;  // types
     u8 field_2ad;
     u8 field_2ae;
-    u8 _2af;
+    u8 field_2af;
     u32 field_2b0;
     s8 field_2b4;  // stat stages 1 to 7
     s8 field_2b5;
@@ -182,7 +185,7 @@ PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_458, 0x458);
 void Unk_765b00(void* party, u8 slot, u8 pp);
 u8 Unk_780ca0(u32 move, u8 arg);
 // Declared as src/unsorted/leaf/Unk_7ed7d0.cpp declares it.
-u32 Unk_7eef50(void* self, u32 value);
+u32 Unk_7eef50(const Unk_7ee6b0* self, u32 value);
 
 u64 Unk_7f8780_get();
 // A leaf function (src/unsorted/leaf/Unk_7f8780.cpp) types the condition its own way.

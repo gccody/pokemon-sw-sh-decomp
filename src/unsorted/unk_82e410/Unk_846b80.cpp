@@ -7,7 +7,7 @@ struct Unk_7ee6b0;
 struct Unk_7fc2e0;
 struct Unk_7fc430_Party;
 struct Unk_811d90_Self;
-u32 Unk_7eef50(void* poke, u32 kind);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 kind);
 bool Unk_7ef580(Unk_7ee6b0* poke);
 u8 Unk_7fc2e0_getField30(const Unk_7fc2e0* self);
 void* Unk_7fc430(const Unk_7fc430_Party* party, u8 index);
@@ -44,7 +44,7 @@ void Unk_846b80(void* a0, void* a1, void* a2) {
     for (u32 i = 0; i < count; ++i) {
         void* poke = Unk_7fc430(static_cast<const Unk_7fc430_Party*>(party), i);
         if (Unk_7ef580(static_cast<Unk_7ee6b0*>(poke)) && items[i].field_0 != 0) {
-            Unk_7eef50(poke, 0x11);
+            Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11);
             Unk_846f60(self, poke, &items[i]);
         }
     }

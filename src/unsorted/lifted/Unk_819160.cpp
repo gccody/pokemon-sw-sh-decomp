@@ -55,7 +55,7 @@ void Unk_803c60_set(Unk_803c60*);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
 void Unk_81aa40(const Unk_819600_Self*, const Unk_856990_Arg&);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_819b00(const Unk_819600_Self*, const Unk_82ec20_Arg&);
 void Unk_819c80(const Unk_819600_Self*, const void*);
 u16 Unk_819690_call(const Unk_819690*);
@@ -87,9 +87,9 @@ void Unk_819160(void* a0, u8 a1) {
                 Unk_803c60_set(reinterpret_cast<Unk_803c60*>(l0.field_c));
                 l0.field_1 = r0;
                 l0.field_0 = r0;
-                u32 r4 = Unk_7eef50(r1, 0xf);
+                u32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xf);
                 *reinterpret_cast<u16*>(reinterpret_cast<u8*>(&l0) + 0x2) =
-                    r4 - Unk_7eef50(r1, 0xd);
+                    r4 - Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xd);
                 Unk_819b00(static_cast<const Unk_819600_Self*>(a0),
                            *reinterpret_cast<Unk_82ec20_Arg*>(&l0));
             }

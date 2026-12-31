@@ -19,7 +19,7 @@ bool Unk_7cafe0(u64 a0, u64 a1);
 u32 Unk_7cb030_call(const Unk_7cb030* self);
 void* Unk_7cb070_get(const Unk_7cb070* self);
 bool Unk_84b9a0_call(void* self, u64 value);
-u32 Unk_7eef50(void* poke, u32 value);
+u32 Unk_7eef50(const Unk_7ee6b0* poke, u32 value);
 u16 Unk_7eef40_getField70(const Unk_7eef40* self);
 u16 Unk_7f2580_getField33a(const Unk_7f2580* self);
 u32 Unk_7ef6a0(const Unk_7ee6b0* poke);
@@ -199,8 +199,8 @@ void Unk_84af60(void* out_, void* arg_) {
 
 // 0x710084b260
 s32 Unk_84b260(void* battle, void* con, void* poke, void* target, u16 item, s32 ratio) {
-    u32 most = Unk_7eef50(target, 0xf) * 3;
-    u32 left = most - Unk_7eef50(target, 0xd) * 2;
+    u32 most = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0xf) * 3;
+    u32 left = most - Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0xd) * 2;
     s32 value = UNK_84AF60_FIXED(left);
     if (Unk_7c56e0_check(static_cast<const Unk_7c56e0*>(battle), 4)) {
         u32 count = Unk_7cb030_call(static_cast<const Unk_7cb030*>(battle));
@@ -227,7 +227,7 @@ s32 Unk_84b260(void* battle, void* con, void* poke, void* target, u16 item, s32 
     if (item != 0x353 && Unk_84b890(target))
         ball = 0x19a;
     s32 result = static_cast<u32>(Unk_Mul(ball, value)) / most;
-    u16 level = Unk_7eef50(target, 0x11);
+    u16 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11);
     if (level <= 20)
         result = static_cast<s32>((30 - level) * result) / 10;
     switch (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(target))) {
@@ -253,14 +253,14 @@ s32 Unk_84b4c0(void* battle, void* con, void* poke, void* target, u16 item) {
         case 2:
             return 0x2000;
         case 0x1ec:
-            if (static_cast<s32>(Unk_7eef50(target, 0x19)) > 99)
+            if (static_cast<s32>(Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x19)) > 99)
                 return 0x4000;
             break;
         case 0x353:
             return Unk_84b890(target) ? 0x5000 : 0x19a;
         case 0x1ed: {
-            u8 level = Unk_7eef50(poke, 0x11);
-            u8 other = Unk_7eef50(target, 0x11);
+            u8 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11);
+            u8 other = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11);
             if (Unk_AtMost(other, level / 4))
                 return 0x8000;
             if (Unk_AtMost(other, level / 2))
@@ -273,9 +273,9 @@ s32 Unk_84b4c0(void* battle, void* con, void* poke, void* target, u16 item) {
             break;
         case 0x1f0: {
             u16 species = Unk_Species(poke);
-            u32 gender = Unk_7eef50(poke, 0x14);
+            u32 gender = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x14);
             u16 otherSpecies = Unk_Species(target);
-            u32 otherGender = Unk_7eef50(target, 0x14);
+            u32 otherGender = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x14);
             if (species == otherSpecies && gender != otherGender)
                 return 0x8000;
             break;
@@ -300,7 +300,7 @@ s32 Unk_84b4c0(void* battle, void* con, void* poke, void* target, u16 item) {
                 return 0x3800;
             break;
         case 8: {
-            u16 level = Unk_7eef50(target, 0x11);
+            u16 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(target), 0x11);
             if (level < 30) {
                 u16 value = 41 - level;
                 if (value > 40)

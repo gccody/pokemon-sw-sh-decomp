@@ -40,7 +40,7 @@ PKMN_OFFSET_ASSERT(Unk_7f1710_Self, field_338, 0x338);
 PKMN_OFFSET_ASSERT(Unk_7f1710_Self, field_460, 0x460);
 u32 Unk_7f79e0(Unk_7ee6b0*, u32, bool);
 bool Unk_7f88c0_check(const Unk_7f88c0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u8 Unk_7f8960(const u64*);
 bool Unk_800290_call(void*, u32);
 bool Unk_800280_check(const Unk_800280*);
@@ -90,7 +90,8 @@ label1:;
         }
         case 9:
         label9:;
-            if (Unk_7eef50(reinterpret_cast<void*>(a0), 0x13) == 0xd5 ||
+            if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(reinterpret_cast<void*>(a0)), 0x13) ==
+                    0xd5 ||
                 (reinterpret_cast<Unk_7ef7f0_Self*>(a0)->field_a0 & 7) != 0) {
             label10:;
                 v0 = 4;

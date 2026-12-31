@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_7e9ba0;
 struct Unk_803d20;
 struct Unk_819600;
@@ -16,7 +17,7 @@ struct Unk_85a090_Self {
 };
 PKMN_OFFSET_ASSERT(Unk_85a090_Self, field_40, 0x40);
 u32 Unk_819600_call(const Unk_819600*, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 void* Unk_8196d0(const Unk_819600_Self*, u8);
 u32 Unk_7e9ba0_getField38(const Unk_7e9ba0*);
 u32 Unk_7f7ae0_call(u16, u32);
@@ -33,7 +34,9 @@ void Unk_85a090(void* a0, u8 a1) {
     if (r0 != a1) {
         return;
     }
-    u32 r1 = Unk_7eef50(Unk_8196d0(reinterpret_cast<const Unk_819600_Self*>(self), a1), 0x10);
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(
+                            Unk_8196d0(reinterpret_cast<const Unk_819600_Self*>(self), a1)),
+                        0x10);
     u32 r2 = Unk_819600_call(reinterpret_cast<const Unk_819600*>(self), 0x60);
     u32 v0 = Unk_7e9ba0_getField38(static_cast<const Unk_7e9ba0*>(self->field_40));
     u32 v1 = Unk_7f7ae0_call(static_cast<u16>(v0), 6);

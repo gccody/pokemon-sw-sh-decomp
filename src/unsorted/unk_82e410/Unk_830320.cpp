@@ -12,7 +12,7 @@ u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
 bool Unk_82b0e0_check(const Unk_82b0e0* self);
 u8 Unk_82ccb0_getFieldb48(const Unk_82ccb0* self);
 bool Unk_812e20_getFielda(const Unk_812e20* self);
-s32 Unk_7eef50(void* self, u32 index);
+s32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 
 // An entry of what field_8.field_0[8] holds (0x710082ce80 returns one)
 struct Unk_830320_Entry {
@@ -41,7 +41,8 @@ void Unk_830320(Unk_23acfd8* self) {
         void* object = entry->field_0;
         u8 id = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object));
         void* target = Unk_23acc98_Field20(self);
-        if (Unk_8124b0(target, id, value, Unk_7eef50(object, 0xc))) {
+        if (Unk_8124b0(target, id, value,
+                       Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0xc))) {
             Unk_80b430(static_cast<Unk_804630_Flow*>(Unk_23acc98_Field38(self)),
                        static_cast<const Unk_7ee6b0*>(object), value);
             Unk_812520(Unk_23acc98_Field20(self), id, value);

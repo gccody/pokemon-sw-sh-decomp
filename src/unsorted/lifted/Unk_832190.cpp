@@ -54,7 +54,7 @@ void Unk_832730(Unk_23ad138*, Unk_23acc98_Result&, const Unk_832730_Arg&);
 void* Unk_828e40_getField14c0(const Unk_828e40*);
 void* Unk_82aa80_getField60(const Unk_82aa80*);
 void Unk_812f80(Unk_813270*, const Unk_7ee6b0*, u16, bool);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7ee800_getField273(const Unk_7ee800*);
 bool Unk_806ba0(Unk_804630_Flow*, const Unk_7ee6b0*, const Unk_7ee6b0*, const Unk_807e00_Move*);
 void* Unk_82aa10_getField38(const Unk_82aa10*);
@@ -90,7 +90,7 @@ u32 Unk_832190(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, u32 a
                    static_cast<u16>(r2), true);
         return r2;
     }
-    l1.field_0 = Unk_7eef50(a2, 0xd);
+    l1.field_0 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a2), 0xd);
     bool r3 = Unk_7ee800_getField273(static_cast<const Unk_7ee800*>(a2));
     if (r3 || Unk_806ba0(static_cast<Unk_804630_Flow*>(
                              Unk_82aa10_getField38(static_cast<const Unk_82aa10*>(a0))),

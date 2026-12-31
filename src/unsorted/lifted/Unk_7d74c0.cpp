@@ -13,7 +13,7 @@ PKMN_OFFSET_ASSERT(Unk_7d74c0_Self, field_e0, 0xe0);
 u16 Unk_7f09e0(Unk_7ee6b0*, const Unk_7ee6b0_Field*);
 bool Unk_7ffe20(const Unk_7ee6b0_Field*, u32);
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7f0670(const Unk_7ee6b0*, u32);
 
 // 0x71007d74c0
@@ -37,7 +37,7 @@ bool Unk_7d74c0(void* a0, void* a1) {
     if (r3) {
         return true;
     }
-    u32 r4 = Unk_7eef50(a1, 0x13);
+    u32 r4 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(a1), 0x13);
     if (r4 == 0x1a) {
         return false;
     }

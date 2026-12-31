@@ -49,7 +49,7 @@ PKMN_OFFSET_ASSERT(Unk_85d8b0_Self, field_40, 0x40);
 u32 Unk_819600_call(const Unk_819600*, u32);
 bool Unk_82cd00(void*, u8);
 void* Unk_8196d0(const Unk_819600_Self*, u8);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u32 Unk_7f7990(Unk_7ee6b0*, u32, bool);
 bool Unk_819640_call(const Unk_819640*, u32, u32);
 void Unk_819a10_call(const Unk_819a10*);
@@ -75,12 +75,12 @@ void Unk_85b500(void* a0, u8 a1) {
         return;
     }
     void* r0 = Unk_8196d0(reinterpret_cast<const Unk_819600_Self*>(self), a1);
-    u32 r1 = Unk_7eef50(r0, 0x13);
-    if (Unk_7eef50(r0, 0xf) < 2) {
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0x13);
+    if (Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xf) < 2) {
         return;
     }
     s32 v0 = 4 >> (r1 == 0x52);
-    u32 r2 = Unk_7eef50(r0, 0xd);
+    u32 r2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0xd);
     if (r2 > Unk_7f7990(static_cast<Unk_7ee6b0*>(r0), v0, false)) {
         return;
     }

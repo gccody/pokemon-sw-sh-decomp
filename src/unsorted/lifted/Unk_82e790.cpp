@@ -4,6 +4,7 @@
 #include <types.h>
 #include "unsorted/unk_82e410/Blocks.h"
 
+struct Unk_7ee6b0;
 struct Unk_23acc98_Result;
 struct Unk_23aceb8;
 struct Unk_803d20;
@@ -27,7 +28,7 @@ bool Unk_804480(Unk_804200_Iterator*, void**);
 u32 Unk_7cb490(u8);
 u32 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
 bool Unk_7cce80(void*, u8, u8);
-u16 Unk_7eef50(void*, u32);
+u16 Unk_7eef50(const Unk_7ee6b0*, u32);
 void Unk_803d20_set(Unk_803d20*, u32, u16);
 void Unk_803d60(Unk_840b50_List*, u32);
 void Unk_82ec20(Unk_23aceb8*, Unk_23acc98_Result&, const Unk_82ec20_Arg&);
@@ -57,7 +58,7 @@ bool Unk_82e790(void* a0, u32 a1) {
                 l2.field_1 = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(p0));
                 void* p1 = l1;
                 l2.field_a = 1 != 0;
-                l2.field_2 = Unk_7eef50(p1, 0x10);
+                l2.field_2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(p1), 0x10);
                 Unk_803d20_set(reinterpret_cast<Unk_803d20*>(&l2.field_c), 2,
                                static_cast<u16>(0x20c));
                 Unk_803d60(

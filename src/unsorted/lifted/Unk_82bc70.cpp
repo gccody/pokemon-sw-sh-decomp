@@ -15,7 +15,7 @@ void* Unk_82a9b0_getField8(const Unk_82a9b0*);
 void Unk_804200(Unk_804200_Iterator*, void*, void*);
 void* Unk_82a9c0_getField10(const Unk_82a9c0*);
 bool Unk_804480(Unk_804200_Iterator*, void**);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7eb420(u32);
 bool Unk_7ef4c0(const Unk_7ee6b0*, u32);
 void Unk_812f00_add(Unk_813270*, const Unk_7ee6b0*);
@@ -30,7 +30,7 @@ bool Unk_82bc70(void* a0, void* a1) {
                Unk_82a9c0_getField10(static_cast<const Unk_82a9c0*>(a0)));
     if (Unk_804480(reinterpret_cast<Unk_804200_Iterator*>(&l0), &l1)) {
         do {
-            u32 r1 = Unk_7eef50(l1, 0x12);
+            u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(l1), 0x12);
             if (!Unk_7eb420(r1)) {
                 bool r2 = Unk_7ef4c0(static_cast<const Unk_7ee6b0*>(l1), 0x10);
                 if (r1 != 0x100 && !r2) {

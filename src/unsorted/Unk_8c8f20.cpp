@@ -27,7 +27,7 @@ u8 Unk_7fc2e0_getField30(const Unk_7fc2e0*);
 u8 Unk_7c7a00_call(u8);
 void* Unk_7fc430(const Unk_7fc430_Party*, u8);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7ef2b0_call(void*);
 u32 Unk_7ef6a0(const Unk_7ee6b0*);
 
@@ -47,8 +47,8 @@ void Unk_8c8f20(Unk_8c8f20_Self* self, u64, const Unk_7fe1d0* a2, void* main, u8
         for (u32 j = 0; j < count; ++j) {
             void* poke = Unk_7fc430(static_cast<const Unk_7fc430_Party*>(party), j);
             const u8 index = Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(poke));
-            value += Unk_7eef50(poke, 0xd);
-            max += Unk_7eef50(poke, 0xf);
+            value += Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0xd);
+            max += Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0xf);
             if (Unk_7ef2b0_call(poke))
                 self->field_b66[id].field_0[static_cast<u8>(index - first)] = 2;
             else if (Unk_7ef6a0(static_cast<const Unk_7ee6b0*>(poke)))

@@ -28,9 +28,9 @@ extern const u8 Unk_23b7e20[] __attribute__((visibility("hidden")));
 
 // 0x7100890870
 bool Unk_890870(void* poke) {
-    u32 level = Unk_7eef50(poke, 0x11);
-    u32 maxHp = Unk_7eef50(poke, 0xf);
-    u32 hp = Unk_7eef50(poke, 0xd);
+    u32 level = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0x11);
+    u32 maxHp = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0xf);
+    u32 hp = Unk_7eef50(static_cast<const Unk_7ee6b0*>(poke), 0xd);
     return level > 0x13 && maxHp / 4 < hp;
 }
 
@@ -42,8 +42,8 @@ PKMN_OFFSET_ASSERT(Unk_8908e0_Self, field_33d, 0x33d);
 
 // 0x71008908e0
 u16 Unk_8908e0(Unk_8908e0_Self* self) {
-    u32 maxHp = Unk_7eef50(self, 0xf);
-    u32 hp = Unk_7eef50(self, 0xd);
+    u32 maxHp = Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), 0xf);
+    u32 hp = Unk_7eef50(reinterpret_cast<const Unk_7ee6b0*>(self), 0xd);
     u8 value = self->field_33d;
     u32 halfHp = maxHp / 2;
     u16 first = Unk_76c020(value);

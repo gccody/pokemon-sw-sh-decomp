@@ -46,7 +46,7 @@ struct Unk_856ad0_S0 {
     u8 _0[0x8];
 };
 void* Unk_82ab10(void*, u8);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 bool Unk_7eb420(u32);
 bool Unk_7ef2b0_call(void*);
 bool Unk_80cd60(Unk_804630_Flow*, u8, u32, u8);
@@ -72,7 +72,7 @@ void Unk_856ad0(Unk_23ae920* a0, Unk_23acc98_Result& a1, const Unk_856ad0_Arg& a
     *reinterpret_cast<bool*>(&a1) = false;
     void* r0 = Unk_82ab10(
         a0, reinterpret_cast<Unk_856ad0_Arg2*>(const_cast<Unk_856ad0_Arg*>(&a2))->field_1);
-    u32 r1 = Unk_7eef50(r0, 0x12);
+    u32 r1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r0), 0x12);
     if (Unk_7eb420(r1)) {
         return;
     }

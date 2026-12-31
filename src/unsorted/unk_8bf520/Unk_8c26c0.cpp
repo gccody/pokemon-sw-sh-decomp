@@ -81,7 +81,7 @@ bool Unk_780ec0(u32 id);
 s32 Unk_8a8770(void* self, u8 id1, u8 id2, u32 id, bool arg4);
 bool Unk_8c6230(void* self, u32 index);
 bool Unk_8c62f0(void* self, u32 index, u32 value);
-s32 Unk_7eef50(void* self, u32 index);
+s32 Unk_7eef50(const Unk_7ee6b0* self, u32 index);
 u8 Unk_8a8550(void* self);
 u8 Unk_7f0ba0(const Unk_7ee6b0* object, u32 index);
 u8 Unk_780d40(u32 id);
@@ -797,7 +797,7 @@ s64 Unk_8c4440(void* self, const s64* /*args*/) {
 s64 Unk_8c4460(void* self, const s64* args) {
     u32 index = args[0];
     u32 which = args[1];
-    s32 value = Unk_7eef50(Unk_8c20a0(self, index), which);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, index)), which);
     return args[2] > value;
 }
 
@@ -805,7 +805,7 @@ s64 Unk_8c4460(void* self, const s64* args) {
 s64 Unk_8c44a0(void* self, const s64* args) {
     u32 index = args[0];
     u32 which = args[1];
-    s32 value = Unk_7eef50(Unk_8c20a0(self, index), which);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, index)), which);
     return args[2] < value;
 }
 
@@ -813,7 +813,7 @@ s64 Unk_8c44a0(void* self, const s64* args) {
 s64 Unk_8c44e0(void* self, const s64* args) {
     u32 index = args[0];
     u32 which = args[1];
-    s32 value = Unk_7eef50(Unk_8c20a0(self, index), which);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, index)), which);
     return args[2] == value;
 }
 
@@ -821,7 +821,7 @@ s64 Unk_8c44e0(void* self, const s64* args) {
 s64 Unk_8c4520(void* self, const s64* args) {
     u32 index = args[0];
     u32 which = args[1];
-    s32 value = Unk_7eef50(Unk_8c20a0(self, index), which);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, index)), which);
     return args[2] != value;
 }
 
@@ -843,7 +843,7 @@ s64 Unk_8c4790(void* self, const s64* args) {
 
 // 0x71008c47f0
 s64 Unk_8c47f0(void* self, const s64* args) {
-    return Unk_7eef50(Unk_8c20a0(self, args[0]), 0x14);
+    return Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, args[0])), 0x14);
 }
 
 // 0x71008c4820
@@ -899,8 +899,8 @@ s64 Unk_8c4970(void* self, const s64* args) {
     void* object2 = Unk_8c1f50_getField80(static_cast<const Unk_8c1f50*>(self));
     if (!object1 || !object2)
         return 0;
-    s32 value1 = Unk_7eef50(object1, 0x11);
-    s32 value2 = Unk_7eef50(object2, 0x11);
+    s32 value1 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object1), 0x11);
+    s32 value2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object2), 0x11);
     switch (args[0]) {
         case 0:
             return value1 > value2;
@@ -991,7 +991,7 @@ s64 Unk_8c5330(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
     s32 sum = 0;
     for (u32 i = 1; i < 8; i++) {
-        s32 value = Unk_7eef50(object, i) - 6;
+        s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), i) - 6;
         if (value > 0)
             sum += value;
     }
@@ -1005,17 +1005,18 @@ s64 Unk_8c5400(void* self, const s64* args) {
         return 0;
     void* object2 = Unk_8c20a0(self, args[0]);
     u32 index = args[1];
-    return Unk_7eef50(object2, index) - Unk_7eef50(object1, index);
+    return Unk_7eef50(static_cast<const Unk_7ee6b0*>(object2), index) -
+           Unk_7eef50(static_cast<const Unk_7ee6b0*>(object1), index);
 }
 
 // 0x71008c5470
 s64 Unk_8c5470(void* self, const s64* args) {
-    return Unk_7eef50(Unk_8c20a0(self, args[0]), args[1]);
+    return Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, args[0])), args[1]);
 }
 
 // 0x71008c5790
 s64 Unk_8c5790(void* self, const s64* args) {
-    return Unk_7eef50(Unk_8c20a0(self, args[0]), 0x13);
+    return Unk_7eef50(static_cast<const Unk_7ee6b0*>(Unk_8c20a0(self, args[0])), 0x13);
 }
 
 // 0x71008c57c0
@@ -1042,22 +1043,22 @@ s64 Unk_8c58e0(void* self, const s64* args) {
 // 0x71008c5920
 s64 Unk_8c5920(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
-    s32 value = Unk_7eef50(object, 8);
-    return value < Unk_7eef50(object, 0xa);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 8);
+    return value < Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0xa);
 }
 
 // 0x71008c5970
 s64 Unk_8c5970(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
-    s32 value = Unk_7eef50(object, 8);
-    return value > Unk_7eef50(object, 0xa);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 8);
+    return value > Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0xa);
 }
 
 // 0x71008c59c0
 s64 Unk_8c59c0(void* self, const s64* args) {
     void* object = Unk_8c20a0(self, args[0]);
-    s32 value = Unk_7eef50(object, 8);
-    return value != Unk_7eef50(object, 0xa);
+    s32 value = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 8);
+    return value != Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0xa);
 }
 
 // 0x71008c5a10
@@ -1110,7 +1111,7 @@ s64 Unk_8c5c50(void* self, const s64* args) {
     u8 type = Unk_780d40(args[1]);
     u8 side = Unk_8c2270(self, 1);
     void* main = Unk_8c1f00_getField58(static_cast<const Unk_8c1f00*>(self));
-    s32 ability = Unk_7eef50(object, 0x13);
+    s32 ability = Unk_7eef50(static_cast<const Unk_7ee6b0*>(object), 0x13);
     if (!Unk_7cce80(main, side,
                     Unk_7cb490(Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object)))) &&
         !Unk_8a8290(Unk_7ee6b0_getField7d(static_cast<const Unk_7ee6b0*>(object))))

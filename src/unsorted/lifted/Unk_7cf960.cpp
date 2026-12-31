@@ -4,6 +4,7 @@
 #include <arm_neon.h>
 #include <types.h>
 
+struct Unk_7ee6b0;
 struct Unk_7c4c70;
 struct Unk_7ca1c0;
 struct Unk_7cad10;
@@ -735,7 +736,7 @@ u32 Unk_7ca1c0_getField150(const Unk_7ca1c0*);
 u32 Unk_7cad10_call(const Unk_7cad10*, u8, u32);
 void* Unk_7ed1c0(Unk_7ecc90_Con*, u8, u8);
 void* Unk_7fe1d0_getField8(const Unk_7fe1d0*);
-u32 Unk_7eef50(void*, u32);
+u32 Unk_7eef50(const Unk_7ee6b0*, u32);
 u8 Unk_7fc2f0(const Unk_7fc430_Party*);
 void Unk_8ac350(u64, u32, u32);
 void Unk_8ac420(u64, u32, u8);
@@ -940,7 +941,7 @@ u32 Unk_7d3c30(void* a0) {
     if (r1 == nullptr) {
         return 0;
     }
-    u32 r2 = Unk_7eef50(r1, 0xd);
+    u32 r2 = Unk_7eef50(static_cast<const Unk_7ee6b0*>(r1), 0xd);
     if (r2 != 0) {
         u16 v0 = self->field_290;
         if (r2 < v0) {
