@@ -6,9 +6,9 @@
 #include "battle/battle_logic/source/netwatch/Unk_8a9b50.h"
 
 // The main module's functions (src/battle/battle_engine/Unk_7c2d80.cpp).
-u8 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position);
+u32 Unk_7cb540(const Unk_7c2d80_Main* self, u8 position);
 u8 Unk_7cb7a0(const Unk_7c2d80_Main* self, u8 position);
-u8 Unk_7cb4b0(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId);
+u32 Unk_7cb4b0(const Unk_7c2d80_Main* self, Unk_7ecc90_Con* con, u8 pokeId);
 u8 Unk_7c9b60(void* self, u8 client, u8 index);
 u8 Unk_7cc000(void* self, u8 index);
 bool Unk_7cce80(void* self, u8 id, u8 arg);
@@ -83,7 +83,7 @@ bool Unk_23b9048::vf262() {
 }
 
 // 0x71008a9c10
-u8 Unk_23b9048::vf227(u8 position) {
+u32 Unk_23b9048::vf227(u8 position) {
     if (field_58 != nullptr)
         return Unk_7cb540(field_58, position);
     return 0xff;
@@ -107,7 +107,7 @@ u32 Unk_23b9048::vf229(u32 client) {
 }
 
 // 0x71008a9cc0
-u8 Unk_23b9048::vf230(u8 pokeId) {
+u32 Unk_23b9048::vf230(u32 pokeId) {
     if (field_58 == nullptr)
         return 0xff;
     return Unk_7cb4b0(field_58, vf252(), pokeId);
