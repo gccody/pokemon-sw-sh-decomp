@@ -1,11 +1,13 @@
 // Scope: common
 // What the cooking session (vtable 0x7102423178) does when a peer sends its
 // ingredients or leaves. Placeholder names: rename once the classes are known.
+#include <string.h>
 #include <types.h>
 
 #include "contents/pokecamp/source/Unk_1149b50.h"
 #include "gflib3/Unk_239a418.h"
 #include "gflib3/Unk_Lock.h"
+#include "gflib3/Unk_Random128.h"
 #include "unsorted/Unk_1127d00.h"
 
 // The camp's object (its type getter is 0x710117dca0).
@@ -18,8 +20,11 @@ public:
     u32 field_78;  // 3: it closes, 8: closed
     u8 _7c[0x14];
     u8 field_90[0x2a4];
+    u8 _334[0x94];
+    Unk_239a418_Ref<Unk_239a418> field_3c8;
 };
 PKMN_OFFSET_ASSERT(Unk_241cb78, field_60, 0x60);
+PKMN_OFFSET_ASSERT(Unk_241cb78, field_3c8, 0x3c8);
 PKMN_OFFSET_ASSERT(Unk_241cb78, field_78, 0x78);
 PKMN_OFFSET_ASSERT(Unk_241cb78, field_90, 0x90);
 
@@ -132,7 +137,9 @@ struct Unk_120a440_Peers {
     Unk_120a440_Ingredients field_80[4];
     u8 _140[0x18];
     Unk_120a440_Tent field_158[4];
-    u8 _178[0x130];
+    u8 _178[0x128];
+    s32 field_2a0;
+    u8 _2a4[0x4];
 };
 PKMN_OFFSET_ASSERT(Unk_120a440_Peers, field_158, 0x158);
 
@@ -199,12 +206,20 @@ public:
     Unk_241cb78* Unk_FindCamp() {
         return field_68 != nullptr ? Unk_120a440_Find<Unk_241cb78>(field_68->field_60) : nullptr;
     }
+    void Unk_Set(u64 i, const Unk_120a440_Ingredients& value) { field_1d0.field_80[i] = value; }
     Unk_239a418_Ref<Unk_120a440_Channel> Unk_Channel() { return Unk_2423168_Net::field_10; }
 
-    u8 _c0[0x110];
+    u8 _c0[0x90];
+    Unk_23d4470_Callable field_150;
     Unk_120a440_Peers field_1d0;
     u8 _478[0x18];
-    u8 field_490[0x530];
+    u8 field_490[0x190];
+    Unk_23d4470_Callable field_620;
+    u8 _6a0[0x208];
+    Unk_120a440_Ingredients field_8a8;
+    u8 _8d8[0xa8];
+    bool field_980;
+    u8 _981[0x3f];
     Unk_23d4470_Callable field_9c0;
 };
 PKMN_OFFSET_ASSERT(Unk_2423168, field_1d0, 0x1d0);
@@ -267,4 +282,57 @@ void Unk_2423168::vf0(s32 kind, u64 peer) {
     field_9c0.field_10 = reinterpret_cast<u64>(&Unk_120f4d0_set);
     field_9c0.field_18 = reinterpret_cast<u64>(&Unk_120f4e0_set);
     Unk_120f370(this);
+}
+
+struct Unk_1185330_Holder;
+u64 Unk_1183870(void* self);
+u64 Unk_11853f0(const Unk_1185330_Holder* self);
+Unk_120a440_Ingredients Unk_1185480(const Unk_1185330_Holder* self, u64 index);
+void Unk_1207ed0(void* self);
+void Unk_1208640(void* self);
+struct Unk_120dab0_Bound;
+void Unk_120dab0_call(Unk_120dab0_Bound* bound);
+void Unk_120dad0_update();
+struct Unk_120dae0;
+void Unk_120dae0_set(const Unk_120dae0* from, Unk_120dae0* to);
+struct Unk_120db00;
+void Unk_120db00_set(const Unk_120db00* from, Unk_120db00* to);
+
+// What the callable captures: the session and the member function it calls (0 for its adjustment).
+struct Unk_120dab0_Captured {
+    Unk_2423168* field_0;
+    void (*field_8)(void*);
+    u64 field_10;
+};
+
+// 0x7101208920: the pot is as full as the recipe has it: what each of the other places puts in is
+// chosen at random, the player's own goes last, and the camp's object gets the peers.
+void Unk_1208920(void* a0) {
+    Unk_2423168* self = static_cast<Unk_2423168*>(a0);
+    if (self->field_620.field_0 == 0)
+        nn::diag::detail::AbortImpl("", "", "", 0);
+    reinterpret_cast<void (*)(void*)>(self->field_620.field_0)(self->field_620.field_20);
+    Unk_239a418_Ref2<Unk_239a418> parts(self->Unk_Camp().field_3c8);
+    const Unk_1185330_Holder* holder = reinterpret_cast<const Unk_1185330_Holder*>(parts.m_ptr);
+    Unk_1183870(parts.m_ptr) < 4 ? static_cast<void>(0)
+                                 : nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_11853f0(holder) != 0 ? static_cast<void>(0) : nn::diag::detail::AbortImpl("", "", "", 0);
+    Unk_120a440_Peers& peers = self->field_1d0;
+    peers.field_2a0 = Unk_1183870(parts.m_ptr);
+    for (u64 i = 0; Unk_1183870(parts.m_ptr) > i; ++i) {
+        u64 index =
+            std::uniform_int_distribution<u64>(0, Unk_11853f0(holder) - 1)(*Unk_24ba5a8->field_98);
+        self->Unk_Set(i, Unk_1185480(holder, index));
+    }
+    self->Unk_Set(static_cast<s32>(Unk_1183870(parts.m_ptr)), self->field_8a8);
+    Unk_1207ed0(self);
+    self->field_980 = true;
+    memcpy(self->Unk_FindCamp()->field_90, &self->field_1d0, 0x2a4);
+    self->Unk_Camp().field_78 = 8;
+    self->field_150.~Unk_23d4470_Callable();
+    *reinterpret_cast<Unk_120dab0_Captured*>(self->field_150.field_20) = {self, &Unk_1208640, 0};
+    self->field_150.field_0 = reinterpret_cast<u64>(&Unk_120dab0_call);
+    self->field_150.field_8 = reinterpret_cast<void (*)(void*)>(&Unk_120dad0_update);
+    self->field_150.field_10 = reinterpret_cast<u64>(&Unk_120dae0_set);
+    self->field_150.field_18 = reinterpret_cast<u64>(&Unk_120db00_set);
 }
