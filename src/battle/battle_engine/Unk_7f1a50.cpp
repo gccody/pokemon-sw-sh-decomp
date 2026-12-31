@@ -12,6 +12,9 @@ struct Unk_762930;
 struct Unk_767160;
 u8 Unk_762940_call(const Unk_762930*);
 u16 Unk_767160_call(const Unk_767160*);
+struct Unk_7658a0;
+u32 Unk_7658a0_call(const Unk_7658a0*);
+void Unk_7ee6d0(void* self, bool, bool, bool);
 
 struct Unk_7f2380_Ref_48 {
     virtual void vf0();
@@ -78,8 +81,8 @@ static inline void Unk_ResetTurns(Unk_7ee6b0* self) {
 }
 
 static inline void Unk_ResetLast(Unk_7ee6b0* self) {
-    self->field_34c = 0;
     self->field_350 = 0;
+    self->field_34c = 0;
     self->field_341 = 0x12;
     self->field_348 = 0;
 }
@@ -165,6 +168,30 @@ void Unk_7f1e00(Unk_7ee6b0* self) {
         self->field_33d = Unk_762940_call(static_cast<const Unk_762930*>(self->field_60.field_0));
         self->field_338 = Unk_767160_call(static_cast<const Unk_767160*>(self->field_60.field_0));
     }
+}
+
+// 0x71007f2020
+void Unk_7f2020(Unk_7ee6b0* self) {
+    const bool full = self->field_298;
+    self->field_60.field_c =
+        Unk_7658a0_call(static_cast<const Unk_7658a0*>(self->field_60.field_0));
+    Unk_7ee6d0(self, true, true, full);
+    self->field_338 = Unk_767160_call(static_cast<const Unk_767160*>(self->field_60.field_0));
+    self->field_33d = Unk_762940_call(static_cast<const Unk_762930*>(self->field_60.field_0));
+    u16 value = Unk_7f7b60(self->field_60.field_10, self->field_33d, 0x22);
+    Unk_ClearFlags(self->field_358);
+    Unk_ClearFlags(self->field_35c);
+    self->field_456 = 0;
+    self->field_33a = value == 0 ? 1 : value;
+    Unk_ResetTurns(self);
+    Unk_ResetLast(self);
+    u8 turns = self->field_60.field_198[2];
+    for (u32 i = 6; i < 0x2d; ++i)
+        self->field_60.field_30[i].field_0 = 0;
+    for (u32 i = 0; i < 0x2d; ++i)
+        self->field_60.field_198[i] = 0;
+    self->field_60.field_198[2] = turns;
+    Unk_ResetStages(self);
 }
 
 // Sets a move slot's move and its PP, at most maxPP when that isn't 0.
