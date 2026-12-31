@@ -56,24 +56,10 @@ struct Unk_c2f7c0_Self {
 PKMN_OFFSET_ASSERT(Unk_c2f7c0_Self, field_4c0, 0x4c0);
 PKMN_OFFSET_ASSERT(Unk_c2f7c0_Self, field_5f8, 0x5f8);
 
-// Makes a node, named by a hash, appends it to the view's panes and keeps it.
-inline void Unk_c2f7c0_Append(Unk_c2f7c0_Self* self, u64 key, Unk_24450e8*& kept) {
-    Unk_239a418_Ref<Unk_2444570> root = self->field_4c0->field_58;
-    Unk_239a418_Ref<Unk_24450e8> child(Unk_New().Create<Unk_24450e8>(self->field_8));
-    Unk_24450e8* node = child.m_ptr;
-    node->field_60 = key;
-    {
-        Unk_239a418_Ref<Unk_2444570> base =
-            Unk_24450e8_ToBase<Unk_2444570>(static_cast<Unk_239a418_Ref<Unk_24450e8>&&>(child));
-        root.m_ptr->vf26(base);
-    }
-    kept = node;
-}
-
 // 0x7100c2f7c0
 void Unk_c2f7c0(void* a0) {
     Unk_c2f7c0_Self* self = static_cast<Unk_c2f7c0_Self*>(a0);
-    Unk_c2f7c0_Append(self, 0x1788011e7fb789c, self->field_5f8);
+    Unk_24450e8_AppendTo(self, self->field_5f8, 0x1788011e7fb789c);
     self->field_5f8->field_a8 = 0x80000000;
     {
         Unk_24450e8* node = self->field_5f8;
@@ -91,7 +77,7 @@ void Unk_c2f7c0(void* a0) {
                                       Unk_c32d40_set);
         slot1.Assign(old1, callback1);
     }
-    Unk_c2f7c0_Append(self, 0x1f549f2677e93349, self->field_600);
+    Unk_24450e8_AppendTo(self, self->field_600, 0x1f549f2677e93349);
     self->field_600->field_a8 = 0x20000000;
     {
         Unk_24450e8* node = self->field_600;
