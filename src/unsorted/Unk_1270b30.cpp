@@ -78,6 +78,7 @@ inline bool Unk_TakeOnce(Unk_1127d00_Owner* owner, u64 hash) {
 
 class Unk_2428950 : public Unk_23f43c8 {
 public:
+    ~Unk_2428950() override;  // 0x7101271740
     u32 vf8() override;
 
     // The camp, which has to be there.
