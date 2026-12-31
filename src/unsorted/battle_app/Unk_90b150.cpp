@@ -1,7 +1,8 @@
 // Scope: common
 //
 // What state follows each of the battle app's states (0x710090b150), by the
-// name of the one before, and what follows an answer (0x710090cd60).
+// name of the one before, what follows an answer (0x710090cd60), and what
+// follows by what the battle asks for (0x710090b7e0).
 #include "battle/battle_logic/source/netwatch/Unk_8a7f30.h"
 #include "battle/battle_logic/source/netwatch/Unk_8a9b50.h"
 #include "contents/common/framework.h"
@@ -10,6 +11,14 @@
 // The states that can follow.
 class Unk_23be6c8;
 class Unk_23bec40;
+class Unk_23be5d0;
+class Unk_23be798;
+class Unk_23bef08;
+class Unk_23bf0d0;
+class Unk_23bf1a0;
+class Unk_23bf560;
+class Unk_23bfac8;
+class Unk_23c0010;
 
 // What makes an object: a member function of something stateless
 // (gflib3/Unk_New.h), whose instances for the states are elsewhere.
@@ -19,6 +28,9 @@ struct Unk_New {
     // One whose class isn't known.
     void* Unk_915770(void* allocator, void* a, void* b);
     void* Unk_914560(void* allocator, void* a, void* b);
+    void* Unk_913d10(void* allocator, void* a, void* b);
+    void* Unk_9142e0(void* allocator, void* a, void* b);
+    void* Unk_9146b0(void* allocator, void* a, void* b);
 };
 
 // A reference taken over as one to the base.
@@ -71,34 +83,24 @@ template <class T>
 inline Unk_239a418_Ref<Unk_239a418> Unk_Next(Unk_90b150_App* app) {
     return Unk_NextFrom<T>(Unk_e7c160(app), app);
 }
-inline Unk_239a418_Ref<Unk_239a418> Unk_915770_Make(void* allocator,
-                                                    Unk_239a418_Ref<Unk_239a418> a,
-                                                    Unk_239a418_Ref<Unk_239a418> b) {
+// The same for a state whose class isn't known.
+using Unk_New_Function = void* (Unk_New::*)(void* allocator, void* a, void* b);
+template <Unk_New_Function Make>
+inline Unk_239a418_Ref<Unk_239a418> Unk_MakeBy(void* allocator,
+                                               Unk_239a418_Ref<Unk_239a418> a,
+                                               Unk_239a418_Ref<Unk_239a418> b) {
     return Unk_239a418_Ref<Unk_239a418>(
-        static_cast<Unk_239a418*>(Unk_New().Unk_915770(allocator, &a, &b)));
+        static_cast<Unk_239a418*>((Unk_New().*Make)(allocator, &a, &b)));
 }
-inline Unk_239a418_Ref<Unk_239a418> Unk_915770_From(void* allocator, Unk_90b150_App* app) {
+template <Unk_New_Function Make>
+inline Unk_239a418_Ref<Unk_239a418> Unk_NextByFrom(void* allocator, Unk_90b150_App* app) {
     Unk_239a418_Ref<Unk_239a418> made =
-        Unk_915770_Make(allocator, app->vf2(), Unk_OtherHandle(app));
+        Unk_MakeBy<Make>(allocator, app->vf2(), Unk_OtherHandle(app));
     return static_cast<Unk_239a418_Ref<Unk_239a418>&&>(made);
 }
-inline Unk_239a418_Ref<Unk_239a418> Unk_915770_Next(Unk_90b150_App* app) {
-    return Unk_915770_From(Unk_e7c160(app), app);
-}
-
-inline Unk_239a418_Ref<Unk_239a418> Unk_914560_Make(void* allocator,
-                                                    Unk_239a418_Ref<Unk_239a418> a,
-                                                    Unk_239a418_Ref<Unk_239a418> b) {
-    return Unk_239a418_Ref<Unk_239a418>(
-        static_cast<Unk_239a418*>(Unk_New().Unk_914560(allocator, &a, &b)));
-}
-inline Unk_239a418_Ref<Unk_239a418> Unk_914560_From(void* allocator, Unk_90b150_App* app) {
-    Unk_239a418_Ref<Unk_239a418> made =
-        Unk_914560_Make(allocator, app->vf2(), Unk_OtherHandle(app));
-    return static_cast<Unk_239a418_Ref<Unk_239a418>&&>(made);
-}
-inline Unk_239a418_Ref<Unk_239a418> Unk_914560_Next(Unk_90b150_App* app) {
-    return Unk_914560_From(Unk_e7c160(app), app);
+template <Unk_New_Function Make>
+inline Unk_239a418_Ref<Unk_239a418> Unk_NextBy(Unk_90b150_App* app) {
+    return Unk_NextByFrom<Make>(Unk_e7c160(app), app);
 }
 
 // What follows the states that choose for themselves.
@@ -162,11 +164,19 @@ public:
     };
     u8 _218[0x370 - 0x218];
     Unk_23b9048* field_370;
-    u8 _378[0x438 - 0x378];
+    u8 _378[0x430 - 0x378];
+    bool field_430;
+    u8 _431[0x438 - 0x431];
     Unk_23bdd98_A field_438[2];
     Unk_23bdd98_B field_458[2];
     Unk_23bdd98_C field_478[2];
-    u8 _498[0x73e - 0x498];
+    u8 _498[0x694 - 0x498];
+    bool field_694;
+    u8 _695[0x6d0 - 0x695];
+    bool field_6d0;
+    u8 _6d1[0x710 - 0x6d1];
+    bool field_710;
+    u8 _711[0x73e - 0x711];
     union {
         struct {
             u16 field_0;
@@ -175,18 +185,46 @@ public:
         } field_73e;
         u16 _73e[2];
     };
-    u8 _742[3];
+    bool field_742;
+    u8 _743[2];
     bool field_745;
-    u8 _746[0xa58 - 0x746];
+    u8 _746[0x775 - 0x746];
+    bool field_775;
+    u8 _776[0x929 - 0x776];
+    bool field_929;
+    u8 _92a[0xa58 - 0x92a];
     Unk_8a8030* field_a58;
-    u8 _a60[2];
+    bool field_a60;
+    u8 _a61;
     bool field_a62;
     u8 _a63[0xa90 - 0xa63];
     u32 field_a90;
     u8 _a94[0xa98 - 0xa94];
     Unk_8a8030* field_a98;
-    u8 _aa0[0xaa2 - 0xaa0];
+    bool field_aa0;
+    u8 _aa1;
     bool field_aa2;
+    u8 _aa3[0xad0 - 0xaa3];
+    bool field_ad0;
+    u8 _ad1[0xba8 - 0xad1];
+    bool field_ba8;
+    u8 _ba9[0xbd0 - 0xba9];
+    bool field_bd0;
+
+    // Nothing is asked for any more.
+    void Unk_Clear() {
+        field_bd0 = false;
+        field_ba8 = false;
+        field_ad0 = false;
+        field_aa0 = false;
+        field_a60 = false;
+        field_929 = false;
+        field_775 = false;
+        field_742 = false;
+        field_710 = false;
+        field_6d0 = false;
+        field_694 = false;
+    }
 
     // Empties one of the two, by its side: 0 or 2.
     void Unk_Reset(u8 side) {
@@ -215,6 +253,9 @@ PKMN_OFFSET_ASSERT(Unk_23bdd98, field_148, 0x148);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_14c, 0x14c);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_208, 0x208);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_370, 0x370);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_694, 0x694);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_929, 0x929);
+PKMN_OFFSET_ASSERT(Unk_23bdd98, field_bd0, 0xbd0);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_745, 0x745);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_a62, 0xa62);
 PKMN_OFFSET_ASSERT(Unk_23bdd98, field_438, 0x438);
@@ -361,7 +402,7 @@ Unk_239a418_Ref<Unk_239a418> Unk_90cd60(void* a0, void* a1) {
             Unk_8a8100_set(reinterpret_cast<Unk_8a8100*>(data->field_a98), false);
             break;
         case 2: {
-            Unk_239a418_Ref<Unk_239a418> made = Unk_915770_Next(app);
+            Unk_239a418_Ref<Unk_239a418> made = Unk_NextBy<&Unk_New::Unk_915770>(app);
             reinterpret_cast<Unk_23bf468*>(made.m_ptr)->Unk_Set(2, data->field_70, number);
             Unk_8a8100_set(reinterpret_cast<Unk_8a8100*>(data->field_a98), false);
             Unk_8f4380(app->field_738);
@@ -381,38 +422,45 @@ class Unk_23be5d0 : public Unk_23f43c8 {
 public:
     static const Unk_239a418_Type* Unk_GetType();
 
+    // What it's asked with.
+    struct Unk_Asked {
+        Unk_Asked() : field_0(false), field_4(0), field_8(0) {}
+        bool field_0;
+        u32 field_4;
+        u64 field_8;
+    };
+
     u8 field_78;
     bool field_79;
     u8 _7a[6];
-    bool field_80;
+    Unk_Asked field_80;
 };
 PKMN_OFFSET_ASSERT(Unk_23be5d0, field_80, 0x80);
 extern template bool Unk_61a530<Unk_23be5d0>(Unk_239a498* object);
 
 // 0x710090c7c0
-// NON_MATCHING: the choice's three fields are loaded and stored in another order, and the client's
-// number isn't masked before the call
+// NON_MATCHING: the choice's second field is loaded before the first is stored
 Unk_239a418_Ref<Unk_239a418> Unk_90c7c0(void* a0, void* a1) {
     Unk_90b150_App* app = static_cast<Unk_90b150_App*>(a0);
     Unk_23be5d0* from = Unk_AsKind<Unk_23be5d0>(*static_cast<Unk_23f43c8*>(a1));
     Unk_23bdd98* data = Unk_Data(app);
     UNK_CHECK(data != nullptr);
     UNK_CHECK(from != nullptr);
-    if (from->field_80) {
+    if (from->field_80.field_0) {
         if (from->field_79) {
             data->field_a62 = true;
             Unk_8f43e0(app->field_738);
         } else if (data->field_1f8 == 6) {
             Unk_8a8030* choice = data->field_a58;
             const u8 client = data->field_370->vf276();
-            choice->Unk_8a8160(data->field_208.field_20c, client, data->field_208.field_214,
+            choice->Unk_8a8160(client, data->field_208.field_20c, data->field_208.field_214,
                                data->field_208.field_208);
             Unk_8f43e0(app->field_738);
             data->field_a62 = true;
         } else {
             Unk_8f4380(app->field_738);
             data->field_64 = data->field_78;
-            return Unk_914560_Next(app);
+            return Unk_NextBy<&Unk_New::Unk_914560>(app);
         }
     } else {
         data->field_745 = true;
@@ -424,4 +472,70 @@ Unk_239a418_Ref<Unk_239a418> Unk_90c7c0(void* a0, void* a1) {
         Unk_8f43e0(app->field_738);
     }
     return Unk_Next<Unk_23be6c8>(app);
+}
+
+// Makes a state whose class is known, as one.
+template <class T>
+inline Unk_239a418_Ref<T> Unk_MakeAs(void* allocator,
+                                     Unk_239a418_Ref<Unk_239a418> a,
+                                     Unk_239a418_Ref<Unk_239a418> b) {
+    return Unk_239a418_Ref<T>(Unk_New().Create<T>(static_cast<Unk_239a418_Allocator*>(allocator),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(a),
+                                                  static_cast<Unk_239a418_Ref<Unk_239a418>&&>(b)));
+}
+template <class T>
+inline Unk_239a418_Ref<T> Unk_NextAsFrom(void* allocator, Unk_90b150_App* app) {
+    Unk_239a418_Ref<T> made = Unk_MakeAs<T>(allocator, app->vf2(), Unk_OtherHandle(app));
+    return static_cast<Unk_239a418_Ref<T>&&>(made);
+}
+template <class T>
+inline Unk_239a418_Ref<T> Unk_NextAs(Unk_90b150_App* app) {
+    return Unk_NextAsFrom<T>(Unk_e7c160(app), app);
+}
+
+// 0x710090b7e0
+Unk_239a418_Ref<Unk_239a418> Unk_90b7e0(void* a0, void* a1) {
+    Unk_90b150_App* app = static_cast<Unk_90b150_App*>(a0);
+    Unk_239a418_Ref<Unk_239a418> next;
+    Unk_23bdd98* data = Unk_Data(app);
+    UNK_CHECK(data != nullptr);
+    UNK_CHECK(a1 != nullptr);
+    if (data->field_694) {
+        next.m_ptr = Unk_NextBy<&Unk_New::Unk_913d10>(app).Release();
+    } else if (data->field_742) {
+        if (data->field_430) {
+            next.m_ptr = Unk_Next<Unk_23bef08>(app).Release();
+        } else {
+            Unk_23be5d0::Unk_Asked asked;
+            Unk_239a418_Ref<Unk_23be5d0> made = Unk_NextAs<Unk_23be5d0>(app);
+            asked.field_8 = reinterpret_cast<u64>(data->field_370->vf256());
+            made.m_ptr->field_80 = asked;
+            next = Unk_239a418_Ref<Unk_239a418>(made.m_ptr);
+            Unk_8f4380(app->field_738);
+        }
+    } else if (data->field_6d0) {
+        next.m_ptr = Unk_Next<Unk_23bf560>(app).Release();
+    } else if (data->field_710) {
+        next.m_ptr = Unk_NextBy<&Unk_New::Unk_9142e0>(app).Release();
+    } else if (data->field_775) {
+        next.m_ptr = Unk_Next<Unk_23bf1a0>(app).Release();
+    } else if (data->field_a60) {
+        Unk_8f4380(app->field_738);
+        data->field_64 = 0;
+        next.m_ptr = Unk_NextBy<&Unk_New::Unk_914560>(app).Release();
+    } else if (data->field_aa0) {
+        Unk_8f4380(app->field_738);
+        data->field_64 = 0;
+        next.m_ptr = Unk_NextBy<&Unk_New::Unk_9146b0>(app).Release();
+    } else if (data->field_ad0) {
+        next.m_ptr = Unk_Next<Unk_23bfac8>(app).Release();
+    } else if (data->field_929) {
+        next.m_ptr = Unk_Next<Unk_23bf0d0>(app).Release();
+    } else if (data->field_ba8) {
+        next.m_ptr = Unk_Next<Unk_23be798>(app).Release();
+    } else if (data->field_bd0) {
+        next.m_ptr = Unk_Next<Unk_23c0010>(app).Release();
+    }
+    data->Unk_Clear();
+    return next;
 }
