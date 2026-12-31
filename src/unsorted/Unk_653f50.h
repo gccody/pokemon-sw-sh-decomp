@@ -51,7 +51,7 @@ struct Unk_653890_Item {
           field_58(Unk_2771620_Allocator<Unk_653450_T>(allocator)) {}
 
     Unk_5cf0f0_Name field_0;
-    Unk_239a418_Ref2<Unk_239a418> field_20;
+    Unk_239a418_Ref2<Unk_239a418_Handle> field_20;
     Unk_5a1d00_BitVector field_28;
     Unk_653f50_List<Unk_653450_T> field_58;
     Unk_653f50_Bounds field_90;
