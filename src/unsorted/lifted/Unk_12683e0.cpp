@@ -185,7 +185,9 @@ PKMN_OFFSET_ASSERT(Unk_126cd50_Self_0, field_2a0, 0x2a0);
 PKMN_OFFSET_ASSERT(Unk_126cd50_Self_0, field_2c0, 0x2c0);
 void Unk_14ba4c0(void*);
 bool Unk_126cdb0(void*, u64, u64);
-void Unk_126d380(void*, void*);
+struct Unk_126d380_Self;
+struct Unk_126d380_Players;
+void Unk_126d380(Unk_126d380_Self*, const Unk_126d380_Players*);
 bool Unk_10617a0(u64);
 u32 Unk_10619f0(Unk_27d1048_Object*);
 extern void* Unk_27d1048;
@@ -283,7 +285,8 @@ void Unk_1269670(void* a0) {
     if (p11 != nullptr) {
         reinterpret_cast<Unk_1269670_Self_420_48*>(&p11->field_48)->vf3();
     }
-    Unk_126d380(self->field_428, &self->field_3c8);
+    Unk_126d380(reinterpret_cast<Unk_126d380_Self*>(self->field_428),
+                reinterpret_cast<const Unk_126d380_Players*>(&self->field_3c8));
 }
 
 // 0x7101269810
