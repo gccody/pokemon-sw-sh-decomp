@@ -137,3 +137,18 @@ inline void Unk_24450e8_AppendTo(void* self, Unk_239a418_Ref<Unk_24450e8>& kept,
     }
     Unk_24450e8_Assign(kept, node);
 }
+
+// The same for a state that keeps the node without a reference.
+inline void Unk_24450e8_AppendTo(void* self, Unk_24450e8*& kept, u64 key) {
+    Unk_24450e8_State* state = static_cast<Unk_24450e8_State*>(self);
+    Unk_239a418_Ref<Unk_2444570> root = state->field_4c0->field_58;
+    Unk_239a418_Ref<Unk_24450e8> child(Unk_New().Create<Unk_24450e8>(state->field_8));
+    Unk_24450e8* node = child.m_ptr;
+    node->field_60 = key;
+    {
+        Unk_239a418_Ref<Unk_2444570> base =
+            Unk_24450e8_ToBase<Unk_2444570>(static_cast<Unk_239a418_Ref<Unk_24450e8>&&>(child));
+        root.m_ptr->vf26(base);
+    }
+    kept = node;
+}
