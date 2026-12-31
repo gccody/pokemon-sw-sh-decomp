@@ -35,7 +35,8 @@ struct Unk_6160e0_Group {
 };
 PKMN_SIZE_ASSERT(Unk_6160e0_Group, 0x38);
 struct Unk_6160e0_Material {
-    u8 _0[0x40];
+    Unk_5cf0f0_String field_0;  // its name
+    u8 _18[0x28];
     const Unk_239d4d8_Material* field_40;  // what it's made of, in the file
     u8 _48[0x78 - 0x48];
     std::vector<Unk_5cfaf0_Name> field_78;  // its switches' names
@@ -283,7 +284,12 @@ void Unk_616b60(void* a0) {
 // A material animation track, of colours, numbers or switches. Relative changes use the file
 // limits, while an absolute value replaces the number or the colour directly.
 struct Unk_650d70_Track : flatbuffers::Table {
+    const flatbuffers::String* Material() const {
+        return GetPointer<const flatbuffers::String*>(4);
+    }
     const flatbuffers::String* Name() const { return GetPointer<const flatbuffers::String*>(6); }
+    // 1 for a colour, 2 for a number, 3 for a switch.
+    u8 Kind() const { return GetField<u8>(0xa, 0); }
     u32 Mode() const { return GetField<u32>(8, 0); }
     const flatbuffers::Table* Values() const { return GetPointer<const flatbuffers::Table*>(0xc); }
 };
@@ -311,12 +317,22 @@ static inline f32 Unk_ClampNumber(f32 value, f32 low, f32 high) {
 static inline float32x4_t Unk_Blend(float32x4_t from, float32x4_t to, f32 t) {
     return vfmaq_n_f32(from, vsubq_f32(to, from), t);
 }
+// What plays a model's motions (src/unsorted/Unk_64e0a0.h).
+struct Unk_64e0a0_Player {
+    void Unk_SetClamped(Unk_239ca40* model,
+                        s32 i,
+                        int index,
+                        float32x4_t color,
+                        const flatbuffers::Table* values);
+
+    u8 _0[0x10];
+};
 // Sets a colour, each of its parts between the file's limits.
-static inline void Unk_SetClamped(Unk_239ca40* model,
-                                  s32 i,
-                                  int index,
-                                  float32x4_t color,
-                                  const flatbuffers::Table* values) {
+inline void Unk_64e0a0_Player::Unk_SetClamped(Unk_239ca40* model,
+                                              s32 i,
+                                              int index,
+                                              float32x4_t color,
+                                              const flatbuffers::Table* values) {
     const f32 low = values->GetField<f32>(6, 0.0f);
     const f32 high = values->GetField<f32>(8, 0.0f);
     const f32 x = Unk_ClampNumber(vgetq_lane_f32(color, 0), low, high);
@@ -326,7 +342,7 @@ static inline void Unk_SetClamped(Unk_239ca40* model,
 }
 
 // 0x7100650820
-bool Unk_650820(void*,
+bool Unk_650820(Unk_64e0a0_Player* player,
                 Unk_239ca40* model,
                 s32 i,
                 const Unk_6160e0_Material* material,
@@ -361,14 +377,15 @@ bool Unk_650820(void*,
     }
     switch (track->Mode()) {
         case 0:
-            Unk_SetClamped(model, i, index, vaddq_f32(base, value), track->Values());
+            player->Unk_SetClamped(model, i, index, vaddq_f32(base, value), track->Values());
             return true;
         case 1:
-            Unk_SetClamped(model, i, index,
-                           Unk_MakeColor(vgetq_lane_f32(base, 0) * vgetq_lane_f32(value, 0),
-                                         vgetq_lane_f32(base, 1) * vgetq_lane_f32(value, 1),
-                                         vgetq_lane_f32(base, 2) * vgetq_lane_f32(value, 2)),
-                           track->Values());
+            player->Unk_SetClamped(
+                model, i, index,
+                Unk_MakeColor(vgetq_lane_f32(base, 0) * vgetq_lane_f32(value, 0),
+                              vgetq_lane_f32(base, 1) * vgetq_lane_f32(value, 1),
+                              vgetq_lane_f32(base, 2) * vgetq_lane_f32(value, 2)),
+                track->Values());
             return true;
         case 2:
             vst1q_f32(model->field_210.field_110.at(i).field_80.at(index).field_0, value);
@@ -378,7 +395,7 @@ bool Unk_650820(void*,
 }
 
 // 0x7100650d70
-bool Unk_650d70(void*,
+bool Unk_650d70(Unk_64e0a0_Player*,
                 Unk_239ca40* model,
                 s32 i,
                 const Unk_6160e0_Material* material,
@@ -440,7 +457,7 @@ static inline void Unk_SetSwitch(Unk_239ca40* model, s32 i, int index, bool valu
 }
 
 // 0x7100651170
-bool Unk_651170(void*,
+bool Unk_651170(Unk_64e0a0_Player*,
                 Unk_239ca40* model,
                 s32 i,
                 const Unk_6160e0_Material* material,
@@ -481,4 +498,54 @@ bool Unk_651170(void*,
             return true;
     }
     return false;
+}
+
+struct Unk_64e0a0_Model;
+
+// The motion of a model's materials.
+struct Unk_64fe20_Root : flatbuffers::Table {
+    const flatbuffers::Vector<flatbuffers::Offset<Unk_650d70_Track>>* Tracks() const {
+        return GetPointer<const flatbuffers::Vector<flatbuffers::Offset<Unk_650d70_Track>>*>(4);
+    }
+};
+
+// 0x710064fe20: plays the tracks of each of the model's materials, blended with the other motion's
+// when both have as many.
+void Unk_64fe20(Unk_64e0a0_Player* player,
+                Unk_64e0a0_Model* a1,
+                const void* a2,
+                const void* a3,
+                bool added,
+                f32 weight) {
+    Unk_239ca40* model = reinterpret_cast<Unk_239ca40*>(a1);
+    const Unk_64fe20_Root* root = static_cast<const Unk_64fe20_Root*>(a2);
+    const Unk_64fe20_Root* other = static_cast<const Unk_64fe20_Root*>(a3);
+    if (model == nullptr || root == nullptr)
+        return;
+    const u64 count = model->field_210.field_110.size();
+    const auto* file = static_cast<const Unk_6160e0_Model*>(model->field_100.field_8.m_ptr);
+    const u32 tracks = root->Tracks()->size();
+    const bool both = other != nullptr && tracks == other->Tracks()->size();
+    for (u64 i = 0; count > i; ++i) {
+        const Unk_6160e0_Material& from = file->field_290[i];
+        for (u32 j = 0; j < tracks; ++j) {
+            const Unk_650d70_Track* track = root->Tracks()->Get(j);
+            const char* name = track->Material()->c_str();
+            if (*name != '\0' && std::strcmp(name, from.field_0.field_8) != 0)
+                continue;
+            const Unk_650d70_Track* next = both ? other->Tracks()->Get(j) : nullptr;
+            const Unk_6160e0_Material* material = added ? nullptr : &from;
+            switch (track->Kind()) {
+                case 1:
+                    Unk_650820(player, model, i, material, track, next, weight);
+                    break;
+                case 2:
+                    Unk_650d70(player, model, i, material, track, next, weight);
+                    break;
+                case 3:
+                    Unk_651170(player, model, i, material, track, next, weight);
+                    break;
+            }
+        }
+    }
 }
