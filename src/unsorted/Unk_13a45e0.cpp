@@ -59,7 +59,7 @@ struct Unk_13a45e0_Arg1 {
 };
 struct Unk_13a45e0_Self;
 Unk_239a418_Ref<void> Unk_da4650(void*, u64, u64, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern void* Unk_24ba5a8;
 
 // 0x71013a45e0
@@ -79,6 +79,6 @@ bool Unk_13a45e0(void* a0, void* a1) {
     l0.field_c = v3;
     l0.field_10 = v4;
     Unk_da4650(Unk_24ba5a8, 0, id, &l0);
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return true;
 }

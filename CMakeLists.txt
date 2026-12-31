@@ -51,6 +51,11 @@ foreach(_ft IN ITEMS base/ftbase base/ftsystem base/ftinit base/ftbitmap truetyp
   list(APPEND PKMN_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/lib/freetype/src/${_ft}.c")
 endforeach()
 
+# Pawn's abstract machine and its natives are one TU: pawn.c #includes the other
+# .c files (lib/pawn/README.md).
+list(FILTER PKMN_SOURCES EXCLUDE REGEX "/lib/pawn/")
+list(APPEND PKMN_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/lib/pawn/pawn.c")
+
 # Settings every TU shares go on pkmn_common, not on pkmn: a library with its
 # own COMPILER_VERSION is a separate target that links pkmn_common too.
 add_library(pkmn_common INTERFACE)
@@ -300,6 +305,13 @@ pkmn_library_settings(lib/wslay
   DEFINES HAVE_CONFIG_H
   OPTIONS -fstrict-aliasing -fno-builtin
   INCLUDES lib/wslay/lib lib/wslay/lib/includes)
+
+# Pawn's abstract machine, which runs the game's scripts: the game's compiler
+# and global flags, with 64-bit cells, no debug checks and no console
+# (docs/compiler.md, "Pawn").
+pkmn_library_settings(lib/pawn
+  EVIDENCE "docs/compiler.md, section Pawn"
+  DEFINES PAWN_CELL_SIZE=64 HAVE_I64 NDEBUG AMX_TOKENTHREADING AMX_NODYNALOAD AMX_STRING_LIB AMX_NOPROPLIST FLOATPOINT)
 
 # KISS FFT 1.3.0, in Game Freak's granular pitch effect for Wwise: the game's
 # compiler and global flags, and fast math. Its six functions only match with

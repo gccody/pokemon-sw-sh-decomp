@@ -81,7 +81,7 @@ struct Unk_24ba5a8_Data_0_90_60 {
 };
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_90_60, field_668, 0x668);
 Unk_239a418_Ref<void> Unk_d6ba40(void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71013a4790
@@ -94,7 +94,7 @@ bool Unk_13a4790(void* a0) {
     Unk_24ba5a8_Data_0_90_60* p2 = p1->field_60;
     void* p3 = p2->field_668;
     Unk_PassAll(Unk_d6ba40, Unk_239a418_Ref<void>(p3));
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
     return true;
 }

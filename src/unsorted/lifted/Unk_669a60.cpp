@@ -45,22 +45,7 @@ PKMN_OFFSET_ASSERT(Unk_669a60_Self, field_3b0, 0x3b0);
 PKMN_OFFSET_ASSERT(Unk_669a60_Self, field_3f0, 0x3f0);
 PKMN_OFFSET_ASSERT(Unk_669a60_Self, field_430, 0x430);
 PKMN_OFFSET_ASSERT(Unk_669a60_Self, field_470, 0x470);
-struct Unk_66c140_Arg1 {
-    u8 field_0;
-    u8 field_1[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_66c140_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_66c140_Arg1, field_1, 0x1);
-struct Unk_66c140_Self_0 {
-    u8 _0[0xa];
-    s16 field_a;
-    u8 _c[0x14];
-    u32 field_20;
-    u32 field_24;
-};
-PKMN_OFFSET_ASSERT(Unk_66c140_Self_0, field_a, 0xa);
-PKMN_OFFSET_ASSERT(Unk_66c140_Self_0, field_20, 0x20);
-PKMN_OFFSET_ASSERT(Unk_66c140_Self_0, field_24, 0x24);
+
 namespace nn {
 namespace os {
 void InitializeMultiWaitHolder(nn::os::MultiWaitHolderType*, nn::os::EventType*);
@@ -156,62 +141,4 @@ void* Unk_669a60(u64 a0, u64 a1, u32 a2) {
             return p1;
         }
     }
-}
-
-// 0x710066c140
-u32 Unk_66c140(void* a0, void* a1, void* a2) {
-    Unk_66c140_Self_0** self = static_cast<Unk_66c140_Self_0**>(a0);
-    Unk_66c140_Arg1* p1_ = static_cast<Unk_66c140_Arg1*>(a1);
-    u32* p2_ = static_cast<u32*>(a2);
-    u8 v0 = p1_->field_0;
-    u32 v5;
-    if (v0 != 0) {
-        u8* p0 = p1_->field_1;
-        u32 v1 = 0;
-        u32 v2 = v0;
-        do {
-            u32 v3 = v1 * 0x83 ^ static_cast<u8>(v2);
-            u8 v4 = *p0;
-            p0 = p0 + 1;
-            v1 = v3;
-            v2 = v4;
-        } while (v2 != 0);
-        v5 = v1;
-    } else {
-        v5 = 0;
-    }
-    Unk_66c140_Self_0* p1 = Unk_Get(*self);
-    u32 v6 = p1->field_20;
-    s16 v7 = p1->field_a;
-    s32 v8 = static_cast<s32>(p1->field_24 - v6) / v7;
-    if (v8 > 0) {
-        void* p2 = reinterpret_cast<void*>(
-            reinterpret_cast<u64>(reinterpret_cast<u8*>(p1) + static_cast<u64>(v6)) + 8);
-        u32 v10 = 0;
-        s64 v9 = 0;
-        u32 v13;
-        for (;;) {
-            u32 v12;
-            if (static_cast<u64>(v9) < static_cast<u32>(v8)) {
-                u32 v11 = *reinterpret_cast<u32*>(static_cast<u8*>(p2) + static_cast<u64>(v10));
-                v12 = v11;
-            } else {
-                v12 = v13;
-            }
-            if (v5 == v12) {
-                break;
-            }
-            if (v9 + 1 >= static_cast<s64>(v8)) {
-                *p2_ = 0x7fffffff;
-                return 0x13;
-            }
-            v9 = v9 + 1;
-            v13 = v12;
-            v10 = v10 + v7;
-        }
-        *p2_ = static_cast<u32>(v9);
-        return 0;
-    }
-    *p2_ = 0x7fffffff;
-    return 0x13;
 }

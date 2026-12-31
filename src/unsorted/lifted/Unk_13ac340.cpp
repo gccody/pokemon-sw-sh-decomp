@@ -128,8 +128,8 @@ s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
 bool Unk_680e70(void*, u64);
 void Unk_13af6e0(void*, void*);
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66f050(void*, const u64*, u32, u64);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
+extern "C" void amx_GetString(void*, const u64*, u32, u64);
 Unk_b6f8c0* Unk_136b780_getField60Ptr(Unk_136b780*);
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
 bool Unk_e909f0(void*, void*, void*, void*);
@@ -176,8 +176,8 @@ u64 Unk_13aca80(void* a0, void* a1) {
     memset(&l0, 0, 0x80);
     void* l1;
     l1 = nullptr;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), p1_->field_8, reinterpret_cast<u64**>(&l1));
-    Unk_66f050(&l0, static_cast<const u64*>(l1), 0, 0x80);
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), p1_->field_8, reinterpret_cast<u64**>(&l1));
+    amx_GetString(&l0, static_cast<const u64*>(l1), 0, 0x80);
     u64 v0 = Unk_Hash(reinterpret_cast<const char*>(&l0));
     return v0;
 }
@@ -191,8 +191,8 @@ bool Unk_13ad490(void* a0, void* a1) {
     memset(&l0, 0, 0x80);
     void* l1;
     l1 = nullptr;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), v1, reinterpret_cast<u64**>(&l1));
-    Unk_66f050(&l0, static_cast<const u64*>(l1), 0, 0x80);
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), v1, reinterpret_cast<u64**>(&l1));
+    amx_GetString(&l0, static_cast<const u64*>(l1), 0, 0x80);
     u64 v2 = Unk_Hash(reinterpret_cast<const char*>(&l0));
     Unk_24ba4e0_Data_0_1e8* p0 = Unk_24ba4e0->field_1e8;
     if (p0 != nullptr) {

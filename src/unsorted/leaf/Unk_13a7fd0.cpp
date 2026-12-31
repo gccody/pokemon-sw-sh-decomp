@@ -658,11 +658,11 @@ struct Unk_13aba70 {
 };
 PKMN_OFFSET_ASSERT(Unk_13aba70, field_0, 0x0);
 
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 
 // 0x71013aba70
 void Unk_13aba70_call(const Unk_13aba70* self) {
-    Unk_66c4e0(&self->field_0->field_90->field_60, 0);
+    amx_Push(&self->field_0->field_90->field_60, 0);
 }
 
 // 0x71013aba90

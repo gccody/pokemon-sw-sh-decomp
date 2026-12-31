@@ -4,8 +4,8 @@
 #include "unsorted/Unk_13e4580_Cache.h"
 
 class Unk_66efd0;
-void Unk_66efe0(Unk_66efd0* script, s64 address, u64** out);
-void Unk_66f050(void* dst, const u64* src, u32 wide, u64 size);
+extern "C" void amx_GetAddr(Unk_66efd0* script, s64 address, u64** out);
+extern "C" void amx_GetString(void* dst, const u64* src, u32 wide, u64 size);
 
 // What the scripts' functions find through Unk_24ba560: an allocator (+0x68).
 struct Unk_24ba560_Data {
@@ -68,8 +68,8 @@ static inline void Unk_Load(Unk_13ee1d0_Script* self, const Unk_13ee1d0_Args* ar
     u64* ptr = nullptr;
     const s64 address = args->field_8;
     Unk_13ee1d0_Owner* owner = self->field_84;
-    Unk_66efe0(reinterpret_cast<Unk_66efd0*>(self), address, &ptr);
-    Unk_66f050(text, ptr, 0, sizeof(text));
+    amx_GetAddr(reinterpret_cast<Unk_66efd0*>(self), address, &ptr);
+    amx_GetString(text, ptr, 0, sizeof(text));
     const Unk_5cfaf0_Name name(text);
     if (!owner->field_350.Unk_IsEmpty() && name.field_0 == owner->field_350.Unk_Last())
         return;

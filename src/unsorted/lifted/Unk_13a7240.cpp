@@ -144,8 +144,8 @@ extern "C" unsigned long strlen(const char*);
 extern "C" char* strcat(char*, const char*);
 Unk_239a418_Ref<void> Unk_13fa740_call(const Unk_13fa740*, u64, u64, u64, u64, u64);
 extern "C" int snprintf(char*, unsigned long, const char*, ...);
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66c710(u64*, const void*, u32, u32, s64);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
+extern "C" void amx_SetString(u64*, const void*, u32, u32, s64);
 u64 Unk_d1df20(void*);
 void Unk_135a2d0(void*, u64);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
@@ -249,8 +249,9 @@ bool Unk_13acc00(void* a0, void* a1) {
     snprintf(reinterpret_cast<char*>(&l0), 0x40, "%d", p1_->field_8);
     u64 v0 = p1_->field_10;
     l1 = nullptr;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), v0, reinterpret_cast<u64**>(&l1));
-    Unk_66c710(static_cast<u64*>(l1), reinterpret_cast<const void*>(&l0), true, false, 0x7fffffff);
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), v0, reinterpret_cast<u64**>(&l1));
+    amx_SetString(static_cast<u64*>(l1), reinterpret_cast<const void*>(&l0), true, false,
+                  0x7fffffff);
     return true;
 }
 

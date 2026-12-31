@@ -63,8 +63,8 @@ bool Unk_680e70(void*, u64);
 u64 Unk_680c80(void*, void*);
 Unk_13d6340_Local60 Unk_680f00(void*, u64);
 s32 Unk_680d80(void*, u64);
-void Unk_66c4e0(void*, u64);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
 
 // 0x71013d6340
 u64 Unk_13d6340(void* a0, void* a1) {
@@ -145,14 +145,14 @@ u64 Unk_13d6340(void* a0, void* a1) {
         l1.field_18 = nullptr;
     }
     u64 v2 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v2);
     s64 v3 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v4 = static_cast<u64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v4);
+    amx_Push(p0->field_90->field_60, v4);
     Unk_13d6340_Local60_18* p9 = l0.field_18;
     if (p9 == nullptr) {
         return 0;

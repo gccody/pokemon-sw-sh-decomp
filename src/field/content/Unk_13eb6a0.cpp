@@ -171,7 +171,7 @@ struct __attribute__((packed)) Unk_13ebd80_Context {
 PKMN_OFFSET_ASSERT(Unk_13ebd80_Context, field_84, 0x84);
 
 // src/unsorted/unk_8bf520/Unk_66efd0.cpp
-u32 Unk_66efe0(Unk_66efd0* self, s64 offset, u64** out);
+extern "C" u32 amx_GetAddr(Unk_66efd0* self, s64 offset, u64** out);
 
 // The arguments of 0x71013eb1c0: eight slots (field_0 isn't read).
 struct Unk_13eb1c0_Args {
@@ -210,7 +210,7 @@ s64 Unk_13eb1c0(Unk_66efd0* self, const Unk_13eb1c0_Args* args) {
     Unk_239a418_Ref<Unk_239a418_Handle> handle = Unk_d738b0(owner, request);
     Unk_d754d0_set(reinterpret_cast<Unk_d754d0*>(Lock(handle).m_ptr), false, false);
     Unk_d754f0_set(reinterpret_cast<Unk_d754f0*>(Lock(handle).m_ptr), true);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 0;
 }
 
@@ -265,7 +265,7 @@ s64 Unk_13eb7a0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Lock(handle).m_ptr->field_141 = false;
     Lock(handle).m_ptr->field_142 = false;
     Lock(handle).m_ptr->field_144 = true;
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }
 
@@ -273,7 +273,7 @@ s64 Unk_13eb7a0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 s64 Unk_13ebbc0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_239a418_Ref2<Unk_13eb6a0_Field90> object = Unk_24ba5a8->field_90;
     u64* out;
-    Unk_66efe0(self, args->field_8, &out);
+    amx_GetAddr(self, args->field_8, &out);
     u32 state = object.m_ptr->field_7d0;
     switch (state) {
         case 0:
@@ -304,7 +304,7 @@ s64 Unk_13ebbc0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
 s64 Unk_13ebca0(Unk_66efd0* self, const Unk_13f1360_Args* args) {
     Unk_239a418_Ref2<Unk_13eb6a0_Field90> object = Unk_24ba5a8->field_90;
     u64* out;
-    Unk_66efe0(self, args->field_8, &out);
+    amx_GetAddr(self, args->field_8, &out);
     u32 state = object.m_ptr->field_7d0;
     switch (state) {
         case 1:

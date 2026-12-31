@@ -93,7 +93,7 @@ struct Unk_24ba560_Data_0 {
 PKMN_OFFSET_ASSERT(Unk_24ba560_Data_0, field_68, 0x68);
 Unk_d0c0_String Unk_13b1210(Unk_66efd0*, s64);
 Unk_239a418_Ref<void> Unk_d7c880(void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
 // 0x71013a4210
@@ -101,6 +101,6 @@ u64 Unk_13a4210(void* a0, void* a1) {
     Unk_13a4210_Arg1* p1_ = static_cast<Unk_13a4210_Arg1*>(a1);
     Unk_d0c0_String l0 = Unk_13b1210(static_cast<Unk_66efd0*>(a0), p1_->field_8);
     Unk_d7c880(Unk_24ba560->field_68, Unk_AddressOf((&l0)->Unk_5cfaf0()));
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     return 0;
 }

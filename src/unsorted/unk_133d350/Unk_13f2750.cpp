@@ -159,6 +159,6 @@ s64 Unk_13f2750(Unk_66efd0* self, const Unk_13bd600_Arg* args) {
     params.field_48 = index;
     params.field_4c = index;
     Unk_d9a080(params);
-    Unk_66efd0_update(self, 0xc);
+    amx_RaiseError(self, 0xc);
     return 1;
 }

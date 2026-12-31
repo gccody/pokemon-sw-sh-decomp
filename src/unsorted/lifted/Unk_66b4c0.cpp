@@ -37,7 +37,7 @@ struct Unk_66b4c0_Arg1 {
     s32 field_18;
 };
 PKMN_OFFSET_ASSERT(Unk_66b4c0_Arg1, field_18, 0x18);
-void Unk_66c130(void*);
+extern "C" void amx_Cleanup(void*);
 extern "C" void* memset(void*, int, unsigned long);
 namespace nn {
 namespace diag {
@@ -47,11 +47,11 @@ namespace detail {
 }  // namespace diag
 }  // namespace nn
 extern "C" void* memcpy(void*, const void*, unsigned long);
-void Unk_66b9b0(void*, void*);
-void Unk_6707d0(void*);
-void Unk_670340(void*);
-void Unk_66f690(Unk_66efd0*);
-void Unk_66c2b0(Unk_66efd0*, const Unk_66c2b0_Command*, s32);
+extern "C" void amx_Init(void*, void*);
+extern "C" void amx_CoreInit(void*);
+extern "C" void amx_ConsoleInit(void*);
+extern "C" void amx_FloatInit(Unk_66efd0*);
+extern "C" void amx_Register(Unk_66efd0*, const Unk_66c2b0_Command*, s32);
 extern u8 Unk_239fe28 __attribute__((visibility("hidden")));
 
 // 0x710066b4c0
@@ -59,7 +59,7 @@ void Unk_239fd60::vf7(const void* a0, u64 a1, const char*) {
     Unk_66b4c0_Arg1* p1_ = static_cast<Unk_66b4c0_Arg1*>(const_cast<void*>(a0));
     void* p0 = &field_60;
     if (field_60 != 0) {
-        Unk_66c130(p0);
+        amx_Cleanup(p0);
         u64 v0 = field_60;
         if (v0 != 0) {
             u64 v1 = field_268;
@@ -78,12 +78,12 @@ void Unk_239fd60::vf7(const void* a0, u64 a1, const char*) {
     }
     memset(static_cast<u8*>(r0) + a1, 0, v2 - a1);
     memcpy(r0, reinterpret_cast<const void*>(p1_), a1);
-    Unk_66b9b0(p0, r0);
-    Unk_6707d0(p0);
-    Unk_670340(p0);
-    Unk_66f690(static_cast<Unk_66efd0*>(p0));
-    Unk_66c2b0(static_cast<Unk_66efd0*>(p0),
-               reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_239fe28), -1);
+    amx_Init(p0, r0);
+    amx_CoreInit(p0);
+    amx_ConsoleInit(p0);
+    amx_FloatInit(static_cast<Unk_66efd0*>(p0));
+    amx_Register(static_cast<Unk_66efd0*>(p0),
+                 reinterpret_cast<const Unk_66c2b0_Command*>(&Unk_239fe28), -1);
     field_258 = p1_;
     field_260 = a1;
     *reinterpret_cast<Unk_239fd60**>(reinterpret_cast<u8*>(this) + 0xe4) = this;

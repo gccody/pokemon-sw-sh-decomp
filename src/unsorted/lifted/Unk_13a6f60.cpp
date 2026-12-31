@@ -406,8 +406,8 @@ extern u32 Unk_2771620;
 s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
 Unk_13a94f0_Local50 Unk_680f00(void*, u64);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 f32 Unk_680e00(void*, u64);
 extern u8 Unk_1ab832c __attribute__((visibility("hidden")));
@@ -475,9 +475,9 @@ u64 Unk_13a94f0(void* a0, void* a1) {
         reinterpret_cast<Unk_13a94f0_Local70_18_48*>(&p2->field_48)->vf3();
         l1.field_18 = nullptr;
     }
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     s64 v0 = static_cast<s64>(r0);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     l1.field_0 = 0x788485099db3d30e;
     l1.field_8 = "CS_FadeInFrame";
     l1.field_10 = 0xe;
@@ -532,9 +532,9 @@ u64 Unk_13ab150(void* a0, void* a1) {
         reinterpret_cast<Unk_13ab150_Local60_18_48*>(&p3->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
     l0.field_0 = 0x75039e7aaa86ea44;
     l0.field_8 = "CS_FieldPlacementSelectParamSet";
     l0.field_10 = 0x1f;

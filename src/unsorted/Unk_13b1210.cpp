@@ -27,8 +27,8 @@ struct Unk_13b1210_Return_0 {
     u64 _0[0x9];
     u64 field_48;
 };
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66f050(void*, const u64*, u32, u64);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
+extern "C" void amx_GetString(void*, const u64*, u32, u64);
 Unk_13b1210_Local28 Unk_5cff50(Unk_236d838*, const char*);
 Unk_13b1210_Return_0* Unk_5e6770();
 extern void* Unk_24ba100;
@@ -41,8 +41,8 @@ static inline Unk_13b1210_Return_0* Unk_13b1210_Find(const char* name) {
 Unk_13b1210_Return Unk_13b1210(Unk_66efd0* a0, s64 a1) {
     char name[0x80] = {};
     u64* ptr = nullptr;
-    Unk_66efe0(a0, a1, &ptr);
-    Unk_66f050(name, ptr, 0, sizeof(name));
+    amx_GetAddr(a0, a1, &ptr);
+    amx_GetString(name, ptr, 0, sizeof(name));
     Unk_13b1210_Return result;
     if (name[0] != '\0') {
         result.field_0 = Unk_13b1210_Find(name);

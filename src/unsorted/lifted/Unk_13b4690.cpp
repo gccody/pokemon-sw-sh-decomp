@@ -367,7 +367,7 @@ void Unk_13b9ee0(u64, void*);
 void Unk_13ba010(u64, void*);
 void Unk_13ba1a0(u64, void*);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 void Unk_13baa40(u64, void*);
 void Unk_13bad80(u64, void*);
@@ -641,17 +641,17 @@ void Unk_13b6730(void* a0, void* a1) {
     float32x4_t r3 = Unk_680ff0(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandRange"))));
     s64 v2 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandomAttenuationFrame")))));
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
     u64 v3 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v4 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v4);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v4);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, v0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EvCameraShakeInX")));
 }
 
@@ -670,17 +670,17 @@ void Unk_13b6b50(void* a0, void* a1) {
     float32x4_t r3 = Unk_680ff0(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandRange"))));
     s64 v2 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandomAttenuationFrame")))));
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
     u64 v3 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v4 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v4);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v4);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, v0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EvCameraShakeInY")));
 }
 
@@ -699,17 +699,17 @@ void Unk_13b6f70(void* a0, void* a1) {
     float32x4_t r3 = Unk_680ff0(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandRange"))));
     s64 v2 = static_cast<s64>(
         Unk_680d80(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("RandomAttenuationFrame")))));
-    Unk_66c4e0(p0->field_90->field_60, v2);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
+    amx_Push(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r3, 0))));
     u64 v3 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
-    Unk_66c4e0(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v1);
     s64 v4 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v4);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v4);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, v0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_EvCameraShakeInZ")));
 }
 

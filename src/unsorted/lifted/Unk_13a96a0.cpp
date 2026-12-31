@@ -63,8 +63,8 @@ s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
 Unk_13a96a0_Local50 Unk_680f00(void*, u64);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
 void Unk_13a8200(void*, void*);
 bool Unk_137f6b0(void*, u32);
 void Unk_137f800(void*, u32);
@@ -117,13 +117,13 @@ u64 Unk_13a96a0(void* a0, void* a1) {
         l1.field_18 = nullptr;
     }
     u64 v0 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, v0);
     u64 v1 = static_cast<u64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
     Unk_13a96a0_Self_0_90* p5 = p0->field_90;
     s64 v2 = static_cast<s64>(r0);
-    Unk_66c4e0(p5->field_60, v2);
+    amx_Push(p5->field_60, v2);
     l1.field_0 = 0x9235509f2d44b687;
     l1.field_8 = "CS_FadeOutFrame";
     l1.field_10 = 0xf;

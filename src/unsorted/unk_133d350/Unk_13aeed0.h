@@ -22,8 +22,8 @@ struct Unk_13aeed0_Local {
 
 Unk_13aeed0_Local Unk_5cff50(Unk_236d838* self, const char* str);
 Unk_239a418* Unk_5e6770();
-void Unk_66efe0(Unk_66efd0* self, s64 index, u64** out);
-void Unk_66f050(void* dst, const u64* src, u32 wide, u64 size);
+extern "C" void amx_GetAddr(Unk_66efd0* self, s64 index, u64** out);
+extern "C" void amx_GetString(void* dst, const u64* src, u32 wide, u64 size);
 Unk_239a418_Ref<Unk_239a418> Unk_13b17e0(void* self, void* name, void* key);
 u32 Unk_794330(Unk_23a8100_Self* self, const void* name);
 bool Unk_794220(Unk_23a8100_Self* self, const Unk_5cfaf0_Name* group, const Unk_5cfaf0_Name* name);
@@ -86,8 +86,8 @@ static inline Unk_239a418* Unk_13aeed0_Find(const char* name) {
 static inline Unk_239a418_Ref<Unk_239a418> Unk_13aeed0_Text(Unk_66efd0* self, s64 index) {
     char name[0x80] = {};
     u64* ptr = nullptr;
-    Unk_66efe0(self, index, &ptr);
-    Unk_66f050(name, ptr, 0, sizeof(name));
+    amx_GetAddr(self, index, &ptr);
+    amx_GetString(name, ptr, 0, sizeof(name));
     Unk_239a418_Ref<Unk_239a418> result;
     if (name[0] != '\0') {
         result.m_ptr = Unk_13aeed0_Find(name);

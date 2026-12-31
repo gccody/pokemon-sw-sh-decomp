@@ -160,9 +160,9 @@ PKMN_OFFSET_ASSERT(Unk_13f3d70_Local40_0, field_38, 0x38);
 Unk_13a67a0_Result* Unk_13a67a0(Unk_13f1360_Manager*, const Unk_13f1360_Find&);
 extern void* Unk_27d6158;
 extern Unk_24ba4e0_Data_0* Unk_24ba4e0;
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
 void Unk_143eb70(void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern void* Unk_24ba5a8;
 
 // 0x71013f0bf0
@@ -204,9 +204,9 @@ bool Unk_13f3d70(void* a0, void* a1) {
     u64 v0 = p1_->field_8;
     u64 v1 = p1_->field_10;
     Unk_13f3d70_Local38_0* l0;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), p1_->field_18, reinterpret_cast<u64**>(&l0));
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), p1_->field_18, reinterpret_cast<u64**>(&l0));
     Unk_13f3d70_Local40_0* l1;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a0), p1_->field_20, reinterpret_cast<u64**>(&l1));
+    amx_GetAddr(static_cast<Unk_66efd0*>(a0), p1_->field_20, reinterpret_cast<u64**>(&l1));
     Unk_13f3d70_Local38_0* p0 = l0;
     Unk_13f3d70_Local88 l2;
     memset(&l2.field_8, 0, 0x20);
@@ -231,6 +231,6 @@ bool Unk_13f3d70(void* a0, void* a1) {
     l2.field_40 = static_cast<u32>(p1->field_30);
     l2.field_44 = static_cast<u32>(p1->field_38);
     Unk_143eb70(Unk_24ba5a8, &l2);
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     return true;
 }

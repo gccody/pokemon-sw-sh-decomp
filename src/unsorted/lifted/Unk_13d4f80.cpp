@@ -112,8 +112,8 @@ u64 Unk_680c80(void*, void*);
 u64 Unk_13a8100(u64, void*);
 void* Unk_680be0_getField8Ptr(Unk_680be0*);
 s32 Unk_13a8270(u64, void*);
-void Unk_66c570(void*, void*, void*, void*, u32, u32);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_PushString(void*, void*, void*, void*, u32, u32);
+extern "C" void amx_Push(void*, u64);
 extern u8 Unk_1b11999 __attribute__((visibility("hidden")));
 f32 Unk_680e00(void*, u64);
 void Unk_13a8200(void*, void*);
@@ -197,14 +197,14 @@ u64 Unk_13d4f80(void* a0, void* a1) {
         l3.field_18 = nullptr;
     }
     s32 r2 = Unk_13a8270(reinterpret_cast<u64>(p0), a1);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l2.field_8), 0, 0);
     s64 v2 = static_cast<s64>(r2);
     void* p8 = p0->field_90->field_60;
-    Unk_66c4e0(p8, v2);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
-    Unk_66c570(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, v0);
+    amx_Push(p8, v2);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l0.field_8), 0, 0);
+    amx_PushString(p0->field_90->field_60, nullptr, nullptr, const_cast<char*>(l1.field_8), 0, 0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, v0);
     Unk_13d4f80_Local70_18* p9 = l2.field_18;
     if (p9 != nullptr) {
         reinterpret_cast<Unk_13d4f80_Local70_18_48*>(&p9->field_48)->vf3();
@@ -241,8 +241,8 @@ u64 Unk_13d9fb0(void* a0, void* a1) {
         reinterpret_cast<Unk_13d9fb0_Local50_18_48*>(&p1->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x603ab06c9edfcda7;
     l0.field_8 = "CS_FObjSetAng";
     l0.field_10 = 0xd;

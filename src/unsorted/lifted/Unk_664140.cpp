@@ -57,7 +57,7 @@ namespace os {
 void UnlockMutex(nn::os::MutexType*);
 }
 }  // namespace nn
-u32 Unk_66c9f0(void*, u64, u32);
+extern "C" u32 amx_Exec(void*, u64, u32);
 
 // 0x7100664140
 u64 Unk_664140(void* a0) {
@@ -99,7 +99,7 @@ u32 Unk_66b830(void* a0) {
         if (self->field_27e != 0) {
             return 0xc;
         }
-        u32 r0 = Unk_66c9f0(self->field_60, 0, self->field_27c == 0xc ? -2 : -2 + 1);
+        u32 r0 = amx_Exec(self->field_60, 0, self->field_27c == 0xc ? -2 : -2 + 1);
         self->field_27c = r0;
         if (r0 == 0 || r0 == 0xc) {
             return r0;

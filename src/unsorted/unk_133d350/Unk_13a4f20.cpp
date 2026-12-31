@@ -9,7 +9,7 @@
 #include "unsorted/Unk_23f4e40.h"
 
 struct Unk_66efd0;
-void Unk_66efd0_update(Unk_66efd0* script, u32 status);
+extern "C" void amx_RaiseError(Unk_66efd0* script, u32 status);
 // A script's string.
 Unk_d0c0_String Unk_13b1210(Unk_66efd0* script, s64 value);
 
@@ -37,7 +37,7 @@ bool Unk_13a35d0(void* script, void* args) {
     arg.field_20 = Unk_24ba560->field_68;
     arg.field_40c = true;
     Unk_13a4c20(views, reinterpret_cast<u64>(&arg));
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(script), 12);
+    amx_RaiseError(static_cast<Unk_66efd0*>(script), 12);
     return true;
 }
 

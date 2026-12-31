@@ -71,7 +71,7 @@ struct __attribute__((visibility("hidden"))) Unk_2436868 {
     Unk_2436868() {}
 };
 void Unk_13f9f70(void*, u32, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
 // 0x71013edf30
@@ -99,7 +99,7 @@ u64 Unk_13edf30(void* a0, void* a1) {
     new (&l1) Unk_2436868;
     (&l1)->swap(*static_cast<std::__1::function<bool(Unk_239a418_Ref<Unk_239a418>)>*>(p4));
     reinterpret_cast<std::function<void()>*>(&l1)->~function();
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(p0->field_60), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(p0->field_60), 0xc);
     reinterpret_cast<std::function<void()>*>(&l0)->~function();
     return 0;
 }

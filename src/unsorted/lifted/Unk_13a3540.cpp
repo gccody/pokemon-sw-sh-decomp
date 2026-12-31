@@ -143,7 +143,7 @@ struct Unk_13a5890_Self_4c8 {
 PKMN_OFFSET_ASSERT(Unk_13a5890_Self_4c8, field_508, 0x508);
 Unk_13a3540_Local18 Unk_13b1210(Unk_66efd0*, s64);
 Unk_13a3540_Local28 Unk_13a6eb0(u64, void*, u64);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 void Unk_d70210();
 void Unk_13faad0_set(const Unk_13faad0*);
@@ -164,7 +164,7 @@ bool Unk_13a3540(void* a0, void* a1) {
         reinterpret_cast<Unk_13a3540_Local28_0_48*>(&p0->field_48)->vf3();
         l1.field_0 = nullptr;
     }
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     Unk_13a3540_Local18_0* p1 = l0.field_0;
     if (p1 == nullptr) {
         return true;
@@ -183,14 +183,14 @@ bool Unk_13a3c80(void* a0) {
         Unk_d70210();
         Unk_13faad0_set(static_cast<const Unk_13faad0*>(
             *reinterpret_cast<void**>(reinterpret_cast<u8*>(self) + 0x84)));
-        Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+        amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p0->field_48)->vf3();
         return true;
     }
     Unk_d70210();
     Unk_13faad0_set(static_cast<const Unk_13faad0*>(
         *reinterpret_cast<void**>(reinterpret_cast<u8*>(self) + 0x84)));
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return true;
 }
 
@@ -205,12 +205,12 @@ bool Unk_13a42d0(void* a0, void* a1) {
     if (p1 != nullptr) {
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf2();
         Unk_d72b30(v0, v1);
-        Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+        amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
         reinterpret_cast<Unk_24ba5a8_Data_0_90_48*>(&p1->field_48)->vf3();
         return true;
     }
     Unk_d72b30(v0, v1);
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return true;
 }
 
@@ -220,7 +220,7 @@ bool Unk_13a43c0(void* a0) {
     if (Unk_ffa640_check(static_cast<const Unk_ffa640*>(p0))) {
         Unk_ffa500(p0);
     }
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     return true;
 }
 
@@ -245,7 +245,7 @@ bool Unk_13a44e0(void* a0, void* a1) {
         reinterpret_cast<Unk_13a44e0_Local38_0_48*>(&p3->field_48)->vf3();
         l0.field_0 = nullptr;
     }
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     if (p1 == nullptr) {
         return true;
     }

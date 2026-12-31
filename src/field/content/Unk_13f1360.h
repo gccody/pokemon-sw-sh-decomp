@@ -14,7 +14,7 @@
 // The script's context: 0x710066efd0 sets what it waits for
 // (src/unsorted/leaf/Unk_65b680.cpp).
 struct Unk_66efd0;
-u32 Unk_66efd0_update(Unk_66efd0* self, u32 code);
+extern "C" u32 amx_RaiseError(Unk_66efd0* self, u32 code);
 
 // A command's arguments, a 64-bit slot each (field_0 isn't read here).
 struct Unk_13f1360_Args {

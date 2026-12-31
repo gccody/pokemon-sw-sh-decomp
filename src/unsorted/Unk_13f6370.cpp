@@ -122,7 +122,7 @@ static inline void Unk_Start(Unk_13bd600_Owner* owner,
                              const Unk_13f7100_Args& with) {
     owner->field_380 =
         Unk_239a418_Ref<Unk_239a418>(reinterpret_cast<Unk_239a418*>(Unk_Create(allocator, with)));
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(owner->field_60), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(owner->field_60), 0xc);
 }
 // 0x71013f5240
 s64 Unk_13f5240(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {

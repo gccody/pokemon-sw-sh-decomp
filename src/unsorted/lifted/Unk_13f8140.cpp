@@ -323,7 +323,7 @@ PKMN_OFFSET_ASSERT(Unk_13f9150_Local60_0_68, field_58, 0x58);
 Unk_13f8140_Local80 Unk_13e3740(Unk_239a418*, const Unk_5cfaf0_Name&);
 void Unk_13a31e0(void*, void*, u64, void*);
 u32 Unk_66b790(void*, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 u64 Unk_66b730(void*, u32);
 void Unk_13fb8e0(void*, u64, u64, u64, u64, void*);
 void Unk_13f7f10(void*);
@@ -396,7 +396,7 @@ void Unk_13f8140(void* a0, void* a1, void* a2) {
     if (r2 != static_cast<u32>(-1)) {
         u32 v0 = 0;
         do {
-            Unk_66c4e0(self->field_60, static_cast<u64>(v0));
+            amx_Push(self->field_60, static_cast<u64>(v0));
             u64 r3 = Unk_66b730(self, r2);
             u32 v1 = v0 & 3;
             if ((v0 & 3) == 0 && r3 == static_cast<u64>(-1)) {

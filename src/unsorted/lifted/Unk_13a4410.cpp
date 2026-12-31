@@ -52,7 +52,7 @@ struct Unk_13a4410_Local38_0 {
 };
 PKMN_OFFSET_ASSERT(Unk_13a4410_Local38_0, field_48, 0x48);
 Unk_13a4410_Local28 Unk_d6d590_call(const Unk_d6d590*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71013a4410
@@ -70,7 +70,7 @@ bool Unk_13a4410(void* a0) {
     }
     Unk_Release(l1.field_0);
     Unk_Release(l0);
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     if (p0 == nullptr) {
         return true;
     }

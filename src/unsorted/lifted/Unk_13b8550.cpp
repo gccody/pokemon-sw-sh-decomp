@@ -52,7 +52,7 @@ struct Unk_13b8550_Self_0_90 {
 PKMN_OFFSET_ASSERT(Unk_13b8550_Self_0_90, field_60, 0x60);
 f32 Unk_680e00(void*, u64);
 u64 Unk_680c80(void*, void*);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 
 // 0x71013b8550
 void Unk_13b8550(void* a0, void* a1) {
@@ -79,6 +79,6 @@ void Unk_13b8550(void* a0, void* a1) {
         reinterpret_cast<Unk_13b8550_Local50_18_48*>(&p2->field_48)->vf3();
         l0.field_18 = nullptr;
     }
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r0)));
 }

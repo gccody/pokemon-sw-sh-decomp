@@ -96,7 +96,7 @@ struct Unk_24ba5a8_Data_0_b8_228 {
 PKMN_OFFSET_ASSERT(Unk_24ba5a8_Data_0_b8_228, field_48, 0x48);
 const Unk_13f25a0_Table* Unk_dea850(void*, void*);
 void Unk_d6efc0(void*, u64);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71013f25a0
@@ -132,6 +132,6 @@ bool Unk_13f25a0(void* a0, void* a1) {
         *reinterpret_cast<u32*>(reinterpret_cast<u8*>(&l1) + 0x14) = r0->field_2a();
     }
     Unk_d6efc0(&l1, *reinterpret_cast<u64*>(reinterpret_cast<u8*>(self) + 0x84));
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return true;
 }

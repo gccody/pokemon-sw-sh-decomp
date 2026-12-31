@@ -63,7 +63,7 @@ Unk_13dc100_Local60 Unk_680f00(void*, u64);
 u64 Unk_680c80(void*, void*);
 s32 Unk_680d80(void*, u64);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 
 // 0x71013dc100
@@ -151,13 +151,13 @@ u64 Unk_13dc100(void* a0, void* a1) {
         }
     }
     u64 v2 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v2);
+    amx_Push(p0->field_90->field_60, v2);
     u64 v3 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v3);
+    amx_Push(p0->field_90->field_60, v3);
     s64 v4 = static_cast<s64>(r1);
-    Unk_66c4e0(p0->field_90->field_60, v4);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v4);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, r0);
     l0.field_0 = 0x919022976d3ec6ca;
     l0.field_8 = "CS_FObjLookAtDirection";
     l0.field_10 = 0x16;

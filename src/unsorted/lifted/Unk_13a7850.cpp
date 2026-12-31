@@ -441,8 +441,8 @@ void Unk_13ab400(void*);
 void Unk_13aac30(void*);
 u64 Unk_e91fe0(void*);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
-void Unk_66efe0(Unk_66efd0*, s64, u64**);
-void Unk_66c710(u64*, const void*, u32, u32, s64);
+extern "C" void amx_GetAddr(Unk_66efd0*, s64, u64**);
+extern "C" void amx_SetString(u64*, const void*, u32, u32, s64);
 bool Unk_13a3400(void*, void*);
 s32 Unk_680d80(void*, u64);
 u64 Unk_680c80(void*, void*);
@@ -526,9 +526,9 @@ void Unk_13a81b0(u64, void* a1, u64 a2, void* a3) {
     Unk_13a81b0_Arg3* p3_ = static_cast<Unk_13a81b0_Arg3*>(a3);
     void* l0;
     l0 = nullptr;
-    Unk_66efe0(static_cast<Unk_66efd0*>(a1), a2, reinterpret_cast<u64**>(&l0));
-    Unk_66c710(static_cast<u64*>(l0), static_cast<const void*>(p3_->field_8), true, false,
-               0x7fffffff);
+    amx_GetAddr(static_cast<Unk_66efd0*>(a1), a2, reinterpret_cast<u64**>(&l0));
+    amx_SetString(static_cast<u64*>(l0), static_cast<const void*>(p3_->field_8), true, false,
+                  0x7fffffff);
 }
 
 // 0x71013a8200

@@ -158,7 +158,7 @@ void* Unk_680be0_getField8Ptr(Unk_680be0*);
 float32x4_t Unk_680ff0(void*, u64);
 u64 Unk_680c80(void*, void*);
 bool Unk_680e70(void*, u64);
-void Unk_66c4e0(void*, u64);
+extern "C" void amx_Push(void*, u64);
 void Unk_13a8200(void*, void*);
 f32 Unk_680e00(void*, u64);
 s32 Unk_680d80(void*, u64);
@@ -175,10 +175,10 @@ void Unk_13d99a0(void* a0, void* a1) {
     bool r2 =
         Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("TerrainHeightAdjustFlag"))));
     u64 v0 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjSetPos")));
 }
 
@@ -193,11 +193,11 @@ void Unk_13d9b70(void* a0, void* a1) {
     bool r3 =
         Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("TerrainHeightAdjustFlag"))));
     u64 v0 = static_cast<u64>(r3);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r2)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjSetPosAng")));
 }
 
@@ -211,11 +211,11 @@ void Unk_13d9dc0(void* a0, void* a1) {
     bool r2 =
         Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("TerrainHeightAdjustFlag"))));
     u64 v0 = static_cast<u64>(r2);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 1))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 1))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjSetPosVec3")));
 }
 
@@ -226,9 +226,9 @@ void Unk_13da270(void* a0, void* a1) {
     u64 r0 = Unk_13a8100(reinterpret_cast<u64>(p0),
                          Unk_680be0_getField8Ptr(static_cast<Unk_680be0*>(a1)));
     float32x4_t r1 = Unk_680ff0(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("Pos"))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r1, 0))));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjSetAngTargetPos")));
 }
 
@@ -291,15 +291,15 @@ void Unk_13dd6a0(void* a0, void* a1) {
     bool r7 =
         Unk_680e70(a1, Unk_680c80(a1, Unk_AddressOf(Unk_5cfaf0_Name("IsTerrainHeightAdjust"))));
     u64 v0 = static_cast<u64>(r7);
-    Unk_66c4e0(p0->field_90->field_60, v0);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r6)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r5)));
+    amx_Push(p0->field_90->field_60, v0);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r6)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r3)));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r5)));
     u64 v1 = static_cast<u64>(r4);
-    Unk_66c4e0(p0->field_90->field_60, v1);
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r2, 2))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r2, 0))));
-    Unk_66c4e0(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
-    Unk_66c4e0(p0->field_90->field_60, r0);
+    amx_Push(p0->field_90->field_60, v1);
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r2, 2))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(vgetq_lane_f32(r2, 0))));
+    amx_Push(p0->field_90->field_60, Unk_Bits(static_cast<f64>(r1)));
+    amx_Push(p0->field_90->field_60, r0);
     Unk_13a8200(p0, Unk_AddressOf(Unk_5cfaf0_Name("CS_FObjACMove")));
 }

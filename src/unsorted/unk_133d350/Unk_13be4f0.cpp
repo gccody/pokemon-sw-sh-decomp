@@ -210,6 +210,6 @@ extern Unk_13bec20_Globals* Unk_24ba5a8;
 s64 Unk_13bec20_call(Unk_13bd600_Script* self, const Unk_13bd600_Arg* args) {
     Unk_239a418_Ref2<Unk_8e1ef0_Manager> owner = Unk_24ba5a8->field_68;
     Unk_8e1ef0<Unk_23eebc0>(owner.m_ptr);
-    Unk_66efd0_update(reinterpret_cast<Unk_66efd0*>(self), 0xc);
+    amx_RaiseError(reinterpret_cast<Unk_66efd0*>(self), 0xc);
     return 1;
 }

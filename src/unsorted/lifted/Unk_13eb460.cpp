@@ -138,7 +138,7 @@ PKMN_OFFSET_ASSERT(Unk_13eb460_Local60_0, field_48, 0x48);
 Unk_13eb460_Local58 Unk_d745e0(void*, void*);
 void Unk_d754d0_set(Unk_d754d0*, bool, bool);
 void Unk_d754f0_set(Unk_d754f0*, bool);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba5a8_Data_0* Unk_24ba5a8;
 
 // 0x71013eb460
@@ -181,7 +181,7 @@ u64 Unk_13eb460(void* a0, void* a1) {
     if (p4 != nullptr) {
         reinterpret_cast<Unk_23ed920_Object_48*>(&p4->field_48)->vf3();
     }
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(a0), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(a0), 0xc);
     Unk_Release(l2.field_0);
     if (p0 == nullptr) {
         return 0;

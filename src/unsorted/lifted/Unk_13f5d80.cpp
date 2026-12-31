@@ -90,7 +90,7 @@ struct Unk_New {
 };
 class Unk_2436ec0;
 Unk_13f5d80_Self_84_380* Unk_13f7420(void*, void*, void*, void*);
-void Unk_66efd0_update(Unk_66efd0*, u32);
+extern "C" void amx_RaiseError(Unk_66efd0*, u32);
 extern Unk_24ba560_Data_0* Unk_24ba560;
 
 // 0x71013f5d80
@@ -132,7 +132,7 @@ u64 Unk_13f5d80(void* a0, void* a1) {
     }
     void* p3 = p1->field_60;
     p1->field_380 = r1;
-    Unk_66efd0_update(static_cast<Unk_66efd0*>(p3), 0xc);
+    amx_RaiseError(static_cast<Unk_66efd0*>(p3), 0xc);
     Unk_13f5d80_Local50_0* p4 = l1;
     if (p4 != nullptr) {
         reinterpret_cast<Unk_13f5d80_Local50_0_48*>(&p4->field_48)->vf3();
