@@ -36,6 +36,17 @@ public:
     }
     ~Unk_1266a80_Callable() { Reset(); }
 
+    // Lets go of what it holds, and holds `bound` and its functions.
+    template <class Call, class Dispose, class Copy, class Move, class T>
+    void Set(Call call, Dispose dispose, Copy copy, Move move, const T& bound) {
+        Reset();
+        new (storage) T(bound);
+        functions.field_0 = reinterpret_cast<void*>(call);
+        functions.field_8 = reinterpret_cast<void (*)(void*)>(dispose);
+        functions.field_10 = reinterpret_cast<void (*)(const void*, void*)>(copy);
+        functions.field_18 = reinterpret_cast<void (*)(void*, void*)>(move);
+    }
+
     void Reset() {
         if (void (*dispose)(void*) = functions.field_8) {
             functions = Functions();

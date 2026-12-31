@@ -233,12 +233,12 @@ void Unk_126fb00_set(const Unk_126fb00* self, Unk_126fb00_arg1* value)
 void Unk_126faf0_set(const Unk_126faf0* self, Unk_126faf0_arg1* value)
     __attribute__((visibility("hidden")));
 
-// NON_MATCHING: the original reads the callable's functions from the stack again after the two
-// calls before its copy (and tests them); here they're known. 0x710126ef00
+// 0x710126ef00
 void Unk_126ef00(void* a0) {
     Unk_1266a80_View* self = static_cast<Unk_1266a80_View*>(a0);
-    Unk_1266a80_Callable done(&Unk_126fa40, &Unk_126fae0_update, &Unk_126faf0_set, &Unk_126fb00_set,
-                              Unk_1266a80_Bound{self});
+    Unk_1266a80_Callable done;
+    done.Set(&Unk_126fa40, &Unk_126fae0_update, &Unk_126faf0_set, &Unk_126fb00_set,
+             Unk_1266a80_Bound{self});
     Unk_e806b0(self->Base(), true, true);
     Unk_e807f0_call(reinterpret_cast<Unk_e807f0*>(self), true);
     Unk_1266a80_View::Play(self->field_100, "anime_in", done);
