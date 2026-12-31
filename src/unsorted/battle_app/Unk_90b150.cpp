@@ -439,7 +439,6 @@ PKMN_OFFSET_ASSERT(Unk_23be5d0, field_80, 0x80);
 extern template bool Unk_61a530<Unk_23be5d0>(Unk_239a498* object);
 
 // 0x710090c7c0
-// NON_MATCHING: the choice's second field is loaded before the first is stored
 Unk_239a418_Ref<Unk_239a418> Unk_90c7c0(void* a0, void* a1) {
     Unk_90b150_App* app = static_cast<Unk_90b150_App*>(a0);
     Unk_23be5d0* from = Unk_AsKind<Unk_23be5d0>(*static_cast<Unk_23f43c8*>(a1));
@@ -468,8 +467,10 @@ Unk_239a418_Ref<Unk_239a418> Unk_90c7c0(void* a0, void* a1) {
             data->field_73e.field_0 = data->field_208.field_214;
             data->field_73e.field_2 = data->field_208.field_20c;
             data->field_73e.field_3 = data->field_208.field_208;
+            Unk_8f43e0(app->field_738);
+        } else {
+            Unk_8f43e0(app->field_738);
         }
-        Unk_8f43e0(app->field_738);
     }
     return Unk_Next<Unk_23be6c8>(app);
 }

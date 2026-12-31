@@ -395,7 +395,9 @@ void Unk_8f1de0(void*, void*, void*, u64, void*, u32);
 void Unk_8f28a0(void*, bool);
 void Unk_8fc8a0(void*, void*, u32, bool);
 bool Unk_8ebd00(void*, u32);
-void Unk_9075a0(void*, void*);
+struct Unk_9075a0_Self;
+struct Unk_7fc430_Party;
+void Unk_9075a0(Unk_9075a0_Self*, Unk_7fc430_Party*);
 
 // 0x71009061a0
 void Unk_9061a0(void* a0, u32 a1, u32 a2, u32 a3) {
@@ -443,7 +445,8 @@ void Unk_9061a0(void* a0, u32 a1, u32 a2, u32 a3) {
             p2->field_7c = true;
         }
         p2->field_181 = Unk_8ebd00(self->field_8, a1);
-        Unk_9075a0(p2, self->field_8->vf259(r1));
+        Unk_9075a0(reinterpret_cast<Unk_9075a0_Self*>(p2),
+                   static_cast<Unk_7fc430_Party*>(self->field_8->vf259(r1)));
         return;
     }
     if (p1->field_7c) {
