@@ -27,6 +27,16 @@ struct Unk_e84250_Callable {
         field_0.field_10 = reinterpret_cast<void (*)(const void*, void*)>(copy);
         field_0.field_18 = reinterpret_cast<void*>(move);
     }
+    // The same with the object kept as a plain word: a later use of the word is no use of the
+    // object to the compiler (0x7100927b20's loop before one is written for that).
+    template <class I, class D, class C, class M>
+    Unk_e84250_Callable(u64 object, I invoke, D dispose, C copy, M move) : field_0() {
+        ::new (static_cast<void*>(field_20)) u64(object);
+        field_0.field_0 = reinterpret_cast<void*>(invoke);
+        field_0.field_8 = reinterpret_cast<void (*)(void*)>(dispose);
+        field_0.field_10 = reinterpret_cast<void (*)(const void*, void*)>(copy);
+        field_0.field_18 = reinterpret_cast<void*>(move);
+    }
     ~Unk_e84250_Callable() { Dispose(); }
 
     Unk_e84250_Callable& operator=(const Unk_e84250_Callable& other) {

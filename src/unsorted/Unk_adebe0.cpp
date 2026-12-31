@@ -27,7 +27,7 @@ void Unk_ace0e0_call(Unk_ace0e0* self);
 
 u32 Unk_eb6530(void*);
 void Unk_14ab0c0(u64 self, u64 key);
-void Unk_ec3340(Unk_23bf428* self, const Unk_ec3340_Name& name, bool arg2, bool arg3);
+void Unk_ec3340(Unk_23bf428* self, Unk_ec3340_Name name, u8 arg2, u8 arg3);
 
 // Unk_23c9470's: the pane of that name (hashed).
 Unk_23c9470_630* Unk_acdfb0(Unk_23c9470* self, const char* name);
@@ -119,7 +119,7 @@ void Unk_23ca2e0::vf8() {
     field_868 = Unk_acdfb0(this, "pane_L_card_rival_search_T_matchmake_l_00");
     field_870 = reinterpret_cast<u64>(Unk_acdfb0(this, "pane_P_matchmake_icon_00"));
     field_878 = reinterpret_cast<u64>(Unk_acdfb0(this, "pane_L_rank_00"));
-    Unk_ec3340(field_610.get(), Unk_ec3340_Name("L_matchmake_btlteam_00"), false, false);
+    Unk_ec3340(field_610.get(), Unk_ec3340_Name("L_matchmake_btlteam_00"), 0, 0);
     field_630->field_58 &= ~1;
     Unk_adefa0(this);
 }
