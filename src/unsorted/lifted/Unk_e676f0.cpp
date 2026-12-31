@@ -501,7 +501,8 @@ void Unk_e6ac40(void*);
 template <class T0>
 bool Unk_61a530(Unk_239a498*);
 void* Unk_ea3d10_getField70Ptr(Unk_ea3d10*);
-void Unk_e70f10(void*, u64);
+struct Unk_e70f10_Self;
+void Unk_e70f10(Unk_e70f10_Self*, u64);
 void Unk_e68a50(void*, u64);
 void Unk_e6d3d0(void*, void*);
 void Unk_e6e820(void*, void*);
@@ -677,7 +678,7 @@ void Unk_e6afa0(void* a0, bool a1) {
     }
     void* r2 = Unk_ea3d10_getField70Ptr(static_cast<Unk_ea3d10*>(Unk_24ba608));
     if (a1 & 1) {
-        Unk_e70f10(p2->field_1b0, reinterpret_cast<u64>(r2));
+        Unk_e70f10(reinterpret_cast<Unk_e70f10_Self*>(p2->field_1b0), reinterpret_cast<u64>(r2));
         Unk_e68a50(p2->field_f0, reinterpret_cast<u64>(r2));
     }
     Unk_e6d3d0(p2->field_110, r2);
