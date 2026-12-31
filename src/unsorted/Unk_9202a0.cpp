@@ -146,9 +146,10 @@ static inline Unk_239a418_Ref<Unk_239a418> Unk_9202a0_Find(Unk_9202a0_Self* self
 
 static const Unk_5cfad0_Literal Unk_23bea88("common/btl_app.dat");
 
+// 0x71009202a0
 // NON_MATCHING: clang ran its passes over the original twice (a call through a pointer became a
 // direct one the first time), which moves the copy into the node's callable to a block after the
-// return. 0x71009202a0
+// return.
 void Unk_9202a0(Unk_9202a0_Self* self) {
     static const u64 title = 0x544235da55c01b2a;
     static const u64 label = 0xebd2a4356a159fb6;

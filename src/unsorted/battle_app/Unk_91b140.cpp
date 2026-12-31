@@ -1,9 +1,16 @@
 // Scope: common
 //
-// The one to show of the effects a move has on two positions. Placeholder names: rename once the
-// classes are known.
+// The one to show of the effects a move has on the positions it can hit, by the kind of battle.
+// Placeholder names: rename once the classes are known.
 #include "battle/battle_scene/Unk_23c4ef0_Owner.h"
 
+namespace nn {
+namespace diag {
+namespace detail {
+[[noreturn]] void AbortImpl(const char*, const char*, const char*, s32);
+}
+}  // namespace diag
+}  // namespace nn
 struct Unk_7ee6b0;
 bool Unk_7ef2b0_call(void* poke);
 u8 Unk_7ee6b0_getField7d(const Unk_7ee6b0* self);
@@ -264,6 +271,20 @@ public:
     virtual void vf251();
     virtual void vf252();
     virtual void* vf253(u32 position);
+    virtual void vf254();
+    virtual void vf255();
+    virtual void vf256();
+    virtual void vf257();
+    virtual void vf258();
+    virtual void vf259();
+    virtual void vf260();
+    virtual void vf261();
+    virtual void vf262();
+    virtual void vf263();
+    virtual void vf264();
+    virtual void vf265();
+    virtual void vf266();
+    virtual u32 vf267();
 };
 
 struct Unk_91b140_Self {
@@ -272,11 +293,12 @@ struct Unk_91b140_Self {
     u32 field_c;
 };
 
-// 0x710091b140
-bool Unk_91b140(const Unk_91b140_Self* self, s32* out, const u32* positions) {
+// The one of `count` positions.
+template <u32 count>
+static inline bool Unk_91b140_Of(const Unk_91b140_Self* self, s32* out, const u32* positions) {
     s32 kind = 0;
     bool found = false;
-    for (u32 i = 0; i < 2; i++) {
+    for (u32 i = 0; i < count; i++) {
         Unk_91b140_Owner* owner = self->field_0;
         u32 user = self->field_8;
         u32 move = self->field_c;
@@ -303,4 +325,64 @@ bool Unk_91b140(const Unk_91b140_Self* self, s32* out, const u32* positions) {
     }
     *out = kind;
     return found;
+}
+
+// 0x710091b140
+bool Unk_91b140(const Unk_91b140_Self* self, s32* out, const u32* positions) {
+    return Unk_91b140_Of<2>(self, out, positions);
+}
+
+// What is asked: how well a move of a pokemon works. It's answered in field_14.
+struct Unk_91ac30_Query {
+    Unk_91b140_Owner* field_0;
+    u32 field_8;
+    u32 field_c;
+    bool field_10;
+    s32 field_14;
+};
+PKMN_OFFSET_ASSERT(Unk_91ac30_Query, field_14, 0x14);
+
+// 0x710091ac30
+bool Unk_91ac30(void* a0) {
+    // The positions of each side, by how many pokemon are in the battle.
+    static const u32 single0[] = {0};
+    static const u32 single1[] = {1};
+    static const u32 double0[] = {0, 2};
+    static const u32 double1[] = {1, 3};
+    static const u32 all0[] = {0, 2, 4, 6};
+    Unk_91ac30_Query* query = static_cast<Unk_91ac30_Query*>(a0);
+    s32 kind = 1;
+    bool found = false;
+    Unk_91b140_Owner* owner = query->field_0;
+    const u32 type = owner->vf267();
+    const bool foe = query->field_10;
+    const u32 user = query->field_8;
+    const u32 move = query->field_c;
+    const Unk_91b140_Self self = {owner, user, move};
+    switch (type) {
+        case 0:
+            if (foe)
+                found = Unk_91b140_Of<1>(&self, &kind, single1);
+            else
+                found = Unk_91b140_Of<1>(&self, &kind, single0);
+            break;
+        case 1:
+            if (foe)
+                found = Unk_91b140(&self, &kind, double1);
+            else
+                found = Unk_91b140(&self, &kind, double0);
+            break;
+        case 2:
+            if (foe)
+                found = Unk_91b140_Of<1>(&self, &kind, single1);
+            else
+                found = Unk_91b140_Of<4>(&self, &kind, all0);
+            break;
+        default:
+            nn::diag::detail::AbortImpl("", "", "", 0);
+    }
+    if (!found)
+        return false;
+    query->field_14 = kind;
+    return true;
 }
