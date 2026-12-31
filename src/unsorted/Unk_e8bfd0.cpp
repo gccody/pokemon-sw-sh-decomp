@@ -98,7 +98,9 @@ struct Unk_e8bfd0_Self_3d8_148 {
     u64 field_48;
 };
 PKMN_OFFSET_ASSERT(Unk_e8bfd0_Self_3d8_148, field_48, 0x48);
-void Unk_e904a0(void*);
+struct Unk_e9c7a0 {
+    ~Unk_e9c7a0();  // src/unsorted/unk_e66990/Unk_e8fd90.cpp
+};
 
 // 0x7100e8bfd0
 void Unk_e8bfd0(void* a0) {
@@ -144,7 +146,7 @@ void Unk_e8bfd0(void* a0) {
         Unk_e8bfd0_Self* r1;
         do {
             Unk_e8bfd0_Self_3d8* p12 = p11->field_0;
-            Unk_e904a0(p11->field_20);
+            reinterpret_cast<Unk_e9c7a0*>(p11->field_20)->~Unk_e9c7a0();
             r1 = self->field_3e0->vf3(p11, 0x250, 0x10);
             p11 = p12;
         } while (p11 != nullptr);
