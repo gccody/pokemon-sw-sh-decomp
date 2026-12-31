@@ -34,38 +34,6 @@ template <u32 N>
 struct Unk_Block {
     u32 words[N / 4];
 };
-struct Unk_e81830_Arg1;
-struct Unk_e81830_Local60_18;
-struct Unk_e81830_Local60 {
-    u64 field_0;
-    Unk_e81830_Arg1* field_8;
-    u64 field_10;
-    Unk_e81830_Local60_18* field_18;
-};
-PKMN_OFFSET_ASSERT(Unk_e81830_Local60, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e81830_Local60, field_8, 0x8);
-PKMN_OFFSET_ASSERT(Unk_e81830_Local60, field_10, 0x10);
-PKMN_OFFSET_ASSERT(Unk_e81830_Local60, field_18, 0x18);
-struct Unk_e81830_Local60_18_48 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-};
-struct Unk_e81830_Arg1 {
-    u8 field_0;
-    u8 field_1[0x8];
-};
-PKMN_OFFSET_ASSERT(Unk_e81830_Arg1, field_0, 0x0);
-PKMN_OFFSET_ASSERT(Unk_e81830_Arg1, field_1, 0x1);
-struct Unk_e81830_Local60_18 {
-    u64 _0[0x9];
-    u64 field_48;
-};
-PKMN_OFFSET_ASSERT(Unk_e81830_Local60_18, field_48, 0x48);
-struct Unk_e81830_S0 {
-    u64 _0[0x3];
-};
 struct Unk_e83540_Self;
 struct Unk_e83540_Local150 {
     u64 field_0;
@@ -304,7 +272,6 @@ struct Unk_f49d90_Kind {
     }
 };
 extern "C" unsigned long strlen(const char*);
-Unk_e81830_S0 Unk_e818f0(void*, void*, u32);
 void Unk_14ab0c0(u64, u64);
 void Unk_e866b0(void*) __attribute__((visibility("hidden")));
 void Unk_e866c0_update() __attribute__((visibility("hidden")));
@@ -333,43 +300,6 @@ extern u32 Unk_2771620;
 Unk_e85fb0_Local38_0* Unk_e86130(void*);
 void Unk_e86350(void*, void*);
 Unk_e85fb0_Local38_0* Unk_e85fb0(void*, void*, u32);
-
-// 0x7100e81830
-Unk_e81830_S0 Unk_e81830(void* a0, void* a1, u32 a2) {
-    Unk_e81830_Arg1* p1_ = static_cast<Unk_e81830_Arg1*>(a1);
-    Unk_e81830_S0 result;
-    u64 r0 = strlen(reinterpret_cast<const char*>(p1_));
-    u8 v0 = p1_->field_0;
-    u64 v5;
-    if (v0 != 0) {
-        u8* p0 = p1_->field_1;
-        u64 v1 = 0xcbf29ce484222645;
-        u32 v2 = v0;
-        do {
-            u64 v3 = (v1 ^ static_cast<u8>(static_cast<u64>(v2))) * 0x100000001b3;
-            u8 v4 = *p0;
-            p0 = p0 + 1;
-            v1 = v3;
-            v2 = v4;
-        } while (v2 != 0);
-        v5 = v1;
-    } else {
-        v5 = 0xcbf29ce484222645;
-    }
-    Unk_e81830_Local60 l0;
-    l0.field_10 = r0;
-    l0.field_18 = nullptr;
-    l0.field_0 = v5;
-    l0.field_8 = p1_;
-    new (&result) Unk_e81830_S0(Unk_e818f0(a0, &l0, a2 & 1));
-    Unk_e81830_Local60_18* p1 = l0.field_18;
-    if (p1 == nullptr) {
-        return result;
-    }
-    reinterpret_cast<Unk_e81830_Local60_18_48*>(&p1->field_48)->vf3();
-    l0.field_18 = nullptr;
-    return result;
-}
 
 // 0x7100e83540
 bool Unk_e83540(Unk_23f4760* a0, const u64& a1, const Unk_23d4470_Callable& a2) {

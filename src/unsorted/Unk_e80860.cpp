@@ -1,9 +1,10 @@
 // Scope: common
 //
 // A view's place among the views (Unk_23f47c0, src/unsorted/Unk_23f4660.h): the first view under
-// another, and taking one out of the views it is under. Placeholder names: rename once the classes
-// are known.
+// another, finding one by its name, and taking one out of the views it is under. Placeholder
+// names: rename once the classes are known.
 #include <algorithm>
+#include <cstring>
 #include <vector>
 
 #include <types.h>
@@ -28,6 +29,10 @@ public:
     virtual void vf0();
     virtual void vf1();
     virtual const std::vector<Unk_e80860_Ref, Unk_2771620_Allocator<Unk_e80860_Ref>>& vf2();
+    virtual const std::vector<Unk_e80860_Ref, Unk_2771620_Allocator<Unk_e80860_Ref>>& vf3();
+    // The view of a name: this one, one under it, or, when `deep`, one further down.
+    virtual Unk_239a418_Ref<Unk_e80860_View> Unk_e81830(const char* name, bool deep);
+    virtual Unk_239a418_Ref<Unk_e80860_View> Unk_e818f0(const Unk_5cfaf0_Name& name, bool deep);
 
     void Unk_ClearAbove() { field_10 = Unk_e80860_Ref(); }
 
@@ -48,6 +53,17 @@ struct Unk_e80860_Self {
     Unk_23f4660* field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_e80860_Self, field_68, 0x68);
+
+// A reference to the view of a handle, or none when it's gone.
+static inline Unk_239a418_Ref<Unk_e80860_View> Unk_e80860_Lock(Unk_239a418_Handle* handle) {
+    if (handle == nullptr)
+        return Unk_239a418_Ref<Unk_e80860_View>();
+    return Unk_Lock<Unk_e80860_View>(handle);
+}
+
+static inline bool Unk_e80860_IsNamed(const Unk_e80860_View& view, const Unk_5cfaf0_Name& name) {
+    return view.field_5c0.Unk_5cfaf0().field_0 == name.field_0;
+}
 
 // The view a handle is of.
 static inline Unk_e80860_View* Unk_e80860_Get(const Unk_e80860_Ref& handle) {
@@ -98,4 +114,33 @@ void Unk_e80d20(void* a0) {
         Unk_e80ba0(Unk_e80860_Node::Of(view), child);
     }
     self->Unk_ClearAbove();
+}
+
+// 0x7100e81830
+Unk_239a418_Ref<Unk_e80860_View> Unk_e80860_Node::Unk_e81830(const char* name, bool deep) {
+    return Unk_e80860_Node::Unk_e818f0(Unk_5cfaf0_Name(name, std::strlen(name)), deep);
+}
+
+static inline Unk_e80860_View* Unk_e80860_FindUnder(Unk_e80860_View* view,
+                                                    const Unk_5cfaf0_Name& name) {
+    return Unk_e80860_Node::Of(view)->Unk_e818f0(name, true).m_ptr;
+}
+
+// 0x7100e818f0
+Unk_239a418_Ref<Unk_e80860_View> Unk_e80860_Node::Unk_e818f0(const Unk_5cfaf0_Name& name,
+                                                             bool deep) {
+    Unk_239a418_Ref<Unk_e80860_View> view = Unk_e80860_Lock(Unk_e80860_Ref(field_8).m_ptr);
+    if (view.m_ptr != nullptr && Unk_e80860_IsNamed(*view.m_ptr, name))
+        return view;
+    for (const Unk_e80860_Ref& handle : field_18) {
+        view = Unk_e80860_Lock(handle.m_ptr);
+        if (view.m_ptr != nullptr && Unk_e80860_IsNamed(*view.m_ptr, name))
+            return view;
+        if (deep) {
+            Unk_239a418_Ref<Unk_e80860_View> found = Unk_e80860_FindUnder(view.m_ptr, name);
+            if (found.m_ptr != nullptr)
+                return found;
+        }
+    }
+    return Unk_239a418_Ref<Unk_e80860_View>();
 }
