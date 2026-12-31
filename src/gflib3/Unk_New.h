@@ -27,9 +27,12 @@
 // built right before its call, which then costs too much to be copied: those
 // factories aren't split, here as in the original.
 struct Unk_11c85a0_Result;
+struct Unk_11cef40_Result;
 struct Unk_New {
     // One of these for a class that has no name yet (0x71011c85a0).
     Unk_11c85a0_Result* Unk_11c85a0(void* allocator);
+    // The same for Unk_24206e8 (0x71011cef40).
+    Unk_11cef40_Result* Unk_11cef40(void* allocator);
 
     template <class T, class... Args>
     T* Create(Unk_239a418_Allocator* allocator, Args&&... args) {

@@ -16,6 +16,7 @@ public:
         using other = Unk_2771620_AlignedAllocator<U, A>;
     };
 
+    Unk_2771620_AlignedAllocator() {}
     explicit Unk_2771620_AlignedAllocator(Unk_239a418_Allocator* allocator)
         : Unk_2771620_Allocator<T>(allocator) {}
     template <class U>
