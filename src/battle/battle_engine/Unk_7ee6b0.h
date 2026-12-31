@@ -55,7 +55,8 @@ bool Unk_7ffe20(const Unk_7ee6b0_Field* self, u32 effect);
 // conditions (Unk_7f8780_get() for none) with their turn counters.
 struct Unk_7ee6b0_Core {
     void* field_0;
-    u8 _8[0x10 - 0x8];
+    u8 _8[0xc - 0x8];
+    u32 field_c;
     u16 field_10;
     u16 field_12;  // max HP
     u16 field_14;  // HP
@@ -81,6 +82,7 @@ struct Unk_7ee6b0_Core {
     u8 field_1e6;
 };
 PKMN_SIZE_ASSERT(Unk_7ee6b0_Core, 0x1e8);
+PKMN_OFFSET_ASSERT(Unk_7ee6b0_Core, field_c, 0xc);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0_Core, field_30, 0x30);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0_Core, field_198, 0x198);
 
@@ -92,7 +94,8 @@ struct Unk_7ee6b0 {
     u8 field_271;
     u8 _272;
     u8 field_273;
-    u8 _274[0x299 - 0x274];
+    u8 _274[0x298 - 0x274];
+    bool field_298;
     u8 field_299;
     u8 _29a[0x2a0 - 0x29a];
     u16 field_2a0;
@@ -173,6 +176,7 @@ PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_378, 0x378);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_34c, 0x34c);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_2c4, 0x2c4);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_273, 0x273);
+PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_298, 0x298);
 PKMN_OFFSET_ASSERT(Unk_7ee6b0, field_458, 0x458);
 
 void Unk_765b00(void* party, u8 slot, u8 pp);
