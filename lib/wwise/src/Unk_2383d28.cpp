@@ -3,6 +3,7 @@
 // 0x7102383da8 (an array of 0x20-byte items it releases) and 0x7102383e40.
 // Written from the executable. Placeholder names.
 #include "Unk_23837d0.h"
+#include "Unk_237ff18.h"
 #include "Unk_FastMath.h"
 #include "Unk_Indexed.h"
 #include "block_pool.h"
@@ -221,14 +222,13 @@ PKMN_SIZE_ASSERT(Unk_2383d28_T, 0x168);
 extern void* Unk_2383d28[];
 extern Unk_ListPolicy<Unk_2383d28_T, Unk_ListNoCount, Unk_ListNoLast> Unk_24df180;
 
-void Unk_34e5d0(Unk_2383d28_T* self, void* arg1, void* arg2, bool arg3);  // the base class's
 void Unk_3a4560(Unk_2383d28_T* self, Unk_2383d28_Owner* owner, u64* arg2, bool arg3);
 struct Unk_3d0460_Self;
 bool Unk_3d0460(Unk_3d0460_Self* arg0);
 
 // 0x71003c8e80: the constructor
 void Unk_3c8e80(Unk_2383d28_T* self, void* arg1, void* arg2) {
-    Unk_34e5d0(self, arg1, arg2, 0);
+    new (static_cast<void*>(self)) Unk_237ff18(arg1, arg2, false);  // the base class
     Unk_SetVtable(self, Unk_2383d28);
     self->next = nullptr;
     self->field_158 = nullptr;

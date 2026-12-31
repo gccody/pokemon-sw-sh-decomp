@@ -29,7 +29,7 @@ struct Unk_3c44e0_T {
     u8 _4[0xc];
     class Unk_2383cc0* field_10;  // the owner, while its use is in the second list
     Unk_KeyList<u64, Unk_3c44e0_NodeRef> field_18;
-    Unk_KeyList<u64, Unk_3c44e0_Ctx*> field_40;
+    Unk_KeyList<u32, Unk_3c44e0_Ctx*> field_40;  // with what 0x710037f2f0 says of its node
     Unk_KeyList<u64, void*> field_68;
 };
 PKMN_OFFSET_ASSERT(Unk_3c44e0_T, field_40, 0x40);
