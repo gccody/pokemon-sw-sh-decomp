@@ -301,7 +301,7 @@ Unk_2408598::Unk_2408598() {
     player.m_ptr->Unk_136b530(field_84);
     field_80 =
         Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(save->Unk_Player().m_ptr));
-    field_9e = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.m_ptr));
+    field_9e = Unk_136b580_getField105(player.m_ptr);
     field_9f = Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player.m_ptr));
     {
         Unk_f9ee70_Entry entry;

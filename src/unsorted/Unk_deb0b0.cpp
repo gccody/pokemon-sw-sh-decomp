@@ -107,7 +107,7 @@ void Unk_de8030(void*, const Unk_de8030_Table* table, Unk_76f990_Desc* desc) {
     desc->field_20 = table->GetField<u32>(0x18, 0);
     if (table->GetField<u64>(0x22, 0) == 0xcbf29ce484222645) {
         Unk_239a418_Ref2<Unk_2432540> owner(Unk_24ba4e0->field_1e8);
-        desc->field_20 = Unk_136b690_getField100(reinterpret_cast<const Unk_2432540*>(owner.Get()));
+        desc->field_20 = Unk_136b690_getField100(owner.Get());
     } else {
         desc->field_20 = table->GetField<u32>(0x18, 0);
     }
@@ -219,8 +219,7 @@ Unk_239a4c0_Ref<Unk_23a7aa8> Unk_de7a70(Unk_23f0f80* self, void* key, Unk_239a41
         Unk_239a418_Ref2<Unk_2432540> player(Unk_24ba4e0->field_1e8);
         player.Get()->Unk_136b520(text.m_ptr);
         Unk_767690(made.m_ptr, text.m_ptr);
-        Unk_7676e0_call(made.m_ptr, Unk_136b580_getField105(
-                                        reinterpret_cast<const Unk_2432540*>(player.Get())));
+        Unk_7676e0_call(made.m_ptr, Unk_136b580_getField105(player.Get()));
     } else {
         Unk_67d450(Unk_239a418_Ref2<Unk_239a418>(self->field_78->field_60).Get(), &name,
                    reinterpret_cast<Unk_239a418*>(text.m_ptr));

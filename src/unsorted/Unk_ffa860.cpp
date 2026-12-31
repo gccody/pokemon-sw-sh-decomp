@@ -71,7 +71,7 @@ PKMN_OFFSET_ASSERT(Unk_ffa860_Self, field_68, 0x68);
 inline void Unk_ffa860_SetPlayer(void* packet, Unk_2432540* player, Unk_23a0e68* name) {
     player->Unk_136b520(name);
     const u64 string = Unk_67bdb0_getField58(name);
-    const bool isFirst = Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player)) != 0;
+    const bool isFirst = Unk_136b580_getField105(player) != 0;
     Unk_106ea50(packet, string, isFirst,
                 Unk_136b590_getField107(reinterpret_cast<const Unk_136b590*>(player)));
 }

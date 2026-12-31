@@ -205,9 +205,7 @@ void Unk_1019090(void* heap_, Unk_1019580_Out* out, const Unk_1019580_In* in_) {
                sizeof(out->field_30.field_48));
     }
     out->field_30.field_34 =
-        in->field_272 < 2
-            ? in->field_272
-            : Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.m_ptr));
+        in->field_272 < 2 ? in->field_272 : Unk_136b580_getField105(player.m_ptr);
     out->field_30.field_62 = language != 0 ? language : Unk_1019090_Language(player);
     out->field_30.field_38 = in->field_230;
     out->field_30.field_3c = in->field_232;
@@ -219,7 +217,7 @@ void Unk_1019090(void* heap_, Unk_1019580_Out* out, const Unk_1019580_In* in_) {
 void Unk_1019350(Unk_1019580_Out* out, const Unk_1019350_In* in) {
     const Unk_239a418_Ref<Unk_2432540> player = Unk_24ba4e0->Unk_Player();
     for (u32 i = 0; i < 6; ++i) {
-        if (Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(player.m_ptr)) != 0) {
+        if (Unk_136b580_getField105(player.m_ptr) != 0) {
             out->field_30_Pairs32[i].field_0 = in->field_30[i].field_0;
             out->field_30_Pairs32[i].field_4 = in->field_30[i].field_4;
         } else {

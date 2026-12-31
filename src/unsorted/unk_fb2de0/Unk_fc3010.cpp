@@ -59,8 +59,7 @@ Unk_10473b0_List Unk_fc3010(void* a0) {
                     player.field_20 = user;
                     player.field_30 =
                         Unk_136b770_getField12c(reinterpret_cast<const Unk_136b770*>(save.m_ptr));
-                    player.field_31 =
-                        Unk_136b580_getField105(reinterpret_cast<const Unk_2432540*>(save.m_ptr));
+                    player.field_31 = Unk_136b580_getField105(save.m_ptr);
                     list.push_back(player);
                 }
             }
